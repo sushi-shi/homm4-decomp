@@ -1,8 +1,8 @@
 // An event of the editor's map that happens when a script calls it by its name.
 //
-// Evidence: the class is in the type information; the names of the members are ours. That the copy
-// constructor is written out shows in what operator= 0x004fb7f0 copies inline: with one that the
-// compiler makes, which costs 2 more, it would call the constructor of the name.
+// Evidence: the class is in the type information. The member names are ours. With
+// a compiler-generated copy constructor the global event at 0x00503230 calls
+// string::assign instead of expanding the copy of the name.
 #ifndef EDITOR_TRIGGERABLE_EVENT_H
 #define EDITOR_TRIGGERABLE_EVENT_H
 

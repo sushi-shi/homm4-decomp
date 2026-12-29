@@ -47,7 +47,7 @@ VA(0x006286a0, 0x1d)
 BOOL t_script_event_properties_sheet::OnInitDialog()
 {
 	m_disable_count = 0;
-	UpdateData(false);
+	UpdateData(FALSE);
 	return CPropertySheet::OnInitDialog();
 }
 
@@ -61,12 +61,12 @@ VA(0x006286d0, 0x17)
 void t_script_event_properties_sheet::disable_ok_button()
 {
 	if (m_disable_count++ == 0)
-		m_ok_button.EnableWindow(false);
+		m_ok_button.EnableWindow(FALSE);
 }
 
 VA(0x006286f0, 0x14)
 void t_script_event_properties_sheet::enable_ok_button()
 {
 	if (--m_disable_count == 0)
-		m_ok_button.EnableWindow(true);
+		m_ok_button.EnableWindow();
 }

@@ -21,7 +21,7 @@ VA(0x00647250, 0x84)
 UINT t_timed_event_listbox::Dragging(CPoint pt)
 {
 	int  source = GetCurSel();
-	int  destination = ItemFromPt(pt, false);
+	int  destination = ItemFromPt(pt, FALSE);
 	bool can_drop;
 
 	if (destination != LB_ERR && source != LB_ERR && m_client.can_drop(*this, source, destination))

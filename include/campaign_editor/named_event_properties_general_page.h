@@ -57,7 +57,7 @@ BOOL t_named_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, LPA
 	if (lParam != 0 && LOWORD(wParam) == IDC_NAME && HIWORD(wParam) == EN_CHANGE)
 	{
 		on_name_changed();
-		return true;
+		return TRUE;
 	}
 	return t_base::OnCommand(wParam, lParam);
 }

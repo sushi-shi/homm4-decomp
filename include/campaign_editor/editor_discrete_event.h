@@ -1,9 +1,9 @@
 // An event of the editor's map that happens at one moment: beside its script it gives or takes
 // materials and shows a message.
 //
-// Evidence: the class is in the type information; the names of the members are ours. That the copy
-// constructor and the comparison were written out, with the members and not their getters, follows
-// from what the compiler copied in the events of armies and heroes.
+// Evidence: the class is in the type information. The member names are ours.
+// The copy constructor stands at 0x004fad00. If VC6 generates it, the global
+// triggerable event at 0x00503230 loses the inline copy of the name.
 #ifndef EDITOR_DISCRETE_EVENT_H
 #define EDITOR_DISCRETE_EVENT_H
 

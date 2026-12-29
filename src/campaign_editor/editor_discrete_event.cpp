@@ -2,6 +2,7 @@
 
 #include "editor_discrete_event.h"
 
+#include "enum_operators.h"
 #include "streambuf_operators.h"
 
 // How much of each material an event may take or give: up to 9,999,999 gold and
@@ -12,7 +13,7 @@
 // each material stands on top of that for the next one. All names in here are ours.
 namespace
 {
-	class t_material_range_table : public t_material_ranges<0, true>
+	class t_material_range_table : public t_material_ranges<k_gold, true>
 	{
 	};
 
@@ -38,13 +39,13 @@ t_editor_discrete_event::t_editor_discrete_event(std::streambuf& stream, int ver
 	try
 	{
 		stream >> m_message;
-		for (int i = 0; i < k_material_count; i++)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
 			int quantity = get<int>(stream);
 
-			if (!is_valid_quantity(t_material(i), quantity))
+			if (!is_valid_quantity(material, quantity))
 				throw t_read_failure();
-			m_materials[i] = quantity;
+			m_materials[material] = quantity;
 		}
 	}
 	catch (t_streambuf_read_failure const&)
@@ -105,9 +106,9 @@ bool t_editor_discrete_event::write(std::streambuf& stream) const
 	try
 	{
 		stream << m_message;
-		for (int i = 0; i < k_material_count; i++)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			int quantity = m_materials[i];
+			int quantity = m_materials[material];
 
 			put(stream, quantity);
 		}

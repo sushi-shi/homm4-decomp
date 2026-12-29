@@ -63,8 +63,9 @@ namespace
 
 	// The players for whom the event happens.
 	template <class t_base>
-	class t_player_filtered_event_properties_general_page : public t_base,
-															 public t_player_filtered_event_properties_general_page_base
+	class t_player_filtered_event_properties_general_page
+		: public t_base,
+		  public t_player_filtered_event_properties_general_page_base
 	{
 	public:
 		template <class t_event>
@@ -121,7 +122,7 @@ namespace
 			if (player < k_max_players)
 			{
 				toggle_player(player);
-				return true;
+				return TRUE;
 			}
 
 			int player_type = find_player_type_button(LOWORD(wParam));
@@ -129,7 +130,7 @@ namespace
 			if (player_type < k_event_player_type_count)
 			{
 				toggle_player_type(player_type);
-				return true;
+				return TRUE;
 			}
 		}
 		return t_base::OnCommand(wParam, lParam);

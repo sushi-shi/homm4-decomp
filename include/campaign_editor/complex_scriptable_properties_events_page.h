@@ -17,6 +17,7 @@
 #include "dialog_template_data.h"
 #include "edit_ownable_event.h"
 #include "editor_ownable_event.h"
+#include "enum_operators.h"
 #include "mfc_control_item_insert_failure.h"
 #include "named_event_list_dialog.h"
 #include "owned_ptr.h"
@@ -198,8 +199,8 @@ void t_complex_scriptable_properties_events_page<t_object>::write_built_in_event
 template <class t_object>
 void t_complex_scriptable_properties_events_page<t_object>::init_category_box()
 {
-	for (int i = 0; i < k_event_category_count; i++)
-		insert_item(m_category_box, get_event_category_name(static_cast<t_event_category>(i)), i);
+	for (t_event_category category = k_event_category_built_in; category < k_event_category_count; enum_incr(category))
+		insert_item(m_category_box, get_event_category_name(category), category);
 	select_category(k_event_category_built_in);
 }
 
@@ -249,8 +250,8 @@ template <class t_object>
 void t_complex_scriptable_properties_events_page<t_object>::OnOK()
 {
 	CPropertyPage::OnOK();
-	for (int i = 0; i < k_event_category_count; i++)
-		m_event_lists[i]->UpdateData();
+	for (t_event_category category = k_event_category_built_in; category < k_event_category_count; enum_incr(category))
+		m_event_lists[category]->UpdateData();
 	if (have_built_in_events_changed())
 	{
 		m_changed = true;

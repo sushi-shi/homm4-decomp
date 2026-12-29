@@ -3,6 +3,7 @@
 #include "discrete_event_properties_effects_page.h"
 
 #include "convert_newlines.h"
+#include "enum_operators.h"
 #include "mfc_control_item_insert_failure.h"
 #include "resource.h"
 
@@ -27,16 +28,16 @@ namespace
 	};
 
 	// The material whose amount stands in a control. k_material_count: none.
-	int find_amount_edit(int id)
+	t_material find_amount_edit(int id)
 	{
-		int i;
+		t_material material;
 
-		for (i = 0; i < k_material_count; i++)
+		for (material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			if (k_control_ids[i].amount_edit == id)
+			if (k_control_ids[material].amount_edit == id)
 				break;
 		}
-		return i;
+		return material;
 	}
 }
 
@@ -52,13 +53,11 @@ t_discrete_event_properties_effects_page::t_discrete_event_properties_effects_pa
 VA(0x004da9e0, 0x71)
 void t_discrete_event_properties_effects_page::DoDataExchange(CDataExchange* pDX)
 {
-	int i;
-
 	DDX_Control(pDX, IDC_EVENT_MESSAGE, m_message_edit);
-	for (i = 0; i < k_material_count; i++)
+	for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 	{
-		t_material_controls&          controls = m_controls[i];
-		t_material_control_ids const& ids = k_control_ids[i];
+		t_material_controls&          controls = m_controls[material];
+		t_material_control_ids const& ids = k_control_ids[material];
 
 		DDX_Control(pDX, ids.amount_edit, controls.amount_edit);
 		DDX_Control(pDX, ids.amount_spin, controls.amount_spin);
@@ -72,12 +71,12 @@ BOOL t_discrete_event_properties_effects_page::OnCommand(WPARAM wParam, LPARAM l
 {
 	if (lParam != 0 && HIWORD(wParam) == EN_KILLFOCUS)
 	{
-		int i = find_amount_edit(LOWORD(wParam));
+		t_material material = find_amount_edit(LOWORD(wParam));
 
-		if (i < k_material_count)
+		if (material < k_material_count)
 		{
-			limit_window_int(m_controls[i].amount_edit, 0, get_material_range(t_material(i)).maximum);
-			return true;
+			limit_window_int(m_controls[material].amount_edit, 0, get_material_range(material).maximum);
+			return TRUE;
 		}
 	}
 	return CPropertyPage::OnCommand(wParam, lParam);
@@ -89,14 +88,14 @@ BOOL t_discrete_event_properties_effects_page::OnInitDialog()
 	m_changed = false;
 
 	BOOL result = CPropertyPage::OnInitDialog();
-	int  i;
 
 	set_window_text(m_message_edit, add_carriage_returns(m_event.get_message()));
-	for (i = 0; i < k_material_count; i++)
+	for (int index = 0; index < k_material_count; index++)
 	{
-		t_material_controls& controls = m_controls[i];
-		int                  maximum = get_material_range(t_material(i)).maximum;
-		int                  amount = m_event.get_materials()[i];
+		t_material_controls& controls = m_controls[index];
+		t_material           material = t_material(index);
+		int                  maximum = get_material_range(material).maximum;
+		int                  amount = m_event.get_materials()[material];
 		bool                 is_taken = amount < 0;
 		int                  digit_count;
 		int                  rest;
@@ -109,7 +108,7 @@ BOOL t_discrete_event_properties_effects_page::OnInitDialog()
 		controls.amount_edit.LimitText(digit_count);
 		set_window_int(controls.amount_edit, amount);
 		controls.amount_spin.SetRange(0, __min(maximum, UD_MAXVAL));
-		(is_taken ? controls.take_button : controls.give_button).SetCheck(true);
+		(is_taken ? controls.take_button : controls.give_button).SetCheck(BST_CHECKED);
 	}
 	return result;
 }
@@ -120,7 +119,6 @@ void t_discrete_event_properties_effects_page::OnOK()
 	CPropertyPage::OnOK();
 
 	std::string message;
-	int         i;
 
 	remove_carriage_returns(get_window_text(m_message_edit)).swap(message);
 	if (message != m_event.get_message())
@@ -128,18 +126,18 @@ void t_discrete_event_properties_effects_page::OnOK()
 		m_changed = true;
 		m_event.set_message(message);
 	}
-	for (i = 0; i < k_material_count; i++)
+	for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 	{
-		t_material_controls& controls = m_controls[i];
-		int                  amount = get_window_int(controls.amount_edit, 0, get_material_range(t_material(i)).maximum);
+		t_material_controls& controls = m_controls[material];
+		int                  amount = get_window_int(controls.amount_edit, 0, get_material_range(material).maximum);
 
-		if (controls.take_button.GetCheck())
+		if (controls.take_button.GetCheck() != BST_UNCHECKED)
 			amount = -amount;
 
-		if (amount != m_event.get_materials()[i])
+		if (amount != m_event.get_materials()[material])
 		{
 			m_changed = true;
-			m_event.get_materials()[i] = amount;
+			m_event.get_materials()[material] = amount;
 		}
 	}
 }

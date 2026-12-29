@@ -50,8 +50,8 @@ def publish(branch: str) -> None:
     if last and git("rev-parse", f"{last}^{{tree}}") == tree:
         print(f"[clean] {branch} has this tree already")
         return
-    text = (f"{TITLE}\n\nThe C++ of heroes4.exe as ordinary source, with a build of its own. Do not edit this branch by hand: send\n"
-            f"corrections to {SOURCE}.\n\n{MARK}\n\nSource-Branch: {SOURCE}\nSource-Commit: {commit}\n{AUTHOR}")
+    text = (f"{TITLE}\n\nThe C++ of heroes4.exe and campaign_editor.exe as ordinary source, with a build of its own. Do not edit\n"
+            f"this branch by hand: send corrections to {SOURCE}.\n\n{MARK}\n\nSource-Branch: {SOURCE}\nSource-Commit: {commit}\n{AUTHOR}")
     new = git("commit-tree", tree, *(["-p", last] if last else []), "-m", text)
     git("update-ref", f"refs/heads/{branch}", new, last or "0" * 40)
     print(f"[clean] {branch} is now {new[:8]}, made from {commit[:8]}. It is local: `git push origin {branch}` publishes it")

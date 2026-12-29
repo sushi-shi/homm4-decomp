@@ -4,6 +4,7 @@
     map-scripts/           --------- as it is ----------->     build/clean/map-scripts
     project/               --------- as they are ---------->   build/clean/{README.md, flake.nix, CMakeLists.txt, cmake/, tools/, docs/}
     the tables of the build  --build_files-->                  build/clean/{src/CMakeLists.txt, src/game/heroes4.dsp, cmake/*.tsv, ...}
+    those of the campaign editor  --editor-->                  build/clean/{src/campaign_editor/CMakeLists.txt, cmake/campaign_editor/*}
     docs/                  --------- guide -------------->     build/clean/docs/
 
 A file loses its claims (`VA`, `DATA_AT`), the include of va.h and the comments about the work (homm4.clean.comments). No other line of code
@@ -15,11 +16,12 @@ import os
 import re
 import subprocess
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
 
-from homm4.clean import build_files, comments, exact_lines, guide
+from homm4.clean import build_files, comments, editor, exact_lines, guide
 from homm4.cleanliness import levers
 from homm4.core import tsv
 from homm4.core.project import ROOT
@@ -30,10 +32,10 @@ PROJECT = Path(__file__).parent / "project"
 #: The folders that go over, and what in them does not.
 FOLDERS = ("src", "include", "vendor", "map-scripts")
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md", "vendor/smartheap-6.01/README.md"}
-#: The campaign editor and its libraries. They go over when the editor is a whole program: a reader could not build a part of it.
-UNFINISHED = ("src/campaign_editor/", "include/campaign_editor/", "vendor/objective-toolkit/")
+#: What only the campaign editor is made of.
+EDITOR = (f"src/{editor.NAME}/", f"include/{editor.NAME}/", "vendor/objective-toolkit/", "vendor/htmlhelp/")
 #: What of vendor/ is our source and has claims and comments about the work. All else there is a maker's file.
-RECONSTRUCTED = ("vendor/smartheap-6.01/", "vendor/miles-6.1c/cleanup.c")
+RECONSTRUCTED = ("vendor/smartheap-6.01/", "vendor/miles-6.1c/cleanup.c", "vendor/objective-toolkit/", "vendor/htmlhelp/")
 CODE = (".cpp", ".c", ".h", ".rc")
 #: A link into another branch. The branch as a whole may be linked.
 OTHER_BRANCH = re.compile(r"/homm4-decomp/(?:tree|blob|raw)/[^/]+/.")
@@ -130,13 +132,20 @@ def anchor(title: str) -> str:
     return re.sub(r"[^\w\- ]", "", re.sub(r"\]\([^)]*\)", "", title).lower()).replace(" ", "-")
 
 
+EDITOR_STATE = ROOT / "config/exact/editor/link_state.tsv"
 #: What the pages say as long as it is so -> whether it still is.
 CLAIMS = {
-    "Every function compiles": lambda: all(page.exact(row.cur) for row in ledger.read().values()),
+    "Every function of the game compiles": lambda: all(page.exact(row.cur) for row in ledger.read().values()),
     "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
-    "wrote it, byte for byte": lambda: (state := link_state.read(link_state.EXACT)) is not None
-    and state.parts[-1].same == state.parts[-1].bytes,
+    "wrote it, byte for byte": lambda: identical(link_state.EXACT),
+    "exact build does not give the original file yet": lambda: not identical(EDITOR_STATE),
+    "**The comparison fails at present**": lambda: not identical(EDITOR_STATE),
 }
+
+
+def identical(path: Path) -> bool:
+    """Whether the last exact link that somebody banked gave the original."""
+    return (state := link_state.read(path)) is not None and state.parts[-1].same == state.parts[-1].bytes
 
 
 def outdated(tree: dict[str, bytes]) -> list[str]:
@@ -160,25 +169,36 @@ def sync(tree: dict[str, bytes]) -> None:
         tsv.write_if_changed(OUT / name, data)
 
 
+def files(count: Count) -> Iterator[tuple[str, bytes, list[tuple[str, int, str]]]]:
+    """(name, contents, the lines that the exact build puts back) of each file that goes over."""
+    for name in tracked(*FOLDERS):
+        if name in LEFT_OUT:
+            continue
+        data, moved = (ROOT / name).read_bytes(), []
+        if (not name.startswith("vendor/") or name.startswith(RECONSTRUCTED)) and name.endswith(CODE):
+            ours, text = data.decode("latin-1"), code(name, data.decode("latin-1"), count)
+            moved = [(name, *row) for row in exact_lines.rows(name, ours, text)]
+            data = text.encode("latin-1")
+        yield name, data, moved
+
+
 def generate(lines: bool = True) -> Count:
     """`lines`: with the empty lines of the exact build, in the files that need them. Without them the tree is one to measure with."""
     count, wrong, tree, moved = Count(), [], {}, []
-    for file in tracked(*FOLDERS):
-        if file in LEFT_OUT or file.startswith(UNFINISHED):
-            continue
-        name, data = file, (ROOT / file).read_bytes()
-        if (not name.startswith("vendor/") or name.startswith(RECONSTRUCTED)) and name.endswith(CODE):
-            ours, text = data.decode("latin-1"), code(name, data.decode("latin-1"), count)
-            wrong += check(name, text)
-            moved += [(name, *row) for row in exact_lines.rows(name, ours, text)]
-            data = text.encode("latin-1")
+    for name, data, rows in files(count):
         tree[name] = data
+        moved += rows
+        if (not name.startswith("vendor/") or name.startswith(RECONSTRUCTED)) and name.endswith(CODE):
+            wrong += check(name, data.decode("latin-1"))
     tree["LICENSE"] = (ROOT / "LICENSE").read_bytes()
     for path in sorted(PROJECT.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
             tree[{"gitignore": ".gitignore"}.get(path.name, str(path.relative_to(PROJECT)))] = build_files.filled(path.read_text()).encode()
-    count.moved, wanted = {row[0] for row in moved}, exact_lines.needed() if lines else set()
-    tree |= build_files.files([row for row in moved if wanted is None or row[0] in wanted])
+    count.moved = {row[0] for row in moved if not row[0].startswith(EDITOR)}
+    needed, for_editor = (exact_lines.needed(table) if lines else set() for table in (exact_lines.GAME, exact_lines.EDITOR))
+    tree |= build_files.files([row for row in moved if row[0] in (count.moved if needed is None else needed)])
+    tree |= editor.files()
+    tree[f"{editor.TABLES}/exact-lines.tsv"] = build_files.lines([row for row in moved if for_editor is None or row[0] in for_editor])
     for name, text in guide.pages().items():
         wrong += check(name, text)
         tree[name] = text.encode()

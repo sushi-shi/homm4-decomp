@@ -10,6 +10,8 @@
 
 // The header of a .gz file, as in gzio.c of zlib.
 static i32 const gz_magic[2] = { 0x1f, 0x8b };
+// Keep Complete's gzip file-system tag in maps and saves on every host.
+static u8 const k_complete_file_system = 0x0b;
 
 enum
 {
@@ -83,7 +85,7 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 		header[0] = gz_magic[0];
 		header[1] = gz_magic[1];
 		header[2] = Z_DEFLATED;
-		header[9] = OS_CODE;
+		header[9] = k_complete_file_system;
 		if (m_stream.sputn(header, sizeof(header)) < sizeof(header))
 			throw t_constructor_failure<t_deflate_filter>();
 	}

@@ -7,6 +7,7 @@
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 
 #include "bad_type_dialog.h"
@@ -37,6 +38,14 @@ namespace
 		first.set_map_description("Testing the campaign editor.");
 		std::stringbuf stream;
 		editor::write_campaign(stream, campaign, "A new campaign");
+		// In a stand-alone scenario the gzip member follows the signature, version and campaign flag.
+		if (dynamic_cast<t_editor_single_scenario_campaign*>(&campaign))
+		{
+			std::string_view const gzip_header("\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x0b", 10);
+
+			if (stream.view().substr(15, gzip_header.size()) != gzip_header)
+				throw std::runtime_error("The scenario's gzip header differs from Complete.");
+		}
 		auto copy = editor::read_campaign(stream, "A new campaign");
 
 		if (campaign.get_map_count() != copy->get_map_count())

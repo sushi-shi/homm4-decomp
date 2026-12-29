@@ -17,7 +17,7 @@ struct t_network_application_data
 	int  map_difficulty;
 	bool is_started;   // nobody can join any more
 	bool has_password;
-	int  expansion;    // the addition to the game that the map needs
+	int  expansion;    // the t_expansion_version that the map needs
 	char text[1];      // the name of the map and its description, each with a zero at its end
 };
 

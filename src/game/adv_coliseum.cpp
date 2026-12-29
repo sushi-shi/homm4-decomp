@@ -36,7 +36,7 @@ VA(0x0043a660, 0x1ca)
 t_adv_coliseum::t_adv_coliseum(std::string const& model_name)
 	: t_single_use_object(model_name)
 {
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
 		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();

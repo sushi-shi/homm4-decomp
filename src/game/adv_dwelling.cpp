@@ -150,7 +150,7 @@ namespace
 	{
 		int expansion = get_traits(type).expansion;
 
-		return expansion == 1 ? 2 : expansion;
+		return expansion == k_gathering_storm ? k_winds_of_war : expansion;
 	}
 
 	// Any creature of the level that has a dwelling.
@@ -227,8 +227,8 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 	: t_owned_scriptable_adv_object(model_name)
 {
 	set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
-	if (get_installed_expansion() < 2
-	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > 0)
+	if (get_installed_expansion() < k_winds_of_war
+	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > k_original_game)
 	{
 		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();

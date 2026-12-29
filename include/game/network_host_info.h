@@ -20,7 +20,7 @@ struct t_network_host_info
 	unsigned long     ping; // milliseconds for one way
 	int               player_count;
 	std::string       name;
-	int               expansion; // the addition to the game that the map needs
+	int               expansion; // the t_expansion_version that the map needs
 }; // SIZE(t_network_host_info, 0x60)
 
 #endif

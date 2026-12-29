@@ -65,7 +65,7 @@ struct t_creature_traits
 	std::vector<t_creature_ability> ability_list; // the same abilities, for the dialogs
 	std::bitset<k_ability_count>    abilities;
 	bool                            enabled; // false if it belongs to an addition that is not installed
-	int                             expansion; // 0 for the game itself, 1 and 2 for its additions
+	int                             expansion; // a t_expansion_version
 }; // SIZE(t_creature_traits, 0xe0)
 
 std::string                  get_army_size_name(int count, t_article_type article); // "a few", "several" and so on

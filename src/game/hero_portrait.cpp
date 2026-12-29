@@ -453,7 +453,7 @@ void initialize_available_portraits()
 		return;
 	g_available_portraits_are_known = true;
 	g_available_portraits.set();
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
 		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_portraits); i++)
 		{
@@ -467,7 +467,7 @@ void initialize_available_portraits()
 			}
 		}
 	}
-	if (get_installed_expansion() < 2)
+	if (get_installed_expansion() < k_winds_of_war)
 	{
 		for (i = 0; i < ELEMENTS_OF(k_winds_of_war_portraits); i++)
 		{

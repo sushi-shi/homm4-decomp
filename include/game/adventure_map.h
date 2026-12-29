@@ -240,7 +240,7 @@ public:
 	{
 		return m_expansion;
 	}
-	int                     get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
+	int                     get_expansion_version() const; // the t_expansion_version that the map needs
 	int                     get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool                    get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -865,7 +865,7 @@ private:
 	std::list<t_counted_ptr<t_adventure_event_base> > m_events;
 	t_saved_game_header                               m_event_header;
 	unsigned int                                      m_event_tick;
-	int                                               m_expansion; // that the map needs: 0 for none, else 1 or 2
+	int                                               m_expansion; // the t_expansion_version that the map needs
 	t_campaign_file_ref                               m_campaign;
 	int                                               m_first_free_node; // of the objects
 	int                                               m_first_object_id;

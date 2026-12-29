@@ -33,18 +33,18 @@ namespace
 
 	struct t_artifact_properties
 	{
-		t_artifact_file  file;
-		std::string      name;
-		std::string      name_with_article;
-		t_artifact_slot  slot;
-		int              cost;
-		t_artifact_level level;
-		std::string      help_text;
-		std::string      pickup_text;
-		std::string      history_text; // Dead in retail (never read): only get_history_text() asks for it
-		bool             allowed_by_default;
-		bool             is_cut;
-		int              expansion; // 0: the first game, 1: The Gathering Storm
+		t_artifact_file     file;
+		std::string         name;
+		std::string         name_with_article;
+		t_artifact_slot     slot;
+		int                 cost;
+		t_artifact_level    level;
+		std::string         help_text;
+		std::string         pickup_text;
+		std::string         history_text; // Dead in retail (never read): only get_history_text() asks for it
+		bool                allowed_by_default;
+		bool                is_cut;
+		t_expansion_version expansion; // that brought it
 	}; // SIZE(t_artifact_properties, 0x68)
 
 	DATA_AT(0x00a58038)
@@ -160,7 +160,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			properties.cost = 0;
 			properties.slot = k_artifact_slot_none;
 			properties.is_cut = false;
-			properties.expansion = 0;
+			properties.expansion = k_original_game;
 		}
 
 		unsigned int i;
@@ -169,8 +169,8 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			s_properties[k_cut_artifacts[i]].is_cut = true;
 		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_artifacts); i++)
 		{
-			s_properties[k_gathering_storm_artifacts[i]].expansion = 1;
-			if (get_installed_expansion() == 0)
+			s_properties[k_gathering_storm_artifacts[i]].expansion = k_gathering_storm;
+			if (get_installed_expansion() == k_original_game)
 				s_properties[k_gathering_storm_artifacts[i]].is_cut = true;
 		}
 

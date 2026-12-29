@@ -402,7 +402,7 @@ void t_network_join::join_clicked(t_button* button)
 
 	if (server.expansion > get_installed_expansion())
 	{
-		if (server.expansion == 1)
+		if (server.expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);

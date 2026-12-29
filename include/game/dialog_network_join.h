@@ -41,7 +41,7 @@ struct t_server_info
 	std::string       server_name;
 	std::string       map_name;
 	GUID              session_id;
-	int               expansion; // the addition to the game that the map needs
+	int               expansion; // the t_expansion_version that the map needs
 }; // SIZE(t_server_info, 0x60)
 
 class t_network_join : public t_window, public t_network_message_processor

@@ -1086,7 +1086,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
+		if (expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);
@@ -1112,7 +1112,7 @@ void t_new_map_dialog::begin(t_button* button)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
+		if (expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);

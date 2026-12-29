@@ -846,6 +846,8 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
+// Evidence: the loop has a variable of its own for the menu. With a single t_expansion_version for
+// both the compiler makes another dig() behind this function.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {

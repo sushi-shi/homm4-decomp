@@ -327,7 +327,7 @@ VA(0x00437230, 0x1d4)
 t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 	: t_adv_blacksmith_base(model_name)
 {
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
 		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
@@ -442,7 +442,7 @@ VA(0x00437b80, 0x244)
 t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_name)
 	: t_stationary_adventure_object(model_name), m_alignment(k_town_life), m_linkage_data(true)
 {
-	if (get_installed_expansion() < 2)
+	if (get_installed_expansion() < k_winds_of_war)
 	{
 		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();

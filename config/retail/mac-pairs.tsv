@@ -8406,7 +8406,7 @@ mac	rva	name	how
 0x63fe10	0x4c92e0	?on_idle@t_turn_duration_timer@@UAEXXZ	table
 0x63ff10	0x4c9230	??1t_turn_duration_timer@@UAE@XZ	unit
 0x640030	0x4c8f00	??0t_turn_duration_timer@@QAE@PAVt_adventure_frame@@@Z	unit
-0x640450	-	?get_installed_expansion@@YAHXZ	calls
+0x640450	-	?get_installed_expansion@@YA?AW4t_expansion_version@@XZ	calls
 0x6404c0	0x203930	??Rt_combat_random_number_generator@@QAENNHHH@Z	unit
 0x640570	0x203690	??Rt_combat_random_number_generator@@QAEHHHH@Z	calls
 0x6406f0	0x2035c0	??0t_combat_random_number_generator@@QAE@JPBVt_battlefield@@@Z	calls

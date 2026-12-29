@@ -860,16 +860,14 @@ void t_main_menu::new_game_clicked(t_button* button)
 
 	button = m_new_game_button;
 	menu->add_item(k_text_scenario, bound_handler(*this, &t_main_menu::start_scenario));
-	if (get_installed_expansion() == 0)
+	if (get_installed_expansion() == k_original_game)
 		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game));
 	else
 	{
-		for (int i = get_installed_expansion(); i >= 0; i--)
+		for (t_expansion_version version = get_installed_expansion(); version >= k_original_game; enum_decr(version))
 		{
-			t_expansion_version version = static_cast<t_expansion_version>(i);
-
 			if (are_campaigns_available(version))
-				menu->add_item(k_text_new_campaigns[i],
+				menu->add_item(k_text_new_campaigns[version],
 				               add_argument(bound_handler(*this, &t_main_menu::start_campaign), version));
 		}
 	}
@@ -1737,7 +1735,7 @@ void t_main_menu::options_clicked(t_button* button)
 	menu->add_item(k_text_replay_intro,
 	               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_original_game));
 
-	int expansion = get_installed_expansion();
+	t_expansion_version expansion = get_installed_expansion();
 
 	if (expansion >= k_gathering_storm && cinematic_exists(k_intro_names[k_gathering_storm]))
 		menu->add_item(k_text_replay_storm_intro,

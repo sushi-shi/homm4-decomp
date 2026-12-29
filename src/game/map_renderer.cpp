@@ -1149,7 +1149,7 @@ namespace
 	                                   t_tile_passability_info& info)
 	{
 		DATA_AT(0x00abe618)
-		static int const installed_expansion = get_installed_expansion();
+		static t_expansion_version const installed_expansion = get_installed_expansion();
 
 		info.is_impassable = false;
 		info.top_left_edge_trigger = false;
@@ -1159,7 +1159,7 @@ namespace
 
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 
-		info.is_water = installed_expansion >= 2 && !tile.is_land();
+		info.is_water = installed_expansion >= k_winds_of_war && !tile.is_land();
 		if (tile.get_terrain() == k_terrain_lava)
 			info.is_impassable = true;
 

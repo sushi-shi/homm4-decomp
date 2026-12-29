@@ -21,7 +21,7 @@ public:
 	std::string               name;
 	std::string               description;
 	int                       version;            // from 20 to 29
-	int                       expansion;          // from 28: the addition to the game that the map needs
+	int                       expansion;          // from 28: the t_expansion_version that the map needs
 	int                       size;               // rows, and columns
 	int                       level_count;
 	long                      terrain_random_seed;

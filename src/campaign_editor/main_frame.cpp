@@ -556,9 +556,9 @@ t_shared_ptr<CWnd> t_main_frame::get_tool_options(t_map_window_mode mode) const
 namespace
 {
 
-// Evidence: With a short-lived TEXTMETRIC, VC6 loads tmAveCharWidth into EDI
-// at 0x005cd896, just after GetTextExtent. The helper is chosen, not proven. A local
-// block in set_pane_sizes gives the same code.
+// Evidence: with a short-lived TEXTMETRIC, VC6 loads tmAveCharWidth into EDI just
+// after GetTextExtent at 0x005cd896. We use a helper for the measurement.
+// A local block in set_pane_sizes gives the same code.
 inline int get_average_char_width(CDC& dc)
 {
 	TEXTMETRIC metrics;

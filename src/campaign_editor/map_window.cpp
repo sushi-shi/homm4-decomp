@@ -400,6 +400,9 @@ namespace
 
 	typedef std::map<t_map_key, t_shared_ptr<map_window_details::t_internal_map_data>, t_info_less> t_internal_map_list;
 
+	// Evidence: the list guard at 0x85a789 immediately follows the guard of get_brush_size.
+	// With inline linkage both guards have common storage. VC6 then loads the list head
+	// before the result of find in the window constructor at 0x5e5e8a.
 	inline t_internal_map_list& get_internal_map_list()
 	{
 		static t_internal_map_list list;
@@ -1049,7 +1052,7 @@ namespace
 	}
 
 	// Evidence: get_flat_points keeps the first height in EDI and the row in EBP.
-	// The coordinate references are chosen, not proven. Copies exchange those registers.
+	// We use coordinate references here. Copies exchange those registers.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
 		int const&           row = pos.row;
@@ -2898,10 +2901,9 @@ void t_map_window_static_state_viewer::on_terrain_type_changed(t_terrain_type ol
 {
 }
 
-// Chosen, not proven: add also compiles identically with a reference.
-//
 // Evidence: both calls in t_main_frame adjust this for the viewer base and preserve NULL.
 // Taking the address of a reference in remove reverses the loads at 0x005eb767.
+// We use a pointer for add as well. A reference gives identical code there.
 VA(0x005eb680, 0x91)
 void t_map_window::add_static_state_viewer(t_map_window_static_state_viewer* viewer)
 {

@@ -10,7 +10,7 @@ BEGIN_MESSAGE_MAP(t_dock_bar, SECDockBar)
 END_MESSAGE_MAP()
 
 // Evidence: VC6 puts position.x first in both sums with s_edge_width (+0x880 and +0xec6)
-// with the flags and border before position. Their grouping is chosen, not proven.
+// when the flags and border precede position. Several groupings fit.
 VA(0x004db080, 0x145c)
 CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 {

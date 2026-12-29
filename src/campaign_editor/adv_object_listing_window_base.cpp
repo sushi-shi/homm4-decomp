@@ -454,7 +454,7 @@ t_adv_object_listing_window_base::t_impl::~t_impl()
 {
 }
 
-// Evidence: the two loops share one exit that restores the bitmap. The label is chosen, not proven.
+// Evidence: we use a label for the shared exit that restores the bitmap after both loops.
 // A return inside the inner loop makes VC6 emit a second copy of the cleanup.
 VA(0x0041c0d0, 0x36d)
 void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)

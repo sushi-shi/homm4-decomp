@@ -10,8 +10,8 @@
 
 // An object that is larger than the thumbnail is drawn whole and then made smaller.
 //
-// Evidence: the two sizes as points give the CBitmap cleanup at 0x6ed45f. Computing both offsets
-// in the point constructor is chosen, not proven. A separate local for y also fits.
+// Evidence: the two sizes as points give the CBitmap cleanup at 0x6ed45f. We compute both
+// offsets in the point constructor. A separate local for y also fits.
 VA(0x00499f90, 0x535)
 std::auto_ptr<t_abstract_bitmap<unsigned short> > create_object_thumbnail(t_editor_adv_object const& object, bool is_selected,
                                                                           t_screen_point const& size)

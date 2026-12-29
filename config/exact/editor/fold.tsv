@@ -48,6 +48,7 @@ rva	unit	name
 0x32fa0	adv_object_palette_metagroup_window	??C?$t_owned_ptr@Vt_tab_ctrl@t_adv_object_palette_metagroup_window@@@@QBEPAVt_tab_ctrl@t_adv_object_palette_metagroup_window@@XZ
 0x35290	adv_object_palette_window	?deallocate@?$allocator@Ut_thumbnails@?%c:\work\campaign_editor\adv_object_palette_window.cpp@@@std@@QAEXPAXI@Z
 0x358e0	adv_object_palette_window	??1?$t_owned_ptr@Vt_impl@t_adv_object_palette_window@@@@QAE@XZ
+0x358f0	adv_object_palette_window	??1?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@UAE@XZ
 0x35cc0	adv_object_palette_window	?_Construct@std@@YIXPAU?$pair@QAVt_adv_object_palette@@V?$t_shared_ptr@Vt_view_info@?%c:\work\campaign_editor\adv_object_palette_window.cpp@@@@@1@ABU21@@Z
 0x35ef0	adv_object_palette_window	?_Ucopy@?$vector@PAVt_impl@t_adv_object_palette_window@@V?$allocator@PAVt_impl@t_adv_object_palette_window@@@std@@@std@@IAEPAPAVt_impl@t_adv_object_palette_window@@PBQAV34@0PAPAV34@@Z
 0x35f20	adv_object_palette_window	?_Ufill@?$vector@PAVt_impl@t_adv_object_palette_window@@V?$allocator@PAVt_impl@t_adv_object_palette_window@@@std@@@std@@IAEXPAPAVt_impl@t_adv_object_palette_window@@IABQAV34@@Z
@@ -94,6 +95,7 @@ rva	unit	name
 0x9ad10	create_script_action	??_Gt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z
 0x9b580	create_script_action	?get_false_subaction@t_branch_action_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@IBEABVt_editor_script_action@@XZ
 0x9b590	create_script_action	?get_true_subaction@t_branch_action_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@IBEABVt_editor_script_action@@XZ
+0x9fc90	create_script_action	??_Gt_editor_script_delete_adv_objects@@UAEPAXI@Z
 0xa1a50	create_script_action	??_Gt_script_action_pane@@UAEPAXI@Z
 0xa2870	create_script_action	?insert@?$vector@V?$t_shared_ptr@Vt_editor_script_action@@@@V?$allocator@V?$t_shared_ptr@Vt_editor_script_action@@@@@std@@@std@@QAEXPAV?$t_shared_ptr@Vt_editor_script_action@@@@IABV3@@Z
 0xa3ae0	create_script_action	?accept@?$t_editor_script_boolean_expression_subtype_base@$04@@UBEXAAVt_editor_script_boolean_expression_visitor@@@Z

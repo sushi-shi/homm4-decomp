@@ -1870,7 +1870,7 @@ bool t_main_menu::net_async_connected(long result)
 	if (m_message_dialog)
 	{
 		get_network_manager()->suspend_messages(true);
-		if (result == 0)
+		if (result == DPN_OK)
 			m_message_dialog->close_click_result(NULL, k_result_connected);
 		else
 			m_message_dialog->close_click_result(

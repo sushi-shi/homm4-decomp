@@ -1078,7 +1078,7 @@ static ATOM register_window_class(HINSTANCE instance, char const* name, int icon
 {
 	WNDCLASSEX window_class;
 	HCURSOR    cursor = static_cast<HCURSOR>(
-        LoadImage(instance, MAKEINTRESOURCE(132), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
+        LoadImage(instance, MAKEINTRESOURCE(k_game_cursor), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
 
 	if (cursor == NULL)
 	{

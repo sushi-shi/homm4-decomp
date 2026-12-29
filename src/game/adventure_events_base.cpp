@@ -187,7 +187,7 @@ bool t_adventure_event_base::read(std::streambuf& stream, int version)
 {
 	m_object_id = read_adventure_global_id(stream);
 	m_player_number = get<int>(stream);
-	if (version >= 27)
+	if (version >= k_saved_game_version_with_event_ticks)
 		m_event_tick = get<unsigned int>(stream);
 	return true;
 }

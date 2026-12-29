@@ -2,6 +2,7 @@
 
 #include "script_material_quantity.h"
 
+#include "abstract_script_action.h"
 #include "creature_array.h"
 #include "player.h"
 #include "script_context.h"
@@ -22,8 +23,7 @@ bool t_script_material_quantity::read(std::streambuf& stream, int version)
 {
 	if (!t_script_targeted_numeric_expression<t_script_player_target>::read(stream, version))
 		return false;
-	// Older files have only gold.
-	if (version < 3)
+	if (version < k_script_version_with_material)
 		m_material = k_gold;
 	else
 		m_material = get<t_material>(stream);

@@ -89,10 +89,6 @@ using namespace mini_map_renderer_details;
 
 namespace
 {
-	// No team has this number, and nothing is drawn for it. The frame of the game sets it while the
-	// screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
-
 	class t_map_data_map : public t_counted_object,
 	                       public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
 	{

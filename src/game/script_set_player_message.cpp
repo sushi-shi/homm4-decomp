@@ -12,13 +12,12 @@ bool t_script_set_player_message::read_from_map(std::streambuf& stream, int vers
 	return t_script_player_action::read_from_map(stream, version) && read_string16(stream, m_text);
 }
 
-// The files before version 6 have no text.
 VA(0x00834820, 0x69)
 bool t_script_set_player_message::read(std::streambuf& stream, int version)
 {
 	if (!t_script_player_action::read(stream, version))
 		return false;
-	if (version >= 6 && !read_string16(stream, m_text))
+	if (version >= k_script_version_with_message_text && !read_string16(stream, m_text))
 		return false;
 	return true;
 }

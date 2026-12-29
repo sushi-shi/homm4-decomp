@@ -55,7 +55,7 @@ t_respawn_point::t_respawn_point(std::streambuf& stream, unsigned short version)
 namespace
 {
 	DATA_AT(0x00ac1a40)
-	double const k_daily_growth = pow(1.1, 1.0 / 7);
+	double const k_daily_growth = pow(1.1, 1.0 / k_days_in_week);
 	DATA_AT(0x00ac1a38)
 	double const k_growth_rate = k_daily_growth - 1.0; // Dead in retail (never used)
 }

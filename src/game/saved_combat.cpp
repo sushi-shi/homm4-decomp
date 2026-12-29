@@ -29,6 +29,10 @@
 
 #include "debug_message.h"
 
+static int const k_version_with_escape_data = 1;
+static int const k_version_with_seed = 2;
+static int const k_version = k_version_with_seed;
+
 VA(0x0080d400, 0x65)
 t_saved_combat::t_saved_combat()
 {
@@ -69,7 +73,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 {
 	int version = get<unsigned short>(stream);
 
-	if (version < 0 || version > 2)
+	if (version < 0 || version > k_version)
 		return false;
 
 	t_counted_ptr<t_combat_context> context;
@@ -100,7 +104,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	m_terrain_map = new t_battlefield_terrain_map;
 	if (!m_terrain_map->read(stream))
 		return false;
-	if (version < 1)
+	if (version < k_version_with_escape_data)
 	{
 		if (!m_is_remote)
 		{
@@ -111,7 +115,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	}
 	else if (!m_escape_data.read(stream))
 		return false;
-	if (version < 2)
+	if (version < k_version_with_seed)
 	{
 		if (!m_is_remote)
 			m_seed = random();
@@ -125,7 +129,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 VA(0x0080dea0, 0xf2)
 bool t_saved_combat::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 2);
+	put<unsigned short>(stream, k_version);
 	put<unsigned char>(stream, m_context->get_type());
 	if (!m_context->write(stream))
 		return false;

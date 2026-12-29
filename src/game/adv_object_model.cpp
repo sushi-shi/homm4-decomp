@@ -20,7 +20,12 @@ char const t_resource_traits<t_adv_object_model_24>::extension[] = "psd";
 
 namespace
 {
-	int const k_version = 6;
+	int const k_version_with_type = 2;
+	int const k_version_with_footprint_version = 3;
+	int const k_version_with_flatness = 4;
+	int const k_version_with_flag = 5;
+	int const k_version_with_blocked_edges = 6; // and with the heights of the vertices
+	int const k_version = k_version_with_blocked_edges;
 	int const k_footprint_version = 1;
 
 	enum t_adv_object_image_type
@@ -283,7 +288,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	try
 	{
 		frames_per_second = get<unsigned char>(stream);
-		if (version >= 3)
+		if (version >= k_version_with_footprint_version)
 		{
 			footprint_version = get<unsigned short>(stream);
 			if (footprint_version < 0 || footprint_version > k_footprint_version)
@@ -319,7 +324,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 			if (!read_bool_array(stream, unused))
 				return false;
 		}
-		if (version >= 6)
+		if (version >= k_version_with_blocked_edges)
 		{
 			if (!read_bool_array(stream, m_left_edges_blocked))
 				return false;
@@ -327,9 +332,9 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 				return false;
 			::read(stream, &m_vertex_heights[0], m_vertex_heights.size());
 		}
-		if (version >= 2)
+		if (version >= k_version_with_type)
 			::read(stream, type);
-		if (version >= 4)
+		if (version >= k_version_with_flatness)
 		{
 			flatness = static_cast<t_adv_object_flatness>(get<unsigned char>(stream));
 			if (flatness < 0 || flatness >= k_adv_object_flatness_count)
@@ -339,7 +344,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 			flatness = k_adv_object_flat_where_impassable;
 		else
 			flatness = k_adv_object_flat_nowhere;
-		if (version >= 5)
+		if (version >= k_version_with_flag)
 		{
 			has_flag = get<unsigned char>(stream) != 0;
 			if (has_flag)

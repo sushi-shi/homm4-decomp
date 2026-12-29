@@ -14,6 +14,7 @@
 #include "combat_actor_action.h"
 #include "counted_ptr.h"
 #include "direction.h"
+#include "hue_pixel.h"
 #include "owned_ptr.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -22,10 +23,6 @@ class t_actor_sequence;
 class t_bitmap_layer;
 class t_combat_actor_model;
 class t_counted_idle_processor;
-
-// With these the colors are those of the model. Less is grayer or darker.
-int const k_normal_saturation = 256;
-int const k_normal_brightness = 256;
 
 class t_combat_actor : public t_abstract_combat_object
 {

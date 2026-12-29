@@ -9,6 +9,13 @@
 #include "streambuf_operators.h"
 #include "string_vector.h"
 
+namespace
+{
+	// From here on the number is no version, but the first character and the height
+	// of a font that has none.
+	int const k_version_limit = 0x100;
+}
+
 DATA_AT(0x00988780)
 char const t_resource_traits<t_font>::prefix[] = "font";
 DATA_AT(0x00988788)
@@ -207,9 +214,7 @@ bool t_font::read(std::streambuf& stream)
 {
 	int version = get<unsigned short>(stream);
 
-	// The old fonts have no number of the version: they begin with the first
-	// character and the height.
-	if (version >= 0x100)
+	if (version >= k_version_limit)
 	{
 		m_first_character = version & 0xff;
 		m_height = version >> 8;

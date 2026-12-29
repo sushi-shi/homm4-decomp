@@ -385,7 +385,7 @@ static int const k_minimum_delay = 50; // between two calls of on_idle
 VA(0x00887000, 0x113)
 t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
                                                  std::string const& text, t_pixel_24 const& color, int time)
-	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(k_minimum_delay),
+	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, k_minimum_idle_delay), m_delay(k_minimum_delay),
 	  m_time(time)
 {
 	m_end_handler = NULL;

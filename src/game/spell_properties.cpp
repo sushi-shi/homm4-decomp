@@ -575,7 +575,7 @@ VA(0x00865520, 0x1a)
 int get_mage_guild_spell_count(int level, bool is_neighbor)
 {
 	DATA_AT(0x009951d0)
-	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
+	static int const k_counts[2][k_spell_level_count] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
 	return k_counts[is_neighbor][level - 1];

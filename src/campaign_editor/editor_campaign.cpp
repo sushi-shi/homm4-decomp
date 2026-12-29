@@ -6,16 +6,13 @@
 
 #include "campaign_editor_strings.h"
 #include "compressed_filter.h"
+#include "map_version.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
 
 namespace
 {
-	// Versions of the campaign header. Each map has its own compressed stream.
-	int const k_description_version = 1;
-	int const k_carryover_version = 2;
-	int const k_position_choice_version = 3;
-	int const k_campaign_version = k_position_choice_version;
+	int const k_campaign_version = k_campaign_version_with_position_choice;
 
 	// Goes to another place of the stream and, at its end, back to the place where the stream was.
 	class t_position_restorer : private t_uncopyable
@@ -189,9 +186,9 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 		if (!read_string16(stream, impl.m_name))
 			throw t_load_failure();
 		impl.m_is_name_set = true;
-		if (version >= k_description_version && !read_string16(stream, impl.m_description))
+		if (version >= k_campaign_version_with_description && !read_string16(stream, impl.m_description))
 			throw t_load_failure();
-		if (version < k_carryover_version)
+		if (version < k_campaign_version_with_carryover)
 		{
 			impl.m_has_carryin = false;
 			impl.m_has_carryout = false;
@@ -206,7 +203,7 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 			}
 			impl.m_has_carryout = get<bool>(stream);
 		}
-		if (version < k_position_choice_version)
+		if (version < k_campaign_version_with_position_choice)
 			impl.m_choice.clear();
 		else if (!impl.m_choice.read(stream))
 			throw t_load_failure();

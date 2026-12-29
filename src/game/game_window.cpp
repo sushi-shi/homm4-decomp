@@ -16,7 +16,6 @@
 
 #include <assert.h>
 
-int const k_drop_shadow_distance = 5;
 int const k_drop_shadow_opacity = 8;
 
 DATA_AT(0x00abad00)

@@ -169,10 +169,10 @@ static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int ra
 	extent.top_left.row -= reach;
 	extent.bottom_right.column += reach;
 	extent.bottom_right.row += reach;
-	extent.top_left.column >>= 4;
-	extent.top_left.row >>= 4;
-	extent.bottom_right.column = (extent.bottom_right.column + 15) >> 4;
-	extent.bottom_right.row = (extent.bottom_right.row + 15) >> 4;
+	extent.top_left.column >>= k_subcell_shift;
+	extent.top_left.row >>= k_subcell_shift;
+	extent.bottom_right.column = (extent.bottom_right.column + 15) >> k_subcell_shift;
+	extent.bottom_right.row = (extent.bottom_right.row + 15) >> k_subcell_shift;
 	return extent;
 }
 
@@ -228,7 +228,7 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 		{
 			t_map_point_2d position;
 
-			position = creature->get_footprint_center() >> 4;
+			position = creature->get_footprint_center() >> k_subcell_shift;
 
 			position = creature->get_impact_point(get_cell(m_caster->get_footprint_center()), position);
 			evaluate_target(position, targets);
@@ -375,7 +375,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	start = caster->get_missile_offset();
-	cell = start >> 4;
+	cell = start >> k_subcell_shift;
 
 	t_combat_creature* creature = m_battlefield.get_ranged_target(*caster, get_cell_center(position), result, false, NULL);
 
@@ -388,7 +388,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 		m_battlefield.preload_flinch(**iterator);
 	end.row = position.row;
 	end.column = position.column;
-	end <<= 4;
+	end <<= k_subcell_shift;
 	end += k_half_battlefield_cell;
 	end.height = m_battlefield.compute_terrain_height(end);
 
@@ -507,7 +507,7 @@ VA(0x00718170, 0x1aa)
 void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_impact_data data)
 {
 	t_combat_creature_list targets;
-	t_map_point_2d         cell = position >> 4;
+	t_map_point_2d         cell = position >> k_subcell_shift;
 
 	targets = get_targets(attacker, cell);
 
@@ -831,13 +831,13 @@ t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target,
 	t_map_point_3d sum(0, 0, 0);
 	t_map_point_3d result = target;
 	t_map_point_2d cell;
-	t_map_point_3d step = offset << 4;
+	t_map_point_3d step = offset << k_subcell_shift;
 	int            length = abs(offset.column);
 
 	if (length < abs(offset.row))
 		length = abs(offset.row);
 
-	int count = length >> 4;
+	int count = length >> k_subcell_shift;
 
 	for (int i = 0; i < count; i++)
 	{
@@ -847,7 +847,7 @@ t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target,
 
 		cell = point;
 
-		if (!m_battlefield.is_valid(cell >> 4))
+		if (!m_battlefield.is_valid(cell >> k_subcell_shift))
 			break;
 		result = point;
 	}

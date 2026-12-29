@@ -26,7 +26,8 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
-int const k_version = 3;
+int const k_version_with_ai_importance = 3;
+int const k_version = k_version_with_ai_importance;
 
 VA(0x0063f3c0, 0x1bd)
 t_creature_array::t_creature_array()
@@ -625,7 +626,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 		m_formation = k_formation_loose;
 	else
 		m_formation = t_formation_type(get<signed char>(stream));
-	if (version < 3)
+	if (version < k_version_with_ai_importance)
 		m_importance = k_ai_importance_normal;
 	else
 		m_importance = get<t_ai_importance>(stream);

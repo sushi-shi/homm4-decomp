@@ -7,6 +7,7 @@
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
 #include "format_string.h"
+#include "map_version.h"
 #include "replace_keywords.h"
 #include "spell_set.h"
 #include "streambuf_operators.h"
@@ -15,8 +16,8 @@
 
 namespace
 {
-	int const k_version = 2;
-	int const k_random_version = 3;
+	int const k_version = k_shrine_map_version_with_spell_set_version;
+	int const k_random_version = k_random_shrine_map_version_with_link;
 
 	t_editor_adv_object_type_registration<t_editor_shrine> const k_registration(k_adv_object_shrine);
 	t_editor_adv_object_type_registration<t_editor_random_shrine> const k_random_registration(k_adv_object_random_shrine);

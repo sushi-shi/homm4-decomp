@@ -34,6 +34,7 @@
 #include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "isometric_map.h"
+#include "map_version.h"
 #include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
 #include "shared_ptr.h"
@@ -57,46 +58,7 @@ namespace
 	int const k_no_object = -1;
 	int const k_bits_per_byte = 8;
 
-	// The first map version with each change in the file format. Old campaigns supply the
-	// version themselves. A map with its own version field must be at least version 20.
-	int const k_map_version_with_wide_size = 1;
-	int const k_map_version_with_vertex_heights = 2;
-	int const k_map_version_with_object_data = 4;
-	int const k_map_version_with_army_data = 5;
-	int const k_map_version_with_rock_terrain = 6;
-	int const k_map_version_with_player_list = 7;
-	int const k_map_version_with_new_terrain_types = 8;
-	int const k_map_version_with_timed_events = 9;
-	int const k_map_version_with_script_events = 10;
-	int const k_map_version_with_separate_event_lists = 11;
-	int const k_map_version_with_placed_events = 12;
-	int const k_map_version_with_obelisk_data = 13;
-	int const k_map_version_with_qualified_object_type = 14;
-	int const k_map_version_with_description = 15;
-	int const k_map_version_with_player_options = 16;
-	int const k_map_version_with_teams = 17;
-	int const k_map_version_with_custom_lists = 18;
-	int const k_map_version_with_tile_visibility = 19;
-	int const k_map_version_with_custom_conditions = 20;
-	int const k_map_version_with_cut_scenes = 21;
-	int const k_map_version_with_carryover_artifacts = 22;
-	int const k_map_version_with_ai_importance = 23;
-	int const k_map_version_with_cut_scenes_in_header = 24;
-	int const k_map_version_with_standard_victory_option = 25;
-	int const k_map_version_with_anti_stealth = 26;
-	int const k_map_version_with_carryover_description = 27;
-	int const k_map_version_with_expansion = 28;
-	int const k_map_version_with_multiplayer = 29;
-	int const k_oldest_map_header_version = 20;
-	int const k_map_version = k_map_version_with_multiplayer;
-
-	// The versions of tile and object records advance independently of the map version.
-	int const k_original_tile_version = 0;
-	int const k_tile_version_with_rock_terrain = 1;
-	int const k_tile_version_with_new_terrain_types = 2;
-	int const k_tile_version_with_visibility = 3;
-	int const k_tile_version_with_anti_stealth = 4;
-
+	// The versions of a record of an object advance independently of the map version.
 	int const k_original_object_version = 0;
 	int const k_object_version_with_data = 1;
 	int const k_object_version_with_army_data = 2;
@@ -2104,7 +2066,7 @@ t_editor_adventure_map::t_editor_adventure_map(std::streambuf& stream)
 	try
 	{
 		version = get<unsigned short>(stream);
-		if (version < k_oldest_map_header_version || version > k_map_version)
+		if (version < k_oldest_map_header_version || version > k_current_map_version)
 			throw t_load_failure();
 		if (version >= k_map_version_with_expansion)
 		{
@@ -3306,7 +3268,7 @@ bool t_editor_adventure_map::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, k_map_version);
+		put<unsigned short>(stream, k_current_map_version);
 		put<unsigned short>(stream, get_installed_expansion());
 		put<unsigned short>(stream, get_size());
 		put<unsigned char>(stream, get_num_levels());

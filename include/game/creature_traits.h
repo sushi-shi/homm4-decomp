@@ -32,6 +32,8 @@ enum t_article_type
 	k_article_type_count
 };
 
+int const k_creature_unit = 256; // one creature, where parts of one count
+
 struct t_creature_traits
 {
 	bool has_ability(t_creature_ability ability) const

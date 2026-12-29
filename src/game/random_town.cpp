@@ -4,6 +4,7 @@
 
 #include "adventure_map.h"
 #include "building_traits.h"
+#include "map_version.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
@@ -13,7 +14,7 @@
 
 namespace
 {
-	int const k_map_version = 7;
+	int const k_map_version = k_random_town_map_version_with_link;
 
 	t_object_registration<t_random_town> k_registration(k_adv_object_random_town);
 }
@@ -31,7 +32,7 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 7)
+	if (version >= k_random_town_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream)
 		    || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,

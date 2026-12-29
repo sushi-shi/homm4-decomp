@@ -49,18 +49,10 @@
 
 namespace
 {
-	// No team has this number. Only the darkness is drawn for it. The frame of the game sets it
-	// while the screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
-
 	// The margins have two columns for each tile at the border: one for its left half
 	// and one for its right half.
 	int const k_margin_column_width = k_adventure_tile_width / 2;
 
-	// The map lists the pictures of the objects by square cells of this size. What is added in
-	// front of a shift rounds up.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
 
 	class t_adventure_metatile_map : public t_metatile_map
 	{
@@ -1928,7 +1920,7 @@ void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_ter
 VA(0x0077d840, 0x38b)
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
                                t_abstract_adventure_map const& adventure_map)
-	: t_idle_processor(1, 20), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
+	: t_idle_processor(1, k_minimum_idle_delay), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
 	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(0), m_view_pos(0, -k_max_tile_height), m_view_size(0, 0),
 	  m_origin(0, 0), m_team_view(-1), m_view_passability(false)
 {

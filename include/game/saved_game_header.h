@@ -15,6 +15,7 @@
 #include "campaign_file_ref.h"
 #include "difficulty.h"
 #include "player_color.h"
+#include "saved_game_version.h"
 #include "town_type.h"
 
 class t_progress_handler;

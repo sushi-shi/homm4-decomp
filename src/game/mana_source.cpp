@@ -17,6 +17,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
@@ -69,7 +70,7 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	label->set_center_horizontal();
 	point.y = text_rect.bottom + 5;
-	rect = t_screen_rect(0, 0, 52, 52);
+	rect = t_screen_rect(0, 0, k_small_portrait_size, k_small_portrait_size);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, hero, false);
 

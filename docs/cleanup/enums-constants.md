@@ -73,11 +73,23 @@ keywords in `adv_object_type.cpp`, once for each kind of object.
 
 ## Numbers
 
-A number needs no name if the code beside it says what it is: a percentage of 100, seven days of a week, a mask, a version of
-a file, a place on the screen, the length of a text in quotes, the size of a font in `get_font`, a color. Everything else gets
+A number needs no name if the code beside it says what it is: a percentage of 100, a mask, a place on the screen, the length of a
+text in quotes, the size of a font in `get_font`, a color. Everything else gets
 a constant at the top of the file, or in the header of its owner if two units use the same thing. Before you join two
 constants, look at what makes and what reads each value; the prices of three buildings are not one constant because all are
 1,000.
+
+**A version of a file** has the name of what came with it, not of its number: `k_saved_game_version_with_password`.
+[map_version.h](../../include/game/map_version.h) has those of a campaign, a map, its cells and its objects, for the game and the
+campaign editor alike, and [saved_game_version.h](../../include/game/saved_game_version.h) those of a saved game. What one class
+reads for itself stands in its source, and its newest version is `k_version` there, as in the debug map. The conditions of the
+asserts keep their numbers, since the debug map has `version >= 4` in one of them and the debug build the length of the others.
+
+**A constant in a header can change a function that does not use it.** Each name in front of a function counts, and a few functions
+turn with that number: `choose_next_month_creature` (0x4d8ef0), `dig` (0x4ac160), `create_garrison_window` (0x6b7410) and `dirty`
+(0x77ed10) in the game, `import_text` (0x54be90) and two functions called `read` (0x54fdd0, 0x5e4ac0) in the editor. An enumeration is
+no way around it, for its values count as well. So build these units after a change in a header that they read. Where a constant could
+stand in one of two headers, both of them right, take the one with which they stay exact.
 
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number
 beside a keyword in a table stays one too.

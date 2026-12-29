@@ -62,7 +62,7 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 
 	if (has_effect)
 	{
-		dialog->add_movement(amount / 100);
+		dialog->add_movement(amount / k_basic_terrain_cost);
 		dialog->set_text(get_text("initial"));
 	}
 	else
@@ -131,7 +131,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 			break;
 		case k_rally_flag:
 			amount = 100;
-			days = 28;
+			days = k_days_in_month;
 			break;
 		default:
 			assert(false);

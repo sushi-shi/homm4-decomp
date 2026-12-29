@@ -2055,7 +2055,7 @@ void t_adventure_ai::calculate_land_coverage()
 				if (tile.is_blocked(point.on_bridge))
 					continue;
 				count++;
-				if (get_terrain_cost(tile.get_terrain()) > 100)
+				if (get_terrain_cost(tile.get_terrain()) > k_basic_terrain_cost)
 					rough_count += 1;
 				if (m_map.is_land(point))
 					land_count += 1;
@@ -2071,7 +2071,7 @@ void t_adventure_ai::calculate_land_coverage()
 VA(0x00480cc0, 0xde)
 bool t_adventure_ai::read(std::streambuf& stream, int version)
 {
-	if (version < 15)
+	if (version < k_saved_game_version_with_ai_data)
 	{
 		calculate_land_coverage();
 		return true;
@@ -2162,7 +2162,7 @@ void t_adventure_ai::calculate_mage_guild_level()
 	{
 		t_counted_ptr<t_town> town = (*towns)[i];
 
-		for (int level = 4; level > highest; level--)
+		for (int level = k_spell_level_count - 1; level > highest; level--)
 		{
 			if (town->can_build(enum_add(k_building_mage_guild_1, level)))
 				highest = level;
@@ -2287,6 +2287,9 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	army.ai_set_wander_direction(direction);
 }
 
+static int const k_wander_radius = 6;       // in cells
+static int const k_direction_tolerance = 5; // directions with so few cells less than the best one count as well
+
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one
 // where it has much space.
 //
@@ -2330,7 +2333,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		int row_offset = point.row - position.row;
 		int column_offset = point.column - position.column;
 
-		if (row_offset * row_offset + column_offset * column_offset > 36)
+		if (row_offset * row_offset + column_offset * column_offset > k_wander_radius * k_wander_radius)
 			continue;
 
 		int patrol_radius = army.get_patrol_radius();
@@ -2458,7 +2461,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 		if (difference < 0)
 			difference *= -1;
-		if (difference < 5)
+		if (difference < k_direction_tolerance)
 			best_directions.push_back(i);
 	}
 	int direction_choices = best_directions.size();
@@ -2818,10 +2821,10 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	switch (building)
 	{
 	case k_building_town_hall:
-		result += m_player->get_material_value(k_gold) * 1750;
+		result += m_player->get_material_value(k_gold) * ((k_town_hall_gold - k_village_hall_gold) * k_days_in_week);
 		break;
 	case k_building_city_hall:
-		result += m_player->get_material_value(k_gold) * 3500;
+		result += m_player->get_material_value(k_gold) * ((k_city_hall_gold - k_village_hall_gold) * k_days_in_week);
 		// no break: the City Hall gets the value of the walls, too
 	case k_building_fort:
 	case k_building_citadel:
@@ -2930,7 +2933,7 @@ bool t_adventure_ai::choose_alternate_destination(t_adv_map_point& destination, 
 {
 	std::vector<t_adv_map_point> destinations;
 
-	find_potential_destinations(destinations, std::_cpp_min(m_army->get_movement(), 600), true);
+	find_potential_destinations(destinations, std::_cpp_min(m_army->get_movement(), 6 * k_basic_terrain_cost), true);
 	if (m_army_data->is_sleeping())
 		return false;
 

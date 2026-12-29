@@ -10,6 +10,7 @@
 #include "artifact_effect_type.h"
 #include "bitmap_layer.h"
 #include "combat_actor_model_cache.h"
+#include "combat_path.h"
 #include "creature_array.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -254,11 +255,11 @@ int t_creature::get_move_cost(t_terrain_type terrain) const
 {
 	int result = t_creature_stack::get_move_cost(terrain);
 
-	if (is_native_terrain(terrain) && result > 100)
+	if (is_native_terrain(terrain) && result > k_basic_terrain_cost)
 	{
 		result -= 50;
-		if (result < 100)
-			result = 100;
+		if (result < k_basic_terrain_cost)
+			result = k_basic_terrain_cost;
 	}
 	return result;
 }
@@ -277,7 +278,7 @@ bool t_creature::is_active() const
 VA(0x0063da80, 0x1c)
 int t_creature::get_combat_movement() const
 {
-	return get_traits().combat_movement * 100;
+	return get_traits().combat_movement * k_step_cost;
 }
 
 VA(0x0063daa0, 0x11a)
@@ -475,8 +476,8 @@ bool t_creature::read_from_map(std::streambuf& stream)
 
 		number = get_random_monster_experience(traits.level) << 8;
 		number /= traits.experience;
-		if (number < 256)
-			number = 256;
+		if (number < k_creature_unit)
+			number = k_creature_unit;
 		m_fraction = number & 0xff;
 		number >>= 8;
 	}
@@ -501,8 +502,8 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 	int number = (m_number << 8) + m_fraction;
 
 	number = number * get_monster_difficulty(map.get_player_difficulty());
-	if (number < 256)
-		number = 256;
+	if (number < k_creature_unit)
+		number = k_creature_unit;
 	m_number = number >> 8;
 	m_fraction = number & 0xff;
 	return false;

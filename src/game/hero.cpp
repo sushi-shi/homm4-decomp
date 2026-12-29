@@ -37,6 +37,7 @@
 #include "hero_events.h"
 #include "hero_messages.h"
 #include "hero_portrait.h"
+#include "map_version.h"
 #include "missile_type.h"
 #include "network_manager.h"
 #include "network_message.h"
@@ -60,14 +61,31 @@
 
 #include "debug_message.h"
 
-static int const k_map_version = 10;
-static int const k_map_version_artifacts = 2;
+static int const k_map_version = k_hero_map_version_with_small_bonuses;
 static int const k_max_level = 70;
-static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
-static int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
+
+// The versions of a hero in a saved game, by what came with them. t_stack_with_backpack reads the
+// number, which counts for a creature as well.
+static int const k_version_with_death = 3; // and with the wounds
+static int const k_version_with_events = 4;
+static int const k_version_with_map_name_flag = 8;
+static int const k_version_with_nobility_town = 9; // by its place
+static int const k_version_with_event_versions = 10;
+static int const k_version_with_nobility_priority = 11;
+static int const k_version_with_toughness_offer = 12;
+static int const k_version_with_nobility_town_id = 14;
+static int const k_version_with_ai_importance = 14;
+static int const k_version_with_biography_id = 15;
+static int const k_version_with_spellcaster_model = 16;
+static int const k_version_with_diplomas = 17;
+static int const k_version_with_eluded_armies = 19;
+static int const k_version_with_imprisonment = 20;
+static int const k_version_with_summoning_points = 21;
+static int const k_version_with_experience_limit = 22;
+static int const k_version_with_model_names = 23;
 
 DATA_AT(0x00abaeb0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
@@ -1662,12 +1680,12 @@ bool t_hero::read(std::streambuf& stream)
 	}
 	if (!read_string16(stream, m_biography))
 		return false;
-	if (version >= 15)
+	if (version >= k_version_with_biography_id)
 		m_biography_id = get<short>(stream);
 	else
 		m_biography_id = -1;
 	set_class(get<t_hero_class>(stream));
-	if (version >= 16)
+	if (version >= k_version_with_spellcaster_model)
 		m_uses_spellcaster_model = get<bool>(stream);
 	else
 		m_uses_spellcaster_model = is_spellcaster(get_class());
@@ -1678,7 +1696,7 @@ bool t_hero::read(std::streambuf& stream)
 		return false;
 	m_portrait_id = get<unsigned short>(stream);
 	::read(stream, m_skills, sizeof(m_skills));
-	if (version >= 17)
+	if (version >= k_version_with_diplomas)
 	{
 		int                  count = get<unsigned short>(stream);
 		t_university_diploma diploma;
@@ -1699,11 +1717,11 @@ bool t_hero::read(std::streambuf& stream)
 	else
 		::read(stream, m_known_spells);
 	m_spell_points = get<unsigned short>(stream);
-	if (version < 21)
+	if (version < k_version_with_summoning_points)
 		m_summoning_points = 0;
 	else
 		m_summoning_points = get<unsigned short>(stream);
-	if (version < 3)
+	if (version < k_version_with_death)
 	{
 		m_is_dead = false;
 		m_wounds = 0;
@@ -1718,7 +1736,7 @@ bool t_hero::read(std::streambuf& stream)
 
 	m_visited.resize(visited_count);
 	::read(stream, m_visited.begin(), m_visited.size());
-	if (version >= 19)
+	if (version >= k_version_with_eluded_armies)
 	{
 		int count = get<unsigned long>(stream);
 
@@ -1728,20 +1746,20 @@ bool t_hero::read(std::streambuf& stream)
 	}
 	m_well_recharge_level = get<unsigned char>(stream);
 	m_sphinx_count = get<unsigned char>(stream);
-	if (version < 20)
+	if (version < k_version_with_imprisonment)
 		m_is_imprisoned = false;
 	else
 		m_is_imprisoned = get<unsigned char>(stream) != 0;
-	if (version < 8)
+	if (version < k_version_with_map_name_flag)
 		m_was_named_by_map = false;
 	else
 		m_was_named_by_map = get<bool>(stream);
-	if (version < 9)
+	if (version < k_version_with_nobility_town)
 	{
 		m_nobility_town_id = 0;
 		m_nobility_town_location = k_nobility_town_position_none;
 	}
-	else if (version < 14)
+	else if (version < k_version_with_nobility_town_id)
 	{
 		m_nobility_town_id = 0;
 		m_nobility_town_location.row = get<int>(stream);
@@ -1753,25 +1771,25 @@ bool t_hero::read(std::streambuf& stream)
 		m_nobility_town_id = read_adventure_global_id(stream);
 		m_nobility_town_location = k_nobility_town_position_none;
 	}
-	if (version < 11)
+	if (version < k_version_with_nobility_priority)
 		m_nobility_priority = 0;
 	else
 		m_nobility_priority = get<int>(stream);
-	if (version < 12)
+	if (version < k_version_with_toughness_offer)
 		m_last_toughness_offer = 0;
 	else
 		m_last_toughness_offer = get<unsigned short>(stream);
 	if (!read_events(stream, version))
 		return false;
-	if (version < 14)
+	if (version < k_version_with_ai_importance)
 		m_ai_importance = 0;
 	else
 		m_ai_importance = get<unsigned char>(stream);
-	if (version < 22)
+	if (version < k_version_with_experience_limit)
 		m_max_experience_flag = false;
 	else
 		m_max_experience_flag = get<unsigned char>(stream) != 0;
-	if (version < 23)
+	if (version < k_version_with_model_names)
 	{
 		if (m_biography_id > -1)
 		{
@@ -1797,7 +1815,7 @@ bool t_hero::read(std::streambuf& stream)
 
 static bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
 {
-	if (version < 3 || !get<bool>(stream))
+	if (version < k_hero_map_version_with_skills || !get<bool>(stream))
 		return true;
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
@@ -1819,7 +1837,7 @@ bool t_hero::read_from_map(std::streambuf& stream)
 {
 	int version = get<unsigned short>(stream);
 
-	if (version < k_oldest_map_version || version > k_map_version)
+	if (version < k_oldest_hero_map_version || version > k_map_version)
 		return false;
 	if (version < 1)
 		get<unsigned short>(stream);
@@ -1858,7 +1876,7 @@ VA(0x0072f940, 0x1e1)
 bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 {
 	std::fill(m_artifacts, m_artifacts + k_artifact_slot_hero_count, t_artifact());
-	if (version < k_map_version_artifacts)
+	if (version < k_hero_map_version_with_artifacts)
 		return true;
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
@@ -1870,12 +1888,12 @@ bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 
 bool t_hero::read_bonuses_from_map(std::streambuf& stream, int version)
 {
-	if (version >= 5)
+	if (version >= k_hero_map_version_with_level)
 	{
 		int attack;
 		int defense;
 
-		if (version >= 10)
+		if (version >= k_hero_map_version_with_small_bonuses)
 		{
 			attack = get<unsigned char>(stream);
 			defense = get<unsigned char>(stream);
@@ -1923,7 +1941,7 @@ bool t_hero::read_hero_class_from_map(std::streambuf& stream)
 
 bool t_hero::read_level_from_map(std::streambuf& stream, int version)
 {
-	if (version >= 5)
+	if (version >= k_hero_map_version_with_level)
 		m_level = get<signed char>(stream);
 	else
 		m_level = 1;
@@ -1945,7 +1963,7 @@ bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 
 bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
 {
-	if (version < 4)
+	if (version < k_hero_map_version_with_spells)
 	{
 		m_known_spells.reset();
 		return true;
@@ -1973,16 +1991,16 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	int                     script_version = 0;
 	t_hero_scriptable_event type;
 
-	if (version < 4)
+	if (version < k_version_with_events)
 		return true;
-	if (version > 4)
+	if (version > k_version_with_events)
 		script_version = get<unsigned short>(stream);
 	for (type = k_hero_event_begin_combat; type < k_hero_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 		bool                                    succeeded;
 
-		if (version < 10)
+		if (version < k_version_with_event_versions)
 			succeeded = read_old_built_in_event(stream, script_version, *event);
 		else
 			succeeded = event->read(stream, script_version);
@@ -2002,7 +2020,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
 		bool                                 succeeded; // Dead in retail (never read): a failure is not noticed
 
-		if (version < 10)
+		if (version < k_version_with_event_versions)
 			succeeded = read_old_timed_event(stream, script_version, *event);
 		else
 			succeeded = event->read(stream, script_version);
@@ -2010,7 +2028,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 		count--;
 	}
 	count = get<unsigned short>(stream);
-	if (version < 10)
+	if (version < k_version_with_event_versions)
 	{
 		// The triggerable and the continuous events stand in one list.
 		while (count > 0)
@@ -2084,7 +2102,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 
 bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
 {
-	if (version < 9)
+	if (version < k_hero_map_version_with_ai_importance)
 		m_ai_importance = 0;
 	else
 		m_ai_importance = get<unsigned char>(stream);
@@ -2543,11 +2561,11 @@ int t_hero::get_army_move_cost(t_terrain_type terrain) const
 {
 	int result = t_stack_with_backpack::get_army_move_cost(terrain);
 
-	if (result > 100 && !is_dead())
+	if (result > k_basic_terrain_cost && !is_dead())
 	{
 		result -= k_pathfinding_cost_reduction[m_skills[k_skill_pathfinding] + 1];
-		if (result < 100 || has_terrain_mastery(terrain) || has_terrain_artifact(*this, terrain))
-			result = 100;
+		if (result < k_basic_terrain_cost || has_terrain_mastery(terrain) || has_terrain_artifact(*this, terrain))
+			result = k_basic_terrain_cost;
 	}
 	return result;
 }

@@ -239,7 +239,7 @@ t_map_rect_2d t_castle_gate::get_open_rect() const
 {
 	t_map_rect_2d rect;
 
-	rect.top_left = m_place_position >> 4;
+	rect.top_left = m_place_position >> k_subcell_shift;
 	rect.bottom_right.column = rect.left() + m_model->get_footprint_size().column;
 	rect.bottom_right.row = rect.top() + 7;
 	return rect;

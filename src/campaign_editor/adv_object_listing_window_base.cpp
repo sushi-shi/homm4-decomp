@@ -640,8 +640,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::get_drop_effect(DWORD key_s
 	return key_state & MK_CONTROL ? DROPEFFECT_COPY : DROPEFFECT_MOVE;
 }
 
-// Evidence: draw and register_tool_tips keep both dimensions together in the frame. Writing
-// result.x with a conditional expression also preserves the calls in OnKeyDown.
+// Evidence: draw and register_tool_tips keep both numbers together in the frame, as a point.
 VA(0x0041d7d0, 0x8b)
 t_screen_point t_adv_object_listing_window_base::t_impl::get_grid_size(int width) const
 {
@@ -1517,8 +1516,8 @@ void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)
 	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
 }
 
-// Evidence: VC6 merges the two assignments of get_num_objects(). An else-if chain
-// also fits. Combining the conditions with || changes both virtual calls' registers.
+// Evidence: get_num_objects() is called twice, and VC6 merges the two assignments. With the two
+// conditions in one the calls have other registers.
 VA(0x004215e0, 0x228)
 void t_adv_object_listing_window_base::OnEditPaste()
 {

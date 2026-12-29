@@ -2153,8 +2153,8 @@ void t_map_window::t_impl::move_object(int object_id, t_map_point_2d const& pos)
 // When the two squares overlap, redraw only the tiles outside the other square.
 //
 // Evidence: the box of the clip shares its place in the frame with later objects, so it has a scope
-// of its own, as in OnPaint. None of the seven functions tried for it fits: the clip rectangle is
-// set to zero in front of the call and assigned behind it.
+// of its own, as in OnPaint. It is no function's: the clip rectangle is set to zero in front of the
+// call and assigned behind it.
 //
 // FLAGGED FOR CLEANUP (accepted for 100%): the two tests for a tile outside of the other square,
 // written out where a function belongs. See docs/cleanup/levers.editor.md.
@@ -2924,8 +2924,8 @@ void t_map_window_static_state_viewer::on_terrain_type_changed(t_terrain_type ol
 }
 
 // Evidence: both calls in t_main_frame adjust this for the viewer base and preserve NULL.
-// Taking the address of a reference in remove reverses the loads at 0x005eb767.
-// We use a pointer for add as well. A reference gives identical code there.
+// Taking the address of a reference in remove reverses the loads at 0x005eb767, so the argument is
+// a pointer. That add takes the same is chosen, not proven.
 VA(0x005eb680, 0x91)
 void t_map_window::add_static_state_viewer(t_map_window_static_state_viewer* viewer)
 {

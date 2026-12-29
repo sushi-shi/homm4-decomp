@@ -343,7 +343,9 @@ void t_terrain_tool_options_dialog::OnDestroy()
 	CDialog::OnDestroy();
 }
 
-// Chosen for the match, not proven: separate arrays for the road and rock error messages.
+// The text of the exception when the box takes no more lines. It is empty.
+//
+// Chosen for the match, not proven: the names of the two arrays, this one and k_rock_message.
 //
 // Evidence: the two calls in 0x640650 use 0x74b0e8. Those in 0x640b60 use
 // 0x74b1a0. Both point to zero bytes just before the respective MFC message

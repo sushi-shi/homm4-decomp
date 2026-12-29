@@ -73,6 +73,11 @@ UINT const k_adv_object_palettes_id = 0xe807;
 
 UINT const k_status_bar_indicators[] = {ID_SEPARATOR, ID_SEPARATOR, ID_SEPARATOR, ID_SEPARATOR};
 
+// The panes behind the one for the messages: where the mouse stands, and the level that is shown.
+int const k_row_pane = 1;
+int const k_column_pane = 2;
+int const k_level_pane = 3;
+
 UINT const k_second_expansion_commands[] = {ID_TOOLS_FOREST_MOUNTAIN_TOOL, ID_EDIT_FIND_PREVIOUS,
                                             ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_NEXT};
 
@@ -586,15 +591,15 @@ void t_main_frame::set_pane_sizes()
 	t_dc_selection<CFont> font(dc, m_status_bar->GetFont());
 	int                   char_width = get_average_char_width(dc);
 
-	m_status_bar->SetPaneInfo(1, 0, 0,
+	m_status_bar->SetPaneInfo(k_row_pane, 0, 0,
 	                          get_text_width(dc, k_row_coordinate_label_str) + char_width * 5);
-	m_status_bar->SetPaneText(1, k_row_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(2, 0, 0,
+	m_status_bar->SetPaneText(k_row_pane, k_row_coordinate_label_str.c_str());
+	m_status_bar->SetPaneInfo(k_column_pane, 0, 0,
 	                          get_text_width(dc, k_column_coordinate_label_str) + char_width * 5);
-	m_status_bar->SetPaneText(2, k_column_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(3, 0, 0,
+	m_status_bar->SetPaneText(k_column_pane, k_column_coordinate_label_str.c_str());
+	m_status_bar->SetPaneInfo(k_level_pane, 0, 0,
 	                          get_text_width(dc, k_level_coordinate_label_str) + char_width * 3);
-	m_status_bar->SetPaneText(3, k_level_coordinate_label_str.c_str());
+	m_status_bar->SetPaneText(k_level_pane, k_level_coordinate_label_str.c_str());
 }
 
 VA(0x005cda70, 0x27)
@@ -1133,10 +1138,10 @@ void t_main_frame::on_mouse_at(t_campaign_view& view, t_map_point_2d const& poin
 	std::string text = k_row_coordinate_label_str;
 
 	text += format_string("%i", point.row + 1);
-	m_status_bar->SetPaneText(1, text.c_str());
+	m_status_bar->SetPaneText(k_row_pane, text.c_str());
 	text = k_column_coordinate_label_str;
 	text += format_string("%i", point.column + 1);
-	m_status_bar->SetPaneText(2, text.c_str());
+	m_status_bar->SetPaneText(k_column_pane, text.c_str());
 }
 
 VA(0x005cef40, 0x79)
@@ -1145,8 +1150,8 @@ void t_main_frame::on_mouse_left(t_campaign_view& view)
 	if (&view == m_mouse_view)
 	{
 		m_mouse_view = NULL;
-		m_status_bar->SetPaneText(1, k_row_coordinate_label_str.c_str());
-		m_status_bar->SetPaneText(2, k_column_coordinate_label_str.c_str());
+		m_status_bar->SetPaneText(k_row_pane, k_row_coordinate_label_str.c_str());
+		m_status_bar->SetPaneText(k_column_pane, k_column_coordinate_label_str.c_str());
 	}
 }
 
@@ -1157,7 +1162,7 @@ void t_main_frame::show_map(t_campaign_view& view, int map_id)
 	std::string text = k_level_coordinate_label_str;
 
 	text += format_string("%i", level + 1);
-	m_status_bar->SetPaneText(3, text.c_str());
+	m_status_bar->SetPaneText(k_level_pane, text.c_str());
 
 	t_screen_rect rect = view.get_view_rect();
 
@@ -1167,7 +1172,7 @@ void t_main_frame::show_map(t_campaign_view& view, int map_id)
 
 inline void t_main_frame::clear_map()
 {
-	m_status_bar->SetPaneText(3, k_level_coordinate_label_str.c_str());
+	m_status_bar->SetPaneText(k_level_pane, k_level_coordinate_label_str.c_str());
 	m_mini_map_window->clear();
 	m_obstacle_tool_options->clear_document();
 }
@@ -1312,7 +1317,7 @@ void t_main_frame::on_view_level_changed(t_campaign_view& view, int level)
 		std::string text = k_level_coordinate_label_str;
 
 		text += format_string("%i", level + 1);
-		m_status_bar->SetPaneText(3, text.c_str());
+		m_status_bar->SetPaneText(k_level_pane, text.c_str());
 		m_mini_map_window->set_view_level(level);
 	}
 	view.set_view_level(level);

@@ -909,6 +909,8 @@ namespace
 	int const k_subtile_shift = 4;
 	int const k_subtile_count = 1 << k_subtile_shift;
 
+	int const k_max_vertex_height = UCHAR_MAX; // of a corner of the tiles, which has one byte in the map
+
 	inline int get_max_rise(t_editor_adventure_map const& adventure_map, t_level_map_point_2d const& point, int direction)
 	{
 		if (is_blocked_beside(adventure_map, point, direction))
@@ -1136,7 +1138,7 @@ namespace
 	struct t_limits
 	{
 		t_limits()
-			: minimum(0), maximum(255)
+			: minimum(0), maximum(k_max_vertex_height)
 		{
 		}
 
@@ -1816,7 +1818,7 @@ void t_map_window::t_impl::drag_elevation(int y)
 			if (s_max_elevation_distance == k_unlimited_elevation_distance)
 			{
 				minimum = 0;
-				maximum = 255;
+				maximum = k_max_vertex_height;
 			}
 			else
 			{
@@ -2624,7 +2626,7 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 			if (!edge)
 				continue;
 
-			int maximum = 255;
+			int maximum = k_max_vertex_height;
 			int minimum = 0;
 
 			for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))

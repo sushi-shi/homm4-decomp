@@ -42,7 +42,6 @@
 #include "creature_detail_display.h"
 #include "creature_traits.h"
 #include "day_scroll_window.h"
-#include "debug_message.h"
 #include "default_artifacts.h"
 #include "dialog_booty.h"
 #include "dialog_campaign_score.h"
@@ -133,6 +132,8 @@
 #include "town_window.h"
 #include "turn_duration_timer.h"
 #include "windows_game.h"
+
+#include "debug_message.h"
 
 extern t_animation_cache g_sample_cursor;
 

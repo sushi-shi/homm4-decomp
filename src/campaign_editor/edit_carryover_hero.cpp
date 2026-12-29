@@ -41,9 +41,9 @@ namespace
 		t_general_page(t_general_page_client& client, t_editor_carryover_hero& object,
 		               t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -52,13 +52,13 @@ namespace
 		virtual void OnOK();
 		afx_msg void on_hero_name_edited();
 		afx_msg void on_hero_name_selected();
-		afx_msg void on_hero_kind_clicked();
+		afx_msg void on_hero_type_clicked();
 		DECLARE_MESSAGE_MAP()
 
 	private:
 		void apply_owner();
-		void fill_hero_name_box();
-		void fill_owner_box();
+		void init_hero_name_box();
+		void init_owner_box();
 		void init_hero_controls();
 		void on_hero_name_changed(std::string const& name)
 		{
@@ -80,8 +80,8 @@ namespace
 		t_general_page_client&           m_client;
 		t_editor_carryover_hero&         m_object;
 		t_edit_adv_object_context const& m_context;
-		t_dialog_template                m_template;
-		bool                             m_changed;
+		t_dialog_template                m_dialog_template;
+		bool                             m_modified;
 		bool                             m_specific_hero; // false: the most powerful one that is left
 		bool                             m_has_valid_name;
 		CComboBox                        m_owner_box;
@@ -94,18 +94,18 @@ namespace
 	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
 		ON_CBN_EDITCHANGE(IDC_HERO_NAME, on_hero_name_edited)
 		ON_CBN_SELCHANGE(IDC_HERO_NAME, on_hero_name_selected)
-		ON_BN_CLICKED(IDC_ANY_HERO, on_hero_kind_clicked)
-		ON_BN_CLICKED(IDC_SPECIFIC_HERO, on_hero_kind_clicked)
+		ON_BN_CLICKED(IDC_ANY_HERO, on_hero_type_clicked)
+		ON_BN_CLICKED(IDC_SPECIFIC_HERO, on_hero_type_clicked)
 	END_MESSAGE_MAP()
 
 	VA(0x00515950, 0x18a)
 	t_general_page::t_general_page(t_general_page_client& client, t_editor_carryover_hero& object,
 	                               t_edit_adv_object_context const& context)
-		: m_client(client), m_object(object), m_context(context), m_changed(false)
+		: m_client(client), m_object(object), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_CARRYOVER_HERO_PROPERTIES, "carryover_hero_properties_general", m_template);
+		create_dialog_template(IDD_CARRYOVER_HERO_PROPERTIES, "carryover_hero_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00515bb0, 0x55)
@@ -120,20 +120,20 @@ namespace
 	VA(0x00515c10, 0x244)
 	BOOL t_general_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_has_valid_name = true;
 		m_specific_hero = !m_object.get_hero_name().empty();
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
-		fill_owner_box();
+		init_owner_box();
 		init_hero_controls();
 		m_patrol_info_pane.reset(new t_patrol_info_pane(this, m_object));
 		replace_dlg_item(*this, IDC_PATROL_INFO_PANE, *m_patrol_info_pane);
 		return result;
 	}
 
-	void t_general_page::fill_owner_box()
+	void t_general_page::init_owner_box()
 	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
 		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
@@ -145,14 +145,14 @@ namespace
 	void t_general_page::init_hero_controls()
 	{
 		(m_specific_hero ? m_specific_hero_button : m_any_hero_button).SetCheck(BST_CHECKED);
-		fill_hero_name_box();
+		init_hero_name_box();
 		if (m_specific_hero)
 			set_window_text(m_hero_name_box, m_object.get_hero_name());
 		else
 			m_hero_name_box.EnableWindow(FALSE);
 	}
 
-	void t_general_page::fill_hero_name_box()
+	void t_general_page::init_hero_name_box()
 	{
 		t_editor_name_set const&                names = m_context.get_campaign_hero_names();
 		t_editor_name_set::const_iterator const end = names.end();
@@ -173,11 +173,11 @@ namespace
 			hero_name = get_window_text(m_hero_name_box);
 		if (hero_name != m_object.get_hero_name())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_hero_name(hero_name);
 		}
 		if (m_patrol_info_pane->apply())
-			m_changed = true;
+			m_modified = true;
 	}
 
 	void t_general_page::apply_owner()
@@ -186,7 +186,7 @@ namespace
 
 		if (owner != m_object.get_owner())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_owner(owner);
 		}
 	}
@@ -206,7 +206,7 @@ namespace
 	}
 
 	VA(0x00516270, 0x119)
-	void t_general_page::on_hero_kind_clicked()
+	void t_general_page::on_hero_type_clicked()
 	{
 		if (m_specific_hero_button.GetCheck() != BST_UNCHECKED)
 		{
@@ -235,9 +235,9 @@ namespace
 	public:
 		t_properties_sheet(CWnd* parent, t_editor_carryover_hero& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_events_page->is_modified();
 		}
 
 		virtual void disable_ok_button();
@@ -301,5 +301,5 @@ bool edit_carryover_hero(CWnd* parent, t_editor_carryover_hero& object, t_edit_a
 {
 	t_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

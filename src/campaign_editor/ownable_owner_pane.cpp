@@ -70,8 +70,8 @@ t_ownable_owner_pane::t_ownable_owner_pane(CWnd* parent, t_player_color& owner, 
 		replace_keywords(k_player_name_fmt_str, "%color", text).swap(text);
 		data.set_item_text(item, text);
 	}
-	data.create_template(m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	data.create_template(m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_ownable_owner_pane>();
 }
 

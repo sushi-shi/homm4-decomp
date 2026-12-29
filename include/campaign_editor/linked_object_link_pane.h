@@ -21,7 +21,7 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	afx_msg void OnSetFocus(CWnd* old_window);
+	afx_msg void OnSetFocus(CWnd* pOldWnd);
 	afx_msg void on_link_none_clicked();
 	afx_msg void on_link_player_clicked();
 	afx_msg void on_link_town_clicked();
@@ -29,7 +29,7 @@ protected:
 
 private:
 	t_edit_adv_object_context const& m_context;
-	t_dialog_template                m_template;
+	t_dialog_template                m_dialog_template;
 	CButton                          m_none_button;
 	CComboBox                        m_town_box;
 	CButton                          m_town_button;

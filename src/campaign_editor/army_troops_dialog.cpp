@@ -27,9 +27,9 @@ namespace
 
 		bool edit(t_editor_army_stack& stack) // true if the stack was changed
 		{
-			m_changed = false;
+			m_modified = false;
 			stack.accept(*this);
-			return m_changed;
+			return m_modified;
 		}
 
 		virtual void visit(t_editor_creature_stack& stack);
@@ -38,19 +38,19 @@ namespace
 	private:
 		CWnd*                            m_parent;
 		t_edit_script_context_info const& m_context;
-		bool                             m_changed;
+		bool                             m_modified;
 	}; // SIZE(t_stack_editor, 0x10)
 
 	VA(0x0044ec60, 0x16)
 	void t_stack_editor::visit(t_editor_creature_stack& stack)
 	{
-		m_changed = edit_creature_stack(m_parent, stack);
+		m_modified = edit_creature_stack(m_parent, stack);
 	}
 
 	VA(0x0044ec80, 0xe1)
 	void t_stack_editor::visit(t_editor_hero& hero)
 	{
-		m_changed = edit_hero(m_parent, hero, m_context, "");
+		m_modified = edit_hero(m_parent, hero, m_context, "");
 	}
 
 	VA(0x0044ed70, 0x158)
@@ -107,7 +107,7 @@ void t_army_troops_listbox::Dropped(int nSrcIndex, CPoint pt)
 }
 
 BEGIN_MESSAGE_MAP(t_army_troops_dialog, CDialog)
-	ON_LBN_DBLCLK(IDC_ARMY_TROOPS_LIST, on_list_double_clicked)
+	ON_LBN_DBLCLK(IDC_ARMY_TROOPS_LIST, on_double_clicked)
 	ON_COMMAND(ID_NEW_CREATURE_STACK, on_new_creature_stack)
 	ON_BN_CLICKED(IDC_NEW_EDIT_BUTTON, on_new_edit_clicked)
 	ON_COMMAND(ID_NEW_HERO, on_new_hero)
@@ -124,8 +124,8 @@ t_army_troops_dialog::t_army_troops_dialog(t_army_troops_dialog_client* client, 
                                            bool only_creatures)
 	: m_client(client), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
 {
-	create_dialog_template(id, "army_troops", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(id, "army_troops", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_army_troops_dialog>();
 }
 
@@ -134,8 +134,8 @@ t_army_troops_dialog::t_army_troops_dialog(UINT id, CWnd* parent, t_editor_army_
                                            t_edit_script_context_info const& context, bool only_creatures)
 	: m_client(NULL), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
 {
-	create_dialog_template(id, "army_troops", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(id, "army_troops", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_army_troops_dialog>();
 }
 
@@ -191,7 +191,7 @@ void t_army_troops_dialog::split_button_text()
 }
 
 VA(0x0044fa80, 0x5a)
-void t_army_troops_dialog::on_list_double_clicked()
+void t_army_troops_dialog::on_double_clicked()
 {
 	int index = m_listbox.GetCurSel();
 
@@ -333,11 +333,11 @@ void t_army_troops_dialog::on_selection_changed()
 
 // A disabled dialog shows an army without stacks.
 VA(0x00450290, 0x18b)
-void t_army_troops_dialog::OnEnable(BOOL enable)
+void t_army_troops_dialog::OnEnable(BOOL bEnable)
 {
-	m_listbox.EnableWindow(enable);
+	m_listbox.EnableWindow(bEnable);
 	m_listbox.ResetContent();
-	if (enable)
+	if (bEnable)
 		m_stacks = m_troops;
 	else
 		m_stacks = t_editor_army_troops();

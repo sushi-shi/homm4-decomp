@@ -9,11 +9,11 @@ VA(0x00628060, 0x129)
 t_script_event_properties_script_page::t_script_event_properties_script_page(t_editor_script_event& event,
                                                                              t_script_context script_context,
                                                                              t_edit_script_context_info const& context)
-	: m_script_context(script_context), m_context(context), m_event(event), m_changed(false)
+	: m_script_context(script_context), m_context(context), m_event(event), m_modified(false)
 {
-	create_dialog_template(IDD_EVENT_SCRIPT, "script_event_properties_script", m_template);
+	create_dialog_template(IDD_EVENT_SCRIPT, "script_event_properties_script", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x006281b0, 0x6a)
@@ -31,7 +31,7 @@ void t_script_event_properties_script_page::DoDataExchange(CDataExchange* pDX)
 VA(0x00628250, 0x61)
 BOOL t_script_event_properties_script_page::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 
 	BOOL result = CPropertyPage::OnInitDialog();
 
@@ -49,7 +49,7 @@ void t_script_event_properties_script_page::OnOK()
 
 	if (!script->equals(m_event.get_script()))
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_script(script);
 	}
 }

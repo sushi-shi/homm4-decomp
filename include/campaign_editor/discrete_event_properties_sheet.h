@@ -16,7 +16,7 @@ public:
 	~t_discrete_event_properties_sheet();
 
 	void add_pages();
-	bool is_changed() const;
+	bool is_modified() const;
 
 private:
 	t_owned_ptr<t_discrete_event_properties_effects_page> m_effects_page;

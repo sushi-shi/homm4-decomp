@@ -77,9 +77,9 @@ namespace
 	class t_artifact_dialog : public CDialog
 	{
 	public:
-		// The count may be null. Then the dialog does not ask for a number.
+		// The amount may be null. Then the dialog does not ask for a number.
 		t_artifact_dialog(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, t_artifact_slot slot,
-		                  bool one_handed_only, t_artifact_type selected_type, int* count, bool is_edit);
+		                  bool one_handed_only, t_artifact_type selected_type, int* amount, bool is_edit);
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -93,12 +93,12 @@ namespace
 		void enable_controls();
 		void fill_list();
 
-		int*                              m_count;
+		int*                              m_amount;
 		std::auto_ptr<t_editor_artifact>& m_artifact;
 		t_artifact_slot                   m_slot;
 		bool                              m_one_handed_only;
 		t_artifact_type                   m_selected_type;
-		t_dialog_template                 m_template;
+		t_dialog_template                 m_dialog_template;
 		CStatic                           m_amount_label;
 		CEdit                             m_amount_edit;
 		CListBox                          m_artifact_list;
@@ -142,8 +142,8 @@ END_MESSAGE_MAP()
 
 VA(0x004990f0, 0x1a5)
 t_artifact_dialog::t_artifact_dialog(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, t_artifact_slot slot,
-                                     bool one_handed_only, t_artifact_type selected_type, int* count, bool is_edit)
-	: m_count(count),
+                                     bool one_handed_only, t_artifact_type selected_type, int* amount, bool is_edit)
+	: m_amount(amount),
 	  m_artifact(artifact),
 	  m_slot(slot),
 	  m_one_handed_only(one_handed_only),
@@ -154,8 +154,8 @@ t_artifact_dialog::t_artifact_dialog(CWnd* parent, std::auto_ptr<t_editor_artifa
 	translate(data, "create_artifact");
 	if (is_edit)
 		data.set_title(k_artifact_dialog_edit_title_str);
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00499370, 0x4f)
@@ -172,7 +172,7 @@ void t_artifact_dialog::enable_controls()
 {
 	bool can_accept = m_artifact_list.GetCurSel() != LB_ERR;
 
-	if (can_accept && m_count != NULL)
+	if (can_accept && m_amount != NULL)
 	{
 		CString text;
 
@@ -189,12 +189,12 @@ BOOL t_artifact_dialog::OnInitDialog()
 	CDialog::OnInitDialog();
 	fill_list();
 	enable_controls();
-	if (m_count != NULL)
+	if (m_amount != NULL)
 	{
 		m_amount_label.ShowWindow(SW_SHOW);
 		m_amount_edit.ShowWindow(SW_SHOW);
 
-		std::string text = format_string("%d", *m_count);
+		std::string text = format_string("%d", *m_amount);
 
 		m_amount_edit.SetWindowText(text.c_str());
 	}
@@ -217,15 +217,15 @@ BOOL t_artifact_dialog::OnInitDialog()
 VA(0x00499630, 0x1f0)
 void t_artifact_dialog::OnOK()
 {
-	int count;
+	int amount;
 
-	if (m_count != NULL)
+	if (m_amount != NULL)
 	{
 		CString text;
 
 		m_amount_edit.GetWindowText(text);
-		count = atol(text);
-		if (count <= 0)
+		amount = atol(text);
+		if (amount <= 0)
 			return;
 	}
 
@@ -246,8 +246,8 @@ void t_artifact_dialog::OnOK()
 		return;
 	CDialog::OnOK();
 	m_artifact = artifact;
-	if (m_count != NULL)
-		*m_count = count;
+	if (m_amount != NULL)
+		*m_amount = amount;
 }
 
 VA(0x00499820, 0x5)
@@ -296,15 +296,15 @@ std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, t_artifact
 }
 
 VA(0x00499b80, 0x1de)
-std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, int& count)
+std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, int& amount)
 {
 	std::auto_ptr<t_editor_artifact> result;
-	int                              new_count = 1;
-	t_artifact_dialog dialog(parent, result, k_artifact_slot_none, false, k_artifact_none, &new_count, false);
+	int                              new_amount = 1;
+	t_artifact_dialog dialog(parent, result, k_artifact_slot_none, false, k_artifact_none, &new_amount, false);
 
 	if (dialog.DoModal() == IDOK)
 	{
-		count = new_count;
+		amount = new_amount;
 		return result;
 	}
 	else
@@ -312,16 +312,16 @@ std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, int& count
 }
 
 VA(0x00499d60, 0x208)
-bool edit_editor_artifact(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, int& count)
+bool edit_editor_artifact(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, int& amount)
 {
 	std::auto_ptr<t_editor_artifact> new_artifact;
-	int                              new_count = count;
-	t_artifact_dialog dialog(parent, new_artifact, k_artifact_slot_none, false, artifact->get_type(), &new_count,
+	int                              new_amount = amount;
+	t_artifact_dialog dialog(parent, new_artifact, k_artifact_slot_none, false, artifact->get_type(), &new_amount,
 	                         true);
 
 	if (dialog.DoModal() == IDOK)
 	{
-		count = new_count;
+		amount = new_amount;
 		artifact = new_artifact;
 		return true;
 	}

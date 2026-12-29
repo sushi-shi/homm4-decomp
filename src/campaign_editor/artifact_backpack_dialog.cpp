@@ -22,7 +22,7 @@ t_artifact_backpack_dialog::t_artifact_backpack_dialog(UINT id, CWnd* parent, t_
 	: t_artifact_backpack_dialog_base(stack),
 	  t_artifact_list_dialog(m_artifact_copies),
 	  m_stack(stack),
-	  m_is_changed(false)
+	  m_modified(false)
 {
 	create(id, parent);
 }
@@ -35,20 +35,20 @@ t_artifact_backpack_dialog::~t_artifact_backpack_dialog()
 VA(0x00451160, 0xae)
 void t_artifact_backpack_dialog::apply()
 {
-	if (!is_modified())
+	if (!have_artifacts_changed())
 		return;
-	m_is_changed = true;
+	m_modified = true;
 	m_stack.set_artifacts(m_artifact_copies);
 }
 
 VA(0x00451210, 0xc)
 BOOL t_artifact_backpack_dialog::OnInitDialog()
 {
-	m_is_changed = false;
+	m_modified = false;
 	return t_artifact_list_dialog::OnInitDialog();
 }
 
-bool t_artifact_backpack_dialog::is_modified() const
+bool t_artifact_backpack_dialog::have_artifacts_changed() const
 {
 	int count = m_stack.get_artifact_count();
 	int i;

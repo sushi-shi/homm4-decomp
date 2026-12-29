@@ -43,11 +43,11 @@ namespace
 
 VA(0x004da6f0, 0x149)
 t_discrete_event_properties_effects_page::t_discrete_event_properties_effects_page(t_editor_discrete_event& event)
-	: m_event(event), m_changed(false)
+	: m_event(event), m_modified(false)
 {
-	create_dialog_template(IDD_EVENT_EFFECTS, "discrete_event_properties_effects", m_template);
+	create_dialog_template(IDD_EVENT_EFFECTS, "discrete_event_properties_effects", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x004da9e0, 0x71)
@@ -85,7 +85,7 @@ BOOL t_discrete_event_properties_effects_page::OnCommand(WPARAM wParam, LPARAM l
 VA(0x004daaf0, 0x188)
 BOOL t_discrete_event_properties_effects_page::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 
 	BOOL result = CPropertyPage::OnInitDialog();
 
@@ -123,7 +123,7 @@ void t_discrete_event_properties_effects_page::OnOK()
 	remove_carriage_returns(get_window_text(m_message_edit)).swap(message);
 	if (message != m_event.get_message())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_message(message);
 	}
 	for (t_material material = k_gold; material < k_material_count; enum_incr(material))
@@ -136,7 +136,7 @@ void t_discrete_event_properties_effects_page::OnOK()
 
 		if (amount != m_event.get_materials()[material])
 		{
-			m_changed = true;
+			m_modified = true;
 			m_event.get_materials()[material] = amount;
 		}
 	}

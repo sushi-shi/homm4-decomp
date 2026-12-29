@@ -71,9 +71,9 @@ namespace
 		t_garrison_page_base(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context, UINT id,
 		                     std::string const& table_name);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -83,17 +83,17 @@ namespace
 		afx_msg void on_custom_garrison_clicked();
 		DECLARE_MESSAGE_MAP()
 
-		void set_changed()
+		void set_modified()
 		{
-			m_changed = true;
+			m_modified = true;
 		}
 
 	private:
 		t_edit_adv_object_context const&  m_context;
 		CButton                           m_custom_garrison_button;
-		t_dialog_template                 m_template;
+		t_dialog_template                 m_dialog_template;
 		t_owned_ptr<t_army_troops_dialog> m_troops_dialog;
-		bool                              m_changed;
+		bool                              m_modified;
 		t_editor_garrisoned_adv_object&   m_object;
 		t_owned_ptr<t_editor_army_troops> m_garrison; // the one that the dialog changes
 	}; // SIZE(t_garrison_page_base, 0xe0)
@@ -105,11 +105,11 @@ namespace
 	VA(0x0051a650, 0xa7)
 	t_garrison_page_base::t_garrison_page_base(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context,
 	                                           UINT id, std::string const& table_name)
-		: m_context(context), m_changed(false), m_object(object)
+		: m_context(context), m_modified(false), m_object(object)
 	{
-		create_dialog_template(id, table_name, m_template);
+		create_dialog_template(id, table_name, m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x0051a7c0, 0x3c)
@@ -149,13 +149,13 @@ namespace
 		{
 			if (!m_object.has_garrison() || !(*m_garrison == m_object.get_garrison()))
 			{
-				m_changed = true;
+				m_modified = true;
 				m_object.set_garrison(*m_garrison);
 			}
 		}
 		else if (m_object.has_garrison())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.remove_garrison();
 		}
 	}
@@ -234,7 +234,7 @@ namespace
 
 		if (owner != m_object.get_owner())
 		{
-			set_changed();
+			set_modified();
 			m_object.set_owner(owner);
 		}
 
@@ -242,7 +242,7 @@ namespace
 
 		if (can_remove_garrison != m_object.can_remove_garrison() && owner != k_player_gray)
 		{
-			set_changed();
+			set_modified();
 			m_object.set_can_remove_garrison(can_remove_garrison);
 		}
 	}
@@ -267,9 +267,9 @@ namespace
 			RemovePage(m_events_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_garrison_page->is_changed() || m_events_page->is_changed();
+			return m_garrison_page->is_modified() || m_events_page->is_modified();
 		}
 
 	private:
@@ -323,7 +323,7 @@ bool edit_garrisoned_adv_object(CWnd* parent, t_editor_garrisoned_adv_object& ob
 {
 	t_garrisoned_adv_object_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }
 
 VA(0x0051b570, 0x1e4)
@@ -332,5 +332,5 @@ bool edit_garrisoned_adv_object(CWnd* parent, t_editor_ownable_garrisoned_adv_ob
 {
 	t_ownable_garrisoned_adv_object_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

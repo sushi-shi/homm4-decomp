@@ -99,9 +99,9 @@ namespace
 	public:
 		t_general_page_base(t_general_page_client& client, t_editor_town_base& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -109,31 +109,31 @@ namespace
 		virtual BOOL        OnInitDialog();
 		virtual void        OnOK();
 		virtual std::string get_alignment_text() const = 0;
-		afx_msg void        on_name_changed();
+		afx_msg void        on_change_name();
 		afx_msg void        on_custom_garrison_clicked();
 		afx_msg void        on_custom_name_clicked();
 		afx_msg void        OnDestroy();
 		DECLARE_MESSAGE_MAP()
 
-		void set_changed()
+		void set_modified()
 		{
-			m_changed = true;
+			m_modified = true;
 		}
 
 	private:
-		void        create_troops_dialog();
+		void        init_garrison_dialog();
 		std::string get_given_name() const; // empty if the game chooses the name
 		void        init_owner_box();
 		void        read_garrison();
 		void        read_name();
-		void        show_alignment();
-		void        show_name();
+		void        init_alignment_text();
+		void        init_name_controls();
 
 		t_general_page_client&            m_client;
 		t_editor_town_base&               m_object;
 		t_edit_adv_object_context const&  m_context;
-		t_dialog_template                 m_template;
-		bool                              m_changed;
+		t_dialog_template                 m_dialog_template;
+		bool                              m_modified;
 		t_player_color                    m_owner;
 		std::string                       m_name; // kept while the game chooses the name
 		bool                              m_has_valid_name;
@@ -155,7 +155,7 @@ namespace
 	}; // SIZE(t_general_page_base, 0x264)
 
 	BEGIN_MESSAGE_MAP(t_general_page_base, CPropertyPage)
-		ON_EN_CHANGE(IDC_NAME, on_name_changed)
+		ON_EN_CHANGE(IDC_NAME, on_change_name)
 		ON_BN_CLICKED(IDC_CUSTOM_TOWN_GARRISON, on_custom_garrison_clicked)
 		ON_BN_CLICKED(IDC_CUSTOM_TOWN_NAME, on_custom_name_clicked)
 		ON_WM_DESTROY()
@@ -164,11 +164,11 @@ namespace
 	VA(0x005331b0, 0x1c0)
 	t_general_page_base::t_general_page_base(t_general_page_client& client, t_editor_town_base& object,
 	                                         t_edit_adv_object_context const& context)
-		: m_client(client), m_object(object), m_context(context), m_changed(false)
+		: m_client(client), m_object(object), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_TOWN_PROPERTIES, "town_properties_general", m_template);
+		create_dialog_template(IDD_TOWN_PROPERTIES, "town_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x005334d0, 0xb2)
@@ -188,16 +188,16 @@ namespace
 	VA(0x00533590, 0x192)
 	BOOL t_general_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_owner = m_object.get_owner();
 		read_name();
 		m_has_custom_name = !m_name.empty();
 		read_garrison();
 		CPropertyPage::OnInitDialog();
-		show_alignment();
+		init_alignment_text();
 		init_owner_box();
-		show_name();
-		create_troops_dialog();
+		init_name_controls();
+		init_garrison_dialog();
 		return TRUE;
 	}
 
@@ -221,7 +221,7 @@ namespace
 		std::string    name;
 
 		get_given_name().swap(name);
-		m_changed = m_changed || is_garrison_changed || owner != m_object.get_owner() || name != m_object.get_given_name();
+		m_modified = m_modified || is_garrison_changed || owner != m_object.get_owner() || name != m_object.get_given_name();
 		m_object.set_owner(owner);
 		m_object.set_given_name(name);
 		if (is_garrison_changed)
@@ -252,7 +252,7 @@ namespace
 
 	// Chosen for the match, not proven: read the name and its validity here.
 	//
-	// Evidence: the random town at 0x5344f0 calls show_alignment. Moving the two
+	// Evidence: the random town at 0x5344f0 calls init_alignment_text. Moving the two
 	// assignments to OnInitDialog inlines it. Moving the custom-name test here
 	// changes the base page at 0x533590.
 	void t_general_page_base::read_name()
@@ -262,7 +262,7 @@ namespace
 	}
 
 	VA(0x00533a40, 0x15a)
-	void t_general_page_base::on_name_changed()
+	void t_general_page_base::on_change_name()
 	{
 		if (!m_name_edit.IsWindowEnabled())
 			return;
@@ -328,13 +328,13 @@ namespace
 	}
 
 	VA(0x00533db0, 0x81)
-	void t_general_page_base::show_alignment()
+	void t_general_page_base::init_alignment_text()
 	{
 		set_window_text(m_alignment_text, get_alignment_text());
 	}
 
 	VA(0x00533e40, 0xcd)
-	void t_general_page_base::create_troops_dialog()
+	void t_general_page_base::init_garrison_dialog()
 	{
 		m_troops_dialog.reset(new t_army_troops_dialog(IDD_TOWN_TROOPS, this, *m_garrison, m_context, false));
 		replace_dlg_item(*this, IDC_PANE, *m_troops_dialog);
@@ -344,7 +344,7 @@ namespace
 	}
 
 	VA(0x00533f10, 0x6f)
-	void t_general_page_base::show_name()
+	void t_general_page_base::init_name_controls()
 	{
 		if (m_has_custom_name)
 			set_window_text(m_name_edit, m_name);
@@ -459,18 +459,18 @@ namespace
 		if (m_link_button.GetCheck())
 		{
 			if (m_object.get_link_type() != k_link_player)
-				set_changed();
+				set_modified();
 
 			t_player_color player =
 				static_cast<t_player_color>(m_linked_player_box.GetItemData(m_linked_player_box.GetCurSel()));
 
 			if (player != m_object.get_linked_player())
-				set_changed();
+				set_modified();
 			m_object.set_linked_player(player);
 		}
 		else if (m_object.get_link_type() != k_link_none)
 		{
-			set_changed();
+			set_modified();
 			m_object.set_link_type(k_link_none);
 		}
 	}
@@ -667,9 +667,9 @@ namespace
 	public:
 		t_building_page_base(t_editor_town_base& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 		virtual void on_state_changed(t_building_tree_control& tree, HTREEITEM item,
@@ -697,8 +697,8 @@ namespace
 		void                             set_states(t_building_states const& states, HTREEITEM parent);
 
 		t_editor_town_base&     m_object;
-		t_dialog_template       m_template;
-		bool                    m_changed;
+		t_dialog_template       m_dialog_template;
+		bool                    m_modified;
 		bool                    m_has_custom_buildings;
 		bool                    m_has_fort; // among the usual buildings
 		CButton                 m_custom_buildings_button;
@@ -713,11 +713,11 @@ namespace
 
 	VA(0x00534b50, 0x17a)
 	t_building_page_base::t_building_page_base(t_editor_town_base& object)
-		: m_object(object), m_changed(false), m_building_tree(*this)
+		: m_object(object), m_modified(false), m_building_tree(*this)
 	{
-		create_dialog_template(IDD_TOWN_BUILDINGS, "town_properties_buildings", m_template);
+		create_dialog_template(IDD_TOWN_BUILDINGS, "town_properties_buildings", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00534da0, 0x43)
@@ -731,7 +731,7 @@ namespace
 	VA(0x00534df0, 0x165)
 	BOOL t_building_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		t_building_states const* states = m_object.get_buildings();
 
@@ -774,12 +774,12 @@ namespace
 
 		if (are_different(new_states, old_states))
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_buildings(states);
 		}
 		if (m_object.get_buildings() == NULL && m_has_fort != m_object.get_fort())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_fort(m_has_fort);
 		}
 	}
@@ -1016,7 +1016,7 @@ namespace
 	};
 
 
-	inline void enable_all(CCheckListBox& list)
+	inline void enable_all_items(CCheckListBox& list)
 	{
 		int count = list.GetCount();
 
@@ -1024,7 +1024,7 @@ namespace
 			list.Enable(i);
 	}
 
-	inline void disable_checked(CCheckListBox& list)
+	inline void disable_checked_items(CCheckListBox& list)
 	{
 		int count = list.GetCount();
 
@@ -1033,7 +1033,7 @@ namespace
 				list.Enable(i, FALSE);
 	}
 
-	inline void disable_unchecked(CCheckListBox& list)
+	inline void disable_unchecked_items(CCheckListBox& list)
 	{
 		int count = list.GetCount();
 
@@ -1047,16 +1047,16 @@ namespace
 	public:
 		t_spells_page(t_editor_town& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
-		afx_msg void on_allowed_spell_clicked();
+		afx_msg void on_potential_spell_clicked();
 		afx_msg void on_required_spell_clicked();
 		afx_msg void on_selection_changed();
 		DECLARE_MESSAGE_MAP()
@@ -1078,23 +1078,23 @@ namespace
 		void init_building_box();
 		void init_level_box();
 		void init_spell_lists();
-		void read_allowed_spell(int index);
+		void read_potential_spell(int index);
 		void read_required_spell(int index);
 		void show_spells();
 
 		t_editor_town&             m_object;
-		t_dialog_template          m_template;
-		bool                       m_changed;
+		t_dialog_template          m_dialog_template;
+		bool                       m_modified;
 		t_editor_town::t_spell_set m_required_spells;
-		t_editor_town::t_spell_set m_allowed_spells;
+		t_editor_town::t_spell_set m_potential_spells;
 		CComboBox                  m_building_box;
 		CComboBox                  m_level_box;
 		CCheckListBox              m_required_spell_list;
-		CCheckListBox              m_allowed_spell_list;
+		CCheckListBox              m_potential_spell_list;
 	}; // SIZE(t_spells_page, 0x1c8)
 
 	BEGIN_MESSAGE_MAP(t_spells_page, CPropertyPage)
-		ON_CLBN_CHKCHANGE(IDC_POTENTIAL_SPELLS, on_allowed_spell_clicked)
+		ON_CLBN_CHKCHANGE(IDC_POTENTIAL_SPELLS, on_potential_spell_clicked)
 		ON_CLBN_CHKCHANGE(IDC_REQUIRED_SPELLS, on_required_spell_clicked)
 		ON_CBN_SELCHANGE(IDC_MAGE_GUILD_BUILDING, on_selection_changed)
 		ON_CBN_SELCHANGE(IDC_SPELL_LEVEL, on_selection_changed)
@@ -1117,11 +1117,11 @@ namespace
 
 	VA(0x00535f60, 0x19d)
 	t_spells_page::t_spells_page(t_editor_town& object)
-		: m_object(object), m_changed(false)
+		: m_object(object), m_modified(false)
 	{
-		create_dialog_template(IDD_TOWN_SPELLS, "town_properties_spells", m_template);
+		create_dialog_template(IDD_TOWN_SPELLS, "town_properties_spells", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x005361b0, 0x55)
@@ -1130,15 +1130,15 @@ namespace
 		DDX_Control(pDX, IDC_MAGE_GUILD_BUILDING, m_building_box);
 		DDX_Control(pDX, IDC_SPELL_LEVEL, m_level_box);
 		DDX_Control(pDX, IDC_REQUIRED_SPELLS, m_required_spell_list);
-		DDX_Control(pDX, IDC_POTENTIAL_SPELLS, m_allowed_spell_list);
+		DDX_Control(pDX, IDC_POTENTIAL_SPELLS, m_potential_spell_list);
 	}
 
 	VA(0x00536210, 0x5e)
 	BOOL t_spells_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_required_spells = m_object.get_required_spells();
-		m_allowed_spells = m_object.get_allowed_spells();
+		m_potential_spells = m_object.get_allowed_spells();
 		CPropertyPage::OnInitDialog();
 		init_building_box();
 		init_level_box();
@@ -1151,24 +1151,24 @@ namespace
 	void t_spells_page::OnOK()
 	{
 		CPropertyPage::OnOK();
-		if (m_required_spells != m_object.get_required_spells() || m_allowed_spells != m_object.get_allowed_spells())
+		if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_allowed_spells())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_required_spells(m_required_spells);
-			m_object.set_allowed_spells(m_allowed_spells);
+			m_object.set_allowed_spells(m_potential_spells);
 		}
 	}
 
 	VA(0x00536300, 0xaf)
-	void t_spells_page::on_allowed_spell_clicked()
+	void t_spells_page::on_potential_spell_clicked()
 	{
-		int index = m_allowed_spell_list.GetCurSel();
+		int index = m_potential_spell_list.GetCurSel();
 
-		read_allowed_spell(index);
+		read_potential_spell(index);
 
-		t_spell spell = static_cast<t_spell>(m_allowed_spell_list.GetItemData(index));
+		t_spell spell = static_cast<t_spell>(m_potential_spell_list.GetItemData(index));
 
-		if (!m_allowed_spells[spell] && m_required_spells[spell])
+		if (!m_potential_spells[spell] && m_required_spells[spell])
 		{
 			index = find_item(m_required_spell_list, spell);
 			m_required_spell_list.SetCheck(index, BST_UNCHECKED);
@@ -1185,43 +1185,43 @@ namespace
 
 		t_spell spell = static_cast<t_spell>(m_required_spell_list.GetItemData(index));
 
-		if (m_required_spells[spell] && !m_allowed_spells[spell])
+		if (m_required_spells[spell] && !m_potential_spells[spell])
 		{
-			index = find_item(m_allowed_spell_list, spell);
-			m_allowed_spell_list.SetCheck(index, BST_CHECKED);
-			read_allowed_spell(index);
+			index = find_item(m_potential_spell_list, spell);
+			m_potential_spell_list.SetCheck(index, BST_CHECKED);
+			read_potential_spell(index);
 		}
 	}
 
 	// The town must keep enough spells: the last ones cannot be unchecked.
 	VA(0x00536460, 0x229)
-	void t_spells_page::read_allowed_spell(int index)
+	void t_spells_page::read_potential_spell(int index)
 	{
-		t_spell spell = static_cast<t_spell>(m_allowed_spell_list.GetItemData(index));
+		t_spell spell = static_cast<t_spell>(m_potential_spell_list.GetItemData(index));
 
-		if (m_allowed_spell_list.GetCheck(index))
+		if (m_potential_spell_list.GetCheck(index))
 		{
-			if (m_allowed_spells[spell])
+			if (m_potential_spells[spell])
 				return;
-			m_allowed_spells.set(spell);
-			enable_all(m_allowed_spell_list);
+			m_potential_spells.set(spell);
+			enable_all_items(m_potential_spell_list);
 		}
 		else
 		{
-			if (!m_allowed_spells[spell])
+			if (!m_potential_spells[spell])
 				return;
-			m_allowed_spells.reset(spell);
+			m_potential_spells.reset(spell);
 
 			int spell_count = get_spell_count();
-			int allowed_count = 0;
-			int item_count = m_allowed_spell_list.GetCount();
+			int potential_count = 0;
+			int item_count = m_potential_spell_list.GetCount();
 			int i;
 
 			for (i = 0; i < item_count; i++)
-				if (m_allowed_spells[m_allowed_spell_list.GetItemData(i)])
-					allowed_count++;
-			if (allowed_count == spell_count)
-				disable_checked(m_allowed_spell_list);
+				if (m_potential_spells[m_potential_spell_list.GetItemData(i)])
+					potential_count++;
+			if (potential_count == spell_count)
+				disable_checked_items(m_potential_spell_list);
 		}
 	}
 
@@ -1253,14 +1253,14 @@ namespace
 				if (m_required_spells[m_required_spell_list.GetItemData(i)])
 					required_count++;
 			if (required_count == spell_count)
-				disable_unchecked(m_required_spell_list);
+				disable_unchecked_items(m_required_spell_list);
 		}
 		else
 		{
 			if (!m_required_spells[spell])
 				return;
 			m_required_spells.reset(spell);
-			enable_all(m_required_spell_list);
+			enable_all_items(m_required_spell_list);
 		}
 	}
 
@@ -1271,7 +1271,7 @@ namespace
 		int              level = get_selected_level();
 
 		m_required_spell_list.ResetContent();
-		m_allowed_spell_list.ResetContent();
+		m_potential_spell_list.ResetContent();
 
 		t_town_type town_type = m_object.get_type();
 		t_town_type alignment;
@@ -1300,7 +1300,7 @@ namespace
 				std::string name = get_spell_name(spell);
 
 				insert_item(m_required_spell_list, name, spell);
-				insert_item(m_allowed_spell_list, name, spell);
+				insert_item(m_potential_spell_list, name, spell);
 			}
 		}
 	}
@@ -1325,7 +1325,7 @@ namespace
 	void t_spells_page::show_spells()
 	{
 		int required_count = 0;
-		int allowed_count = 0;
+		int potential_count = 0;
 		int item_count = m_required_spell_list.GetCount();
 		int i;
 
@@ -1337,19 +1337,19 @@ namespace
 			if (is_required)
 				required_count++;
 
-			bool is_allowed = m_allowed_spells[m_allowed_spell_list.GetItemData(i)];
+			bool is_potential = m_potential_spells[m_potential_spell_list.GetItemData(i)];
 
-			m_allowed_spell_list.SetCheck(i, is_allowed);
-			if (is_allowed)
-				allowed_count++;
+			m_potential_spell_list.SetCheck(i, is_potential);
+			if (is_potential)
+				potential_count++;
 		}
 
 		int spell_count = get_spell_count();
 
 		if (required_count == spell_count)
-			disable_unchecked(m_required_spell_list);
-		if (allowed_count == spell_count)
-			disable_checked(m_allowed_spell_list);
+			disable_unchecked_items(m_required_spell_list);
+		if (potential_count == spell_count)
+			disable_checked_items(m_potential_spell_list);
 	}
 
 	// How many skills a school teaches.
@@ -1360,9 +1360,9 @@ namespace
 	public:
 		t_skills_page_base(t_editor_town_base& object, t_skill_set const& possible_skills, std::string const& table_name);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -1376,8 +1376,8 @@ namespace
 	private:
 		t_skill_set const&  m_possible_skills;
 		t_editor_town_base& m_object;
-		t_dialog_template   m_template;
-		bool                m_changed;
+		t_dialog_template   m_dialog_template;
+		bool                m_modified;
 
 	protected:
 		CButton                  m_custom_skills_button;
@@ -1392,11 +1392,11 @@ namespace
 	VA(0x00536dd0, 0xb2)
 	t_skills_page_base::t_skills_page_base(t_editor_town_base& object, t_skill_set const& possible_skills,
 	                                       std::string const& table_name)
-		: m_possible_skills(possible_skills), m_object(object), m_changed(false)
+		: m_possible_skills(possible_skills), m_object(object), m_modified(false)
 	{
-		create_dialog_template(IDD_TOWN_SKILLS, table_name, m_template);
+		create_dialog_template(IDD_TOWN_SKILLS, table_name, m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00536f20, 0x31)
@@ -1447,7 +1447,7 @@ namespace
 
 		if (has_custom_skills != m_object.has_custom_skills())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_custom_skills(has_custom_skills);
 		}
 
@@ -1470,13 +1470,13 @@ namespace
 		if (allowed_skills != m_object.get_allowed_skills())
 		{
 			if (has_custom_skills)
-				m_changed = true;
+				m_modified = true;
 			m_object.set_allowed_skills(allowed_skills);
 		}
 		if (required_skills != m_object.get_required_skills())
 		{
 			if (has_custom_skills)
-				m_changed = true;
+				m_modified = true;
 			m_object.set_required_skills(required_skills);
 		}
 	}
@@ -1737,10 +1737,10 @@ namespace
 		                  t_shared_ptr<t_building_page_base> building_page, t_shared_ptr<t_skills_page_base> skills_page);
 		virtual ~t_town_sheet_base();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_building_page->is_changed() || m_events_page->is_changed()
-			       || m_ai_data_page->is_changed() || (m_skills_page.get() != NULL && m_skills_page->is_changed());
+			return m_general_page->is_modified() || m_building_page->is_modified() || m_events_page->is_modified()
+			       || m_ai_data_page->is_modified() || (m_skills_page.get() != NULL && m_skills_page->is_modified());
 		}
 
 		virtual void disable_ok_button();
@@ -1839,9 +1839,9 @@ namespace
 				RemovePage(m_spells_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_town_sheet_base::is_changed() || (m_spells_page.get() != NULL && m_spells_page->is_changed());
+			return t_town_sheet_base::is_modified() || (m_spells_page.get() != NULL && m_spells_page->is_modified());
 		}
 
 	private:
@@ -1930,7 +1930,7 @@ bool edit_town(CWnd* parent, t_editor_town& object, t_edit_adv_object_context co
 {
 	t_town_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }
 
 VA(0x00538c60, 0xc5)
@@ -1938,5 +1938,5 @@ bool edit_town(CWnd* parent, t_editor_random_town& object, t_edit_adv_object_con
 {
 	t_random_town_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

@@ -9,11 +9,11 @@
 
 VA(0x0044e400, 0x137)
 t_ai_data_property_page::t_ai_data_property_page(t_ai_importance importance, t_handler_1<t_ai_importance> handler)
-	: m_importance(importance), m_changed(false), m_handler(handler)
+	: m_importance(importance), m_modified(false), m_handler(handler)
 {
-	create_dialog_template(IDD_AI_DATA_PROPERTY_PAGE, "properties_ai_importance", m_template);
+	create_dialog_template(IDD_AI_DATA_PROPERTY_PAGE, "properties_ai_importance", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x0044e600, 0x19)
@@ -26,7 +26,7 @@ VA(0x0044e620, 0x8e)
 BOOL t_ai_data_property_page::OnInitDialog()
 {
 	CPropertyPage::OnInitDialog();
-	m_changed = false;
+	m_modified = false;
 	insert_item(m_importance_box, k_ai_importance_normal_str, k_ai_importance_normal);
 	insert_item(m_importance_box, k_ai_importance_high_str, k_ai_importance_high);
 	insert_item(m_importance_box, k_ai_importance_vital_str, k_ai_importance_vital);
@@ -44,6 +44,6 @@ void t_ai_data_property_page::OnOK()
 	if (importance != m_importance)
 	{
 		m_handler(importance);
-		m_changed = true;
+		m_modified = true;
 	}
 }

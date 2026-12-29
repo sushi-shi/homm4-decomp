@@ -24,19 +24,19 @@ public:
 	~t_artifact_backpack_dialog();
 
 	void apply();
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_is_changed;
+		return m_modified;
 	}
 
 protected:
 	virtual BOOL OnInitDialog();
 
 private:
-	bool is_modified() const;
+	bool have_artifacts_changed() const;
 
 	t_editor_army_stack& m_stack;
-	bool                 m_is_changed;
+	bool                 m_modified;
 }; // SIZE(t_artifact_backpack_dialog, 0x130)
 
 #endif

@@ -44,7 +44,7 @@ protected:
 	virtual std::string      get_event_name(int index) const;
 
 private:
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 }; // SIZE(t_complex_scriptable_built_in_event_list_dialog, 0xe0)
 
 template <class t_object, size_t t_count>
@@ -54,8 +54,8 @@ t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::t_complex_sc
 {
 	typedef t_complex_scriptable_traits<t_object> t_traits;
 
-	create_dialog_template(t_traits::k_built_in_event_list_id, t_traits::k_built_in_event_list_table_name, m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(t_traits::k_built_in_event_list_id, t_traits::k_built_in_event_list_table_name, m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_complex_scriptable_built_in_event_list_dialog>();
 }
 
@@ -76,13 +76,13 @@ class t_complex_scriptable_properties_events_page_base : public CPropertyPage
 public:
 	t_complex_scriptable_properties_events_page_base(UINT id, char const* table_name)
 	{
-		create_dialog_template(id, table_name, m_template);
+		create_dialog_template(id, table_name, m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 private:
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 }; // SIZE(t_complex_scriptable_properties_events_page_base, 0x90)
 
 template <class t_object>
@@ -91,9 +91,9 @@ class t_complex_scriptable_properties_events_page : public t_complex_scriptable_
 public:
 	t_complex_scriptable_properties_events_page(t_object& object, t_edit_script_context_info const& context);
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_changed;
+		return m_modified;
 	}
 
 protected:
@@ -123,7 +123,7 @@ private:
 
 	t_object&                         m_object;
 	t_edit_script_context_info const& m_context;
-	bool                              m_changed;
+	bool                              m_modified;
 	t_built_in_event_vector           m_built_in_events;
 	t_timed_event_vector              m_timed_events;
 	t_triggerable_event_vector        m_triggerable_events;
@@ -137,7 +137,7 @@ template <class t_object>
 t_complex_scriptable_properties_events_page<t_object>::t_complex_scriptable_properties_events_page(
 	t_object& object, t_edit_script_context_info const& context)
 	: t_complex_scriptable_properties_events_page_base(t_traits::k_events_page_id, t_traits::k_events_page_table_name),
-	  m_object(object), m_context(context), m_changed(false)
+	  m_object(object), m_context(context), m_modified(false)
 {
 }
 
@@ -169,7 +169,7 @@ BOOL t_complex_scriptable_properties_events_page<t_object>::OnCommand(WPARAM wPa
 template <class t_object>
 BOOL t_complex_scriptable_properties_events_page<t_object>::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	read_built_in_events();
 	m_timed_events = m_object.get_timed_events();
 	m_triggerable_events = m_object.get_triggerable_events();
@@ -264,22 +264,22 @@ void t_complex_scriptable_properties_events_page<t_object>::OnOK()
 		m_event_lists[category]->UpdateData();
 	if (have_built_in_events_changed())
 	{
-		m_changed = true;
+		m_modified = true;
 		write_built_in_events();
 	}
 	if (m_timed_events != m_object.get_timed_events())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_timed_events(m_timed_events);
 	}
 	if (m_triggerable_events != m_object.get_triggerable_events())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_triggerable_events(m_triggerable_events);
 	}
 	if (m_continuous_events != m_object.get_continuous_events())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_continuous_events(m_continuous_events);
 	}
 }

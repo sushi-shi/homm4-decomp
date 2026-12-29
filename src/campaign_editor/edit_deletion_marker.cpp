@@ -21,9 +21,9 @@ namespace
 	public:
 		t_deletion_marker_properties_dialog(CWnd* parent, t_editor_deletion_marker& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -34,8 +34,8 @@ namespace
 	private:
 		t_editor_deletion_marker&        m_object;
 		t_edit_adv_object_context const& m_context;
-		bool                             m_changed;
-		t_dialog_template                m_template;
+		bool                             m_modified;
+		t_dialog_template                m_dialog_template;
 		CComboBox                        m_name_box;
 	};
 }
@@ -48,8 +48,8 @@ t_deletion_marker_properties_dialog::t_deletion_marker_properties_dialog(CWnd* p
 
 	translate(data, "deletion_marker_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	if (!InitModalIndirect(m_template.get(), parent))
+	data.create_template(m_dialog_template);
+	if (!InitModalIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_deletion_marker_properties_dialog>();
 }
 
@@ -62,7 +62,7 @@ void t_deletion_marker_properties_dialog::DoDataExchange(CDataExchange* pDX)
 VA(0x0051a3b0, 0x88)
 BOOL t_deletion_marker_properties_dialog::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 
 	BOOL                              result = CDialog::OnInitDialog();
 	t_editor_name_set const&          names = m_context.get_deletion_marker_names();
@@ -84,7 +84,7 @@ void t_deletion_marker_properties_dialog::OnOK()
 	get_window_text(m_name_box).swap(name);
 	if (name != m_object.get_marker_name())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_marker_name(name);
 	}
 }
@@ -94,5 +94,5 @@ bool edit_deletion_marker(CWnd* parent, t_editor_deletion_marker& object, t_edit
 {
 	t_deletion_marker_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

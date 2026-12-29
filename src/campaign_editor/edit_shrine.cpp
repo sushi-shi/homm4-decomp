@@ -29,9 +29,9 @@ namespace
 		t_shrine_properties_dialog_base(CWnd* parent, t_editor_shrine_base& object, t_alignment_set const& alignments,
 		                                UINT id);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -47,10 +47,10 @@ namespace
 
 		t_editor_shrine_base& m_object;
 		t_alignment_set       m_alignments;
-		t_dialog_template     m_template;
+		t_dialog_template     m_dialog_template;
 
 	protected:
-		bool m_changed;
+		bool m_modified;
 
 	private:
 		t_editor_shrine_base::t_spell_set m_spells;
@@ -93,8 +93,8 @@ t_shrine_properties_dialog_base::t_shrine_properties_dialog_base(CWnd* parent, t
 
 	translate(data, "shrine_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x005321b0, 0x19)
@@ -106,7 +106,7 @@ void t_shrine_properties_dialog_base::DoDataExchange(CDataExchange* pDX)
 VA(0x005321d0, 0xad)
 BOOL t_shrine_properties_dialog_base::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_spells = m_object.get_allowed_spells();
 	CDialog::OnInitDialog();
 	fill_spell_list();
@@ -118,7 +118,7 @@ VA(0x00532280, 0x4f)
 void t_shrine_properties_dialog_base::OnOK()
 {
 	CDialog::OnOK();
-	m_changed = m_spells != m_object.get_allowed_spells();
+	m_modified = m_spells != m_object.get_allowed_spells();
 	m_object.set_allowed_spells(m_spells);
 }
 
@@ -202,7 +202,7 @@ void t_random_shrine_properties_dialog::OnOK()
 {
 	t_shrine_properties_dialog_base::OnOK();
 	if (m_link_pane->apply())
-		m_changed = true;
+		m_modified = true;
 }
 
 VA(0x00532900, 0x109)
@@ -210,7 +210,7 @@ bool edit_shrine(CWnd* parent, t_editor_shrine& object, t_edit_adv_object_contex
 {
 	t_shrine_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }
 
 VA(0x00532a10, 0xfd)
@@ -218,5 +218,5 @@ bool edit_shrine(CWnd* parent, t_editor_random_shrine& object, t_edit_adv_object
 {
 	t_random_shrine_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

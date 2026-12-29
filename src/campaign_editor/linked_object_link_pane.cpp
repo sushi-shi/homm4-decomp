@@ -21,8 +21,8 @@ t_linked_object_link_pane::t_linked_object_link_pane(CWnd* parent, t_editor_link
                                                      t_edit_adv_object_context const& context)
 	: m_context(context), m_object(object)
 {
-	create_dialog_template(IDD_LINKED_OBJECT_LINK, "linked_object_link", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_LINKED_OBJECT_LINK, "linked_object_link", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_linked_object_link_pane>();
 }
 
@@ -168,7 +168,7 @@ void t_linked_object_link_pane::on_link_town_clicked()
 }
 
 VA(0x005caf70, 0x59)
-void t_linked_object_link_pane::OnSetFocus(CWnd* old_window)
+void t_linked_object_link_pane::OnSetFocus(CWnd* pOldWnd)
 {
 	if (m_none_button.GetCheck() != BST_UNCHECKED)
 		m_none_button.SetFocus();

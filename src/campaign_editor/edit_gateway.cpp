@@ -22,9 +22,9 @@ namespace
 	public:
 		t_gateway_properties_dialog(CWnd* parent, t_editor_gateway& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -37,8 +37,8 @@ namespace
 
 	private:
 		t_editor_gateway& m_object;
-		bool              m_changed;
-		t_dialog_template m_template;
+		bool              m_modified;
+		t_dialog_template m_dialog_template;
 		bool              m_is_custom;
 		bool              m_ok_enabled;
 		CButton           m_ok_button;
@@ -56,14 +56,14 @@ END_MESSAGE_MAP()
 
 VA(0x0051d900, 0x2e6)
 t_gateway_properties_dialog::t_gateway_properties_dialog(CWnd* parent, t_editor_gateway& object)
-	: m_object(object), m_changed(false)
+	: m_object(object), m_modified(false)
 {
 	t_dialog_template_data data(IDD_GATEWAY_PROPERTIES);
 
 	translate(data, "gateway_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	if (!InitModalIndirect(m_template.get(), parent))
+	data.create_template(m_dialog_template);
+	if (!InitModalIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_gateway_properties_dialog>();
 }
 
@@ -79,7 +79,7 @@ void t_gateway_properties_dialog::DoDataExchange(CDataExchange* pDX)
 VA(0x0051de50, 0x7c)
 BOOL t_gateway_properties_dialog::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_is_custom = false;
 
 	BOOL               result = CDialog::OnInitDialog();
@@ -109,7 +109,7 @@ void t_gateway_properties_dialog::OnOK()
 		get_window_text(m_name_edit).swap(name);
 	if (name != m_object.get_custom_name())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_custom_name(name);
 	}
 }
@@ -163,5 +163,5 @@ bool edit_gateway(CWnd* parent, t_editor_gateway& object, t_edit_adv_object_cont
 {
 	t_gateway_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

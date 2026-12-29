@@ -22,9 +22,9 @@ namespace
 	public:
 		t_creature_stack_properties_dialog(CWnd* parent, t_editor_creature_stack& stack);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_is_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -41,8 +41,8 @@ namespace
 		void disable_quantity();
 
 		t_editor_creature_stack&                m_stack;
-		t_dialog_template                       m_template;
-		bool                                    m_is_changed;
+		t_dialog_template                       m_dialog_template;
+		bool                                    m_modified;
 		bool                                    m_has_custom_quantity; // or the game chooses it
 		CComboBox                               m_type_box;
 		CEdit                                   m_quantity_edit;
@@ -69,16 +69,16 @@ void t_creature_stack_properties_dialog::DoDataExchange(CDataExchange* pDX)
 
 VA(0x00519610, 0x16f)
 t_creature_stack_properties_dialog::t_creature_stack_properties_dialog(CWnd* parent, t_editor_creature_stack& stack)
-	: m_stack(stack), m_is_changed(false)
+	: m_stack(stack), m_modified(false)
 {
-	create_dialog_template(IDD_CREATURE_STACK_PROPERTIES, "creature_stack_properties", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_CREATURE_STACK_PROPERTIES, "creature_stack_properties", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00519840, 0x117)
 BOOL t_creature_stack_properties_dialog::OnInitDialog()
 {
-	m_is_changed = false;
+	m_modified = false;
 	m_has_custom_quantity = m_stack.get_count() > 0;
 	CDialog::OnInitDialog();
 	for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
@@ -120,7 +120,7 @@ void t_creature_stack_properties_dialog::OnOK()
 		else if (count > k_maximum_quantity)
 			count = k_maximum_quantity;
 	}
-	m_is_changed = m_is_changed || m_backpack_dialog->is_changed() || type != m_stack.get_creature_type()
+	m_modified = m_modified || m_backpack_dialog->is_modified() || type != m_stack.get_creature_type()
 	               || count != m_stack.get_count();
 	m_stack.set_creature_type(type);
 	m_stack.set_count(count);
@@ -197,5 +197,5 @@ bool edit_creature_stack(CWnd* parent, t_editor_creature_stack& stack)
 {
 	t_creature_stack_properties_dialog dialog(parent, stack);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

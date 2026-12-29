@@ -36,7 +36,7 @@ private:
 	CButton                                  m_close_button;
 	CListCtrl                                m_model_list;
 	t_adv_object_palette&                    m_palette;
-	t_dialog_template                        m_template;
+	t_dialog_template                        m_dialog_template;
 	bool                                     m_is_initialized;
 	t_owned_ptr<t_adv_object_palette_window> m_window;
 	CSize                                    m_size; // window size at initialization, then client size after OnSize

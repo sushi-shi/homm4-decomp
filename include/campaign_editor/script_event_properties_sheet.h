@@ -33,7 +33,7 @@ public:
 	~t_script_event_properties_sheet();
 
 	void add_pages(); // behind those of the derived class
-	bool is_changed() const;
+	bool is_modified() const;
 
 	virtual void disable_ok_button();
 	virtual void enable_ok_button();
@@ -44,7 +44,7 @@ protected:
 
 private:
 	t_owned_ptr<t_script_event_properties_script_page> m_script_page;
-	int                                                m_disable_count;
+	int                                                m_ok_button_disable_count;
 	CButton                                            m_ok_button;
 }; // SIZE(t_script_event_properties_sheet, 0xd0)
 

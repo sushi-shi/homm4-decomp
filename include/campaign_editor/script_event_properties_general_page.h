@@ -15,18 +15,18 @@ public:
 	t_script_event_properties_general_page(UINT id, char const* table_name, t_event_properties_parent_sheet& sheet,
 	                                       t_editor_script_event& event)
 	{
-		create_dialog_template(id, table_name, m_template);
+		create_dialog_template(id, table_name, m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
-	bool is_changed() const
+	bool is_modified() const
 	{
 		return false;
 	}
 
 private:
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 }; // SIZE(t_script_event_properties_general_page, 0x90)
 
 #endif

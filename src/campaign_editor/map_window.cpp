@@ -2851,6 +2851,52 @@ namespace
 	};
 }
 
+// Each viewer handles only the changes it needs.
+void t_map_window_static_state_viewer::on_brush_size_changed(int old_size, int new_size)
+{
+}
+
+void t_map_window_static_state_viewer::on_elevation_brush_size_changed(int old_size, int new_size)
+{
+}
+
+void t_map_window_static_state_viewer::on_enable_animation_changed(bool enable_animation)
+{
+}
+
+void t_map_window_static_state_viewer::on_max_elevation_distance_changed(int old_distance, int new_distance)
+{
+}
+
+void t_map_window_static_state_viewer::on_mode_changed(t_map_window_mode old_mode, t_map_window_mode new_mode)
+{
+}
+
+void t_map_window_static_state_viewer::on_obstacle_brush_changed()
+{
+}
+
+void t_map_window_static_state_viewer::on_obstacle_brush_erases_changed()
+{
+}
+
+void t_map_window_static_state_viewer::on_player_changed(t_player_color old_player, t_player_color new_player)
+{
+}
+
+void t_map_window_static_state_viewer::on_road_type_changed(t_road_type old_type, t_road_type new_type)
+{
+}
+
+void t_map_window_static_state_viewer::on_rock_terrain_type_changed(t_rock_terrain_type old_type, t_rock_terrain_type new_type)
+{
+}
+
+void t_map_window_static_state_viewer::on_terrain_type_changed(t_terrain_type old_type, int old_subtype,
+                                                             t_terrain_type new_type, int new_subtype)
+{
+}
+
 VA(0x005eb680, 0x91)
 void t_map_window::add_static_state_viewer(t_map_window_static_state_viewer& viewer)
 {

@@ -58,6 +58,14 @@ t_obstacle_tool_options_dialog::~t_obstacle_tool_options_dialog()
 		DestroyWindow();
 }
 
+CSize t_obstacle_tool_options_dialog::get_size() const
+{
+	CRect rect;
+
+	GetWindowRect(&rect);
+	return rect.Size();
+}
+
 VA(0x0060e340, 0x76)
 void t_obstacle_tool_options_dialog::DoDataExchange(CDataExchange* pDX)
 {

@@ -118,7 +118,7 @@ private:
 	{
 		return *m_adventure_map;
 	}
-	// After every change is possible, also of the number of levels.
+	// Undo and redo can remove the displayed level.
 	void update_map()
 	{
 		if (m_renderer->get_view_level() >= get_map().get_num_levels())
@@ -136,7 +136,7 @@ private:
 
 	t_mini_map_window&               m_window;
 	t_mini_map_window_client&        m_client;
-	t_campaign_doc*                  m_document; // null for none
+	t_campaign_doc*                  m_document; // NULL when no map is open
 	int                              m_map_id;
 	t_editor_adventure_map const*    m_adventure_map;
 	t_shared_ptr<t_back_buffer>      m_back_buffer;
@@ -478,8 +478,8 @@ static CSize get_window_size()
 
 static t_fixed_size_control_bar::t_creation_info get_creation_info(CWnd* parent, UINT id)
 {
-	static CString const s_class_name =
-		AfxRegisterWndClass(CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW, LoadCursor(NULL, IDC_ARROW), (HBRUSH)(COLOR_3DFACE + 1));
+	static CString const s_class_name = AfxRegisterWndClass(
+		CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW, LoadCursor(NULL, IDC_ARROW), reinterpret_cast<HBRUSH>(COLOR_3DFACE + 1));
 	t_fixed_size_control_bar::t_creation_info info;
 
 	info.class_name = s_class_name;

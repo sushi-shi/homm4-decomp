@@ -487,8 +487,7 @@ static t_fixed_size_control_bar::t_creation_info get_creation_info(CWnd* parent,
 	info.window_name = k_mini_map_caption_str.c_str();
 	info.id = id;
 	info.style = WS_CHILD | WS_VISIBLE | CBRS_LEFT | CBRS_TOOLTIPS;
-	info.extended_style = k_sec_bar_own_borders | k_sec_bar_gripper | k_sec_bar_close_button | k_sec_bar_expand_button;
-
+	info.extended_style = CBRS_EX_COOL;
 	info.size = get_window_size();
 	info.parent = parent;
 	return info;
@@ -549,6 +548,6 @@ void t_mini_map_window::OnSize(UINT nType, int cx, int cy)
 	CRect rect;
 
 	t_fixed_size_control_bar::OnSize(nType, cx, cy);
-	calc_client_rect(rect);
+	GetInsideRect(rect);
 	m_inner_window->MoveWindow(rect);
 }

@@ -6,13 +6,15 @@ file	functions	changed	left	sha256
 # 1: abbreviate_number to adventure_events_visiblity
 src/game/abbreviate_number.cpp	3	0		61809f19330329933eb0bf597491943ae262794c155682ab8c149e2fca036e6b
 include/game/abbreviate_number.h	0	0		f3b45b859533caf2c1d67414fff334c026abb260ac77343518801a8855cfaf6e
-src/game/abstract_adv_object.cpp	10	0		6b32126a0d4238d500b51152a9800990b1dcb07026613c26373b7913f00069fa
+src/game/abstract_adv_object.cpp	10	0		b6d4c623aa448697f38a31b84a4d2934ef1fce9d736d7cf51288c6df91770a72
 include/game/abstract_adv_object.h	0	0		b409cd5c30f5be9d6aad4bbe682d71b0829c17589a7c3db7a49bcd21f6571439
 src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build	18a02debcaf88ed9482e1f1499085380cf89b4d850146270e333773db328bc79
 include/game/abstract_adventure_map.h	8	0		558c9b26491d0b5e0b4810c3c6d92106413aeea8dfe3927beaa857189218cf8f
+src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build	e1fbe3ed8d0099b01fef2b1b8a0fb50422b5097d8b511e058ec81e727a751d61
+include/game/abstract_adventure_map.h	8	0		3c3d64bb7ca27603bf97270d62b05a14f5201674b6c1f73daee8e84b56ba7531
+src/game/abstract_adv_actor.cpp	48	1		669aabd8a05ee0e22b10e63c2963ae745ee962ce30429d55edf39b3f73f27fe6
 src/game/abstract_bitmap.cpp	6	0		9c28d1ed486ba4e238d07e4bc579136922c850990dee7f395657bd3f2d9d86bc
 include/game/abstract_bitmap.h	20	0		d7df00b11de5243517da25332c62933dc47e4fbb6c8969a5c7b2c228a0c61696
-src/game/abstract_adv_actor.cpp	48	1		323f258854f66b7f54a34149cc56628ddda040ef112ec4b9e3ed7647f9e160cc
 include/game/abstract_adv_object_visitor.h	1	0		739819370a14d3fa9dfdf83d955674fcf8ac4f7645890016cfc55cf8fb4d4d99
 include/game/abstract_combat_ai_action.h	5	0	read twice	5a84e7117582f81e7e875aa9b5f87237918bccbb44bba750ba46ef666522b8f4
 src/game/abstract_combat_ai_spell_action.cpp	4	0	read twice	d87372b5c4b84de5e721b6a5a5e7adf7c1303a43ba8051a562da0af13774ebf3
@@ -22,23 +24,23 @@ include/game/abstract_combat_object.h	18	0		3a343fa332f6a44b759ee95cac02c4a7732c
 include/game/abstract_creature.h	3	0		84e6b33824ba4df1eb86b15fd88c0b1b3e92d70a0c04da810ebdf9193ca69c69
 src/game/abstract_file.cpp	0	0		7daf00f485424fbc7b851dea8014a6328f0fa1f7bea5a5407662d74ca3ca29b0
 include/game/abstract_file.h	3	0		eff67bf619d73d61e8876b512d0622337efad56c2f9077f464ad0427a5f5d151
-src/game/abstract_grail_data_source.cpp	1	0		8c2e3d3112b0e637f73aab41f70afbe6cf37d593d0670860fc80db5c0b42db30
+src/game/abstract_grail_data_source.cpp	1	0		65bb7cbf9d6e4b53f2475d19cfba152a3d5fec8f62c0fa8fdaec958067ab5df1
 include/game/abstract_grail_data_source.h	1	0		174407492c49fbe0646e1a127328c543bf44891bf55baceaac20e1baad58a5f6
 src/game/abstract_resource_cache.cpp	6	0		a3e8e542164822fd6f8e3a2753707eca3ed6758f739d6e87b4b73d46d6022256
 include/game/abstract_resource_cache.h	16	0		afe67c5a630e287b399a4281a00baefa69a01ddb219bf86432628caebfcdeb9b
 include/game/abstract_resource_file.h	1	0		8b247c4c362c234616cd421bd0c616372172d9955598e9cb88408844eb552e24
-src/game/abstract_script_action.cpp	25	0		60ac2075965c5a2509609351745dd1283548e7eb932eb8ad18bc181fe694ebd4
-include/game/abstract_script_action.h	6	0		4d59f5cf8a327591df287e9051f949895db7360ff5620c84d38ac191227c18b4
-src/game/abstract_script_expression.cpp	14	0		0bb45c04e6280dfb271468adba2177847e292835113b59c7a0696f474b9739de
-include/game/abstract_script_expression.h	16	0		a9970cc2244e70983b56ff3de4142f4ce8ed219feec635002d537756e5d9c5b5
-src/game/abstract_stationary_adv_object.cpp	44	1		9b305b1f98e0bbc52c38c8fa29c24ce2692a727da46e16cfc69aadb484480185
-include/game/abstract_stationary_adv_object.h	0	0		c261f207344dc1a07bd9ac10685019a531e5ccb29adc82d7dadcde9056d7ecef
+src/game/abstract_script_action.cpp	25	0		a2dee08077960d3f98abf1ff54d2ff21804393a9eb03e1942683d102d4d6a2fc
+include/game/abstract_script_action.h	6	0		81d6bbba7cb052fcac517cc85b19f9ef36436bdae5e56fffbfea07a5e0625aec
+src/game/abstract_script_expression.cpp	14	0		56ee2b3e754b251fcb60cdaebfc336902e5607534f49998571b527ead54f3ffa
+include/game/abstract_script_expression.h	16	0		fd4cd43651b7e7be6fd2c0d99c43b36ae9aeb86e1c2341887c5bae3950c647c3
+src/game/abstract_stationary_adv_object.cpp	44	1		6e9207de18725d90d79555d300bfa384a7db78d63a97cc0fc41cb48a960a4a69
+include/game/abstract_stationary_adv_object.h	0	0		6657e96d81ea1a2ab492a69cdcdb12119a2534e86d6f9ea7a23c8897a53bd31c
 include/game/abstract_target.h	2	0		31277415b8b131aa6559d0000a47b6af487fcbaea97c19c2e423e13e1cb356ba
 src/game/abstract_tile.cpp	14	0	read twice	acc866b048b3d61d0438c9b87d85deeb3a976d54f85db2cac49f6b3527d696b0
 include/game/abstract_tile.h	39	0		b2d004cea3224fd843690500b86d4a79d8b16ac23d99c391eeaca9119b92331d
 src/game/abstract_town.cpp	44	0	read twice	1192c14254551031ec953c7fed6991a84aec4008bca0596e40a580d16b7e718a
 include/game/abstract_town.h	7	0		601577565044ce89322feb4a400a83ea0e87779c0aacec6f2c5c181ef82a1f5f
-src/game/academy.cpp	5	0		efb4e90c402771cc8f77e14f50e3ebf7893fc1299dee1b75bda60ffb962f055d
+src/game/academy.cpp	5	0		ef1932fb214d56818c98da677ce8f8b92cc071e3640ae719510b4b5b22ae5a26
 include/game/academy.h	0	0		e1cdbc0dcb3ec0b53e98169a149f05604e564615e3948fd12d118e999140e082
 src/game/actor.cpp	25	0		be5de5707f10896dd17c392e5ad3decd01ec8e3f7c52d7988f742e86e0fcd842
 include/game/actor.h	5	0		19b248d25f5d4f5b0c606b22b38aa1bcb895b97482ca53c9ead2fd2845f93d76
@@ -53,123 +55,135 @@ src/game/adjusted_animation_cache.cpp	5	0		d4e3392d98cd5cc7f62386147ca970b77ca8d
 include/game/adjusted_animation_cache.h	2	0		c37e02fec1bd67974790eda86a47c3c92f6fa0d5bac0be757488a0f79aa44b60
 src/game/adjusted_bitmap_cache.cpp	5	0		98becda5e4f89fd70222b05ef3a007320d30ed18d3d5fc7d29e7ea3a0f2009f4
 include/game/adjusted_bitmap_cache.h	2	0		c42963f4228fb6bee7178671fdd5174106132781b57bcdf4eea5fda890ea24a3
-src/game/adv_actor_action.cpp	4	0		d3acf042f4b3643e9ecea7862a7952a7efbc8ef4537df700afc52ed789cb49c0
-include/game/adv_actor_action.h	0	0		1e6738886a1c335623c56127f27b0917e266e7ca53915fa5c4bad49eea92cb49
-src/game/adv_actor_model_definition.cpp	2	0		1bcf32eb7ff30048a959be3ed08afe58e28d72dbfbd4de5262b3526d5977dca4
-include/game/adv_actor_model_definition.h	3	0		ec67d7e7cbe0caeee617245a42e2fb3bce476b66694fac331004f368eb237c7e
-src/game/adv_altar.cpp	12	0	read twice	3cd1c1575ca5e137130b1ad77f64a4a2bc951b3a10d83863d79c0990762a1633
+src/game/adv_actor_action.cpp	4	0		23c1ec485b76ba40faeef2ac35d0e10217cb8784645db51150ab5b66aa3b84a2
+include/game/adv_actor_action.h	0	0		e9e32dbf9b24bb36536aee2d6e9967d985592a4ae649db390712e66c3f3150cc
+src/game/adv_actor_model_definition.cpp	2	0		95a915e844f11d56845ab185c12197c76a7db668ed94d0b1639eaca005fd56a0
+include/game/adv_actor_model_definition.h	3	0		570873773411e9767fd87e2189b393a005a21da0fb6eb70dd9ecf38fb1361147
+src/game/adv_altar.cpp	12	0	read twice	2c8684cf19ede06519e6df216e1f980e8553e6c5f85f1e992b1cd5180235f7cc
 include/game/adv_altar.h	0	0	read twice	848fe048f3848ced860649cf4076eac1d126d4613c93d30667fb8ea2703aeb37
-src/game/adv_arena.cpp	4	0		aa7a04afbfad400526d77e3d9153a5116af09b44bce5a1e01058589a37e3ae50
+src/game/adv_arena.cpp	4	0		cef60a6d008637921790a8fc9a91adf3861601152e07b3dc3b2d921e77f1ce86
 include/game/adv_arena.h	0	0		f01d5cb8be7f5a524486765e4ea3c7b9deaf2f6ba24ba20ebe27d924ce1ba8a2
-src/game/adv_artifact.cpp	22	0		4ef124c0523f00f76aa5960a0a8f4d7c8ff627aade52ba1a0bc63a3cc1c11874
+src/game/adv_artifact.cpp	22	0		dd30af724bffdadcf72199e2ca2ee68a037b72a98d8856eb59b890464530d5cf
 include/game/adv_artifact.h	0	0		21418a0fd88d4beaac52f0983120fd53261b63a0be646447f84dac3bc35e639c
-src/game/adv_artifact_pile.cpp	15	0		4747f0cc4f0cfd90e63d8dcc28d6c10eb21ba64a3c5c07d503f3a6341674c24a
-include/game/adv_artifact_pile.h	0	0		4bbd2c9f7abf3e7282da2e8df34582c07c060cb31f72e7c2d4dfb920be6c5cb0
-src/game/adv_border_gate.cpp	6	0		c053f7eaa4823f6003918da379786b2023b740e547bcb698db8e7773fdced052
+src/game/adv_artifact_pile.cpp	15	0		746f7011de00addd58226b85241d12bfee3a2af3bf388e350dddf45e175064e5
+include/game/adv_artifact_pile.h	0	0		368cb4c454b8a446fb4cd1c0fea7e0c336e8e5156406445548282791eb3e2b78
+src/game/adv_border_gate.cpp	6	0		d2066009e9711d0040be90896aedf0b9a17ae124b4cbf922c3474d608fd6e06d
 include/game/adv_border_gate.h	0	0		cca6d8172f5381ec5c130ec63a9d8ca1ef83066141dee3fe59df94c79350e200
-src/game/adv_border_guard.cpp	6	0		a50bbb07263fa2883dec69f4db40d3599fd43bae3278bb054910132d7bff043a
+src/game/adv_border_guard.cpp	6	0		8641e44ec63315c18fa32437e900a1b5c9b43db52c155c0ca748298de7b222b7
 include/game/adv_border_guard.h	0	0		d447216653c464cb3221221a56e4fd2b2c127d860d907494d10e2de55390fe81
-src/game/adv_chain_link.cpp	1	0		d68930f4818ceed0db4c99817782901ad2c1992ba5987961c15a265c0af7172b
+src/game/adv_chain_link.cpp	1	0		f962d4ef0cb542566608b205348df33044f836a641f2be396b0ec88054c61930
 include/game/adv_chain_link.h	0	0		b377c20a683dfb490e2205067c9da936bbbdb30e8dabc5e76eed9c80b563e130
-src/game/adv_coliseum.cpp	5	0		9ee9f134a7916fc4e8cf732fb7e6cc3a5f8caeffe6265c62db328d3b560b11e5
-include/game/adv_coliseum.h	0	0		cd2417a78767f36a0bf301b4d4387c978e40f13e1d2d41e4b5773fafbe11ef78
-src/game/adv_dwelling.cpp	36	1	read twice	aeefee185e1263ed1646225a431fd19ca12d370076ed5a370dc8ea727f2b8dc0
-include/game/adv_dwelling.h	5	0		8a2284e8090b7c69e100f80dc9d1aa39a86921cf1a2bf08e2ca3cad1f8352667
-src/game/adv_ferry.cpp	5	0		043873ec2a343c64514506635a80c13501d8b77982a08548a4d6621bc05b3bde
+src/game/adv_coliseum.cpp	5	0		59a19d80441e5808a2ac7ed2727a7e5230711b41ba8624d01ed81429fc3c8e7e
+include/game/adv_coliseum.h	0	0		01535621742f6ae8b3ab68323cf0d1ca88f86445207717a6ab6af3151f21c66e
+src/game/adv_dwelling.cpp	36	1	read twice	310d0359333241ee8a0c5f000d37471a6fd6b99cfdfe44b3e61379c24ead216e
+include/game/adv_dwelling.h	5	0		8b8d4eedb4a94f371f97bd0129dfd6a64a1a22cd5de7e58048a76f88a47b0f9f
+src/game/adv_ferry.cpp	5	0		e5480595be35a97e1a32279292ae93b5a3f7807081e476a86e69c6074e18f23c
 include/game/adv_ferry.h	0	0		b5c95409c6f91ac80a74d4cb484f38c6a6f9207e669931306231bec491d51e0b
-src/game/adv_fountain.cpp	5	0		fb5d3ad28752e79d07c0fbae1d88aebb554b09142b4c5943f0319ab8be8ef642
-include/game/adv_fountain.h	0	0		bc0d243294006fccab51a76e1bdaca7e87a9856475c0ffd99845d08d263586af
-src/game/adv_keymaster_tent.cpp	5	0		c89ead33583dfaa47c5c1a52a8bbd1df289099507fdd4221f5e1aa8baedae285
+src/game/adv_fountain.cpp	5	0		4fd9ce74d0edd99522129ae86ff4e8f74930bab73e9c3efde2de94c5390ba608
+include/game/adv_fountain.h	0	0		a75d14704eeb3cb91549b1244a87376679ed26ea8e5221ac3dba128749fc7911
+src/game/adv_keymaster_tent.cpp	5	0		56f31194212dacd88a741e190216100189d78c2a99827bdeda9345caf3a129c1
 include/game/adv_keymaster_tent.h	1	0		27d60f7c04314aea225e21429335363f5de38290cb508511aa1f3e0ab79a37a7
-src/game/adv_mages_chest.cpp	12	0		e634b15e6a658a41f67a06455024ed6c13e79fe59bcb3fe9a9c9125390439344
+src/game/adv_mages_chest.cpp	12	0		5ca4ab935ccf48cbf1e852edf95e909f151897dae05a496c63f4b7ce338292ee
 include/game/adv_mages_chest.h	3	0		6e42be1fe9fd232d0344cc06ad933a298a067058d085e67568030070e93f816d
-src/game/adv_magi_eye.cpp	1	0		55c33a502f8ce6855738b58d0562dbe98bd94038c59f2ae3856844dda211c1d6
+src/game/adv_magi_eye.cpp	1	0		d9c0ccc14dc69839777e2b74e48f915cb71b6a967595346e3f7e83e7f8eb922b
 include/game/adv_magi_eye.h	1	0		a268a0a0b77d9fb86a26064a452d376616a84a7812ee8f8875d6e0d847293ce7
-src/game/adv_magic_gem.cpp	6	1		ca97f3b008982aad9b5e63b1c5e586cddcdb56db9bc123bc2aa3baff015e90a9
-include/game/adv_magic_gem.h	0	0		1ed1ae08d4147f6810a7b719cf8f18f59b24d515f230c4ca75f209f8784fc7da
-src/game/adv_mana_vortex.cpp	6	0		633817e81463fb50711c298bb106e1c085d57438893bfe6200a6f60fc6fe0a29
+src/game/adv_magic_gem.cpp	6	1		671b6357839922fdd0d1e207f86aa17c544f5ac7424aa37839fef396b47d08fe
+include/game/adv_magic_gem.h	0	0		b5fd48970f990621cde1dd24e2de63f503ee648a9297cd2b5c8f163d7291ebed
+src/game/adv_mana_vortex.cpp	6	0		5b35c996cb06ca9c6f97506f8baff9903b8dfd503f7650857e79f85224367a9e
 include/game/adv_mana_vortex.h	0	0		34256571ddc515a9a44365628af5e595d586e95568f721c570a4b86d181c88e9
 include/game/adv_map_point.h	22	0		1586f651a6f932d07d43b1e73ea5cfd13a5822a93e5115592462cfc877f5a6d5
 src/game/adv_medicine_wagon.cpp	6	0		599d36bd806dd29abda980ad77d77b1e4e8dcac30d08f40e32dc3cda24292c6d
+include/game/adv_map_point.h	22	0		7919e661115829a3a56f220fe14b3e1f88f93c06872d314860eebfb584d3793f
+src/game/adv_medicine_wagon.cpp	6	0		a8064ab656ed04ec9e230a56676fd63bcaa6be93195ce23eca0fd1c2ddcb1816
 include/game/adv_medicine_wagon.h	0	0		73aa59a35cf6aa3b61706097c3522a68a72ed885786055e915a2f52536f09987
-src/game/adv_mercenary_camp.cpp	4	0		27d7f292be2238429a41829dab0b10a1ba7ac67c69a23eb7a57ea1ae482d6577
+src/game/adv_mercenary_camp.cpp	4	0		caa4ea2d087f581298eadf3a5a9850a56b06a833b7d55f38a3ddc2ff05d15344
 include/game/adv_mercenary_camp.h	0	0		03c37b54ba270f4b29f8bc49afa61fb9d14bfaf1d9753ced76293a7bd67d2f94
-src/game/adv_move_booster.cpp	9	3		9b0e3282809243ac1afba3f9f9a844c4c11ef025e33d6411ce06a12d23028d62
+src/game/adv_move_booster.cpp	9	3		c5620205b7e7f8dacdc63c7c91747a4d0e3da26b0deee54acfdad68319db9967
 include/game/adv_move_booster.h	0	0		ab6bcf665b684768a0a2c985e21f548874091ca06a3b197d9b3cc104f311fe13
-src/game/adv_obelisk.cpp	9	0		52aaa41a414fb679e576d77a3ebcc1e469f751c8eaa29110838f4dac69a3cb21
+src/game/adv_obelisk.cpp	9	0		eab548f8f77d13fccb856bae8ebe21c741564f60cb422c13581f17c6c54cb9ab
 include/game/adv_obelisk.h	0	0		c5f3cbc0547ae0cb8413a85801a82ebf5a050814e2e676bb1298f8ebe5335f79
-src/game/adv_object_deletion_marker.cpp	2	0		e6d906da3d0ea7752e397ca2fcad89841b425b3c0de116e1a3d1699f4d7e408c
+src/game/adv_object_deletion_marker.cpp	2	0		1e3ff440701c74c0cd590ca409a4514b6590af36d4a738761f18ca08b4803250
 include/game/adv_object_deletion_marker.h	1	0		5b7a39e8137e5ce1b42bfc1e90fee87414c983205b9bba7e1f6c645560c8e20c
-src/game/adv_object_flag.cpp	16	0		f453a7b02920967908e53482f3c818908a3924bd82f3f47e9e9b5f54fc2e7332
-include/game/adv_object_flag.h	0	0		c9528e039c3b803ea0f171c18645fd0fdd0843679c6841770fca8366ce5dc252
-src/game/adv_object_icon_type.cpp	3	0		f38204ec7da49c24e2f801970106ac457e70bacbf8805f8d5de49faf7b1ad50f
+src/game/adv_object_flag.cpp	16	0		d05a4c15e25e5b655a9eb8c32b964b8accfd0b9cde466ef3543e00d4ba90a293
+include/game/adv_object_flag.h	0	0		25e8ea630e6b8e9b5077f4bf345a02e28e34170119cb6eb9208eb79b7230fbc5
+src/game/adv_object_icon_type.cpp	3	0		b4ff321ed95a6939ff22b3ed8aa9cfe2a279253c3e75557ea167c5a697e4eac5
 include/game/adv_object_icon_type.h	0	0		7699a8007fb7f61d3ee4d537bdffbc61111d3adcb349e7873ea2ed6c18ec0b8c
-include/game/adv_object_image.h	2	0		f1e9dfa13af6897d3b0c79939bd3e577b87d103e47a8291e50c40cd531eaf4cf
-include/game/adv_object_image_visitor.h	5	0		9edd8522dfca78a3f20414f6fa54f3cbcd74ba4e4fe87792f5d1d1e982335ccd
-src/game/adv_object_list_image.cpp	7	0		02d07a6b59e4fb5e872c333a0eeb4bdbc668fffb372842dee294f3b442922f8d
-include/game/adv_object_list_image.h	0	0		a641851fa05eea5f37c9c41e0c38250ebb13f40f48acf9ab0302110070dc1619
-src/game/adv_object_map_info.cpp	17	0		eb0de9d22b01820acfebff8d0a9705e34fa02dbd68f4b965ac6e3c74051e5fdf
-include/game/adv_object_map_info.h	1	0		485220930c33628f3fedaa7965b2fe31a798e9f5e7989a43b7d40daced8eef50
-src/game/adv_actor_model.cpp	15	0		9bb6ea9a4d27917b62d5589e512afddb5cab0e56c631cddc1823ea92cd21e45c
-include/game/adv_actor_model.h	2	0		c1b0cb95ec6b35aab945e4534dee980554816dc89a2511db2ea50232f7e873eb
-src/game/adv_actor_model_cache.cpp	15	0		f7048939ee88cefdd1c306f91bdc57e4488c9f935ef1554674074060f8ba417b
+include/game/adv_object_image.h	2	0		348af3a224060835e3da76c983efcb1b34b799a43a9e0c84f6dae6a3b54834f2
+include/game/adv_object_image_visitor.h	5	0		1afb895bb7c0a394e17ac3476948e703bfb2b1407accad81b547c7028eec8e75
+src/game/adv_object_list_image.cpp	7	0		62bdffec4343044be33d3602f5604fe481aa32e79934c9e6429de279d3383bd2
+include/game/adv_object_list_image.h	0	0		803b8a2cbfd9309790d4ffab96280abd48e58adb1e58b892c9b7e1d110c78e90
+src/game/adv_object_map_info.cpp	17	0		980b838d5893a80b66772ca048c5a24c6f852fb2ce7c667f7868802708db57c6
+include/game/adv_object_map_info.h	1	0		b45eb466a51efb8f36595142eefdda9f35fefe9536c1f3261defc43d666d5da8
+src/game/adv_actor_model.cpp	15	0		278ed83f9c398332340ee54554aef7345b3dacdfb542dfbe0178a2891c43da62
+include/game/adv_actor_model.h	2	0		2ac34714215dc064a3738607d9dd7cba8bc3207e9ee676d63d7ce5648396ff31
+src/game/adv_actor_model_cache.cpp	15	0		5f89518bbdf868ecefc05ff79ad2defee0e50effa2a78ddee09faee57c5f4652
 include/game/adv_actor_model_cache.h	0	0		79a5ecaf51be791db87799d4012e2727480e7f3deb21b5072cacfb99641f37ba
 include/game/adventure_ai.h	4	0	read twice	09daf956b91776a0b179f98652b0552c1cc0e20137368d71d83381fe13884fdf
 src/game/adventure_ai.cpp	162	17	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat	1d12d8b6b89eac4e52dce5274bf775196c8b98f0e3b76db616c188d951e40044
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names	2651474f29ce9d4f9959555c8ab38fe16d19832ec2a32bcec7667fdbb616e37f
 include/game/adv_object_model.h	11	0		337ea1b32cd6c16d141ef625a0e27aae751df3e373edc27dfc6b20a466704414
 src/game/adv_object_model_cache.cpp	2	0		da3d0ada7923c66a54f4fe452f3fdcf6e11eaf0f500f508132f405ca5de17ae1
+include/game/adventure_ai.h	4	0	read twice	1ef26e3502481e8673304ed36f5f6dd5dec5220b86b4f53c43ac074c098ad495
+src/game/adventure_ai.cpp	162	17	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat	bee78955938f8ec9be12eb1e3c5654283ccedb0a50c1a48653107b36a2542ea3
+src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names	a7887193e91c791ab6a0e6554dd55edec3df17521ef353e9583ff27123606f5a
+include/game/adv_object_model.h	11	0		bfb3eb70521873823badadff98cae3c54969be3f79203b232d0271313682573a
+src/game/adv_object_model_cache.cpp	2	0		99237f7057366347f45a7e7848e56c5e1918fe9b163b85ea36bd8bd24e2bfb5d
 include/game/adv_object_model_cache.h	0	0		2e32dcc269346751e163d55e44ba627f2854f7e3aca2d6a0dbbaa4af7fa47d53
-src/game/adv_object_strings.cpp	10	0		9b54cd524ea5915dfc4a3c47f38bf8f51fdcf787bd4cb9e0006a7e872d8494c4
+src/game/adv_object_strings.cpp	10	0		9ba912e3cef6998c0cd6423e397f1682964ca3eafc99104ca5e1165a465b441a
 include/game/adv_object_strings.h	0	0		d61b0e945869407be181a13f906b1579184763bb8b610c658ac647a5c971f284
-src/game/adv_object_type.cpp	64	0	-	195c57db020368a0f36d45074feb43c69cfea15ada98d83c66687c3cc56ce698
-include/game/adv_object_type.h	6	0	-	f9b3f4f46953455521e6b74f0f8af89341043c3838501f514659d4db0eb963dd
-include/game/adv_object_type_properties.h	14	0	-	fc946755279e315dad479e17ccf2f423a03c157dbccee689fa56756f7dc8f039
-src/game/adv_ocean_bottle.cpp	2	0		2f6527f4a0aad572799d2204fd4e3b72f204c94c41c3a4b7feb669424f76374a
+src/game/adv_object_type.cpp	64	0	-	765ad584b76d96446ce199553defd4d632b9f9a6932e3dde75f3ef3c20439de8
+include/game/adv_object_type.h	6	0	-	3e9088b3a22cf0e5d1cd1715afe197cc6072de1d276bc1af6e4be9502116df8c
+include/game/adv_object_type_properties.h	14	0	-	2b151d6a33a834f438a65e2be61d426373939571efd7d56db9a66bb5d21ba62c
+src/game/adv_ocean_bottle.cpp	2	0		c09181139b27b92dfc7d6ad0e7ae1ff0c123c4b61a851f8d5de427c3e81f35c7
 include/game/adv_ocean_bottle.h	0	0		96c8b30bccbf13fdb8d827aba05b22f2efa48f17faca44354150be4914011357
-src/game/adv_prison.cpp	11	0		c380995aa3eaf07473cb5354401b144473803c130c82427619987268c9092f9b
+src/game/adv_prison.cpp	11	0		676d3ab0dede4588049103adccd640c4a6329c67b8f18afd76dbadb039f7ba5d
 include/game/adv_prison.h	0	0		a0c10d33aa55dda9197752df83c9eeaf34f959adbe93e4f95ff0fa309c0c8046
-src/game/adv_sacred_fountain.cpp	3	0		430d5dd6307cd1ef78c38b0120a05301700069707309b80636cf5fa49fa769d3
+src/game/adv_sacred_fountain.cpp	3	0		26b1310040c835108f67d6fb9a7bf3be9735f9d23899255ece7d7c835ffdf964
 include/game/adv_sacred_fountain.h	0	0		02cc18e02b75b2955334586f73af1d3d64db96bbb596143b99480745d02dcfcc
-src/game/adv_sea_chest.cpp	7	0	the name of the artifact has no article	9b7aecd5a389ed45ea4b54247ba8047552d60e7dcc862effd665f08f9d84fd49
+src/game/adv_sea_chest.cpp	7	0	the name of the artifact has no article	46abc3c05ee0605fa1dcea90067a72c1cb2ca86686cbc27e8bebe2c7254dcd80
 include/game/adv_sea_chest.h	0	0		bf0944095cb1185136a86cbb5de5f848b5ce6c0ccb5c65c51f44d503c323c1ed
-src/game/adv_shipyard.cpp	12	0		fbf170e0221066c83a7e94c10724210076145a58217bd513f350431f2f21e4e3
+src/game/adv_shipyard.cpp	12	0		0bc9a24f1495e2246f4ee2a7946a0ec8d96b93511be82b1046d6ee84db8ba935
 include/game/adv_shipyard.h	1	0		f5eaa848f29b5e2483e0b6924f230d1fd454a1eb1d1291aeaaffe9c43985f53c
-src/game/adv_shrine.cpp	19	0		71cb8efdb2f58cf87a3de828791f7b4f0997f539bb06dc538061daeb05f007bc
+src/game/adv_shrine.cpp	19	0		c8e8535708d89e6a5e7a84164a80f8b5cf945b3589eff06439b22f3101bbb2ef
 include/game/adv_shrine.h	4	0		dfbddea32d7586dbac79acd8e9ee66c5c3541044e4006ec5a324905734c90d88
-src/game/adv_sign.cpp	7	1	the version has a name	00e1f8d530c6076133e7896c76cd6bfe866ce3c9e65752daaffc7e88fbcb660d
+src/game/adv_sign.cpp	7	1	the version has a name	a1fe996bd84110b8e69ad8424b57a0a050a414c5592aef8380ce5f464dd1b5c6
 include/game/adv_sign.h	0	0		27b2fae2d016a3bb1cf23f640545771995e34f3077420f0ecbfb2b9a30252b17
-src/game/adv_sphinx.cpp	5	0		335bbb1c8c637cf96c395fa6e56c606195ed3e0bdf38f7c98438d018260104f3
+src/game/adv_sphinx.cpp	5	0		64d5ac22fbc874cd7b9032beaeb121df23128c45c3b4f51dd6b031403669cf46
 include/game/adv_sphinx.h	0	0		e465d4b924c1b43ab18816435d8dc67856d2563467f7e84ebbe87f72813bc88a
-src/game/adv_subterranean_gate.cpp	15	0		afe339d23d21b959a4b326a009423201e5ae5f63f791d19399a5899e5cdbb0c8
+src/game/adv_subterranean_gate.cpp	15	0		7a6781acd80302a3d40c90ff7b8dc0b86779b97a3cf618c1334ab46292cc9246
 include/game/adv_subterranean_gate.h	0	0		95cfdee736692872aef660ffd3b0ef61d2583e1798613938b4e3c5d627d63fe1
-src/game/adv_tavern.cpp	5	0		c0a5ca5dea98a91f111571b83a5ca5690ed2faacf19244528d6ce7d8e2a63103
+src/game/adv_tavern.cpp	5	0		a06939a0b37594639ffe083df04172d583a0a2e767d4f52f41ca974cd53f4d5d
 include/game/adv_tavern.h	0	0		8d233ab91caa9c2cad4cdd9175beba3ac1b2b10fb614cfd23719164f258a5a0e
-src/game/adv_teleporter_entrance.cpp	3	0		db6962691cb4001428cef9b337c0df23d38c16cf60f4c75d059cf9c91a5c65e4
+src/game/adv_teleporter_entrance.cpp	3	0		5b7a7660195cd20b7685f0ed3f7f6cbef768220d79646cc5f65badbb0efacadb
 include/game/adv_teleporter_entrance.h	1	0		50164c294d02291da451b77d97b7bd79dee7fe5e26282c36d3cc4506c776563f
-src/game/adv_teleporter_exit.cpp	4	0		cf4c6b5bef1f89dc544ddbcf5683236634df2f4513728fb0b0f03115860b5631
+src/game/adv_teleporter_exit.cpp	4	0		6944b24d28d7aea126ddcca21a99b84007cbb5058092843cddc756248cea79ed
 include/game/adv_teleporter_exit.h	1	0		20e24b69e5e367e995fb1095e84b1467cc06354e8c4ecf451a59276dea6ff051
-src/game/adv_temple.cpp	11	0	show_bonus and get_result stand in front of their callers; the thunks are in the order of the executable now	efe4caddfbb0c3be08f980d1c90c26a04bb223515d2e93fcfd6ac068c187c8f7
+src/game/adv_temple.cpp	11	0	show_bonus and get_result stand in front of their callers; the thunks are in the order of the executable now	f8aab21e671e56cc4a209004c9cc1f741f1b8644fece4edf00a482f4953be39e
 include/game/adv_temple.h	1	0		392579d7710fd8b70601f027dbb20d7aebeba26adf64e500b1e0cd4cddcdc460
-src/game/adv_trading_post.cpp	2	0	read twice	a4ac972fb7ba646a3b2dad479cedb460c8162e07dc3e68ac5e21a0d7eda82cf3
+src/game/adv_trading_post.cpp	2	0	read twice	8df1bff5c7b3aac7635c0b2e7e159c2f6958979e59c47d269aabfbecebe5f5e3
 include/game/adv_trading_post.h	0	0		c3f8a57a8644918776e7b417fa17df99957fac73b188342113ea271357871a32
-src/game/adv_training_grounds.cpp	4	0		6cd1e4fa50f36be61ed1d81f3b31595fabc1233d31a6c654f195c2a75bd5774a
+src/game/adv_training_grounds.cpp	4	0		67ba89473d222ec3f84e728235609c6ee3f4a95c03fed766e509acb32dccdb08
 include/game/adv_training_grounds.h	0	0		d0026a514b73fefc9d1ff7a272e22d498512d40d82aa71b8ed123074b0df0734
-src/game/adv_treasure_chest.cpp	8	0	write stands in front of read, as in 2002	df9698306656220b306b2e93413f354c597bd4b2804f76dde1f1f1b9f5c17e89
+src/game/adv_treasure_chest.cpp	8	0	write stands in front of read, as in 2002	f72d04a9bf0f36df446fd1c76d078489917cc3d5a89ecabbb8420b4cec4d986e
 include/game/adv_treasure_chest.h	1	0		de927b6825652f09dd5036b2e18c8442755e2d63d7a45a7211b1101ee5af6eaf
-src/game/adv_tree_of_knowledge.cpp	9	0	two texts that the table lacks	7ffcb64899ac1749d6665f31b0275826fd7cc2599a6d4ad55b08f11867db4e48
-include/game/adv_tree_of_knowledge.h	0	0		ca78edfe50f8f2ac3116088a3dbc674bb8e6dff41e9eb53191c5249c7df56273
-src/game/adv_whirlpool.cpp	5	0		7aaca479850a31648e39cad1158f77cb14082dbb3515a612416530ef1158ad53
+src/game/adv_tree_of_knowledge.cpp	9	0	two texts that the table lacks	5d99ac5614acb0b965d5141ed4f5425a741e6c3953e300e585d0a59af5b7ec78
+include/game/adv_tree_of_knowledge.h	0	0		8805f197f83f1167d5bcd6d09de81be88918f677855cc8df16f28a4865eaa891
+src/game/adv_whirlpool.cpp	5	0		4cb4f5c84c1f6b701c4b57b58f2b908ac75ae7fcc65440510df6f05aebd055ca
 include/game/adv_whirlpool.h	0	0		da4745da0ae6ef0a63f256ac7d33f309062e629d128fe45864005e2911ba0c6b
-src/game/adv_windmill.cpp	15	0		9be967504b820f528d2474d698345dc0f11383774f16a7326ed0bb25506be25c
+src/game/adv_windmill.cpp	15	0		f7f5a84226b10db8feca32f57d2689870b142c8f51637ec9f67c3a581b36d267
 include/game/adv_windmill.h	0	0		9996581a462efeffb6d2b7f89c702e666b25337dd02fba2e65a0e2a0a98e4a40
 src/game/adventure_enemy_marker.cpp	17	1	read twice	e8c2d7ea8d8833f6a7a3f8d2ff955700baa318a945364d3de59f575313537ab1
 include/game/adventure_enemy_marker.h	16	0	read twice	2a381029e13819179992b885669ad7483e2f771c6c1d66e2e29f3a19fcfd8a48
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0	d9e15fccb30171e38f51d24c9bf5c45f2e7abca9f6e21b0c2d6be902a2ac4dca
 include/game/adv_blacksmith.h	2	0		d74d00a54c2317c453a2a42a74904a42ca22ab2cb7b676c8f3409b58f5e60759
 src/game/adv_abandoned_mine.cpp	33	0	"no heroes" also for computer players; timed events never run without an owner	530f940c41200ddf798f2c8354e85492ad1c5563a45ab83b52c2aba2bd932aad
+src/game/adventure_enemy_marker.cpp	17	1	read twice	8b0cb6b758345f777be5b55bc82f12ab7dc9d8ddba3496e74b76147d41965f90
+include/game/adventure_enemy_marker.h	16	0	read twice	604831d5238826a47a7398a1dd9e2f6b60933a4554f32b52465cd95f7600ea32
+src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0	352f85a5ff056dd967b1ddfce9f6f547074fc7ceb925b2bffc5e706b4073b475
+include/game/adv_blacksmith.h	2	0		1325753deb31a20058bcd7d19d2685fe5b435876d9e948537089141c0ed5f530
+src/game/adv_abandoned_mine.cpp	33	0	"no heroes" also for computer players; timed events never run without an owner	2cddda234f38dfa5d80daa9a21195c7fa539cef15befbb1016b3a123f1529ccf
 include/game/adv_abandoned_mine.h	1	0		64cd794017bb0c5f08b035b265f766455afd7a78b9bb606bb4e85193944ce9cd
-src/game/adv_garrison.cpp	14	0		6cec6a44543c6a8b004a98bf7b87866fea64c9c1e2eaa43dd892c30745949400
+src/game/adv_garrison.cpp	14	0		e67ff77667454f20b8258ac1669a7b2ba6d3910c8091a1653adfdc7ce47121bd
 include/game/adv_garrison.h	1	0		9e42461c338ab35a6c00ab0ca9585d377fc14665410c03e8c08cd01b1ec3cb90
 src/game/abstract_combat_creature.cpp	57	0	write saves the wrong map of immunities	d99efedcee3d3f46eeae985e6c64b3c9fe991dbae4c1ca724ccdacd1227fed2b
 include/game/abstract_combat_creature.h	12	0		64dc4bd2653d7bce1e03368b3b7b4201d31a3c026cb80e4d98a09a8141032c0c
@@ -260,6 +274,7 @@ src/game/army_info_window.cpp	13	0	read twice	1121e441830cb55584f86ed135ccae662e
 src/game/army_list.cpp	1	0	-	349504fc061ade6829b9a9949137865a18f619690fc796e7931e128d094669ff
 include/game/army_mover.h	0	0	a member that nothing sets and nothing names	2e5019c8f3e568e98e43cf3cfcfedcb35c6253d9c7a21acc09a54cec6b739ed4
 src/game/army_mover.cpp	38	1	which bool the second assert of finish_path tests; enter_new_square had the sound of the steps written out in 2002	008eae3ff1592bb8752c7df4e49b54549e51494495017ac07f7d47de27ef51e3
+include/game/army_scriptable_event.h	0	0		63c22290bfaae174be4829bc48d2b8bc1afc2a6e1c1dbedc07eb4d31e5a757a2
 include/game/artifact.h	15	0	-	95a586496655f0f309e81ebe58e891777819578ee19645101e94e33faa8cc16e
 src/game/artifact.cpp	7	0	-	c162cca99593fcb452813814650f6625093c65a1431f1c8122f092a958d46c1f
 include/game/artifact_ai_importance_map.h	0	0	read twice	11e20daca441884c96339458bd0fc9f2e7bde4d8b78a97b442e10bea77b735a6
@@ -329,7 +344,7 @@ src/game/battlefield_terrain_map.cpp	37	0	comments	2c3d57b223fe9d236459904b7225b
 include/game/battlefield_window.h	3	0	comments	a5ae7934ca9367659a5834b82c778f1c71bc0dcf95b90c1b94fed62a6feb5f1c
 src/game/battlefield_window.cpp	28	0	comments	3e6eee83f6a266c3dbba7c0ead814f7de9980165c4c97b2aac543178a26dd60e
 include/game/beastmaster_hut.h	0	0	read twice	99c9833c2c06b1fd79c05babd370e9bd690359d9628c22e856cac2558428c329
-src/game/beastmaster_hut.cpp	14	0	comments; read twice	2d970b087cf073ca995e588cc9eff3ac6a27f72d093715f679a01e93b0407a70
+src/game/beastmaster_hut.cpp	14	0	comments; read twice	4257621b6cfde9c6de9d1f5ec330ab8a5a40f162f2ac80710b54c12788f69477
 include/game/bink_window.h	2	0	-	ce3c1f40f8fbb42d7ad923461a91b819e3db6832e9bafc4f99bb13603bdfefdf
 src/game/bink_window.cpp	10	0	-	685ae182c039381cf320cd4e88055507250406b2f5ca81c3945712ac2d462e32
 include/game/bink_wrapper.h	4	0	-	9ca0588425eaf1b951c41f6bf8cf09ae6d5d2e911276e0930450e21d4f013f56
@@ -384,7 +399,7 @@ src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switch
 include/game/cache_base.h	2	0	-	d1cbd1b3aef24e2ec0330844e0fe25da24f519248545c82c17e56c4a03a37b6d
 src/game/cache_base.cpp	9	0	-	915d33080c1354da5578e6c618cee6e2568cecd897dff962eccb4f3f20d01976
 include/game/cached_grail_data_source.h	1	0	-	ee686ac9f0480750aa4b645ea87df56fb4f5f3b9db9b504b078a2d4ae5c8a4eb
-src/game/cached_grail_data_source.cpp	1	0	-	4599bdb73d29c96346c37d41cdde7140598b621446c6bf921607236537098254
+src/game/cached_grail_data_source.cpp	1	0	-	d1309ccda3d9d5d686762382fa1052fc17f7f78aa1d018511872776314c49b41
 include/game/cached_ptr.h	25	0	-	c13b016bd3583452470455359ffe689fbc3d8c702fea331bff8f032a25ac27ff
 include/game/campaign_file.h	1	0	-	c4901415aa79cb566464a30a16e523ddfec8e5da16331620c3e41824221903c8
 src/game/campaign_file.cpp	8	0	comments; read twice	3681f346939d1bbfa6af8bff85e0c151a0339031c82c400ea9b6891aee86e56d
@@ -396,7 +411,7 @@ include/game/campaign_position_choice.h	8	0	-	6b32eb788a5706515782e39f5735d97404
 src/game/campaign_position_choice.cpp	4	0	read twice	3e99d086f34ca20f32696df3ba63a90da18739bad80c3834efb0f8ad4e5f39a5
 src/game/campaign_position_choice_dialog.cpp	2	0	layout: the namespace indented; the right click shows the name, not the story of the hero: said there; read twice	d76cf707cb927e6da4c00b18d05cb14e74a5a54856d8858c9240872be47d76be
 include/game/campfire.h	0	0	-	db6556a1f751b22674a12cc2f45704db0aad885164c1e4c8e4f2ebdb6c2cc6c7
-src/game/campfire.cpp	5	0	-	03c5f9c633c43cc75647fb5860d456382a39b617fd572b63214b9e1716c20217
+src/game/campfire.cpp	5	0	-	dd8acfa6d8ecf4cc3e544321f541691a37eeb0d0e016894f7c648440141ef92f
 include/game/can_cast.h	0	0	-	7b47d3e10f028f89561a6d25fc5ca9bae48d1192a286fc9d53da7f09395c7239
 src/game/can_cast.cpp	35	0	new Retail bug: Immortality replaces a stronger Guardian Angel (check_existing)	dc94b95080b4aeb6c7f04f19113d9aece12611e655f090deb11372b854249e91
 include/game/caravan.h	6	0	-	26fe62a0123ad5520b08aaf79ea6c28b26b29e60718b530c65e34adad0457bb6
@@ -584,7 +599,7 @@ src/game/creature_array_window.cpp	47	0	read twice	e3b726d12f733cbb9c8dfc6f1eb1d
 include/game/creature_array_wrapper.h	0	0	-	1c1a5ea9b18e73a781aa677b80322e67e8c3dcd43fec1dd404754aa8cafc9061
 src/game/creature_array_wrapper.cpp	9	0	-	41ecef35e9c74840edd691e3c9a271e137c392a49b65ea419d9075f3c7634fcf
 include/game/creature_bank_type.h	0	0	-	c871887de21465584e46d8dd71574e257ac461aebf36df0c29a3c48516755967
-src/game/creature_bank_type.cpp	2	0	-	59fd0f354152ddb42625188e7d5e8e8a8592e665957a34b91bd735aaded1d0a4
+src/game/creature_bank_type.cpp	2	0	-	3bae5918164e16829e509e26ec4718c79a4e5397401ddc9751d6835419d961f1
 include/game/creature_detail_display.h	1	0	-	79959840447000fa53863abd12ff37cb8e3487480ad2fae8c5711677b0c22b10
 src/game/creature_detail_display.cpp	8	0	-	c9d9a17a06c94996b59dc782c672cd2e75ebf837afaba7dcb569ecb7293d2069
 include/game/creature_icon_window.h	0	0	-	cd9465401d91a692163db6de6d55505d08cb8afaa1728c311be3e3aa4e5c0193
@@ -609,7 +624,7 @@ src/game/day_scroll_window.cpp	5	0	-	69dc5d64f798590dc4d8a771237aaf8f7ff3ccbebe8
 include/game/debug_message.h	0	0	-	cde0d52fd07a2c74734a91672ac203b2b9312a301b967b73561dcf6a0ae3f186
 src/game/debug_message.cpp	4	0	the texts of the two functions are ours	d750592f78c5bdbb426b1dfdce73803dba22ea091bbf2205b9acba3d55e3087d
 include/game/creature_bank.h	0	0	read twice	887c167b0289470fe30371fb255e805748232b3f34319caca8b67c906be20d16
-src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_reward is a byte longer than in 2002	3128af195c491a5fec47fe884d070319ccec54beb3fc1e6a8b4aa0d55f248fda
+src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_reward is a byte longer than in 2002	2bed36a94d0cf5864c7f6a09683c876331d21a367169c9dcee5eb46cb701e1f2
 include/game/creature_traits.h	2	0	-	ae1c36e5c642726b521e49afbc45b607d9861c6f69858dd17d4a1c1cbd331897
 src/game/creature_traits.cpp	24	0	which two creatures is_ownable leaves out is chosen	0d4e705450470145a543d79fd8b3591b6f86e31db460c58de88f7e53878d9ba2
 include/game/default_artifacts.h	0	0	-	d0ad0651f77852abc7533d098dc914c8df3fd50ba3b46cd8d34cbc2fcdab02c4
@@ -618,7 +633,7 @@ src/game/default_artifacts.cpp	96	0	k_artifact_effect_creature_defense of Angel'
 include/game/default_heroes.h	4	0	-	3a42191f15aeb9f4677484c0cd7ea5e3590c66c559a5852a72ebaf5d9d457684
 src/game/default_heroes.cpp	17	0	-	98c149bb10876dea001527f0de3396ec59250eea1de42142a4bdcadf7512f513
 include/game/default_obelisk_rewards.h	0	0	-	d02df5cd4e0bdf420ab912b6f4712c1342496fd09c7f050fe39120ad75d3f753
-src/game/default_obelisk_rewards.cpp	0	0	-	2c310d4481c44ec130c91cdb3554d542bf79e1e2e97897ceaa8e35be5a3fcffc
+src/game/default_obelisk_rewards.cpp	0	0	-	32c928eab71e1360b59ef370e227b8d00a3e1b5b42b5d50410e2031658768ebb
 include/game/delay_effect.h	0	0	-	5787db8baf8a879e9b6c024e08bbbb44d9b21ee5a1e4644676a9a8d0e5e34dfb
 src/game/delay_effect.cpp	2	0	-	5e0353cd248b34e5430a730ae9c6515bc6973b5ffce6bbaefa3770d27a5a1e7f
 include/game/device_context.h	10	0	-	3d9f24e961f3385c1cec3dddb50cdfd50365d19572961674799a5b149d002cb3
@@ -767,7 +782,7 @@ src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the
 include/game/flag_guard.h	3	0	-	e2081ab3fa48469ad2279ee140298277465d196a9e188d82124c75dce5c188b2
 include/game/float_object.h	2	0	-	02354a073477b94fb1c9a63a963abb726bc3cb7dd6f29d6602a57ec27f6d3e2b
 include/game/flotsam.h	0	0	-	5c8f4e53d5b0dc1b2306c2c5c64ab13231d60f1eae435dadefa330ed2554c748
-src/game/flotsam.cpp	5	0	-	cf065f846a62ec0b9486086dd0d553657f53e3b8e2241d1722d846e7c6b6d238
+src/game/flotsam.cpp	5	0	-	5b85228f33b3c9d4922300d208ccaca32c9b8d29bd5d117c48e0149bb29e37ae
 include/game/font.h	6	0	a member that nothing reads has no name	a67b1c911f10fd69ccc75021383f56b427ee60464ce1e576ecaa61a6c04af8d8
 src/game/font.cpp	18	0	the condition of the two asserts is ours	5c61ee6858e1c16bbff107cebb7e3e5a2d49e1a79944ebb709d78583de32600e
 include/game/footprint.h	1	0	-	6769c885d325bbdece61076f039666385cb33b5175e9f23fc835ac41164b82b7
@@ -777,15 +792,17 @@ src/game/foreign_creature_array_window_controls.cpp	4	0	-	e7b3dc41d26226f222967d
 include/game/format_string.h	0	0	-	2e242bd9813a3f73d67672992b870c0df8c0a19ab26f07eac2bcff1ea9f66498
 include/game/function_handler.h	9	0	-	c4d07ac56b96cbff819b44081eb9aac7e55cc6af04cc6c2d7a24736032122c90
 src/game/format_string.cpp	3	0	-	b9fd1dd63c90cc9ea06ac832aea2381943d1ae88d25d8d506ef26322ecc3b79b
+include/game/full_terrain_type.h	7	0		a96a4d54ecffaa504208c2310ac6fe4b921762a5658498377ab8e59f4df4d743
 include/game/game_application.h	2	0	-	e204d2743443966e440c2ae5d0948ed77a6e99b3fbed9f9855417ac608ebacfb
 src/game/game_application.cpp	15	0	update_cursor: a global pointer of the debug build is not known, Complete has none	eb8d0ca123edd7c5a41851bfcb2c78db7e2760a55f7bdf3adcdb579616c88ebb
 include/game/game_time.h	2	0	-	275bbbd45e5cabdefb34351074dc536a257f6ecb522b32bb8e1387081ad7329f
 src/game/game_time.cpp	2	0	-	71b069cdb2fa9bc4d884198155b713e18516adebfbf6502cc371a8665e6d492e
 src/game/game_window.cpp	81	0	t_window::open: an assert of the debug build and 4 bytes of locals are not explained; read twice	579971a2e30abe4498b9a188fc883f782d30d4ccb88e249d6116a7ae372ac465
+include/game/garrison_scriptable_event.h	0	0		f77b8478d4e45a85c0194af966c09373c0cdb8676f6b4df6a98a2a75753e65e0
 include/game/gateway.h	1	0	-	d49ca2220a9a7336cd52d8ad346e3905e7e346567d048c680565646eda015dc6
-src/game/gateway.cpp	5	0	-	0577da76b8463698ffe2c72be5dc0a4e441a36a6e2944fc6541fd226e20772d0
-include/game/gateway_base.h	3	0	-	43d250827070167084c18eb68c88da498488407d9b0796ad62b2d8f7cf412502
-src/game/gateway_base.cpp	13	0	teleport_army: 3 bytes in front of the first assert differ in the debug build, a place in the frame	5e1880236905b7331696950c622d668faada898ce8a65351e4980f4a5b786b71
+src/game/gateway.cpp	5	0	-	c5bb53dd3c8b102b75fc9a45e72276809eee73b4b6e2e28255fe0ce2e5d74ce2
+include/game/gateway_base.h	3	0	-	e5875566d13c99569e4751ab039a2f34a342bfdda7815f57650966c49178844b
+src/game/gateway_base.cpp	13	0	teleport_army: 3 bytes in front of the first assert differ in the debug build, a place in the frame	73619798790c300db9a9b4e565e98caf2d7d985020bade59f5ad70ba8927160a
 include/game/get_application_guid.h	0	0	-	d50dfc9a161518eeeaa3924829f2fc2dd2fd7fd98393e98d2343bbf53d16d909
 src/game/get_application_guid.cpp	2	0	-	996c3d398055c9e1732e86e5f604291f7dd5fd12e1f2683d49091d119ed0a082
 include/game/get_artifact_damage_modifier.h	0	0	-	5de6975e13080282c5f4a46a9dcd5703eb1fa7a198c4ddac727245e61bb5f609
@@ -805,7 +822,7 @@ src/game/hero_class_properties.cpp	22	2	read twice	c5f6f83d98ca43de13e8657b7a90a
 include/game/hero_events.h	0	0		12f339ec1fe2b66135a804dadbf5f811b2bffb34f7eaeb2c86318dc0af0c76ec
 src/game/hero_events.cpp	5	0		2e05491ea9b0a19b67611529d018c2bc75b00f30639c9c56ac115b2a4b3c5d19
 include/game/hero_keyword_replacer.h	1	0		edb545c7eb6989d3745b536f4c50ab76b6a5817898fc8a0703e4bf98ab431cf3
-src/game/hero_keyword_replacer.cpp	13	0		963fe5cb962f8c5e3131132c8e87e83aae02a0c7cc666d00e205827aa42754e4
+src/game/hero_keyword_replacer.cpp	13	0		2799ba3ba0fedc7099d60af4890020672bf4baa400ec8522612285dfda6e5192
 include/game/hero_messages.h	0	0		1128a54ece56db3729ce5b2be395ae7b597d5e9171c76ba00a273eeeb6c9aec5
 include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it	14410c7041a347bbf84f50aaf9271f5d02f4cc14f90e9ac79ef09d3be5d6403a
 src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names	0522de8ba08964d663e2020f912b21716fea30ad21813ad16eb923bddbe32fb8
@@ -832,16 +849,16 @@ src/game/isometric_map.cpp	9	0		7e0c6d7011663ae4f74ab50842ef6e9b0542c7133c083e54
 include/game/key_code.h	0	0		3252b31dcabdad2d46868fcb17232dd870e4506a6ac0cf5cf82b7de718dea6e2
 include/game/key_event.h	0	0		c92adf5cb6d992e55b19b0a88e741ca8cb7a4cc1932d7c0b00e0844309ce75a4
 include/game/keyword_replacer.h	2	0		ca3bc6d3f69cf500c12bfcb5a025708103bad43098f40cc5ce1f6fe6381d81b1
-src/game/keyword_replacer.cpp	18	0		12979adddf598d45beb019ee2d8eb22bfdf073eadde200b6d8f8e968d7f5e3ad
+src/game/keyword_replacer.cpp	18	0		b02f0dca2036d60a6e948e71cd302f597a5eacb230f2dbc14274f0102ae8cc0b
 include/game/kingdom_overview_window.h	2	0	read twice	7e721b496a2768e0b68a18d033686dee4b937bc3b951ca1459f540165bab8efd
 src/game/kingdom_overview_window.cpp	46	0	hero_portrait_clicked and close_click: 2002 has calls more that are not known; read twice	fe47c22cdc4f011ce75d71c94c5152d462677f4b3f4e17622a9e781f4c5412dd
 include/game/level_map_point_2d_list.h	0	0		074cbef3e12fdfb26b1f08ba17ed2a913ea21a47818d45cccf3e016dfb17f3b5
 include/game/library.h	0	0		d9ee7f8de01f7b59feb51299a149307474c7a1d588c430c38b417a4f73956acd
-src/game/library.cpp	3	0		8f2ca8c0cc113d4eb380cc7db51cf6272a07d01da1006fe9e8ef9a5a3f2190b0
+src/game/library.cpp	3	0		dc0890cb39ec4feb568aeca05dbe1f9e30484db9b389c6dd50be9affd50cf4d4
 include/game/lighthouse.h	1	0		454f17f340df3762a1214fb4fa86b17b88a1fdfb6dbc5f7bfab94da9b4526d26
-src/game/lighthouse.cpp	6	0		0fa6bfece2719c5402431f79d3121d3e4a1c4fdcb7f84eef7952c6ea70e99ab2
-include/game/link_type.h	0	0		5b9265f67494d66d28e0a53a62771b118b35f276ef4171088c22c93803450e8c
-src/game/link_type.cpp	1	0		8c7d14f40f79e1ac246fb6ec1c78a97b9071e89d512157f8421e71346301494e
+src/game/lighthouse.cpp	6	0		c2d88b93d787f65d3bf5491b7106982a0b0e9f5af3324bab57a0670135689e1c
+include/game/link_type.h	0	0		b60672cd38a410eed6d893dd10212313b6136eff37e66d2a902e54a47438b259
+src/game/link_type.cpp	1	0		8c11e2cf44791a22342af4ea87e70a4fc548a63507b4348c80d8e2f8839d12ec
 include/game/linkage_data.h	0	0		a8d5fddbbf8cf7bcda80345a43dc9c1fe129ad1330e112c9098728c70de5f80c
 src/game/linkage_data.cpp	6	0		5cbe5cb6fa14f8e5f4346121f570e16a4d321627aacfce58cdcd3709d205ab40
 include/game/list_viewer.h	0	0		e33f3ad38fe61a55a8c24a578df9698d97783674d2ad6fac31e80635689209d0
@@ -853,8 +870,8 @@ include/game/mage_guild_window.h	0	0	read twice	df8b79333b4e8de90c609fa0e8ff4414
 src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess; read twice	1d5334d8e3e9f660d840eec8254142ecb1d0cb57e4e2839fe94cbe7feafe380e
 include/game/magic_mirror.h	0	0		e9acbca8d6b1a5bae385f22ce690ff0d0f94290f6d767e915e2a08682b702c51
 src/game/magic_mirror.cpp	6	1		3864d3d6f8ecc034db72bde23dd477d387a91305c00354da5db668815447a658
-include/game/magic_university.h	0	0		47d4cc45d77cd8c44bbf1cb83c540df182f4797df2eadb56cf835963113f5a2d
-src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads; read twice	91079fb379e82f0503ec2e1609ac7a9c3e957d4d91ee5cc4644de9fa6f60ae73
+include/game/magic_university.h	0	0		3c925f67a47d5399a1277f2e802768c8a1baea5f454a80891b19ceba9f4bda53
+src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads; read twice	d093b82ca95454c2bed7c273c2c64febe40b41715f0654d625223a15a71ddbcc
 include/game/main_menu.h	0	0		42d78bf100b2c59c9318ced8a97de725201c0ab84e090135e68bbcba500d0183
 src/game/main_menu.cpp	76	4	read_network_game, net_join and net_host are other functions in 2002; read twice	34a7f3e8212f81bf1e521fe41183bea32d1676d7b0205b5e37418e1f1329a12b
 include/game/main_window.h	0	0		e96c0e0d494a575d36a8b9ef9bd2111cd9dda9f4b31465764a5b5b68ead85f73
@@ -864,6 +881,9 @@ include/game/mana_source.h	0	0		1835a7cc2e9b2868855496f4547d26e1ca4bd721dca6bf07
 src/game/mana_source.cpp	8	1		8fb280bb2a7f1befc9d5d5049eef4adb9194b9e5bd733bf23bb1329be9e3cd51
 include/game/map_header.h	0	0		4ba8fb79ce1bd56bfb9a1f6e85ad0d13a7c4e3ed8ea4e8e9a86bab1ade343961
 src/game/map_header.cpp	1	0		06a13d0b7ed31cc7c4ea1d783670bf14e810d326e4b4833c55c101e4a38e61ec
+src/game/mana_source.cpp	8	1		f2abc38a4657f52c0fda080ad1c6d9fa5c34ed76dd2d68ef8e679892a9413ba7
+include/game/map_header.h	0	0		6cb979fb8bfb65dfd8c5154522ed6f7f833032acb7f2df817af9562ca9f9fd74
+src/game/map_header.cpp	1	0		99b3fe4600ab3cea37012c7c02888530882ad2dab6f60babae6c584c477a276e
 include/game/map_point_2d.h	26	0		26fdaada2f0bf732d783bb3dbf1be98d2764068b681e01d8321a9b89fd3979e5
 include/game/map_point_2d_list.h	0	0		ca624c11064aff2b168df9d0065851e91c89fa54817c5584b0a0f71bb059d083
 include/game/map_point_3d.h	23	0		312538b56ad4ecb9f52297b2c1548033409d362f4bac78a1692dc4545a012ca4
@@ -904,7 +924,7 @@ src/game/metatile_texture_cache.cpp	12	0	both get_metatile_texture: the last ass
 include/game/micro_map_window.h	0	0		ccc41b028a47e0c39c29c5ddfb1c719825edbdcf68de553b2c092ba952eb6ef0
 src/game/micro_map_window.cpp	12	0		31ee28ce64ebbd3682a832aa92a125789ccf205134555edd5808b24ae3ed269c
 include/game/mine.h	1	0	read twice	5d07f6bc07f491fe4ca4c4ff1065486e09b5dbab41ea89123e3f1f15bdc5e9c9
-src/game/mine.cpp	26	0	read twice	ddeb79a4405b164cb51130c673fcf65d2abf6f9dff298259a92aa919b74d7f6f
+src/game/mine.cpp	26	0	read twice	ca60e37a434b621e12c4dad200c5b2b3fa4ccc90f4e89b3ad68afcb31eb6124b
 include/game/mini_map_marker_window.h	0	0		226db787526d4137a607aec070933eb5221140d56e2504be0d15f2d66f5fe7af
 include/game/mini_map_renderer.h	1	0		88809bb43c0dab86c830354df6a2f7ac4bcc51717e2e50e76cc0e4fd7eb88e60
 src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; read twice	2fef203e5b5634d7d5a77940f1bdcc918c4303c69f7771a4a0ed2f6ca8cdbc92
@@ -958,8 +978,8 @@ src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor h
 include/game/new_map_options_dialog.h	3	0	read twice	695ffa2773e41c1e09bb7e8bbc94639e4ef3cdf688de4d90966c3f7369ca137f
 include/game/null_grail_data_source.h	1	0	-	20208d3bd3cd1883fbc04696ff19748d6b416c6f8031130e057da6393d0e4ef0
 include/game/obelisk_color.h	0	0	-	9f42147764786dc4d8302543cf028a390fc36a19696a4228cb6e4a796d14a794
-include/game/obelisk_data.h	2	0	-	0c73915fc15c2ad949db99ed14b7e97b98a4862ae80bc4526b33eb82841cf80b
-include/game/obelisk_marker.h	4	0	-	9a51a68ccd0db9c360d1cabf7d8c205a9c31599728db4ee9ab89898acf08a0b2
+include/game/obelisk_data.h	2	0	-	78d5d5c1b6665fa2aeecdcf51470f6e11ca26854ddc1380af790dac30c3a1997
+include/game/obelisk_marker.h	4	0	-	c67183371f21dca91bf020dfa97eabdf9f3414abc4bf9fe15639bfaf5d92c5fb
 include/game/obelisk_reward.h	0	0	-	563730afef37d6e12c85a63a055682aef89c250e660e28e2a09d51b38beacf69
 include/game/obelisk_reward_type.h	0	0	-	bbcd99d41bbf4e2031cef0cc50a2741d29f0fc1687e7f3871aa5ef9b924aa640
 include/game/object_registration.h	6	0	-	75b334515580ac68b94544d6ad7746de22b136a3790f13d34706b5daa99fc959
@@ -970,12 +990,14 @@ include/game/operating_system_interface.h	0	0	-	21826bb2f8a0932168783fbe36dae345
 include/game/options.h	0	0	-	ce34b83cddde6e3b7ddee1af35568c074f41dba84dbb5b834d27fb51927300d6
 include/game/options_dialog.h	2	0	-	8cb3c9311e7dc8acd540583439d473bd409b29a41e2e2e660212cb905dfb1fab
 include/game/os_file.h	0	0	-	b0e5141664287abc07de2e88cbbedda2873b7ca30680a47ff673d4a27aa33f1f
-include/game/overlay_adv_object_image.h	24	0	-	fb53ce8757c6a02f9af7d2a9a709ba5236ca0624a7c6c174e78fab6e3c815aff
+include/game/overlay_adv_object_image.h	24	0	-	12123cc0918f6820d8e298d1503794fdf49421393320c19ecfd9c20aa98cc778
 include/game/override_input_handler.h	1	0	-	0267e6f66fc1b1e789f02739b3200739a3052b0c60fb6f4b4d2ae16f9df5c2e0
 include/game/ownable_event.h	13	0	-	f474e54046357382abf3031aed2a6fcca5034e0ab3201d425299e71fcd58028b
 include/game/ownable_garrisonable_adv_object.h	4	0	-	b221d8d9621737c12a5d1b8dbeff17c1b1795750170fb6cf20ff964d805bbd52
+include/game/ownable_event.h	13	0	-	bb91332fbc6f21bb43cb3d18c75668f371cebf9f2a681fb5f31abc226edf1710
+include/game/ownable_garrisonable_adv_object.h	4	0	-	435e8b9fbb12ae146610ff94a8c56a64ff880023e71412197eab2d47408c3051
 include/game/owned_adv_object.h	3	0	-	c3d30f8411871b3e4a3d05d2c6acc3b76ce37a1210a9477174d7d7ea4ece23f6
-include/game/owned_ptr.h	16	0	-	3ec09a827dbf19543e2e0f3db5f5c7b3149ecbba1692a1dc0011ec376b8bbe73
+include/game/owned_ptr.h	16	0	-	dc529d007b766201742a3176df4fa45c5825fa97021df3b15cb97d99df08ce72
 include/game/owned_scriptable_adv_object.h	1	0	-	d095daabf3a7cfa31ae32f13083f779b5d993e55234c56e24a6beda5903436b0
 include/game/paint_surface.h	6	0	-	d7b71a53a0afd7c995c523721dae4fd645da3bd199e4710fcce684553618f90d
 include/game/palette_creator.h	0	0	-	605fda203b207e439006d1f93ff8a0e30b3a3b250b35b49ac607f979d81ad0fa
@@ -1009,15 +1031,15 @@ include/game/progress_bar_dialog.h	0	0	-	7ecc084ce343ba3a3395b7db840c23522d393e7
 include/game/progress_handler.h	4	0	-	f5dc08873d6d9a1bcda4b8180df3ab0f8e85a2078615be07bff61fd46625669d
 include/game/puzzle_window.h	0	0	-	cde6c39e204b8b46e16f553820b9d3d69a626d00e43c632ab28f87d745304454
 include/game/quad.h	3	0	-	76d7508ef1b323b02579a4430e564826ae6a744e9077255beee2e529295dee57
-include/game/quest_log_window.h	0	0	-	b0abed52df8b22fce9d85204ebc1ca4468b2a8a455e8338f6ced018f363e005a
-include/game/quest_origin_site.h	4	0	-	f1407894e183709c20759317beb9abb1bf3f3500bee1587e5016bd66907e003f
-include/game/quest_site.h	4	0	-	f813d83e0b5f8c09f3c183b7a8f3262859e27abdf561d03d8618e14952645bde
+include/game/quest_log_window.h	0	0	-	e06e346ad4b1ce01e624320cf6b7ef1a0d74aa6e55f6cc692634c2f5217ff0ea
+include/game/quest_origin_site.h	4	0	-	39e8f33b6499661e0f696752aa0b4c7570ab02082598599805c35e10c20e7a62
+include/game/quest_site.h	4	0	-	66a290307619223f58f1829be267e28af24eb34fffe4ccbba58a36e6041e9016
 include/game/quicksand.h	0	0	-	34b7a344740b5f5d4b3e514ce40cbcb8c6ef4d07348ee92ca3d855ec350be262
 include/game/random.h	6	0	-	3d8dd7e2d3e92b33a866bb6ccfaefa94b1130dc3cde61677a4b4129249e0f1e7
 include/game/random_monster.h	3	0	-	84743e73a8f2565bb39def38cff444a3b8f60939ccec548a53c1f374ea3bf966
 include/game/random_monster_experience.h	0	0	-	bdf33281135a56e4377a2784150cc9fc93c3f00e59eaee05e3569da2cdf1ba1d
 include/game/random_names.h	0	0	-	d0dfc4046533dc1cdaee1376d15b6f0c5d7f74334dc799498785a0f2cb78359e
-include/game/random_town.h	0	0	-	07b80e1c4d4730dd63033e806761e808d0210fb1361108aa0e1cdad13481efe0
+include/game/random_town.h	0	0	-	bc3e87ed476a6c5bfde68c508884804df25fdfffab87739ef532a8ac049d3e2a
 include/game/rational.h	15	0	-	8a1c6437bc8a35910d7e84b7a8243fbff27ff55635c9b6dfc9ccee2cb9fb4af1
 include/game/recruit_dialog.h	3	0	read twice	359c72cf86af8923aa12ffda50090c5877ffa36a28ed0cb0e5bb4bc4037515be
 include/game/rect_list_cache.h	4	0	-	fe2aeda86c3917097023f0bfae6737989cefa74330d7fb409b85af74d6f31f3d
@@ -1028,7 +1050,7 @@ include/game/resource_directory.h	0	0	-	e85901356a43dd73e9a22d934c089d6594c9e616
 include/game/resource_file.h	0	0	-	2f6b76ac56fdbdbbe67ff18b8bb8e3213705cf49a3bfd867eec01e5afd3c1082
 include/game/resource_file_dir.h	8	0	read twice	2b23ac992d195edc41450c3d73f8069552e04457b4c06b34dbffa4cface6174d
 include/game/resource_traits.h	0	0	-	ba4a4624602ebf21dcfc179b37d159d5b232cac06221a22d5d828b54473e47c7
-include/game/respawn_point.h	2	0	-	7c1cfe1a6154a98fb3382c5e17ac9af63ff15882dfb6bb1224d9bb7debc647ba
+include/game/respawn_point.h	2	0	-	601ce770dc571509f07d13e2640b3c8a7edab29daf54f3af3ca945d32566bc34
 include/game/resurrect_heroes.h	0	0	-	086c39b8879f5edc7eaf7f39b898a83349e0675dc2e791bb8fede63b3a8ba412
 include/game/resurrection_spell.h	0	0	-	907d7fad2cd9a25331615a5a214749d88057be1d2c84be66f0a5bef6421d2864
 include/game/run_combat.h	0	0	-	dbd7ed6e5ed4735c6cfb353efb23a157753e577228dcbbbb936f6da99396ee00
@@ -1048,23 +1070,27 @@ include/game/screen_rect.h	27	0	-	83b0f433d6d2164fd0f9503f5a60df0be4514d52021656
 include/game/screen_resolution.h	0	0	-	aa2a9c471bba1ddf0b012f2366b9a11dfea3dd2120e1af6e2ba743ee6aeef66a
 include/game/script_action_execution_context.h	1	0	-	474505f5a068f8758b86998273044a55b5bf0cee2ab2968d020aef880d37975e
 src/game/new_map_options_dialog.cpp	22	0	read twice	c9b84bde6939d8e30148d439bb5663e26b04f56740141104aa783db2b35c1399
-src/game/null_grail_data_source.cpp	2	0	-	d4c462b0267c74a63830d467f7c0e39d62739129ac31bd347bfa01e79ed84f36
-src/game/obelisk_data.cpp	6	1	-	dcd634d8e208221ecafc526f50d816043d9b1271e12df2e817af45aad6d4d68f
-src/game/obelisk_marker.cpp	6	0	-	afe8147e6db274d8153f19c3b76011324364ee8d84b99938f5930af7d7c4fc31
-src/game/obelisk_reward.cpp	19	0	-	e8e5170344c1fc7e955cbe4dc260bdcd78650972f5f1af2d014cfa08039874b1
-src/game/obelisk_reward_type.cpp	1	1	-	6abd28eb1a4314fd549c63cbc9ce322fa52d8c6811d7d955a174d44a269421c2
-src/game/object_registration.cpp	19	0	-	93a8a58fbc941d3565b925608de719f092d701bd7b551337153c5b4f5b68ee83
+src/game/null_grail_data_source.cpp	2	0	-	a9d6ff21f1f461a53da817e0a88e0a9b1d2d92bd4b4a7d9f0f68f8f4b0f1a038
+src/game/obelisk_data.cpp	6	1	-	16f1de91dc062f62e21d8b0cfa8c661acb338f027ba09be4dcf7c3708d5414e6
+src/game/obelisk_marker.cpp	6	0	-	8e4beb69e1caa266aa9678de54acedf339de6f6302389142bc7335ad20cfd89d
+src/game/obelisk_reward.cpp	19	0	-	43157f468ed803569727df38e0e5bbe5d245b3920f98cfdb50057efd43790c89
+src/game/obelisk_reward_type.cpp	1	1	-	5017dc729919c8ebc1c2b706602825b13fbeac7963a9a771d6d9b472b0acb5b7
+src/game/object_registration.cpp	19	0	-	5862c7d6a438472d7dfb60426296216fcf028e62ca990bc1da185061c34fe954
 src/game/obstacle_type.cpp	2	0	-	d4ac5d4ac18ddac6308dc20eb42f448eab6e31c2c88ee66f9ce639c493a2bbc9
 src/game/open_gate_animation.cpp	2	0	-	492147a6b6e23c2f3bc06b7289ed16cdb532de26f03867d9fae3c9f1f2ab94e7
 src/game/options.cpp	37	0	read twice	b2f9a7f31a4535027feb655b8836d91ae0fddafee6edccf3d3a3ef07497e494d
 src/game/options_dialog.cpp	13	0	-	b78a24cf812e7b904780d445615b91c56a7a2addb1d7492d71d5d99c482104c8
 src/game/os_file.cpp	9	0	an error of the original	624db9002b631cb15f5e09984c94ad4e74c00465fe0ce7bad4f8dee4b5474941
-src/game/overlay_adv_object_image.cpp	28	0	an error of the original	b24037f143b8d158529cba7f9eb8c5cc85fe929966a82dccd3aa642f32fb0145
+src/game/overlay_adv_object_image.cpp	28	0	an error of the original	685a2c5072c3d8aaa07d40eae15e59c58e3f4bbbcece66f73bef2e99338dc2bd
 src/game/override_input_handler.cpp	16	0	-	16ce76446e68188cd40dd8baab9261338d1cd8f7bb99614c936f5b85a07c2289
 src/game/ownable_event.cpp	20	0	-	8a8e0b0cc40bc40410f682b2107d57efd4e9195a91504888eb94825d3b398f17
 src/game/ownable_garrisonable_adv_object.cpp	39	0	-	8e29d195e4dde306326743e05c859be7d4e0d75d6e44fcdb899d20f5b4f9467d
 src/game/owned_adv_object.cpp	11	0	-	4510bfe1235cf69786734ae9999db47f9642a87f74feec2b37338ea4f8cd2be2
 src/game/owned_scriptable_adv_object.cpp	9	0	-	0b572528531af369aa0997d6214d25f96f69b2de263198ab0f64f65d66266300
+src/game/ownable_event.cpp	20	0	-	ef40b0c664baca804ffcbde58039be1866ac78c62e891c6379d42c29cbf73a52
+src/game/ownable_garrisonable_adv_object.cpp	39	0	-	38ae45330e4b24f155141173959d7c54c3c7309bf7ced08e042f6f6ddf2cef5c
+src/game/owned_adv_object.cpp	11	0	-	4ce228b0f7af2da98f8f8a0ffeb461f6b0253dcd630d9d335a06dd6573ff0d70
+src/game/owned_scriptable_adv_object.cpp	9	0	-	aeb39d51435461350597783313e0b9d0629674d32b6820cab5b30ad880c4b804
 src/game/paint_surface.cpp	4	0	-	8cd3283e3b9d4d8fb176c2bac0bb802ad08d9ee5db09c387a016e3886c98c742
 src/game/palette_creator.cpp	1	0	-	55743558a6eff7708ee515e1b9ab1d8102d02a03e2310412a2d4324e531422f0
 src/game/panic.cpp	4	0	-	b25ef36ed4d893a1a7698a85df8023aa6a75b5f5add76e41a8acae07842a15d2
@@ -1072,6 +1098,8 @@ src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twic
 src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original	3edcccb7399dc7464d660dba9f9929a8f188576ca1e23be25664ac15eefc8420
 src/game/path_arrow.cpp	5	0	-	f7a93fbaee999912a9305bb1f49267bb8a685efdcaaab39255416f586704dc68
 src/game/persistant_grail_data_source.cpp	4	1	-	96bd4bfa32339f96457ce52317cece22ef1e9886ad30b3527885ec9fa08f19cc
+src/game/path_arrow.cpp	5	0	-	e845edeb97930f51d61b0b91e991996fb500d1960ad190dc9cef8f7a5b52c83f
+src/game/persistant_grail_data_source.cpp	4	1	-	80a637870c0bb2e14edfd75d35804248d2c546247d068f1dfaa14d5cdfba0779
 src/game/pixel_format.cpp	4	0	-	e58f9781fcd89bb9127643bf653efc8d95e1df00ddf5b66e2d56d0095539d081
 src/game/placed_event_trigger.cpp	15	0	-	68ef17650f0dd950e74035215c072267ae27ac3b9551c5e1971743a6b7a31f16
 src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known	77eacc2e6db03fdf0d24aaded2e0615c7f4791dfcb4260956d78dd110f825a94
@@ -1089,12 +1117,15 @@ src/game/progress_handler.cpp	2	0	-	8a2d71fa4352e2aba6add34b55bff32bef680742bc9f
 src/game/puzzle_window.cpp	10	1	two errors of the original	2509050cf3dc0f7301d33ca4dba5b2fb90353b9c4e53e11b4061b0e58ceb4512
 src/game/quest_log_window.cpp	8	0	-	cd9e34939a8ad486e610ffae74e8ffc7ea18b6b316338c955a84809c1c4882a6
 src/game/quest_site.cpp	53	0	-	a3e0fab944020a821d7049faf9bc7cd756c1bb217d097fbb19946a65be271394
+src/game/puzzle_window.cpp	10	1	two errors of the original	eb04ef07e37c31080fa623c4217ecfd6dc3b38c78054ace8a9090a0cd2801861
+src/game/quest_log_window.cpp	8	0	-	73b6f7e11001b1a8da77099df985b95208c76c4a196445235160eb16b9d5ed56
+src/game/quest_site.cpp	53	0	-	4443f9bbe69377b8471ee7aab0bbab0cab4aad292014941bf89ea17d31264297
 src/game/quicksand.cpp	26	0	-	51ba799fbf4ae38dd6488726a9d32c770333082b44fb1d5293478074ecc27cb1
 src/game/random.cpp	0	0	-	6a9e0c4a5ae82787aa775913fe933cdea2b792251ab0909d341a7b0e26f7cad6
-src/game/random_monster.cpp	10	0	choose_creature stands in front of its caller, without a declaration	c1f639eb88c64aed7ff708def3609b914ee5724b61f0d6e9055e7e3cfef5db68
-src/game/random_monster_experience.cpp	3	0	-	c2172ac244b3854a0ee25ebfd9a6c5bee9ecc5f531670a65132ebea558f15353
+src/game/random_monster.cpp	10	0	choose_creature stands in front of its caller, without a declaration	0867407ebd88cdc67f983e611b0513e8548437ebb88af6890c30277eab554fcc
+src/game/random_monster_experience.cpp	3	0	-	e22cb3eb645ad64217143d01d30fce611f57bbe5b475d3e66e2ce6cd109e73ef
 src/game/random_names.cpp	3	1	the constructor of t_type_string stands in its class	7cd91b6b2206349b00000737b73afe2ce28a7193210dfa903e228138c5fa15f7
-src/game/random_town.cpp	4	0	-	9f1025c07898be4dc822fd4120211ed38be6edb31d6a0118c909c308048b46dc
+src/game/random_town.cpp	4	0	-	25bab7f28ac0e1f67dbc6fa4f6fd2259eb78dd59abb6ed2e89de2cad64356b76
 src/game/recruit_dialog.cpp	20	0	read twice	88cb0408a4e7aed104f77e67993921940966510c4f859dd80653dff58e79a8c7
 src/game/replay_mover.cpp	7	0	-	ae8ee70b06406144c96753b651b80d07db24e111b7b99151d6ba27619bf174b0
 src/game/report_combat_results.cpp	23	1	-	9d4f01f78f2439672b859aa226310c4c68ee67a651841050491f0dca86156a4d
@@ -1103,120 +1134,120 @@ include/game/script_adjust_cur_spell_points.h	0	0	-	1fa0d4917c390d0865fc1eff3a17
 include/game/script_adjust_hero_attribute.h	10	0	-	743bd8df5b82eef1a929cf2e5415068407399eca8cc157b0fdb10a02e05abab7
 include/game/script_adjust_luck_or_morale.h	5	0	-	78b4d4d413d5142aa548143d6aa10af6cd0cd42d00c007fb6ca49507db4e3487
 include/game/script_adjust_population.h	5	0	-	f566d5ae502c894ef51264d125321062bd44f1468d56f50de946dda70392fe07
-include/game/script_arithmetic_expression.h	0	0	-	8ad1be4e8381049a146685cfed2b8ccebe443e7af6d665d6e0b4ef6488283ddd
-include/game/script_army_action.h	5	0	-	75bc5044f2aba26d4446ac58c6789872934adc192098f76c7b3a08dfc61a0f63
-include/game/script_army_adjustment_action.h	5	0	-	51f1a39f5fa8a689d694d77cb2b8f5fbe15afd60e8db9add28e3ab31570f7e04
-include/game/script_army_boolean_expression.h	2	0	-	1bc28d9e0c11e14bb2db8bd7a29ff55757d9d38f0c6795a96d592be398c73f66
+include/game/script_arithmetic_expression.h	0	0	-	47dd21036538e81207606c37bf91e5751277187fd8b72a59701ae11c317766cd
+include/game/script_army_action.h	5	0	-	1757ed215028d8817f78e17c7d433c826cfb572c176d17a62906630952405bc1
+include/game/script_army_adjustment_action.h	5	0	-	5eea48f8ce7e4cdedfb0c554e216c6958d1bff43793517bbfb8815d7254e3ac5
+include/game/script_army_boolean_expression.h	2	0	-	a452ebe44a21855a26345f1ebc31ef356e0e28e042bceadd084a972e437efe94
 include/game/script_artifact_action.h	1	0	-	d2d131d64d014cbaa08cee3a475b7f82281fa6a10d2e41044376e5ae490a96e8
 include/game/script_branch_action.h	2	0	-	7532e3deff4c6b80be121dcf1fc597e747e1de4fe610d51b084731394ad39f35
 include/game/script_build_building.h	2	0	-	10a8919038dd12fd53dba8c3d698a829088087679b6bb257a4acd1a8d43796f5
 include/game/script_change_owner.h	2	0	-	9f28e4694df27f8393f1805b2a8c7c1ece0eb05e86b0f30e045a756d6a081e59
 include/game/script_combat.h	2	0	-	7629984aab5fd315e4ff3e88f8a1519fc9f6eabfac80d9168220d8bbc6b65bdf
-include/game/script_compound_expression.h	13	0	-	8c9a865f4ca37ebd08d1ea0389d10dfb7e9929c693e5a82c2a6e8cc3b9381c42
+include/game/script_compound_expression.h	13	0	-	23b8469761f8e7a025bde8644f50854cf28179102fe447f516900e38c5c34988
 include/game/script_conditional_action.h	1	0	-	3361be2dc648036c15872ef5786ece7c7b2e9d3295f2d7b1c1fa168dfaa61d48
-include/game/script_context.h	12	0	-	a026b359244e358a2dbb8fc0b0d936c89e56e4e46524af053cc7b0fdc1da3131
-include/game/script_context_type.h	0	0	-	167253fcc1da1f992da577ff07a78516559cd7fcdf5b690f744e93e5910ceb9a
+include/game/script_context.h	12	0	-	0a526ae068445f03af677141464b0540693295a18068dd5e2f812bd8fc34a8ad
+include/game/script_context_type.h	0	0	-	123c833144ad4c548dbb6b8987d64f3f6c35095111c2fce62c9721ebb79fa5dc
 include/game/script_creature_action.h	3	0	-	9de97b8eaa15eaf9e7015ac4e03c3f57d48e611ea7a71b55b0eee2eb15a0514b
-include/game/script_creatures_in_army.h	2	0	-	0ba0f0a0d514fde133d3d29e5a80252ecd1eedc00b551e2f780737dc960a1f68
+include/game/script_creatures_in_army.h	2	0	-	16e54919394a27b181c331e60841fa1ce0437ef2acefc9922b3fac48526f8170
 include/game/script_delete_adv_objects.h	1	0	-	647801ea7df4682737cebd8de47a0f8ba65a92e6f966f674beb34c529eb89704
 include/game/script_display_text.h	0	0	-	944c6f26c061a8d090ceaf7258238b83562ac680b5d204690a1943a43f3f4b63
 include/game/script_event.h	0	0	-	ae0ef07a3afe233186596de439212b39cb23ef26f1e88740307230076b2e8fe5
 include/game/script_expression_type.h	0	0	-	d9b4be861fc248863f28feb1cd8df9b1f8d02041f68ac8657f6d943d8789d327
 include/game/script_expression_type_type_traits.h	2	0	-	381facecb02ebdd2d77672db7ff6c818d4086f757bcd01fa384dee3e98662af7
-include/game/script_give_skill.h	4	0	-	39813dfd1ce296e02f89375f7fe3b03c03ab6404d53cce092e0395dc8ab07834
+include/game/script_give_skill.h	4	0	-	8d5d3b98f88581ae3bf9dd0ad98a16c728f2decbc0379d4d919bbbf54a9e6507
 include/game/script_give_spell.h	2	0	-	ad2d4b0563e9c1a890c9a5bd9c6cf74d619911547656d408d7f496be764e2cb6
-include/game/script_has_artifact.h	1	0	-	e2caf073ce926ea0491c92614003637d41ff140837ad52f5a41e26d4142b39d6
-include/game/script_hero_action.h	5	0	-	169f650c973e93efe8ff11c7e7c553aafb9bfb194fe5ad37b0a0f2a3f965e1f8
-include/game/script_hero_adjustment_action.h	5	0	-	516b94be6c931259e0160f53de49fd35e40c7ff43840b2a2f2ccfc74a43df313
-include/game/script_hero_numeric_expression.h	2	0	-	c7fcc365f58e4dc8013718d09e6403fee375a232eec46ab25b972dd85feef921
+include/game/script_has_artifact.h	1	0	-	a1652a0996bf3669cbcdcf462d1917791c03f1fa9811c2fa306c556b1921f2ac
+include/game/script_hero_action.h	5	0	-	4fdc1541a9a680124fd9bdab7ae292ea53337882b786745e62cdaae9861ede95
+include/game/script_hero_adjustment_action.h	5	0	-	de4aebb6b7a9b841c3826cd98864da029f844c02dc6d499ca91b57e36122931e
+include/game/script_hero_numeric_expression.h	2	0	-	da791050739ec2e00b980388e7f8dc106eaf0481a6ee790eb0efa7999ad62e07
 include/game/script_increase_cur_movement.h	0	0	-	4133efc8a5e6f8c531347f456ee207302180ee50f9b468911356174ffe186bd6
 include/game/script_increase_experience.h	0	0	-	a2ee15b1cb260fdc2bf876d534906fdee21df397e9640f42cb761f2b788b8c3b
-include/game/script_logical_expression.h	0	0	-	6b4cefb573cebdf3eef4e0801bf7982b62e51ec7f375d194fd09d635c76533fd
+include/game/script_logical_expression.h	0	0	-	8287a0e926860ac80e4ea0ccd5dc9aff6b755038df58caba5aa78c5b13186082
 include/game/script_material_action.h	0	0	-	d62f82e8ae0569b80e7d24d6786a8a29f6269dd067e8fcc3504d05fd5d593194
-include/game/script_material_quantity.h	2	0	-	c7cf94816ff8596f6a301cdbe74c6b5f8332fb221242c671e7cfef66ac328d75
-include/game/script_numeric_literal.h	3	0	-	6048b23b3f72d6c86946e11854306659c194f4af8ddaa849e13dc31afb651190
+include/game/script_material_quantity.h	2	0	-	f9fce62c2b0fd7cbf33994fc2d6b172a5a70d9d57096c567d3810ac36cc63de8
+include/game/script_numeric_literal.h	3	0	-	77a46805cab15d0bc4949705086e16ab12baf7e89f71a2a50f74b3d342c4d349
 include/game/script_player_action.h	0	0	-	ab47686f04801e0dc96e8ec20ada7d8d0b567885a227904bb6b64ee517945978
-include/game/script_player_boolean_expression.h	4	0	-	9bba78e9541539250834e551d1d4d8871f6fb8808bcb809af5929b7f0cb3ba79
-include/game/script_player_number.h	0	0	-	9426d51ed0b3881c0b9501501ac15c617cc07ddefaddcc3730ee71d419d4354f
+include/game/script_player_boolean_expression.h	4	0	-	f8078ec59c7e21f826595fa9f4c0136bd260f4d5ac6a0529e4addf315af5ab9f
+include/game/script_player_number.h	0	0	-	028be5389549e6dd6f5deeb1f7512fc52085e9af16e37fc2113639ee99908ca6
 include/game/script_question.h	1	0	-	8f47158d42399c69efc7967147cb7376cb99f8e32bedbe374849ab5cc56cedac
-include/game/script_random_number.h	3	0	-	eef6f35e1286f8cf4c499381106f3332d09dab57a106b6e60e6e07a6de5b036b
-include/game/script_relational_expression.h	0	0	-	bc8feef58dfd59291d0827d3260acadd97b53ff513187ebe2f65590b93204787
+include/game/script_random_number.h	3	0	-	f6d3065c23cc6398f0a716487e7ed6e98550ad97098931a66624a38f43f9d09a
+include/game/script_relational_expression.h	0	0	-	633546c0a80f7b3748f5f27f74a109d0576a09134bbc54f2e94a6c213641640f
 include/game/script_sequence.h	3	0	-	03a2e0602e28dacd1301ccbe70acda34fe57f79043709a8daa79f92f5e3945d1
 include/game/script_set_player_message.h	1	0	-	3a45ce6506a1a2d2de67f22d8aff52c0e2f83beb99173ff5a03a7a94331c45df
-include/game/script_set_variable.h	5	0	-	468bf30f0732ba6476e0a781915c4b71aa31f6e7ea3d6aacb90109e2500d2e02
+include/game/script_set_variable.h	5	0	-	7fef4360dd969c13628ebff8baa24224e5a2e0871ad4a8d99895130db8bc7aea
 include/game/script_simple_action.h	0	0	-	a001e53ce64eb0c4758ff48685c37c478efa292c311d990f26c4932e83e7ad10
 include/game/script_simple_adjustment.h	5	0	-	806bfbd44f28e0880c51cb793d9cc0f47a7b9f0576be36d9105095eeb0b703d5
-include/game/script_simple_expression.h	3	0	-	6665bb262d8ea4bc38623de869ea0ba04365a71a50c2ae4526772ec8facea927
-include/game/script_specific_hero_boolean_expression.h	0	0	-	b71a94cfba4f92477ad11135eaf13e3bf32a414071bf0951bea2f0f81bd215e1
-include/game/script_stack_action.h	5	0	-	9e1499973dd59f307df6eee43f71d4b70d3dfc79204eecbc2bc8d0c1777683f2
-include/game/script_stack_adjustment_action.h	5	0	-	22366c54288a3b3741aa5931fa868823078048981cbb388a0a07f37c0331a1d6
+include/game/script_simple_expression.h	3	0	-	7e5b6be4db816ee57c41cbc806cb13f778c3f01e5f83b03d4ae2bb00fd1e72a5
+include/game/script_specific_hero_boolean_expression.h	0	0	-	58dfac8e69438749d6a1c662ff84140a03ae0f374740107865419b79d339e5a0
+include/game/script_stack_action.h	5	0	-	e1d87a49efc33449f7ad3f4715a015b10857e68976c6342fd27ef0eeec87c90f
+include/game/script_stack_adjustment_action.h	5	0	-	9ef21cc0e4ded6caa5742ee1b12b21a811f25dc4a917c95f44e1810e773c6b77
 include/game/script_target_type.h	9	0	-	378528404cd973e0ffcd59cbb26540d76f3c04330d2bc28da72ae0d9cbf9d7e8
 include/game/script_targeted_action.h	5	0	-	06039492a06f3ed5c9b3d066d0fd0eee62b48689f3562e071505de08132cfd59
 include/game/script_targeted_expression.h	5	0	-	e63ddf51b92a6e8c3519d88f87552e07e76aefdc7a7f2845cb92f3be4e3e96e5
 include/game/script_targeting.h	0	0	-	daeea837cb4cd8b7a053ab0139da7772c9cd858612472aae0bf50f6f1ddb5102
 include/game/script_trigger_event.h	1	0	-	7470348dbde637f9c30318a54bd5714ea4c1c7e7603dc67422919f999ac8a9b7
-include/game/script_variable_expression.h	4	0	-	71f0c4a37d032ad5e4ab363c4693add45e112ff7a66b512c61e43536c7fe5c9c
+include/game/script_variable_expression.h	4	0	-	db4de6d1c9dd2f2540cf2c5f3cec983ef99a940ede8a9dfef90af44daedf3cf8
 include/game/script_victory.h	0	0	-	b0e20bf939df8ea82e6e56c8508cbe7ffb69d2936a15a10d55b915df65c84596
 include/game/scroll_menu.h	0	0	-	422dc5c34c6917ca87cc145114c54755082fa6271ed70224d25b3c8ac6bbc903
 include/game/scroll_window.h	0	0	-	4d7652bd4e15e2a7f07127532b72f2bc752a3b5d352d20a2aa28a310b1e37b57
 include/game/scrollbar.h	5	0	-	64db427ae2ee7c745e1adc3c6057489fd75b96404499ca94125f0db0efe7fac1
-src/game/script_action_type.cpp	6	0	build_script_context_mask stands in script_expression_type.cpp too	bd12596a431085fc15f1f6381054282877b7dbb2ac5e1609899aed9284132bd3
-src/game/script_adjust_cur_spell_points.cpp	6	0	-	59a584e76fd02fffd7d447d2203cd24bd0cc56cdce809dde2e68e1610ef5c368
-src/game/script_adjust_hero_attribute.cpp	13	0	-	64158aa967f2918297c2f34a9f78b14bf8b7a6d58287d76aa7ccfe4b7448f08d
-src/game/script_adjust_luck_or_morale.cpp	6	0	-	0780a0a53e4ac42d27f49a8ec555569bd54a100c09fe569768d6e9614c746d24
-src/game/script_adjust_population.cpp	8	1	-	eaa1237e6a5c76543edee6e0078f1e81fc10391986d2c1af15693f4b15dcab11
-src/game/script_arithmetic_expression.cpp	16	0	-	4b5058778dc095665681a7c80c81750cfb189e8845dd2b7ece79422304b3bf0a
-src/game/script_army_boolean_expression.cpp	19	0	-	4293dea2c1abbf65a001b15ed03c9e562ff5472de3e1e21b20daa043dd76988d
-src/game/script_artifact_action.cpp	10	0	-	7f26def83df6bb07ecc8adf6e858fc9fb6ccfebceccc39d09662c566914515cd
-src/game/script_branch_action.cpp	13	0	-	7b96506577bae0b074d4d5ce2230c7dbbb1fc5ea6a1e9e084906d610f26c4a48
-src/game/script_build_building.cpp	8	0	read twice	b971bc1dcc9a2e234dc0bf551d1265526d1075c07d55c4d3491cea1ef4e23675
-src/game/script_change_owner.cpp	8	0	-	21345881cf13093be6cf6bf6fd2009292262a579d89a42761d68627dee91d360
-src/game/script_combat.cpp	20	0	-	2cf9e64831c10fc8d288a5ccd27cad9472d20de427b397d3e0cd43c8d2669032
-src/game/script_conditional_action.cpp	8	0	-	4235f424ae4711e1088824c2998689fa8fe674bc873b040fdf38352878d49581
-src/game/script_creature_action.cpp	14	0	-	d3b0d3d5ec7fdfeaa59d57256c2c7d7f867d26cb178a132a1c164ead82ba5f28
-src/game/script_creatures_in_army.cpp	21	0	-	2bff77ba65c4605eba1a8492bbb47e6024571140a81015fa3cce8fa90ae5a67a
-src/game/script_delete_adv_objects.cpp	8	0	-	c0f44f5127aa132379be12bb565e013a6b5757aeea0386551287c4db01278011
-src/game/script_display_text.cpp	9	0	-	195954d28e571f3e7b231dab08a698120043c632adbaa1eee2eaabf7ee32dfc2
-src/game/script_event.cpp	9	0	-	bfdae6630e8cabce7b29d0d3df9161b26afdd60da0d5cd7df2c5e3ae82eef721
-src/game/script_expression_type.cpp	11	0	build_script_context_mask stands in script_action_type.cpp too	4bd7af6d49b0e7333b480193462b8893877e4c8c8075f65db96a3e4f2bdec9e5
-src/game/script_give_skill.cpp	23	0	-	fe5289436a98579f46ef25b76b5fdf8d3e8bed090ce7b03375e8f10b61f13567
-src/game/script_give_spell.cpp	7	0	-	5e605324493ac39b7395531db5663036e3d11a1e5671231f2e16dd946c3b879f
-src/game/script_has_artifact.cpp	11	0	-	5c8345384586e53aaec71ff6c0477ae912ab809efe97694c56f434f5647d000e
-src/game/script_hero_numeric_expression.cpp	13	0	-	8c8375894ee65871c4edaa481bbf9687dbea29dc7d66546952eb6dab1f8c1828
-src/game/script_increase_cur_movement.cpp	4	0	-	44dbe56df04f106938a406a665b2668a54acc64e24d832b632b3b75adb99054a
-src/game/script_increase_experience.cpp	20	0	-	1d01945875fcb233b4b4cae62986d4808081ffa8599b4f803e2d5534e34206f9
-src/game/script_logical_expression.cpp	13	0	-	11eb18b048592aba9c7d8ac4180e6fa6d72aff373f3b89c4d626c26f5700fcda
-src/game/script_material_action.cpp	10	0	-	b25944bd849f117a89a78d865bb66df9a7e0783fe9289030a38542e2cadfee18
-src/game/script_material_quantity.cpp	8	0	-	4b94599457185948164f2e0e80ffc6f702e89f13b7122b5e3f1e90d07bf98ca5
-src/game/script_numeric_literal.cpp	3	0	-	42debc53066e09c0da8f20e6da39e4aed65c37302673c17d6cf4885e15f9b0db
-src/game/script_player_action.cpp	6	0	-	d43bf70143a38498bec9970e1bfd10cbbf69d12449d322b469ea2b2dee13c4ac
-src/game/script_player_boolean_expression.cpp	24	0	-	cdd941a05f4b06895e40bd6716e5d36ebb81791c21ddecccbaa429ed60acc7ba
-src/game/script_player_number.cpp	1	0	-	cc57b844d12349dd6547e36a4fc84a6547844effafde4545fbaecbcf2db9eba0
-src/game/script_question.cpp	8	0	-	e7f87291a7d3b07b0c928af1f5f4b6066c8b1e1424b151de2c313a29ded76699
-src/game/script_random_number.cpp	5	0	-	aa82783f4270c12f23a13a24d9e5bca161a1addcdfc5726f7557da4192ccb4e5
-src/game/script_relational_expression.cpp	10	0	-	07e2739332eab3d3f1e9853f835e7459db913edc69437d8293bd2934a33d8e30
-src/game/script_sequence.cpp	9	0	-	78f39f815d976cc8d5b2061650297105671f37801e6a7c011d00f31b848ec542
-src/game/script_set_player_message.cpp	5	1	-	95198269fad89f2c257f363fb51d70920ca447d8df1aa6800d45a9cfd6252250
-src/game/script_set_variable.cpp	10	0	-	c21eb74bb7dc7af9fdd6cb579bcdb076196c2efcb7b4e2a79088d0b68e45fb55
-src/game/script_simple_action.cpp	18	0	-	f369afa68ebc2081b642faec3199b5831243631071aac05d49d6625f2141a17f
-src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere	2543a8fba9aadde70e1dd848772899a48ef2de2dcfdb62269cbfc414692cbc74
-src/game/script_specific_hero_boolean_expression.cpp	10	0	-	f140cb5a08027a16c7e6939d471248abb04b40708c86c4a86f908a7bff67455f
-src/game/script_target_type.cpp	4	0	-	905baea7551b7426b547ea1bf61fc1d8adaa37a71917b4394af24b5a8e5364ad
-src/game/script_targeting.cpp	10	1	execute_hero_script lacks three calls of 2002; the Mac version lacks them too	a05173b6868b8a0a75b490f31219f5bfb09be474511a2a9755cb2b00aa0e43a0
-src/game/script_trigger_event.cpp	8	0	-	dd76e3634c84c43de5bde451ae942e3f41ed9bce967186cc7354e85e75064b43
-src/game/script_variable_expression.cpp	2	0	-	8c9505e77e5d963f839cc379821678accd7f85f3ba8a3f8e26924f0bea7c6342
-src/game/script_victory.cpp	4	0	-	55ba46d93227efd4687aa5c929e3b4d25a985ededd907670ec5adea116288b5e
+src/game/script_action_type.cpp	6	0	build_script_context_mask stands in script_expression_type.cpp too	7eaaaa55bb199ae556b16e53b06c99732fd113ac30e86055b24e2ddf93241fb1
+src/game/script_adjust_cur_spell_points.cpp	6	0	-	9c493ed675a185952a86af6460e94dff9f5800c6102094bc2e5e97611b547d21
+src/game/script_adjust_hero_attribute.cpp	13	0	-	50fe7989c17a77f9005f82de106e9582e1492ebfe4b177bf66db4b5a10226e1c
+src/game/script_adjust_luck_or_morale.cpp	6	0	-	7747b2d68fe8b1c1d75ec5700add933eabe96bc6cda6ae8a7bf58ba484dec1db
+src/game/script_adjust_population.cpp	8	1	-	91cfd0a9671a9e6480e6da7e7c46aaffd964ccca4c0cebf85673c8c9dde44b5d
+src/game/script_arithmetic_expression.cpp	16	0	-	efd33f5b0612d29ab9d0a3333df06de821cbc1daae8b3cf6bb4d72a7dfc1ee86
+src/game/script_army_boolean_expression.cpp	19	0	-	12884f255b76db0f2de4d3e381a99a8f2b68152db833138e8e5a8368cf9238df
+src/game/script_artifact_action.cpp	10	0	-	97ad24638dfffd4cfce78cbda72e83cb6b58f5b90a7ce4091bc14da7d7915581
+src/game/script_branch_action.cpp	13	0	-	6410723372560ba254570a4981d781580a4803b048e9ce8fafc2260140cdda51
+src/game/script_build_building.cpp	8	0	read twice	ce1b51d8b53912385a8970d96a27e14ae91a68526ec188aed1903c3b2a4e7a37
+src/game/script_change_owner.cpp	8	0	-	04c44f7eb20ef4520b86dd04dc752c746235a46e64c26597824bdec994dd7fae
+src/game/script_combat.cpp	20	0	-	ed5f559ab9dba1a04cc5af0b025a178ca6aaa0d81b756f0217b51e772a1ec860
+src/game/script_conditional_action.cpp	8	0	-	1b4069116dd271fd5a0df8ba1bf3c2f74c1d698add5460dfcf95845c72843af7
+src/game/script_creature_action.cpp	14	0	-	afd4a845a396ca8a6642b50e225614848f66ebce7023a8edadd619dfa0e3939c
+src/game/script_creatures_in_army.cpp	21	0	-	e911b1b20907a9c1fc7cd5e4ccf086f7d321154210e25d3155e4cc49bef6c634
+src/game/script_delete_adv_objects.cpp	8	0	-	c2b35fee2a4a9806c9e4407a19773e8ec225282d7bda08b5ab8089688bcbe348
+src/game/script_display_text.cpp	9	0	-	7a7557db6212819fe6d4fd8aeb59109e27426c7982d9e981ffc485aa0f17a1d0
+src/game/script_event.cpp	9	0	-	97f9da20b5fa36770a0462ca79ba9ffcce5b26c423f05df45ff2eea0a1d3ad6e
+src/game/script_expression_type.cpp	11	0	build_script_context_mask stands in script_action_type.cpp too	949ee212e66ead957069d77f21d6e04f379f0d76a6e0185b377eec761df3305b
+src/game/script_give_skill.cpp	23	0	-	5d5fc4ce71a669a21716583790d89dbefc7c53f4a3f2b94e2741b3106c4db8ce
+src/game/script_give_spell.cpp	7	0	-	9d48a542363d46150eec24769b37589910f9373561c1cf56922709f41a334bfb
+src/game/script_has_artifact.cpp	11	0	-	f95bc6a76aa0de8f7c423bbd608c1d41c3103dc0471374a40d76e7aa8f142c2f
+src/game/script_hero_numeric_expression.cpp	13	0	-	851777608395a591507ab690a1362c26ed80f32b47037d7bb1c96108db4b2341
+src/game/script_increase_cur_movement.cpp	4	0	-	a9ef839cbe1ce1dbce34e1f42b60ebce9341aff910d025ec1b62b4bbe1a8e2bb
+src/game/script_increase_experience.cpp	20	0	-	f0d1a220c81097583cfc46d7fa8159c0fc11de9c2ed8da62e0a04b55e0f74640
+src/game/script_logical_expression.cpp	13	0	-	f173eb3b84e5e34e7ad9219e853aea2400a671f9623ede8d1af8398b933e2fa1
+src/game/script_material_action.cpp	10	0	-	d309e9ec4904ca8994835734f61093c0bef816b728be240d995b74f4da9fe51a
+src/game/script_material_quantity.cpp	8	0	-	569094940f6cc1bb8807b90aa9861d455a1a0de114d7fec648d192ee99ed7cdf
+src/game/script_numeric_literal.cpp	3	0	-	c0e4c483ceb3688c3259314ae04f32349bc47ecd686be6edb25d9ce4e75d2186
+src/game/script_player_action.cpp	6	0	-	859396ccdffb12d9e72ea2fae4565b41f4dd80ed62a19c9e99c822927f74f3f4
+src/game/script_player_boolean_expression.cpp	24	0	-	fa3e3e082d973621a87d0c80f52240f0200c1099585280a45d7688af525f8bcc
+src/game/script_player_number.cpp	1	0	-	1b228312129cbee4c9f892e78b2584a4b3cb36a7e7fa0f458a60eebfa1f2a03f
+src/game/script_question.cpp	8	0	-	495db01d9364c78f16d573d4486a795976fa783bb073a1fb3b55a668b1a7030e
+src/game/script_random_number.cpp	5	0	-	8c12c813e47317654edd0d68a699ad5da7a929124db4895ef699021081eda066
+src/game/script_relational_expression.cpp	10	0	-	a635d3d2820b480c766f43f3c15a9e9eb11064b14b95b0f0eeb6fbf429a007e0
+src/game/script_sequence.cpp	9	0	-	ca3876456c042de58ae5aeb8c522449e7eebdc2461b7df8f5e13a933cfc1df21
+src/game/script_set_player_message.cpp	5	1	-	4bad38750168e14d002278c9a747e920a1c16be3dd47d08de72e6a9ce58a4001
+src/game/script_set_variable.cpp	10	0	-	a5d7c49e3ec5d17b3cb12db89b9a1f696706cd23d540d4a23ff2f59bdb226a72
+src/game/script_simple_action.cpp	18	0	-	9eed33df11411da52b3ab35c4dce232284111021f52d23c184f9c48c1d4b1640
+src/game/script_simple_expression.cpp	7	0	the weeks of a month and the days are plain numbers, as everywhere	962d8d5d4bb31533b85e0a04fcc1328a2d9e910c37c664dfba831c589ae7c909
+src/game/script_specific_hero_boolean_expression.cpp	10	0	-	5de6f8fe0f06e31b02df0ee8dfe4a8a140601d3efae1f1505ede17402589760b
+src/game/script_target_type.cpp	4	0	-	7bc00d54f14069481dcb13ed8f5eb6bc2e98a266ccdc60e77f2170c0df01fbc8
+src/game/script_targeting.cpp	10	1	execute_hero_script lacks three calls of 2002; the Mac version lacks them too	76901ab0c2006f5f0a36266990dfd0713700e3f1d4006a2f4e6bbd965c6f9607
+src/game/script_trigger_event.cpp	8	0	-	946c126c03eb4aa321a4656b2ebe3d25d232a8db319e4baf9e05f81e9fcc371b
+src/game/script_variable_expression.cpp	2	0	-	dd343b481bfcfcb022ba9254bc503dda3c645abf2a0229caf26518cbade156ad
+src/game/script_victory.cpp	4	0	-	8a93e704aa4578ad6d5b793bd1b18c0c9451b2fa2644353008e2aca126ccd989
 src/game/scroll_menu.cpp	11	0	-	51f29d81465d27dbbcf259c6254e685f5c010d0c037f98d729128b26f6ca0e06
 src/game/scroll_window.cpp	13	0	-	991b44995cde48abcb046213096c2ee3d40c0252926a779ba6a5c927638889a3
 src/game/scrollbar.cpp	19	0	an error of the original; the name button_released is ours	0fc1a5e618ed7f42c7a4f6191974335a46622886615d6d7abb8f846972407ce6
 src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers	04fa46bf7326668818da8c03b33ac9a168e49770c5d1b1a9db164b84dd7458d3
 src/game/resource_file.cpp	4	0	-	c241e80e4be2a12e9bc2b4a5709d816c21c94f77cd230c428e48ce9f29be86e7
 src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say; read twice	fd4d1244e4986df32367b3c54d2adbfd61e4fcaaac371ee8feb8d385aed04c63
-src/game/respawn_point.cpp	6	0	-	97d454d650529c5b90d34792a3e84045252d76bf845ebbcd8763f8e8e33a0484
+src/game/respawn_point.cpp	6	0	-	68cec90c3c258cd3c5ce3563ba2f0035d38ae64ca82e23daa6019566c7fe86ed
 src/game/resurrect_heroes.cpp	1	0	-	21f35b1c75a53df3982afc892f0ca84337b4c5a872c90e8d68d892616b8f4f88
 src/game/resurrection_spell.cpp	59	2	read twice	e026c6590730fc5bd70582f089ce309c1741d2ed351bedb15f21956588935b37
 src/game/run_combat.cpp	10	0	-	c99fc36545187ed18686ae6ce3a79139e957dd35e19b5455d7787d9e10af9f8f
-src/game/sanctuary.cpp	30	0	new Retail bug: who is inside does not go along in a campaign	147da61f916f388ad1df104cdfc249adeeeec8db190568c3dc9bdbc6ea0a3427
+src/game/sanctuary.cpp	30	0	new Retail bug: who is inside does not go along in a campaign	8a998ba6095938018b7c1542ead897fd5ddbafe41b5dbfe0cc93362fcaf55214
 src/game/scale_bitmap.cpp	6	0	-	77bc6f1bf38af04ecd425a9f0f48f8757211ec2a5a08765fe0502803fa679935
 src/game/scaled_adventure_map_drawer.cpp	17	0	-	de6c914352d3a591de1b5601f33f2eeb197f3f502edfd0ac9852089bb4196ea8
 src/game/scaled_animation_cache.cpp	3	0	-	665920f3ff9a80369c4ea18173b1e02ee218ee8c54b5edc6344eac07975fade7
@@ -1226,6 +1257,9 @@ src/game/scenario_cut_scene_info.cpp	6	0	-	a8c0c082098fbcf005abaa643300023be6ed1
 src/game/scenario_info_window.cpp	5	0	-	0be62e24a3f0037e10ff6aeac214e701d99598bbca6b6602659ecd97d16182fc
 src/game/school_of_magic.cpp	16	0	read twice	f6ade1ca7262c4eaf010a1f92b51e12de47389aa4444af033b451e7eabe61ddc
 src/game/score_computer.cpp	6	0	read twice	9f9aaeb8d96905234dc08116276eaf96d5bbfd97ed82e1fbd0ba9d535cc161ca
+src/game/school_of_magic.cpp	16	0	read twice	ab95d4dba8ba4aa421876a107f6bbd9906c1d9cb43da27b96bc15b225cd37dc6
+include/game/school_subtype.h	0	0		9b7271fc82ae946aa109955fcf251aadc177944ca9e98417b5d77974cfa551ef
+src/game/score_computer.cpp	6	0	read twice	6b54af4ca562875601bf123b05946c810d51e275a60ec0e18682817fea025f38
 include/game/map_renderer.h	4	0	-	61a7a751c8f906130192ab4cbdc78e7fde67de32d19c543c2f3811b60ca2a854
 src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build	2e63330ffa4d9a03e9ce11177f59eb4a465105646513b14ec3845c47c42d4264
 # 8: scrollbar_bitmaps to windows_rect
@@ -1239,8 +1273,8 @@ include/game/sequence_loader.h	0	0	-	23308e8d0c669c81f747fbe8280ef2b8a690262bf4b
 src/game/sequence_loader.cpp	4	0	-	67f67a3e701eff71c6212c23891fbe9b1a5d3131b4bd9d09842e248482b6defb
 include/game/simulated_combat.h	17	0	read twice	a4ec786e94562d379f5ed1023b3ad0f10e94246a0592d4642a8de6ba748d301a
 src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained; read twice	a35e41624f6a6a52f79a14c26c419cc375e3724e3ddae5ca6168d829083faa80
-include/game/seminary_window.h	0	0	-	2412cb50330b6e7d771b0e30e292875dbdca75e8f3a65605754a0bd35238e590
-src/game/seminary_window.cpp	16	0	read twice	acf58e98e12ae62d603f08a7bbb1221e41534641d3374b9afe348dd58665a61d
+include/game/seminary_window.h	0	0	-	01980fd7ae5d389a78d061960b6007f84151c6559f40d5e576749dfa7a44e7b6
+src/game/seminary_window.cpp	16	0	read twice	029602b81edc86b7f67dc681f991a4db335c055b068069a6d1ff68a49485c630
 include/game/shared_array.h	13	0	-	96711e045e1c1d2eec28eef7f3135b7ad013291dc5ee6b65a062bf3836620351
 include/game/shared_file.h	5	0	-	bf5f517425338c32b5a37e02128f7dff9af83620e71e05e0502dcea55272d4d3
 src/game/shared_file.cpp	12	0	t_resource_shared_file::open, not in Complete, differs from the debug build by one byte	59da0ac8f3391b0ae543a1565471ce03d17384a2903f63c8978a43ab08ade551
@@ -1248,14 +1282,17 @@ include/game/shared_ptr.h	18	0	-	337da27331819fbfaf7de600a347ed1466a202ae7ce2a46
 include/game/shroud_removers.h	3	0	-	60b94542817cd3fa5c90c66b8bee21dc9732b505191dfc46eaa599def511c9a2
 src/game/shroud_removers.cpp	22	3	visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed	7d2e3f274de5fb6939464f40e9bcb6c808f68b4bc08bc728e59a02cc7981e1e6
 include/game/shroud_transition_map.h	9	0	-	224a233f2024b950105d56bb6e3c8cefd4b4b90f3962619d436063eff66bc7f8
+include/game/shroud_removers.h	3	0	-	a98bfd16cc442fb3f8bc462cff943daa62a1f93d5e59bd0e35b7028bc57ebacd
+src/game/shroud_removers.cpp	22	3	visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed	9eb730e98146f2ef4332125f9cf2696a13bfdbe586c4c99bba734707a640a1e1
+include/game/shroud_transition_map.h	9	0	-	2ae3b5ba02189c472de585a38ca51434e6ef1c7e080909bccc8377bd9eaf0136
 include/game/signal.h	0	0	-	3f651687c379c51513b3742a541d27023b845339929b5d6959f70ee3bcb2f870
 src/game/signal.cpp	6	0	-	f658c36047cf970c68c403a4a538b8d5eefa1933056eb90ef826463bf6cabf99
-include/game/simple_adv_object_image.h	15	0	-	299e078e8e27e0c11fe94d6fcc361f7ed567068f8ac9197059762e146422f484
-src/game/simple_adv_object_image.cpp	9	0	-	b2300caa0b9cb7703c2494fc18b1f85df52368a24a9506f8981911fcbf39f4d0
+include/game/simple_adv_object_image.h	15	0	-	300dcd1ae34dd2d3ccec944d4ceaa735ea68aa1806ab9f955a57390cc93381ba
+src/game/simple_adv_object_image.cpp	9	0	-	8709f221836eeeab78808a3eb8dd59badf7df9de20e30c4798dab9f548d55598
 include/game/simple_dialog.h	0	0	-	b4130d4edec4b33476c37b277ba66f1a5e94972ef55641a4cfff4fe52b485ff0
 src/game/simple_dialog.cpp	9	0	-	077cbf8df025783c2e9ca3ce1dd7fff69415985f2791c4acaee99f1fc9d084ad
 include/game/single_use_object.h	2	0	-	245d5edfeb2fe791c4c00957542aae659cc13dc0b677178ed93ba56ff081246f
-src/game/single_use_object.cpp	11	0	-	99cb612189918c8147a6df4389d353b9a1a7d9d8a872e6a800958b9637ec8dcd
+src/game/single_use_object.cpp	11	0	-	a0b8096259689696bd800d8ac97430f297b72b6575d674f00087972aeec27b60
 include/game/skeleton_transformer_window.h	0	0	read twice	cae05ade40b6b8faadbdf6786c458b97f070dafd4513c2d433121929552955e2
 src/game/skeleton_transformer_window.cpp	8	0	read twice	6a0c4ebd2c4a647b889a9d37fbe3eb13606a8b139c29405482409359022f1d8a
 include/game/skill.h	4	0	-	4bfae79d08ac0a20dbdb56ea0b110e8f9c3e09627d18bb844de90613be35a294
@@ -1313,7 +1350,7 @@ src/game/standard_fonts.cpp	2	0	-	0cbc9ffe8b850c5497743d54107d3787a53696a26f0bbf
 include/game/stat_type.h	0	0	-	d12ea7e9f36a14f7945d5edb6ac478fec61fbf18c4b2bd4037c17ad2f7356141
 include/game/static_vector.h	12	0	-	4a76aeef94115a707fab602ba972c1daa8cdb48a86e98fc6af61668634a5fab4
 include/game/stationary_adventure_object.h	1	0	-	302297d963726ad024f76a4449d1d921c3f06fc33b2ff230c6f429d56d9e67f4
-src/game/stationary_adventure_object.cpp	16	0	-	9be76cabd2fe654766216bda753cf652f4ad17c4418b18027f525da4772bd901
+src/game/stationary_adventure_object.cpp	16	0	-	81d26303941772c95ee4d87aed5b568a52ca7794437facfaf03956b8e90bad44
 include/game/stationary_combat_object.h	4	0	-	90e5dbd50f9aeb01aefe9e7161cdfc8e572fe793de2c5560d010c75189ca119a
 src/game/stationary_combat_object.cpp	36	0	place_during_read: four calls more in 2002 are not known	5f43c7d4d54ea446acc53ee010a867fcac740e2787f8051842959e334a0f686d
 include/game/steal_enchantment.h	0	0	-	e02b057d812cd83b2a3386243bc2c330d927c068051ff0e39ab98a6200a3c23e
@@ -1382,6 +1419,7 @@ include/game/town_properties.h	0	0	-	b667f8db629ac10b8ecfb8ffbc65984d597ae7bf144
 src/game/town_properties.cpp	3	0	-	fbc0a451e4c42f6b5b1855bf922f540915d3d7031194f2b221145081d6f1239a
 include/game/town_school_skills.h	0	0	-	ea2bb965cc93266c40a145e27a87ce4773cd251530f67447ae85810fbf523d77
 src/game/town_school_skills.cpp	1	0	read twice	176fb91a09e4da70b4d769f6431c598c55d2f30eccc83d5f05bf195a056e2da4
+include/game/town_scriptable_event.h	0	0		8fb938fff3bba4925e3dee4e762c8bb5f8d685baf6f21b0c5ba1602e98d2f78c
 include/game/town_type.h	0	0	-	329928e9c1ed7cf9d93aef5f65097ceee8e5da357c83efbf8d118f2c21b05a7d
 src/game/town_type.cpp	1	0	-	57e6d0a818b6e1488c0eebb913da0d2f70863d71007d9adc1ed181b7c9ba543a
 include/game/town_type_set.h	2	0	-	4ec4284300120552a827d0b36c6cb6e5318a28d68b28cbdb8ca5ebe670f7e421
@@ -1399,29 +1437,29 @@ src/game/transitions.cpp	3	0	-	d712c307631a5c94a3c0ae3694dd6438a650f9c82356b41af
 include/game/translation_animation.h	0	0	-	3e6e87848f0a4b4d45221a323a8f43c65ef71b1f5a5e8a2bc1c8126238df0f75
 src/game/translation_animation.cpp	2	0	-	cfbef5f3a094fe7dfa7e481dceb0f1e6d9920885df08ce404bbda7350f205c45
 include/game/treasure_chest_window.h	0	0	-	ab59ebe58919ab7b663c6454bcd0d246db0b2e15187d898096bc1fa9235c7aac
-src/game/treasure_chest_window.cpp	6	0	-	22b7d49bab2b90aedc74137d40d883303d57d3fe93f042d1a8373108df84fabd
+src/game/treasure_chest_window.cpp	6	0	-	1be6be1063c2b2bfba84f7188084fc600b85d9c9af84d5d78bb446d7196f269d
 include/game/triggerable_event.h	3	0	-	6642cbc72055a4c2cf40def4839ea1ad61a9df32cd8d1e82fc3cbdf3487b0c94
 src/game/triggerable_event.cpp	4	0	-	0a7c93e02e9b7bc7ce8cdac0ee7c4702f31158102b858b21c7f23599aeaf776f
 include/game/turn_duration_timer.h	2	0	-	a1944407c76b5ac06a41182d797699d42b206f6cca026a3cf215e81704de351d
 src/game/turn_duration_timer.cpp	6	0	on_idle(): what 2002 has between its calls is not known	53cd38c149c1d85a9d230da425d4dbb0c21af7ba920122f40ce779e2c03cace5
 include/game/two_way_facing.h	0	0	-	24f696bbace718b598d76f049defecf1b6200e07aca091ba98cb7491b33af143
 include/game/uncopyable.h	1	0	-	8dd92a89f07e7d56121c35f023cbd936a06adebdcf9560793d87722ce14ecd3d
-include/game/underlay_adv_object_image.h	14	0	-	d95ad00e54427a05c3cf29d879771f7c90c1de59dab587b28ba5fb56d2c04a48
-src/game/underlay_adv_object_image.cpp	19	0	-	0491b8a5cb39f4359ca2697dda239b1069963e72234d1b17abc0f4752dfabe55
+include/game/underlay_adv_object_image.h	14	0	-	0d444213e0c5da9c3ab17f1d490bc9c73ce856dbeeb4950ba2d131ad249765bb
+src/game/underlay_adv_object_image.cpp	19	0	-	748fc1658e6d3e932b335414225652c250848a9381cfb6ffe6586219a2007b5a
 src/game/unit_35cec0.cpp	0	0	-	7acb63f9d10a20f52818bdc9164592d014fe6abe0a88bfbb47848db7be249cb9
 src/game/unit_392110.cpp	0	0	-	caefb5e9d8df4048a6441650f2660f33a9fe3990196018cb07cef470edc571f4
 src/game/unit_4d3e30.cpp	0	0	-	6a6cea0f64ce690fa592dba1c078073a41772034f87e8b4937125a2742dfb82a
 src/game/unit_4d3e50.cpp	0	0	-	6a6cea0f64ce690fa592dba1c078073a41772034f87e8b4937125a2742dfb82a
-include/game/university_diploma.h	0	0	-	b87e23e436bf6cfc1454a7350befcadb6623ba63c0c1deaeff1d031fbb78aaa7
+include/game/university_diploma.h	0	0	-	a208217d4832b31b5373112af743038cb92baabe227596e77271ec4fb3e3dd1d
 include/game/va.h	0	0	-	f81415b8c70bbe9d70907b519e15ba6cc4df72f83a065f8b18aa0825cf597ddd
 include/game/viewed_list.h	7	0	-	c8cdcc254e362fc6b8851afd4cf4e1319ae3b78c185d9f7f9ec9737f9c03526c
 include/game/visibility_point.h	3	0	-	7e9a5530cf5497426217d93b7158b2c86ff00e94fdfb80558c3f55e2d385452c
 include/game/war_institute.h	0	0	-	1a349df73ceac448b0d5d89e0e3cc2762af1f5ea8902b8a25271c3ffaa6c3304
-src/game/war_institute.cpp	15	0	read twice	d4a589d1b129daf1e921bfd800df38d0b1eb5572140dc7100f61d6052379f9a5
+src/game/war_institute.cpp	15	0	read twice	9fe605a5b18bf5b2c57ef2ededde322122477d26b7d67bfee7a9bd1aa392144c
 include/game/wave_stream.h	0	0	-	eaa5093d5930311a97350d642c77d227af1006c2e91edc68487bc62167f6f742
 src/game/wave_stream.cpp	2	0	-	4aaa82f11105003fd19e5eedc28e93566ccc99f753a89fd89311b8f83b29510f
 include/game/weekly_generator.h	2	0	-	6430e88bc59574852ef62ae61019a60fd62ddfeb6ace89e1dc52b16b963336dd
-src/game/weekly_generator.cpp	20	0	read twice	490ec59dd94f0db6f74873f1aff93804c19215b27c7c5c8dbfbb6c6531df94e8
+src/game/weekly_generator.cpp	20	0	read twice	701a00f8b84f5fd0e907cc2606c6a386dfd600d5a35100081ae6d463cb4ebff4
 include/game/window.h	23	0	-	d96e0f2a3fb270f7eb42067bcf09426de531a98c6014703174b8442dba1dc251
 include/game/window_background.h	4	0	-	acd615687e2713cf7e8c5e5a0fa89f8865992a9e441cf79d122b4966ad9a2aab
 src/game/window_background.cpp	8	0	-	c8f77c9435021bc6af93a7eb13fa7ed17495f362cfdc6555dfa81ffe69e04af2
@@ -1448,6 +1486,6 @@ include/game/combat_path.h	4	0		f552931925d8de6494b3a9f6a1562babefa9d00125ce6aad
 include/game/random_number_generator.h	6	0		f1e7f51974c1198d2bb113b5a515d4e91cd9234d6f9f7c82feb080f53b2e4a4d
 include/game/simulated_combat_creature.h	15	0		6e20dcff347007bb80069a1fed0fe8a827f9bf7a6e59cb5e3b7351072270f7ac
 include/game/abstract_adv_actor.h	0	0		ebefda5e5622695dcf0a980f9e145514e8de1c323926bbcaeca47592c1e5d475
+include/game/adv_obelisk_marker.h	2	0		e04c37172617afa4197b73332ee71e9ae0dcdd0a74ca36d0c3f68b0857a82530
 include/game/abstract_sound.h	5	0		48c9287ebf7da5d9f963020694e8252333795f088eee76d15560228498674f05
-include/game/adv_obelisk_marker.h	2	0		6485b810800908ffd5723ae2eecc50834071d02708c1ec705971eed3b83fd005
 include/game/campaign_position_choice_dialog.h	0	0		551249dd3acd8f5a0c7611b67bdac52e4dd5f037e62ffeac52d796402073d696

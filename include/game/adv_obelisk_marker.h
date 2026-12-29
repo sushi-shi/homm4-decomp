@@ -2,7 +2,8 @@
 // its cell and its radius.
 //
 // Evidence: the debug build has get_color in front of t_adventure_map::add_obelisk_marker. So this
-// class was read before adventure_map.h, which only a header of its own explains. Its name is ours.
+// class was read before adventure_map.h, which only a header of its own explains. The
+// name of the header is ours.
 #ifndef ADV_OBELISK_MARKER_H
 #define ADV_OBELISK_MARKER_H
 

@@ -28,10 +28,10 @@ namespace
 	void move_to_point(CRect& rect, CPoint point)
 	{
 		int dx = (point.x < rect.left) ? (point.x - rect.left)
-		         : (point.x > rect.right) ? (point.x - rect.right + g_sec_system_data.border_width)
+		         : (point.x > rect.right) ? (point.x - rect.right + g_sec_system_data.cxBorder2)
 		                                  : 0;
 		int dy = (point.y < rect.top) ? (point.y - rect.top)
-		         : (point.y > rect.bottom) ? (point.y - rect.bottom + g_sec_system_data.border_width)
+		         : (point.y > rect.bottom) ? (point.y - rect.bottom + g_sec_system_data.cxBorder2)
 		                                   : 0;
 		rect.OffsetRect(dx, dy);
 	}
@@ -59,10 +59,10 @@ namespace
 
 		CMiniFrameWnd::CalcBorders(&m_rectFrameDragHorz);
 		CMiniFrameWnd::CalcBorders(&m_rectFrameDragVert);
-		m_rectFrameDragHorz.InflateRect(-g_sec_system_data.border_width,
-		                                -g_sec_system_data.border_height);
-		m_rectFrameDragVert.InflateRect(-g_sec_system_data.border_width,
-		                                -g_sec_system_data.border_height);
+		m_rectFrameDragHorz.InflateRect(-g_sec_system_data.cxBorder2,
+		                                -g_sec_system_data.cyBorder2);
+		m_rectFrameDragVert.InflateRect(-g_sec_system_data.cxBorder2,
+		                                -g_sec_system_data.cyBorder2);
 
 		move_to_point(m_rectDragHorz, point);
 		move_to_point(m_rectDragVert, point);
@@ -188,9 +188,9 @@ bool t_fixed_size_control_bar::create(char const* class_name, char const* window
 {
 	m_size = size;
 	style = (style & ~CBRS_SIZE_DYNAMIC) | CBRS_SIZE_FIXED;
-	extended_style = (extended_style & ~k_sec_bar_expand_button) | k_sec_bar_fixed_size;
+	extended_style = (extended_style & ~CBRS_EX_GRIPPER_EXPAND) | CBRS_EX_UNIDIRECTIONAL;
 	return SECControlBar::Create(class_name, window_name, id, style, extended_style,
-	                             CRect(0, 0, 0, 0), parent, NULL) != 0;
+	                             CRect(0, 0, 0, 0), parent) != 0;
 }
 
 VA(0x005c1f20, 0xa9)
@@ -198,22 +198,22 @@ CSize t_fixed_size_control_bar::CalcDynamicLayout(int length, DWORD mode)
 {
 	CSize size = m_size;
 
-	if (m_extended_style & k_sec_bar_gripper)
+	if (m_dwExStyle & CBRS_EX_GRIPPER)
 	{
-		size.cx += 2 * m_gripper.m_border;
-		size.cy += 2 * m_gripper.m_border;
+		size.cx += 2 * m_GripperInfo.m_border;
+		size.cy += 2 * m_GripperInfo.m_border;
 		if (!IsFloating())
 		{
 			if (mode & LM_HORZ)
-				size.cx += m_gripper.get_horizontal_size() - m_gripper.m_border;
+				size.cx += m_GripperInfo.get_horizontal_size() - m_GripperInfo.m_border;
 			else
-				size.cy += m_gripper.get_vertical_size() - m_gripper.m_border;
+				size.cy += m_GripperInfo.get_vertical_size() - m_GripperInfo.m_border;
 		}
 	}
-	else if (m_extended_style & k_sec_bar_border_space)
+	else if (m_dwExStyle & CBRS_EX_BORDERSPACE)
 	{
-		size.cx += m_border_space.left + m_border_space.right;
-		size.cy += m_border_space.top + m_border_space.bottom;
+		size.cx += m_rcBorderSpace.left + m_rcBorderSpace.right;
+		size.cy += m_rcBorderSpace.top + m_rcBorderSpace.bottom;
 	}
 
 	if ((mode & LM_COMMIT) && IsFloating())
@@ -225,58 +225,58 @@ CSize t_fixed_size_control_bar::CalcDynamicLayout(int length, DWORD mode)
 }
 
 VA(0x005c1fd0, 0xe7)
-void t_fixed_size_control_bar::calc_client_rect(CRect& rect)
+void t_fixed_size_control_bar::GetInsideRect(CRect& rect) const
 {
 	GetClientRect(rect);
 
 	BOOL horizontal = m_dwStyle & CBRS_ORIENT_HORZ;
-	if (m_extended_style & k_sec_bar_gripper)
+	if (m_dwExStyle & CBRS_EX_GRIPPER)
 	{
-		rect.left += m_gripper.m_border;
-		rect.top += m_gripper.m_border;
-		rect.right -= m_gripper.m_border;
-		rect.bottom -= m_gripper.m_border;
+		rect.left += m_GripperInfo.m_border;
+		rect.top += m_GripperInfo.m_border;
+		rect.right -= m_GripperInfo.m_border;
+		rect.bottom -= m_GripperInfo.m_border;
 		if (!IsFloating())
 		{
 			if (horizontal)
-				rect.left += m_gripper.get_horizontal_size() - m_gripper.m_border;
+				rect.left += m_GripperInfo.get_horizontal_size() - m_GripperInfo.m_border;
 			else
-				rect.top += m_gripper.get_vertical_size() - m_gripper.m_border;
+				rect.top += m_GripperInfo.get_vertical_size() - m_GripperInfo.m_border;
 		}
 	}
-	else if (m_extended_style & k_sec_bar_border_space)
+	else if (m_dwExStyle & CBRS_EX_BORDERSPACE)
 	{
-		rect.left += m_border_space.left;
-		rect.right -= m_border_space.right;
-		rect.top += m_border_space.top;
-		rect.bottom -= m_border_space.bottom;
+		rect.left += m_rcBorderSpace.left;
+		rect.right -= m_rcBorderSpace.right;
+		rect.top += m_rcBorderSpace.top;
+		rect.bottom -= m_rcBorderSpace.bottom;
 	}
 }
 
 VA(0x005c20c0, 0x141)
-void t_fixed_size_control_bar::draw_borders(CDC* dc, CRect& rect)
+void t_fixed_size_control_bar::DrawBorders(CDC* dc, CRect& rect)
 {
 	if (!(m_dwStyle & CBRS_BORDER_ANY))
 		return;
 
-	if (m_extended_style & k_sec_bar_own_borders)
+	if (m_dwExStyle & CBRS_EX_COOLBORDERS)
 	{
-		COLORREF color = (m_dwStyle & CBRS_BORDER_3D) ? g_sec_system_data.highlight
-		                                                  : g_sec_system_data.shadow;
+		COLORREF color = (m_dwStyle & CBRS_BORDER_3D) ? g_sec_system_data.clrBtnHilite
+		                                                  : g_sec_system_data.clrBtnShadow;
 
 		if (m_dwStyle & CBRS_BORDER_LEFT)
 			dc->FillSolidRect(0, 0, 1, rect.Height() - 1, color);
 		if (m_dwStyle & CBRS_BORDER_TOP)
 			dc->FillSolidRect(0, 0, rect.Width() - 1, 1, color);
 		if (m_dwStyle & CBRS_BORDER_RIGHT)
-			dc->FillSolidRect(rect.right, 1, -1, rect.Height() - 2, g_sec_system_data.shadow);
+			dc->FillSolidRect(rect.right, 1, -1, rect.Height() - 2, g_sec_system_data.clrBtnShadow);
 		if (m_dwStyle & CBRS_BORDER_BOTTOM)
-			dc->FillSolidRect(0, rect.bottom, rect.Width() - 1, -1, g_sec_system_data.shadow);
+			dc->FillSolidRect(0, rect.bottom, rect.Width() - 1, -1, g_sec_system_data.clrBtnShadow);
 
 		if (!m_pDockContext)
 		{
-			dc->FillSolidRect(0, 0, rect.Width(), 1, g_sec_system_data.shadow);
-			dc->FillSolidRect(0, 1, rect.Width(), 1, g_sec_system_data.highlight);
+			dc->FillSolidRect(0, 0, rect.Width(), 1, g_sec_system_data.clrBtnShadow);
+			dc->FillSolidRect(0, 1, rect.Width(), 1, g_sec_system_data.clrBtnHilite);
 		}
 	}
 	else if (!rect.IsRectEmpty())
@@ -285,11 +285,11 @@ void t_fixed_size_control_bar::draw_borders(CDC* dc, CRect& rect)
 		rect.bottom--;
 	}
 
-	SECControlBar::draw_borders(dc, rect);
+	SECControlBar::DrawBorders(dc, rect);
 }
 
 VA(0x005c2210, 0x58)
-CDockContext* t_fixed_size_control_bar::create_dock_context()
+SECDockContext* t_fixed_size_control_bar::NewDockContext()
 {
 	return new t_dock_context(this);
 }

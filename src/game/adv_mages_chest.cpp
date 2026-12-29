@@ -75,7 +75,7 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		play_music(music);
 	}
 	else
-		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), artifact);
+		ai_give_artifact_to_army(*army, artifact);
 }
 
 VA(0x004444b0, 0x15)

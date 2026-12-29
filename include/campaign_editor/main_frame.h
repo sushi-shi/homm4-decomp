@@ -206,7 +206,7 @@ private:
 
 	std::string                                      m_directory;
 	int                                              m_find_start_id; // the first object that the search found, or -1
-	int                                              m_unknown_244;
+	int                                              m_unknown_244; // Dead in retail (never used): nothing touches it
 	std::vector<std::string>                         m_object_names; // of all types, in the order of the alphabet
 	int                                              m_find_index; // the name of the type that is looked for
 	bool                                             m_palette_is_active;

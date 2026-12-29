@@ -11,15 +11,9 @@ namespace
 {
 	int const k_windows_95_major_version = 4;
 
-	// BS_AUTO3STATE cycles through these three values. The third marks an item as disabled.
-	enum t_check_state
-	{
-		k_unchecked = BST_UNCHECKED,
-		k_checked = BST_CHECKED,
-		k_disabled = BST_INDETERMINATE
-	};
-
-	int const k_check_state_count = k_disabled + 1;
+	// BS_AUTO3STATE cycles through three states. The third, BST_INDETERMINATE,
+	// marks an item as disabled.
+	int const k_check_state_count = BST_INDETERMINATE + 1;
 
 	// The size of one check box, as MFC's _AFX_CHECKLIST_STATE has it.
 	struct t_check_size : public CSize
@@ -85,15 +79,15 @@ namespace
 			int  height = GetSystemMetrics(SM_CYSMICON);
 			UINT id;
 
-			switch (static_cast<t_check_state>(check))
+			switch (check)
 			{
-			case k_unchecked:
+			case BST_UNCHECKED:
 				id = IDI_CHECK_LISTBOX_UNCHECKED;
 				break;
-			case k_checked:
+			case BST_CHECKED:
 				id = IDI_CHECK_LISTBOX_CHECKED;
 				break;
-			case k_disabled:
+			case BST_INDETERMINATE:
 				id = IDI_CHECK_LISTBOX_DISABLED;
 				break;
 			}
@@ -199,7 +193,7 @@ int t_disabled_check_listbox::get_checked_count()
 
 	for (int i = 0; i < GetCount(); i++)
 	{
-		if (GetCheck(i) == k_checked)
+		if (GetCheck(i) == BST_CHECKED)
 			count++;
 	}
 	return count;
@@ -212,7 +206,7 @@ int t_disabled_check_listbox::get_disabled_count()
 
 	for (int i = 0; i < GetCount(); i++)
 	{
-		if (GetCheck(i) == k_disabled)
+		if (GetCheck(i) == BST_INDETERMINATE)
 			count++;
 	}
 	return count;
@@ -221,29 +215,29 @@ int t_disabled_check_listbox::get_disabled_count()
 VA(0x004da660, 0x13)
 bool t_disabled_check_listbox::is_checked(int index)
 {
-	return GetCheck(index) == k_checked;
+	return GetCheck(index) == BST_CHECKED;
 }
 
 VA(0x004da680, 0x17)
 bool t_disabled_check_listbox::is_disabled(int index)
 {
-	return GetCheck(index) == k_disabled;
+	return GetCheck(index) == BST_INDETERMINATE;
 }
 
 VA(0x004da6a0, 0xf)
 void t_disabled_check_listbox::set_checked(int index)
 {
-	SetCheck(index, k_checked);
+	SetCheck(index, BST_CHECKED);
 }
 
 VA(0x004da6b0, 0xf)
 void t_disabled_check_listbox::set_disabled(int index)
 {
-	SetCheck(index, k_disabled);
+	SetCheck(index, BST_INDETERMINATE);
 }
 
 VA(0x004da6c0, 0xf)
 void t_disabled_check_listbox::set_unchecked(int index)
 {
-	SetCheck(index, k_unchecked);
+	SetCheck(index, BST_UNCHECKED);
 }

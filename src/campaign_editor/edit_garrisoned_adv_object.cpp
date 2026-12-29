@@ -135,7 +135,7 @@ namespace
 	VA(0x0051a950, 0x3b)
 	void t_garrison_page_base::on_custom_garrison_clicked()
 	{
-		if (m_custom_garrison_button.GetCheck())
+		if (m_custom_garrison_button.GetCheck() != BST_UNCHECKED)
 			m_troops_dialog->EnableWindow();
 		else
 			m_troops_dialog->EnableWindow(FALSE);
@@ -145,7 +145,7 @@ namespace
 	void t_garrison_page_base::OnOK()
 	{
 		CPropertyPage::OnOK();
-		if (m_custom_garrison_button.GetCheck())
+		if (m_custom_garrison_button.GetCheck() != BST_UNCHECKED)
 		{
 			if (!m_object.has_garrison() || !(*m_garrison == m_object.get_garrison()))
 			{

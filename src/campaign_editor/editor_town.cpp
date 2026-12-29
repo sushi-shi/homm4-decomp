@@ -22,6 +22,10 @@ namespace
 	int const k_random_town_version = k_random_town_map_version_with_link;
 	int const k_state_version = k_abstract_town_map_version_with_ai_importance;
 
+	// The game reads no town as old as these.
+	int const k_state_version_with_events = 4; // the built-in and the timed ones
+	int const k_state_version_with_named_events = 5; // the triggerable and the continuous ones
+
 	t_editor_adv_object_type_registration<t_editor_town> const        k_town_registration(k_adv_object_town);
 	t_editor_adv_object_type_registration<t_editor_random_town> const k_random_town_registration(k_adv_object_random_town);
 
@@ -124,7 +128,7 @@ bool t_editor_town_base::t_data::read(std::streambuf& stream, int version)
 {
 	try
 	{
-		if ((version >= 2 && !(read_string16(stream, m_name) && read_garrison(stream)))
+		if ((version >= k_abstract_town_map_version_with_garrison && !(read_string16(stream, m_name) && read_garrison(stream)))
 		    || !read_buildings(stream, version) || !read_built_in_events(stream, version) || !read_timed_events(stream, version)
 		    || !read_triggerable_and_continuous_events(stream, version) || !read_skills(stream, version)
 		    || !read_ai_importance(stream, version))
@@ -159,7 +163,7 @@ bool t_editor_town_base::t_data::write(std::streambuf& stream) const
 VA(0x005b7500, 0x299)
 bool t_editor_town_base::t_data::read_buildings(std::streambuf& stream, int version)
 {
-	if (version < 3)
+	if (version < k_abstract_town_map_version_with_buildings)
 		return true;
 	if (get<unsigned char>(stream))
 	{
@@ -233,9 +237,9 @@ bool t_editor_town_base::t_data::read_triggerable_events(std::streambuf& stream,
 VA(0x005b7b90, 0x3c0)
 bool t_editor_town_base::t_data::read_triggerable_and_continuous_events(std::streambuf& stream, int version)
 {
-	if (version < 5)
+	if (version < k_state_version_with_named_events)
 		return true;
-	if (version >= 6)
+	if (version >= k_abstract_town_map_version_with_separate_event_lists)
 		return read_triggerable_events(stream, version) && read_continuous_events(stream, version);
 
 	int count = get<unsigned short>(stream);
@@ -389,34 +393,36 @@ bool t_editor_town_base::t_data::read_garrison(std::streambuf& stream)
 
 bool t_editor_town_base::t_data::read_built_in_events(std::streambuf& stream, int version)
 {
-	if (version < 4)
+	if (version < k_state_version_with_events)
 		return true;
 
 	t_built_in_event_vector::iterator const end = m_built_in_events.end();
 
 	for (t_built_in_event_vector::iterator event = m_built_in_events.begin(); event != end; ++event)
-		if (!(version < 6 ? read_old_script_event(stream, *event) : event->read(stream)))
+		if (!(version < k_abstract_town_map_version_with_separate_event_lists ? read_old_script_event(stream, *event)
+		                                                                      : event->read(stream)))
 			return false;
 	return true;
 }
 
 bool t_editor_town_base::t_data::read_timed_events(std::streambuf& stream, int version)
 {
-	if (version < 4)
+	if (version < k_state_version_with_events)
 		return true;
 	m_timed_events.resize(get<unsigned short>(stream));
 
 	t_timed_event_vector::iterator const end = m_timed_events.end();
 
 	for (t_timed_event_vector::iterator event = m_timed_events.begin(); event != end; ++event)
-		if (!(version < 6 ? read_old_timed_event(stream, *event) : event->read(stream)))
+		if (!(version < k_abstract_town_map_version_with_separate_event_lists ? read_old_timed_event(stream, *event)
+		                                                                      : event->read(stream)))
 			return false;
 	return true;
 }
 
 bool t_editor_town_base::t_data::read_skills(std::streambuf& stream, int version)
 {
-	if (version < 7)
+	if (version < k_abstract_town_map_version_with_school_skills)
 	{
 		m_has_custom_skills = false;
 		m_allowed_skills = ~t_skill_set();
@@ -433,7 +439,7 @@ bool t_editor_town_base::t_data::read_skills(std::streambuf& stream, int version
 
 bool t_editor_town_base::t_data::read_ai_importance(std::streambuf& stream, int version)
 {
-	if (version < 8)
+	if (version < k_abstract_town_map_version_with_ai_importance)
 		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
@@ -860,7 +866,7 @@ bool t_editor_town::read(std::streambuf& stream)
 
 	t_state state;
 
-	if (version >= 4)
+	if (version >= k_town_map_version_with_spells)
 	{
 		if (!::read(stream, required_spells) || !::read(stream, potential_spells) || !state.read(stream))
 			return false;
@@ -945,7 +951,7 @@ bool t_editor_random_town::read(std::streambuf& stream)
 
 	t_state state;
 
-	if (version >= 7)
+	if (version >= k_random_town_map_version_with_link)
 	{
 		if (!t_editor_linked_object_no_town::read(stream) || !state.read(stream))
 			return false;

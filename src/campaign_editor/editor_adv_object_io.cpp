@@ -116,7 +116,7 @@ namespace
 
 		t_qualified_adv_object_type type;
 
-		if (version >= 3)
+		if (version >= k_object_version_with_qualified_type)
 		{
 			if (!read(stream, type))
 				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
@@ -159,7 +159,7 @@ namespace
 		{
 			std::auto_ptr<t_editor_stationary_adv_object> object = create_editor_adv_object(type, model_cache);
 
-			if (version >= 1 && !object->read(stream))
+			if (version >= k_object_version_with_data && !object->read(stream))
 				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 			return object;
 		}
@@ -171,7 +171,7 @@ namespace
 	VA(0x0053f240, 0x1c8)
 	std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int version)
 	{
-		if (version < 2)
+		if (version < k_object_version_with_army_data)
 		{
 			std::string model_name;
 
@@ -190,7 +190,7 @@ namespace
 		std::auto_ptr<t_editor_army> army(new t_editor_army);
 
 		// Evidence: 0x53f240+0x160 tests the version again even though it is at least 2 here.
-		if (version >= 1 && !army->read(stream))
+		if (version >= k_object_version_with_data && !army->read(stream))
 			return std::auto_ptr<t_editor_army>(NULL);
 		return army;
 	}

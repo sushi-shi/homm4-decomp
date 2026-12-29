@@ -71,7 +71,8 @@ namespace
 	//
 	// Evidence: the default type, the names of the dialogs and those of the types stand in front of
 	// all message maps (0x72d180).
-	// LINK kept the default expressions of this object, 0x004b8ce0 and
+	//
+	// Evidence: LINK kept the default expressions of this object, 0x004b8ce0 and
 	// 0x004b9a50, although create_script_action stands in front and calls the same
 	// addresses. So the action dialogs have functions of their own with equal code.
 	template <class t_expression>

@@ -15,7 +15,7 @@ namespace
 
 	t_editor_adv_object_type_registration<t_editor_garrisoned_adv_object> const k_registration(k_adv_object_abandoned_mine);
 
-	t_script_context const k_built_in_event_context[t_editor_garrisoned_adv_object::k_garrison_scriptable_event_count] =
+	t_script_context const k_built_in_event_context[k_garrison_scriptable_event_count] =
 	{
 		k_script_context_garrison_and_enemy,
 		k_script_context_garrison_and_enemy,

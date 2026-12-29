@@ -24,7 +24,7 @@ namespace
 	t_editor_adv_object_type_registration<t_editor_town> const        k_town_registration(k_adv_object_town);
 	t_editor_adv_object_type_registration<t_editor_random_town> const k_random_town_registration(k_adv_object_random_town);
 
-	t_script_context const k_built_in_event_context[t_editor_town_base::k_town_scriptable_event_count] =
+	t_script_context const k_built_in_event_context[k_town_scriptable_event_count] =
 	{
 		k_script_context_town_and_enemy,
 		k_script_context_town_and_enemy,

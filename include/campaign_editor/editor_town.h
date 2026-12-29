@@ -26,6 +26,7 @@
 #include "spell.h"
 #include "static_vector.h"
 #include "town_building.h"
+#include "town_scriptable_event.h"
 #include "two_way_facing.h"
 
 class t_editor_town_base : public t_editor_stationary_adv_object, public t_editor_playable_adv_object,
@@ -37,17 +38,6 @@ public:
 		k_building_not_built,
 		k_building_built,
 		k_building_disabled // the town can never have it
-	};
-
-	// The numbers of t_town_scriptable_event in the game's abstract_town.h.
-	enum
-	{
-		k_town_event_begin_combat,
-		k_town_event_lose_combat,
-		k_town_event_win_combat,
-		k_town_event_entered,
-
-		k_town_scriptable_event_count
 	};
 
 	typedef t_static_vector<t_building_state, k_town_building_count>                            t_building_states;

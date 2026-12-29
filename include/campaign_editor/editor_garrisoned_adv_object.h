@@ -14,6 +14,7 @@
 #include "editor_ownable_event.h"
 #include "editor_scriptable_object.h"
 #include "editor_stationary_adv_object.h"
+#include "garrison_scriptable_event.h"
 #include "script_context_type.h"
 #include "static_vector.h"
 
@@ -21,17 +22,6 @@ class t_editor_garrisoned_adv_object : public t_editor_stationary_adv_object, pu
                                        public t_editor_hero_holder
 {
 public:
-	// The numbers of t_garrison_scriptable_event in the game's ownable_garrisonable_adv_object.h.
-	enum
-	{
-		k_garrison_event_begin_combat,
-		k_garrison_event_lose_combat,
-		k_garrison_event_win_combat,
-		k_garrison_event_entered,
-
-		k_garrison_scriptable_event_count
-	};
-
 	typedef t_static_vector<t_editor_ownable_built_in_event, k_garrison_scriptable_event_count> t_built_in_event_vector;
 	typedef std::vector<t_editor_ownable_continuous_event>                                      t_continuous_event_vector;
 	typedef std::vector<t_editor_ownable_timed_event>                                           t_timed_event_vector;

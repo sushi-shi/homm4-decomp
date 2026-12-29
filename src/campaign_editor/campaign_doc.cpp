@@ -2280,7 +2280,10 @@ namespace
 		class t_action : private t_uncopyable
 		{
 		public:
-			virtual ~t_action();
+			VA(0x00468340, 0x7)
+			virtual ~t_action()
+			{
+			}
 			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const = 0;
 			virtual void perform(t_multi_scenario_body_impl& impl) const = 0;
 		};
@@ -2453,11 +2456,6 @@ namespace
 	private:
 		t_campaign_position_choice m_choice;
 	};
-
-	VA(0x00468340, 0x7)
-	t_multi_scenario_body_impl::t_action::~t_action()
-	{
-	}
 
 	t_multi_scenario_body_impl::t_insert_map_action::t_insert_map_action(t_editor_adventure_map const& map, int position, int map_id)
 		: m_map(map), m_position(position), m_map_id(map_id)

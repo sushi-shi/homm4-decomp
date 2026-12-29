@@ -115,17 +115,14 @@ namespace
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_action_dialog, 0xa4)
 
-	// Chosen for the match, not proven: break at the first valid target.
-	//
-	// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
-	// with a negated test also changes the exception construction at the end of the factory.
+	// Evidence: the dialogs for the actions and for the expressions both fit the comparison with false. A negation costs
+	// the inliner 3 less, which changes ten factories of the two files.
 	template <class t_target>
 	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context)
 		: m_script_context(script_context), m_target(static_cast<t_target>(0))
 	{
-		for (;; enum_incr(m_target))
-			if (is_valid(m_script_context, m_target))
-				break;
+		while (is_valid(m_script_context, m_target) == false)
+			enum_incr(m_target);
 	}
 
 	template <class t_target>
@@ -1071,6 +1068,8 @@ namespace
 		m_padding.cy = (metrics.tmHeight - metrics.tmInternalLeading) / 4;
 	}
 
+	// Evidence: the second loop is entered without a test (0x0049c900), so it tests at its end. Dropped has left out equal
+	// positions.
 	VA(0x0049c7e0, 0x229)
 	void t_sequence_dialog_base::on_drop(t_sequence_subaction_listbox& listbox, int destination)
 	{
@@ -1648,7 +1647,9 @@ namespace
 	{
 		BOOL result = t_base::OnInitDialog();
 
-		(m_is_permanent ? m_permanent_button : m_next_battle_button).SetCheck(BST_CHECKED);
+		CButton& button = m_is_permanent ? m_permanent_button : m_next_battle_button;
+
+		button.SetCheck(BST_CHECKED);
 		return result;
 	}
 
@@ -2943,6 +2944,7 @@ namespace
 			throw t_action_dialog::t_create_failure();
 	}
 
+	// Evidence: behind Fail the code goes on to the test of the same stack, so the message stands inside of the search.
 	VA(0x004a0660, 0x70)
 	void t_combat_troops_dialog::DoDataExchange(CDataExchange* pDX)
 	{

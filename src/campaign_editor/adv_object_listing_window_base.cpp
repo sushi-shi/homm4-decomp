@@ -432,11 +432,11 @@ t_screen_rect t_adv_object_listing_window_base::t_impl::compute_drag_rect() cons
 	return intersection(rect, get_client_rect());
 }
 
-// Evidence: there is one exit, so no return stands in the inner loop: VC6 would write the end of the selection twice. It
-// follows the flag at once, and no test of it is left.
+// Evidence: there is one exit, so no return stands in the inner loop: VC6 would write the end of
+// the selection twice. It follows the flag at once, and no test of it is left.
 //
-// The screen DC is gone before the bitmap is selected, here and in the two other places. It is no temporary in the call: VC6
-// would test the address of that one.
+// The screen DC is gone before the bitmap is selected, here and in the two other places. It is no
+// temporary in the call: VC6 would test the address of that one.
 VA(0x0041c0d0, 0x36d)
 void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 {

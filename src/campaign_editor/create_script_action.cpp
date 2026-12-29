@@ -115,8 +115,8 @@ namespace
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_action_dialog, 0xa4)
 
-	// Evidence: the dialogs for the actions and for the expressions both fit the comparison with false. A negation costs
-	// the inliner 3 less, which changes ten factories of the two files.
+	// Evidence: the dialogs for the actions and for the expressions both fit the comparison with
+	// false. A negation costs the inliner 3 less, which changes ten factories of the two files.
 	template <class t_target>
 	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context)
 		: m_script_context(script_context), m_target(static_cast<t_target>(0))
@@ -451,8 +451,9 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		// Evidence: at 0x0049b6c0 the registers behind the call of the editor are one step behind a direct read of
-		// m_context. VC6 gives the result of a getter EAX without counting it. The same in t_set_variable_dialog.
+		// Evidence: at 0x0049b6c0 the registers behind the call of the editor are one step behind a
+		// direct read of m_context. VC6 gives the result of a getter EAX without counting it. The
+		// same in t_set_variable_dialog.
 		t_edit_script_context_info const& get_context() const
 		{
 			return m_context;
@@ -885,8 +886,9 @@ namespace
 		void  init_actions();
 		void  init_padding();
 
-		// Evidence: 0x0049cf60 reads the rectangle, then the two flags from the last to the first, and stores the
-		// rectangle at last. A copy of a CRect in draw_panel and draw_text would call CopyRect.
+		// Evidence: 0x0049cf60 reads the rectangle, then the two flags from the last to the
+		// first, and stores the rectangle at last. A copy of a CRect in draw_panel and
+		// draw_text would call CopyRect.
 		void draw_item(CDC& dc, int index, t_screen_rect rect, bool selected, bool focused)
 		{
 			draw_margin(dc, rect);
@@ -956,8 +958,9 @@ namespace
 		return result;
 	}
 
-	// Evidence: VC6 copies OnInitDialog into that of the dialog for a text (0x0049d9a0), and init_padding with the
-	// selection of the font into it. Its budget has room for both only if this loop is one call there.
+	// Evidence: VC6 copies OnInitDialog into that of the dialog for a text (0x0049d9a0), and
+	// init_padding with the selection of the font into it. Its budget has room for both only if
+	// this loop is one call there.
 	void t_sequence_dialog_base::init_actions()
 	{
 		t_action_vector::iterator const end = m_actions.end();
@@ -1070,8 +1073,8 @@ namespace
 		m_padding.cy = (metrics.tmHeight - metrics.tmInternalLeading) / 4;
 	}
 
-	// Evidence: the second loop is entered without a test (0x0049c900), so it tests at its end. Dropped has left out equal
-	// positions.
+	// Evidence: the second loop is entered without a test (0x0049c900), so it tests at its end.
+	// Dropped has left out equal positions.
 	VA(0x0049c7e0, 0x229)
 	void t_sequence_dialog_base::on_drop(t_sequence_subaction_listbox& listbox, int destination)
 	{
@@ -1526,9 +1529,9 @@ namespace
 
 	protected:
 		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
-		// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for the inliner alone. By
-		// value the constructor lacks 9 to 11 of its cost, and eleven factories copy other calls. See
-		// docs/cleanup/levers.editor.md.
+		// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for
+		// the inliner alone. By value the constructor lacks 9 to 11 of its cost, and eleven
+		// factories copy other calls. See docs/cleanup/levers.editor.md.
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
 		                           int const& adjustment);
 
@@ -2945,7 +2948,8 @@ namespace
 			throw t_action_dialog::t_create_failure();
 	}
 
-	// Evidence: behind Fail the code goes on to the test of the same stack, so the message stands inside of the search.
+	// Evidence: behind Fail the code goes on to the test of the same stack, so the message
+	// stands inside of the search.
 	VA(0x004a0660, 0x70)
 	void t_combat_troops_dialog::DoDataExchange(CDataExchange* pDX)
 	{
@@ -3617,7 +3621,8 @@ namespace
 	{
 	};
 
-	// Evidence: with the first factory as the type of the table the destructors lack one level, and 28 functions copy others.
+	// Evidence: with the first factory as the type of the table the destructors lack one level, and
+	// 28 functions copy others.
 	class t_action_dialog_table : public t_action_dialog_factories<k_script_build_building>
 	{
 	};

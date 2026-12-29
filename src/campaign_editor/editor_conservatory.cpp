@@ -146,8 +146,8 @@ void t_editor_random_conservatory::import_text(std::istream& stream)
 
 // Version 1 added the link. Version 2 puts the spells before it.
 //
-// Evidence: the reader subtracts 2 before it skips both lists, so version 2 is a case that runs on into the link. An
-// if compares.
+// Evidence: the reader subtracts 2 before it skips both lists, so version 2 is a case that runs on
+// into the link. An if compares.
 VA(0x005730e0, 0x11d)
 bool t_editor_random_conservatory::read(std::streambuf& stream)
 {

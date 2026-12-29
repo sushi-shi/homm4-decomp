@@ -6,11 +6,13 @@
 
 namespace
 {
-	// Chosen, not proven: that the function in front of get_hero_attribute_name is this one, and its name.
+	// Chosen, not proven: that the function in front of get_hero_attribute_name
+	// is this one, and its name.
 	//
-	// Evidence: the last store of the string's copy at 0x0057cea4 is [ecx + ebx], as in the second to
-	// fourth get_target_name. In the first function of a unit VC6 writes [ebx + ecx], as in the
-	// first get_target_name and in get_artifact_slot_name. So a function that LINK dropped stood here.
+	// Evidence: the last store of the string's copy at 0x0057cea4 is [ecx + ebx], as in the
+	// second to fourth get_target_name. In the first function of a unit VC6 writes [ebx +
+	// ecx], as in the first get_target_name and in get_artifact_slot_name. So a function that
+	// LINK dropped stood here.
 	t_external_string const& get_attribute_text(t_editor_hero_attribute attribute)
 	{
 		static t_external_string const* const k_names[k_hero_attribute_count] = {

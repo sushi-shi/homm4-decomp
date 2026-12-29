@@ -59,8 +59,9 @@ namespace
 
 	// The table itself, for reading.
 	//
-	// Evidence: get_string_table costs 42 for the inliner, so translate_text would copy a direct call. Its
-	// call at 0x004d5f4d is left because it stands inside of another copied function. The name is ours.
+	// Evidence: get_string_table costs 42 for the inliner, so translate_text would copy a
+	// direct call. Its call at 0x004d5f4d is left because it stands inside of another copied
+	// function. The name is ours.
 	inline t_string_table const& get_dialog_string_table()
 	{
 		t_cached_ptr<t_string_table> const& table = get_string_table();

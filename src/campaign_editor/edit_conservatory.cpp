@@ -384,8 +384,9 @@ void t_spells_pane::fill_alignment_box()
 	m_alignment_box.SetCurSel(0);
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the two const references to the flags, which nobody needs. The original
-// keeps each flag as a byte in the frame and reads it again for SetCheck. See docs/cleanup/levers.editor.md.
+// FLAGGED FOR CLEANUP (accepted for 100%): the two const references to the flags, which nobody
+// needs. The original keeps each flag as a byte in the frame and reads it again for SetCheck. See
+// docs/cleanup/levers.editor.md.
 VA(0x00518b10, 0xf0)
 void t_spells_pane::check_spells()
 {

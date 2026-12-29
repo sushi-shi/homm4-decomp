@@ -1431,8 +1431,8 @@ void t_campaign_doc_body::t_impl::place_object_callback(t_place_object_callback_
 	params.object_id = place_map_object(map, params.object, params.pos);
 }
 
-// Evidence: the area is gone before the viewers hear of the change. It was no function's: VC6 copies none that has
-// objects to destroy into one that has no others.
+// Evidence: the area is gone before the viewers hear of the change. It was no function's: VC6
+// copies none that has objects to destroy into one that has no others.
 VA(0x00464760, 0x29a)
 void t_campaign_doc_body::t_impl::update_transitions(int map_id, int level, t_vector_set<t_map_point_2d>& points)
 {
@@ -1708,8 +1708,10 @@ void t_campaign_doc_body::paint_obstacle_area(int map_id, t_obstacle_paint_brush
 }
 
 // With no new area selected, paint the last one again, removing its old obstacles first.
-// FLAGGED FOR CLEANUP (accepted for 100%): the two statements of t_impl::set_modified, for the inliner alone. With the
-// call the function lacks 14 to 54 of its cost. See docs/cleanup/levers.editor.md.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two statements of t_impl::set_modified, for the
+// inliner alone. With the call the function lacks 14 to 54 of its cost. See
+// docs/cleanup/levers.editor.md.
 VA(0x00465fc0, 0x468)
 void t_campaign_doc_body::paint_obstacles(t_map_window& window, int map_id, t_obstacle_paint_brush const& brush)
 {
@@ -1779,7 +1781,8 @@ void t_campaign_doc_body::paint_road(int map_id, t_road_type type, int level, t_
 
 // Work on a copy so that the viewers can still find the objects that the rock will cover.
 //
-// Evidence: the area is gone before the last test. With the loop in a function the registers and the frame are others.
+// Evidence: the area is gone before the last test. With the loop in a function the registers
+// and the frame are others.
 VA(0x004665c0, 0x5d0)
 void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type type, int level,
                                              t_vector_set<t_map_point_2d> const& points)
@@ -2708,9 +2711,10 @@ namespace
 	{
 	}
 
-	// Evidence: the actions that call insert_map, move_map and remove_map read their members from the last to the first, as
-	// arguments are. The instances of notify stand in the order of these three (0x0046f060 to 0x0046f350) and not in that
-	// of the actions. LINK dropped the three. Their names are ours.
+	// Evidence: the actions that call insert_map, move_map and remove_map read their members from
+	// the last to the first, as arguments are. The instances of notify stand in the order of
+	// these three (0x0046f060 to 0x0046f350) and not in that of the actions. LINK dropped the
+	// three. Their names are ours.
 	void t_multi_scenario_body_impl::insert_map(t_editor_adventure_map const& map, int position, int map_id)
 	{
 		m_campaign.insert_map(map, position, map_id);
@@ -2879,8 +2883,9 @@ void t_multi_scenario_campaign_doc_body::add_viewer(t_multi_scenario_campaign_do
 	impl.m_viewers.insert(&viewer);
 }
 
-// Evidence: the dialog is gone before the size is looked up, on both ways out of the test. A function that shows it and
-// returns whether OK was pressed gives a value that is kept and tested again. The same in OnNewDocument.
+// Evidence: the dialog is gone before the size is looked up, on both ways out of the test. A
+// function that shows it and returns whether OK was pressed gives a value that is kept and tested
+// again. The same in OnNewDocument.
 VA(0x00469f40, 0x222)
 int t_multi_scenario_campaign_doc_body::create_map()
 {
@@ -3014,8 +3019,8 @@ namespace
 	};
 }
 
-// Evidence: in the four import and export commands the place of the empty CWaitCursor in the exception cleanup counts
-// one more local of four bytes than the file's guard has.
+// Evidence: in the four import and export commands the place of the empty CWaitCursor in the
+// exception cleanup counts one more local of four bytes than the file's guard has.
 VA(0x0046aa50, 0x2e5)
 void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 {

@@ -198,7 +198,8 @@ namespace
 		ON_CBN_SELCHANGE(IDC_OWNER, on_owner_changed)
 	END_MESSAGE_MAP()
 
-	t_ownable_garrison_page::t_ownable_garrison_page(t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+	t_ownable_garrison_page::t_ownable_garrison_page(t_editor_ownable_garrisoned_adv_object& object,
+	                                                 t_edit_adv_object_context const& context)
 		: t_garrison_page_base(object, context, IDD_OWNABLE_GARRISON_PROPERTIES, "ownable_garrisoned_properties_general"),
 		  m_object(object)
 	{

@@ -41,7 +41,8 @@ namespace
 }
 
 VA(0x00519f00, 0x2a8)
-t_deletion_marker_properties_dialog::t_deletion_marker_properties_dialog(CWnd* parent, t_editor_deletion_marker& object, t_edit_adv_object_context const& context)
+t_deletion_marker_properties_dialog::t_deletion_marker_properties_dialog(CWnd* parent, t_editor_deletion_marker& object,
+                                                                         t_edit_adv_object_context const& context)
 	: m_object(object), m_context(context)
 {
 	t_dialog_template_data data(IDD_DELETION_MARKER_PROPERTIES);

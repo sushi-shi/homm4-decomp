@@ -544,7 +544,8 @@ namespace
 		t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_gate_properties_sheet, 0x9c)
 
-	t_quest_gate_properties_sheet::t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context)
+	t_quest_gate_properties_sheet::t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate,
+	                                                             t_edit_adv_object_context const& context)
 		: t_quest_origin_site_properties_sheet(parent, gate, context, k_script_context_quest_gate)
 	{
 	}
@@ -592,7 +593,8 @@ namespace
 		t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_guard_properties_sheet, 0xa4)
 
-	t_quest_guard_properties_sheet::t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context)
+	t_quest_guard_properties_sheet::t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard,
+	                                                               t_edit_adv_object_context const& context)
 		: t_quest_site_properties_sheet(parent, guard, context, k_script_context_quest_guard)
 	{
 	}
@@ -612,7 +614,8 @@ namespace
 		t_owned_ptr< t_message_page<t_completed_message_traits> > m_completed_message_page;
 	}; // SIZE(t_seers_hut_properties_sheet, 0xa8)
 
-	t_seers_hut_properties_sheet::t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context)
+	t_seers_hut_properties_sheet::t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut,
+	                                                           t_edit_adv_object_context const& context)
 		: t_quest_site_properties_sheet(parent, hut, context, k_script_context_seers_hut),
 		  m_completed_message_page(new t_message_page<t_completed_message_traits>(hut))
 	{

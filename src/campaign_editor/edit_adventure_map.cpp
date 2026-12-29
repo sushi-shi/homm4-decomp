@@ -394,7 +394,8 @@ namespace
 
 		for (i = m_artifacts.begin(); i != m_artifacts.end(); i++)
 		{
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first),
+			                                    "%importance",
 			                                    i->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -413,7 +414,8 @@ namespace
 		{
 			spell_parchment->set_spell(j->first);
 
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_parchment->get_name(), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_parchment->get_name(),
+			                                    "%importance",
 			                                    j->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -432,7 +434,8 @@ namespace
 		{
 			spell_scroll->set_spell(j->first);
 
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_scroll->get_name(), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_scroll->get_name(),
+			                                    "%importance",
 			                                    j->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -944,7 +947,8 @@ namespace
 		}
 	}
 
-	// What the obelisks of each color give, and how many of them have to be visited for it.
+	// What the obelisks of each color give, and how many of them have to be visited for it. The user
+	// reads "Oracles" for them.
 	class t_obelisk_page : public CPropertyPage
 	{
 	public:

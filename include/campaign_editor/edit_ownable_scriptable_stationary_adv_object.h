@@ -9,6 +9,7 @@ class t_editor_ownable_scriptable_stationary_adv_object;
 //
 // Evidence: the name of the file stands in the type information of its dialog's class. The
 // function's name is ours: that of the file, as with the game's dialogs.
-bool edit_ownable_scriptable_stationary_adv_object(CWnd* parent, t_editor_ownable_scriptable_stationary_adv_object& object, t_edit_adv_object_context const& context);
+bool edit_ownable_scriptable_stationary_adv_object(CWnd* parent, t_editor_ownable_scriptable_stationary_adv_object& object,
+                                                   t_edit_adv_object_context const& context);
 
 #endif

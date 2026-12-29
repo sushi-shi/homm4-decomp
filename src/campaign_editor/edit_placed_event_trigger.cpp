@@ -18,7 +18,8 @@ namespace
 	class t_placed_event_trigger_properties_dialog : public CDialog
 	{
 	public:
-		t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object, t_edit_adv_object_context const& context);
+		t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object,
+		                                         t_edit_adv_object_context const& context);
 
 		bool is_modified() const
 		{
@@ -40,7 +41,9 @@ namespace
 }
 
 VA(0x0052c030, 0x127)
-t_placed_event_trigger_properties_dialog::t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object, t_edit_adv_object_context const& context)
+t_placed_event_trigger_properties_dialog::t_placed_event_trigger_properties_dialog(CWnd* parent,
+                                                                                   t_editor_placed_event_trigger& object,
+                                                                                   t_edit_adv_object_context const& context)
 	: m_object(object), m_context(context), m_modified(false)
 {
 	create_dialog_template(IDD_PLACED_EVENT_TRIGGER_PROPERTIES, "placed_event_trigger_properties", m_dialog_template);

@@ -6,8 +6,8 @@ namespace
 {
 	struct t_editor_building_traits
 	{
-		t_town_building m_base_building;
-		t_town_building m_alternative_building;
+		t_town_building base_building;
+		t_town_building alternative_building;
 	}; // SIZE(t_editor_building_traits, 0x8)
 
 	// Evidence: all six rows at 0x741268 are identical. Both readers still index by town.
@@ -294,11 +294,11 @@ namespace
 VA(0x0056e770, 0x19)
 t_town_building get_base_building(t_town_type town, t_town_building building)
 {
-	return k_traits[town][building].m_base_building;
+	return k_traits[town][building].base_building;
 }
 
 VA(0x0056e790, 0x19)
 t_town_building get_alternative_building(t_town_type town, t_town_building building)
 {
-	return k_traits[town][building].m_alternative_building;
+	return k_traits[town][building].alternative_building;
 }

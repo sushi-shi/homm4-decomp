@@ -37,7 +37,7 @@ public:
 	}
 	t_reward_list const& get_rewards() const
 	{
-		return m_rewards;
+		return m_reward_list;
 	}
 	bool has_custom_rewards() const
 	{
@@ -56,7 +56,7 @@ public:
 	void set_rewards(t_reward_list const& rewards)
 	{
 		m_has_custom_rewards = true;
-		m_rewards = rewards;
+		m_reward_list = rewards;
 	}
 	bool write(std::streambuf& stream) const;
 
@@ -68,7 +68,7 @@ private:
 
 	bool           m_has_custom_rewards;
 	unsigned short m_needed_count; // of the obelisks; 65535 for all
-	t_reward_list  m_rewards;
+	t_reward_list  m_reward_list;
 }; // SIZE(t_editor_obelisk_data, 0x10)
 
 #endif

@@ -54,7 +54,7 @@ bool is_valid_hero_name(std::string const& name)
 
 VA(0x0057ada0, 0xe9)
 t_editor_hero::t_editor_hero(t_hero_class hero_class, t_gender gender)
-	: m_ai_importance(k_ai_importance_normal), m_hero_class(hero_class), m_gender(gender), m_portrait_id(-1), m_level(0),
+	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender), m_portrait_id(-1), m_level(0),
 	  m_bonuses(0)
 {
 }
@@ -62,7 +62,7 @@ t_editor_hero::t_editor_hero(t_hero_class hero_class, t_gender gender)
 VA(0x0057aeb0, 0x1b8)
 t_editor_hero::t_editor_hero(t_editor_hero const& other)
 	: t_editor_army_stack(other), m_ai_importance(other.m_ai_importance), m_biography(other.m_biography),
-	  m_hero_class(other.m_hero_class), m_gender(other.m_gender), m_name(other.m_name), m_portrait_id(other.m_portrait_id),
+	  m_class(other.m_class), m_gender(other.m_gender), m_name(other.m_name), m_portrait_id(other.m_portrait_id),
 	  m_level(other.m_level), m_bonuses(other.m_bonuses), m_spells(other.m_spells), m_events(other.m_events)
 {
 	for (int slot = 0; slot < k_artifact_slot_hero_count; ++slot)
@@ -155,13 +155,13 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		if (version < 1)
 			biography_id = get<short>(stream);
 		m_portrait_id = read_portrait_id(stream);
-		m_hero_class = read_hero_class(stream);
+		m_class = read_hero_class(stream);
 		m_gender = read_gender(stream);
 		if (version < 1)
 		{
 			m_portrait_id = -1;
-			if (m_hero_class == k_hero_class_none)
-				m_hero_class = get_default_hero_class(biography_id);
+			if (m_class == k_hero_class_none)
+				m_class = get_default_hero_class(biography_id);
 			if (m_gender == k_gender_unknown)
 				m_gender = get_default_gender(biography_id);
 		}
@@ -251,13 +251,13 @@ void t_editor_hero::import_text(std::istream& stream)
 VA(0x0057bc20, 0x54)
 void t_editor_hero::get_alignments(std::bitset<k_town_type_count>& result) const
 {
-	if (m_hero_class == k_hero_class_none)
+	if (m_class == k_hero_class_none)
 	{
 		result.set();
 		return;
 	}
 	result.reset();
-	result.set(get_alignment(m_hero_class));
+	result.set(get_alignment(m_class));
 }
 
 VA(0x0057bc80, 0x164)
@@ -287,7 +287,7 @@ void t_editor_hero::swap(t_editor_hero& other)
 {
 	t_editor_army_stack::swap(other);
 	m_biography.swap(other.m_biography);
-	std::swap(m_hero_class, other.m_hero_class);
+	std::swap(m_class, other.m_class);
 	std::swap(m_gender, other.m_gender);
 	m_name.swap(other.m_name);
 	std::swap(m_portrait_id, other.m_portrait_id);
@@ -308,7 +308,7 @@ bool t_editor_hero::write(std::streambuf& stream) const
 	{
 		put<unsigned short>(stream, k_version);
 		put<short>(stream, m_portrait_id);
-		put<signed char>(stream, m_hero_class);
+		put<signed char>(stream, m_class);
 		put<signed char>(stream, m_gender);
 		put<signed char>(stream, m_level);
 		write_bonuses(stream);
@@ -519,7 +519,7 @@ bool operator==(t_editor_hero const& left, t_editor_hero const& right)
 {
 	if (!(static_cast<t_editor_army_stack const&>(left) == static_cast<t_editor_army_stack const&>(right))
 	    || left.m_biography != right.m_biography
-	    || left.m_hero_class != right.m_hero_class
+	    || left.m_class != right.m_class
 	    || left.m_gender != right.m_gender
 	    || left.m_name != right.m_name
 	    || left.m_portrait_id != right.m_portrait_id

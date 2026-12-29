@@ -57,12 +57,12 @@ bool t_editor_conservatory::read(std::streambuf& stream)
 		if (version < 0 || version > k_version)
 			return false;
 
-		t_spell_set allowed_spells;
+		t_spell_set potential_spells;
 		t_spell_set required_spells;
 
-		::read(stream, allowed_spells);
+		::read(stream, potential_spells);
 		::read(stream, required_spells);
-		set_allowed_spells(allowed_spells);
+		set_allowed_spells(potential_spells);
 		set_required_spells(required_spells);
 	}
 	catch (t_streambuf_read_failure const&)
@@ -163,12 +163,12 @@ bool t_editor_random_conservatory::read(std::streambuf& stream)
 		{
 		case 2:
 		{
-			t_spell_set allowed_spells;
+			t_spell_set potential_spells;
 			t_spell_set required_spells;
 
-			::read(stream, allowed_spells);
+			::read(stream, potential_spells);
 			::read(stream, required_spells);
-			set_allowed_spells(allowed_spells);
+			set_allowed_spells(potential_spells);
 			set_required_spells(required_spells);
 		}
 		// fall through

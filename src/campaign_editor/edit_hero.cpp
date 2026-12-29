@@ -3,7 +3,6 @@
 #include "edit_hero.h"
 
 #include <bitset>
-#include <iostream>
 
 #include "abstract_scriptable_hero_traits.h"
 #include "ai_data_property_page.h"

@@ -2,8 +2,6 @@
 
 #include "named_event_list_dialog.h"
 
-#include <iostream>
-
 #include "resource.h"
 
 BEGIN_MESSAGE_MAP(t_named_event_list_dialog_base, CDialog)

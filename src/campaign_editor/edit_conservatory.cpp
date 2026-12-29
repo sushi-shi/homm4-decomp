@@ -3,7 +3,6 @@
 #include "edit_conservatory.h"
 
 #include <bitset>
-#include <iostream>
 
 #include "conservatory_spell_counts.h"
 #include "constructor_failure.h"

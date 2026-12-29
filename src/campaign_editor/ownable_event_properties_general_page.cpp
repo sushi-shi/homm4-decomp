@@ -2,8 +2,6 @@
 
 #include "ownable_event_properties_general_page.h"
 
-#include <iostream>
-
 #include "resource.h"
 
 int const t_ownable_event_properties_general_page_base::k_player_button_ids[k_player_color_count] = {

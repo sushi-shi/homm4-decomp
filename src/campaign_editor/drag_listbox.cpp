@@ -2,8 +2,6 @@
 
 #include "drag_listbox.h"
 
-#include <iostream>
-
 VA(0x004dd1c0, 0x25)
 void t_drag_listbox::DrawInsert(int nItem)
 {

@@ -264,7 +264,7 @@ public:
 protected:
 	afx_msg void on_file_export_text();
 	afx_msg void on_file_import_text();
-	DECLARE_DYNCREATE(t_campaign_doc)
+	DECLARE_DYNAMIC(t_campaign_doc)
 	DECLARE_MESSAGE_MAP()
 
 private:

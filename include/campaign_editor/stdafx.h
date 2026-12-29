@@ -25,9 +25,12 @@
 #include <afxdtctl.h>
 #include <afxcmn.h>
 
-// Chosen, not proven: every object of the editor's own has the initializer of
-// ctype<wchar_t>::id, also those that use nothing of the C++ library. <string> gives it, as in
-// the game's precompiled.h.
+// Chosen, not proven: <string> accounts for the initializer of ctype<wchar_t>::id in
+// objects that use no standard library types, as in the game's precompiled.h.
+//
+// Evidence: the startup table skips compute_crc, editor_adv_object_visitor (0x544210),
+// editor_patroller (0x582160) and object_thumbnail_cache (0x601290). These units need
+// neither MFC nor this common header.
 #include <string>
 
 // Evidence: this one is ours, not the original's.

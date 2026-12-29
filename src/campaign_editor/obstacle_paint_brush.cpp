@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-#include "map_window.h"
 #include "streambuf_operators.h"
 
 namespace

@@ -6650,7 +6650,7 @@ rva	size	kind	name	unit	evidence
 0xdcde0	0x1e	function	??_Gt_docking_frame@@UAEPAXI@Z	-	referent
 0xdce00	0x15a	function	??0?$t_constructor_failure@Vt_docking_frame@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0xdd1a0	0x20	function	_$E275	docking_frame	body
-0xdd450	0x20	function	_$E228	drag_listbox	body
+0xdd450	0x20	function	_$E217	drag_listbox	body
 0xdd470	0x15	function	_$E15	draw_adventure_tile	body
 0xdd490	0x15	function	_$E20	draw_adventure_tile	body
 0xdd4b0	0xac	function	??0t_local_pixel_mask_viewer@?%c:\work\campaign_editor\draw_adventure_tile.cpp@@QAE@XZ	-	body
@@ -6724,7 +6724,7 @@ rva	size	kind	name	unit	evidence
 0xe96e0	0x171	function	?_Unguarded_insert@std@@YIXPAUt_model_entry@?%c:\work\campaign_editor\edit_adv_object_palette_dialog.cpp@@U23@Ut_model_entry_less@3@@Z	-	body
 0xe9860	0x154	function	?_Median@std@@YI?AUt_model_entry@?%c:\work\campaign_editor\edit_adv_object_palette_dialog.cpp@@U23@00Ut_model_entry_less@3@@Z	-	body
 0xe99c0	0x122	function	?_Unguarded_partition@std@@YIPAUt_model_entry@?%c:\work\campaign_editor\edit_adv_object_palette_dialog.cpp@@PAU23@0U23@Ut_model_entry_less@3@@Z	-	body
-0xe9ba0	0x20	function	_$E231	edit_adv_spell_artifact	body
+0xe9ba0	0x20	function	_$E220	edit_adv_spell_artifact	body
 0xe9bc0	0x15	function	_$E224	edit_adventure_map	body
 0xe9be0	0x6	function	?GetMessageMap@t_artifact_ai_importance_dialog@?%c:\work\campaign_editor\edit_adventure_map.cpp@@MBEPBUAFX_MSGMAP@@XZ	-	referent
 0xe9d70	0x1e	function	??_Gt_artifact_ai_importance_dialog@?%c:\work\campaign_editor\edit_adventure_map.cpp@@UAEPAXI@Z	-	referent
@@ -7495,7 +7495,7 @@ rva	size	kind	name	unit	evidence
 0x119180	0x74	function	??1t_random_conservatory_properties_dialog@?%c:\work\campaign_editor\edit_conservatory.cpp@@UAE@XZ	-	body
 0x119510	0x2f	function	??8?$bitset@$0LM@@std@@QBE_NABV01@@Z	-	body
 0x119540	0x34	function	?test@?$bitset@$0LM@@std@@QBE_NI@Z	-	body
-0x119580	0x20	function	_$E241	edit_conservatory	body
+0x119580	0x20	function	_$E230	edit_conservatory	body
 0x119780	0x1e	function	??_Gt_creature_stack_properties_dialog@?%c:\work\campaign_editor\edit_creature_stack.cpp@@UAEPAXI@Z	-	referent
 0x1197a0	0x9e	function	??1t_creature_stack_properties_dialog@?%c:\work\campaign_editor\edit_creature_stack.cpp@@UAE@XZ	-	body
 0x119ee0	0x20	function	_$E227	edit_creature_stack	body
@@ -7662,7 +7662,7 @@ rva	size	kind	name	unit	evidence
 0x127870	0x21	function	??1?$t_bound_handler_1@Vt_editor_army@@W4t_ai_importance@@@@UAE@XZ	-	referent
 0x127870	0x21	function	??1?$t_bound_handler_1@Vt_editor_hero@@W4t_ai_importance@@@@UAE@XZ	-	referent
 0x127870	0x21	function	??1?$t_bound_handler_1@Vt_editor_town_base@@W4t_ai_importance@@@@UAE@XZ	-	referent
-0x1278a0	0x20	function	_$E265	edit_hero	body
+0x1278a0	0x20	function	_$E254	edit_hero	body
 0x1278c0	0x8	function	??_E?$t_bound_handler_1@Vt_editor_hero@@W4t_ai_importance@@@@W7AEPAXI@Z	-	referent
 0x127b00	0x1e	function	??_Gt_linked_object_properties_dialog@?%c:\work\campaign_editor\edit_linked_object.cpp@@UAEPAXI@Z	-	referent
 0x127b20	0x5e	function	??1t_linked_object_properties_dialog@?%c:\work\campaign_editor\edit_linked_object.cpp@@UAE@XZ	-	body
@@ -13175,7 +13175,7 @@ rva	size	kind	name	unit	evidence
 0x1ffeb0	0x65	function	?notify_descendants@?%c:\work\campaign_editor\minimization_noticer.cpp@@YIXAAVCWnd@@V?$t_notification@$1??_9@$B3AE@1@@Z	-	referent
 0x1fff20	0x20	function	_$E217	minimization_noticer	body
 0x1fff40	0x20	function	_$E217	unit_1fff40	body
-0x1fff70	0x20	function	_$E236	named_event_list_dialog	body
+0x1fff70	0x20	function	_$E225	named_event_list_dialog	body
 0x1fff90	0x8	function	??_9@$BNM@AE	-	body
 0x1fffa0	0x8	function	??_9@$BOA@AE	-	body
 0x1fffb0	0x8	function	??_9@$BOE@AE	-	body
@@ -13362,7 +13362,7 @@ rva	size	kind	name	unit	evidence
 0x209b60	0x20	function	_$E335	obstacle_brush_properties_dialog	body
 0x209b80	0x3f	function	_$E345	obstacle_brush_properties_dialog	body
 0x209bc0	0x15	function	_$E214	obstacle_paint_brush	body
-0x209be0	0x18	function	_$E242	obstacle_paint_brush	body
+0x209be0	0x18	function	_$E232	obstacle_paint_brush	body
 0x20a330	0x3d	function	?is_valid@t_isometric_map_base_base@@QBE_NABUt_map_point_2d@@@Z	-	body
 0x20a3b0	0x4	function	?get_version@t_obstacle_paint_brush_layer@@SIGXZ	-	referent
 0x20a3b0	0x4	function	?get_version@t_obstacle_paint_brush_layer_entry@@SIGXZ	-	referent
@@ -13379,8 +13379,8 @@ rva	size	kind	name	unit	evidence
 0x20af70	0x19e	function	??4?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@QAEAAV01@ABV01@@Z	-	body
 0x20b110	0x2aa	function	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@N@@IAE@HHHABN@Z	-	body
 0x20b3c0	0x21b	function	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@_N@@IAE@HHHAB_N@Z	-	referent
-0x20b5e0	0x20	function	_$E249	obstacle_paint_brush	body
-0x20b600	0x3f	function	_$E259	obstacle_paint_brush	body
+0x20b5e0	0x20	function	_$E239	obstacle_paint_brush	body
+0x20b600	0x3f	function	_$E249	obstacle_paint_brush	body
 0x20b640	0x15	function	_$E224	obstacle_paint_brush_layer	body
 0x20b660	0xa	function	_$E240	obstacle_paint_brush_layer	referent
 0x20ca40	0x14	function	?get_row_end@t_isometric_map_base_base@@QBEHH@Z	-	body
@@ -13591,7 +13591,7 @@ rva	size	kind	name	unit	evidence
 0x215220	0x1e	function	??_G?$t_image_sequence_base@Vt_bitmap_group_24@@@@UAEPAXI@Z	-	referent
 0x215240	0x75	function	??1?$t_image_sequence_base@Vt_bitmap_group_24@@@@UAE@XZ	-	referent
 0x2152e0	0x8	function	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image_24@@Vt_overlay_adv_object_image_24@@Vt_overlay_adv_object_subimage_24@@@@WGI@AEPAXI@Z	-	referent
-0x215340	0x20	function	_$E236	ownable_event_properties_general_page	body
+0x215340	0x20	function	_$E225	ownable_event_properties_general_page	body
 0x215880	0x1e	function	??_Gt_ownable_owner_pane@@UAEPAXI@Z	-	referent
 0x2158a0	0x15a	function	??0?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x215a00	0xb8	function	??1t_ownable_owner_pane@@UAE@XZ	-	body

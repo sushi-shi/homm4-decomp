@@ -3295,7 +3295,9 @@ void t_multi_scenario_campaign_doc_body::undo()
 	m_impl->undo();
 }
 
-IMPLEMENT_DYNCREATE(t_campaign_doc, CDocument)
+// Evidence: the runtime class at 0x722d60 has a NULL factory. The document template
+// constructs the document in CreateNewDocument.
+IMPLEMENT_DYNAMIC(t_campaign_doc, CDocument)
 
 BEGIN_MESSAGE_MAP(t_campaign_doc, CDocument)
 	ON_COMMAND(ID_FILE_EXPORT_TEXT, on_file_export_text)

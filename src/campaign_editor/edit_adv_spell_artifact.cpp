@@ -2,8 +2,6 @@
 
 #include "edit_adv_spell_artifact.h"
 
-#include <iostream>
-
 #include "editor_adv_spell_artifact.h"
 #include "select_spell.h"
 

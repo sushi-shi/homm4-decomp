@@ -15,21 +15,6 @@ class t_adv_object_palette_group_listbox;
 class t_adv_object_palette_listbox;
 class t_adv_object_palette_metagroup;
 
-// Learns what the user does with the list of palettes.
-class t_adv_object_palette_listbox_client
-{
-public:
-	virtual void on_edit(t_adv_object_palette_listbox& listbox, int index) = 0;
-	virtual void on_inserted(t_adv_object_palette_listbox& listbox, int index) = 0;
-	virtual void on_moved(t_adv_object_palette_listbox& listbox, int old_index, int new_index) = 0;
-	virtual void on_removing(t_adv_object_palette_listbox& listbox, int index) = 0;
-
-protected:
-	~t_adv_object_palette_listbox_client()
-	{
-	}
-}; // SIZE(t_adv_object_palette_listbox_client, 0x4)
-
 // Learns what the user does with the list of groups.
 class t_adv_object_palette_group_listbox_client
 {
@@ -44,6 +29,21 @@ protected:
 	{
 	}
 }; // SIZE(t_adv_object_palette_group_listbox_client, 0x4)
+
+// Learns what the user does with the list of palettes.
+class t_adv_object_palette_listbox_client
+{
+public:
+	virtual void on_edit(t_adv_object_palette_listbox& listbox, int index) = 0;
+	virtual void on_inserted(t_adv_object_palette_listbox& listbox, int index) = 0;
+	virtual void on_moved(t_adv_object_palette_listbox& listbox, int old_index, int new_index) = 0;
+	virtual void on_removing(t_adv_object_palette_listbox& listbox, int index) = 0;
+
+protected:
+	~t_adv_object_palette_listbox_client()
+	{
+	}
+}; // SIZE(t_adv_object_palette_listbox_client, 0x4)
 
 class t_adv_object_palette_metagroup_page : public CPropertyPage,
                                             public t_adv_object_palette_listbox_client,

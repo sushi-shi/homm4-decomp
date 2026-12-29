@@ -185,14 +185,6 @@ def surroundings() -> list[bytes]:
             *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
 
 
-def project_texts(source: Path) -> dict[Path, str]:
-    """Both the editor's own headers and the game headers it reads may need the VC6 adaptations."""
-    from homm4.compile import cc
-
-    return {path: path.read_text("latin-1") for path in (source, *cc.headers(source))
-            if path.is_relative_to(ROOT / "src") or path.is_relative_to(ROOT / "include")}
-
-
 def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), *, assertions: bool = False) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: new for path, text in texts.items() if (new := for_clang(text)) != text or path == source}

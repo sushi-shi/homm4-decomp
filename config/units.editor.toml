@@ -2,7 +2,8 @@
 # A unit that the game compiles too is the same file, compiled here with the editor's flags. Where its functions stand in the
 # editor says config/retail/editor/placements.tsv; its VA and DATA_AT lines are the game's and are not read here.
 [build]
-includes = ["include/game", "include/campaign_editor", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include",
+# As in VC6's source directory, the editor's mini_map_window.h shadows the game's.
+includes = ["include/campaign_editor", "src/campaign_editor", "include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include",
             "vendor/miles-6.1c/include"]
 # MFC is in the editor compiler's tree. The library compilers use their own headers.
 toolchain_includes.msvc6-sp5 = ["mfc/INCLUDE"]

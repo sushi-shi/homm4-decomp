@@ -59,6 +59,12 @@ def headers(source: Path) -> list[Path]:
     return sorted(found)
 
 
+def project_texts(source: Path) -> dict[Path, str]:
+    """Clang needs the VC6 adaptations in both the editor's own headers and the game's."""
+    return {path: path.read_text("latin-1") for path in (source, *headers(source))
+            if path.is_relative_to(ROOT / "src") or path.is_relative_to(ROOT / "include")}
+
+
 def clock(unit: str) -> int:
     """The second at which the unit was compiled, where an unnamed namespace proves it."""
     return next((int(row["second"]) for row in tables.rows(TIMES) if row["unit"] == unit), CLOCK)

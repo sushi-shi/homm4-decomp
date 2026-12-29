@@ -261,7 +261,7 @@ namespace
 					std::bitset<k_spell_count> allowed_spells;
 
 					allowed_spells.set();
-					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); ++used)
+					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); used++)
 						allowed_spells.reset(used->first);
 					for (t_spell spell = t_spell(0); spell < k_spell_count; spell = t_spell(spell + 1))
 					{
@@ -1058,7 +1058,7 @@ namespace
 		m_needed_count_button.SetCheck(has_needed_count);
 		m_needed_count_edit.EnableWindow(has_needed_count);
 		m_reward_list.ResetContent();
-		for (t_reward_map::iterator reward = get_rewards().begin(); reward != get_rewards().end(); ++reward)
+		for (t_reward_map::iterator reward = get_rewards().begin(); reward != get_rewards().end(); reward++)
 		{
 			std::string description = reward->second.get_description();
 			int         index = m_reward_list.AddString(description.c_str());

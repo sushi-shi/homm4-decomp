@@ -16,10 +16,24 @@
 
 namespace
 {
+	// Evidence: SECListBoxEditorHelper handles WM_CHAR, Insert, Delete, Alt+Up, Alt+Down
+	// and dragging at 0x683902 through 0x683b16. The editor paints the buttons at 0x685073,
+	// relays mouse moves to the tooltips at 0x68578b and skips the blank row at 0x684d22.
+	// 0x685723 sets four button flags in the order of the click handlers at 0x68536c.
+	DWORD const k_open_on_char      = 0x002;
+	DWORD const k_show_buttons      = 0x004;
+	DWORD const k_show_tool_tips    = 0x008;
+	DWORD const k_keyboard_commands = 0x010;
+	DWORD const k_drag_items        = 0x020;
+	DWORD const k_no_blank_item     = 0x040;
+	DWORD const k_add_button        = 0x100;
+	DWORD const k_delete_button     = 0x200;
+	DWORD const k_move_up_button    = 0x400;
+	DWORD const k_move_down_button  = 0x800;
 
-// Chosen, not proven: what the single bits mean. Those below 0x10 are the title and the buttons.
-DWORD const k_listbox_flags = 0xf7e;
-
+	DWORD const k_listbox_flags = k_open_on_char | k_show_buttons | k_show_tool_tips | k_keyboard_commands
+	                              | k_drag_items | k_no_blank_item | k_add_button | k_delete_button
+	                              | k_move_up_button | k_move_down_button;
 }
 
 // The list of the palettes of a group. The key that opens an item opens the dialog for the palette.
@@ -54,7 +68,7 @@ public:
 	virtual void on_moved(int old_index, int index, CString text, DWORD data);
 	virtual BOOL on_removing(int index, CString text);
 
-	// Groups have no properties dialog to open with Space or Backspace.
+	// A double-click or a character typed without Ctrl opens a palette. Groups have no such dialog.
 	virtual BOOL open_item(char key)
 	{
 		return FALSE;

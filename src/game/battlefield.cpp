@@ -2583,7 +2583,7 @@ void t_battlefield::launch_missile(t_missile_type type, t_combat_creature& creat
 	if (type != k_missile_none)
 		model = get_combat_actor_model(type, get_model_scale());
 	if (model != NULL)
-		missile = new t_unsaved_combat_actor(this, model, k_combat_actor_action_walk, t_direction(0));
+		missile = new t_unsaved_combat_actor(this, model, k_combat_actor_action_walk, k_direction_northeast);
 	if (missile == NULL)
 	{
 		handler(&creature, end);

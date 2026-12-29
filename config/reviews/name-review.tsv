@@ -109,8 +109,8 @@ function	t_combat_window::is_remote_combat	include/game/combat_window.h	-	keep	n
 function	alpha_1	include/game/convert_16_bit.h	-	keep	Completes the row of the proven alpha_4 and alpha_8. The order of .bss shows a function here that uses g_alpha_16th_mask first
 function	alpha_2	include/game/convert_16_bit.h	-	keep	Completes the row of the proven alpha_4 and alpha_8. The order of .bss shows a function here that uses g_alpha_8th_mask first
 function	alpha_blend16_by_channel	include/game/convert_16_bit.h	-	unresolved	The order of .bss proves a function here that uses the shifted masks of blue, green and red; its name and body are ours. A program that calls it would settle them
-function	t_copy_on_write_ptr::reset	include/game/copy_on_write_ptr.h	-		
-function	t_copy_on_write_ptr::swap	include/game/copy_on_write_ptr.h	-		
+function	t_copy_on_write_ptr::reset	include/game/copy_on_write_ptr.h	-	keep	as in t_owned_ptr and t_counted_ptr; editor_adventure_map gives the area of the obstacles its size with it
+function	t_copy_on_write_ptr::swap	include/game/copy_on_write_ptr.h	-	keep	as in the containers; t_editor_town::swap of the campaign editor exchanges its data with it
 function	t_creature_array_window::set_split_can_be_interrupted	include/game/creature_array_window.h	-		
 function	t_cross_campaign_carryover::has_data	include/game/cross_campaign_carryover.h	-		
 function	t_campaign_selection_dialog::get_player_setups	include/game/dialog_campaign_selection.h	-		
@@ -118,9 +118,9 @@ function	t_dialog_coliseum::get_hero	include/game/dialog_coliseum.h	as t_abstrac
 function	t_dialog_options_base::sound_volume_changed	include/game/dialog_options_base.h	-		
 function	t_dialog_password::get_password	include/game/dialog_password.h	-		
 function	t_drag_object::get_drag_source	include/game/drag_object.h	-		
-function	t_external_string::is_found	include/game/external_string.h	-		
-function	t_flag_guard::release	include/game/flag_guard.h	-		
-function	discard_1st_argument	include/game/handler.h	-		
+function	t_external_string::is_found	include/game/external_string.h	-	keep	gives back m_is_found; the sources that ask it are new or changed in Complete, and the member is private
+function	t_flag_guard::release	include/game/flag_guard.h	-	keep	ends it early; the loop of network_manager.cpp does it before it calls its handler
+function	discard_1st_argument	include/game/handler.h	-	keep	the sister of discard_argument and add_1st_argument of the debug map; it makes the t_discard_1st_handler_2 of the type information. dialog_coliseum uses it
 function	t_basic_isometric_map::set_levels	include/game/isometric_map.h	-	keep	The editor calls it when a map gets or loses its underground, for the proven m_levels
 function	t_network_manager::get_local_player_id	include/game/network_manager.h	as t_network_session::get_local_player_id		
 function	t_network_manager::get_max_payload	include/game/network_manager.h	-		
@@ -145,16 +145,16 @@ function	to_radians	include/game/screen_point.h	-	unresolved	The original has k_
 function	t_script_branch_action::choose_branch	include/game/script_branch_action.h	-		
 function	can_resist_if_enemy	include/game/spell_properties.h	-		
 function	t_split_creatures_dialog::set_can_be_interrupted	include/game/split_creatures_dialog.h	-		
-function	t_static_vector::at	include/game/static_vector.h	-		
-function	t_static_vector::throw_out_of_range	include/game/static_vector.h	-		
+function	t_static_vector::at	include/game/static_vector.h	-	keep	the name of the C++ library for an access that throws std::out_of_range; the campaign editor sets a built-in event of a garrison through it
+function	t_static_vector::throw_out_of_range	include/game/static_vector.h	-	keep	the shared end of both at(); it throws the text "Invalid t_static_vector subscript.", which stands in the campaign editor
 function	t_stationary_combat_object::get_id	include/game/stationary_combat_object.h	-	keep	gives back m_id; the messages of a network game name the object by it
-function	t_string_table::find	include/game/string_table.h	-		
-function	t_text_window::get_row_count	include/game/text_window.h	-		
-function	t_text_window::get_scroll_range	include/game/text_window.h	-		
-function	t_toggle_button::set_locked	include/game/toggle_button.h	-		
+function	t_string_table::find	include/game/string_table.h	-	keep	as in std::map: gives an iterator from the proven do_find(); the dialogs of the campaign editor call it, the game does not
+function	t_text_window::get_row_count	include/game/text_window.h	-	keep	gives back the size of m_wrapped_text; the chat of the network setup scrolls to the last rows with it. Its caller is new in Complete, and the member is protected
+function	t_text_window::get_scroll_range	include/game/text_window.h	-	keep	gives back m_scroll_range, as set_scroll_position of the debug map sets its neighbour; its callers are new in Complete, and the member is protected
+function	t_toggle_button::set_locked	include/game/toggle_button.h	-	keep	sets m_is_locked from outside; the network setup uses it for what only the host may change. New in Complete, and the member is protected
 function	t_town_window::get_adventure_frame	include/game/town_window.h	-		
 function	t_transition_set::set_name	include/game/transition_mask.h	-	unresolved	insert() and erase() of the vector of sets ask for an inline function that copies a string. A caller in another version would settle its name
-function	t_vector_set::reserve	include/game/vector_set.h	-		
+function	t_vector_set::reserve	include/game/vector_set.h	-	keep	passes on to the vector, which is private; rock_terrain of the campaign editor asks for it
 function	t_abstract_adv_object::draw_to	src/game/abstract_adv_object.cpp	map		
 function	-::t_object_info_array::append_new	src/game/abstract_adventure_map.cpp	map	native	the debug map has it, and our debug build of it has the same length and calls
 function	t_abstract_adventure_map::get_terrain_random_seed	src/game/abstract_adventure_map.cpp	map	native	the debug map has it, and our debug build of it has the same length and calls
@@ -168,7 +168,7 @@ function	t_abstract_combat_creature::get_luck	src/game/abstract_combat_creature.
 function	t_abstract_combat_creature::get_spell_power	src/game/abstract_combat_creature.cpp	map	keep	the debug map has it in this class; the body adds the grail data of the creature
 function	t_abstract_combat_object::get_version	src/game/abstract_combat_object.cpp	proposed C	keep	t_battlefield::write puts it in front of the objects, read_data refuses a greater one
 function	t_abstract_grail_data_source::get_grail_spell_bonus	src/game/abstract_grail_data_source.cpp	map		
-function	t_abstract_resource_cache_base::get_size	src/game/abstract_resource_cache.cpp	map		
+function	t_abstract_resource_cache_base::get_size	src/game/abstract_resource_cache.cpp	map	keep	overrides t_cache_base::get_size, which the free list asks for the size of an entry; gives back m_data_size
 function	t_abstract_script_action::add_icons	src/game/abstract_script_action.cpp	map		
 function	t_abstract_script_action::execute	src/game/abstract_script_action.cpp	map		
 function	t_abstract_script_action::finish_execute	src/game/abstract_script_action.cpp	proposed C		
@@ -455,10 +455,10 @@ function	t_cross_campaign_carryover::get_data_buffer	src/game/cross_campaign_car
 function	t_cross_campaign_carryover::load_carryover_file	src/game/cross_campaign_carryover.cpp	-		
 function	t_cross_campaign_carryover::read	src/game/cross_campaign_carryover.cpp	proposed C		
 function	t_cross_campaign_carryover::write	src/game/cross_campaign_carryover.cpp	proposed C		
-function	get_day_text	src/game/day_scroll_window.cpp	proposed C		
-function	t_day_scroll_window::init	src/game/day_scroll_window.cpp	proposed B		
-function	t_day_scroll_window::new_day	src/game/day_scroll_window.cpp	proposed B		
-function	t_day_scroll_window::on_closed	src/game/day_scroll_window.cpp	proposed C		
+function	get_day_text	src/game/day_scroll_window.cpp	proposed C	keep	makes the text of the scroll from the number of the day: week, month and day of the week
+function	t_day_scroll_window::init	src/game/day_scroll_window.cpp	proposed B	keep	puts the scroll into its parent, as t_scroll_window::init, and gives it the help text "calendar"
+function	t_day_scroll_window::new_day	src/game/day_scroll_window.cpp	proposed B	keep	takes a new day and lets the scroll close; t_adventure_frame calls it when the day changes
+function	t_day_scroll_window::on_closed	src/game/day_scroll_window.cpp	proposed C	keep	overrides t_scroll_window::on_closed: the text changes while the scroll is closed
 function	get_aiffes_mandolin	src/game/default_artifacts.cpp	proposed B		
 function	get_cast_once_in_combat	src/game/default_artifacts.cpp	proposed C		
 function	get_cloak_of_darkness	src/game/default_artifacts.cpp	proposed B		
@@ -670,11 +670,11 @@ function	t_dialog_tree_of_knowledge::close_dialog	src/game/dialog_tree_of_knowle
 function	t_view_world_dialog::close_dialog	src/game/dialog_view_world.cpp	proposed B	keep	overrides t_adventure_frame_listener::close_dialog
 function	t_view_world_dialog::t_impl::close_dialog	src/game/dialog_view_world.cpp	-	keep	the function of the same name in front of it; the class passes each on to its t_impl
 function	t_dialog_war_institute::close_dialog	src/game/dialog_war_institute.cpp	-		
-function	apply_diff	src/game/diff.cpp	proposed C		
-function	count_equal	src/game/diff.cpp	-		
-function	create_diff	src/game/diff.cpp	proposed C		
-function	find_match	src/game/diff.cpp	proposed C		
-function	get_direction_offsets	src/game/direction.cpp	proposed C		
+function	apply_diff	src/game/diff.cpp	proposed C	keep	the inverse of create_diff: makes the new buffer of the old one and the difference; the replay reads its states with it
+function	count_equal	src/game/diff.cpp	-	keep	counts the bytes that are equal from here on. create_diff asks for it: with the loop written there it has another code
+function	create_diff	src/game/diff.cpp	proposed C	keep	writes what differs between two buffers; the replay writes its states with it
+function	find_match	src/game/diff.cpp	proposed C	keep	looks for the next place where 16 bytes of both are equal again
+function	get_direction_offsets	src/game/direction.cpp	proposed C	keep	all eight results of the proven get_direction_offset in one array; the adventure map keeps a pointer to it in four functions with a loop over the directions
 function	t_drag_artifact::get_drag_source	src/game/drag_artifact.cpp	-		
 function	t_drag_creature::get_drag_source	src/game/drag_creature.cpp	-		
 function	receive_enemy_charm_result	src/game/enemy_charm_result.cpp	proposed C	keep	the message and the dialog with the texts "enemy_charm_result" and "enemy_diplomacy_result"
@@ -750,9 +750,9 @@ function	-::t_spell_sanctuary::execute	src/game/mass_spell.cpp	map	native	the de
 function	-::t_spell_sanctuary::generate_combat_ai_action_list	src/game/mass_spell.cpp	map	native	the debug map has this function of the class, and its slot in the table of virtual functions gives the address
 function	t_mass_spell_base::begin_remote_casting	src/game/mass_spell.cpp	-	keep	net_cast_spell calls it with the targets of the message, on the computer of the other player
 function	t_mass_spell_base::initiate_remote_casting	src/game/mass_spell.cpp	proposed C	keep	sends the targets with net_send_spell before the spell is carried out here
-function	t_memory_buffer::get_buffer	src/game/memory_buffer.cpp	proposed C		
-function	initialize_default_pool	src/game/memory_manager.cpp	-		
-function	return_zero	src/game/memory_manager.cpp	-		
+function	t_memory_buffer::get_buffer	src/game/memory_buffer.cpp	proposed C	keep	puts all blocks into one and gives its first byte; create_diff takes it for the whole content
+function	initialize_default_pool	src/game/memory_manager.cpp	-	keep	calls MemInitDefaultPool of SmartHeap if there is no pool yet
+function	return_zero	src/game/memory_manager.cpp	-	unresolved	says what the body does; nothing but g_unused_function names it. Settled by: a program that calls it
 function	mini_map_renderer_details::t_internal_map_data::clear_obstacle_brush_layer_map	src/game/mini_map_renderer.cpp	-	keep	The other half of set_obstacle_brush_layer_map: takes the t_obstacle_brush_layer_map, a proven class of the editor, away again
 function	mini_map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map	src/game/mini_map_renderer.cpp	-	keep	Shows the t_obstacle_brush_layer_map, a proven class of the editor
 function	t_mini_map_renderer::clear_obstacle_brush_layer_map	src/game/mini_map_renderer.cpp	-	keep	The other half of set_obstacle_brush_layer_map: takes the t_obstacle_brush_layer_map, a proven class of the editor, away again
@@ -937,19 +937,19 @@ function	is_in_army	src/game/script_increase_experience.cpp	-
 function	t_script_increase_experience::finish_execute	src/game/script_increase_experience.cpp	proposed B		
 function	t_script_increase_experience_level::finish_execute	src/game/script_increase_experience.cpp	proposed B		
 function	t_script_question::choose_branch	src/game/script_question.cpp	proposed C		
-function	t_clickable_text::set_click_handler	src/game/scroll_window.cpp	proposed C		
-function	t_scroll_window::get_text_window	src/game/scroll_window.cpp	proposed C		
-function	t_scroll_window::init	src/game/scroll_window.cpp	proposed C		
-function	t_scroll_window::on_closed	src/game/scroll_window.cpp	-		
-function	t_scroll_window::on_opened	src/game/scroll_window.cpp	-		
-function	t_scroll_window::set_click_handler	src/game/scroll_window.cpp	proposed C		
-function	t_scroll_window::set_color	src/game/scroll_window.cpp	proposed C		
-function	t_scroll_window::set_text	src/game/scroll_window.cpp	proposed C		
-function	-::t_scrollbar_button::set_mouse_leaving_handler	src/game/scrollbar.cpp	-		
-function	t_scrollbar::button_released	src/game/scrollbar.cpp	-		
+function	t_clickable_text::set_click_handler	src/game/scroll_window.cpp	proposed C	keep	as in t_button of the debug map; sets m_click_handler, which left_button_down calls
+function	t_scroll_window::get_text_window	src/game/scroll_window.cpp	proposed C	keep	gives back m_text_window; the scroll with the date sets its help text
+function	t_scroll_window::init	src/game/scroll_window.cpp	proposed C	keep	makes the windows of the scroll; the constructor only reads the images
+function	t_scroll_window::on_closed	src/game/scroll_window.cpp	-	keep	the scroll calls it when it has closed; the one with the date changes its text and opens again
+function	t_scroll_window::on_opened	src/game/scroll_window.cpp	-	keep	the scroll calls it when it is open again; nothing overrides it
+function	t_scroll_window::set_click_handler	src/game/scroll_window.cpp	proposed C	keep	hands the handler on to the text
+function	t_scroll_window::set_color	src/game/scroll_window.cpp	proposed C	keep	hands the color on to the text
+function	t_scroll_window::set_text	src/game/scroll_window.cpp	proposed C	keep	hands the text on to the text window
+function	-::t_scrollbar_button::set_mouse_leaving_handler	src/game/scrollbar.cpp	-	keep	sets m_mouse_leaving_handler from t_scrollbar::init; the class has type information, and the member is protected
+function	t_scrollbar::button_released	src/game/scrollbar.cpp	-	keep	the end of a press for both buttons: a click and a mouse that leaves call it. In 2002 there were click_up and click_down in its place
 function	t_seminary_window::close_dialog	src/game/seminary_window.cpp	proposed B		
 function	t_simulated_combat::set_keeps_artifacts	src/game/simulated_combat.cpp	proposed C	keep	run_combat and receive_combat_start hand the answer of keeps_artifacts() on with it
-function	t_skeleton_transformer_window::close_dialog	src/game/skeleton_transformer_window.cpp	-		
+function	t_skeleton_transformer_window::close_dialog	src/game/skeleton_transformer_window.cpp	-	keep	overrides t_adventure_frame_listener::close_dialog; the slot in its table proves it
 function	read	src/game/skill.cpp	map		
 function	write	src/game/skill.cpp	map		
 function	receive_skill_choice	src/game/skill_choice_dialog.cpp	proposed C		
@@ -970,8 +970,8 @@ function	close_bars	src/game/thieves_guild_window.cpp	-
 function	t_thieves_guild_window::close_dialog	src/game/thieves_guild_window.cpp	-		
 function	t_thieves_guild_window::on_armies_changed	src/game/thieves_guild_window.cpp	-		
 function	t_thieves_guild_window::on_towns_changed	src/game/thieves_guild_window.cpp	-		
-function	t_timed_callback::start	src/game/timed_callback.cpp	proposed C		
-function	t_timed_callback::stop	src/game/timed_callback.cpp	proposed C		
+function	t_timed_callback::start	src/game/timed_callback.cpp	proposed C	keep	takes the delay and the handler and lets the idle processor run; the battlefield starts its two with it
+function	t_timed_callback::stop	src/game/timed_callback.cpp	proposed C	keep	suspends the idle processor; on_idle() calls it first, so the handler runs once
 function	receive_killed_caravans	src/game/town.cpp	proposed C		
 function	receive_town_lost	src/game/town.cpp	proposed C		
 function	t_town::adjust_population	src/game/town.cpp	map		
@@ -986,7 +986,7 @@ function	t_town_window::process_message	src/game/town_window.cpp	proposed B
 function	t_turn_duration_timer::on_time_expired	src/game/turn_duration_timer.cpp	proposed C	keep	on_idle calls it when the limit is passed; ends the turn
 function	t_turn_duration_timer::suspend	src/game/turn_duration_timer.cpp	proposed C	keep	stops the clock and lets it go on, counted
 function	t_turn_duration_timer::update_text	src/game/turn_duration_timer.cpp	proposed C	keep	writes the minutes and seconds that are left
-function	get_installed_expansion	src/game/version.cpp	-		
+function	get_installed_expansion	src/game/version.cpp	-	keep	gives the newest t_expansion_version that this program knows; the callers compare it with what a map or an object needs
 function	create_empty_file	src/game/windows_game.cpp	proposed C		
 function	create_mutex	src/game/windows_game.cpp	-		
 function	get_product_version	src/game/windows_game.cpp	proposed C		
@@ -1007,7 +1007,7 @@ class	t_combat_target	include/game/combat_target.h	-	keep	a creature, an object 
 class	t_ring_place	include/game/creature_rings.h	-		
 class	t_coliseum_hero	include/game/dialog_coliseum.h	-		
 class	t_server_info	include/game/dialog_network_join.h	-		
-class	t_flag_guard	include/game/flag_guard.h	-		
+class	t_flag_guard	include/game/flag_guard.h	-	keep	sets a bool and takes it back at the end of the block; the debug build has no such class. Seven functions of Complete give their bool back on every way out
 class	t_mage_guild_window::t_hero_window	include/game/mage_guild_window.h	-		
 class	t_network_application_data	include/game/network_application_description.h	-		
 class	t_network_application_description	include/game/network_application_description.h	-		
@@ -1024,9 +1024,9 @@ class	t_network_setup::t_unknown_item	include/game/network_setup.h	-
 class	t_player_setup_controls	include/game/new_map_options_dialog.h	-		
 class	t_password_challenge_listener::t_entry	include/game/password_challenge_listener.h	-		
 class	t_password_entry_listener::t_entry	include/game/password_entry_listener.h	-		
-class	t_resource_directory	include/game/resource_directory.h	-		
+class	t_resource_directory	include/game/resource_directory.h	-	keep	the three containers that were variables of resource_dir.cpp in 2002; Complete makes one for each campaign file as well (add_resource_file with a directory)
 class	t_spellbook_window::t_spell_entry	include/game/spellbook_window.h	-		
-class	t_string_table_const_iterator::t_pointer	include/game/string_table.h	-		
+class	t_string_table_const_iterator::t_pointer	include/game/string_table.h	-	keep	what operator-> returns, since operator* makes a pair of its own; its operator-> gives the address of that
 class	t_turn_duration_timer_suspender	include/game/turn_duration_timer.h	-	keep	calls suspend(true) and in the destructor suspend(false)
 class	-::t_type_icon	src/game/adv_object_icon_type.cpp	-		
 class	t_saved_player	src/game/adventure_frame.cpp	-	keep	what toggle_players_as_ai keeps of each player to give it back
@@ -1047,10 +1047,10 @@ class	-::t_sort_by_ping	src/game/dialog_network_join.cpp	-
 class	-::t_sort_by_players	src/game/dialog_network_join.cpp	-		
 class	-::t_sort_by_server_name	src/game/dialog_network_join.cpp	-		
 class	t_network_setup::t_player_panel::create_windows::t_layout	src/game/dialog_network_setup_player_panel.cpp	as t_creature_array_window::t_layout		
-class	t_diff_state	src/game/diff.cpp	-		
+class	t_diff_state	src/game/diff.cpp	-	keep	the two buffers and the places in them, which all three functions need. No type information, since it has no virtual function
 class	-::t_connection_result_holder	src/game/main_menu.cpp	-		
 class	t_map_renderer::t_impl::t_draw_tile_color_func	src/game/map_renderer.cpp	-	keep	Beside the proven t_draw_tile_passability_func, and of the same form
-class	t_default_pool_closer	src/game/memory_manager.cpp	-		
+class	t_default_pool_closer	src/game/memory_manager.cpp	-	unresolved	a static object with an empty destructor, which stands behind the initializer of the pool. Settled by: a program of the version of SmartHeap that looks for leaks
 class	-::t_sort_map_type	src/game/new_map_dialog.cpp	-		
 class	-::t_scale_info	src/game/scaled_adventure_map_drawer.cpp	-	keep	What get_factor and get_shift, proven names, return for a scale
 class	-::t_id_count	src/game/scenario_cut_scene_info.cpp	-		
@@ -1058,7 +1058,7 @@ class	-::t_property_column	src/game/spell_properties.cpp	-
 class	-::t_spell_conversion	src/game/spell_set.cpp	-		
 class	t_spellbook_window::create_buttons::t_tab_button	src/game/spellbook_window.cpp	-		
 class	t_key_code_pair	src/game/windows_game.cpp	-		
-enum	t_file_state	include/game/abstract_file.h	-		
+enum	t_file_state	include/game/abstract_file.h	-	keep	the state of a t_abstract_file: open or closed
 enum	t_fountain_type	include/game/adv_fountain.h	-		
 enum	t_adv_object_flatness	include/game/adv_object_model.h	-		
 enum	t_adventure_event_type	include/game/adventure_events_base.h	-	keep	the numbers that the constructors of the events hand to t_adventure_event_base and that get_event_type gives back; the parameter is an int in the debug map
@@ -1075,15 +1075,15 @@ enum	t_tree_of_knowledge_price	include/game/dialog_tree_of_knowledge.h	-
 enum	t_gender	include/game/hero.h	-		
 enum	t_host_game::t_result	include/game/host_game.h	as t_dialog_caravan_initial::t_result		
 enum	t_image_sequence_type	include/game/image_sequence.h	-	keep	What get_sequence_type, a proven name, returns, by the files; an unsigned short there
-enum	t_key_modifier	include/game/key_event.h	-		
+enum	t_key_modifier	include/game/key_event.h	-	keep	the bits of the parameter modifiers, which build_extended_key_flags of the debug map makes from the keys of Windows
 enum	t_game_key	include/game/main_window.h	-		
 enum	t_menu_command	include/game/menu_commands.h	-		
 enum	t_network_protocol	include/game/network_address.h	-		
 enum	t_network_message_type	include/game/network_message.h	-		
 enum	t_school_subtype	include/game/school_subtype.h	-		
-enum	t_scroll_window::t_state	include/game/scroll_window.h	as t_editor_ownable_scriptable_stationary_adv_object::t_state		
-enum	t_scrollbar::t_pressed_button	include/game/scrollbar.h	-		
-enum	t_play_state	include/game/sound.h	-		
+enum	t_scroll_window::t_state	include/game/scroll_window.h	as t_editor_ownable_scriptable_stationary_adv_object::t_state	keep	what the scroll does at the moment; on_idle() moves it on
+enum	t_scrollbar::t_pressed_button	include/game/scrollbar.h	-	keep	which of the two buttons is held down
+enum	t_play_state	include/game/sound.h	-	keep	which half of its buffer a long sound plays; the values 1 and 2 never occur
 enum	t_spellbook_window::t_tab	include/game/spellbook_window.h	-		
 enum	-::t_coliseum_type	src/game/adv_coliseum.cpp	-		
 enum	-::t_movement_booster_type	src/game/adv_move_booster.cpp	-		
@@ -1104,8 +1104,8 @@ enumerator	t_spell_source::k_spell_source_artifact	include/game/abstract_combat_
 enumerator	t_spell_source::k_spell_source_cast	include/game/abstract_combat_creature.h	text: cast	keep	cast_spell passes it
 enumerator	t_spell_source::k_spell_source_count	include/game/abstract_combat_creature.h	-	keep	the length of t_spell_effect::sources
 enumerator	t_spell_source::k_spell_source_influence	include/game/abstract_combat_creature.h	-	keep	check_influences passes it
-enumerator	t_file_state::k_file_closed	include/game/abstract_file.h	-		
-enumerator	t_file_state::k_file_open	include/game/abstract_file.h	text: open		
+enumerator	t_file_state::k_file_closed	include/game/abstract_file.h	-	keep	close() and the constructors set it
+enumerator	t_file_state::k_file_open	include/game/abstract_file.h	text: open	keep	open() sets it, and is_open() of the debug map asks for it
 enumerator	t_tile_visibility::k_tile_explored	include/game/abstract_tile.h	-	keep	Seen before and not now: the darkness is half opaque, and objects stand still
 enumerator	t_tile_visibility::k_tile_unexplored	include/game/abstract_tile.h	-	keep	The darkness is opaque and no object is found there; the state 0 of get_visibility
 enumerator	t_tile_visibility::k_tile_visibility_count	include/game/abstract_tile.h	-	native	The assert "visibility >= 0 && visibility < k_tile_visibility_count" of the debug map, whole by its length and checksum
@@ -2067,11 +2067,11 @@ enumerator	t_terrain_bit::k_terrain_brush_subterranean	include/game/combat_terra
 enumerator	t_terrain_bit::k_terrain_brush_swamp	include/game/combat_terrain_map.h	-	keep	k_brush_bits has it for k_terrain_swamp
 enumerator	t_terrain_bit::k_terrain_brush_volcanic	include/game/combat_terrain_map.h	-	keep	k_brush_bits has it for k_terrain_volcanic
 enumerator	-::k_spell_icon_count	include/game/combat_window.h	-	keep	used by t_combat_window::create_displays, t_combat_window::update_status_icons and others
-enumerator	-::k_buffer_size	include/game/compressed_filter.h	-		
-enumerator	-::k_best_compression	include/game/compression.h	-		
-enumerator	-::k_default_compression	include/game/compression.h	-		
-enumerator	-::k_fastest_compression	include/game/compression.h	-		
-enumerator	-::k_uncompressed	include/game/compression.h	-		
+enumerator	-::k_buffer_size	include/game/compressed_filter.h	-	keep	half of the buffer, one for each direction; twice in the header, once in each class
+enumerator	-::k_best_compression	include/game/compression.h	-	keep	becomes Z_BEST_COMPRESSION of zlib
+enumerator	-::k_default_compression	include/game/compression.h	-	keep	becomes Z_DEFAULT_COMPRESSION of zlib
+enumerator	-::k_fastest_compression	include/game/compression.h	-	keep	becomes Z_BEST_SPEED of zlib
+enumerator	-::k_uncompressed	include/game/compression.h	-	keep	the bytes go through without zlib and without a header
 enumerator	t_creature_ability::k_ability_3_headed_attack	include/game/creature_ability.h	text: 3_headed_attack		
 enumerator	t_creature_ability::k_ability_aging	include/game/creature_ability.h	text: aging		
 enumerator	t_creature_ability::k_ability_arc_breath_attack	include/game/creature_ability.h	text: arc_breath_attack		
@@ -2333,19 +2333,19 @@ enumerator	t_difficulty::k_difficulty_count	include/game/difficulty.h	-
 enumerator	t_difficulty::k_difficulty_expert	include/game/difficulty.h	text: expert		
 enumerator	t_difficulty::k_difficulty_intermediate	include/game/difficulty.h	-		
 enumerator	t_difficulty::k_difficulty_novice	include/game/difficulty.h	-		
-enumerator	t_direction::k_direction_count	include/game/direction.h	-		
-enumerator	t_direction::k_direction_east	include/game/direction.h	text: east		
-enumerator	t_direction::k_direction_north	include/game/direction.h	text: north		
-enumerator	t_direction::k_direction_northeast	include/game/direction.h	text: northeast		
-enumerator	t_direction::k_direction_northwest	include/game/direction.h	text: northwest		
-enumerator	t_direction::k_direction_south	include/game/direction.h	text: south		
-enumerator	t_direction::k_direction_southeast	include/game/direction.h	text: southeast		
-enumerator	t_direction::k_direction_southwest	include/game/direction.h	text: southwest		
-enumerator	t_direction::k_direction_west	include/game/direction.h	text: west		
-enumerator	t_expansion_version::k_expansion_version_count	include/game/expansion_version.h	-		
-enumerator	t_expansion_version::k_gathering_storm	include/game/expansion_version.h	text: gathering_storm		
-enumerator	t_expansion_version::k_original_game	include/game/expansion_version.h	-		
-enumerator	t_expansion_version::k_winds_of_war	include/game/expansion_version.h	text: winds_of_war		
+enumerator	t_direction::k_direction_count	include/game/direction.h	-	native	the assert "direction >= 0 && direction < k_direction_count" in the debug map, proven whole by length and checksum
+enumerator	t_direction::k_direction_east	include/game/direction.h	text: east	keep	its name "east" in the table of get_direction_properties
+enumerator	t_direction::k_direction_north	include/game/direction.h	text: north	keep	its name "north" in the table of get_direction_properties
+enumerator	t_direction::k_direction_northeast	include/game/direction.h	text: northeast	keep	its name "northeast" in the table of get_direction_properties
+enumerator	t_direction::k_direction_northwest	include/game/direction.h	text: northwest	keep	its name "northwest" in the table of get_direction_properties
+enumerator	t_direction::k_direction_south	include/game/direction.h	text: south	keep	its name "south" in the table of get_direction_properties
+enumerator	t_direction::k_direction_southeast	include/game/direction.h	text: southeast	keep	its name "southeast" in the table of get_direction_properties
+enumerator	t_direction::k_direction_southwest	include/game/direction.h	text: southwest	keep	its name "southwest" in the table of get_direction_properties
+enumerator	t_direction::k_direction_west	include/game/direction.h	text: west	keep	its name "west" in the table of get_direction_properties
+enumerator	t_expansion_version::k_expansion_version_count	include/game/expansion_version.h	-	keep	the length of the tables with a place for each version
+enumerator	t_expansion_version::k_gathering_storm	include/game/expansion_version.h	text: gathering_storm	keep	1: the text "gathering_storm_required_error" stands where a map asks for it
+enumerator	t_expansion_version::k_original_game	include/game/expansion_version.h	-	keep	0: a map of the game without an addition
+enumerator	t_expansion_version::k_winds_of_war	include/game/expansion_version.h	text: winds_of_war	keep	2: the text "x2_required_error" stands where a map asks for it; get_installed_expansion gives it
 enumerator	t_garrison_scriptable_event::k_garrison_event_begin_combat	include/game/garrison_scriptable_event.h	-		
 enumerator	t_garrison_scriptable_event::k_garrison_event_entered	include/game/garrison_scriptable_event.h	-		
 enumerator	t_garrison_scriptable_event::k_garrison_event_lose_combat	include/game/garrison_scriptable_event.h	-		
@@ -2418,51 +2418,51 @@ enumerator	t_host_game::t_result::k_result_load_game	include/game/host_game.h	te
 enumerator	t_host_game::t_result::k_result_new_game	include/game/host_game.h	text: new_game		
 enumerator	t_image_sequence_type::k_sequence_simple	include/game/image_sequence.h	-	keep	No layer lies under all frames: get_rect and hit_test look at the layer of the frame alone
 enumerator	t_image_sequence_type::k_sequence_with_base	include/game/image_sequence.h	-	keep	set_frames found a layer "base_frame" or "base_shadow"
-enumerator	t_key_code::k_key_backspace	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_delete	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_down	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_end	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_enter	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_escape	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f1	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f10	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f11	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f12	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f2	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f3	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f4	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f5	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f6	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f7	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f8	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_f9	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_home	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_insert	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_left	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_none	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_page_down	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_page_up	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_right	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_tab	include/game/key_code.h	-		
-enumerator	t_key_code::k_key_up	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_0	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_1	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_2	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_3	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_4	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_5	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_6	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_7	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_8	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_9	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_add	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_decimal	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_divide	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_multiply	include/game/key_code.h	-		
-enumerator	t_key_code::k_keypad_subtract	include/game/key_code.h	-		
-enumerator	t_key_modifier::k_alt_modifier	include/game/key_event.h	-		
-enumerator	t_key_modifier::k_control_modifier	include/game/key_event.h	-		
-enumerator	t_key_modifier::k_shift_modifier	include/game/key_event.h	-		
+enumerator	t_key_code::k_key_backspace	include/game/key_code.h	-	keep	VK_BACK of Windows
+enumerator	t_key_code::k_key_delete	include/game/key_code.h	-	keep	VK_DELETE of Windows
+enumerator	t_key_code::k_key_down	include/game/key_code.h	-	keep	VK_DOWN of Windows
+enumerator	t_key_code::k_key_end	include/game/key_code.h	-	keep	VK_END of Windows
+enumerator	t_key_code::k_key_enter	include/game/key_code.h	-	keep	VK_RETURN of Windows
+enumerator	t_key_code::k_key_escape	include/game/key_code.h	-	keep	VK_ESCAPE of Windows
+enumerator	t_key_code::k_key_f1	include/game/key_code.h	-	keep	VK_F1 of Windows
+enumerator	t_key_code::k_key_f10	include/game/key_code.h	-	keep	VK_F10 of Windows
+enumerator	t_key_code::k_key_f11	include/game/key_code.h	-	keep	VK_F11 of Windows
+enumerator	t_key_code::k_key_f12	include/game/key_code.h	-	keep	VK_F12 of Windows
+enumerator	t_key_code::k_key_f2	include/game/key_code.h	-	keep	VK_F2 of Windows
+enumerator	t_key_code::k_key_f3	include/game/key_code.h	-	keep	VK_F3 of Windows
+enumerator	t_key_code::k_key_f4	include/game/key_code.h	-	keep	VK_F4 of Windows
+enumerator	t_key_code::k_key_f5	include/game/key_code.h	-	keep	VK_F5 of Windows
+enumerator	t_key_code::k_key_f6	include/game/key_code.h	-	keep	VK_F6 of Windows
+enumerator	t_key_code::k_key_f7	include/game/key_code.h	-	keep	VK_F7 of Windows
+enumerator	t_key_code::k_key_f8	include/game/key_code.h	-	keep	VK_F8 of Windows
+enumerator	t_key_code::k_key_f9	include/game/key_code.h	-	keep	VK_F9 of Windows
+enumerator	t_key_code::k_key_home	include/game/key_code.h	-	keep	VK_HOME of Windows
+enumerator	t_key_code::k_key_insert	include/game/key_code.h	-	keep	VK_INSERT of Windows
+enumerator	t_key_code::k_key_left	include/game/key_code.h	-	keep	VK_LEFT of Windows
+enumerator	t_key_code::k_key_none	include/game/key_code.h	-	keep	no key: -1, which no code of Windows is
+enumerator	t_key_code::k_key_page_down	include/game/key_code.h	-	keep	VK_NEXT of Windows
+enumerator	t_key_code::k_key_page_up	include/game/key_code.h	-	keep	VK_PRIOR of Windows
+enumerator	t_key_code::k_key_right	include/game/key_code.h	-	keep	VK_RIGHT of Windows
+enumerator	t_key_code::k_key_tab	include/game/key_code.h	-	keep	VK_TAB of Windows
+enumerator	t_key_code::k_key_up	include/game/key_code.h	-	keep	VK_UP of Windows
+enumerator	t_key_code::k_keypad_0	include/game/key_code.h	-	keep	VK_NUMPAD0 of Windows
+enumerator	t_key_code::k_keypad_1	include/game/key_code.h	-	keep	VK_NUMPAD1 of Windows
+enumerator	t_key_code::k_keypad_2	include/game/key_code.h	-	keep	VK_NUMPAD2 of Windows
+enumerator	t_key_code::k_keypad_3	include/game/key_code.h	-	keep	VK_NUMPAD3 of Windows
+enumerator	t_key_code::k_keypad_4	include/game/key_code.h	-	keep	VK_NUMPAD4 of Windows
+enumerator	t_key_code::k_keypad_5	include/game/key_code.h	-	keep	VK_NUMPAD5 of Windows
+enumerator	t_key_code::k_keypad_6	include/game/key_code.h	-	keep	VK_NUMPAD6 of Windows
+enumerator	t_key_code::k_keypad_7	include/game/key_code.h	-	keep	VK_NUMPAD7 of Windows
+enumerator	t_key_code::k_keypad_8	include/game/key_code.h	-	keep	VK_NUMPAD8 of Windows
+enumerator	t_key_code::k_keypad_9	include/game/key_code.h	-	keep	VK_NUMPAD9 of Windows
+enumerator	t_key_code::k_keypad_add	include/game/key_code.h	-	keep	VK_ADD of Windows
+enumerator	t_key_code::k_keypad_decimal	include/game/key_code.h	-	keep	VK_DECIMAL of Windows
+enumerator	t_key_code::k_keypad_divide	include/game/key_code.h	-	keep	VK_DIVIDE of Windows
+enumerator	t_key_code::k_keypad_multiply	include/game/key_code.h	-	keep	VK_MULTIPLY of Windows
+enumerator	t_key_code::k_keypad_subtract	include/game/key_code.h	-	keep	VK_SUBTRACT of Windows
+enumerator	t_key_modifier::k_alt_modifier	include/game/key_event.h	-	keep	set while VK_MENU is down; the member alt_key comes from it
+enumerator	t_key_modifier::k_control_modifier	include/game/key_event.h	-	keep	set while VK_CONTROL is down; the member control_key comes from it
+enumerator	t_key_modifier::k_shift_modifier	include/game/key_event.h	-	keep	set while VK_SHIFT is down; the member shift_key comes from it
 enumerator	-::k_skill_columns	include/game/kingdom_overview_window.h	-		
 enumerator	-::k_skill_rows	include/game/kingdom_overview_window.h	-		
 enumerator	-::k_visible_armies	include/game/kingdom_overview_window.h	-		
@@ -3033,16 +3033,16 @@ enumerator	t_script_stack_target::k_script_stack_target_garrison	include/game/sc
 enumerator	t_script_stack_target::k_script_stack_target_opposing_army	include/game/script_target_type.h	-		
 enumerator	t_script_stack_target::k_script_stack_target_this	include/game/script_target_type.h	-		
 enumerator	t_script_stack_target::k_script_stack_target_this_army	include/game/script_target_type.h	-		
-enumerator	t_scroll_window::t_state::k_state_closed	include/game/scroll_window.h	-		
-enumerator	t_scroll_window::t_state::k_state_closing	include/game/scroll_window.h	-		
-enumerator	t_scroll_window::t_state::k_state_open	include/game/scroll_window.h	text: open		
-enumerator	t_scroll_window::t_state::k_state_opening	include/game/scroll_window.h	-		
-enumerator	t_scrollbar::t_pressed_button::k_down_button	include/game/scrollbar.h	-		
-enumerator	t_scrollbar::t_pressed_button::k_no_button	include/game/scrollbar.h	-		
-enumerator	t_scrollbar::t_pressed_button::k_up_button	include/game/scrollbar.h	-		
+enumerator	t_scroll_window::t_state::k_state_closed	include/game/scroll_window.h	-	keep	on_idle() sets it when the scroll is as narrow as m_closed_width, and calls on_closed()
+enumerator	t_scroll_window::t_state::k_state_closing	include/game/scroll_window.h	-	keep	the width falls until then; t_day_scroll_window::new_day() sets it
+enumerator	t_scroll_window::t_state::k_state_open	include/game/scroll_window.h	text: open	keep	on_idle() sets it when the scroll is as wide as m_open_width, and calls on_opened()
+enumerator	t_scroll_window::t_state::k_state_opening	include/game/scroll_window.h	-	keep	the width grows until then; t_day_scroll_window::on_closed() sets it
+enumerator	t_scrollbar::t_pressed_button::k_down_button	include/game/scrollbar.h	-	keep	down_button_down_clicked() of the debug map sets it
+enumerator	t_scrollbar::t_pressed_button::k_no_button	include/game/scrollbar.h	-	keep	button_released() sets it
+enumerator	t_scrollbar::t_pressed_button::k_up_button	include/game/scrollbar.h	-	keep	up_button_down_clicked() of the debug map sets it
 enumerator	-::k_skill_count	include/game/seminary_window.h	-		
-enumerator	t_derived_file_systems::k_os_file_system	include/game/shared_file.h	-		
-enumerator	t_derived_file_systems::k_standard_c_file_system	include/game/shared_file.h	-		
+enumerator	t_derived_file_systems::k_os_file_system	include/game/shared_file.h	-	keep	makes a t_os_file
+enumerator	t_derived_file_systems::k_standard_c_file_system	include/game/shared_file.h	-	keep	the other class that t_abstract_file has, t_standard_c_file, which every other value makes; nothing passes it
 enumerator	-::k_column_count	include/game/skill_choice_dialog.h	-		
 enumerator	-::k_row_count	include/game/skill_choice_dialog.h	-		
 enumerator	t_skill_mastery::k_mastery_advanced	include/game/skill_type.h	-		
@@ -3090,9 +3090,9 @@ enumerator	t_skill_type::k_skill_summoning	include/game/skill_type.h	-
 enumerator	t_skill_type::k_skill_tactics	include/game/skill_type.h	-		
 enumerator	t_skill_type::k_skill_toughness	include/game/skill_type.h	-		
 enumerator	t_skill_type::k_skill_type_count	include/game/skill_type.h	-		
-enumerator	t_play_state::k_play_state_first_half	include/game/sound.h	-		
-enumerator	t_play_state::k_play_state_none	include/game/sound.h	text: none		
-enumerator	t_play_state::k_play_state_second_half	include/game/sound.h	-		
+enumerator	t_play_state::k_play_state_first_half	include/game/sound.h	-	keep	update() goes from here to the second half when the position is in the first, and fills the other
+enumerator	t_play_state::k_play_state_none	include/game/sound.h	text: none	keep	the constructors set it; update() starts with the first half then
+enumerator	t_play_state::k_play_state_second_half	include/game/sound.h	-	keep	the opposite of k_play_state_first_half
 enumerator	t_spell::k_spell_acid	include/game/spell.h	text: acid		
 enumerator	t_spell::k_spell_acid_potion	include/game/spell.h	text: acid_potion		
 enumerator	t_spell::k_spell_aging	include/game/spell.h	text: aging		
@@ -3404,9 +3404,9 @@ enumerator	t_terrain_type::k_terrain_subterranean	include/game/terrain_type.h	te
 enumerator	t_terrain_type::k_terrain_swamp	include/game/terrain_type.h	text: swamp	keep	The word of the game's tables at this place is "swamp"
 enumerator	t_terrain_type::k_terrain_volcanic	include/game/terrain_type.h	text: volcanic	keep	The word of the game's tables at this place is "volcanic"
 enumerator	t_terrain_type::k_terrain_water	include/game/terrain_type.h	text: water	keep	The word of the game's tables at this place is "water"
-enumerator	t_justification::k_justify_center	include/game/text_window.h	-		
-enumerator	t_justification::k_justify_left	include/game/text_window.h	text: left		
-enumerator	t_justification::k_justify_right	include/game/text_window.h	text: right		
+enumerator	t_justification::k_justify_center	include/game/text_window.h	-	keep	set_center_horizontal() of the debug map sets it; get_row_start() puts the row into the middle
+enumerator	t_justification::k_justify_left	include/game/text_window.h	text: left	keep	what set_right_justified( false ) and set_center_horizontal( false ) leave: the row begins at the left
+enumerator	t_justification::k_justify_right	include/game/text_window.h	text: right	keep	set_right_justified() of the debug map sets it
 enumerator	t_town_building::k_building_abbey	include/game/town_building.h	-		
 enumerator	t_town_building::k_building_academy	include/game/town_building.h	-		
 enumerator	t_town_building::k_building_arena	include/game/town_building.h	-		
@@ -3475,9 +3475,9 @@ enumerator	-::k_dwelling_icon_count	include/game/town_window.h	-
 enumerator	t_two_way_facing::k_facing_left	include/game/two_way_facing.h	-	keep	the word "left" of the table of types
 enumerator	t_two_way_facing::k_facing_right	include/game/two_way_facing.h	-	keep	the word "right" of the table of types
 enumerator	t_two_way_facing::k_two_way_facing_count	include/game/two_way_facing.h	-	keep	the length of the tables by direction
-enumerator	t_window::t_transparency::k_invisible	include/game/window.h	-		
-enumerator	t_window::t_transparency::k_opaque	include/game/window.h	-		
-enumerator	t_window::t_transparency::k_transparent	include/game/window.h	text: transparent		
+enumerator	t_window::t_transparency::k_invisible	include/game/window.h	-	keep	paints nothing itself: get_child() finds its children only, and it covers nothing
+enumerator	t_window::t_transparency::k_opaque	include/game/window.h	-	keep	covers what lies behind it: set_visible_regions() takes its place out of the list for the others
+enumerator	t_window::t_transparency::k_transparent	include/game/window.h	text: transparent	keep	what lies behind it is painted with it: set_visible_regions() adds its place to the list of these windows
 enumerator	-::k_block_size	src/game/abstract_adventure_map.cpp	-	keep	the rows and columns of a t_block of view cells
 enumerator	-::k_level_1_mask	src/game/abstract_adventure_map.cpp	-	keep	takes the index inside of a block of the first level
 enumerator	-::k_level_1_shift	src/game/abstract_adventure_map.cpp	-	keep	the size of a block of the first level as a power of 2
@@ -3537,11 +3537,11 @@ enumerator	-::t_combat_type::k_combat_lower_ship	src/game/combat_window.cpp	-	ke
 enumerator	-::t_combat_type::k_combat_normal_bridge	src/game/combat_window.cpp	-	keep	create_ship_resource_name or create_bridge_resource_name makes the name of the picture from it: "lower", "upper", "single", "normal.single", "evil.single"
 enumerator	-::t_combat_type::k_combat_single_ship	src/game/combat_window.cpp	-	keep	create_ship_resource_name or create_bridge_resource_name makes the name of the picture from it: "lower", "upper", "single", "normal.single", "evil.single"
 enumerator	-::t_combat_type::k_combat_upper_ship	src/game/combat_window.cpp	-	keep	create_ship_resource_name or create_bridge_resource_name makes the name of the picture from it: "lower", "upper", "single", "normal.single", "evil.single"
-enumerator	-::k_comment	src/game/compressed_filter.cpp	-		
-enumerator	-::k_extra_field	src/game/compressed_filter.cpp	-		
-enumerator	-::k_head_crc	src/game/compressed_filter.cpp	-		
-enumerator	-::k_original_name	src/game/compressed_filter.cpp	-		
-enumerator	-::k_reserved	src/game/compressed_filter.cpp	-		
+enumerator	-::k_comment	src/game/compressed_filter.cpp	-	keep	COMMENT of gzio.c of zlib, 0x10
+enumerator	-::k_extra_field	src/game/compressed_filter.cpp	-	keep	EXTRA_FIELD of gzio.c of zlib, 0x04
+enumerator	-::k_head_crc	src/game/compressed_filter.cpp	-	keep	HEAD_CRC of gzio.c of zlib, 0x02
+enumerator	-::k_original_name	src/game/compressed_filter.cpp	-	keep	ORIG_NAME of gzio.c of zlib, 0x08
+enumerator	-::k_reserved	src/game/compressed_filter.cpp	-	keep	RESERVED of gzio.c of zlib, 0xe0
 enumerator	-::k_column_artifacts	src/game/creature_bank.cpp	-		
 enumerator	-::k_column_creatures	src/game/creature_bank.cpp	-		
 enumerator	-::k_column_growth_artifacts	src/game/creature_bank.cpp	-		
@@ -3668,10 +3668,10 @@ enumerator	t_artifact_points_column::k_points_major	src/game/score_computer.cpp	
 enumerator	t_artifact_points_column::k_points_minor	src/game/score_computer.cpp	text: minor	keep	the column for k_artifact_minor
 enumerator	t_artifact_points_column::k_points_relic	src/game/score_computer.cpp	text: relic	keep	the column for k_artifact_relic
 enumerator	t_artifact_points_column::k_points_treasure	src/game/score_computer.cpp	text: treasure	keep	the column for k_artifact_treasure
-enumerator	-::t_creature_select_array_window::t_layout::k_layout_columns	src/game/skeleton_transformer_window.cpp	-		
-enumerator	-::t_creature_select_array_window::t_layout::k_layout_lower	src/game/skeleton_transformer_window.cpp	text: lower		
-enumerator	-::t_creature_select_array_window::t_layout::k_layout_single	src/game/skeleton_transformer_window.cpp	text: single		
-enumerator	-::t_creature_select_array_window::t_layout::k_layout_upper	src/game/skeleton_transformer_window.cpp	text: upper		
+enumerator	-::t_creature_select_array_window::t_layout::k_layout_columns	src/game/skeleton_transformer_window.cpp	-	keep	the fourth row of k_ring_places: two rings above each other. The two enumerations t_layout have the same values
+enumerator	-::t_creature_select_array_window::t_layout::k_layout_lower	src/game/skeleton_transformer_window.cpp	text: lower	keep	the third row: the constructor of the dialog gives it to the army below the garrison
+enumerator	-::t_creature_select_array_window::t_layout::k_layout_single	src/game/skeleton_transformer_window.cpp	text: single	keep	the first row: a garrison without an army
+enumerator	-::t_creature_select_array_window::t_layout::k_layout_upper	src/game/skeleton_transformer_window.cpp	text: upper	keep	the second row: the garrison above the army
 enumerator	-::k_cursor_count	src/game/spell_displacement.cpp	-	keep	used by t_spell_displacement::t_spell_displacement, t_spell_displacement::mouse_move
 enumerator	-::t_spell_column::k_column_adventure	src/game/spell_properties.cpp	text: adventure		
 enumerator	-::t_spell_column::k_column_ai_defense	src/game/spell_properties.cpp	-		
@@ -3774,7 +3774,7 @@ constant	k_front_of_backpack	include/game/creature_stack.h	-
 constant	k_creature_unit	include/game/creature_traits.h	-		
 constant	k_normal_brightness	include/game/hue_pixel.h	-	keep	set_color changes nothing for it
 constant	k_normal_saturation	include/game/hue_pixel.h	-	keep	set_saturation changes nothing for it
-constant	k_minimum_idle_delay	include/game/idle_processor.h	-		
+constant	k_minimum_idle_delay	include/game/idle_processor.h	-	keep	the constructor raises every smaller delay to it
 constant	k_large_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_large
 constant	k_medium_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_medium
 constant	k_small_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_small
@@ -3862,8 +3862,8 @@ constant	k_tiles_per_metatile	include/game/metatile_map.h	-	keep	The edge of the
 constant	k_metatile_size	include/game/metatile_texture.h	-	keep	The picture in pixels: the size of a tile times k_metatile_texture_full_size. Nothing reads it
 constant	k_metatile_texture_full_size	include/game/metatile_texture.h	-	native	The assert "pos.row >= 0 && pos.row < k_metatile_texture_full_size" of the debug map, whole by its length and checksum
 constant	k_player_name_value	include/game/player_name_value.h	-	keep	the value Multiplayer_Player_Name of the registry
-constant	k_large_portrait_size	include/game/portrait_size.h	-		
-constant	k_small_portrait_size	include/game/portrait_size.h	-		
+constant	k_large_portrait_size	include/game/portrait_size.h	-	keep	get_creature_portrait takes the picture "icons.creatures.82" for it
+constant	k_small_portrait_size	include/game/portrait_size.h	-	keep	get_creature_portrait takes the picture "icons.creatures.52" for it
 constant	k_free_rect_count	include/game/rect_list_cache.h	-	keep	So many free rectangles the list begins with, and has again after it was cut
 constant	k_max_free_rect_count	include/game/rect_list_cache.h	-	keep	With more free rectangles than this the list is cut
 constant	k_first_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-		
@@ -3935,7 +3935,7 @@ constant	k_max_scenario_score	include/game/score_computer.h	-	keep	calculate_sco
 constant	k_pi	include/game/screen_point.h	-	keep	The value of pi; the original has it in every unit with this header
 constant	k_game_graphics_mode_count	include/game/screen_resolution.h	-	keep	The length of the proven table g_game_graphics_modes
 constant	k_primary_skill_limit	include/game/skill.h	-		
-constant	k_silent	include/game/sound_configurations.h	-		
+constant	k_silent	include/game/sound_configurations.h	-	keep	DSBVOLUME_MIN of DirectSound; no volume is lower
 constant	k_spell_level_count	include/game/spell_properties.h	-		
 constant	k_spell_property_adventure	include/game/spell_properties.h	-		
 constant	k_spell_property_affects_defense	include/game/spell_properties.h	-		
@@ -3974,8 +3974,8 @@ constant	k_max_tile_height	include/game/tile_height.h	-	keep	The view begins so 
 constant	k_adventure_tile_height	include/game/tile_size.h	-	keep	The height beside the proven k_adventure_tile_width
 constant	k_adventure_tile_width	include/game/tile_size.h	-	native	The assert "column >= 0 && column < k_adventure_tile_width" of the debug map, whole by its length and checksum
 constant	k_tile_size	include/game/tile_size.h	-	keep	Width and height in one; 365 units make it at their start
-constant	k_text_drift_delay	include/game/timed_window.h	-		
-constant	k_text_duration	include/game/timed_window.h	-		
+constant	k_text_drift_delay	include/game/timed_window.h	-	keep	the parameter drift_delay of t_timed_window for every text that rises
+constant	k_text_duration	include/game/timed_window.h	-	keep	the parameter duration of t_timed_window for a text without a speed of its own
 constant	k_city_hall_gold	include/game/town.h	-		
 constant	k_dwelling_count	include/game/town.h	-		
 constant	k_grail_gold	include/game/town.h	-		
@@ -3984,7 +3984,7 @@ constant	k_town_hall_gold	include/game/town.h	-
 constant	k_village_hall_gold	include/game/town.h	-		
 constant	k_transition_code_count	include/game/transition_coordinates.h	-	keep	What translate_transition_code can return: 256 codes of four digits and the four corners
 constant	k_school_skill_count	include/game/university_diploma.h	-		
-constant	k_drop_shadow_distance	include/game/window.h	-		
+constant	k_drop_shadow_distance	include/game/window.h	-	keep	how far a drop shadow lies from its window, to the right and down
 constant	k_suffix_count	src/game/abbreviate_number.cpp	-		
 constant	k_suffixes	src/game/abbreviate_number.cpp	-		
 constant	-::k_view_cell_top	src/game/abstract_adventure_map.cpp	-	keep	the first row of the view cells
@@ -4584,7 +4584,7 @@ constant	k_nature_icons	src/game/buy_building_window.cpp	-
 constant	k_order_icons	src/game/buy_building_window.cpp	-		
 constant	k_text_disabled_building	src/game/buy_building_window.cpp	key: disabled_building.dialog		
 constant	k_text_title	src/game/buy_building_window.cpp	key: town_hall.title		
-constant	-::k_minimum_free_list_size	src/game/cache_base.cpp	-		
+constant	-::k_minimum_free_list_size	src/game/cache_base.cpp	-	keep	the least that g_maximum_size can be, on a computer with less than 16 MB
 constant	-::k_carryover_file_name	src/game/campaign_file_header.cpp	-		
 constant	-::k_current_version	src/game/campaign_file_header.cpp	-		
 constant	-::k_external_prefix	src/game/campaign_file_header.cpp	key: external.		
@@ -4954,7 +4954,7 @@ constant	k_portraits_82	src/game/creature_traits.cpp	-
 constant	-::k_creature_keyword_count	src/game/creature_type.cpp	-		
 constant	-::k_creature_keywords	src/game/creature_type.cpp	-		
 constant	k_carryover_compression	src/game/cross_campaign_carryover.cpp	-		
-constant	k_text_date	src/game/day_scroll_window.cpp	key: date.adventure_frame		
+constant	k_text_date	src/game/day_scroll_window.cpp	key: date.adventure_frame	keep	the text "date.adventure_frame"
 constant	k_parchment_levels	src/game/default_artifacts.cpp	-		
 constant	k_scroll_levels	src/game/default_artifacts.cpp	-		
 constant	k_bitmaps	src/game/dialog_adv_spell_target.cpp	-		
@@ -5307,11 +5307,11 @@ constant	-::k_icon_type_count	src/game/dialog_view_world.cpp	-	keep	the length o
 constant	k_bitmaps	src/game/dialog_war_institute.cpp	-		
 constant	k_material_icons	src/game/dialog_war_institute.cpp	-		
 constant	k_price	src/game/dialog_war_institute.cpp	-		
-constant	k_diff_changed	src/game/diff.cpp	-		
-constant	k_diff_end	src/game/diff.cpp	-		
-constant	k_diff_same	src/game/diff.cpp	-		
-constant	k_match_size	src/game/diff.cpp	-		
-constant	k_search_window	src/game/diff.cpp	-		
+constant	k_diff_changed	src/game/diff.cpp	-	keep	begins a part with new bytes: apply_diff copies them from the stream
+constant	k_diff_end	src/game/diff.cpp	-	keep	apply_diff returns for it
+constant	k_diff_same	src/game/diff.cpp	-	keep	begins a part that stays: apply_diff copies it from the old buffer
+constant	k_match_size	src/game/diff.cpp	-	keep	the length that memcmp compares: so many equal bytes end a difference
+constant	k_search_window	src/game/diff.cpp	-	keep	how far find_match looks in each buffer before it goes on by the same step
 constant	-::k_mask_bits	src/game/draw_adventure_tile.cpp	-	keep	The bits of a pixel in the mask of a transition
 constant	k_first_data_size	src/game/draw_adventure_tile.cpp	-	keep	m_data of a composed texture begins with this size and grows
 constant	-::k_file_name	src/game/dump_entire_map_image.cpp	-	keep	the file entire_map.bmp
@@ -5344,7 +5344,7 @@ constant	-::placed_event_details::k_map_format_version	src/game/global_event.cpp
 constant	-::player_filtered_event_details::k_map_format_version	src/game/global_event.cpp	-	keep	the assert of read_from_map compares its parameter map_format_version
 constant	-::timed_event_details::k_map_format_version	src/game/global_event.cpp	-	keep	read_from_map refuses more; the functions beside it are to_..._map_format_version in the debug map
 constant	-::triggerable_event_details::k_map_format_version	src/game/global_event.cpp	-	keep	read_from_map refuses more; the functions beside it are to_..._map_format_version in the debug map
-constant	k_border_size	src/game/help_balloon.cpp	-		
+constant	k_border_size	src/game/help_balloon.cpp	-	keep	the room between the text and the edge on every side
 constant	k_accusative_her	src/game/hero.cpp	key: her.accusative.hero		
 constant	k_archery_defense_reduction	src/game/hero.cpp	-		
 constant	k_archery_offense	src/game/hero.cpp	-		
@@ -5472,7 +5472,7 @@ constant	k_text_title	src/game/hire_hero_dialog.cpp	-
 constant	k_hue_blue	src/game/hue_pixel.cpp	-	keep	The hue of pure blue: set_color counts from it where blue is the greatest part
 constant	k_hue_green	src/game/hue_pixel.cpp	-	keep	The hue of pure green: set_color counts from it where green is the greatest part
 constant	k_hue_range	src/game/hue_pixel.cpp	-	keep	The whole circle of hues
-constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-		
+constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-	keep	the milliseconds that run() returns if no processor is active
 constant	-::k_version	src/game/image_sequence.cpp	as in battlefield_passablity_map	keep	write puts it first; other units of the debug map have the name for this
 constant	-::k_version_with_sequence_type	src/game/image_sequence.cpp	-	keep	read makes up the type of the sequence below it
 constant	k_no_help	src/game/interface_help.cpp	-		
@@ -5609,7 +5609,7 @@ constant	k_text_sanctuary_in_timeout	src/game/mass_spell.cpp	key: sanctuary_in_t
 constant	-::k_model_names	src/game/material_pile.cpp	-		
 constant	-::k_random_registration	src/game/material_pile.cpp	as in adv_altar		
 constant	-::k_registration	src/game/material_pile.cpp	as in adv_altar		
-constant	k_default_block_size	src/game/memory_buffer.cpp	-		
+constant	k_default_block_size	src/game/memory_buffer.cpp	-	keep	the size of a block if the constructor gets none
 constant	-::k_gold_income	src/game/mine.cpp	-		
 constant	-::k_material_income	src/game/mine.cpp	-		
 constant	-::k_model_names	src/game/mine.cpp	-		
@@ -5781,14 +5781,14 @@ constant	k_text_booty_singular	src/game/report_combat_results.cpp	key: post_comb
 constant	k_text_booty_title	src/game/report_combat_results.cpp	key: post_combat_booty_title	keep	the text "post_combat_booty_title", for receive_booty and others
 constant	k_text_prisoner	src/game/report_combat_results.cpp	key: combat_results_prisoner.misc	keep	the text "combat_results_prisoner.misc", for show_prisoner_message
 constant	k_text_retreat	src/game/report_combat_results.cpp	key: resurrect_heroes_post_retreat.misc	keep	the text "resurrect_heroes_post_retreat.misc", for post_process_combat_results
-constant	k_header_size	src/game/resource_file_dir.cpp	-		
-constant	k_last_version_without_compression_kind	src/game/resource_file_dir.cpp	-		
-constant	k_oldest_version	src/game/resource_file_dir.cpp	-		
-constant	k_signature	src/game/resource_file_dir.cpp	-		
-constant	k_signature_size	src/game/resource_file_dir.cpp	-		
-constant	k_unlimited	src/game/resource_file_dir.cpp	-		
-constant	k_version_with_aliases	src/game/resource_file_dir.cpp	-		
-constant	k_version_with_uncompressed_sizes	src/game/resource_file_dir.cpp	-		
+constant	k_header_size	src/game/resource_file_dir.cpp	-	keep	the first byte behind the signature, the version and the offset of the directory, where the first resource can stand
+constant	k_last_version_without_compression_kind	src/game/resource_file_dir.cpp	-	keep	a file with a higher version has the kind of the compression of each entry
+constant	k_oldest_version	src/game/resource_file_dir.cpp	-	keep	read() refuses a lower one
+constant	k_signature	src/game/resource_file_dir.cpp	-	keep	the first three bytes of an archive, "H4R"
+constant	k_signature_size	src/game/resource_file_dir.cpp	-	keep	the length that memcmp compares
+constant	k_unlimited	src/game/resource_file_dir.cpp	-	keep	the length of the empty block behind the last resource
+constant	k_version_with_aliases	src/game/resource_file_dir.cpp	-	keep	a file from this version on has an alias for each entry
+constant	k_version_with_uncompressed_sizes	src/game/resource_file_dir.cpp	-	keep	a file from this version on has the uncompressed size of each entry
 constant	-::k_daily_growth	src/game/respawn_point.cpp	-		
 constant	-::k_free_distance	src/game/respawn_point.cpp	-		
 constant	-::k_growth_rate	src/game/respawn_point.cpp	-		
@@ -5860,17 +5860,17 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-	keep	quest_score is qu
 constant	k_points_per_town	src/game/score_computer.cpp	-	keep	town_score is town_count by it
 constant	k_time_bonus	src/game/score_computer.cpp	-	keep	added to time_score in the first periods
 constant	k_weeks_per_period	src/game/score_computer.cpp	-	keep	the weeks of the game are divided by it
-constant	k_animation_step	src/game/scroll_menu.cpp	-		
-constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	key: scroll_menu		
-constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-		
-constant	k_step	src/game/scroll_window.cpp	-		
-constant	-::k_first_delay	src/game/scrollbar.cpp	-		
-constant	-::k_repeat_delay	src/game/scrollbar.cpp	-		
+constant	k_animation_step	src/game/scroll_menu.cpp	-	keep	the height that animate() adds each time
+constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	key: scroll_menu	keep	the picture "scroll_menu"
+constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-	keep	the picture "adventure.day_scroll"
+constant	k_step	src/game/scroll_window.cpp	-	keep	the width that on_idle() adds or takes away
+constant	-::k_first_delay	src/game/scrollbar.cpp	-	keep	the delay until a button that is held repeats its step
+constant	-::k_repeat_delay	src/game/scrollbar.cpp	-	keep	the delay between the steps after that
 constant	k_price	src/game/seminary_window.cpp	-		
 constant	k_text_intro	src/game/seminary_window.cpp	key: intro_university.dialog		
 constant	k_text_learned_skill	src/game/seminary_window.cpp	key: learned_skill_university.dialog		
 constant	k_text_name	src/game/seminary_window.cpp	-		
-constant	k_buffer_size	src/game/shared_file.cpp	-		
+constant	k_buffer_size	src/game/shared_file.cpp	-	keep	the size of m_buffer of t_shared_file_buffer
 constant	-::k_ai_value	src/game/shroud_removers.cpp	-		
 constant	-::k_cartographer_land_range	src/game/shroud_removers.cpp	-		
 constant	-::k_cartographer_registration	src/game/shroud_removers.cpp	-		
@@ -5884,13 +5884,13 @@ constant	-::k_tower_range	src/game/shroud_removers.cpp	-
 constant	-::k_tower_registration	src/game/shroud_removers.cpp	-		
 constant	k_castle_bonus	src/game/simulated_combat.cpp	-	keep	initialize multiplies the factors of the defender by it, by the level of the castle
 constant	k_value_of_defeat	src/game/simulated_combat.cpp	-	keep	query_combat_value returns it if the attacker does not win
-constant	k_ring_names	src/game/skeleton_transformer_window.cpp	-		
-constant	k_ring_places	src/game/skeleton_transformer_window.cpp	-		
-constant	k_text_introduction	src/game/skeleton_transformer_window.cpp	-		
-constant	k_text_max_button	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_max_button.misc		
-constant	k_text_skeleton_transformer_title	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_title.misc		
-constant	k_text_transform_button	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_transform_button.misc		
-constant	k_text_transform_denied	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_transform_denied.misc		
+constant	k_ring_names	src/game/skeleton_transformer_window.cpp	-	keep	the layers of g_creature_rings by row and column
+constant	k_ring_places	src/game/skeleton_transformer_window.cpp	-	keep	a row and a column of k_ring_names for each creature of a layout
+constant	k_text_introduction	src/game/skeleton_transformer_window.cpp	-	unresolved	the text "skeleton_transformer_text.misc". Its place in .bss of 1.0 to January 2003 asks for other names: only two of these five can be right. Rows in config/reviews/bss-names.tsv
+constant	k_text_max_button	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_max_button.misc	unresolved	the text "skeleton_transformer_max_button.misc"; the places in .bss, see k_text_introduction
+constant	k_text_skeleton_transformer_title	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_title.misc	unresolved	the text "skeleton_transformer_title.misc"; the places in .bss, see k_text_introduction
+constant	k_text_transform_button	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_transform_button.misc	unresolved	the text "skeleton_transformer_transform_button.misc"; the places in .bss, see k_text_introduction
+constant	k_text_transform_denied	src/game/skeleton_transformer_window.cpp	key: skeleton_transformer_transform_denied.misc	unresolved	the text "skeleton_transformer_transform_denied.misc"; the places in .bss, see k_text_introduction
 constant	k_skill_choice_bitmaps	src/game/skill_choice_dialog.cpp	-		
 constant	k_text_choose_skill	src/game/skill_choice_dialog.cpp	key: skill_choice_choose_skill.misc		
 constant	k_text_new_class	src/game/skill_choice_dialog.cpp	key: skill_choice_new_class.misc		
@@ -5912,9 +5912,9 @@ constant	k_intersect_limit	src/game/sorted_clip_list.cpp	-	keep	Times the whole 
 constant	k_max_level_count	src/game/sorted_clip_list.cpp	-	keep	preallocate_quadtree_nodes makes the tree no deeper
 constant	k_min_tree_size	src/game/sorted_clip_list.cpp	-	keep	With fewer rectangles the whole list is searched
 constant	k_remove_limit	src/game/sorted_clip_list.cpp	-	keep	Times the whole area, the limit of remove
-constant	-::k_fade_delay	src/game/sound.cpp	-		
-constant	-::k_log_2	src/game/sound.cpp	-		
-constant	-::k_maximum_size_in_memory	src/game/sound_cache.cpp	-		
+constant	-::k_fade_delay	src/game/sound.cpp	-	keep	the time after which update() may change the volume by one more step
+constant	-::k_log_2	src/game/sound.cpp	-	keep	the logarithm of 2 to the base e, for hundredths of a decibel from a percentage
+constant	-::k_maximum_size_in_memory	src/game/sound_cache.cpp	-	keep	t_wave::read keeps a smaller sound in the memory
 constant	k_spell_map_version	src/game/spell_ai_importance_map.cpp	-		
 constant	k_level_count	src/game/spell_artifact_cost.cpp	-		
 constant	k_parchment_name	src/game/spell_artifact_cost.cpp	key: parchment		
@@ -6049,7 +6049,7 @@ constant	k_water_2_description_str	src/game/terrain.cpp	key: water_2.description
 constant	k_water_2_name_str	src/game/terrain.cpp	key: water_2	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_water_river_description_str	src/game/terrain.cpp	key: water_river.description	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_water_river_name_str	src/game/terrain.cpp	key: water_river	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_minimum_delay	src/game/text_window.cpp	-		
+constant	k_minimum_delay	src/game/text_window.cpp	-	keep	the least time between two calls of on_idle() of a text that scrolls by itself
 constant	k_text_armies	src/game/thieves_guild_window.cpp	key: thieves_guild_armies.misc		
 constant	k_text_income	src/game/thieves_guild_window.cpp	key: thieves_guild_income.misc		
 constant	k_text_introduction	src/game/thieves_guild_window.cpp	-		
@@ -6238,7 +6238,7 @@ variable	s_saved_players	src/game/adventure_frame.cpp	-	keep	toggle_players_as_a
 variable	g_move_down_button	src/game/army_dialog_base.cpp	-		
 variable	g_move_tombstone_down_button	src/game/army_dialog_base.cpp	-		
 variable	g_move_tombstone_up_button	src/game/army_dialog_base.cpp	-		
-variable	-::g_maximum_size	src/game/cache_base.cpp	-		
+variable	-::g_maximum_size	src/game/cache_base.cpp	-	keep	check_memory() of the debug map gives memory back while the free list holds more; the proven g_free_list_cache_size stands beside it
 variable	g_chat_key	src/game/chat_window.cpp	-		
 variable	g_bridge_colors	src/game/combat_grid_colors.cpp	-	keep	the row "bridge" of the table
 variable	g_colors_read	src/game/combat_grid_colors.cpp	-	keep	read_combat_grid_colors sets it, get_combat_grid_colors reads the table without it
@@ -6251,8 +6251,8 @@ variable	g_creature_registration	src/game/combat_reader.cpp	-	keep	it registers 
 variable	g_label_registration	src/game/combat_reader.cpp	-	keep	it registers t_combat_label for k_combat_object_label
 variable	g_quicksand_registration	src/game/combat_reader.cpp	-	keep	it registers t_quicksand for k_combat_object_quicksand
 variable	g_stationary_registration	src/game/combat_reader.cpp	-	keep	it registers t_stationary_combat_object for k_combat_object_stationary
-variable	gz_magic	src/game/compressed_filter.cpp	-		
-variable	g_default_key_name	src/game/configuration.cpp	-		
+variable	gz_magic	src/game/compressed_filter.cpp	-	keep	the same two numbers, as int, have this name in gzio.c of zlib
+variable	g_default_key_name	src/game/configuration.cpp	-	keep	set_default_configuration_key_name of the debug map sets it
 variable	g_version	src/game/cross_campaign_carryover.cpp	-		
 variable	dialog_box_cache	src/game/dialog_box.cpp	-		
 variable	g_frame_names_ready	src/game/dialog_network_setup_player_panel.cpp	-		
@@ -6260,7 +6260,7 @@ variable	g_difficulty_icons	src/game/dialog_score.cpp	as in dialog_high_score
 variable	-::g_texts_are_loaded	src/game/dialog_view_world.cpp	-	keep	get_text fills the texts only while it is false
 variable	s_fire_ring_cache	src/game/fire_ring.cpp	-	keep	the models "spells.fire ring", one for each scale
 variable	-::s_cloud_cache	src/game/fireball.cpp	-	keep	the models "spells.cloud of confusion", which Cloud of Despair shows too
-variable	g_buffer	src/game/format_string.cpp	-		
+variable	g_buffer	src/game/format_string.cpp	-	keep	the 1,024 bytes into which _vsnprintf writes
 variable	g_application	src/game/game_application.cpp	-		
 variable	g_cursor	src/game/game_application.cpp	-		
 variable	g_cursor_is_visible	src/game/game_application.cpp	-		
@@ -6280,11 +6280,11 @@ variable	-::s_window	src/game/heroes4.cpp	-
 variable	s_game	src/game/heroes4.cpp	-		
 variable	-::g_ring_names	src/game/kingdom_overview_window.cpp	-		
 variable	-::g_water_color	src/game/map_renderer.cpp	-	keep	Beside the proven g_impassable_color and g_trigger_color; its place in .bss fits the name
-variable	g_default_pool_closer	src/game/memory_manager.cpp	-		
-variable	g_default_pool_initializer	src/game/memory_manager.cpp	-		
-variable	g_unused_buffer	src/game/memory_manager.cpp	-		
-variable	g_unused_function	src/game/memory_manager.cpp	-		
-variable	g_is_initialized	src/game/mp3_stream.cpp	-		
+variable	g_default_pool_closer	src/game/memory_manager.cpp	-	unresolved	the object of t_default_pool_closer, whose purpose is chosen
+variable	g_default_pool_initializer	src/game/memory_manager.cpp	-	keep	exists only so that initialize_default_pool runs before main
+variable	g_unused_buffer	src/game/memory_manager.cpp	-	unresolved	4,104 bytes that nothing names; the name says only that. Settled by: a program that uses them
+variable	g_unused_function	src/game/memory_manager.cpp	-	unresolved	a pointer to a function that returns 0, which nothing calls. Settled by: a program that calls it
+variable	g_is_initialized	src/game/mp3_stream.cpp	-	unresolved	one byte in front of the two proven flags that nothing reads or writes. Settled by: a program that does
 variable	g_music_list	src/game/music.cpp	-		
 variable	g_music_volume	src/game/music.cpp	-		
 variable	g_network_manager	src/game/network.cpp	-		
@@ -6309,12 +6309,12 @@ variable	g_show_combat_movement_shading	src/game/options.cpp	-
 variable	g_show_enemy_moves	src/game/options.cpp	-		
 variable	g_show_move_path	src/game/options.cpp	-		
 variable	g_show_other_combat_text	src/game/options.cpp	-		
-variable	g_markers	src/game/profile.cpp	-		
-variable	g_profiling_is_enabled	src/game/profile.cpp	-		
+variable	g_markers	src/game/profile.cpp	-	keep	the markers that were reached; dump_profile_markers of the debug map lists them
+variable	g_profiling_is_enabled	src/game/profile.cpp	-	keep	profiling_is_enabled of the debug map gives it back
 variable	g_bitmaps	src/game/progress_bar.cpp	-	keep	The images "icons.progress_bar"
-variable	g_start_time	src/game/random.cpp	-		
-variable	-::g_directory	src/game/resource_dir.cpp	-		
-variable	-::g_read_mode	src/game/resource_dir.cpp	-		
+variable	g_random_seed	src/game/random.cpp	-	keep	time() writes the seed of `random` into it, too. By its place in .bss of the campaign editor 1.1, behind `random`, which the former g_start_time could not have
+variable	-::g_directory	src/game/resource_dir.cpp	-	keep	the t_resource_directory of the whole program
+variable	-::g_read_mode	src/game/resource_dir.cpp	-	keep	the mode "rb" for find_resource_file_handle
 variable	g_cost_table	src/game/spell_artifact_cost.cpp	-		
 variable	g_is_initialized	src/game/spell_artifact_cost.cpp	-		
 variable	g_parchment_costs	src/game/spell_artifact_cost.cpp	-		
@@ -6399,15 +6399,15 @@ member	t_abstract_combat_object::m_shadow_screen_point	include/game/abstract_com
 member	t_abstract_combat_object::m_shadow_view_rect	include/game/abstract_combat_object.h	get_shadow_view_rect	keep	get_shadow_view_rect gives it back
 member	t_abstract_combat_object::m_view_rect	include/game/abstract_combat_object.h	get_view_rect	keep	get_view_rect gives it back
 member	t_combat_object_base::m_position	include/game/abstract_combat_object.h	get_position	keep	get_position gives it back
-member	t_abstract_file::m_name	include/game/abstract_file.h	-		
-member	t_abstract_file::m_state	include/game/abstract_file.h	-		
-member	t_abstract_resource_cache_base::m_data_size	include/game/abstract_resource_cache.h	-		
-member	t_abstract_resource_cache_base::m_file	include/game/abstract_resource_cache.h	-		
-member	t_abstract_resource_cache_base::m_is_valid	include/game/abstract_resource_cache.h	-		
-member	t_abstract_resource_cache_base::m_name	include/game/abstract_resource_cache.h	get_name		
-member	t_abstract_resource_cache_base::m_offset	include/game/abstract_resource_cache.h	-		
-member	t_abstract_resource_cache_data::m_data	include/game/abstract_resource_cache.h	-		
-member	t_resource_cache::m_resource_data	include/game/abstract_resource_cache.h	-		
+member	t_abstract_file::m_state	include/game/abstract_file.h	-	keep	holds a t_file_state; is_open() of the debug map reads it
+member	t_abstract_file::m_unknown_c	include/game/abstract_file.h	-	unresolved	a string that only the constructor and the destructor touch. Settled by: a program that uses it
+member	t_abstract_resource_cache_base::m_data_size	include/game/abstract_resource_cache.h	-	keep	get_size() gives it back: the uncompressed size of the resource
+member	t_abstract_resource_cache_base::m_file	include/game/abstract_resource_cache.h	-	keep	the m_file of the t_resource_entry that find_resource() of the debug map found
+member	t_abstract_resource_cache_base::m_is_valid	include/game/abstract_resource_cache.h	-	keep	false after a resource that is missing or cannot be read; create() of the debug map tries no second time
+member	t_abstract_resource_cache_base::m_name	include/game/abstract_resource_cache.h	get_name	keep	the word of get_name of the debug map
+member	t_abstract_resource_cache_base::m_offset	include/game/abstract_resource_cache.h	-	keep	the m_offset of the t_resource_entry
+member	t_abstract_resource_cache_data::m_data	include/game/abstract_resource_cache.h	-	keep	what do_read() of the debug map made; do_get() gives it out
+member	t_resource_cache::m_resource_data	include/game/abstract_resource_cache.h	-	keep	the parameter data of set(), with the type that has get_name()
 member	t_sound::m_sound	include/game/abstract_sound.h	-	keep	The sound in one of the formats of the game; t_sound::play gives it to the player
 member	t_sound_header::m_bits_per_sample	include/game/abstract_sound.h	get_bits_per_sample	keep	get_bits_per_sample returns it
 member	t_sound_header::m_channels	include/game/abstract_sound.h	get_channels	keep	get_channels returns it
@@ -7551,43 +7551,43 @@ member	t_building_traits::creature	include/game/building_traits.h	-
 member	t_building_traits::help_text	include/game/building_traits.h	-		
 member	t_building_traits::layer_name	include/game/building_traits.h	-		
 member	t_building_traits::name	include/game/building_traits.h	-		
-member	t_button::m_bitmaps	include/game/button.h	-		
-member	t_button::m_click_handler	include/game/button.h	get_click_handler		
-member	t_button::m_current_image	include/game/button.h	-		
-member	t_button::m_disabled_image	include/game/button.h	set_disabled_image		
-member	t_button::m_disabled_rect	include/game/button.h	-		
-member	t_button::m_disabled_text	include/game/button.h	-		
-member	t_button::m_double_click_handler	include/game/button.h	set_double_click_handler		
-member	t_button::m_down_click_handler	include/game/button.h	set_down_click_handler		
-member	t_button::m_highlighted_image	include/game/button.h	set_highlighted_image		
-member	t_button::m_highlighted_pressed_image	include/game/button.h	set_highlighted_pressed_image		
-member	t_button::m_highlighted_pressed_rect	include/game/button.h	-		
-member	t_button::m_highlighted_pressed_text	include/game/button.h	-		
-member	t_button::m_highlighted_rect	include/game/button.h	-		
-member	t_button::m_highlighted_text	include/game/button.h	-		
-member	t_button::m_hotkeys	include/game/button.h	-		
-member	t_button::m_is_disabled	include/game/button.h	-		
-member	t_button::m_is_highlighted	include/game/button.h	-		
-member	t_button::m_is_pressed	include/game/button.h	is_pressed		
-member	t_button::m_leaving_handler	include/game/button.h	-		
-member	t_button::m_pressed_image	include/game/button.h	set_pressed_image		
-member	t_button::m_pressed_rect	include/game/button.h	-		
-member	t_button::m_pressed_text	include/game/button.h	-		
-member	t_button::m_released_image	include/game/button.h	set_released_image		
-member	t_button::m_released_rect	include/game/button.h	-		
-member	t_button::m_released_text	include/game/button.h	-		
-member	t_button::m_right_click_handler	include/game/button.h	set_right_click_handler		
-member	t_button_bitmaps::m_disabled_bitmap	include/game/button_bitmaps.h	get_disabled_bitmap		
-member	t_button_bitmaps::m_disabled_rect	include/game/button_bitmaps.h	get_disabled_rect		
-member	t_button_bitmaps::m_down_bitmap	include/game/button_bitmaps.h	get_down_bitmap		
-member	t_button_bitmaps::m_down_rect	include/game/button_bitmaps.h	get_down_rect		
-member	t_button_bitmaps::m_highlighted_bitmap	include/game/button_bitmaps.h	get_highlighted_bitmap		
-member	t_button_bitmaps::m_highlighted_pressed_bitmap	include/game/button_bitmaps.h	get_highlighted_pressed_bitmap		
-member	t_button_bitmaps::m_highlighted_pressed_rect	include/game/button_bitmaps.h	get_highlighted_pressed_rect		
-member	t_button_bitmaps::m_highlighted_rect	include/game/button_bitmaps.h	get_highlighted_rect		
-member	t_button_bitmaps::m_up_bitmap	include/game/button_bitmaps.h	get_up_bitmap		
-member	t_button_bitmaps::m_up_rect	include/game/button_bitmaps.h	get_up_rect		
-member	t_button_group::m_buttons	include/game/button_group.h	-		
+member	t_button::m_bitmaps	include/game/button.h	-	keep	the parameter bitmaps of the constructor
+member	t_button::m_click_handler	include/game/button.h	get_click_handler	keep	the word of get_click_handler of the debug map
+member	t_button::m_current_image	include/game/button.h	-	keep	set_image() of the debug map shows this one of the five
+member	t_button::m_disabled_image	include/game/button.h	set_disabled_image	keep	the word of set_disabled_image of the debug map
+member	t_button::m_disabled_rect	include/game/button.h	-	keep	the rectangle of the text in m_disabled_image: get_disabled_rect() of the bitmaps
+member	t_button::m_disabled_text	include/game/button.h	-	keep	the text window that add_text() of the debug map puts into m_disabled_image
+member	t_button::m_double_click_handler	include/game/button.h	set_double_click_handler	keep	the word of set_double_click_handler of the debug map
+member	t_button::m_down_click_handler	include/game/button.h	set_down_click_handler	keep	the word of set_down_click_handler of the debug map
+member	t_button::m_highlighted_image	include/game/button.h	set_highlighted_image	keep	the word of set_highlighted_image of the debug map
+member	t_button::m_highlighted_pressed_image	include/game/button.h	set_highlighted_pressed_image	keep	the word of set_highlighted_pressed_image of the debug map
+member	t_button::m_highlighted_pressed_rect	include/game/button.h	-	keep	get_highlighted_pressed_rect() of the bitmaps
+member	t_button::m_highlighted_pressed_text	include/game/button.h	-	keep	the text window in m_highlighted_pressed_image
+member	t_button::m_highlighted_rect	include/game/button.h	-	keep	get_highlighted_rect() of the bitmaps
+member	t_button::m_highlighted_text	include/game/button.h	-	keep	the text window in m_highlighted_image
+member	t_button::m_hotkeys	include/game/button.h	-	keep	add_hotkey() of the debug map adds to it
+member	t_button::m_is_disabled	include/game/button.h	-	keep	enable() of the debug map sets it, is_enabled() gives the opposite. In the rename list as m_disabled: it stands in front of m_disabled_image in a row that follows the alphabet
+member	t_button::m_is_highlighted	include/game/button.h	-	keep	set_highlighted() of the debug map sets it. In the rename list as m_highlighted: it stands in front of m_highlighted_image
+member	t_button::m_is_pressed	include/game/button.h	is_pressed	keep	is_pressed() of the debug map gives it back. In the rename list as m_pressed: it stands in front of m_pressed_image
+member	t_button::m_leaving_handler	include/game/button.h	-	keep	mouse_leaving() of the debug map calls it; nothing sets it
+member	t_button::m_pressed_image	include/game/button.h	set_pressed_image	keep	the word of set_pressed_image of the debug map
+member	t_button::m_pressed_rect	include/game/button.h	-	keep	get_down_rect() of the bitmaps
+member	t_button::m_pressed_text	include/game/button.h	-	keep	the text window in m_pressed_image
+member	t_button::m_released_image	include/game/button.h	set_released_image	keep	the word of set_released_image of the debug map
+member	t_button::m_released_rect	include/game/button.h	-	keep	get_up_rect() of the bitmaps
+member	t_button::m_released_text	include/game/button.h	-	keep	the text window in m_released_image
+member	t_button::m_right_click_handler	include/game/button.h	set_right_click_handler	keep	the word of set_right_click_handler of the debug map
+member	t_button_bitmaps::m_disabled_bitmap	include/game/button_bitmaps.h	get_disabled_bitmap	keep	the word of get_disabled_bitmap of the debug map
+member	t_button_bitmaps::m_disabled_rect	include/game/button_bitmaps.h	get_disabled_rect	keep	the word of get_disabled_rect of the debug map
+member	t_button_bitmaps::m_down_bitmap	include/game/button_bitmaps.h	get_down_bitmap	keep	the word of get_down_bitmap of the debug map
+member	t_button_bitmaps::m_down_rect	include/game/button_bitmaps.h	get_down_rect	keep	the word of get_down_rect of the debug map
+member	t_button_bitmaps::m_highlighted_bitmap	include/game/button_bitmaps.h	get_highlighted_bitmap	keep	the word of get_highlighted_bitmap of the debug map
+member	t_button_bitmaps::m_highlighted_pressed_bitmap	include/game/button_bitmaps.h	get_highlighted_pressed_bitmap	keep	the word of get_highlighted_pressed_bitmap of the debug map
+member	t_button_bitmaps::m_highlighted_pressed_rect	include/game/button_bitmaps.h	get_highlighted_pressed_rect	keep	the word of get_highlighted_pressed_rect of the debug map
+member	t_button_bitmaps::m_highlighted_rect	include/game/button_bitmaps.h	get_highlighted_rect	keep	the word of get_highlighted_rect of the debug map
+member	t_button_bitmaps::m_up_bitmap	include/game/button_bitmaps.h	get_up_bitmap	keep	the word of get_up_bitmap of the debug map
+member	t_button_bitmaps::m_up_rect	include/game/button_bitmaps.h	get_up_rect	keep	the word of get_up_rect of the debug map
+member	t_button_group::m_buttons	include/game/button_group.h	-	keep	add() of the debug map adds to it
 member	t_buy_building_detail::m_bitmaps	include/game/buy_building_detail.h	-		
 member	t_buy_building_detail::m_building_icons	include/game/buy_building_detail.h	-		
 member	t_buy_building_detail::m_material_icons	include/game/buy_building_detail.h	-		
@@ -7595,17 +7595,17 @@ member	t_buy_building_window::m_bitmaps	include/game/buy_building_window.h	-
 member	t_buy_building_window::m_building_icons	include/game/buy_building_window.h	-		
 member	t_buy_building_window::m_materials	include/game/buy_building_window.h	-		
 member	t_buy_building_window::m_town	include/game/buy_building_window.h	-		
-member	t_cache_base::m_is_destroyed	include/game/cache_base.h	-		
-member	t_cache_base::m_position	include/game/cache_base.h	-		
-member	t_cache_base::m_reference_count	include/game/cache_base.h	-		
-member	t_cache_base::m_size	include/game/cache_base.h	-		
+member	t_cache_base::m_is_destroyed	include/game/cache_base.h	-	keep	the destructor sets it, so that a last remove_reference() does not put the object into the free list
+member	t_cache_base::m_position	include/game/cache_base.h	-	keep	the place in the free list, which add_to_free_list() of the debug map sets
+member	t_cache_base::m_reference_count	include/game/cache_base.h	-	keep	add_reference() of the debug map counts it up
+member	t_cache_base::m_size	include/game/cache_base.h	-	keep	the result of get_size() at the time when the object went into the free list
 member	t_cached_grail_data_source::m_is_cached	include/game/cached_grail_data_source.h	-		
 member	t_cached_grail_data_source::m_source	include/game/cached_grail_data_source.h	-		
 member	t_cached_grail_data_source::m_values	include/game/cached_grail_data_source.h	-		
-member	t_abstract_cache::m_cache	include/game/cached_ptr.h	-		
-member	t_abstract_cache_base::m_lock	include/game/cached_ptr.h	-		
-member	t_cached_ptr::m_data	include/game/cached_ptr.h	-		
-member	t_cached_ptr_base::m_cache	include/game/cached_ptr.h	get_cache		
+member	t_abstract_cache::m_cache	include/game/cached_ptr.h	-	native	the assert "m_cache != 0" of get() in the debug map, with the path of this header
+member	t_abstract_cache_base::m_lock	include/game/cached_ptr.h	-	keep	the t_data_lock that add_reference() and get() hold
+member	t_cached_ptr::m_data	include/game/cached_ptr.h	-	keep	get() of the debug map gives it back; the parameter data of the constructor
+member	t_cached_ptr_base::m_cache	include/game/cached_ptr.h	get_cache	keep	the word of get_cache of the debug map
 member	t_campaign_file::m_data_buffer	include/game/campaign_file.h	get_data_buffer		
 member	t_multi_scenario_campaign_file_header::m_can_carry_out	include/game/campaign_file_header.h	-		
 member	t_multi_scenario_campaign_file_header::m_carry_in_campaigns	include/game/campaign_file_header.h	-		
@@ -7728,7 +7728,7 @@ member	t_circle_calculator::m_points	include/game/circle_calculator.h	-	keep	get
 member	t_circle_calculator::m_stop_point	include/game/circle_calculator.h	-	keep	the constructor writes its argument stop_point; get_next_point ends there
 member	t_circle_calculator::t_offset::bigger	include/game/circle_calculator.h	-	native	the asserts of both constructors quote it: length and checksum of their texts in the debug map fit only with it
 member	t_circle_calculator::t_offset::smaller	include/game/circle_calculator.h	-	native	the asserts of both constructors quote it: length and checksum of their texts in the debug map fit only with it
-member	t_clickable_text::m_click_handler	include/game/clickable_text.h	-		
+member	t_clickable_text::m_click_handler	include/game/clickable_text.h	-	keep	left_button_down() calls it; the parameter of set_click_handler()
 member	t_clip_list::m_extent	include/game/clip_list.h	get_extent	keep	get_extent returns it
 member	t_clip_list::m_free_rect_list	include/game/clip_list.h	-	keep	What get_global_free_rect_list, a proven name, returns
 member	t_clip_list::m_rects	include/game/clip_list.h	-	keep	The rectangles; begin and end are those of this list
@@ -8111,32 +8111,32 @@ member	t_compound_object_model::m_segments	include/game/compound_object_model.h	
 member	t_compound_object_model::m_type	include/game/compound_object_model.h	get_type	keep	get_type gives it back
 member	t_object_segment::m_footprint_size	include/game/compound_object_model.h	get_footprint_size	keep	get_footprint_size gives it back
 member	t_object_segment::m_segment_offset	include/game/compound_object_model.h	get_segment_offset	keep	get_segment_offset gives it back
-member	t_compressed_buffer_base::m_stream	include/game/compressed_buffer.h	-		
-member	t_deflate_filter::m_buffer	include/game/compressed_filter.h	-		
-member	t_deflate_filter::m_compression	include/game/compressed_filter.h	-		
-member	t_deflate_filter::m_crc	include/game/compressed_filter.h	-		
-member	t_deflate_filter::m_is_open	include/game/compressed_filter.h	-		
-member	t_deflate_filter::m_stream	include/game/compressed_filter.h	-		
-member	t_deflate_filter::m_zlib	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_at_end	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_buffer	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_compression	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_crc	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_is_compressed	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_is_inflating	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_is_open	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_stream	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_unknown_78	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_unknown_7c	include/game/compressed_filter.h	-		
-member	t_inflate_filter::m_zlib	include/game/compressed_filter.h	-		
+member	t_compressed_buffer_base::m_stream	include/game/compressed_buffer.h	-	keep	the parameter stream of the constructor, which it keeps alive
+member	t_deflate_filter::m_buffer	include/game/compressed_filter.h	-	keep	two halves: input for zlib and its output
+member	t_deflate_filter::m_compression	include/game/compressed_filter.h	-	keep	the parameter compression of the constructor
+member	t_deflate_filter::m_crc	include/game/compressed_filter.h	-	keep	the result of crc32 of zlib, which the end of the file gets
+member	t_deflate_filter::m_is_open	include/game/compressed_filter.h	-	keep	close() does nothing without it
+member	t_deflate_filter::m_stream	include/game/compressed_filter.h	-	keep	the parameter stream of the constructor
+member	t_deflate_filter::m_zlib	include/game/compressed_filter.h	-	keep	the z_stream of zlib
+member	t_inflate_filter::m_at_end	include/game/compressed_filter.h	-	keep	set when the other stream gave less than was asked for
+member	t_inflate_filter::m_buffer	include/game/compressed_filter.h	-	keep	two halves: input for zlib and its output
+member	t_inflate_filter::m_compression	include/game/compressed_filter.h	-	keep	the parameter compression of the constructor
+member	t_inflate_filter::m_crc	include/game/compressed_filter.h	-	keep	the result of crc32 of zlib; nothing compares it with that of the file
+member	t_inflate_filter::m_is_compressed	include/game/compressed_filter.h	-	keep	false for a stream without the two bytes of a .gz file, which is read as it is
+member	t_inflate_filter::m_is_inflating	include/game/compressed_filter.h	-	keep	from inflateInit2 to inflateEnd of zlib
+member	t_inflate_filter::m_is_open	include/game/compressed_filter.h	-	keep	close() does nothing without it
+member	t_inflate_filter::m_stream	include/game/compressed_filter.h	-	keep	the parameter stream of the constructor
+member	t_inflate_filter::m_unknown_78	include/game/compressed_filter.h	-	unresolved	four bytes that nothing reads or writes. Settled by: a program that does
+member	t_inflate_filter::m_unknown_7c	include/game/compressed_filter.h	-	unresolved	four bytes that nothing reads or writes. Settled by: a program that does
+member	t_inflate_filter::m_zlib	include/game/compressed_filter.h	-	keep	the z_stream of zlib
 member	t_continuous_event::m_name	include/game/continuous_event.h	-	keep	read_from_map reads it behind the event, like m_name of t_triggerable_event and t_global_event; nobody asks for it
-member	copy_on_write_ptr_details::t_body::count	include/game/copy_on_write_ptr.h	-		
-member	copy_on_write_ptr_details::t_body::value	include/game/copy_on_write_ptr.h	-		
-member	copy_on_write_ptr_details::t_default_body_ref::m_body	include/game/copy_on_write_ptr.h	-		
-member	t_copy_on_write_ptr::m_body	include/game/copy_on_write_ptr.h	-		
+member	copy_on_write_ptr_details::t_body::count	include/game/copy_on_write_ptr.h	-	keep	how many pointers share the value: 1 at the start, the destructors count down
+member	copy_on_write_ptr_details::t_body::value	include/game/copy_on_write_ptr.h	-	keep	what get() gives out
+member	copy_on_write_ptr_details::t_default_body_ref::m_body	include/game/copy_on_write_ptr.h	-	keep	the body that get_default_body() makes and gives out
+member	t_copy_on_write_ptr::m_body	include/game/copy_on_write_ptr.h	-	keep	a pointer to the t_body of the debug map
 member	t_counted_animation::m_has_ended	include/game/counted_animation.h	-	keep	animation_ended, a proven name, sets it, and does nothing the second time
-member	t_counted_object::m_reference_count	include/game/counted_object.h	-		
-member	t_counted_ptr_base::m_object	include/game/counted_ptr.h	-		
+member	t_counted_object::m_reference_count	include/game/counted_object.h	-	keep	add_reference() and remove_reference() of the debug map count it
+member	t_counted_ptr_base::m_object	include/game/counted_ptr.h	-	keep	the t_counted_object of the constructor
 member	t_creature::m_fraction	include/game/creature.h	-		
 member	t_creature::m_number	include/game/creature.h	get_number		
 member	t_creature::m_type	include/game/creature.h	-		
@@ -8282,9 +8282,9 @@ member	t_creature_traits::spell_points	include/game/creature_traits.h	-
 member	t_creature_traits::spell_power	include/game/creature_traits.h	-		
 member	t_cross_campaign_carryover::m_data_buffer	include/game/cross_campaign_carryover.h	-		
 member	t_cross_campaign_carryover::m_has_data	include/game/cross_campaign_carryover.h	-		
-member	t_data_lock::m_data	include/game/data_lock.h	-		
-member	t_data_locker::m_lock	include/game/data_lock.h	-		
-member	t_day_scroll_window::m_day	include/game/day_scroll_window.h	-		
+member	t_data_lock::m_data	include/game/data_lock.h	-	keep	a t_owned_ptr to the t_data of the debug map
+member	t_data_locker::m_lock	include/game/data_lock.h	-	keep	the t_data_lock of the constructor
+member	t_day_scroll_window::m_day	include/game/day_scroll_window.h	-	keep	the parameter day of init() and new_day()
 member	t_default_hero::biography	include/game/default_heroes.h	-		
 member	t_default_hero::biography_id	include/game/default_heroes.h	-		
 member	t_default_hero::hero_class	include/game/default_heroes.h	-		
@@ -8296,10 +8296,10 @@ member	t_default_hero_list::m_allowed_portraits	include/game/default_heroes.h	-
 member	t_default_hero_list::m_biography_count	include/game/default_heroes.h	-		
 member	t_default_hero_list::m_portrait_count	include/game/default_heroes.h	-		
 member	t_delay_effect::m_effect	include/game/delay_effect.h	-	keep	set in the constructor, read in operator()
-member	t_auto_dc::m_dc	include/game/device_context.h	-		
-member	t_client_dc::m_window	include/game/device_context.h	-		
-member	t_gdi_selector::m_dc	include/game/device_context.h	-		
-member	t_gdi_selector::m_old_object	include/game/device_context.h	-		
+member	t_auto_dc::m_dc	include/game/device_context.h	-	keep	get() of the debug map gives it back
+member	t_client_dc::m_window	include/game/device_context.h	-	keep	the HWND that ReleaseDC takes
+member	t_gdi_selector::m_dc	include/game/device_context.h	-	keep	the HDC of the constructor
+member	t_gdi_selector::m_old_object	include/game/device_context.h	-	keep	what SelectObject gave back; the destructor selects it again
 member	t_dialog_adv_spell_target::m_bitmaps	include/game/dialog_adv_spell_target.h	-		
 member	t_dialog_adv_spell_target::m_buttons	include/game/dialog_adv_spell_target.h	-		
 member	t_dialog_adv_spell_target::m_hero	include/game/dialog_adv_spell_target.h	-		
@@ -8812,13 +8812,13 @@ member	t_composite_tile_texture::m_data	include/game/draw_adventure_tile.h	-	kee
 member	t_composite_transition_mask::m_columns	include/game/draw_adventure_tile.h	-	keep	One number for each column; get_column_mask returns it
 member	draw_terrain_details::t_draw_tile_func::m_dest	include/game/draw_terrain.h	-	keep	The bitmap that draw_tile draws to
 member	draw_terrain_details::t_draw_tile_func::m_grid	include/game/draw_terrain.h	-	keep	The last parameter of draw_tile: whether draw_grid is called
-member	t_enum_map::m_default	include/game/enum_map.h	-		
-member	t_enum_map_base::m_names	include/game/enum_map.h	-		
-member	t_enum_map_base::m_values	include/game/enum_map.h	-		
-member	t_external_resource::m_filename	include/game/external_resource.h	get_filename		
-member	t_external_string::m_is_found	include/game/external_string.h	-		
-member	t_external_string::m_is_loaded	include/game/external_string.h	-		
-member	t_external_string::m_text	include/game/external_string.h	-		
+member	t_enum_map::m_default	include/game/enum_map.h	-	keep	the parameter default_value of the constructor; operator[] gives it for an unknown name
+member	t_enum_map_base::m_names	include/game/enum_map.h	-	keep	the name of each value, by its number
+member	t_enum_map_base::m_values	include/game/enum_map.h	-	keep	the t_value_map from a name to its number
+member	t_external_resource::m_filename	include/game/external_resource.h	get_filename	keep	the word of get_filename of the debug map
+member	t_external_string::m_is_found	include/game/external_string.h	-	keep	load_string() sets it when a table has the text; load_all() of the debug build counts those without
+member	t_external_string::m_is_loaded	include/game/external_string.h	-	keep	load_string() sets it, and get() asks no table a second time
+member	t_external_string::m_text	include/game/external_string.h	-	keep	what get() returns: the name of the text first, then the text
 member	t_fire_ring::m_cell	include/game/fire_ring.h	-	keep	set in begin_remote_casting, read in initiate_remote_casting, execute and others
 member	t_fire_ring::m_creature	include/game/fire_ring.h	-	keep	set in begin_remote_casting, read in initiate_remote_casting, execute and others
 member	t_fire_ring::m_targets	include/game/fire_ring.h	get_targets	keep	the proven get_targets() returns it
@@ -8828,8 +8828,8 @@ member	t_ai_area_target::value	include/game/fireball.h	-	keep	the sum of ai_weig
 member	t_area_spell::m_target	include/game/fireball.h	-	keep	set in begin_remote_casting and others, read in ai_cast_spell, initiate_remote_casting and others
 member	t_area_spell::t_impact_data::mirrored	include/game/fireball.h	-	keep	launch hands it to impact, for the text of the action
 member	t_area_spell::t_impact_data::power	include/game/fireball.h	-	keep	launch hands it to impact, which gives it to cast_on
-member	t_flag_guard::m_flag	include/game/flag_guard.h	-		
-member	t_flag_guard::m_is_released	include/game/flag_guard.h	-		
+member	t_flag_guard::m_flag	include/game/flag_guard.h	-	keep	the parameter flag of the constructor
+member	t_flag_guard::m_is_released	include/game/flag_guard.h	-	keep	release() sets it, and the destructor does nothing then
 member	t_float_object::m_object	include/game/float_object.h	-	keep	the constructor writes its argument object
 member	t_flotsam::m_gold	include/game/flotsam.h	-		
 member	t_flotsam::m_wood	include/game/flotsam.h	-		
@@ -8843,42 +8843,42 @@ member	t_font_bitmap::m_data	include/game/font.h	-	keep	The pixels, which init g
 member	t_font_bitmap::m_leading_space	include/game/font.h	get_leading_space	keep	get_leading_space returns it
 member	t_font_bitmap::m_trailing_space	include/game/font.h	get_trailing_space	keep	get_trailing_space returns it
 member	t_full_terrain_type::m_type	include/game/full_terrain_type.h	get_type		
-member	t_function_handler::m_function	include/game/function_handler.h	-		
-member	t_function_handler_2::m_function	include/game/function_handler.h	-		
-member	t_function_handler_3::m_function	include/game/function_handler.h	-		
+member	t_function_handler::m_function	include/game/function_handler.h	-	keep	the function that it calls
+member	t_function_handler_2::m_function	include/game/function_handler.h	-	keep	the function that it calls
+member	t_function_handler_3::m_function	include/game/function_handler.h	-	keep	the function that it calls
 member	t_game_application::m_arguments	include/game/game_application.h	-		
 member	t_gateway_base::m_name	include/game/gateway_base.h	get_name		
 member	t_global_placed_event::m_name	include/game/global_event.h	get_name	keep	the word of get_name of the debug map
 member	t_global_player_filtered_event::m_computer_players	include/game/global_event.h	-	keep	ownership_test of the debug map asks it for a computer player
 member	t_global_player_filtered_event::m_human_players	include/game/global_event.h	-	keep	ownership_test of the debug map asks it for a human
 member	t_global_player_filtered_event::m_players	include/game/global_event.h	-	keep	ownership_test of the debug map asks it for the color
-member	t_add_1st_handler_1::m_arg_1	include/game/handler.h	-		
-member	t_add_1st_handler_1::m_handler	include/game/handler.h	-		
-member	t_add_1st_handler_2::m_arg_1	include/game/handler.h	-		
-member	t_add_1st_handler_2::m_handler	include/game/handler.h	-		
-member	t_add_2nd_handler_1::m_arg_2	include/game/handler.h	-		
-member	t_add_2nd_handler_1::m_handler	include/game/handler.h	-		
-member	t_add_2nd_handler_2::m_arg_2	include/game/handler.h	-		
-member	t_add_2nd_handler_2::m_handler	include/game/handler.h	-		
-member	t_add_3rd_handler_2::m_arg_3	include/game/handler.h	-		
-member	t_add_3rd_handler_2::m_handler	include/game/handler.h	-		
-member	t_add_handler::m_arg_1	include/game/handler.h	-		
-member	t_add_handler::m_handler	include/game/handler.h	-		
-member	t_bound_handler::m_function	include/game/handler.h	-		
-member	t_bound_handler::m_object	include/game/handler.h	-		
-member	t_bound_handler_1::m_function	include/game/handler.h	-		
-member	t_bound_handler_1::m_object	include/game/handler.h	-		
-member	t_bound_handler_2::m_function	include/game/handler.h	-		
-member	t_bound_handler_2::m_object	include/game/handler.h	-		
-member	t_bound_handler_3::m_function	include/game/handler.h	-		
-member	t_bound_handler_3::m_object	include/game/handler.h	-		
-member	t_discard_1st_handler_2::m_handler	include/game/handler.h	-		
-member	t_discard_2nd_handler_3::m_handler	include/game/handler.h	-		
-member	t_discard_handler_1::m_handler	include/game/handler.h	-		
-member	t_handler::m_handler	include/game/handler.h	-		
-member	t_handler_1::m_handler	include/game/handler.h	-		
-member	t_handler_2::m_handler	include/game/handler.h	-		
-member	t_handler_3::m_handler	include/game/handler.h	-		
+member	t_add_1st_handler_1::m_arg_1	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_1st_handler_1::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_add_1st_handler_2::m_arg_1	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_1st_handler_2::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_add_2nd_handler_1::m_arg_2	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_2nd_handler_1::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_add_2nd_handler_2::m_arg_2	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_2nd_handler_2::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_add_3rd_handler_2::m_arg_3	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_3rd_handler_2::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_add_handler::m_arg_1	include/game/handler.h	-	keep	the argument that it adds
+member	t_add_handler::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_bound_handler::m_function	include/game/handler.h	-	keep	the member function that it calls
+member	t_bound_handler::m_object	include/game/handler.h	-	keep	the object whose function it calls
+member	t_bound_handler_1::m_function	include/game/handler.h	-	keep	the member function that it calls
+member	t_bound_handler_1::m_object	include/game/handler.h	-	keep	the object whose function it calls
+member	t_bound_handler_2::m_function	include/game/handler.h	-	keep	the member function that it calls
+member	t_bound_handler_2::m_object	include/game/handler.h	-	keep	the object whose function it calls
+member	t_bound_handler_3::m_function	include/game/handler.h	-	keep	the member function that it calls
+member	t_bound_handler_3::m_object	include/game/handler.h	-	keep	the object whose function it calls
+member	t_discard_1st_handler_2::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_discard_2nd_handler_3::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_discard_handler_1::m_handler	include/game/handler.h	-	keep	the handler that it calls
+member	t_handler::m_handler	include/game/handler.h	-	keep	a t_counted_ptr to the t_handler_base of the constructor; a member and no base, as the inliner's costs show
+member	t_handler_1::m_handler	include/game/handler.h	-	keep	the same as in t_handler
+member	t_handler_2::m_handler	include/game/handler.h	-	keep	the same as in t_handler
+member	t_handler_3::m_handler	include/game/handler.h	-	keep	the same as in t_handler
 member	t_hero::m_ai_importance	include/game/hero.h	-		
 member	t_hero::m_ai_player_number	include/game/hero.h	-		
 member	t_hero::m_ai_spell_offense	include/game/hero.h	-		
@@ -8970,12 +8970,12 @@ member	t_host_game::m_session_name_window	include/game/host_game.h	-
 member	t_hue_pixel::m_brightness	include/game/hue_pixel.h	-	keep	adjust_brightness changes it
 member	t_hue_pixel::m_hue	include/game/hue_pixel.h	-	keep	adjust_hue changes it
 member	t_hue_pixel::m_saturation	include/game/hue_pixel.h	-	keep	adjust_saturation changes it
-member	t_idle_processor::m_active_processors	include/game/idle_processor.h	-		
-member	t_idle_processor::m_delay	include/game/idle_processor.h	get_delay		
-member	t_idle_processor::m_next_time	include/game/idle_processor.h	get_next_time		
-member	t_idle_processor::m_position	include/game/idle_processor.h	-		
-member	t_idle_processor::m_running_processors	include/game/idle_processor.h	-		
-member	t_idle_processor::m_suspend_count	include/game/idle_processor.h	-		
+member	t_idle_processor::m_active_processors	include/game/idle_processor.h	-	keep	the list of get_active_idle_processor_ptrs, which the debug map has
+member	t_idle_processor::m_delay	include/game/idle_processor.h	get_delay	keep	the word of get_delay of the debug map
+member	t_idle_processor::m_next_time	include/game/idle_processor.h	get_next_time	keep	the word of get_next_time of the debug map
+member	t_idle_processor::m_position	include/game/idle_processor.h	-	keep	the place in m_active_processors, which insert() and remove() of the debug map set
+member	t_idle_processor::m_running_processors	include/game/idle_processor.h	-	keep	the list of get_running_processors, which the debug map has
+member	t_idle_processor::m_suspend_count	include/game/idle_processor.h	-	keep	suspend_idle_processing() of the debug map counts up, resume_idle_processing() down
 member	t_image_sequence_base_base::m_draw_base_frame	include/game/image_sequence.h	-	keep	toggle_base_frame_draw, a proven name, sets it
 member	t_image_sequence_base_base::m_frame_extent	include/game/image_sequence.h	-	keep	get_rect returns it; compute_extents, a proven name, computes it and the one of the shadows
 member	t_image_sequence_base_base::m_frame_info_vector	include/game/image_sequence.h	get_frame_info_vector	native	The assert "frame_num >= 0 && frame_num < m_frame_info_vector.size()" of the debug map, whole by its length and checksum
@@ -8985,7 +8985,7 @@ member	t_image_sequence_base_base::m_sequence_type	include/game/image_sequence.h
 member	t_image_sequence_base_base::m_shadow_extent	include/game/image_sequence.h	-	keep	get_shadow_rect returns it; compute_extents, a proven name, computes it
 member	t_image_sequence_frame_info::frame	include/game/image_sequence.h	-	keep	get_frame_index returns it: the layer with the picture of the frame
 member	t_image_sequence_frame_info::shadow	include/game/image_sequence.h	-	keep	get_shadow_index returns it: the layer with the shadow of the frame
-member	t_int_array::m_data	include/game/int_array.h	-		
+member	t_int_array::m_data	include/game/int_array.h	-	keep	get() of the debug map gives it back
 member	t_help_block::m_items	include/game/interface_help.h	-		
 member	t_item_help::help	include/game/interface_help.h	-		
 member	t_item_help::name	include/game/interface_help.h	-		
@@ -8998,10 +8998,10 @@ member	t_isometric_map_base_base::m_view_size	include/game/isometric_map.h	get_v
 member	t_isometric_map_row_data::end	include/game/isometric_map.h	-	keep	get_row_end returns it
 member	t_isometric_map_row_data::offset	include/game/isometric_map.h	-	keep	get_row_offset returns it
 member	t_isometric_map_row_data::start	include/game/isometric_map.h	-	keep	get_row_start returns it
-member	t_key_event::alt_key	include/game/key_event.h	-		
-member	t_key_event::code	include/game/key_event.h	-		
-member	t_key_event::control_key	include/game/key_event.h	-		
-member	t_key_event::shift_key	include/game/key_event.h	-		
+member	t_key_event::alt_key	include/game/key_event.h	-	keep	the bit of VK_MENU
+member	t_key_event::code	include/game/key_event.h	-	keep	the parameter of either constructor, a key or a character
+member	t_key_event::control_key	include/game/key_event.h	-	keep	the bit of VK_CONTROL
+member	t_key_event::shift_key	include/game/key_event.h	-	keep	the bit of VK_SHIFT
 member	t_keyword_replacer::m_creature_count	include/game/keyword_replacer.h	-		
 member	t_keyword_replacer::m_material_count	include/game/keyword_replacer.h	-		
 member	t_keyword_replacer::m_replacements	include/game/keyword_replacer.h	-		
@@ -9151,12 +9151,12 @@ member	t_material_display::m_numbers	include/game/material_display.h	-
 member	t_material_display::m_player	include/game/material_display.h	set_player		
 member	t_material_display::m_visible_materials	include/game/material_display.h	-		
 member	t_material_pile::m_contents	include/game/material_pile.h	-		
-member	t_memory_buffer::m_block_size	include/game/memory_buffer.h	-		
-member	t_memory_buffer::m_blocks	include/game/memory_buffer.h	-		
-member	t_memory_buffer::m_current_block	include/game/memory_buffer.h	-		
-member	t_memory_buffer::m_get_buffer	include/game/memory_buffer.h	-		
-member	t_memory_buffer::m_is_merged	include/game/memory_buffer.h	-		
-member	t_memory_buffer::m_put_buffer	include/game/memory_buffer.h	-		
+member	t_memory_buffer::m_block_size	include/game/memory_buffer.h	-	keep	the parameter block_size of the constructor
+member	t_memory_buffer::m_blocks	include/game/memory_buffer.h	-	keep	the full blocks; flush_buffer() of the debug map adds one
+member	t_memory_buffer::m_current_block	include/game/memory_buffer.h	-	keep	the block that underflow() copies into m_get_buffer next
+member	t_memory_buffer::m_get_buffer	include/game/memory_buffer.h	-	keep	the string to which reset_get_stream_ptrs() of the debug map sets the pointers for reading
+member	t_memory_buffer::m_is_merged	include/game/memory_buffer.h	-	keep	merge_buffers_for_read() of the debug map sets it; seekoff() fails without it
+member	t_memory_buffer::m_put_buffer	include/game/memory_buffer.h	-	keep	the string to which reset_put_stream_ptrs() of the debug map sets the pointers for writing
 member	t_metatile_map::m_impl	include/game/metatile_map.h	-	keep	The hidden class t_impl, a proven name
 member	t_metatile_map::t_metatile_info::m_offset	include/game/metatile_map.h	get_offset	keep	get_offset returns it
 member	t_metatile_map::t_metatile_info::m_road_texture_nums	include/game/metatile_map.h	-	keep	get_texture_num returns the one of a kind of road
@@ -9187,13 +9187,13 @@ member	t_mini_map_window::m_back_buffer	include/game/mini_map_window.h	-	keep	Wh
 member	t_mini_map_window::m_is_dragging	include/game/mini_map_window.h	-	keep	Set while the left button is down: center_view does nothing without it
 member	t_morale_icon_window::m_army	include/game/morale_icon_window.h	-		
 member	t_morale_icon_window::m_creature	include/game/morale_icon_window.h	set_creature		
-member	t_mouse_event::control_key	include/game/mouse_event.h	-		
-member	t_mouse_event::left_button	include/game/mouse_event.h	-		
-member	t_mouse_event::middle_button	include/game/mouse_event.h	-		
-member	t_mouse_event::right_button	include/game/mouse_event.h	-		
-member	t_mouse_event::screen_point	include/game/mouse_event.h	-		
-member	t_mouse_event::shift_key	include/game/mouse_event.h	-		
-member	t_mouse_window::m_hot_spot	include/game/mouse_window.h	get_hot_spot		
+member	t_mouse_event::control_key	include/game/mouse_event.h	-	keep	MK_CONTROL of the message of Windows
+member	t_mouse_event::left_button	include/game/mouse_event.h	-	keep	MK_LBUTTON of the message of Windows
+member	t_mouse_event::middle_button	include/game/mouse_event.h	-	keep	MK_MBUTTON of the message of Windows
+member	t_mouse_event::right_button	include/game/mouse_event.h	-	keep	MK_RBUTTON of the message of Windows
+member	t_mouse_event::screen_point	include/game/mouse_event.h	-	keep	the point on the screen: every window turns it into its own with to_client()
+member	t_mouse_event::shift_key	include/game/mouse_event.h	-	keep	MK_SHIFT of the message of Windows
+member	t_mouse_window::m_hot_spot	include/game/mouse_window.h	get_hot_spot	keep	the word of get_hot_spot of the debug map
 member	t_move_missile::m_creature	include/game/move_missile.h	-	keep	the constructor writes its argument creature
 member	t_move_missile::m_distance	include/game/move_missile.h	-	keep	the constructor writes the length of m_offset
 member	t_move_missile::m_distance_left	include/game/move_missile.h	-	keep	on_idle takes each step off it
@@ -9207,8 +9207,8 @@ member	t_move_missile::m_offset	include/game/move_missile.h	-	keep	the construct
 member	t_move_missile::m_remainder	include/game/move_missile.h	-	keep	on_idle keeps what is left of the division by m_distance
 member	t_move_missile::m_rise	include/game/move_missile.h	-	keep	on_idle adds it to the height and makes it 4 smaller
 member	t_move_missile::m_speed	include/game/move_missile.h	-	keep	the constructor writes get_walk_distance, on_idle goes so far in a step; a doubt: it stands out of the alphabetical order, between m_missile and m_remainder
-member	t_mp3_stream::m_data	include/game/mp3_stream.h	-		
-member	t_mp3_stream::m_stream	include/game/mp3_stream.h	-		
+member	t_mp3_stream::m_data	include/game/mp3_stream.h	-	keep	the t_mp3_data of the constructor
+member	t_mp3_stream::m_stream	include/game/mp3_stream.h	-	keep	the HASISTREAM that ASI_stream_open gives
 member	t_network_address::m_address	include/game/network_address.h	-		
 member	t_network_address::m_is_owner	include/game/network_address.h	-		
 member	t_network_application_data::expansion	include/game/network_application_description.h	-		
@@ -9480,16 +9480,16 @@ member	t_options_dialog::m_resolution_buttons	include/game/options_dialog.h	-
 member	t_options_dialog::m_show_adventure_animations	include/game/options_dialog.h	-		
 member	t_options_dialog::m_show_coordinates	include/game/options_dialog.h	-		
 member	t_options_dialog::m_show_move_path	include/game/options_dialog.h	-		
-member	t_os_file::m_handle	include/game/os_file.h	-		
+member	t_os_file::m_handle	include/game/os_file.h	-	keep	the HANDLE of CreateFile
 member	t_overlay_adv_object_image_base::m_image	include/game/overlay_adv_object_image.h	-		
 member	t_overlay_adv_object_image_base::m_subimage_vector	include/game/overlay_adv_object_image.h	-		
 member	t_overlay_adv_object_image_base_base::m_column_depth_offsets	include/game/overlay_adv_object_image.h	-		
 member	t_overlay_adv_object_subimage_base::m_column	include/game/overlay_adv_object_image.h	get_column		
 member	t_overlay_adv_object_subimage_base::m_image	include/game/overlay_adv_object_image.h	get_image		
-member	t_override_input::m_characters_call_handler	include/game/override_input_handler.h	-		
-member	t_override_input::m_handler	include/game/override_input_handler.h	-		
-member	t_override_input::m_keys_call_handler	include/game/override_input_handler.h	-		
-member	t_override_input::m_mouse_calls_handler	include/game/override_input_handler.h	-		
+member	t_override_input::m_characters_call_handler	include/game/override_input_handler.h	-	keep	char_event() of the debug map calls the handler only then
+member	t_override_input::m_input_handler	include/game/override_input_handler.h	set_input_handler	keep	set_input_handler() of the debug map sets it
+member	t_override_input::m_keys_call_handler	include/game/override_input_handler.h	-	keep	key_event() of the debug map calls the handler only then
+member	t_override_input::m_mouse_calls_handler	include/game/override_input_handler.h	-	keep	mouse_event() of the debug map calls the handler only then
 member	t_ownable_continuous_event::m_run_only_during_owners_turn	include/game/ownable_event.h	get_run_only_during_owners_turn	keep	the word of get_run_only_during_owners_turn of the debug map
 member	t_ownable_event::m_computer_players	include/game/ownable_event.h	-	keep	ownership_test of the debug map asks it for a computer player
 member	t_ownable_event::m_human_players	include/game/ownable_event.h	-	keep	ownership_test of the debug map asks it for a human
@@ -9626,8 +9626,8 @@ member	t_player_setup::name	include/game/player_setup.h	-	keep	set_players hands
 member	t_player_setup::network_id	include/game/player_setup.h	-	keep	the number of the player of the network who has taken the color
 member	t_point_2d::x	include/game/point_2d.h	-	keep	The horizontal one, as in t_screen_point
 member	t_point_2d::y	include/game/point_2d.h	-	keep	The vertical one, as in t_screen_point
-member	t_popup_window::m_handling_event	include/game/popup_window.h	-		
-member	t_popup_window::m_window_under_mouse	include/game/popup_window.h	-		
+member	t_popup_window::m_handling_event	include/game/popup_window.h	-	keep	set while an event goes to another window, so that it does not come back
+member	t_popup_window::m_window_under_mouse	include/game/popup_window.h	-	keep	mouse_move() keeps the window that got the last movement, to tell it when the mouse leaves
 member	t_find_production_type::m_type	include/game/production_option.h	-		
 member	t_production_option::building	include/game/production_option.h	-		
 member	t_production_option::building_cost	include/game/production_option.h	-		
@@ -9637,13 +9637,13 @@ member	t_production_option::hero	include/game/production_option.h	-
 member	t_production_option::total_value	include/game/production_option.h	-		
 member	t_production_option::type	include/game/production_option.h	-		
 member	t_production_option::value	include/game/production_option.h	-		
-member	t_profile_marker::m_file_line	include/game/profile.h	get_file_line		
-member	t_profile_marker::m_hits	include/game/profile.h	get_hits		
-member	t_profile_marker::m_label	include/game/profile.h	get_label		
-member	t_profile_marker::m_time_total	include/game/profile.h	get_time_total		
-member	t_profile_timer::m_is_running	include/game/profile.h	-		
-member	t_profile_timer::m_marker	include/game/profile.h	-		
-member	t_profile_timer::m_start_time	include/game/profile.h	-		
+member	t_profile_marker::m_file_line	include/game/profile.h	get_file_line	keep	the word of get_file_line of the debug map
+member	t_profile_marker::m_hits	include/game/profile.h	get_hits	keep	the word of get_hits of the debug map
+member	t_profile_marker::m_label	include/game/profile.h	get_label	keep	the word of get_label of the debug map
+member	t_profile_marker::m_time_total	include/game/profile.h	get_time_total	keep	the word of get_time_total of the debug map
+member	t_profile_timer::m_is_running	include/game/profile.h	-	keep	start() and stop() of the debug map set it
+member	t_profile_timer::m_marker	include/game/profile.h	-	keep	the parameter marker of the constructor
+member	t_profile_timer::m_start_time	include/game/profile.h	-	keep	get_time() at start()
 member	t_progress_bar::m_bar	include/game/progress_bar.h	-	keep	The window with the bar, which update_progress makes wider
 member	t_progress_bar::m_bitmaps	include/game/progress_bar.h	-	keep	The images of the bar and its frame
 member	t_progress_bar::m_last_paint_time	include/game/progress_bar.h	-	keep	update_progress paints again when 100 milliseconds have gone since
@@ -9699,7 +9699,7 @@ member	t_random_monster_base::m_maximum_strength	include/game/random_monster.h	-
 member	t_random_monster_base::m_minimum_strength	include/game/random_monster.h	-		
 member	t_random_monster_base::m_patrol_radius	include/game/random_monster.h	-		
 member	t_random_monster_base::m_patrol_type	include/game/random_monster.h	-		
-member	t_random_number_generator::m_seed	include/game/random_number_generator.h	get_seed		
+member	t_random_number_generator::m_seed	include/game/random_number_generator.h	get_seed	keep	the word of get_seed of the debug map
 member	t_random_town::m_allowed_skills	include/game/random_town.h	-		
 member	t_random_town::m_has_custom_buildings	include/game/random_town.h	-		
 member	t_random_town::m_has_custom_garrison	include/game/random_town.h	-		
@@ -9736,29 +9736,29 @@ member	t_recruit_dialog::m_traits	include/game/recruit_dialog.h	-
 member	t_recruit_dialog::m_unknown_1a0	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_unknown_1b0	include/game/recruit_dialog.h	-		
 member	t_rect_list_cache::m_free_rects	include/game/rect_list_cache.h	-	keep	The free rectangles; push_back_use_free_list takes one of them
-member	t_resource_directory::m_aliases	include/game/resource_directory.h	-		
-member	t_resource_directory::m_entries	include/game/resource_directory.h	-		
-member	t_resource_directory::m_indices	include/game/resource_directory.h	-		
-member	t_resource_entry::m_file	include/game/resource_directory.h	-		
-member	t_resource_entry::m_name	include/game/resource_directory.h	-		
-member	t_resource_entry::m_offset	include/game/resource_directory.h	-		
-member	t_resource_entry::m_uncompressed_size	include/game/resource_directory.h	-		
-member	t_resource_file::m_file	include/game/resource_file.h	-		
-member	t_resource_dir_entry::m_alias	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_compression	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_date	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_directory	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_length	include/game/resource_file_dir.h	get_length		
-member	t_resource_dir_entry::m_name	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_offset	include/game/resource_file_dir.h	-		
-member	t_resource_dir_entry::m_uncompressed_size	include/game/resource_file_dir.h	get_uncompressed_size		
-member	t_resource_file_dir::m_empty_blocks	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::m_entries	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::m_length	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::m_offset	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::m_version	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::t_empty_block::m_length	include/game/resource_file_dir.h	-		
-member	t_resource_file_dir::t_empty_block::m_offset	include/game/resource_file_dir.h	-		
+member	t_resource_directory::m_aliases	include/game/resource_directory.h	-	keep	the name of an entry without data and the name of the one it stands for; add_alias() of the debug map fills it
+member	t_resource_directory::m_entries	include/game/resource_directory.h	-	keep	the t_resource_entry of all files; get_resource( index ) of the debug map reads it
+member	t_resource_directory::m_indices	include/game/resource_directory.h	-	keep	the name of a resource and its place in m_entries
+member	t_resource_entry::m_file	include/game/resource_directory.h	-	keep	the archive or the single file; get_stream() is asked for the data
+member	t_resource_entry::m_name	include/game/resource_directory.h	-	keep	the name in the directory of the archive, by which find_resource() looks
+member	t_resource_entry::m_offset	include/game/resource_directory.h	-	keep	find_resource_offset() of the debug map gives it back
+member	t_resource_entry::m_uncompressed_size	include/game/resource_directory.h	-	keep	filled from get_uncompressed_size() of the debug map
+member	t_resource_file::m_file	include/game/resource_file.h	-	keep	the t_shared_file of the constructor
+member	t_resource_dir_entry::m_alias	include/game/resource_file_dir.h	-	keep	the name of the entry that stands for this one; the proven add_alias gets it
+member	t_resource_dir_entry::m_compression	include/game/resource_file_dir.h	-	keep	one of k_uncompressed to k_best_compression
+member	t_resource_dir_entry::m_date	include/game/resource_file_dir.h	-	keep	the time of the file: the numbers in the archives are days of the years up to 2002 (docs/formats/archives.md)
+member	t_resource_dir_entry::m_directory	include/game/resource_file_dir.h	-	keep	the folder that stands beside each name in the archives (docs/formats/archives.md)
+member	t_resource_dir_entry::m_length	include/game/resource_file_dir.h	get_length	keep	the word of get_length of the debug map
+member	t_resource_dir_entry::m_name	include/game/resource_file_dir.h	-	keep	the name of the resource; rename() of the debug map sets it
+member	t_resource_dir_entry::m_offset	include/game/resource_file_dir.h	-	keep	the place of the data in the archive
+member	t_resource_dir_entry::m_uncompressed_size	include/game/resource_file_dir.h	get_uncompressed_size	keep	the word of get_uncompressed_size of the debug map
+member	t_resource_file_dir::m_empty_blocks	include/game/resource_file_dir.h	-	keep	a list of the t_empty_block of the debug map; allocate() and dispose() keep it
+member	t_resource_file_dir::m_entries	include/game/resource_file_dir.h	-	keep	operator[] and get_size() of the debug map read it
+member	t_resource_file_dir::m_length	include/game/resource_file_dir.h	-	keep	the bytes of the directory itself
+member	t_resource_file_dir::m_offset	include/game/resource_file_dir.h	-	keep	the place of the directory in the archive
+member	t_resource_file_dir::m_version	include/game/resource_file_dir.h	-	keep	the fourth byte of the archive, compared with the proven k_version
+member	t_resource_file_dir::t_empty_block::m_length	include/game/resource_file_dir.h	-	keep	the parameter length of allocate() and dispose()
+member	t_resource_file_dir::t_empty_block::m_offset	include/game/resource_file_dir.h	-	keep	the parameter offset of allocate() and dispose()
 member	t_respawn_point::m_alignment	include/game/respawn_point.h	get_alignment		
 member	t_respawn_point::m_creature_experience	include/game/respawn_point.h	-		
 member	t_respawn_point::m_growth	include/game/respawn_point.h	-		
@@ -9775,29 +9775,29 @@ member	t_saved_combat::m_escape_data	include/game/saved_combat.h	-	keep	set in t
 member	t_saved_combat::m_is_remote	include/game/saved_combat.h	-	keep	set in the constructor, read in is_remote, read and others
 member	t_saved_combat::m_seed	include/game/saved_combat.h	-	keep	set in the constructor and others, read in read, write and others
 member	t_saved_combat::m_terrain_map	include/game/saved_combat.h	get_terrain_map	keep	the proven get_terrain_map() returns it
-member	t_saved_game_header::alignments	include/game/saved_game_header.h	-		
-member	t_saved_game_header::campaign	include/game/saved_game_header.h	-		
-member	t_saved_game_header::can_be_human	include/game/saved_game_header.h	-		
-member	t_saved_game_header::description	include/game/saved_game_header.h	-		
-member	t_saved_game_header::difficulty	include/game/saved_game_header.h	-		
-member	t_saved_game_header::expansion	include/game/saved_game_header.h	-		
-member	t_saved_game_header::guards_can_move	include/game/saved_game_header.h	-		
-member	t_saved_game_header::is_eliminated	include/game/saved_game_header.h	-		
-member	t_saved_game_header::is_multi_scenario	include/game/saved_game_header.h	-		
-member	t_saved_game_header::is_network_game	include/game/saved_game_header.h	-		
-member	t_saved_game_header::is_password_protected	include/game/saved_game_header.h	-		
-member	t_saved_game_header::is_present	include/game/saved_game_header.h	-		
-member	t_saved_game_header::level_count	include/game/saved_game_header.h	-		
-member	t_saved_game_header::loss_condition	include/game/saved_game_header.h	-		
-member	t_saved_game_header::map_difficulty	include/game/saved_game_header.h	-		
-member	t_saved_game_header::map_name	include/game/saved_game_header.h	-		
-member	t_saved_game_header::random_seed	include/game/saved_game_header.h	-		
-member	t_saved_game_header::scenario_number	include/game/saved_game_header.h	-		
-member	t_saved_game_header::size	include/game/saved_game_header.h	-		
-member	t_saved_game_header::teams	include/game/saved_game_header.h	-		
-member	t_saved_game_header::terrain_random_seed	include/game/saved_game_header.h	-		
-member	t_saved_game_header::turn_duration	include/game/saved_game_header.h	-		
-member	t_saved_game_header::victory_condition	include/game/saved_game_header.h	-		
+member	t_saved_game_header::alignments	include/game/saved_game_header.h	-	keep	t_player::get_alignment() of each player
+member	t_saved_game_header::campaign	include/game/saved_game_header.h	-	keep	the t_campaign_file_ref of the map
+member	t_saved_game_header::can_be_human	include/game/saved_game_header.h	-	keep	can_be_human() of each player
+member	t_saved_game_header::description	include/game/saved_game_header.h	-	keep	get_map_description() of the map in the debug map
+member	t_saved_game_header::difficulty	include/game/saved_game_header.h	-	keep	get_player_difficulty() of the map in the debug map. In the rename list as player_difficulty: map_difficulty is the other one, and the member of the map has that name
+member	t_saved_game_header::expansion	include/game/saved_game_header.h	-	keep	the t_expansion_version of the map, as a long
+member	t_saved_game_header::guards_can_move	include/game/saved_game_header.h	-	keep	guards_can_move() of the map
+member	t_saved_game_header::is_eliminated	include/game/saved_game_header.h	-	keep	is_eliminated() of each player in the debug map
+member	t_saved_game_header::is_multi_scenario	include/game/saved_game_header.h	-	keep	is_multi_scenario() of the map in the debug map
+member	t_saved_game_header::is_network_game	include/game/saved_game_header.h	-	keep	is_network() of the map
+member	t_saved_game_header::is_password_protected	include/game/saved_game_header.h	-	keep	whether the map had a password
+member	t_saved_game_header::is_present	include/game/saved_game_header.h	-	keep	set for the color of each player of the map
+member	t_saved_game_header::level_count	include/game/saved_game_header.h	-	keep	get_num_levels() of the map in the debug map
+member	t_saved_game_header::loss_condition	include/game/saved_game_header.h	-	keep	the text m_map_loss_condition of the map
+member	t_saved_game_header::map_difficulty	include/game/saved_game_header.h	-	keep	get_map_difficulty() of the map in the debug map
+member	t_saved_game_header::map_name	include/game/saved_game_header.h	-	keep	get_map_name() of the map in the debug map
+member	t_saved_game_header::random_seed	include/game/saved_game_header.h	-	keep	get_seed() of the generator `random`
+member	t_saved_game_header::scenario_number	include/game/saved_game_header.h	-	keep	the number of the scenario in the campaign
+member	t_saved_game_header::size	include/game/saved_game_header.h	-	keep	get_size() of the map in the debug map
+member	t_saved_game_header::teams	include/game/saved_game_header.h	-	keep	get_team() of each player in the debug map
+member	t_saved_game_header::terrain_random_seed	include/game/saved_game_header.h	-	keep	get_terrain_random_seed() of the map in the debug map
+member	t_saved_game_header::turn_duration	include/game/saved_game_header.h	-	keep	the time that a player has for a turn
+member	t_saved_game_header::victory_condition	include/game/saved_game_header.h	-	keep	the text m_map_victory_condition of the map
 member	t_scaled_adventure_map_drawer::m_impl	include/game/scaled_adventure_map_drawer.h	-	keep	The hidden class t_impl, a proven name
 member	t_scaled_animation_cache::m_data	include/game/scaled_animation_cache.h	-	keep	The t_scaled_animation_cache_data that the base class holds as well; set_origin needs it
 member	t_scaled_animation_cache_data::m_origin	include/game/scaled_animation_cache.h	set_origin	keep	set_origin sets it
@@ -9941,45 +9941,45 @@ member	t_script_targeted_action::m_target	include/game/script_targeted_action.h	
 member	t_script_targeted_expression::m_target	include/game/script_targeted_expression.h	get_target		
 member	t_script_trigger_event::m_event_name	include/game/script_trigger_event.h	get_event_name		
 member	t_script_variable_expression::m_name	include/game/script_variable_expression.h	get_name		
-member	t_scroll_menu::m_animator	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_background	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_bitmaps	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_frame	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_frames	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_height	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_is_passing_event	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_item_window	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_mouse_item	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_position	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_roll	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_text_rect	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_top_bar	include/game/scroll_menu.h	-		
-member	t_scroll_menu::m_unknown_f8	include/game/scroll_menu.h	-		
-member	t_scroll_window::m_background	include/game/scroll_window.h	-		
-member	t_scroll_window::m_bitmaps	include/game/scroll_window.h	-		
-member	t_scroll_window::m_closed_width	include/game/scroll_window.h	-		
-member	t_scroll_window::m_open_width	include/game/scroll_window.h	-		
-member	t_scroll_window::m_right_end	include/game/scroll_window.h	-		
-member	t_scroll_window::m_state	include/game/scroll_window.h	-		
-member	t_scroll_window::m_text_window	include/game/scroll_window.h	-		
-member	t_scrollbar::m_bitmaps	include/game/scrollbar.h	-		
-member	t_scrollbar::m_drag_point	include/game/scrollbar.h	-		
-member	t_scrollbar::m_handler	include/game/scrollbar.h	set_handler		
-member	t_scrollbar::m_is_dragging	include/game/scrollbar.h	-		
-member	t_scrollbar::m_is_vertical	include/game/scrollbar.h	-		
-member	t_scrollbar::m_max_value	include/game/scrollbar.h	get_max_value		
-member	t_scrollbar::m_min_value	include/game/scrollbar.h	-		
-member	t_scrollbar::m_page_size	include/game/scrollbar.h	set_page_size		
-member	t_scrollbar::m_position	include/game/scrollbar.h	get_position		
-member	t_scrollbar::m_pressed_button	include/game/scrollbar.h	-		
-member	t_scrollbar::m_rect	include/game/scrollbar.h	-		
-member	t_scrollbar::m_thumb	include/game/scrollbar.h	-		
-member	t_scrollbar_bitmaps::m_background	include/game/scrollbar_bitmaps.h	get_background		
-member	t_scrollbar_bitmaps::m_down_pressed	include/game/scrollbar_bitmaps.h	get_down_pressed		
-member	t_scrollbar_bitmaps::m_down_released	include/game/scrollbar_bitmaps.h	get_down_released		
-member	t_scrollbar_bitmaps::m_thumb	include/game/scrollbar_bitmaps.h	get_thumb		
-member	t_scrollbar_bitmaps::m_up_pressed	include/game/scrollbar_bitmaps.h	get_up_pressed		
-member	t_scrollbar_bitmaps::m_up_released	include/game/scrollbar_bitmaps.h	get_up_released		
+member	t_scroll_menu::m_animator	include/game/scroll_menu.h	-	keep	the t_animator of the type information, which open() makes
+member	t_scroll_menu::m_background	include/game/scroll_menu.h	-	keep	the layer "background"
+member	t_scroll_menu::m_bitmaps	include/game/scroll_menu.h	-	keep	the picture "scroll_menu"
+member	t_scroll_menu::m_frame	include/game/scroll_menu.h	-	keep	the place in m_frames; animate() of the debug map counts it
+member	t_scroll_menu::m_frames	include/game/scroll_menu.h	-	keep	the layers whose name begins with "frame"
+member	t_scroll_menu::m_height	include/game/scroll_menu.h	-	keep	the height of the whole menu; animate() stops there
+member	t_scroll_menu::m_is_passing_event	include/game/scroll_menu.h	-	keep	set while an item gets an event, so that it does not come back
+member	t_scroll_menu::m_item_window	include/game/scroll_menu.h	-	keep	the parent of the buttons that add_item() of the debug map makes
+member	t_scroll_menu::m_mouse_item	include/game/scroll_menu.h	-	keep	the item that got the last movement of the mouse, to tell it when the mouse leaves
+member	t_scroll_menu::m_position	include/game/scroll_menu.h	-	keep	where add_item() of the debug map puts the next button
+member	t_scroll_menu::m_roll	include/game/scroll_menu.h	-	keep	the window that shows m_frames[m_frame]
+member	t_scroll_menu::m_text_rect	include/game/scroll_menu.h	-	keep	the layer "text_size"
+member	t_scroll_menu::m_top_bar	include/game/scroll_menu.h	-	keep	the layer "top_bar"
+member	t_scroll_menu::m_unknown_f8	include/game/scroll_menu.h	-	unresolved	a pointer to a window that nothing sets or reads. Settled by: a program that does
+member	t_scroll_window::m_background	include/game/scroll_window.h	-	keep	a window with the layer "background" and the text, which on_idle() makes narrower and wider
+member	t_scroll_window::m_bitmaps	include/game/scroll_window.h	-	keep	the layers of adventure.day_scroll
+member	t_scroll_window::m_closed_width	include/game/scroll_window.h	-	keep	the parameter closed_width of init(), or what the layer "left" covers
+member	t_scroll_window::m_open_width	include/game/scroll_window.h	-	keep	the width of the layer "background"
+member	t_scroll_window::m_right_end	include/game/scroll_window.h	-	keep	a window with the layer "right", which moves with the edge
+member	t_scroll_window::m_state	include/game/scroll_window.h	-	keep	holds a t_state
+member	t_scroll_window::m_text_window	include/game/scroll_window.h	-	keep	get_text_window() gives it back
+member	t_scrollbar::m_bitmaps	include/game/scrollbar.h	-	keep	the t_scrollbar_bitmaps of the constructor
+member	t_scrollbar::m_drag_point	include/game/scrollbar.h	-	keep	the point of the click on the thumb; drag() of the debug map counts from it
+member	t_scrollbar::m_handler	include/game/scrollbar.h	set_handler	keep	the word of set_handler of the debug map
+member	t_scrollbar::m_is_dragging	include/game/scrollbar.h	-	keep	true from the click on the thumb until the mouse button goes up; drag() of the debug map does nothing without it. The sisters t_dialog_box and t_mini_map_window have the same word
+member	t_scrollbar::m_is_vertical	include/game/scrollbar.h	-	keep	the parameter is_vertical of init()
+member	t_scrollbar::m_max_value	include/game/scrollbar.h	get_max_value	keep	the word of get_max_value of the debug map
+member	t_scrollbar::m_min_value	include/game/scrollbar.h	-	keep	the parameter min_value of set_limits(); get_max_value() of the debug map has the form of its neighbour
+member	t_scrollbar::m_page_size	include/game/scrollbar.h	set_page_size	keep	the word of set_page_size of the debug map
+member	t_scrollbar::m_position	include/game/scrollbar.h	get_position	keep	the word of get_position of the debug map
+member	t_scrollbar::m_pressed_button	include/game/scrollbar.h	-	keep	holds a t_pressed_button; on_idle() repeats the step of that button
+member	t_scrollbar::m_rect	include/game/scrollbar.h	-	keep	the place between the two buttons, where the thumb moves
+member	t_scrollbar::m_thumb	include/game/scrollbar.h	-	keep	a window with the layer "thumb"; get_thumb() of the bitmaps gives it
+member	t_scrollbar_bitmaps::m_background	include/game/scrollbar_bitmaps.h	get_background	keep	the word of get_background of the debug map
+member	t_scrollbar_bitmaps::m_down_pressed	include/game/scrollbar_bitmaps.h	get_down_pressed	keep	the word of get_down_pressed of the debug map
+member	t_scrollbar_bitmaps::m_down_released	include/game/scrollbar_bitmaps.h	get_down_released	keep	the word of get_down_released of the debug map
+member	t_scrollbar_bitmaps::m_thumb	include/game/scrollbar_bitmaps.h	get_thumb	keep	the word of get_thumb of the debug map
+member	t_scrollbar_bitmaps::m_up_pressed	include/game/scrollbar_bitmaps.h	get_up_pressed	keep	the word of get_up_pressed of the debug map
+member	t_scrollbar_bitmaps::m_up_released	include/game/scrollbar_bitmaps.h	get_up_released	keep	the word of get_up_released of the debug map
 member	t_seminary_window::m_army_heroes	include/game/seminary_window.h	-		
 member	t_seminary_window::m_army_window	include/game/seminary_window.h	-		
 member	t_seminary_window::m_background	include/game/seminary_window.h	-		
@@ -10006,19 +10006,19 @@ member	t_sequence_loader::m_loaded_lock	include/game/sequence_loader.h	-	keep	Th
 member	t_sequence_loader::m_queue	include/game/sequence_loader.h	-	keep	What add wants to be loaded
 member	t_sequence_loader::m_queue_lock	include/game/sequence_loader.h	-	keep	The lock around m_queue
 member	t_sequence_loader::m_signal	include/game/sequence_loader.h	-	keep	add sets it, run waits for it
-member	t_shared_array::m_ptr	include/game/shared_array.h	-		
-member	t_shared_file::m_data_lock	include/game/shared_file.h	get_data_lock		
-member	t_shared_file::m_file	include/game/shared_file.h	-		
-member	t_shared_file::m_file_system	include/game/shared_file.h	-		
-member	t_shared_file::m_name	include/game/shared_file.h	-		
-member	t_shared_file_buffer::m_buffer	include/game/shared_file.h	-		
-member	t_shared_file_buffer::m_position	include/game/shared_file.h	-		
-member	t_shared_file_buffer::m_shared_file	include/game/shared_file.h	-		
-member	t_shared_file_buffer::m_size	include/game/shared_file.h	-		
-member	t_shared_file_buffer::m_unknown_48	include/game/shared_file.h	-		
-member	t_shared_ptr::m_ptr	include/game/shared_ptr.h	-		
-member	t_shared_ptr_base::m_next	include/game/shared_ptr.h	-		
-member	t_shared_ptr_base::m_previous	include/game/shared_ptr.h	-		
+member	t_shared_array::m_ptr	include/game/shared_array.h	-	keep	get() of the debug map gives it back, as in t_shared_ptr
+member	t_shared_file::m_data_lock	include/game/shared_file.h	get_data_lock	keep	the word of get_data_lock of the debug map
+member	t_shared_file::m_file	include/game/shared_file.h	-	keep	the t_owned_ptr that get_abstract_file() of the debug map gives out
+member	t_shared_file::m_file_system	include/game/shared_file.h	-	keep	the parameter file_system of the constructor
+member	t_shared_file::m_filename	include/game/shared_file.h	get_filename	keep	get_filename() of the debug map gives it back, as in t_external_resource
+member	t_shared_file_buffer::m_buffer	include/game/shared_file.h	-	keep	the bytes that underflow() reads from the file
+member	t_shared_file_buffer::m_position	include/game/shared_file.h	-	keep	the place in the file behind the buffer, where underflow() reads on
+member	t_shared_file_buffer::m_shared_file	include/game/shared_file.h	-	keep	the t_shared_file of the constructor
+member	t_shared_file_buffer::m_size	include/game/shared_file.h	-	keep	the result of filesize(); no position goes beyond it
+member	t_shared_file_buffer::m_unknown_48	include/game/shared_file.h	-	unresolved	four bytes that nothing reads or writes. Settled by: a program that does
+member	t_shared_ptr::m_ptr	include/game/shared_ptr.h	-	keep	get() of the debug map gives it back
+member	t_shared_ptr_base::m_next	include/game/shared_ptr.h	-	keep	the next pointer of the ring; add_link() of the debug map sets it
+member	t_shared_ptr_base::m_previous	include/game/shared_ptr.h	-	keep	the one before it in the ring
 member	t_magi_hut::m_eye	include/game/shroud_removers.h	-		
 member	t_magi_hut::m_input	include/game/shroud_removers.h	-		
 member	t_magi_hut::m_is_eye_visible	include/game/shroud_removers.h	-		
@@ -10031,7 +10031,7 @@ member	t_shroud_transition::m_id	include/game/shroud_transition_map.h	get_id	kee
 member	t_shroud_transition::m_mask_set	include/game/shroud_transition_map.h	get_mask_set	keep	the word of get_mask_set of the debug map
 member	t_shroud_transition::m_visibility	include/game/shroud_transition_map.h	get_visibility	keep	the word of get_visibility of the debug map
 member	t_shroud_transition_map::m_impl	include/game/shroud_transition_map.h	-	native	the debug map has the assert "m_impl.is_valid( point )" of get_transitions in adventure_map
-member	t_signal::m_data	include/game/signal.h	-		
+member	t_signal::m_data	include/game/signal.h	-	keep	a t_owned_ptr to the t_data of the debug map
 member	t_simple_adv_object_image_base::m_sequence	include/game/simple_adv_object_image.h	-		
 member	t_simulated_combat::m_armies	include/game/simulated_combat.h	-	keep	set in the constructor, read in initialize, report_results and others
 member	t_simulated_combat::m_artifacts	include/game/simulated_combat.h	-	keep	read in record_results, finalize_combat
@@ -10062,18 +10062,18 @@ member	t_simulated_combat_creature::m_position	include/game/simulated_combat_cre
 member	t_simulated_combat_creature::m_spell_defense	include/game/simulated_combat_creature.h	get_spell_defense	keep	the proven get_spell_defense() returns it
 member	t_simulated_combat_creature::m_spell_offense	include/game/simulated_combat_creature.h	get_spell_offense	keep	the proven get_spell_offense() returns it
 member	t_single_use_object::m_single_use_id	include/game/single_use_object.h	get_single_use_id		
-member	t_skeleton_transformer_window::m_army	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_army_items	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_bitmaps	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_garrison	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_garrison_items	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_transform_button	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_unknown_100	include/game/skeleton_transformer_window.h	-		
-member	t_skeleton_transformer_window::m_unknown_fc	include/game/skeleton_transformer_window.h	-		
-member	t_transformer_window_item::button	include/game/skeleton_transformer_window.h	-		
-member	t_transformer_window_item::inset	include/game/skeleton_transformer_window.h	-		
-member	t_transformer_window_item::number	include/game/skeleton_transformer_window.h	-		
-member	t_transformer_window_item::portrait	include/game/skeleton_transformer_window.h	-		
+member	t_skeleton_transformer_window::m_army	include/game/skeleton_transformer_window.h	-	keep	the parameter army of the constructor
+member	t_skeleton_transformer_window::m_army_items	include/game/skeleton_transformer_window.h	-	keep	what the window shows of each creature of m_army
+member	t_skeleton_transformer_window::m_bitmaps	include/game/skeleton_transformer_window.h	-	keep	the picture "dialog.skeleton_transformer"
+member	t_skeleton_transformer_window::m_garrison	include/game/skeleton_transformer_window.h	-	keep	get_garrison() of the town in the debug map
+member	t_skeleton_transformer_window::m_garrison_items	include/game/skeleton_transformer_window.h	-	keep	what the window shows of each creature of m_garrison
+member	t_skeleton_transformer_window::m_transform_button	include/game/skeleton_transformer_window.h	-	keep	its layers are "transform_button", its handler the proven transform_click
+member	t_skeleton_transformer_window::m_unknown_100	include/game/skeleton_transformer_window.h	-	unresolved	a pointer that nothing sets or reads; by its place between m_garrison_items and m_transform_button
+member	t_skeleton_transformer_window::m_unknown_fc	include/game/skeleton_transformer_window.h	-	unresolved	four bytes that nothing reads or writes; by its place between m_garrison_items and m_transform_button
+member	t_transformer_window_item::button	include/game/skeleton_transformer_window.h	-	keep	the t_toggle_button that selects the creature; transform_click() of the debug map asks whether it is pressed
+member	t_transformer_window_item::inset	include/game/skeleton_transformer_window.h	-	keep	a window with the layer "inset", behind the number
+member	t_transformer_window_item::number	include/game/skeleton_transformer_window.h	-	keep	the text with the number of the creatures
+member	t_transformer_window_item::portrait	include/game/skeleton_transformer_window.h	-	keep	a window with the picture of the creature
 member	t_skill::mastery	include/game/skill.h	-		
 member	t_skill::type	include/game/skill.h	-		
 member	t_skill_choice_dialog::m_bitmaps	include/game/skill_choice_dialog.h	-		
@@ -10110,15 +10110,15 @@ member	t_sorted_clip_list::m_rects	include/game/sorted_clip_list.h	-	native	chec
 member	t_sorted_clip_list::m_remove_limit	include/game/sorted_clip_list.h	-	keep	remove goes through the whole list for a rectangle with a larger area
 member	t_sorted_clip_list::m_root	include/game/sorted_clip_list.h	-	keep	The node that every walk begins with
 member	t_sorted_clip_list::m_unknown_0	include/game/sorted_clip_list.h	-	unresolved	Only the constructor shows it. A program that has a use, or the name in another version
-member	t_playing_sound::m_is_playing	include/game/sound.h	is_playing		
-member	t_playing_sound::m_loop	include/game/sound.h	-		
-member	t_playing_sound::m_priority	include/game/sound.h	-		
-member	t_playing_sound::m_release	include/game/sound.h	-		
-member	t_playing_sound::m_sound	include/game/sound.h	-		
-member	t_playing_sound::m_state	include/game/sound.h	-		
-member	t_playing_sound::m_stream	include/game/sound.h	-		
-member	t_playing_sound::m_type	include/game/sound.h	-		
-member	t_playing_sound::m_unknown_a	include/game/sound.h	-		
+member	t_playing_sound::m_is_playing	include/game/sound.h	is_playing	keep	the word of is_playing of the debug map
+member	t_playing_sound::m_loop	include/game/sound.h	-	keep	the parameter loop of play()
+member	t_playing_sound::m_priority	include/game/sound.h	-	keep	always 0; Play() of the sound buffer gets it as its priority
+member	t_playing_sound::m_release	include/game/sound.h	-	keep	the parameter release of stop() and fade_out(); nothing reads it
+member	t_playing_sound::m_sound	include/game/sound.h	-	keep	the sound of the constructor
+member	t_playing_sound::m_state	include/game/sound.h	-	keep	holds a t_play_state
+member	t_playing_sound::m_stream	include/game/sound.h	-	keep	the samples that fill_buffer() of the debug map reads
+member	t_playing_sound::m_type	include/game/sound.h	-	keep	get_type() of the debug map gives it back; always 0
+member	t_playing_sound::m_unknown_a	include/game/sound.h	-	unresolved	always false and never read. Settled by: a program that reads it
 member	t_spell_actor_animation::m_actor	include/game/spell_actor_animation.h	-	keep	set in the constructor, read in on_idle
 member	t_spell_actor_animation::m_handler	include/game/spell_actor_animation.h	-	keep	on_idle calls it once at the key frame
 member	t_spell_actor_animation::m_spell	include/game/spell_actor_animation.h	-	keep	holds the spell as long as the animation runs
@@ -10202,9 +10202,9 @@ member	t_split_creatures_dialog::m_scrollbar	include/game/split_creatures_dialog
 member	t_split_creatures_dialog::m_source_text	include/game/split_creatures_dialog.h	-		
 member	t_split_creatures_dialog::m_total	include/game/split_creatures_dialog.h	-		
 member	t_split_creatures_dialog::m_type	include/game/split_creatures_dialog.h	-		
-member	t_standard_c_file::m_file	include/game/standard_c_file.h	-		
-member	t_static_vector::m_first	include/game/static_vector.h	-		
-member	t_static_vector::m_rest	include/game/static_vector.h	-		
+member	t_standard_c_file::m_file	include/game/standard_c_file.h	-	keep	the FILE of fopen
+member	t_static_vector::m_first	include/game/static_vector.h	-	keep	the one element that the compiler constructs itself; begin() gives its address
+member	t_static_vector::m_rest	include/game/static_vector.h	-	keep	the bytes of all other elements, which the constructors fill one by one
 member	t_stationary_combat_object::m_battlefield	include/game/stationary_combat_object.h	-	keep	the constructors write their argument battlefield
 member	t_stationary_combat_object::m_compound_object	include/game/stationary_combat_object.h	get_compound_object	keep	get_compound_object gives it back; a doubt: it stands out of the alphabetical order, between m_model_name and m_segment
 member	t_stationary_combat_object::m_frame	include/game/stationary_combat_object.h	get_frame	keep	get_frame gives it back
@@ -10215,75 +10215,75 @@ member	t_stationary_combat_object::m_segment	include/game/stationary_combat_obje
 member	t_freeze_animation::m_creature	include/game/stoning_animation.h	-	keep	the constructor writes its argument creature
 member	t_stoning_animation::m_count	include/game/stoning_animation.h	-	keep	on_idle gives it to kill
 member	t_stoning_animation::m_creature	include/game/stoning_animation.h	-	keep	the constructor writes its argument creature
-member	t_char_ptr_pair::name	include/game/string_pair.h	-		
-member	t_char_ptr_pair::value	include/game/string_pair.h	-		
-member	t_string_pair::name	include/game/string_pair.h	-		
-member	t_string_pair::value	include/game/string_pair.h	-		
-member	t_string_table::m_index	include/game/string_table.h	-		
-member	t_string_table::m_table	include/game/string_table.h	-		
-member	t_string_table_const_iterator::m_index	include/game/string_table.h	-		
-member	t_string_table_const_iterator::m_table	include/game/string_table.h	-		
-member	t_string_table_const_iterator::t_pointer::m_value	include/game/string_table.h	-		
+member	t_char_ptr_pair::name	include/game/string_pair.h	-	keep	the keyword of the value
+member	t_char_ptr_pair::value	include/game/string_pair.h	-	keep	the enumerator, as an int
+member	t_string_pair::name	include/game/string_pair.h	-	keep	the keyword of the value
+member	t_string_pair::value	include/game/string_pair.h	-	keep	the enumerator, as an int
+member	t_string_table::m_index	include/game/string_table.h	-	keep	the numbers of the rows by their first strings; create_index_vector of the debug map makes it
+member	t_string_table::m_table	include/game/string_table.h	-	keep	the t_table that import() and read() fill
+member	t_string_table_const_iterator::m_index	include/game/string_table.h	-	keep	the place in the index of the table; operator++ counts it
+member	t_string_table_const_iterator::m_table	include/game/string_table.h	-	keep	the table that begin() and end() hand over
+member	t_string_table_const_iterator::t_pointer::m_value	include/game/string_table.h	-	keep	the pair that operator* made
 member	t_summoning_spell::m_creature	include/game/summoning_spell.h	-	keep	set in begin_casting, read in execute
 member	t_teleport_ability::m_creature	include/game/teleport_ability.h	-	keep	set in the constructor, read in on_idle
 member	t_teleport_ability::m_destination	include/game/teleport_ability.h	-	keep	set in the constructor, read in on_idle
 member	t_teleport_ability::m_handler	include/game/teleport_ability.h	-	keep	set in the constructor, read in on_idle
-member	t_text_edit_window::m_caret_color	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_caret_position	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_caret_row	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_caret_window	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_change_handler	include/game/text_edit_window.h	set_change_handler		
-member	t_text_edit_window::m_end_edit_handler	include/game/text_edit_window.h	set_end_edit_handler		
-member	t_text_edit_window::m_is_editing	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_is_enabled	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_max_rows	include/game/text_edit_window.h	-		
-member	t_text_edit_window::m_unknown_120	include/game/text_edit_window.h	-		
-member	t_scrolling_text_window::m_delay	include/game/text_window.h	-		
-member	t_scrolling_text_window::m_elapsed_time	include/game/text_window.h	set_elapsed_time		
-member	t_scrolling_text_window::m_end_handler	include/game/text_window.h	set_end_handler		
-member	t_scrolling_text_window::m_pixel_elapsed_time	include/game/text_window.h	-		
-member	t_scrolling_text_window::m_pixel_time	include/game/text_window.h	-		
-member	t_scrolling_text_window::m_time	include/game/text_window.h	-		
-member	t_text_window::m_buttons_are_visible	include/game/text_window.h	-		
-member	t_text_window::m_center_vertical	include/game/text_window.h	set_center_vertical		
-member	t_text_window::m_color	include/game/text_window.h	set_color		
-member	t_text_window::m_down_button	include/game/text_window.h	-		
-member	t_text_window::m_drop_shadow_color	include/game/text_window.h	-		
-member	t_text_window::m_font	include/game/text_window.h	get_font		
-member	t_text_window::m_has_drop_shadow	include/game/text_window.h	-		
-member	t_text_window::m_justification	include/game/text_window.h	set_justification		
-member	t_text_window::m_scroll_position	include/game/text_window.h	set_scroll_position		
-member	t_text_window::m_scroll_range	include/game/text_window.h	-		
-member	t_text_window::m_scroll_step	include/game/text_window.h	-		
-member	t_text_window::m_scrollbar	include/game/text_window.h	-		
-member	t_text_window::m_scrollbar_is_visible	include/game/text_window.h	-		
-member	t_text_window::m_scrolls_by_itself	include/game/text_window.h	-		
-member	t_text_window::m_start_at_bottom	include/game/text_window.h	set_start_at_bottom		
-member	t_text_window::m_text	include/game/text_window.h	get_text		
-member	t_text_window::m_text_width	include/game/text_window.h	-		
-member	t_text_window::m_up_button	include/game/text_window.h	-		
-member	t_text_window::m_wrapped_text	include/game/text_window.h	set_wrapped_text		
+member	t_text_edit_window::m_caret_color	include/game/text_edit_window.h	-	keep	the color that the caret window gets
+member	t_text_edit_window::m_caret_position	include/game/text_edit_window.h	-	keep	position_caret() of the debug map puts the caret behind so many characters
+member	t_text_edit_window::m_caret_row	include/game/text_edit_window.h	-	keep	the row of the wrapped text in which the caret stands
+member	t_text_edit_window::m_caret_window	include/game/text_edit_window.h	-	keep	build_caret_window() of the debug map makes it
+member	t_text_edit_window::m_change_handler	include/game/text_edit_window.h	set_change_handler	keep	the word of set_change_handler of the debug map
+member	t_text_edit_window::m_end_edit_handler	include/game/text_edit_window.h	set_end_edit_handler	keep	the word of set_end_edit_handler of the debug map
+member	t_text_edit_window::m_is_editing	include/game/text_edit_window.h	-	keep	begin_edit() of the debug map sets it
+member	t_text_edit_window::m_is_enabled	include/game/text_edit_window.h	-	keep	enable() of the debug map sets it
+member	t_text_edit_window::m_max_rows	include/game/text_edit_window.h	-	keep	the rows that fit into the window; key_press() takes no character that makes more
+member	t_text_edit_window::m_unknown_120	include/game/text_edit_window.h	-	unresolved	always 0 and never read. Settled by: a program that reads it
+member	t_scrolling_text_window::m_delay	include/game/text_window.h	-	keep	the delay that set_delay() of the idle processor gets
+member	t_scrolling_text_window::m_elapsed_time	include/game/text_window.h	set_elapsed_time	keep	the word of set_elapsed_time of the debug map
+member	t_scrolling_text_window::m_end_handler	include/game/text_window.h	set_end_handler	keep	the word of set_end_handler of the debug map
+member	t_scrolling_text_window::m_pixel_elapsed_time	include/game/text_window.h	-	keep	on_idle() adds the delay to it and begins again at 0 when the text has moved
+member	t_scrolling_text_window::m_pixel_time	include/game/text_window.h	-	keep	the whole time divided by the pixels of the way; the text moves by one pixel after it
+member	t_scrolling_text_window::m_time	include/game/text_window.h	-	keep	the parameter time of the constructor, for the whole text
+member	t_text_window::m_buttons_are_visible	include/game/text_window.h	-	keep	init_scrollbar() sets it for a low window, and paint() leaves room for the two buttons then
+member	t_text_window::m_center_vertical	include/game/text_window.h	set_center_vertical	keep	the word of set_center_vertical of the debug map
+member	t_text_window::m_color	include/game/text_window.h	set_color	keep	the word of set_color of the debug map
+member	t_text_window::m_down_button	include/game/text_window.h	-	keep	made from the layers "down", and its handler is the proven button_scroll_down_arrow
+member	t_text_window::m_drop_shadow_color	include/game/text_window.h	-	keep	set_drop_shadow() of the debug map sets it
+member	t_text_window::m_font	include/game/text_window.h	get_font	keep	the word of get_font of the debug map
+member	t_text_window::m_has_drop_shadow	include/game/text_window.h	-	keep	set_drop_shadow() of the debug map sets it
+member	t_text_window::m_justification	include/game/text_window.h	set_justification	keep	the word of set_justification of the debug map
+member	t_text_window::m_scroll_position	include/game/text_window.h	set_scroll_position	keep	the word of set_scroll_position of the debug map
+member	t_text_window::m_scroll_range	include/game/text_window.h	-	keep	the highest position of the scroll bar: set_max_value() of the debug map gets it
+member	t_text_window::m_scroll_step	include/game/text_window.h	-	keep	the height of the text for one step of the range, or one pixel; written four times and never read
+member	t_text_window::m_scrollbar	include/game/text_window.h	-	keep	init_scrollbar() of the debug map makes it
+member	t_text_window::m_scrollbar_is_visible	include/game/text_window.h	-	keep	init_scrollbar() sets it with set_visible(), and paint() leaves room for the bar then
+member	t_text_window::m_scrolls_by_itself	include/game/text_window.h	-	keep	t_scrolling_text_window hands over true; the window has no bar and no buttons then
+member	t_text_window::m_start_at_bottom	include/game/text_window.h	set_start_at_bottom	keep	the word of set_start_at_bottom of the debug map
+member	t_text_window::m_text	include/game/text_window.h	get_text	keep	the word of get_text of the debug map
+member	t_text_window::m_text_width	include/game/text_window.h	-	keep	the result of wrap_text() of the font; get_wrapped_height() takes it as the width
+member	t_text_window::m_up_button	include/game/text_window.h	-	keep	made from the layers "up", and its handler is the proven button_scroll_up_arrow
+member	t_text_window::m_wrapped_text	include/game/text_window.h	set_wrapped_text	keep	the word of set_wrapped_text of the debug map
 member	t_thieves_guild_window::m_army_bars	include/game/thieves_guild_window.h	-		
 member	t_thieves_guild_window::m_bitmaps	include/game/thieves_guild_window.h	-		
 member	t_thieves_guild_window::m_income_bars	include/game/thieves_guild_window.h	-		
 member	t_thieves_guild_window::m_town_bars	include/game/thieves_guild_window.h	-		
-member	t_thread::m_data	include/game/thread.h	-		
+member	t_thread::m_data	include/game/thread.h	-	keep	a t_owned_ptr to the t_data of the debug map
 member	t_threat_footprint::m_angles	include/game/threat_footprint.h	get_angles	keep	the proven get_angles() returns it
 member	t_threat_footprint::m_arc	include/game/threat_footprint.h	-	keep	the parameter of the constructor in degrees; nobody reads it
 member	t_threat_footprint::m_direction	include/game/threat_footprint.h	-	keep	the parameter of the constructor; nobody reads it
 member	t_tile_visibility_data::m_anti_stealth	include/game/tile_visibility_data.h	get_anti_stealth	keep	get_anti_stealth returns it
 member	t_tile_visibility_data::m_is_visible	include/game/tile_visibility_data.h	is_visible	keep	is_visible returns it
-member	t_timed_callback::m_handler	include/game/timed_callback.h	-		
+member	t_timed_callback::m_handler	include/game/timed_callback.h	-	keep	the parameter handler of start(), which on_idle() calls
 member	t_timed_event::m_first_occurrence	include/game/timed_event.h	get_first_occurrence	keep	the word of get_first_occurrence of the debug map
 member	t_timed_event::m_recurrence_interval	include/game/timed_event.h	get_recurrence_interval	keep	the word of get_recurrence_interval of the debug map
-member	t_timed_window::m_drift	include/game/timed_window.h	get_drift		
-member	t_timed_window::m_drift_delay	include/game/timed_window.h	-		
-member	t_timed_window::m_duration	include/game/timed_window.h	-		
-member	t_timed_window::m_end_handler	include/game/timed_window.h	set_end_handler		
-member	t_timed_window::m_last_drift_time	include/game/timed_window.h	-		
-member	t_timed_window::m_last_time	include/game/timed_window.h	-		
-member	t_toggle_button::m_is_locked	include/game/toggle_button.h	-		
-member	t_toggle_button::m_stays_pressed	include/game/toggle_button.h	-		
+member	t_timed_window::m_drift	include/game/timed_window.h	get_drift	keep	the word of get_drift of the debug map
+member	t_timed_window::m_drift_delay	include/game/timed_window.h	-	keep	the parameter drift_delay of the constructor
+member	t_timed_window::m_duration	include/game/timed_window.h	-	keep	the parameter duration of the constructor; on_idle() counts it down
+member	t_timed_window::m_end_handler	include/game/timed_window.h	set_end_handler	keep	the word of set_end_handler of the debug map
+member	t_timed_window::m_last_drift_time	include/game/timed_window.h	-	keep	when the window moved last
+member	t_timed_window::m_last_time	include/game/timed_window.h	-	keep	when on_idle() ran last
+member	t_toggle_button::m_is_locked	include/game/toggle_button.h	-	keep	a locked button ignores mouse and keys, but looks as before
+member	t_toggle_button::m_stays_pressed	include/game/toggle_button.h	-	keep	a second click does not release the button: only its group does
 member	t_guild_spell::is_available	include/game/town.h	-		
 member	t_guild_spell::spell	include/game/town.h	-		
 member	t_town::m_ai_data_cache	include/game/town.h	-		
@@ -10428,41 +10428,41 @@ member	t_turn_duration_timer_suspender::m_timer	include/game/turn_duration_timer
 member	t_underlay_adv_object_image_base::m_subimage	include/game/underlay_adv_object_image.h	get_subimage		
 member	t_underlay_adv_object_subimage_base::m_image	include/game/underlay_adv_object_image.h	get_image		
 member	t_university_diploma::skills	include/game/university_diploma.h	-		
-member	t_vector_set::m_data	include/game/vector_set.h	-		
+member	t_vector_set::m_data	include/game/vector_set.h	-	keep	the vector t_data that keeps the keys
 member	t_viewed_list::m_viewers	include/game/viewed_list.h	-		
 member	t_visibility_point::m_anti_stealth	include/game/visibility_point.h	get_anti_stealth	keep	the word of get_anti_stealth of the debug map
 member	t_visibility_point::m_visibility	include/game/visibility_point.h	get_visibility	keep	the word of get_visibility of the debug map
 member	t_war_institute::m_allowed_skills	include/game/war_institute.h	-		
 member	t_war_institute::m_preferred_skills	include/game/war_institute.h	-		
-member	t_wave_stream::m_data	include/game/wave_stream.h	-		
-member	t_wave_stream::m_position	include/game/wave_stream.h	-		
-member	t_wave_stream::m_size	include/game/wave_stream.h	-		
+member	t_wave_stream::m_data	include/game/wave_stream.h	-	keep	the t_shared_array of the constructor
+member	t_wave_stream::m_position	include/game/wave_stream.h	-	keep	the bytes that read() has given
+member	t_wave_stream::m_size	include/game/wave_stream.h	-	keep	the parameter size of the constructor
 member	t_weekly_generator::m_days_left	include/game/weekly_generator.h	-		
 member	t_weekly_generator::m_production	include/game/weekly_generator.h	get_production		
-member	t_window::m_children	include/game/window.h	-		
-member	t_window::m_cursor	include/game/window.h	get_cursor		
-member	t_window::m_drop_shadow	include/game/window.h	set_drop_shadow		
-member	t_window::m_has_mouse	include/game/window.h	-		
-member	t_window::m_help_balloon_text	include/game/window.h	get_help_balloon_text		
-member	t_window::m_invalid_region	include/game/window.h	-		
-member	t_window::m_is_invalid	include/game/window.h	-		
-member	t_window::m_is_open	include/game/window.h	is_open		
-member	t_window::m_is_visible	include/game/window.h	is_visible		
-member	t_window::m_modal_result	include/game/window.h	-		
-member	t_window::m_parent	include/game/window.h	get_parent		
-member	t_window::m_position	include/game/window.h	-		
-member	t_window::m_right_click_text	include/game/window.h	get_right_click_text		
-member	t_window::m_screen_rect	include/game/window.h	get_screen_rect		
-member	t_window::m_transparency	include/game/window.h	get_transparency		
-member	t_window::m_transparent_regions	include/game/window.h	-		
-member	t_window::m_visible_regions	include/game/window.h	get_visible_regions		
-member	t_window_background::m_bitmaps	include/game/window_background.h	-		
-member	t_window_background::m_border	include/game/window_background.h	-		
-member	t_window_background::m_extent	include/game/window_background.h	-		
+member	t_window::m_children	include/game/window.h	-	keep	add_child() of the debug map puts them in; get_children_begin() gives its beginning
+member	t_window::m_cursor	include/game/window.h	get_cursor	keep	the word of get_cursor of the debug map
+member	t_window::m_drop_shadow	include/game/window.h	set_drop_shadow	keep	the word of set_drop_shadow of the debug map
+member	t_window::m_has_mouse	include/game/window.h	-	keep	capture_mouse() of the debug map sets it, release_mouse() takes it back
+member	t_window::m_help_balloon_text	include/game/window.h	get_help_balloon_text	keep	the word of get_help_balloon_text of the debug map
+member	t_window::m_invalid_region	include/game/window.h	-	keep	invalidate() of the debug map adds to it
+member	t_window::m_is_invalid	include/game/window.h	-	keep	set when the window stands in the list of those that have to be painted
+member	t_window::m_is_open	include/game/window.h	is_open	keep	the word of is_open of the debug map
+member	t_window::m_is_visible	include/game/window.h	is_visible	keep	the word of is_visible of the debug map
+member	t_window::m_modal_result	include/game/window.h	-	keep	run_modal() of the debug map gives it back
+member	t_window::m_parent	include/game/window.h	get_parent	keep	the word of get_parent of the debug map
+member	t_window::m_position	include/game/window.h	-	keep	the place in the m_children of the parent; the proven move_before takes such an iterator as `position`
+member	t_window::m_right_click_text	include/game/window.h	get_right_click_text	keep	the word of get_right_click_text of the debug map
+member	t_window::m_screen_rect	include/game/window.h	get_screen_rect	keep	the word of get_screen_rect of the debug map
+member	t_window::m_transparency	include/game/window.h	get_transparency	keep	the word of get_transparency of the debug map
+member	t_window::m_transparent_regions	include/game/window.h	-	keep	rename list: m_obscured_regions, for the proven clear_obscured_regions() does nothing but empty it, here and in all children. By its place between m_is_open and m_parent, too. Used in game_window.cpp of another lane
+member	t_window::m_visible_regions	include/game/window.h	get_visible_regions	keep	the word of get_visible_regions of the debug map
+member	t_window_background::m_bitmaps	include/game/window_background.h	-	keep	the t_dialog_box_bitmaps of the constructor
+member	t_window_background::m_border	include/game/window_background.h	-	keep	get_left_border() of the debug map and its sisters give the four sides back
+member	t_window_background::m_extent	include/game/window_background.h	-	keep	the extent of the eight layers of the frame
 member	t_window_clip_list::m_extent	include/game/window_clip_list.h	-	keep	The rectangle around all, which update_extent, a proven name, computes
 member	t_window_clip_list::m_rects	include/game/window_clip_list.h	-	keep	The rectangles; begin and end are those of this list
 member	t_window_paint_surface::m_bitmap	include/game/window_paint_surface.h	get_bitmap	keep	get_bitmap returns it
-member	t_window_rect::windows	include/game/window_rect.h	-		
+member	t_window_rect::windows	include/game/window_rect.h	-	keep	the windows that show in the rectangle; the clip lists join it where rectangles overlap
 member	t_windows_game::m_icon	include/game/windows_game.h	-		
 member	t_windows_game::m_menu	include/game/windows_game.h	-		
 member	t_windows_game::m_name	include/game/windows_game.h	-		
@@ -10705,7 +10705,7 @@ member	-::t_button_map::building	src/game/buy_building_window.cpp	-
 member	-::t_button_map::button	src/game/buy_building_window.cpp	-		
 member	-::t_button_map_list::data	src/game/buy_building_window.cpp	-		
 member	-::t_button_map_list::size	src/game/buy_building_window.cpp	-		
-member	t_cache_base_list::m_lock	src/game/cache_base.cpp	lock		
+member	t_cache_base_list::m_lock	src/game/cache_base.cpp	lock	keep	a t_data_lock; lock() and unlock() of the debug map pass on to it
 member	-::t_campaign_file_opener::m_stream	src/game/campaign_file_header.cpp	-		
 member	-::t_file_name_body::m_file_name	src/game/campaign_file_ref.cpp	-		
 member	-::t_standard_campaign_id_body::m_id	src/game/campaign_file_ref.cpp	-		
@@ -10811,7 +10811,7 @@ member	-::t_surrender_request_listener::m_player_id	src/game/combat_window.cpp	-
 member	-::t_terrain_texture::alternate	src/game/combat_window.cpp	-	keep	the proven get_alternate_texture returns it
 member	-::t_terrain_texture::preferred	src/game/combat_window.cpp	-	keep	the proven get_preferred_texture returns it
 member	-::t_terrain_texture::terrain	src/game/combat_window.cpp	-	keep	the index of the row in get_preferred_texture
-member	-::t_registry_key::m_key	src/game/configuration.cpp	-		
+member	-::t_registry_key::m_key	src/game/configuration.cpp	-	keep	the HKEY that RegCreateKeyEx gives
 member	-::t_ability_property::help	src/game/creature_ability_properties.cpp	-		
 member	-::t_ability_property::name	src/game/creature_ability_properties.cpp	-		
 member	-::t_property_table::m_properties	src/game/creature_ability_properties.cpp	-		
@@ -10844,7 +10844,7 @@ member	-::t_dwelling_creature::creature	src/game/creature_traits.cpp	-
 member	-::t_dwelling_creature::dwelling	src/game/creature_traits.cpp	-		
 member	get_missile_type::t_creature_missile::creature	src/game/creature_traits.cpp	-		
 member	get_missile_type::t_creature_missile::missile	src/game/creature_traits.cpp	-		
-member	t_data_lock::t_data::m_section	src/game/data_lock.cpp	-		
+member	t_data_lock::t_data::m_section	src/game/data_lock.cpp	-	keep	the CRITICAL_SECTION
 member	-::t_artifact_definition::effects	src/game/default_artifacts.cpp	-		
 member	-::t_artifact_trait::m_type	src/game/default_artifacts.cpp	get_type		
 member	-::t_trait_base::m_definition	src/game/default_artifacts.cpp	-		
@@ -10948,14 +10948,14 @@ member	t_view_world_dialog::t_impl::m_surface_button	src/game/dialog_view_world.
 member	t_view_world_dialog::t_impl::m_underground_button	src/game/dialog_view_world.cpp	-	keep	made from g_underground_button of the debug map
 member	t_view_world_dialog::t_impl::m_zoom_bitmaps	src/game/dialog_view_world.cpp	-	keep	the group button.magnify
 member	t_view_world_dialog::t_impl::m_zoom_buttons	src/game/dialog_view_world.cpp	-	keep	create_zoom_button of the debug map adds the three buttons to it
-member	t_diff_state::new_buffer	src/game/diff.cpp	-		
-member	t_diff_state::new_position	src/game/diff.cpp	-		
-member	t_diff_state::new_size	src/game/diff.cpp	-		
-member	t_diff_state::old_buffer	src/game/diff.cpp	-		
-member	t_diff_state::old_position	src/game/diff.cpp	-		
-member	t_diff_state::old_size	src/game/diff.cpp	-		
-member	-::t_direction_properties::name	src/game/direction.cpp	-		
-member	-::t_direction_properties::offset	src/game/direction.cpp	-		
+member	t_diff_state::new_buffer	src/game/diff.cpp	-	keep	the parameter new_buffer of create_diff
+member	t_diff_state::new_position	src/game/diff.cpp	-	keep	the place in it, up to which all is written
+member	t_diff_state::new_size	src/game/diff.cpp	-	keep	the size of new_buffer
+member	t_diff_state::old_buffer	src/game/diff.cpp	-	keep	the parameter old_buffer of create_diff
+member	t_diff_state::old_position	src/game/diff.cpp	-	keep	the place in it that belongs to new_position
+member	t_diff_state::old_size	src/game/diff.cpp	-	keep	the size of old_buffer
+member	-::t_direction_properties::name	src/game/direction.cpp	-	keep	get_direction_name of the debug map gives it back
+member	-::t_direction_properties::offset	src/game/direction.cpp	-	keep	get_direction_offset of the debug map gives it back
 member	-::t_entire_map_bitmap_creater::m_back_buffer	src/game/dump_entire_map_image.cpp	-	keep	create_back_buffer of the debug map makes it
 member	-::t_entire_map_bitmap_creater::m_map_renderer	src/game/dump_entire_map_image.cpp	-	keep	the t_map_renderer that draws into it
 member	-::t_armageddon::m_releaser	src/game/fireball.cpp	-	keep	set in the constructor, read in execute
@@ -11090,7 +11090,7 @@ member	-::t_mass_spell_register::m_factories	src/game/mass_spell.cpp	-	keep	set 
 member	-::t_spell_pair::mass_spell	src/game/mass_spell.cpp	-	keep	the spell for all that t_mass_spell_register enters
 member	-::t_spell_pair::spell	src/game/mass_spell.cpp	-	keep	the spell for one creature that the factory gets
 member	-::t_material_cache::m_icons	src/game/material_icons.cpp	-		
-member	-::t_memory_window::m_megabytes	src/game/memory_window.cpp	-		
+member	-::t_memory_window::m_megabytes	src/game/memory_window.cpp	-	keep	the number that the text shows; on_idle() writes the text only when it changes
 member	-::t_intersecting_metatile_info::covers_tile	src/game/metatile_map.cpp	-	keep	Whether the metatile covers the tile completely; the lower ones are not needed then
 member	-::t_intersecting_metatile_info::ordinal	src/game/metatile_map.cpp	-	native	The debug map has t_intersecting_metatile_info_ordinal_compare, which compares it
 member	-::t_intersecting_metatile_info::point	src/game/metatile_map.cpp	-	keep	The point of the metatile, for set_intersecting_metatile_points
@@ -11136,9 +11136,9 @@ member	-::t_function_entry::m_subtypes	src/game/object_registration.cpp	-
 member	-::t_object_creator::m_entries	src/game/object_registration.cpp	-		
 member	-::t_subtype_table::m_default	src/game/object_registration.cpp	-		
 member	-::t_subtype_table::m_factories	src/game/object_registration.cpp	-		
-member	-::t_panic_move::m_creature	src/game/panic.cpp	-		
-member	-::t_panic_move::m_message	src/game/panic.cpp	-		
-member	-::t_panic_move::m_path	src/game/panic.cpp	-		
+member	-::t_panic_move::m_creature	src/game/panic.cpp	-	keep	the parameter creature of the constructor
+member	-::t_panic_move::m_message	src/game/panic.cpp	-	keep	the parameter message of the constructor
+member	-::t_panic_move::m_path	src/game/panic.cpp	-	keep	the parameter path of the constructor
 member	-::t_enemy_point_filterer_data::enemy_near	src/game/player.cpp	-	keep	enemy_point_filterer sets what it points to if a cell was ruled out
 member	-::t_enemy_point_filterer_data::marker	src/game/player.cpp	-	keep	the t_adventure_enemy_marker that enemy_point_filterer asks
 member	-::t_fader::m_window	src/game/puzzle_window.cpp	-	keep	the window whose on_idle it calls
@@ -11197,47 +11197,47 @@ member	-::t_increase_experience_execution_context::m_adventure_map	src/game/scri
 member	-::t_increase_experience_execution_context::m_experience	src/game/script_increase_experience.cpp	-		
 member	-::t_increase_experience_execution_context::m_hero	src/game/script_increase_experience.cpp	-		
 member	-::t_increase_experience_execution_context::m_player	src/game/script_increase_experience.cpp	-		
-member	-::t_animator::m_menu	src/game/scroll_menu.cpp	-		
-member	-::t_scrollbar_button::m_mouse_leaving_handler	src/game/scrollbar.cpp	-		
-member	t_signal::t_data::m_event	src/game/signal.cpp	-		
-member	-::t_creature_select_array_window::m_rings	src/game/skeleton_transformer_window.cpp	-		
+member	-::t_animator::m_menu	src/game/scroll_menu.cpp	-	keep	the menu whose animate() of the debug map it calls
+member	-::t_scrollbar_button::m_mouse_leaving_handler	src/game/scrollbar.cpp	-	keep	mouse_leaving() calls it
+member	t_signal::t_data::m_event	src/game/signal.cpp	-	keep	the HANDLE of CreateEvent
+member	-::t_creature_select_array_window::m_rings	src/game/skeleton_transformer_window.cpp	-	keep	the picture g_creature_rings with the layers of the rings
 member	-::t_skill_properties::help_text	src/game/skill_properties.cpp	-		
 member	-::t_skill_properties::keyword	src/game/skill_properties.cpp	-		
 member	-::t_skill_properties::name	src/game/skill_properties.cpp	-		
 member	-::t_skill_properties::requirements	src/game/skill_properties.cpp	-		
-member	-::t_sound_player::m_buffer	src/game/sound.cpp	-		
-member	-::t_sound_player::m_buffer_size	src/game/sound.cpp	-		
-member	-::t_sound_player::m_bytes_left	src/game/sound.cpp	-		
-member	-::t_sound_player::m_direct_sound	src/game/sound.cpp	-		
-member	-::t_sound_player::m_fade_time	src/game/sound.cpp	-		
-member	-::t_sound_player::m_half_size	src/game/sound.cpp	-		
-member	-::t_sound_player::m_half_size_percent	src/game/sound.cpp	-		
-member	-::t_sound_player::m_is_finished	src/game/sound.cpp	-		
-member	-::t_sound_player::m_is_streamed	src/game/sound.cpp	-		
-member	-::t_sound_player::m_last_position	src/game/sound.cpp	-		
-member	-::t_sound_player::m_notify	src/game/sound.cpp	-		
-member	-::t_sound_player::m_sync_list	src/game/sound.cpp	-		
-member	-::t_sound_player::m_target_volume	src/game/sound.cpp	-		
-member	-::t_sound_player::m_volume	src/game/sound.cpp	get_volume		
-member	-::t_sync_list::m_events	src/game/sound.cpp	-		
-member	-::t_sync_list::m_handlers	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_data_lock	src/game/sound.cpp	get_data_lock		
-member	t_direct_sound_object::m_direct_sound	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_is_initialized	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_is_shut_down	src/game/sound.cpp	is_shut_down		
-member	t_direct_sound_object::m_miles_driver	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_players	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_primary_buffer	src/game/sound.cpp	-		
-member	t_direct_sound_object::m_thread	src/game/sound.cpp	-		
-member	-::t_mp3::m_compressed_size	src/game/sound_cache.cpp	-		
-member	-::t_mp3::m_file	src/game/sound_cache.cpp	-		
-member	-::t_mp3::m_offset	src/game/sound_cache.cpp	-		
-member	-::t_mp3_data_stream::m_size	src/game/sound_cache.cpp	-		
-member	-::t_mp3_data_stream::m_stream	src/game/sound_cache.cpp	-		
-member	-::t_wave::m_data	src/game/sound_cache.cpp	-		
-member	-::t_wave::m_file	src/game/sound_cache.cpp	-		
-member	-::t_wave::m_offset	src/game/sound_cache.cpp	-		
-member	-::t_wave_disk_stream::m_stream	src/game/sound_cache.cpp	-		
+member	-::t_sound_player::m_buffer	src/game/sound.cpp	-	keep	the IDirectSoundBuffer that create_buffer() of the debug map makes
+member	-::t_sound_player::m_buffer_size	src/game/sound.cpp	-	keep	the bytes of m_buffer: four seconds, or the whole sound
+member	-::t_sound_player::m_bytes_left	src/game/sound.cpp	-	keep	what fill_buffer() of the debug map has not read yet
+member	-::t_sound_player::m_direct_sound	src/game/sound.cpp	-	keep	keeps the t_direct_sound_object as long as the player lives
+member	-::t_sound_player::m_fade_time	src/game/sound.cpp	-	keep	when the volume changed last; fade_out() of the debug map sets it
+member	-::t_sound_player::m_half_size	src/game/sound.cpp	-	keep	half of m_buffer_size; fill_first_half() of the debug map fills so much
+member	-::t_sound_player::m_half_size_percent	src/game/sound.cpp	-	keep	a hundredth of m_half_size; nothing reads it
+member	-::t_sound_player::m_is_finished	src/game/sound.cpp	-	keep	fill_buffer() sets it when it had nothing left to read
+member	-::t_sound_player::m_is_streamed	src/game/sound.cpp	-	keep	false if the whole sound fits into the buffer
+member	-::t_sound_player::m_last_position	src/game/sound.cpp	-	keep	the place in the buffer behind the last byte of the sound
+member	-::t_sound_player::m_notify	src/game/sound.cpp	-	keep	an IDirectSoundNotify; always NULL, and only released
+member	-::t_sound_player::m_sync_list	src/game/sound.cpp	-	keep	the t_sync_list whose on_idle() update() calls
+member	-::t_sound_player::m_target_volume	src/game/sound.cpp	-	keep	the volume that update() goes to, step by step
+member	-::t_sound_player::m_volume	src/game/sound.cpp	get_volume	keep	the word of get_volume of the debug map
+member	-::t_sync_list::m_events	src/game/sound.cpp	-	keep	the events of Windows that on_idle() asks
+member	-::t_sync_list::m_handlers	src/game/sound.cpp	-	keep	the handler of each event
+member	t_direct_sound_object::m_data_lock	src/game/sound.cpp	get_data_lock	keep	the word of get_data_lock of the debug map
+member	t_direct_sound_object::m_direct_sound	src/game/sound.cpp	-	keep	get_directsound_ptr() of the debug map gives it back
+member	t_direct_sound_object::m_is_initialized	src/game/sound.cpp	-	keep	the constructor sets it at its end; the destructor releases DirectSound only then
+member	t_direct_sound_object::m_is_shut_down	src/game/sound.cpp	is_shut_down	keep	the word of is_shut_down of the debug map
+member	t_direct_sound_object::m_miles_driver	src/game/sound.cpp	-	keep	get_miles_digitial_driver() of the debug map gives it back; the plain spelling, since only the function has the slip
+member	t_direct_sound_object::m_players	src/game/sound.cpp	-	keep	add() and remove() of the debug map take a t_sound_player for it
+member	t_direct_sound_object::m_primary_buffer	src/game/sound.cpp	-	keep	made with DSBCAPS_PRIMARYBUFFER
+member	t_direct_sound_object::m_thread	src/game/sound.cpp	-	keep	the t_sound_thread that calls service_sounds() of the debug map
+member	-::t_mp3::m_compressed_size	src/game/sound_cache.cpp	-	keep	the size of the compressed data in the resource; nothing reads it
+member	-::t_mp3::m_file	src/game/sound_cache.cpp	-	keep	the resource file of the constructor, which get_stream() opens again
+member	-::t_mp3::m_offset	src/game/sound_cache.cpp	-	keep	the place in m_file
+member	-::t_mp3_data_stream::m_size	src/game/sound_cache.cpp	-	keep	the bytes that are left; read() counts it down
+member	-::t_mp3_data_stream::m_stream	src/game/sound_cache.cpp	-	keep	the stream of the constructor
+member	-::t_wave::m_data	src/game/sound_cache.cpp	-	keep	the samples of a small sound, for t_wave_stream
+member	-::t_wave::m_file	src/game/sound_cache.cpp	-	keep	the resource file of the constructor, which get_stream() opens again
+member	-::t_wave::m_offset	src/game/sound_cache.cpp	-	keep	the place in m_file
+member	-::t_wave_disk_stream::m_stream	src/game/sound_cache.cpp	-	keep	the stream of the constructor
 member	t_spell_displacement::m_cursor	src/game/spell_displacement.cpp	get_cursor	keep	the proven get_cursor() returns it
 member	t_spell_displacement::m_cursor_direction	src/game/spell_displacement.cpp	-	keep	get_cursor compares the direction with it and never stores the new one, see the retail bug
 member	t_spell_displacement::m_cursors	src/game/spell_displacement.cpp	-	keep	set in the constructor, read in get_cursor
@@ -11280,7 +11280,7 @@ member	-::t_sized_font::height	src/game/standard_fonts.cpp	-
 member	-::t_receive_spell::m_creature	src/game/steal_enchantment.cpp	-	keep	set in the constructor, read in operator()
 member	-::t_receive_spell::m_message	src/game/steal_enchantment.cpp	-	keep	set in the constructor, read in operator()
 member	-::t_receive_spell::m_spell	src/game/steal_enchantment.cpp	-	keep	set in the constructor, read in operator()
-member	-::t_compare_keys::m_table	src/game/string_table.cpp	-		
+member	-::t_compare_keys::m_table	src/game/string_table.cpp	-	keep	the table of the constructor, whose rows it compares
 member	-::t_summon_smoke::m_model	src/game/summon_obstacle.cpp	-	keep	set in the constructor, read in get_footprint_size
 member	-::t_summon_smoke::m_model_cache	src/game/summon_obstacle.cpp	-	keep	set in the constructor, read in place_smoke
 member	t_teleport_spell::m_cursor	src/game/teleport_spell.cpp	-	keep	set in the constructor, read in mouse_move
@@ -11291,10 +11291,10 @@ member	-::t_terrain_type_properties::basic_terrain	src/game/terrain.cpp	-	keep	g
 member	-::t_terrain_type_properties::subtypes	src/game/terrain.cpp	-	keep	A name and a description for each subtype
 member	-::t_terrain_type_properties_base::description	src/game/terrain.cpp	-	keep	get_terrain_type_description returns it
 member	-::t_terrain_type_properties_base::name	src/game/terrain.cpp	-	keep	get_terrain_type_name returns it
-member	-::t_caret_window::m_color	src/game/text_edit_window.cpp	set_color		
-member	-::t_caret_window::m_is_shown	src/game/text_edit_window.cpp	-		
-member	t_thread::t_data::m_handle	src/game/thread.cpp	-		
-member	t_thread::t_data::m_stop_requested	src/game/thread.cpp	-		
+member	-::t_caret_window::m_color	src/game/text_edit_window.cpp	set_color	keep	the word of set_color of the debug map
+member	-::t_caret_window::m_is_shown	src/game/text_edit_window.cpp	-	keep	on_idle() turns it round, and paint() draws nothing without it
+member	t_thread::t_data::m_handle	src/game/thread.cpp	-	keep	the HANDLE of CreateThread
+member	t_thread::t_data::m_stop_requested	src/game/thread.cpp	-	keep	stop_requested() of the debug map gives it back
 member	-::t_key::arc	src/game/threat_footprint.cpp	-	keep	the key of the footprints: the parameters of get_threat_footprint
 member	-::t_key::direction	src/game/threat_footprint.cpp	-	keep	the key of the footprints: the parameters of get_threat_footprint
 member	-::t_key::size	src/game/threat_footprint.cpp	-	keep	the key of the footprints: the parameters of get_threat_footprint

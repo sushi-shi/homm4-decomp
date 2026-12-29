@@ -87,8 +87,16 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   constructors at `0x55fe80` and `0x560180`. A common `create_model` loses one at `0x5603e0`. Revisit that split if
   another version retains either call. The visitor overloads in `eb180a880` only add const. All 6,720 comparisons across
   the 52 consumers were unchanged.
-- **Next, events.** Check the army, hero, garrison and town event lists against the corresponding game readers. Share
-  the built-in event definitions with the game where both images agree on order, meaning and count.
+- **Events.** `a9df9f4b9` shared the army, garrison and town enums in the same way as hero events. All 1,917 editor
+  comparisons in 17 units and 9,655 game comparisons in 146 units held. `e000ea7e5` finished the outpost and garrison
+  owner bytes. The event lists still have local readers. Army and hero call three distinct functions each. Moving the
+  template to an unnamed namespace in the list header makes the six names ambiguous and changes names in the map.
+  Keep each owner's local copy until a shared reader can preserve the six targets. All 888 comparisons held after
+  restoring them. The generic vector writer loses `0x5bb380`, the short writer, and changes both garrison writers.
+  Keep the member loops. The generic import loop also adds a call in the exception path of `0x5b8c80`. Check retention
+  of that call before substituting the template. The reviewed town and garrison units kept all 217 comparisons.
+- **Next, heroes and spells.** Check hero bonus slots against the map, game reader and dialog 272. Review the
+  conservatories' spell reads and the hero's older level, skill, portrait and biography fields together.
 - **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
   in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
   Take toolkit layout, map windows and brush control flow after their current matching work.

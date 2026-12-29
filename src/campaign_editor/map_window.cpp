@@ -1460,9 +1460,9 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 		cell.height = cell.new_height;
 		cell.is_open = false;
 
-		for (int direction = 0; direction < k_direction_count; direction++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(direction);
 			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))
@@ -1683,9 +1683,9 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 		}
 		cell.is_open = false;
 
-		for (int direction = 0; direction < k_direction_count; direction++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(direction);
 			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))

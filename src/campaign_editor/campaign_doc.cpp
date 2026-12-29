@@ -691,9 +691,9 @@ namespace
 
 		for (t_vector_set<t_map_point_2d>::const_iterator end = points.end(), point = points.begin(); point != end; ++point)
 		{
-			for (int direction = 0; direction < k_direction_count; ++direction)
+			for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 			{
-				t_map_point_2d neighbor = *point + get_direction_offset(t_direction(direction));
+				t_map_point_2d neighbor = *point + get_direction_offset(direction);
 
 				if (map.is_valid(neighbor))
 					result.insert(neighbor);

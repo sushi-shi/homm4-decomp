@@ -4400,7 +4400,6 @@ rva	size	kind	name	unit	evidence
 0xa2bb0	0x97	function	?clone@?$t_editor_script_action_subtype_base@$0CK@@@UBE?AV?$auto_ptr@Vt_editor_script_action@@@std@@XZ	-	body
 0xa2c50	0x43	function	?equals@?$t_editor_script_action_subtype_base@$0CK@@@UBE_NABVt_editor_script_action@@@Z	-	body
 0xa2ca0	0x28	function	?get_description@?$t_editor_script_action_subtype_base@$0CK@@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_edit_script_context_info@@H@Z	-	referent
-0xa2ca0	0x28	function	?get_description@?$t_editor_script_action_subtype_base@$0CK@@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_context@@H@Z	-	referent
 0xa2cd0	0x12	function	?accept@?$t_editor_script_action_subtype_base@$0BM@@@UBEXAAVt_editor_script_action_visitor@@@Z	-	body
 0xa2cf0	0x12	function	?accept@?$t_editor_script_action_subtype_base@$0BM@@@UAEXAAVt_editor_script_action_visitor@@@Z	-	body
 0xa2d10	0x55	function	?clone@?$t_editor_script_action_subtype_base@$0BM@@@UBE?AV?$auto_ptr@Vt_editor_script_action@@@std@@XZ	-	referent
@@ -11496,7 +11495,6 @@ rva	size	kind	name	unit	evidence
 0x19b650	0x1	function	_$E223	editor_script_action_subtypes	referent
 0x19b660	0xa	function	_$E222	editor_script_action_subtypes	referent
 0x19b670	0xea	function	??1?$map@W4t_script_action_type@@PBVt_external_string@@U?$less@W4t_script_action_type@@@std@@V?$allocator@PBVt_external_string@@@4@@std@@QAE@XZ	-	referent
-0x19bcf0	0x1cf	function	?get_description@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_editor_script_sequence@@W4t_script_context@@H@Z	-	referent
 0x19e0c0	0x12	function	??0t_failed_to_read_script_action@@QAE@XZ	-	referent
 0x19e0e0	0x19	function	??0t_failed_to_read_script_action@@QAE@ABV0@@Z	-	referent
 0x19e3a0	0x56	function	??1t_editor_script_branch_action_base@@QAE@XZ	-	body
@@ -13509,7 +13507,6 @@ rva	size	kind	name	unit	evidence
 0x212f20	0x3	function	?is_multiplicative@t_editor_script_numeric_expression@@UBE_NXZ	-	referent
 0x212f20	0x3	function	?is_underlay@?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@UBE_NXZ	-	referent
 0x212f20	0x3	function	?is_underlay@?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage_24@@Vt_overlay_adv_object_image_24@@@@UBE_NXZ	-	referent
-0x212f20	0x3	function	?unknown_10@t_editor_script_boolean_expression@@UBE_NXZ	-	referent
 0x212f30	0x86	function	?get_depth_offset@?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@UBEHXZ	-	body
 0x212fc0	0x4f	function	?get_rect@?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@UBE?AUt_screen_rect@@H@Z	-	body
 0x213010	0x4f	function	?get_rect@?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@UBE?AUt_screen_rect@@XZ	-	body

@@ -80,7 +80,6 @@ rva	unit	name
 0x37910	adv_object_strings	?size@?$vector@Vt_string_map@?%c:\work\campaign_editor\adv_object_strings.cpp@@V?$allocator@Vt_string_map@?%c:\work\campaign_editor\adv_object_strings.cpp@@@std@@@std@@QBEIXZ
 0x38ed0	adv_object_strings	?size@?$vector@Vt_major_type_strings@?%c:\work\campaign_editor\adv_object_strings.cpp@@V?$allocator@Vt_major_type_strings@?%c:\work\campaign_editor\adv_object_strings.cpp@@@std@@@std@@QBEIXZ
 0x3b210	adv_object_strings	??1t_string_vector@@QAE@XZ
-0x4c910	adv_object_type	??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@QAE@XZ
 0x4d4a0	adv_object_type	?find@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@QBE?AVconst_iterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
 0x4e370	adv_object_type	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@std@@QAEPAXI@Z
 0x4fc10	army_troops_dialog	??1t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@QAE@XZ
@@ -107,6 +106,8 @@ rva	unit	name
 0x68340	campaign_doc	??1t_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@UAE@XZ
 0x68940	campaign_doc	??_Gt_move_map_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@UAEPAXI@Z
 0x6c8e0	campaign_doc	??_Gt_unsupported_campaign_file@?%c:\work\campaign_editor\campaign_doc.cpp@@UAEPAXI@Z
+0x6dc80	campaign_doc	?_Buyback@?$deque@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@V?$allocator@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@@std@@@std@@IAEXXZ
+0x6de60	campaign_doc	??Giterator@?$deque@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@V?$allocator@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@@std@@@std@@QBEHABV012@@Z
 0x6e100	campaign_doc	?erase@?$vector@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAEPAUt_map_point_2d@@PAU3@0@Z
 0x6fee0	campaign_doc	?copy@std@@YIPAPAVt_campaign_doc_body_viewer@@PBQAV2@0PAPAV2@@Z
 0x92580	campaign_view	??_G?$pair@$$CBHV?$t_shared_ptr@Vt_map_window@@@@@std@@QAEPAXI@Z
@@ -229,7 +230,6 @@ rva	unit	name
 0xd6390	dialog_template_data	??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ
 0xd8bd0	dialog_template_data	??0?$vector@DV?$allocator@D@std@@@std@@QAE@ABV01@@Z
 0xd96d0	dialog_template_data	?_Construct@std@@YIXPAV?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@ABV2@@Z
-0xd9900	dialog_template_data	?insert@?$vector@DV?$allocator@D@std@@@std@@QAEPADPADABD@Z
 0xd9a90	dialog_template_data	?_Ufill@?$vector@DV?$allocator@D@std@@@std@@IAEXPADIABD@Z
 0xd9f80	direction	??1t_direction_properties@?%c:\work\campaign_editor\direction.cpp@@QAE@XZ
 0xdc5c0	dock_bar	??_Gt_floating_dock_bar@@UAEPAXI@Z
@@ -306,7 +306,6 @@ rva	unit	name
 0x1517b0	editor_adventure_map	?size@?$vector@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@V?$allocator@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@@std@@@std@@QBEIXZ
 0x153160	editor_adventure_map	?get@?$t_basic_isometric_map@Vt_isometric_tile_map_base@@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_editor_adventure_tile@@$03@@$03@@@@@@QAEAAV?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_editor_adventure_tile@@$03@@$03@@@@ABUt_level_map_point_2d@@@Z
 0x154190	editor_adventure_map	??1?$t_shared_ptr@Vt_editor_adv_object@@@@QAE@XZ
-0x1544e0	editor_adventure_map	?receive@?$t_object_script_variable_enumerator@Vt_script_variable_name_inserter@?%c:\work\campaign_editor\editor_adventure_map.cpp@@@?%c:\work\campaign_editor\editor_adventure_map.cpp@@UAEXABVt_editor_script_action@@W4t_script_context@@@Z
 0x154530	editor_adventure_map	?receive@?$t_object_script_variable_enumerator@Vt_script_variable_name_inserter@?%c:\work\campaign_editor\editor_adventure_map.cpp@@@?%c:\work\campaign_editor\editor_adventure_map.cpp@@UAEXABVt_editor_script_boolean_expression@@W4t_script_context@@@Z
 0x155430	editor_adventure_map	?put@@YIXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABE@Z
 0x155d40	editor_adventure_map	?_Destroy@std@@YIXPAVt_terrain_transition@@@Z
@@ -397,9 +396,8 @@ rva	unit	name
 0x20d110	obstacle_paint_brush_layer	?swap@?$_Tree@Ut_map_point_2d@@U?$pair@$$CBUt_map_point_2d@@H@std@@U_Kfn@?$map@Ut_map_point_2d@@HU?$less@Ut_map_point_2d@@@std@@V?$allocator@H@3@@3@U?$less@Ut_map_point_2d@@@3@V?$allocator@H@3@@std@@QAEXAAV12@@Z
 0x210b80	overlay_adv_object_image	?accept@t_overlay_adv_object_image@@UAEXAAVt_adv_object_image_visitor@@@Z
 0x210b90	overlay_adv_object_image	?accept@t_overlay_adv_object_image@@UBEXAAVt_adv_object_image_visitor@@@Z
-0x2129f0	overlay_adv_object_image	?get_frame_count@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBEHXZ
+0x212a30	overlay_adv_object_image	?get_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@H@Z
 0x212b40	overlay_adv_object_image	?get_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@XZ
-0x212b70	overlay_adv_object_image	?get_shadow_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@H@Z
 0x212c80	overlay_adv_object_image	?get_shadow_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@XZ
 0x212cb0	overlay_adv_object_image	?hit_test@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE_NHABUt_screen_point@@@Z
 0x214850	overlay_adv_object_image	?_Ucopy@?$vector@V?$t_shared_ptr@Vt_bitmap_layer@@@@V?$allocator@V?$t_shared_ptr@Vt_bitmap_layer@@@@@std@@@std@@IAEPAV?$t_shared_ptr@Vt_bitmap_layer@@@@PBV3@0PAV3@@Z
@@ -413,6 +411,7 @@ rva	unit	name
 0x22aca0	script_expression_type	?_Buynode@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z
 0x230c10	skill_properties	?insert@?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAEPAUt_skill@@PAU3@ABU3@@Z
 0x230f70	skill_properties	?_Ufill@?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@IAEXPAUt_skill@@IABU3@@Z
+0x231010	skill_properties	??A?$t_enum_map@W4t_skill_type@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_skill_type@@@Z
 0x2359f0	sorted_clip_list	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAHUbidirectional_iterator_tag@1@@Z
 0x237960	streambuf_operators	?what@t_streambuf_read_failure@@UBEPBDXZ
 0x2405a0	terrain_tool_options_dialog	?on_brush_size_clicked@t_terrain_tool_options_dialog@@IAEXXZ

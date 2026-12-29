@@ -57,11 +57,14 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return true;
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_simple_numeric_expression, 0x4)
+
+template <t_script_numeric_expression_type t_type>
+bool t_editor_script_simple_numeric_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return true;
+}
 
 template <t_script_numeric_expression_type t_type>
 inline bool operator==(t_editor_script_simple_numeric_expression<t_type> const& left,
@@ -103,10 +106,7 @@ template <t_script_numeric_expression_type t_type, class t_target>
 class t_editor_script_targeted_numeric_expression : public t_editor_script_numeric_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_targeted_numeric_expression(t_target target)
-		: m_target(target)
-	{
-	}
+	t_editor_script_targeted_numeric_expression(t_target target);
 	t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
@@ -114,25 +114,36 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		try
-		{
-			put<unsigned char>(stream, get_target());
-		}
-		catch (t_streambuf_write_failure const&)
-		{
-			return false;
-		}
-		return true;
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	t_target m_target;
 }; // SIZE(t_editor_script_targeted_numeric_expression, 0x8)
 
 template <t_script_numeric_expression_type t_type, class t_target>
-t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(
+	t_target target)
+	: m_target(target)
+{
+}
+
+template <t_script_numeric_expression_type t_type, class t_target>
+bool t_editor_script_targeted_numeric_expression<t_type, t_target>::write_data(std::streambuf& stream) const
+{
+	try
+	{
+		put<unsigned char>(stream, get_target());
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+template <t_script_numeric_expression_type t_type, class t_target>
+t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -485,10 +496,7 @@ template <t_script_boolean_expression_type t_type>
 class t_editor_script_simple_player_boolean_expression : public t_editor_script_boolean_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_simple_player_boolean_expression(t_script_player_target target)
-		: m_target(target)
-	{
-	}
+	t_editor_script_simple_player_boolean_expression(t_script_player_target target);
 	t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version);
 	t_script_player_target get_target() const
 	{
@@ -503,7 +511,15 @@ private:
 }; // SIZE(t_editor_script_simple_player_boolean_expression, 0x8)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(
+	t_script_player_target target)
+	: m_target(target)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -556,49 +572,66 @@ template <t_script_boolean_expression_type t_type>
 class t_editor_script_specific_hero_boolean_expression : public t_editor_script_boolean_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_specific_hero_boolean_expression(std::string const& hero_name)
-		: m_hero_name(hero_name)
-	{
-	}
+	t_editor_script_specific_hero_boolean_expression(std::string const& hero_name);
 	t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version);
 	std::string const& get_hero_name() const
 	{
 		return m_hero_name;
 	}
-	virtual void export_text(std::ostream& stream) const
-	{
-		::export_text(stream, m_hero_name);
-	}
-	virtual bool has_text() const
-	{
-		return true;
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			::import_text(stream).swap(m_hero_name);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_specific_hero_boolean_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_string16(stream, m_hero_name);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	std::string m_hero_name;
 }; // SIZE(t_editor_script_specific_hero_boolean_expression, 0x14)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(
+	std::string const& hero_name)
+	: m_hero_name(hero_name)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_specific_hero_boolean_expression<t_type>::export_text(std::ostream& stream) const
+{
+	::export_text(stream, m_hero_name);
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_specific_hero_boolean_expression<t_type>::has_text() const
+{
+	return true;
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_specific_hero_boolean_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		::import_text(stream).swap(m_hero_name);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_specific_hero_boolean_expression, t_base_error>();
+	}
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_specific_hero_boolean_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_hero_name);
+}
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	if (!read_string16(stream, m_hero_name) || m_hero_name.empty())
 		throw t_failed_to_read_expression();
@@ -630,10 +663,9 @@ template <t_script_boolean_expression_type t_type, class t_target>
 class t_editor_script_targeted_specific_hero_boolean_expression : public t_editor_script_boolean_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_targeted_specific_hero_boolean_expression(t_target target, std::string const& hero_name)
-		: m_target(target), m_hero_name(hero_name)
-	{
-	}
+	typedef t_target t_target_type;
+
+	t_editor_script_targeted_specific_hero_boolean_expression(t_target target, std::string const& hero_name);
 	t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
@@ -643,43 +675,12 @@ public:
 	{
 		return m_hero_name;
 	}
-	virtual void export_text(std::ostream& stream) const
-	{
-		::export_text(stream, m_hero_name);
-	}
-	virtual bool has_text() const
-	{
-		return true;
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			::import_text(stream).swap(m_hero_name);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_targeted_specific_hero_boolean_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		try
-		{
-			put<unsigned char>(stream, get_target());
-			if (!write_string16(stream, m_hero_name))
-				return false;
-		}
-		catch (t_streambuf_write_failure const&)
-		{
-			return false;
-		}
-		return true;
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	t_target    m_target;
@@ -687,7 +688,60 @@ private:
 }; // SIZE(t_editor_script_targeted_specific_hero_boolean_expression, 0x18)
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(
+	t_target target, std::string const& hero_name)
+	: m_target(target), m_hero_name(hero_name)
+{
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+void t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::export_text(
+	std::ostream& stream) const
+{
+	::export_text(stream, m_hero_name);
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+bool t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::has_text() const
+{
+	return true;
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+void t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::import_text(std::istream& stream)
+{
+	try
+	{
+		::import_text(stream).swap(m_hero_name);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_targeted_specific_hero_boolean_expression, t_base_error>();
+	}
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+bool t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::write_data(
+	std::streambuf& stream) const
+{
+	try
+	{
+		put<unsigned char>(stream, get_target());
+		if (!write_string16(stream, m_hero_name))
+			return false;
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -727,10 +781,9 @@ template <t_script_boolean_expression_type t_type, class t_target>
 class t_editor_script_targeted_alignment_boolean_expression : public t_editor_script_boolean_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_targeted_alignment_boolean_expression(t_target target, t_town_type alignment)
-		: m_target(target), m_alignment(alignment)
-	{
-	}
+	typedef t_target t_target_type;
+
+	t_editor_script_targeted_alignment_boolean_expression(t_target target, t_town_type alignment);
 	t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
@@ -742,19 +795,7 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		try
-		{
-			put<unsigned char>(stream, get_target());
-			put<unsigned char>(stream, m_alignment);
-		}
-		catch (t_streambuf_write_failure const&)
-		{
-			return false;
-		}
-		return true;
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	t_target    m_target;
@@ -762,7 +803,30 @@ private:
 }; // SIZE(t_editor_script_targeted_alignment_boolean_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(
+	t_target target, t_town_type alignment)
+	: m_target(target), m_alignment(alignment)
+{
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+bool t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::write_data(std::streambuf& stream) const
+{
+	try
+	{
+		put<unsigned char>(stream, get_target());
+		put<unsigned char>(stream, m_alignment);
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
+t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -796,20 +860,9 @@ std::string get_description(t_editor_script_has_artifact const& expression);
 class t_editor_script_has_artifact : public t_editor_script_boolean_expression_subtype_base<k_script_boolean_has_artifact>
 {
 public:
-	t_editor_script_has_artifact(t_script_player_target target, std::auto_ptr<t_editor_artifact> artifact)
-		: m_is_player_target(true), m_artifact(artifact)
-	{
-		m_target.player = target;
-	}
-	t_editor_script_has_artifact(t_script_stack_target target, std::auto_ptr<t_editor_artifact> artifact)
-		: m_is_player_target(false), m_artifact(artifact)
-	{
-		m_target.stack = target;
-	}
-	t_editor_script_has_artifact(t_editor_script_has_artifact const& other)
-		: m_is_player_target(other.m_is_player_target), m_target(other.m_target), m_artifact(other.m_artifact->clone())
-	{
-	}
+	t_editor_script_has_artifact(t_script_player_target target, std::auto_ptr<t_editor_artifact> artifact);
+	t_editor_script_has_artifact(t_script_stack_target target, std::auto_ptr<t_editor_artifact> artifact);
+	t_editor_script_has_artifact(t_editor_script_has_artifact const& other);
 	t_editor_script_has_artifact(std::streambuf& stream, int version);
 
 	bool is_player_target() const
@@ -843,6 +896,25 @@ private:
 	t_target                       m_target;
 	t_owned_ptr<t_editor_artifact> m_artifact;
 }; // SIZE(t_editor_script_has_artifact, 0x10)
+
+inline t_editor_script_has_artifact::t_editor_script_has_artifact(t_script_player_target target,
+                                                                  std::auto_ptr<t_editor_artifact> artifact)
+	: m_is_player_target(true), m_artifact(artifact)
+{
+	m_target.player = target;
+}
+
+inline t_editor_script_has_artifact::t_editor_script_has_artifact(t_script_stack_target target,
+                                                                  std::auto_ptr<t_editor_artifact> artifact)
+	: m_is_player_target(false), m_artifact(artifact)
+{
+	m_target.stack = target;
+}
+
+inline t_editor_script_has_artifact::t_editor_script_has_artifact(t_editor_script_has_artifact const& other)
+	: m_is_player_target(other.m_is_player_target), m_target(other.m_target), m_artifact(other.m_artifact->clone())
+{
+}
 
 bool operator==(t_editor_script_has_artifact const& left, t_editor_script_has_artifact const& right);
 

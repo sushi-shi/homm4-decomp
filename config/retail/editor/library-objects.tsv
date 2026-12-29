@@ -364,10 +364,9 @@ start	end	library	member	compiler	segment	functions	bytes	by_bytes
 0x2d87d0	0x2d889b	NAFXCW.LIB	winmenu.obj	11/8569	.text$AFX_INIT	10	203	0
 0x2d889b	0x2d8c4f	NAFXCW.LIB	appui3.obj	11/8569	.text$AFX_INIT	6	948	6
 0x2d8c4f	0x2d8ff7	NAFXCW.LIB	afxstate.obj	11/8569	.text$AFX_INIT	26	936	10
-0x2d8ff7	0x2d900f	NAFXCW.LIB	dlgprop.obj	11/8569	.text$AFX_INIT	4	24	0
-0x2d900f	0x2d9015	NAFXCW.LIB	dlgcore.obj	11/8569	.text$AFX_INIT	1	6	0
-0x2d9015	0x2d9039	NAFXCW.LIB	winctrl1.obj	11/8569	.text$AFX_INIT	6	36	0
-0x2d9039	0x2d90f9	NAFXCW.LIB	winctrl2.obj	11/8569	.text$AFX_INIT	13	192	1
+0x2d8ff7	0x2d9009	NAFXCW.LIB	dlgprop.obj	11/8569	.text$AFX_INIT	3	18	0
+0x2d9009	0x2d902d	NAFXCW.LIB	winctrl1.obj	11/8569	.text$AFX_INIT	6	36	0
+0x2d902d	0x2d90f9	NAFXCW.LIB	winctrl2.obj	11/8569	.text$AFX_INIT	15	204	1
 0x2d90f9	0x2d90ff	NAFXCW.LIB	doccore.obj	11/8569	.text$AFX_INIT	1	6	0
 0x2d90ff	0x2d916f	NAFXCW.LIB	except.obj	11/8569	.text$AFX_INIT	10	112	0
 0x2d916f	0x2d9230	NAFXCW.LIB	thrdcore.obj	11/8569	.text$AFX_INIT	6	193	2

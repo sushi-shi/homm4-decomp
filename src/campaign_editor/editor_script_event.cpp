@@ -3,7 +3,7 @@
 #include "editor_script_event.h"
 
 #include "editor_script_action_io.h"
-#include "editor_script_sequence.h"
+#include "editor_script_action_subtypes.h"
 #include "streambuf_operators.h"
 
 char const* t_editor_script_event::t_read_failure::what() const

@@ -86,20 +86,22 @@ def parts() -> list[Part]:
 
 
 def apart(spans: list[Part], program: Pe) -> list[Part]:
-    """`spans` with the functions that LINK chose between ours and a library's in sections of their own."""
-    size = {function.rva: function.size for function in tables.functions()}
+    """`spans` with what LINK chose between the Toolkit's and a library's in sections of their own."""
     for row in tsv.read(REQUESTS):
-        if row["kind"] in ("inline", "equal"):
+        if row["kind"] in ("inline", "type", "equal"):
             at, name = int(row["at"], 16), row["name"]
             index = next(index for index, part in enumerate(spans) if at in part)
-            whole, stop = spans[index], at + size[at]
-            pieces = [replace(whole, end=at), replace(whole, start=at, end=stop, once=name), replace(whole, start=stop)]
+            whole, stop = spans[index], at + int.from_bytes(twin(name)[:4], "little")
+            behind = stop + -stop % whole.alignment
+            if any(program.read(stop, behind - stop)):
+                raise SystemExit(f"[link] {name} does not end at {stop:#x}")
+            pieces = [replace(whole, end=at), replace(whole, start=at, end=stop, once=name), replace(whole, start=behind)]
             spans[index:index + 1] = [piece for piece in pieces if piece.start < piece.end]
     return spans
 
 
 def twin(name: str) -> bytes:
-    """What the library's object says of the section of this function: its length, relocations, checksum, and how LINK chooses."""
+    """What the library's object says of the section of this name: its length, relocations, checksum, and how LINK chooses."""
     for compiler, relative in libraries.archives():
         for member, data in coff.members(toolchain(compiler) / relative):
             if name.encode("latin-1") in data:
@@ -343,7 +345,7 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         obj = objects[library]
         obj.sections.append(part.section(program))
         owner[part] = library, len(obj.sections)
-        if part.once:                       # the name of the section comes first, the function behind it
+        if part.once:                       # the name of the section comes first, its own behind it
             obj.symbols.append(coff.Symbol(part.name, 0, len(obj.sections), 0, coff.STATIC, twin(part.once)[:18]))
 
     def address(rva: int) -> tuple[str, int, int]:
@@ -364,8 +366,8 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         if library and library != address(site)[0] and not define.get(dest):
             define[dest] = {f"stingray_{dest:x}"}
     for row in tsv.read(REQUESTS):
-        if row["kind"] in ("inline", "equal"):
-            define[at] = define.get(at := int(row["at"], 16), set()) | {row["name"] if row["kind"] == "inline" else f"stingray_{at:x}"}
+        if row["kind"] in ("inline", "type", "equal"):
+            define[at] = define.get(at := int(row["at"], 16), set()) | {row["name"] if row["kind"] != "equal" else f"stingray_{at:x}"}
 
     symbols: dict[tuple[str, int | str], coff.Symbol] = {}
     called = {int(row["at"], 16): row["name"] for row in tsv.read(REQUESTS) if row["kind"] == "site"}

@@ -25,16 +25,10 @@ template <class t_subexpression>
 class t_editor_script_binary_expression
 {
 public:
-	t_editor_script_binary_expression(std::auto_ptr<t_subexpression> left_subexpression, std::auto_ptr<t_subexpression> right_subexpression)
-		: m_left_subexpression(left_subexpression), m_right_subexpression(right_subexpression)
-	{
-	}
+	t_editor_script_binary_expression(std::auto_ptr<t_subexpression> left_subexpression,
+	                                  std::auto_ptr<t_subexpression> right_subexpression);
 	t_editor_script_binary_expression(std::streambuf& stream, int version);
-	t_editor_script_binary_expression(t_editor_script_binary_expression const& other)
-		: m_left_subexpression(other.m_left_subexpression->clone()),
-		  m_right_subexpression(other.m_right_subexpression->clone())
-	{
-	}
+	t_editor_script_binary_expression(t_editor_script_binary_expression const& other);
 
 	t_subexpression& get_left_subexpression()
 	{
@@ -54,24 +48,10 @@ public:
 	}
 
 protected:
-	void export_operands(std::ostream& stream) const
-	{
-		get_left_subexpression().export_text(stream);
-		get_right_subexpression().export_text(stream);
-	}
-	void import_operands(std::istream& stream)
-	{
-		get_left_subexpression().import_text(stream);
-		get_right_subexpression().import_text(stream);
-	}
-	bool operands_have_text() const
-	{
-		return get_left_subexpression().has_text() || get_right_subexpression().has_text();
-	}
-	bool write_operands(std::streambuf& stream) const
-	{
-		return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
-	}
+	void export_operands(std::ostream& stream) const;
+	void import_operands(std::istream& stream);
+	bool operands_have_text() const;
+	bool write_operands(std::streambuf& stream) const;
 
 private:
 	t_owned_ptr<t_subexpression> m_left_subexpression;
@@ -79,7 +59,49 @@ private:
 }; // SIZE(t_editor_script_binary_expression, 0x8)
 
 template <class t_subexpression>
-t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(std::streambuf& stream, int version)
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	std::auto_ptr<t_subexpression> left_subexpression, std::auto_ptr<t_subexpression> right_subexpression)
+	: m_left_subexpression(left_subexpression), m_right_subexpression(right_subexpression)
+{
+}
+
+template <class t_subexpression>
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	t_editor_script_binary_expression const& other)
+	: m_left_subexpression(other.m_left_subexpression->clone()),
+	  m_right_subexpression(other.m_right_subexpression->clone())
+{
+}
+
+template <class t_subexpression>
+void t_editor_script_binary_expression<t_subexpression>::export_operands(std::ostream& stream) const
+{
+	get_left_subexpression().export_text(stream);
+	get_right_subexpression().export_text(stream);
+}
+
+template <class t_subexpression>
+void t_editor_script_binary_expression<t_subexpression>::import_operands(std::istream& stream)
+{
+	get_left_subexpression().import_text(stream);
+	get_right_subexpression().import_text(stream);
+}
+
+template <class t_subexpression>
+bool t_editor_script_binary_expression<t_subexpression>::operands_have_text() const
+{
+	return get_left_subexpression().has_text() || get_right_subexpression().has_text();
+}
+
+template <class t_subexpression>
+bool t_editor_script_binary_expression<t_subexpression>::write_operands(std::streambuf& stream) const
+{
+	return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
+}
+
+template <class t_subexpression>
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	std::streambuf& stream, int version)
 {
 	m_left_subexpression = t_subexpression::read(stream, version);
 	if (m_left_subexpression.get() == NULL)
@@ -101,20 +123,9 @@ template <class t_subexpression>
 class t_editor_script_unary_expression
 {
 public:
-	t_editor_script_unary_expression(std::auto_ptr<t_subexpression> subexpression)
-		: m_subexpression(subexpression)
-	{
-	}
-	t_editor_script_unary_expression(std::streambuf& stream, int version)
-	{
-		m_subexpression = t_subexpression::read(stream, version);
-		if (m_subexpression.get() == NULL)
-			throw t_failed_to_read_expression();
-	}
-	t_editor_script_unary_expression(t_editor_script_unary_expression const& other)
-		: m_subexpression(other.m_subexpression->clone())
-	{
-	}
+	t_editor_script_unary_expression(std::auto_ptr<t_subexpression> subexpression);
+	t_editor_script_unary_expression(std::streambuf& stream, int version);
+	t_editor_script_unary_expression(t_editor_script_unary_expression const& other);
 
 	t_subexpression& get_subexpression()
 	{
@@ -130,6 +141,28 @@ private:
 }; // SIZE(t_editor_script_unary_expression, 0x4)
 
 template <class t_subexpression>
+t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
+	std::auto_ptr<t_subexpression> subexpression)
+	: m_subexpression(subexpression)
+{
+}
+
+template <class t_subexpression>
+t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(std::streambuf& stream, int version)
+{
+	m_subexpression = t_subexpression::read(stream, version);
+	if (m_subexpression.get() == NULL)
+		throw t_failed_to_read_expression();
+}
+
+template <class t_subexpression>
+t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
+	t_editor_script_unary_expression const& other)
+	: m_subexpression(other.m_subexpression->clone())
+{
+}
+
+template <class t_subexpression>
 inline bool operator==(t_editor_script_unary_expression<t_subexpression> const& left,
                        t_editor_script_unary_expression<t_subexpression> const& right)
 {
@@ -142,46 +175,63 @@ class t_editor_script_binary_arithmetic_expression : public t_editor_script_nume
 {
 public:
 	t_editor_script_binary_arithmetic_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-	                                             std::auto_ptr<t_editor_script_numeric_expression> right)
-		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
-	{
-	}
+	                                             std::auto_ptr<t_editor_script_numeric_expression> right);
 	t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version);
 
-	virtual void export_text(std::ostream& stream) const
-	{
-		t_editor_script_numeric_expression::export_text(stream);
-		export_operands(stream);
-	}
-	virtual bool has_text() const
-	{
-		return t_editor_script_numeric_expression::has_text()
-		    || operands_have_text();
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			t_editor_script_numeric_expression::import_text(stream);
-			import_operands(stream);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_numeric_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_binary_arithmetic_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_operands(stream);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_binary_arithmetic_expression, 0xc)
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version)
+t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
+{
+}
+
+template <t_script_numeric_expression_type t_type>
+void t_editor_script_binary_arithmetic_expression<t_type>::export_text(std::ostream& stream) const
+{
+	t_editor_script_numeric_expression::export_text(stream);
+	export_operands(stream);
+}
+
+template <t_script_numeric_expression_type t_type>
+bool t_editor_script_binary_arithmetic_expression<t_type>::has_text() const
+{
+	return t_editor_script_numeric_expression::has_text()
+	    || operands_have_text();
+}
+
+template <t_script_numeric_expression_type t_type>
+void t_editor_script_binary_arithmetic_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		t_editor_script_numeric_expression::import_text(stream);
+		import_operands(stream);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_numeric_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_binary_arithmetic_expression, t_base_error>();
+	}
+}
+
+template <t_script_numeric_expression_type t_type>
+bool t_editor_script_binary_arithmetic_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return write_operands(stream);
+}
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
 {
 }
@@ -191,20 +241,27 @@ class t_editor_script_additive_expression : public t_editor_script_binary_arithm
 {
 public:
 	t_editor_script_additive_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-	                                    std::auto_ptr<t_editor_script_numeric_expression> right)
-		: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
-	{
-	}
-	t_editor_script_additive_expression(std::streambuf& stream, int version)
-		: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
-	{
-	}
+	                                    std::auto_ptr<t_editor_script_numeric_expression> right);
+	t_editor_script_additive_expression(std::streambuf& stream, int version);
 
 	virtual bool is_additive() const
 	{
 		return true;
 	}
 }; // SIZE(t_editor_script_additive_expression, 0xc)
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
+	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
+{
+}
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(std::streambuf& stream, int version)
+	: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
+{
+}
 
 std::string get_description(t_editor_script_additive_expression<k_script_numeric_minus> const& expression);
 std::string get_description(t_editor_script_additive_expression<k_script_numeric_plus> const& expression);
@@ -226,20 +283,28 @@ class t_editor_script_multiplicative_expression : public t_editor_script_binary_
 {
 public:
 	t_editor_script_multiplicative_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-	                                          std::auto_ptr<t_editor_script_numeric_expression> right)
-		: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
-	{
-	}
-	t_editor_script_multiplicative_expression(std::streambuf& stream, int version)
-		: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
-	{
-	}
+	                                          std::auto_ptr<t_editor_script_numeric_expression> right);
+	t_editor_script_multiplicative_expression(std::streambuf& stream, int version);
 
 	virtual bool is_multiplicative() const
 	{
 		return true;
 	}
 }; // SIZE(t_editor_script_multiplicative_expression, 0xc)
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicative_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
+	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
+{
+}
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicative_expression(std::streambuf& stream,
+                                                                                             int version)
+	: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
+{
+}
 
 std::string get_description(t_editor_script_multiplicative_expression<k_script_numeric_divided_by> const& expression);
 std::string get_description(t_editor_script_multiplicative_expression<k_script_numeric_remainder> const& expression);
@@ -268,46 +333,66 @@ class t_editor_script_unary_arithmetic_expression : public t_editor_script_numer
                                                     public t_editor_script_unary_expression<t_editor_script_numeric_expression>
 {
 public:
-	t_editor_script_unary_arithmetic_expression(std::auto_ptr<t_editor_script_numeric_expression> operand)
-		: t_editor_script_unary_expression<t_editor_script_numeric_expression>(operand)
-	{
-	}
-	t_editor_script_unary_arithmetic_expression(std::streambuf& stream, int version)
-		: t_editor_script_unary_expression<t_editor_script_numeric_expression>(stream, version)
-	{
-	}
+	t_editor_script_unary_arithmetic_expression(std::auto_ptr<t_editor_script_numeric_expression> operand);
+	t_editor_script_unary_arithmetic_expression(std::streambuf& stream, int version);
 
-	virtual void export_text(std::ostream& stream) const
-	{
-		t_editor_script_numeric_expression::export_text(stream);
-		get_subexpression().export_text(stream);
-	}
-	virtual bool has_text() const
-	{
-		return t_editor_script_numeric_expression::has_text()
-		    || get_subexpression().has_text();
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			t_editor_script_numeric_expression::import_text(stream);
-			get_subexpression().import_text(stream);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_numeric_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_unary_arithmetic_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return get_subexpression().write(stream);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_unary_arithmetic_expression, 0x8)
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> operand)
+	: t_editor_script_unary_expression<t_editor_script_numeric_expression>(operand)
+{
+}
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(std::streambuf& stream,
+                                                                                                 int version)
+	: t_editor_script_unary_expression<t_editor_script_numeric_expression>(stream, version)
+{
+}
+
+template <t_script_numeric_expression_type t_type>
+void t_editor_script_unary_arithmetic_expression<t_type>::export_text(std::ostream& stream) const
+{
+	t_editor_script_numeric_expression::export_text(stream);
+	get_subexpression().export_text(stream);
+}
+
+template <t_script_numeric_expression_type t_type>
+bool t_editor_script_unary_arithmetic_expression<t_type>::has_text() const
+{
+	return t_editor_script_numeric_expression::has_text()
+	    || get_subexpression().has_text();
+}
+
+template <t_script_numeric_expression_type t_type>
+void t_editor_script_unary_arithmetic_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		t_editor_script_numeric_expression::import_text(stream);
+		get_subexpression().import_text(stream);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_numeric_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_unary_arithmetic_expression, t_base_error>();
+	}
+}
+
+template <t_script_numeric_expression_type t_type>
+bool t_editor_script_unary_arithmetic_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return get_subexpression().write(stream);
+}
 
 std::string get_description(t_editor_script_unary_arithmetic_expression<k_script_numeric_negate> const& expression);
 
@@ -354,50 +439,67 @@ class t_editor_script_binary_logical_expression : public t_editor_script_boolean
 {
 public:
 	t_editor_script_binary_logical_expression(std::auto_ptr<t_editor_script_boolean_expression> left,
-	                                          std::auto_ptr<t_editor_script_boolean_expression> right)
-		: t_editor_script_binary_expression<t_editor_script_boolean_expression>(left, right)
-	{
-	}
+	                                          std::auto_ptr<t_editor_script_boolean_expression> right);
 	t_editor_script_binary_logical_expression(std::streambuf& stream, int version);
 
-	virtual void export_text(std::ostream& stream) const
-	{
-		t_editor_script_boolean_expression::export_text(stream);
-		export_operands(stream);
-	}
-	virtual bool has_text() const
-	{
-		return t_editor_script_boolean_expression::has_text()
-		    || operands_have_text();
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			t_editor_script_boolean_expression::import_text(stream);
-			import_operands(stream);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_binary_logical_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 	virtual bool is_binary_logical() const
 	{
 		return true;
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_operands(stream);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_binary_logical_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(std::streambuf& stream, int version)
+t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
+	std::auto_ptr<t_editor_script_boolean_expression> left, std::auto_ptr<t_editor_script_boolean_expression> right)
+	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(left, right)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_binary_logical_expression<t_type>::export_text(std::ostream& stream) const
+{
+	t_editor_script_boolean_expression::export_text(stream);
+	export_operands(stream);
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_binary_logical_expression<t_type>::has_text() const
+{
+	return t_editor_script_boolean_expression::has_text()
+	    || operands_have_text();
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_binary_logical_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		t_editor_script_boolean_expression::import_text(stream);
+		import_operands(stream);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_binary_logical_expression, t_base_error>();
+	}
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_binary_logical_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return write_operands(stream);
+}
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(stream, version)
 {
 }
@@ -423,46 +525,63 @@ class t_editor_script_relational_expression : public t_editor_script_boolean_exp
 {
 public:
 	t_editor_script_relational_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-	                                      std::auto_ptr<t_editor_script_numeric_expression> right)
-		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
-	{
-	}
+	                                      std::auto_ptr<t_editor_script_numeric_expression> right);
 	t_editor_script_relational_expression(std::streambuf& stream, int version);
 
-	virtual void export_text(std::ostream& stream) const
-	{
-		t_editor_script_boolean_expression::export_text(stream);
-		export_operands(stream);
-	}
-	virtual bool has_text() const
-	{
-		return t_editor_script_boolean_expression::has_text()
-		    || operands_have_text();
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			t_editor_script_boolean_expression::import_text(stream);
-			import_operands(stream);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_relational_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_operands(stream);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_relational_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(std::streambuf& stream, int version)
+t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_relational_expression<t_type>::export_text(std::ostream& stream) const
+{
+	t_editor_script_boolean_expression::export_text(stream);
+	export_operands(stream);
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_relational_expression<t_type>::has_text() const
+{
+	return t_editor_script_boolean_expression::has_text()
+	    || operands_have_text();
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_relational_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		t_editor_script_boolean_expression::import_text(stream);
+		import_operands(stream);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_relational_expression, t_base_error>();
+	}
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_relational_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return write_operands(stream);
+}
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
 {
 }
@@ -508,46 +627,66 @@ class t_editor_script_unary_logical_expression : public t_editor_script_boolean_
                                                  public t_editor_script_unary_expression<t_editor_script_boolean_expression>
 {
 public:
-	t_editor_script_unary_logical_expression(std::auto_ptr<t_editor_script_boolean_expression> operand)
-		: t_editor_script_unary_expression<t_editor_script_boolean_expression>(operand)
-	{
-	}
-	t_editor_script_unary_logical_expression(std::streambuf& stream, int version)
-		: t_editor_script_unary_expression<t_editor_script_boolean_expression>(stream, version)
-	{
-	}
+	t_editor_script_unary_logical_expression(std::auto_ptr<t_editor_script_boolean_expression> operand);
+	t_editor_script_unary_logical_expression(std::streambuf& stream, int version);
 
-	virtual void export_text(std::ostream& stream) const
-	{
-		t_editor_script_boolean_expression::export_text(stream);
-		get_subexpression().export_text(stream);
-	}
-	virtual bool has_text() const
-	{
-		return t_editor_script_boolean_expression::has_text()
-		    || get_subexpression().has_text();
-	}
-	virtual void import_text(std::istream& stream)
-	{
-		try
-		{
-			t_editor_script_boolean_expression::import_text(stream);
-			get_subexpression().import_text(stream);
-		}
-		catch (t_import_text_error const&)
-		{
-			typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
-
-			throw t_typed_import_text_error<t_editor_script_unary_logical_expression, t_base_error>();
-		}
-	}
+	virtual void export_text(std::ostream& stream) const;
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return get_subexpression().write(stream);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_unary_logical_expression, 0x8)
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(
+	std::auto_ptr<t_editor_script_boolean_expression> operand)
+	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(operand)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(
+	std::streambuf& stream, int version)
+	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(stream, version)
+{
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_unary_logical_expression<t_type>::export_text(std::ostream& stream) const
+{
+	t_editor_script_boolean_expression::export_text(stream);
+	get_subexpression().export_text(stream);
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_unary_logical_expression<t_type>::has_text() const
+{
+	return t_editor_script_boolean_expression::has_text()
+	    || get_subexpression().has_text();
+}
+
+template <t_script_boolean_expression_type t_type>
+void t_editor_script_unary_logical_expression<t_type>::import_text(std::istream& stream)
+{
+	try
+	{
+		t_editor_script_boolean_expression::import_text(stream);
+		get_subexpression().import_text(stream);
+	}
+	catch (t_import_text_error const&)
+	{
+		typedef t_typed_import_text_error<t_editor_script_boolean_expression, t_import_text_error> t_base_error;
+
+		throw t_typed_import_text_error<t_editor_script_unary_logical_expression, t_base_error>();
+	}
+}
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_unary_logical_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	return get_subexpression().write(stream);
+}
 
 std::string get_description(t_editor_script_unary_logical_expression<k_script_boolean_not> const& expression);
 

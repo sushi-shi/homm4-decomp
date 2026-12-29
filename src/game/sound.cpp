@@ -365,9 +365,6 @@ namespace
 		m_handlers.clear();
 	}
 
-	// Evidence: the debug build has the result of WaitForSingleObject in a variable, the game does
-	// not: t_sound_player::update() takes a copy of remove_reference() behind this function, and
-	// the variable would leave too little for that.
 	void t_sync_list::on_idle()
 	{
 		if (m_events.size() == 0)

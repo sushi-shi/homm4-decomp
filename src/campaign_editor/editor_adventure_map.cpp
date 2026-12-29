@@ -2986,7 +2986,7 @@ std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::remove_object(int obj
 	t_impl& impl = *m_impl;
 
 	impl.on_removing_object(object_id);
-	on_floating_object(object_id);
+	on_removing_object(object_id);
 
 	t_object_info& info = impl.m_object_infos[object_id];
 
@@ -3016,7 +3016,7 @@ std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::replace_object(int   
 	t_impl& impl = *m_impl;
 
 	impl.on_removing_object(object_id);
-	on_floating_object(object_id);
+	on_removing_object(object_id);
 
 	t_object_info&                     info = impl.m_object_infos[object_id];
 	std::auto_ptr<t_editor_adv_object> old_object = info.object.release();

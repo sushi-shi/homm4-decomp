@@ -675,7 +675,20 @@ namespace
 		k_map_event_category_count
 	};
 
-	std::string get_map_event_category_name(t_map_event_category category);
+	// Evidence: the table at 0x734bfc stands among the tables of the virtual functions, where the
+	// compiler puts that of an inline function.
+	VA(0x004ed260, 0x130)
+	inline std::string get_map_event_category_name(t_map_event_category category)
+	{
+		static t_external_string const* const k_names[k_map_event_category_count] = {
+			&k_event_category_timed_str,
+			&k_event_category_triggerable_str,
+			&k_event_category_continuous_str,
+			&k_event_category_placed_str,
+		};
+
+		return *k_names[category];
+	}
 
 	// The events that belong to the whole map.
 	class t_events_page : public CPropertyPage
@@ -829,19 +842,6 @@ namespace
 			insert_item(m_category_box, get_map_event_category_name(category), category);
 		m_category = k_map_event_category_timed;
 		select_item(m_category_box, k_map_event_category_timed);
-	}
-
-	VA(0x004ed260, 0x130)
-	std::string get_map_event_category_name(t_map_event_category category)
-	{
-		static t_external_string const* const k_names[k_map_event_category_count] = {
-			&k_event_category_timed_str,
-			&k_event_category_triggerable_str,
-			&k_event_category_continuous_str,
-			&k_event_category_placed_str,
-		};
-
-		return *k_names[category];
 	}
 
 	// The amount of a material that an obelisk gives.
@@ -1734,7 +1734,7 @@ namespace
 				if (text.IsEmpty())
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_map_properties_winloss_error_no_loss_condition_str.c_str(), NULL, MB_ICONERROR);
+					MessageBox(k_error_map_no_loss_condition_str.c_str(), NULL, MB_ICONERROR);
 					m_loss_edit.SetFocus();
 					return false;
 				}
@@ -1749,7 +1749,7 @@ namespace
 				if (text.IsEmpty())
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_map_properties_winloss_error_no_victory_condition_str.c_str(), NULL, MB_ICONERROR);
+					MessageBox(k_error_map_no_victory_condition_str.c_str(), NULL, MB_ICONERROR);
 					m_victory_edit.SetFocus();
 					return false;
 				}
@@ -1969,7 +1969,7 @@ namespace
 
 		CPropertyPage::OnInitDialog();
 		for (i = 0; i < k_town_type_count; i++)
-			m_alignment_buttons[i].SetWindowText(get_town_type_name(static_cast<t_town_type>(i)).c_str());
+			m_alignment_buttons[i].SetWindowText(get_alignment_name(static_cast<t_town_type>(i)).c_str());
 		has_players = false;
 		for (i = 0; i < k_max_players; i++)
 		{
@@ -1994,7 +1994,7 @@ namespace
 		}
 		else
 		{
-			int index = m_player_box.AddString(k_player_properties_no_players_message_str.c_str());
+			int index = m_player_box.AddString(k_no_players_str.c_str());
 
 			m_player_box.SetItemData(index, k_max_players);
 			disable_controls();
@@ -2108,7 +2108,7 @@ namespace
 				if (m_has_max_level[color] && m_max_level[color] <= 0)
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_player_properties_error_max_level_too_low_str.c_str(), NULL, MB_ICONERROR);
+					MessageBox(k_error_player_max_level_too_low_str.c_str(), NULL, MB_ICONERROR);
 
 					int count = m_player_box.GetCount();
 
@@ -2129,7 +2129,7 @@ namespace
 		if (has_players && !has_humans)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_player_properties_error_no_humans_str.c_str(), NULL, MB_ICONERROR);
+			MessageBox(k_error_player_no_humans_str.c_str(), NULL, MB_ICONERROR);
 			GetDlgItem(IDC_HUMAN_CHECKBOX)->SetFocus();
 			return false;
 		}

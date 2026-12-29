@@ -222,6 +222,9 @@ homm4 --image editor null-constants --errors
 
 Record one row per completed file in [files.tsv](../../config/reviews/editor/files.tsv) with counts, remaining questions and the
 `sha256sum` of the reviewed file, which `debt --read FILE` puts there. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
-in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. Pair each flag with [its row](levers.editor.md) in the
+in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. A reason begins with `Score only:` if nothing but the
+comparison speaks for the place: a plainer form was compiled and costs a function its score, and no witness says what the original
+had. `grep "Score only:" config/reviews/editor/debt.tsv` lists these, and `debt --kept KIND` shows them at their lines. Try them again when a
+header or another unit changes. Pair each flag with [its row](levers.editor.md) in the
 [game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
 all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

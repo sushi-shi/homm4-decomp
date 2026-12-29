@@ -19,7 +19,7 @@ namespace
 	int const k_version = k_shrine_map_version_with_spell_set_version;
 	int const k_random_version = k_random_shrine_map_version_with_link;
 
-	t_editor_adv_object_type_registration<t_editor_shrine> const k_registration(k_adv_object_shrine);
+	t_editor_adv_object_type_registration<t_editor_shrine> const k_shrine_of_magic_registration(k_adv_object_shrine);
 	t_editor_adv_object_type_registration<t_editor_random_shrine> const k_random_registration(k_adv_object_random_shrine);
 }
 
@@ -71,7 +71,7 @@ std::string t_editor_shrine::get_name() const
 
 	format_string("%i", get_spell_level()).swap(level);
 	replace_keywords(name, "%spell_level", level).swap(name);
-	replace_keywords(name, "%magic_type", get_town_type_name(get_alignment())).swap(name);
+	replace_keywords(name, "%magic_type", get_alignment_name(get_alignment())).swap(name);
 	return name;
 }
 

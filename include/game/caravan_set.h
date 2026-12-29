@@ -31,7 +31,7 @@ public:
 	// destructors. Without a function here that copies the multiset its copy comes last.
 	// t_artifact_set and t_skill_set have a constructor from their base in the debug build. A copy
 	// constructor of this class would stand in front of get_caravans() in the debug build, which
-	// has the copy behind. t_adventure_map::choose_next_month_creature is exact with it.
+	// has the copy behind.
 	t_caravan_set(std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate> const& right)
 		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(right)
 	{

@@ -43,25 +43,25 @@ static bool g_flag_extent_is_known = false;
 VA(0x0044adb0, 0x26e)
 t_screen_rect const& t_adv_object_flag::get_flag_extent()
 {
-	static t_screen_rect extent;
+	static t_screen_rect result;
 
 	if (!g_flag_extent_is_known)
 	{
 		t_player_color            color = k_player_red;
 		t_cached_ptr<t_animation> animation = get_flag_animation(color);
 
-		extent = animation->get_rect() - get_base_point(*animation);
+		result = animation->get_rect() - get_base_point(*animation);
 		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
 
 			t_screen_rect rect = animation->get_rect() - get_base_point(*animation);
 
-			extent = ::get_extent(extent, rect);
+			result = ::get_extent(result, rect);
 		}
 		g_flag_extent_is_known = true;
 	}
-	return extent;
+	return result;
 }
 
 VA(0x0044b030, 0xf2)

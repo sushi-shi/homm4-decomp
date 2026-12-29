@@ -10,8 +10,8 @@ namespace
 {
 	int const k_version = 2;
 
-	t_editor_adv_object_type_registration<t_editor_weekly_material_generator> const k_registration(k_adv_object_weekly_material_generator);
-	t_editor_adv_object_type_registration<t_editor_random_weekly_material_generator> const k_random_registration(
+	t_editor_adv_object_type_registration<t_editor_weekly_material_generator> const k_material_generator_registration(k_adv_object_weekly_material_generator);
+	t_editor_adv_object_type_registration<t_editor_random_weekly_material_generator> const k_random_material_generator_registration(
 		k_adv_object_random_weekly_material_generator);
 }
 

@@ -17,7 +17,7 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | reinterpret_cast | 0 | 7 | 0 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |
 | [x] | const_cast | 0 | 3 | 0 | takes `const` off |
 | [x] | C cast | 0 | 0 | 0 | (type)x |
-| [x] | placeholder | 0 | 42 | 0 | a declaration whose name says that its meaning is not known |
+| [x] | placeholder | 0 | 43 | 0 | a declaration whose name says that its meaning is not known |
 | [x] | same class twice | 0 | 4 | 0 | a class of this name with a body in several files |
 | [x] | same enum twice | 0 | 8 | 0 | two enumerators of these names in another enum too |
 | [x] | same constant twice | 0 | 0 | 0 | a constant of this name and value in several files; each file has its own versions |
@@ -33,8 +33,8 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | condition as statement | 0 | 0 | 0 | c ? f() : g(); |
 | [x] | compiler expansion | 0 | 10 | 0 | written out although the compiler writes it |
 | [x] | evidence | 0 | 0 | 0 | an Evidence paragraph longer than six lines |
-| [x] | address in a comment | 0 | 0 | 0 | outside of an Evidence paragraph |
-| [x] | score in a comment | 0 | 0 | 0 | a percentage, or what makes a function exact |
+| [ ] | address in a comment | 2 | 0 | 0 | outside of an Evidence paragraph |
+| [ ] | score in a comment | 1 | 0 | 0 | a percentage, or what makes a function exact |
 | [x] | warning of clang | 0 | 16 | 0 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
 | [x] | said to be unused | 0 | 0 | 0 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

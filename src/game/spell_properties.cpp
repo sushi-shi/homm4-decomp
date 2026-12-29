@@ -355,10 +355,10 @@ VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()
 {
 	DATA_AT(0x00ace9d0)
-	static t_enum_map<t_spell> const s_map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
-	                                       k_spell_effect_count, k_spell_none);
+	static t_enum_map<t_spell> const map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
+	                                     k_spell_effect_count, k_spell_none);
 
-	return s_map;
+	return map;
 }
 
 static t_ai_spell_type get_ai_type(std::string const& keyword)

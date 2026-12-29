@@ -207,12 +207,12 @@ public:
 	void initialize(bool is_computer, t_difficulty difficulty);
 	bool is_computer() const
 	{
-		return m_is_computer;
+		return m_computer;
 	}
 	bool is_eliminated() const;
 	bool is_local() const
 	{
-		return m_is_local;
+		return m_local;
 	}
 	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 	void on_begin_turn();
@@ -237,10 +237,10 @@ public:
 	}
 	void set_computer(bool is_computer)
 	{
-		m_is_computer = is_computer;
+		m_computer = is_computer;
 	}
 	void set_funds(t_material_array const& funds);
-	void set_key(int color, bool value);
+	void set_key(int color, bool has_key);
 	void set_network_player_id(unsigned long id)
 	{
 		m_network_id = id;
@@ -257,7 +257,7 @@ public:
 	}
 	void set_local_flag(bool is_local)
 	{
-		m_is_local = is_local;
+		m_local = is_local;
 	}
 	void set_password(std::string const& password);
 	void set_seen_town_booster(t_town_building building)
@@ -271,22 +271,22 @@ public:
 	// than 40 tuples here, so it is not set_to_player(true, true, 0).
 	void set_to_local_computer()
 	{
-		m_is_local = true;
-		m_is_computer = true;
+		m_local = true;
+		m_computer = true;
 		m_network_id = 0;
 	}
 	bool can_be_human() const
 	{
 		return m_can_be_human;
 	}
-	void set_can_be_human(bool value)
+	void set_can_be_human(bool can_be_human)
 	{
-		m_can_be_human = value;
+		m_can_be_human = can_be_human;
 	}
 	void set_to_player(bool is_computer, bool is_local, unsigned long network_id)
 	{
-		m_is_local = is_local;
-		m_is_computer = is_computer;
+		m_local = is_local;
+		m_computer = is_computer;
 		m_network_id = network_id;
 	}
 	void spend(t_material material, int amount);
@@ -323,10 +323,10 @@ private:
 	unsigned int                                        m_battles_won;
 	t_caravan_set                                       m_caravans;
 	t_player_color                                      m_color;
-	bool                                                m_is_computer;
+	bool                                                m_computer;
 	float                                               m_weekly_creature_growth[k_creature_level_count]; // the worth of what grows in the towns, by level
 	std::list<t_counted_ptr<t_adv_dwelling> >           m_dwellings;
-	bool                                                m_is_eliminated;
+	bool                                                m_eliminated;
 	bool                                                m_force_elimination;
 	t_material_array                                    m_fractional_funds; // in 256ths
 	t_material_array                                    m_funds;
@@ -337,7 +337,7 @@ private:
 	bool                                                m_keys[k_key_count];
 	std::string                                         m_unknown_f4; // Dead in retail (never used): nothing names it, and no saved game has it
 	int                                                 m_lighthouse_count;
-	bool                                                m_is_local; // plays at this computer
+	bool                                                m_local; // plays at this computer
 	t_material_values                                   m_material_values;
 	unsigned short                                      m_max_level; // 65535 without a limit
 	std::vector<t_counted_ptr<t_mine> >                 m_mines;

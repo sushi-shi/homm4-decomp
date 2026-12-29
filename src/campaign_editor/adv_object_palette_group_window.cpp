@@ -10,14 +10,6 @@
 #include "adv_object_palette_window.h"
 #include "constructor_failure.h"
 
-namespace
-{
-
-char const k_registry_section[] = "adv_object_palette";
-char const k_registry_entry[] = "bar";
-
-}
-
 VA(0x0042b4a0, 0x196)
 t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*                       parent,
                                                                      t_adv_object_palette_group& group)
@@ -29,7 +21,7 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);
 	insert_palettes();
 
-	int bar = AfxGetApp()->GetProfileInt(k_registry_section, k_registry_entry, 0);
+	int bar = AfxGetApp()->GetProfileInt("adv_object_palette", "bar", 0);
 
 	if (GetBarCount() <= bar)
 		bar = 0;
@@ -120,7 +112,7 @@ void t_adv_object_palette_group_window::on_removing_palette(t_adv_object_palette
 VA(0x0042bff0, 0x2f)
 BOOL t_adv_object_palette_group_window::OnChangeBar(int index)
 {
-	AfxGetApp()->WriteProfileInt(k_registry_section, k_registry_entry, index);
+	AfxGetApp()->WriteProfileInt("adv_object_palette", "bar", index);
 	return SECShortcutBar::OnChangeBar(index);
 }
 

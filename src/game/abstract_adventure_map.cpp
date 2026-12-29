@@ -557,12 +557,12 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 			points.insert(point + t_map_point_2d(0, 1));
 
 		// The four tiles that meet at the corner.
-		static t_map_point_2d const k_tile_offset[]
+		static t_map_point_2d const k_vertex_offset[]
 			= { t_map_point_2d(-1, -1), t_map_point_2d(-1, 0), t_map_point_2d(0, -1), t_map_point_2d(0, 0) };
 
-		for (int j = 0; j < ELEMENTS_OF(k_tile_offset); j++)
+		for (int j = 0; j < ELEMENTS_OF(k_vertex_offset); j++)
 		{
-			t_map_point_2d tile_point = point + k_tile_offset[j];
+			t_map_point_2d tile_point = point + k_vertex_offset[j];
 
 			if (!is_valid(tile_point))
 				continue;
@@ -1191,7 +1191,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		std::fill(vertex_is_used.begin(), vertex_is_used.end(), false);
 
 		std::vector<bool>::iterator column_vertex = vertex_is_used.begin();
-		t_map_point_2d                       cell;
+		t_map_point_2d              cell;
 
 		// The corners stand column by column, size.row + 1 in each. A cell has four of them:
 		//
@@ -1217,7 +1217,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		}
 
 		std::vector<bool>::iterator vertex = vertex_is_used.begin();
-		t_map_point_2d                       vertex_point;
+		t_map_point_2d              vertex_point;
 
 		for (vertex_point.column = point.column; vertex_point.column <= point.column + size.column; vertex_point.column++)
 		{

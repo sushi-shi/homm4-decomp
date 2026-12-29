@@ -387,8 +387,8 @@ namespace
 	{
 		t_town_type type = m_object.get_type();
 
-		return replace_keywords(k_town_alignment_fmt_str, "%alignment", get_alignment_name(type), "%town_type",
-		                        get_town_type_name(type));
+		return replace_keywords(k_town_alignment_fmt_str, "%town_type", get_town_type_name(type), "%alignment",
+		                        get_alignment_name(type));
 	}
 
 	VA(0x00534290, 0xfe)
@@ -1100,17 +1100,21 @@ namespace
 		ON_CBN_SELCHANGE(IDC_SPELL_LEVEL, on_selection_changed)
 	END_MESSAGE_MAP()
 
+	// Evidence: the table stands behind the message map of t_town_sheet_base, among the virtual
+	// tables (0x0073c6b8), so it is that of an inline function. But the code stands here and not
+	// behind init_building_box, which alone calls it. What needed the function here is not known.
 	VA(0x00535e30, 0x130)
-	std::string get_spell_building_name(t_spell_building building)
+	inline std::string get_spell_building_name(t_spell_building building)
 	{
 		static t_external_string const* const k_names[k_spell_building_count] = {
-			&k_mage_guild_edit_town_str,
-			&k_first_library_edit_town_str,
-			&k_second_library_edit_town_str,
+			&k_town_properties_spell_mage_guild_str,
+			&k_town_properties_spell_first_library_str,
+			&k_town_properties_spell_second_library_str,
 		};
 
 		return *k_names[building];
 	}
+
 	VA(0x00535f60, 0x19d)
 	t_spells_page::t_spells_page(t_editor_town& object)
 		: m_object(object), m_changed(false)

@@ -11,7 +11,7 @@ namespace
 {
 	int const k_version = 1;
 
-	t_editor_adv_object_type_registration<t_editor_sign> const k_registration(k_adv_object_sign);
+	t_editor_adv_object_type_registration<t_editor_sign> const k_sign_registration(k_adv_object_sign);
 	t_editor_adv_object_type_registration<t_editor_sign> const k_bottle_registration(k_adv_object_ocean_bottle);
 }
 

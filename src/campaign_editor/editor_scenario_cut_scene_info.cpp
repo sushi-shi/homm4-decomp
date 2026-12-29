@@ -198,15 +198,15 @@ bool operator==(t_editor_scenario_cut_scene_info const& left, t_editor_scenario_
 VA(0x0058b6d0, 0x3c)
 std::string const& get_name(t_scenario_cut_scene_image_id id)
 {
-	static t_image_name_table const names;
+	static t_image_name_table const table;
 
-	return names[id];
+	return table[id];
 }
 
 VA(0x0058ba70, 0x3c)
 std::string const& get_name(t_scenario_cut_scene_voice_over_id id)
 {
-	static t_voice_over_name_table const names;
+	static t_voice_over_name_table const table;
 
-	return names[id];
+	return table[id];
 }

@@ -30,7 +30,7 @@ t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t
                                                    t_counted_ptr<t_memory_buffer_counted> old_state, bool has_new_model)
 	: t_adventure_event_base(k_adventure_event_update)
 {
-	m_object_id = object->get_global_id();
+	m_global_id = object->get_global_id();
 	m_old_state = old_state->clone();
 	m_new_state = t_adventure_event_functions::create_state_cahce_buffer(object);
 	m_position = position;
@@ -40,7 +40,7 @@ t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t
 VA(0x0049dd70, 0x3f)
 void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
 	if (object == NULL)
 		return;
@@ -54,7 +54,7 @@ void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_
 VA(0x0049ddb0, 0x34)
 void t_adventure_event_update::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
 	if (object == NULL)
 		return;

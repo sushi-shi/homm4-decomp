@@ -378,12 +378,14 @@ namespace
 		t_bitmap_group_cache("portraits.nature.82"),
 		t_bitmap_group_cache("portraits.might.82")
 	};
+
+	// Evidence: in the editor the first one stands between the two arrays of this namespace.
+	DATA_AT(0x00abd648)
+	t_bitmap_pool k_small_icons(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
+	DATA_AT(0x00abd628)
+	t_bitmap_pool k_large_icons(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 }
 
-DATA_AT(0x00abd648)
-static t_bitmap_pool g_small_portraits(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
-DATA_AT(0x00abd628)
-static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA_AT(0x00abd600)
 static std::bitset<k_hero_portrait_count> g_available_portraits;
 // Evidence: it lies in .bss in front of the variables of get_dead_portrait.
@@ -393,15 +395,15 @@ static bool g_available_portraits_are_known = false;
 VA(0x0073bac0, 0x10)
 int find_hero_portrait(std::string const& keyword)
 {
-	return g_small_portraits.find(keyword);
+	return k_small_icons.find(keyword);
 }
 
 VA(0x0073bad0, 0x45)
 t_cached_ptr<t_bitmap_layer> get_hero_portrait(int portrait_id, int size)
 {
 	if (size < k_large_portrait_size)
-		return g_small_portraits.get(portrait_id);
-	return g_large_portraits.get(portrait_id);
+		return k_small_icons.get(portrait_id);
+	return k_large_icons.get(portrait_id);
 }
 
 VA(0x0073bb20, 0x6)

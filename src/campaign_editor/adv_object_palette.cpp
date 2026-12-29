@@ -6,6 +6,7 @@
 #include <sstream>
 #include <vector>
 
+#include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "editor_ownable_adv_object.h"
 #include "idle_processor.h"

@@ -153,7 +153,7 @@ t_artifact_dialog::t_artifact_dialog(CWnd* parent, std::auto_ptr<t_editor_artifa
 
 	translate(data, "create_artifact");
 	if (is_edit)
-		data.set_title(k_edit_artifact_title_str);
+		data.set_title(k_artifact_dialog_edit_title_str);
 	data.create_template(m_template);
 	InitModalIndirect(m_template.get(), parent);
 }

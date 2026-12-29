@@ -31410,10 +31410,10 @@ rva	size	kind	name	unit	evidence
 0x434980	0x0	data	_k_border	create_script_action	referent
 0x434988	0x0	data	_?allowed@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4V45@A	create_script_action	referent
 0x434990	0x0	data	_?initialized@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4_NA	create_script_action	referent
-0x434994	0x0	data	?table@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4PAPBV32@A	-	referent
-0x4349f4	0x0	data	?table@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4PAPBV32@A	-	referent
-0x434a48	0x0	data	?initialized@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4_NA	-	referent
-0x434a49	0x0	data	?initialized@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4_NA	-	referent
+0x434994	0x0	data	_?table@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4PAPBV32@A	create_script_expression	referent
+0x4349f4	0x0	data	_?table@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4PAPBV32@A	create_script_expression	referent
+0x434a48	0x0	data	_?initialized@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4_NA	create_script_expression	referent
+0x434a49	0x0	data	_?initialized@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4_NA	create_script_expression	referent
 0x434a50	0x0	data	?k_creature_traits@?%c:\work\campaign_editor\creature_traits.cpp@@3PAUt_creature_traits@@A	-	referent
 0x438b10	0x0	data	?g_creature_table@?%c:\work\campaign_editor\creature_traits.cpp@@3V?$t_pointer_cache@Vt_table@@@@A	-	referent
 0x438b18	0x0	data	_k_abilities	creature_traits	referent

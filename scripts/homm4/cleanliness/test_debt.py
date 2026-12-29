@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from homm4.cleanliness import debt, levers, scan
+from homm4.cleanliness import debt, defaults, levers, scan
 from homm4.compile import cc
 from homm4.core import image, project
 
@@ -59,6 +59,15 @@ class EditorDebt(unittest.TestCase):
         self.shared.write_text("typedef int color;\n")
         scan.dependencies.cache_clear()
         self.assertNotEqual(first, scan.key("page"))
+
+    def test_defaults_of_shared_declarations_are_removed_only_at_editor_calls(self):
+        self.shared.write_text("void draw(int x, int depth = 1);\n")
+        self.cpp.write_text('#include "page.h"\nvoid f() { draw(3, 1); }\n')
+        with patch.object(defaults.clang, "arguments", return_value=["-std=c++98", "-I" + str(scan.FOLDERS[1]),
+                                                                    "-I" + str(self.shared.parent), "-I" + str(self.cpp.parent)]):
+            found = defaults.find("page")
+        self.assertEqual(list(found), [str(self.cpp)])
+        self.assertEqual(defaults.without(self.cpp.read_text(), found[str(self.cpp)]), '#include "page.h"\nvoid f() { draw(3); }\n')
 
     def test_missing_and_changed_reviews_are_unread(self):
         relative = "src/campaign_editor/page.cpp"

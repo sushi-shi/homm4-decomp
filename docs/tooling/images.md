@@ -14,7 +14,8 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 `--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
 The game is the default for a single command. A full `homm4 build` without a selection runs all images.
 The commands that know another image are `init`, `configure`, `build`, `status`, `sema`, `vc6`, `cc`, `claims`,
-`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements`, `library-objects`, `debt` and `null-constants`.
+`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements`, `library-objects`, `debt`, `null-constants`, `defaults` and
+`claim-comments`.
 The `sema` commands `diff`, `disasm`, `read`, `find`, `xref` and `rva` show unclaimed functions
 with their names and evidence tiers from `config/symbols/<image>/`. The other views use the game's
 debug build. Use `vc6 predict-inline`, `states`, `flow` and `registers` for the editor's functions.
@@ -115,9 +116,11 @@ homm4 --image editor debt --unread
 homm4 --image editor debt patrol_info_pane --sites "enum kept as int"
 homm4 --image game null-constants --errors
 homm4 --image editor null-constants --errors
+homm4 --image editor defaults patrol_info_pane
+homm4 --image editor claim-comments
 ```
 
-Both tools read the headers a unit needs. The editor reports only its own sources and headers. Review shared files
+The editor reports and edits only its own sources and headers. The type checks also read shared declarations. Review shared files
 with the game and build their consumers in both images. The [editor review](../cleanup/editor.md) counts a source
 once even if several objects compile it. The two questions that need the game's debug map are absent. An editor
 `debt --write-readme` writes `docs/todos/reconstruction_debt.editor.md`. The [pointer check](../cleanup/null-constants.md)

@@ -38,6 +38,20 @@ class Images(unittest.TestCase):
             path.write_bytes(key.encode())
             os.environ[pin["env"]] = str(path)
 
+    def test_claim_comment_fix_edits_only_the_chosen_sources(self):
+        other = self.root / "src/game/shared.cpp"
+        editor = self.root / "include/campaign_editor/page.h"
+        bad = "VA(0x00401000, 0x10)\n// Draw the page.\nvoid draw();\n"
+        for path in (other, editor):
+            path.parent.mkdir(parents=True)
+            path.write_text(bad)
+        image.pins()["editor"]["sources"] = "campaign_editor"
+        image.select(["--image", "editor"])
+        with patch.object(build.claim_comments, "ROOT", self.root):
+            self.assertEqual(build.claim_comments.main(["--fix"]), 0)
+        self.assertTrue(editor.read_text().startswith("// Draw the page."))
+        self.assertEqual(other.read_text(), bad)
+
     def test_explicit_image_overrides_environment_and_owns_its_build(self):
         os.environ[image.ENV] = "game"
         self.assertEqual(image.select(["--image=editor", "init"]), ["init"])

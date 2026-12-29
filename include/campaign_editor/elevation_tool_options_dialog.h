@@ -7,6 +7,7 @@
 #define ELEVATION_TOOL_OPTIONS_DIALOG_H
 
 #include "dialog_template_data.h"
+#include "map_window.h"
 
 class t_elevation_tool_options_dialog;
 

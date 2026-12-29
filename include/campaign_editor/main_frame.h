@@ -11,13 +11,14 @@
 #include <string>
 #include <vector>
 
+#include "objective_toolkit.h"
+
 #include "campaign_doc.h"
 #include "campaign_view.h"
 #include "elevation_tool_options_dialog.h"
 #include "eraser_tool_options_dialog.h"
 #include "map_window.h"
 #include "mini_map_window.h"
-#include "objective_toolkit.h"
 #include "owned_ptr.h"
 #include "shared_ptr.h"
 #include "terrain_tool_options_dialog.h"

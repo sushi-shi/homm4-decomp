@@ -2795,7 +2795,7 @@ void t_combat_window::show_communications_failure()
 VA(0x00633c10, 0x25d)
 bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	t_network_message_type type = message->get_type();
 
 	switch (type)
 	{
@@ -2912,7 +2912,7 @@ void t_combat_window::process_action_messages()
 
 			message->reset_for_read();
 
-			int type = message->get_type();
+			t_network_message_type type = message->get_type();
 
 			if (type == k_message_action_started || type == k_message_auto_combat_off)
 				return;

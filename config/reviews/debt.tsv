@@ -744,7 +744,6 @@ score in a comment	src/game/creature.cpp	*44% for a novice.	What the player meet
 enum kept as int:local or variable	src/game/army.cpp	int index = event_type;	An index of the array; the debug build copies the parameter.
 enum kept as int:local or variable	src/game/combat_window.cpp	int *index = terrain;	An index of the array; the debug build has room for the copy.
 enum kept as int:assignment	src/game/dialog_file.cpp	count = get<t_player_color>(stream);	A count, which an older game wrote as the color behind the last one.
-enum kept as int:result	src/game/network_message.cpp	return get<t_network_message_type>(?this);	The debug build has int as the result.
 true or false as number:stored	src/game/adventure_frame.cpp	put<unsigned char>(*message, *);	A flag of the message is one byte.
 true or false as number:compared	src/game/shared_file.cpp	if (result == true)	The game compares with 1 there, and with the plain condition its code would be another.
 call 2002 lacks	src/game/ai_value.cpp	set<t_spell>::*() const*	Complete has the loops in another form than the debug build. The remark above the function says so.

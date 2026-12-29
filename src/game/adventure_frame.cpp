@@ -4598,7 +4598,7 @@ void t_adventure_frame::view_world()
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	t_network_message_type type = message->get_type();
 
 	switch (type)
 	{
@@ -4721,7 +4721,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 
 		message->reset_for_read();
 
-		int type = message->get_type();
+		t_network_message_type type = message->get_type();
 
 		// These can open a dialog or change the map under one.
 		switch (type)

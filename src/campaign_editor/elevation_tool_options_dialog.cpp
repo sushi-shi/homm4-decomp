@@ -6,12 +6,6 @@
 #include "map_window.h"
 #include "resource.h"
 
-namespace
-{
-	int const k_maximum_brush_size = 3;
-	int const k_unlimited_distance = 4;
-}
-
 void t_elevation_tool_options_dialog_client::on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size)
 {
 }
@@ -105,12 +99,12 @@ VA(0x005bde80, 0x68)
 BOOL t_elevation_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	m_brush_size_slider.SetRange(0, k_maximum_brush_size);
+	m_brush_size_slider.SetRange(0, k_maximum_elevation_brush_size);
 	m_brush_size_slider.SetPos(m_brush_size);
-	m_distance_slider.SetRange(0, k_unlimited_distance);
+	m_distance_slider.SetRange(0, k_unlimited_elevation_distance);
 	m_distance_slider.SetPos(m_maximum_distance);
 	m_initialized = true;
-	return true;
+	return TRUE;
 }
 
 VA(0x005bdef0, 0xc)

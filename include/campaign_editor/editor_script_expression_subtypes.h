@@ -15,7 +15,7 @@
 class t_failed_to_read_expression : public std::exception
 {
 public:
-	virtual char const* what() const;
+	virtual char const* what() const noexcept;
 };
 
 template <class t_subexpression>
@@ -186,7 +186,7 @@ protected:
 template <t_script_numeric_expression_type t_type>
 t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
 	std::unique_ptr<t_editor_script_numeric_expression> left, std::unique_ptr<t_editor_script_numeric_expression> right)
-	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(std::move(left), std::move(right))
 {
 }
 
@@ -344,7 +344,7 @@ protected:
 template <t_script_numeric_expression_type t_type>
 t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(
 	std::unique_ptr<t_editor_script_numeric_expression> operand)
-	: t_editor_script_unary_expression<t_editor_script_numeric_expression>(operand)
+	: t_editor_script_unary_expression<t_editor_script_numeric_expression>(std::move(operand))
 {
 }
 
@@ -454,7 +454,7 @@ protected:
 template <t_script_boolean_expression_type t_type>
 t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
 	std::unique_ptr<t_editor_script_boolean_expression> left, std::unique_ptr<t_editor_script_boolean_expression> right)
-	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(left, right)
+	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(std::move(left), std::move(right))
 {
 }
 
@@ -536,7 +536,7 @@ protected:
 template <t_script_boolean_expression_type t_type>
 t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
 	std::unique_ptr<t_editor_script_numeric_expression> left, std::unique_ptr<t_editor_script_numeric_expression> right)
-	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(std::move(left), std::move(right))
 {
 }
 
@@ -638,7 +638,7 @@ protected:
 template <t_script_boolean_expression_type t_type>
 t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(
 	std::unique_ptr<t_editor_script_boolean_expression> operand)
-	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(operand)
+	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(std::move(operand))
 {
 }
 

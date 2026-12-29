@@ -187,7 +187,6 @@ bool t_obstacle_paint_brush::paint(t_map_window& window, t_editor_adventure_map&
                                    t_handler_1<t_place_object_callback_params&> place_object) const
 {
 	bool        result = true;
-	CWaitCursor wait_cursor;
 
 	object_ids.clear();
 	points.clear();

@@ -11,7 +11,7 @@ namespace
 
 t_obstacle_paint_brush_layer_entry::t_obstacle_paint_brush_layer_entry(std::unique_ptr<t_editor_adv_object> object,
                                                                        i32                                weight)
-	: m_object(object), m_weight(weight)
+	: m_object(std::move(object)), m_weight(weight)
 {
 }
 
@@ -36,7 +36,7 @@ t_obstacle_paint_brush_layer_entry::copy_object(t_obstacle_paint_brush_layer_ent
 t_obstacle_paint_brush_layer_entry&
 t_obstacle_paint_brush_layer_entry::operator=(t_obstacle_paint_brush_layer_entry const& other)
 {
-	m_object.swap(t_owned_ptr<t_editor_adv_object>(copy_object(other)));
+	m_object = copy_object(other);
 	m_weight = other.m_weight;
 	return *this;
 }

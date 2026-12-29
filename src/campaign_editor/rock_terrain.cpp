@@ -613,7 +613,7 @@ namespace
 			if (m_removed_id != -1)
 				m_map.remove_object(m_removed_id);
 			if (object.get())
-				m_added_id = m_map.place_object(object, m_point);
+				m_added_id = m_map.place_object(std::move(object), m_point);
 
 			bool changed;
 

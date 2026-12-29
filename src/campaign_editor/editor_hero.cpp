@@ -265,7 +265,7 @@ bool t_editor_hero::read(std::streambuf& stream)
 
 void t_editor_hero::set_skills(std::unique_ptr<t_skill_masteries> skills)
 {
-	m_skills = skills;
+	m_skills = std::move(skills);
 }
 
 void t_editor_hero::swap(t_editor_hero& other)

@@ -121,7 +121,7 @@ std::unique_ptr<t_editor_patrol_info> t_editor_random_monster_base::release_patr
 
 void t_editor_random_monster_base::set_patrol_info(std::unique_ptr<t_editor_patrol_info> info)
 {
-	m_patrol_info = info;
+	m_patrol_info = std::move(info);
 }
 
 bool t_editor_random_monster_base::write(std::streambuf& stream) const

@@ -18,7 +18,7 @@
 #include "skill_properties.h"
 #include "spell_properties.h"
 
-char const* t_failed_to_read_script_action::what() const
+char const* t_failed_to_read_script_action::what() const noexcept
 {
 	return "";
 }
@@ -718,7 +718,7 @@ t_editor_script_conditional::t_editor_script_conditional(t_editor_script_conditi
 t_editor_script_conditional::t_editor_script_conditional(
 	std::unique_ptr<t_editor_script_boolean_expression> condition, std::unique_ptr<t_editor_script_action> true_subaction,
 	std::unique_ptr<t_editor_script_action> false_subaction)
-	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition_ptr(condition)
+	: t_editor_script_branch_action_base(std::move(true_subaction), std::move(false_subaction)), m_condition_ptr(std::move(condition))
 {
 }
 
@@ -767,7 +767,7 @@ bool t_editor_script_conditional::write_data(std::streambuf& stream) const
 t_editor_script_question::t_editor_script_question(
 	std::string const& text, std::unique_ptr<t_editor_script_action> true_subaction,
 	std::unique_ptr<t_editor_script_action> false_subaction)
-	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_text(text)
+	: t_editor_script_branch_action_base(std::move(true_subaction), std::move(false_subaction)), m_text(text)
 {
 }
 
@@ -859,7 +859,7 @@ bool t_editor_script_sequence_base::read(std::streambuf& stream, i32 version)
 
 			if (action.get() == NULL)
 				return false;
-			m_subactions.push_back(action);
+			m_subactions.push_back(std::move(action));
 			--count;
 		}
 	}
@@ -1411,7 +1411,7 @@ bool t_editor_script_build_building::write_data(std::streambuf& stream) const
 t_editor_script_combat::t_editor_script_combat(
 	t_script_army_target target, t_editor_army_troops const& opponents, std::unique_ptr<t_editor_script_action> true_subaction,
 	std::unique_ptr<t_editor_script_action> false_subaction)
-	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_target(target), m_opponents(opponents)
+	: t_editor_script_branch_action_base(std::move(true_subaction), std::move(false_subaction)), m_target(target), m_opponents(opponents)
 {
 }
 

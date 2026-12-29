@@ -240,7 +240,7 @@ void t_editor_quest_origin_site::import_text(std::istream& stream)
 
 void t_editor_quest_origin_site::set_completion_condition(std::unique_ptr<t_editor_script_boolean_expression> condition)
 {
-	m_data->m_completion_condition = condition;
+	m_data->m_completion_condition = std::move(condition);
 }
 
 void t_editor_quest_origin_site::set_custom_name(std::string const& name)
@@ -265,7 +265,7 @@ void t_editor_quest_origin_site::set_quest_log_entry(std::string const& entry)
 
 void t_editor_quest_origin_site::set_triggered_script(std::unique_ptr<t_editor_script_action> script)
 {
-	m_data->m_triggered_script = script;
+	m_data->m_triggered_script = std::move(script);
 }
 
 bool t_editor_quest_origin_site::write_data(std::streambuf& stream) const
@@ -430,7 +430,7 @@ void t_editor_quest_site::import_text(std::istream& stream)
 
 void t_editor_quest_site::set_completion_script(std::unique_ptr<t_editor_script_action> script)
 {
-	m_completion_script = script;
+	m_completion_script = std::move(script);
 }
 
 void t_editor_quest_site::swap(t_state& state)

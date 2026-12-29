@@ -181,7 +181,7 @@ t_editor_army::t_impl::t_impl(t_editor_army* army)
 t_editor_army::t_impl::t_impl(t_editor_army* army, std::unique_ptr<t_editor_army_stack> stack)
 	: m_army(army), m_boat_type(k_town_none)
 {
-	m_troops.set_stack(0, stack);
+	m_troops.set_stack(0, std::move(stack));
 	create_model();
 	m_ai_importance = k_ai_importance_normal;
 	m_add_start_creatures = false;
@@ -289,7 +289,7 @@ t_editor_army::t_editor_army()
 }
 
 t_editor_army::t_editor_army(std::unique_ptr<t_editor_army_stack> stack)
-	: m_impl(new t_impl(this, stack))
+	: m_impl(new t_impl(this, std::move(stack)))
 {
 	t_editor_army::set_owner(k_player_gray);
 }
@@ -482,7 +482,7 @@ void t_editor_army::set_add_start_creatures(bool add_start_creatures)
 
 void t_editor_army::set_patrol_info(std::unique_ptr<t_editor_patrol_info> info)
 {
-	m_impl->m_patrol_info = info;
+	m_impl->m_patrol_info = std::move(info);
 }
 
 void t_editor_army::set_boat_type(t_town_type boat_type)

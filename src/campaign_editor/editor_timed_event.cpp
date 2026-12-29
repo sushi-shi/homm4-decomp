@@ -100,7 +100,7 @@ bool read_old_timed_event(std::streambuf& stream, t_editor_timed_event& event)
 
 		if (script.get() == NULL)
 			return false;
-		event.set_script(script);
+		event.set_script(std::move(script));
 	}
 	catch (t_streambuf_read_failure const&)
 	{

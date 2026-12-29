@@ -14,9 +14,9 @@ template <class t_event>
 void enumerate_scripts(t_editor_script_action_enumeration_client& client, std::vector<t_event> const& events,
                        t_script_context context)
 {
-	std::vector<t_event>::const_iterator const end = events.end();
+	typename std::vector<t_event>::const_iterator const end = events.end();
 
-	for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+	for (typename std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
 		client.receive(event->get_script(), context);
 }
 
@@ -36,17 +36,17 @@ bool write_vector(std::streambuf& stream, std::vector<t_event> const& events)
 template <class t_events>
 void export_events(std::ostream& stream, t_events const& events)
 {
-	t_events::const_iterator const end = events.end();
+	typename t_events::const_iterator const end = events.end();
 
-	for (t_events::const_iterator event = events.begin(); event != end; ++event)
+	for (typename t_events::const_iterator event = events.begin(); event != end; ++event)
 		event->export_text(stream);
 }
 
 template <class t_events>
 void import_events(std::istream& stream, t_events& events)
 {
-	t_events::iterator event;
-	t_events::iterator end = events.end();
+	typename t_events::iterator event;
+	typename t_events::iterator end = events.end();
 
 	for (event = events.begin(); event != end; ++event)
 		event->import_text(stream);
@@ -55,9 +55,9 @@ void import_events(std::istream& stream, t_events& events)
 template <class t_events>
 bool have_text(t_events const& events)
 {
-	t_events::const_iterator const end = events.end();
+	typename t_events::const_iterator const end = events.end();
 
-	for (t_events::const_iterator event = events.begin(); event != end; ++event)
+	for (typename t_events::const_iterator event = events.begin(); event != end; ++event)
 		if (event->has_text())
 			return true;
 	return false;

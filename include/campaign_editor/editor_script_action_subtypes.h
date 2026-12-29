@@ -29,7 +29,7 @@
 class t_failed_to_read_script_action : public std::exception
 {
 public:
-	virtual char const* what() const;
+	virtual char const* what() const noexcept;
 };
 
 class t_editor_script_player_action_base
@@ -222,7 +222,7 @@ public:
 	}
 	t_editor_script_branch_action_base(std::unique_ptr<t_editor_script_action> true_subaction,
                                     std::unique_ptr<t_editor_script_action> false_subaction)
-		: m_true_subaction_ptr(true_subaction), m_false_subaction_ptr(false_subaction)
+		: m_true_subaction_ptr(std::move(true_subaction)), m_false_subaction_ptr(std::move(false_subaction))
 	{
 	}
 	t_editor_script_branch_action_base(t_editor_script_branch_action_base const& other)

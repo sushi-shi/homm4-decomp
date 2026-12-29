@@ -183,7 +183,7 @@ t_adv_object_palette& t_adv_object_palette_group::get_palette(i32 index) const
 
 void t_adv_object_palette_group::insert(i32 index, std::unique_ptr<t_adv_object_palette> palette)
 {
-	m_palettes.insert(m_palettes.begin() + index, palette);
+	m_palettes.insert(m_palettes.begin() + index, std::move(palette));
 	notify(m_viewers,
         t_index_notification<&t_adv_object_palette_group_viewer::on_palette_inserted>(index),
         *this);

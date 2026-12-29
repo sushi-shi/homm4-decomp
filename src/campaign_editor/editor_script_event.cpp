@@ -5,7 +5,7 @@
 #include "editor_script_action_subtypes.h"
 #include "streambuf_operators.h"
 
-char const* t_editor_script_event::t_read_failure::what() const
+char const* t_editor_script_event::t_read_failure::what() const noexcept
 {
 	return "";
 }
@@ -17,7 +17,7 @@ bool operator==(t_editor_script_event const& left, t_editor_script_event const& 
 
 void t_editor_script_event::set_script(std::unique_ptr<t_editor_script_action> script)
 {
-	m_script.reset(script);
+	m_script.reset(std::move(script));
 }
 
 t_editor_script_event::t_editor_script_event()
@@ -79,7 +79,7 @@ bool read_old_script_event(std::streambuf& stream, t_editor_script_event& event)
 
 		if (script.get() == NULL)
 			return false;
-		event.set_script(script);
+		event.set_script(std::move(script));
 	}
 	catch (t_streambuf_read_failure const&)
 	{

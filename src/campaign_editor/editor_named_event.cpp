@@ -24,5 +24,5 @@ bool t_editor_named_event::write(std::streambuf& stream) const
 
 bool is_valid_event_name(std::string const& name)
 {
-	return std::find_if(name.begin(), name.end(), std::not1(std::ptr_fun(isspace))) != name.end();
+	return std::any_of(name.begin(), name.end(), [](u8 character) { return !isspace(character); });
 }

@@ -6,6 +6,7 @@
 
 #include "expansion_version.h"
 #include "installed_expansion.h"
+#include "platform/file.h"
 #include "streambuf_operators.h"
 
 namespace
@@ -205,7 +206,7 @@ t_adv_object_palette_group& t_adv_object_palette_metagroup::get_group(i32 index)
 
 void t_adv_object_palette_metagroup::insert(i32 index, std::unique_ptr<t_adv_object_palette_group> group)
 {
-	m_groups.insert(m_groups.begin() + index, group);
+	m_groups.insert(m_groups.begin() + index, std::move(group));
 	notify(m_viewers,
         t_index_notification<&t_adv_object_palette_metagroup_viewer::on_palette_group_inserted>(index),
         *this);
@@ -273,7 +274,7 @@ bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 			std::unique_ptr<t_adv_object_palette_metagroup> expansion(new t_adv_object_palette_metagroup);
 			std::filebuf                                  file;
 
-			if (file.open("storm.aop", std::ios::in | std::ios::binary))
+			if (file.open(platform::file_to_read("Data/storm.aop"), std::ios::in | std::ios::binary))
 			{
 				if (!expansion->read(file))
 					return false;
@@ -289,7 +290,7 @@ bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 			std::unique_ptr<t_adv_object_palette_metagroup> expansion(new t_adv_object_palette_metagroup);
 			std::filebuf                                  file;
 
-			if (file.open("winds.aop", std::ios::in | std::ios::binary))
+			if (file.open(platform::file_to_read("Data/winds.aop"), std::ios::in | std::ios::binary))
 			{
 				if (!expansion->read(file))
 					return false;

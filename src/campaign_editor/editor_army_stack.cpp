@@ -53,7 +53,7 @@ bool t_editor_army_stack::read(std::streambuf& stream)
 
 			if (artifact.get() == NULL)
 				return false;
-			artifacts.push_back(artifact);
+			artifacts.push_back(std::move(artifact));
 			--count;
 		}
 	}

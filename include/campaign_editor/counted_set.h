@@ -7,7 +7,7 @@
 
 #include "fixed_ints.h"
 
-template <class t_key, class t_less = std::less<t_key>, class t_allocator = std::allocator<u32> >
+template <class t_key, class t_less = std::less<t_key>, class t_allocator = std::allocator<std::pair<t_key const, u32> > >
 class t_counted_set
 {
 	typedef std::map<t_key, u32, t_less, t_allocator> t_map;
@@ -66,7 +66,7 @@ t_counted_set<t_key, t_less, t_allocator>::t_counted_set(t_less const& less, t_a
 }
 
 template <class t_key, class t_less, class t_allocator>
-t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::begin() const
+typename t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::begin() const
 {
 	return m_map.begin();
 }
@@ -78,13 +78,13 @@ bool t_counted_set<t_key, t_less, t_allocator>::empty() const
 }
 
 template <class t_key, class t_less, class t_allocator>
-t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::end() const
+typename t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::end() const
 {
 	return m_map.end();
 }
 
 template <class t_key, class t_less, class t_allocator>
-t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::find(t_key const& key) const
+typename t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 {
 	return m_map.find(key);
 }
@@ -92,7 +92,7 @@ t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t
 template <class t_key, class t_less, class t_allocator>
 size_t t_counted_set<t_key, t_less, t_allocator>::erase(t_key const& key)
 {
-	t_map::iterator iterator = m_map.find(key);
+	typename t_map::iterator iterator = m_map.find(key);
 
 	if (iterator == m_map.end())
 		return 0;
@@ -102,10 +102,10 @@ size_t t_counted_set<t_key, t_less, t_allocator>::erase(t_key const& key)
 }
 
 template <class t_key, class t_less, class t_allocator>
-std::pair<t_counted_set<t_key, t_less, t_allocator>::const_iterator, bool>
+std::pair<typename t_counted_set<t_key, t_less, t_allocator>::const_iterator, bool>
 t_counted_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 {
-	std::pair<t_map::iterator, bool> result = m_map.insert(std::make_pair(key, 1));
+	std::pair<typename t_map::iterator, bool> result = m_map.insert(std::make_pair(key, 1));
 
 	if (!result.second)
 		++result.first->second;

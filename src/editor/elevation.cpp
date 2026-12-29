@@ -13,6 +13,7 @@
 #include "footprint.h"
 #include "isometric_map.h"
 #include "map_renderer.h"
+#include "map_window.h"
 #include "mini_map_renderer.h"
 #include "tile_size.h"
 #include "vector_set.h"
@@ -1194,4 +1195,10 @@ namespace editor
 			return {};
 		return t_ground(map).ground_for(object, pos, moving);
 	}
+}
+
+std::map<t_map_point_2d, i32> t_map_window::get_height_changes(t_editor_adventure_map const& map, t_editor_adv_object const& object,
+                                                               t_level_map_point_2d const& pos) const
+{
+	return editor::ground_for(map, object, pos);
 }

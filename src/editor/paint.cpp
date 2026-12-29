@@ -9,6 +9,8 @@
 #include "direction.h"
 #include "document.h"
 #include "editor_adv_object_subtype_getter.h"
+#include "elevation.h"
+#include "handler.h"
 #include "objects.h"
 #include "obstacle_paint_brush_list.h"
 #include "platform/file.h"
@@ -17,6 +19,7 @@
 #include "editor_system_adv_object.h"
 #include "footprint.h"
 #include "map_renderer.h"
+#include "map_window.h"
 #include "mini_map_renderer.h"
 #include "rock_terrain.h"
 #include "transition_calculator.h"
@@ -26,6 +29,28 @@ namespace
 {
 	using t_tiles = t_vector_set<t_map_point_2d>;
 	using t_ids = t_vector_set<i32>;
+
+	// Puts an object of a brush on the map, on ground that is flat where it needs it.
+	class t_obstacle_placer : public t_handler_base_1<t_place_object_callback_params&>
+	{
+	public:
+		explicit t_obstacle_placer(t_editor_adventure_map& map)
+			: m_map(map)
+		{
+		}
+
+		void operator()(t_place_object_callback_params& params) override
+		{
+			auto changes = editor::apply_ground(m_map, params.pos.level, params.height_map);
+
+			params.object_id = editor::place_map_object(m_map, std::move(params.object), params.pos);
+			params.points = changes.tiles;
+			params.height_changes = changes.objects;
+		}
+
+	private:
+		t_editor_adventure_map& m_map;
+	};
 
 	bool is_flat(t_editor_adventure_map const& map, t_level_map_point_2d const& pos)
 	{
@@ -316,7 +341,9 @@ bool editor::fill_area(t_document& document, t_obstacle_paint_brush const& brush
 	t_ids ids;
 	std::vector<t_tiles> tiles;
 	std::map<i32, i32> heights;
-	bool filled = brush.paint(player, map, ids, tiles, heights);
+	t_map_window window(player);
+	bool filled = brush.paint(window, map, ids, tiles, heights,
+	                          t_handler_1<t_place_object_callback_params&>(new t_obstacle_placer(map)));
 
 	t_map_renderer::on_multiple_adv_objects_placed(map, ids, tiles, heights);
 	for (i32 id : ids)

@@ -217,6 +217,7 @@ add_library(CampaignModel OBJECT
   objects.cpp
   paint.cpp
   elevation.cpp
+  class_name.cpp
   editor_resources.cpp)
 target_include_directories(CampaignModel PUBLIC "${PROJECT_SOURCE_DIR}/include/campaign_editor" "${PROJECT_SOURCE_DIR}/include/editor")
 # The files of src/campaign_editor come from the engine branch. A new one belongs in the list above, or, if it is a part of

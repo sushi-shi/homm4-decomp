@@ -5,12 +5,13 @@
 #include <map>
 #include <memory>
 #include <stdlib.h>
-#include <typeinfo>
+#include <string.h>
 #include <utility>
 
 #include "enum_operators.h"
 #include "artifact_properties.h"
 #include "campaign_editor_strings.h"
+#include "class_name.h"
 #include "compute_crc.h"
 #include "default_heroes.h"
 #include "editor_obelisk_data.h"
@@ -750,7 +751,7 @@ namespace
 	struct t_object_placement
 	{
 		t_object_placement(std::unique_ptr<t_editor_adv_object> new_object, t_level_map_point_2d const& new_pos)
-			: object(new_object), pos(new_pos)
+			: object(std::move(new_object)), pos(new_pos)
 		{
 		}
 
@@ -831,7 +832,7 @@ namespace
 
 			if (object.get() == NULL)
 				throw t_editor_adventure_map::t_load_failure();
-			objects.push_back(t_object_placement(object, pos));
+			objects.push_back(t_object_placement(std::move(object), pos));
 			count--;
 		}
 		result.swap(objects);
@@ -1093,8 +1094,8 @@ namespace
 	void enumerate_script_variables(std::vector<t_event> const& events, t_client client)
 	{
 		t_editor_script_variable_enumerator<t_client> enumerator = client;
-		std::vector<t_event>::const_iterator       event;
-		std::vector<t_event>::const_iterator end = events.end();
+		typename std::vector<t_event>::const_iterator       event;
+		typename std::vector<t_event>::const_iterator end = events.end();
 
 		for (event = events.begin(); event != end; ++event)
 			enumerator.enumerate(event->get_script());
@@ -1124,8 +1125,8 @@ namespace
 	template <class t_event, class t_client>
 	void enumerate_event_names(std::vector<t_event> const& events, t_client client)
 	{
-		std::vector<t_event>::const_iterator       event;
-		std::vector<t_event>::const_iterator end = events.end();
+		typename std::vector<t_event>::const_iterator       event;
+		typename std::vector<t_event>::const_iterator end = events.end();
 
 		for (event = events.begin(); event != end; ++event)
 			client.receive_event_name(event->get_name());
@@ -1619,7 +1620,7 @@ void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, i32
 				t_editor_global_continuous_event& event = events.back();
 
 				event.set_name(name);
-				event.set_script(script);
+				event.set_script(std::move(script));
 			}
 			else
 			{
@@ -1633,7 +1634,7 @@ void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, i32
 				t_editor_global_triggerable_event& event = events.back();
 
 				event.set_name(name);
-				event.set_script(script);
+				event.set_script(std::move(script));
 			}
 			count--;
 		}
@@ -1743,8 +1744,8 @@ namespace
 	{
 		put<u16>(stream, events.size());
 
-		std::vector<t_event>::const_iterator event;
-		std::vector<t_event>::const_iterator end = events.end();
+		typename std::vector<t_event>::const_iterator event;
+		typename std::vector<t_event>::const_iterator end = events.end();
 
 		for (event = events.begin(); event != end; ++event)
 			if (!event->write(stream))
@@ -2096,7 +2097,7 @@ namespace
 {
 	inline void write_object_text_tag(std::ostream& stream, t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
 	{
-		t_text_tag tag = make_text_tag(typeid(object).name(), parent);
+		t_text_tag tag = make_text_tag(editor::class_name(object), parent);
 		i32        number = pos.row;
 
 		tag = compute_crc(tag, &number, sizeof(number));
@@ -2110,9 +2111,9 @@ namespace
 	template <class t_event>
 	inline void export_events(std::ostream& stream, t_text_tag tag, std::vector<t_event> const& events)
 	{
-		std::vector<t_event>::const_iterator const end = events.end();
+		typename std::vector<t_event>::const_iterator const end = events.end();
 
-		for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+		for (typename std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
 			if (event->has_text())
 			{
 				write_text_tag(stream, make_text_tag(event->get_name(), tag));
@@ -2572,9 +2573,9 @@ namespace
 	template <class t_event>
 	inline void import_events(std::istream& stream, t_text_tag tag, std::vector<t_event>& events)
 	{
-		std::vector<t_event>::iterator const end = events.end();
+		typename std::vector<t_event>::iterator const end = events.end();
 
-		for (std::vector<t_event>::iterator event = events.begin(); event != end; ++event)
+		for (typename std::vector<t_event>::iterator event = events.begin(); event != end; ++event)
 			if (event->has_text())
 			{
 				read_text_tag(stream, make_text_tag(event->get_name(), tag));
@@ -2584,7 +2585,7 @@ namespace
 
 	inline void read_object_text_tag(std::istream& stream, t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
 	{
-		t_text_tag tag = make_text_tag(typeid(object).name(), parent);
+		t_text_tag tag = make_text_tag(editor::class_name(object), parent);
 		i32        number = pos.row;
 
 		tag = compute_crc(tag, &number, sizeof(number));
@@ -2682,7 +2683,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 			std::unique_ptr<t_editor_scenario_cut_scene_info> info(new t_editor_scenario_cut_scene_info(*properties.m_prologue));
 
 			info->import_text(stream);
-			properties.m_prologue = info;
+			properties.m_prologue = std::move(info);
 		}
 		if (properties.m_epilogue.get() != NULL && properties.m_epilogue->has_text())
 		{
@@ -2691,7 +2692,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 			std::unique_ptr<t_editor_scenario_cut_scene_info> info(new t_editor_scenario_cut_scene_info(*properties.m_epilogue));
 
 			info->import_text(stream);
-			properties.m_epilogue = info;
+			properties.m_epilogue = std::move(info);
 		}
 		for (i32 id = get_first_object_id(); id != k_no_object; id = get_next_object_id(id))
 		{
@@ -2704,7 +2705,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 				std::unique_ptr<t_editor_adv_object> copy(dynamic_cast<t_editor_adv_object*>(object.clone().release()));
 
 				copy->import_text(stream);
-				replace_object(id, copy);
+				replace_object(id, std::move(copy));
 			}
 		}
 	}
@@ -2787,7 +2788,7 @@ i32 t_editor_adventure_map::place_object(std::unique_ptr<t_editor_adv_object> ob
 		impl.m_first_object_id = id;
 	impl.m_last_object_id = id;
 	info->pos = pos;
-	info->object = t_adv_object_ptr(object);
+	info->object = t_adv_object_ptr(std::move(object));
 	on_object_placed(id);
 	impl.on_adding_object(id);
 	return id;
@@ -2836,7 +2837,7 @@ std::unique_ptr<t_editor_adv_object> t_editor_adventure_map::replace_object(i32 
 	t_object_info&                     info = impl.m_object_infos[object_id];
 	std::unique_ptr<t_editor_adv_object> old_object = info.object.release();
 
-	info.object.reset(object);
+	info.object.reset(std::move(object));
 	on_object_placed(object_id);
 	impl.on_adding_object(object_id);
 	return old_object;
@@ -2904,7 +2905,7 @@ void t_editor_adventure_map::set_carryover_out_artifacts(t_artifact_set const& a
 
 void t_editor_adventure_map::set_epilogue(std::unique_ptr<t_editor_scenario_cut_scene_info> epilogue)
 {
-	m_impl->m_properties->m_epilogue = epilogue;
+	m_impl->m_properties->m_epilogue = std::move(epilogue);
 }
 
 void t_editor_adventure_map::set_in_obstacle_area(t_level_map_point_2d const& point, bool is_in_area)
@@ -2979,7 +2980,7 @@ void t_editor_adventure_map::set_parchment_ai_importance_map(t_spell_ai_importan
 
 void t_editor_adventure_map::set_prologue(std::unique_ptr<t_editor_scenario_cut_scene_info> prologue)
 {
-	m_impl->m_properties->m_prologue = prologue;
+	m_impl->m_properties->m_prologue = std::move(prologue);
 }
 
 void t_editor_adventure_map::set_scroll_ai_importance_map(t_spell_ai_importance_map const& importance_map)

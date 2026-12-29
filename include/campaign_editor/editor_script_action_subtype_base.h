@@ -3,6 +3,7 @@
 #ifndef EDITOR_SCRIPT_ACTION_SUBTYPE_BASE_H
 #define EDITOR_SCRIPT_ACTION_SUBTYPE_BASE_H
 
+#include "describe.h"
 #include "fixed_ints.h"
 #include "editor_script_action.h"
 #include "editor_script_action_visitor.h"
@@ -66,7 +67,7 @@ bool t_editor_script_action_subtype_base<t_type>::equals(t_editor_script_action 
 template <t_script_action_type t_type>
 std::string t_editor_script_action_subtype_base<t_type>::get_description(t_edit_script_context_info const& context, i32 indent) const
 {
-	return ::get_description(get_this(), context, indent);
+	return describe(get_this(), context, indent);
 }
 
 #endif

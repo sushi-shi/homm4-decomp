@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <iterator>
 
 #include "dialogs/FileDialog.h"
 #include "editor_layout.h"
@@ -148,7 +149,7 @@ namespace editor
 		         m_elevation.get<Gauge>(IDC_ELEVATION_DISTANCE).position() };
 	}
 
-	t_paint t_work_area::paint() const
+	t_paint t_work_area::paint()
 	{
 		if (m_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL)
 			return t_obstacle_area{ *brush(), m_erase_obstacles };
@@ -157,11 +158,11 @@ namespace editor
 		return m_choices.at(m_options.get<Combo>(IDC_TERRAIN_TYPE).selected());
 	}
 
-	t_obstacle_paint_brush const* t_work_area::brush() const
+	t_obstacle_paint_brush const* t_work_area::brush()
 	{
 		i32 selected = m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH).selected();
 
-		return selected < 0 || selected >= m_brushes.size() ? nullptr : &m_brushes.at(selected);
+		return selected < 0 || selected >= m_brushes.size() ? nullptr : &*std::next(m_brushes.begin(), selected);
 	}
 
 	void t_work_area::update_obstacles()

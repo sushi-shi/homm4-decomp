@@ -270,8 +270,7 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 					}
 					if (footprint.are_any_cells_flat())
 					{
-						params.height_map.swap(
-							window.get_height_changes(adventure_map, object, t_level_map_point_2d(candidate->pos, level)));
+						params.height_map = window.get_height_changes(adventure_map, object, params.pos);
 					}
 					place_object(params);
 					points[level].insert(params.points.begin(), params.points.end());

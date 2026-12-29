@@ -128,7 +128,7 @@ public:
 	void set_ai_importance(t_ai_importance ai_importance);
 	void set_artifact(std::unique_ptr<t_editor_artifact> artifact, t_artifact_slot slot)
 	{
-		m_artifacts[slot] = artifact;
+		m_artifacts[slot] = std::move(artifact);
 	}
 	std::unique_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // empty if the slot was empty
 	{

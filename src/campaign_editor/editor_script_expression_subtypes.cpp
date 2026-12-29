@@ -105,7 +105,7 @@ namespace
 	t_boolean_expression_subtype_factory<k_script_boolean_and> g_boolean_factories;
 }
 
-char const* t_failed_to_read_expression::what() const
+char const* t_failed_to_read_expression::what() const noexcept
 {
 	return "";
 }

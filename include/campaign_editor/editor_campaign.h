@@ -89,6 +89,7 @@ public:
 	};
 
 	t_editor_multi_scenario_campaign(i32 size, i32 num_levels);
+	t_editor_multi_scenario_campaign(t_editor_multi_scenario_campaign const& other);
 	t_editor_multi_scenario_campaign(std::streambuf& stream); // throw( t_load_failure )
 	virtual ~t_editor_multi_scenario_campaign();
 

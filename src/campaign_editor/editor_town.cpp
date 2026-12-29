@@ -261,7 +261,7 @@ bool t_editor_town_base::t_data::read_triggerable_and_continuous_events(std::str
 			t_editor_ownable_continuous_event& event = m_continuous_events.back();
 
 			event.set_name(name);
-			event.set_script(script);
+			event.set_script(std::move(script));
 		}
 		else
 		{
@@ -272,7 +272,7 @@ bool t_editor_town_base::t_data::read_triggerable_and_continuous_events(std::str
 			t_editor_ownable_triggerable_event& event = m_triggerable_events.back();
 
 			event.set_name(name);
-			event.set_script(script);
+			event.set_script(std::move(script));
 		}
 		--count;
 	}
@@ -674,7 +674,7 @@ void t_editor_town_base::set_buildings(std::unique_ptr<t_building_states> buildi
 {
 	t_data& data = *m_data;
 
-	data.m_buildings = buildings;
+	data.m_buildings = std::move(buildings);
 	if (data.m_buildings.get() != NULL)
 		data.m_has_fort = false;
 }
@@ -691,7 +691,7 @@ void t_editor_town_base::set_fort(bool fort)
 
 void t_editor_town_base::set_garrison(std::unique_ptr<t_editor_army_troops> garrison)
 {
-	m_data->m_garrison = garrison;
+	m_data->m_garrison = std::move(garrison);
 }
 
 void t_editor_town_base::set_given_name(std::string const& name)

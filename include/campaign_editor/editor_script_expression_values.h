@@ -897,14 +897,14 @@ private:
 
 inline t_editor_script_has_artifact::t_editor_script_has_artifact(t_script_player_target target,
                                                                   std::unique_ptr<t_editor_artifact> artifact)
-	: m_is_player_target(true), m_artifact(artifact)
+	: m_is_player_target(true), m_artifact(std::move(artifact))
 {
 	m_target.player = target;
 }
 
 inline t_editor_script_has_artifact::t_editor_script_has_artifact(t_script_stack_target target,
                                                                   std::unique_ptr<t_editor_artifact> artifact)
-	: m_is_player_target(false), m_artifact(artifact)
+	: m_is_player_target(false), m_artifact(std::move(artifact))
 {
 	m_target.stack = target;
 }

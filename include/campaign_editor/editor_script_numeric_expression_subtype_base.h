@@ -3,6 +3,7 @@
 #ifndef EDITOR_SCRIPT_NUMERIC_EXPRESSION_SUBTYPE_BASE_H
 #define EDITOR_SCRIPT_NUMERIC_EXPRESSION_SUBTYPE_BASE_H
 
+#include "describe.h"
 #include "editor_script_expression.h"
 #include "editor_script_expression_visitor.h"
 
@@ -65,7 +66,7 @@ bool t_editor_script_numeric_expression_subtype_base<t_type>::equals(t_editor_sc
 template <t_script_numeric_expression_type t_type>
 std::string t_editor_script_numeric_expression_subtype_base<t_type>::get_description() const
 {
-	return ::get_description(get_this());
+	return describe(get_this());
 }
 
 #endif

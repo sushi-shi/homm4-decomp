@@ -233,9 +233,9 @@ bool t_editor_army_troops::read(std::streambuf& stream)
 
 		if (!read_army_stack(stream, stack))
 			return false;
-		stacks[slot] = stack;
+		stacks[slot] = std::move(stack);
 	}
-	std::copy(stacks, stacks + k_stack_count, m_stacks);
+	std::move(stacks, stacks + k_stack_count, m_stacks);
 	return true;
 }
 
@@ -257,8 +257,9 @@ bool t_editor_army_troops::read_stack(std::streambuf& stream)
 
 	if (!read_army_stack(stream, stack))
 		return false;
-	m_stacks[0] = stack;
-	std::fill(m_stacks + 1, m_stacks + k_stack_count, std::unique_ptr<t_editor_army_stack>());
+	m_stacks[0] = std::move(stack);
+	for (i32 slot = 1; slot < k_stack_count; ++slot)
+		m_stacks[slot].reset();
 	return true;
 }
 
@@ -295,7 +296,7 @@ t_editor_army_troops& t_editor_army_troops::operator=(t_editor_army_troops const
 		if (other.m_stacks[slot].get() != NULL)
 			stacks[slot] = other.m_stacks[slot]->clone();
 	}
-	std::copy(stacks, stacks + k_stack_count, m_stacks);
+	std::move(stacks, stacks + k_stack_count, m_stacks);
 	return *this;
 }
 

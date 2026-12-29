@@ -176,7 +176,7 @@ void t_editor_carryover_hero::set_owner(t_player_color owner)
 
 void t_editor_carryover_hero::set_patrol_info(std::unique_ptr<t_editor_patrol_info> info)
 {
-	m_patrol_info = info;
+	m_patrol_info = std::move(info);
 }
 
 bool t_editor_carryover_hero::write(std::streambuf& stream) const

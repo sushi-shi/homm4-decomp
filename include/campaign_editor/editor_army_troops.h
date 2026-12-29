@@ -54,7 +54,7 @@ public:
 	}
 	void set_stack(i32 slot, std::unique_ptr<t_editor_army_stack> stack)
 	{
-		m_stacks[slot] = stack;
+		m_stacks[slot] = std::move(stack);
 	}
 	void swap(t_editor_army_troops& other);
 	bool write(std::streambuf& stream) const;

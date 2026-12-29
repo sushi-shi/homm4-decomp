@@ -1,5 +1,7 @@
 #include "text_tag.h"
 
+#include <string.h>
+
 #include <iostream>
 #include <sstream>
 

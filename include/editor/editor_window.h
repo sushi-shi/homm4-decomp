@@ -36,7 +36,7 @@ namespace editor
 		bool shows_palettes() const { return m_show_palettes; }
 		dialogs::Point from_grid(dialogs::Point point) const;
 		bool shows_options() const { return m_show_options; }
-		t_paint paint() const;
+		t_paint paint();
 		bool has_brushes() const { return m_brushes.size() != 0; }
 		void update_obstacles();
 		t_elevation_options elevation() const;
@@ -55,7 +55,7 @@ namespace editor
 		t_editor_window& m_window;
 		dialogs::Dialog* active_options();
 		void init_obstacles();
-		t_obstacle_paint_brush const* brush() const;
+		t_obstacle_paint_brush const* brush();
 		t_obstacle_paint_brush_list m_brushes;
 		dialogs::Dialog m_obstacles;
 		bool m_erase_obstacles = false;

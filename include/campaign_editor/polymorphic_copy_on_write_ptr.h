@@ -42,7 +42,7 @@ inline t_body<t_type, t_copier>::t_body(t_copier const& new_copier)
 
 template <class t_type, class t_copier>
 inline t_body<t_type, t_copier>::t_body(std::unique_ptr<t_type> new_value, t_copier const& new_copier)
-	: count(1), value(new_value), copier(new_copier)
+	: count(1), value(std::move(new_value)), copier(new_copier)
 {
 }
 
@@ -104,7 +104,7 @@ inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>::t_polymorphic_copy_on_
 template <class t_type, class t_copier>
 t_polymorphic_copy_on_write_ptr<t_type, t_copier>::t_polymorphic_copy_on_write_ptr(std::unique_ptr<t_type> value,
                                                                                   t_copier const&       copier)
-	: m_body(new t_body(value, copier))
+	: m_body(new t_body(std::move(value), copier))
 {
 }
 
@@ -151,13 +151,13 @@ void t_polymorphic_copy_on_write_ptr<t_type, t_copier>::reset(std::unique_ptr<t_
 		return;
 	if (m_body->count > 1)
 	{
-		t_body* new_body = new t_body(value, m_body->copier);
+		t_body* new_body = new t_body(std::move(value), m_body->copier);
 
 		m_body->count--;
 		m_body = new_body;
 	}
 	else
-		m_body->value = value;
+		m_body->value = std::move(value);
 }
 
 template <class t_type, class t_copier>
@@ -175,7 +175,7 @@ template <class t_type, class t_copier>
 inline void t_polymorphic_copy_on_write_ptr<t_type, t_copier>::split()
 {
 	std::unique_ptr<t_type> value(m_body->copier(m_body->value.get()));
-	t_body*               new_body = new t_body(value, m_body->copier);
+	t_body*               new_body = new t_body(std::move(value), m_body->copier);
 
 	m_body->count--;
 	m_body = new_body;

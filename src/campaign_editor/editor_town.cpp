@@ -127,7 +127,7 @@ bool t_editor_town_base::t_data::read(std::streambuf& stream, int version)
 {
 	try
 	{
-		if (version >= 2 && !(read_string16(stream, m_name) && read_garrison(stream))
+		if ((version >= 2 && !(read_string16(stream, m_name) && read_garrison(stream)))
 		    || !read_buildings(stream, version) || !read_built_in_events(stream, version) || !read_timed_events(stream, version)
 		    || !read_triggerable_and_continuous_events(stream, version) || !read_skills(stream, version)
 		    || !read_ai_importance(stream, version))
@@ -376,7 +376,7 @@ bool t_editor_town_base::t_data::write_continuous_events(std::streambuf& stream)
 bool t_editor_town_base::t_data::write_skills(std::streambuf& stream) const
 {
 	put<bool>(stream, m_has_custom_skills);
-	return !m_has_custom_skills || m_allowed_skills.write(stream) && m_required_skills.write(stream);
+	return !m_has_custom_skills || (m_allowed_skills.write(stream) && m_required_skills.write(stream));
 }
 
 bool t_editor_town_base::t_data::read_garrison(std::streambuf& stream)
@@ -643,10 +643,13 @@ bool t_editor_town_base::has_text() const
 	t_data const& data = *m_data;
 
 	return t_editor_stationary_adv_object::has_text() || !data.m_name.empty()
-	    || data.m_garrison.get() != NULL && ::has_text(*data.m_garrison) || have_text(data.m_built_in_events)
+	    || (data.m_garrison.get() != NULL && ::has_text(*data.m_garrison)) || have_text(data.m_built_in_events)
 	    || have_text(data.m_timed_events) || have_text(data.m_triggerable_events) || have_text(data.m_continuous_events);
 }
 
+// Chosen for the match, not proven: the built-in events have their own loop.
+//
+// Evidence: using import_events for these as well changes the exception path.
 VA(0x005b8c80, 0x15c)
 void t_editor_town_base::import_text(std::istream& stream)
 {
@@ -661,8 +664,6 @@ void t_editor_town_base::import_text(std::istream& stream)
 		if (data.m_garrison.get() != NULL)
 			::import_text(stream, *data.m_garrison);
 
-		// Chosen for the match, not proven: a loop of its own for the built-in events. With
-		// import_events() for them too, the compiler has less left for the exception below.
 		t_built_in_event_vector&          built_in_events = data.m_built_in_events;
 		t_built_in_event_vector::iterator end = built_in_events.end();
 

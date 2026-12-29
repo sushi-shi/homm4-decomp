@@ -13,8 +13,8 @@ namespace
 
 	// The color of the first pixel is transparent.
 	//
-	// Retail bug: the last device context is made after itself, which has no handle yet, and not
-	// after dc. Windows takes the screen then.
+	// Retail bug: masked_image_dc supplies its own handle to CreateCompatibleDC before
+	// it has one. The new context is therefore compatible with the screen.
 	VA(0x00617010, 0x5dd)
 	void draw_transparent_bitmap(CDC& dc, CBitmap* bitmap, int x, int y)
 	{
@@ -131,7 +131,7 @@ void t_portrait_control::set_portrait(t_cached_ptr<t_bitmap_layer> portrait)
 	update_picture();
 	InvalidateRect(CRect(get_frame_position() + CSize(k_portrait_offset.x, k_portrait_offset.y),
 	                     CSize(k_portrait_size.x, k_portrait_size.y)),
-	               false);
+	               FALSE);
 }
 
 VA(0x00617c20, 0x311)

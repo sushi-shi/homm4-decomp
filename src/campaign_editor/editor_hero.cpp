@@ -18,7 +18,6 @@ extern t_hero_class const k_random_hero_class = k_hero_class_none;
 namespace
 {
 	int const k_gender_count = 2;
-	int const k_maximum_bonus = 99;
 	int const k_oldest_version = 8;
 	int const k_version = 10;
 
@@ -77,7 +76,7 @@ t_editor_hero::t_editor_hero(t_editor_hero const& other)
 
 static bool is_valid_portrait_id(int portrait_id)
 {
-	return portrait_id == -1 || portrait_id >= 0 && portrait_id < get_hero_portrait_count();
+	return portrait_id == -1 || (portrait_id >= 0 && portrait_id < get_hero_portrait_count());
 }
 
 static int read_portrait_id(std::streambuf& stream)
@@ -91,7 +90,7 @@ static int read_portrait_id(std::streambuf& stream)
 
 static bool is_valid_hero_class(int hero_class)
 {
-	return hero_class == k_hero_class_none || hero_class >= 0 && hero_class < k_hero_class_basic_count;
+	return hero_class == k_hero_class_none || (hero_class >= 0 && hero_class < k_hero_class_basic_count);
 }
 
 static t_hero_class read_hero_class(std::streambuf& stream)
@@ -105,7 +104,7 @@ static t_hero_class read_hero_class(std::streambuf& stream)
 
 static bool is_valid_gender(int gender)
 {
-	return gender == k_gender_unknown || gender >= 0 && gender < k_gender_count;
+	return gender == k_gender_unknown || (gender >= 0 && gender < k_gender_count);
 }
 
 static t_gender read_gender(std::streambuf& stream)
@@ -117,9 +116,12 @@ static t_gender read_gender(std::streambuf& stream)
 	return t_gender(result);
 }
 
+// Zero leaves the level to the game.
+//
+// Evidence: the reader at 0x57b070 accepts zero first, then rejects a negative level.
 static bool is_valid_level(int level)
 {
-	return level == 0 || level >= 0 && level <= k_maximum_hero_level;
+	return level == 0 || (level >= 0 && level <= k_maximum_hero_level);
 }
 
 static int read_level(std::streambuf& stream)
@@ -136,8 +138,8 @@ static t_gender get_default_gender(int biography_id)
 	return get_default_is_male(biography_id) ? k_gender_male : k_gender_female;
 }
 
-// Dead in retail (never reached): what stands here for the versions before the
-// eighth, which are refused.
+// Dead in retail (never reached): the version check rejects versions before 8, including
+// those that supplied the extra biography ID.
 VA(0x0057b070, 0x575)
 t_editor_hero::t_editor_hero(std::streambuf& stream)
 {
@@ -358,7 +360,7 @@ void t_editor_hero::read_biography(std::streambuf& stream)
 
 static bool is_valid_bonus(int bonus)
 {
-	return bonus >= 0 && bonus <= k_maximum_bonus;
+	return bonus >= 0 && bonus <= k_maximum_hero_bonus;
 }
 
 static int read_bonus(std::streambuf& stream)
@@ -394,12 +396,15 @@ void t_editor_hero::read_bonuses(std::streambuf& stream, int version)
 	}
 	else
 	{
-		m_bonuses[k_bonus_attack] = read_old_bonus(stream, 999);
-		if (m_bonuses[k_bonus_attack] > k_maximum_bonus)
-			m_bonuses[k_bonus_attack] = k_maximum_bonus;
-		m_bonuses[k_bonus_defense] = read_old_bonus(stream, 9999);
-		if (m_bonuses[k_bonus_defense] > k_maximum_bonus)
-			m_bonuses[k_bonus_defense] = k_maximum_bonus;
+		int const k_old_maximum_attack_bonus = 999;
+		int const k_old_maximum_defense_bonus = 9999;
+
+		m_bonuses[k_bonus_attack] = read_old_bonus(stream, k_old_maximum_attack_bonus);
+		if (m_bonuses[k_bonus_attack] > k_maximum_hero_bonus)
+			m_bonuses[k_bonus_attack] = k_maximum_hero_bonus;
+		m_bonuses[k_bonus_defense] = read_old_bonus(stream, k_old_maximum_defense_bonus);
+		if (m_bonuses[k_bonus_defense] > k_maximum_hero_bonus)
+			m_bonuses[k_bonus_defense] = k_maximum_hero_bonus;
 	}
 	m_bonuses[k_bonus_speed] = read_bonus(stream);
 	m_bonuses[k_bonus_spell_points] = read_bonus(stream);
@@ -466,13 +471,13 @@ void t_editor_hero::write_bonuses(std::streambuf& stream) const
 	put<unsigned char>(stream, m_bonuses[k_bonus_spell_points]);
 }
 
+// Chosen for the match, not proven: the end iterator stands first in the loop test.
 void t_editor_hero::write_skills(std::streambuf& stream) const
 {
 	if (m_skills.get() != NULL)
 	{
 		put<bool>(stream, true);
 
-		// Chosen for the match, not proven: the end stands on the left of the comparison.
 		t_skill_masteries::const_iterator const end = m_skills->end();
 
 		for (t_skill_masteries::const_iterator mastery = m_skills->begin(); end != mastery; ++mastery)

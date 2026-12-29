@@ -77,10 +77,12 @@ namespace
 	VA(0x005c18b0, 0x165)
 	void t_dock_context::EndDrag()
 	{
+		int const k_drag_threshold = 4;
+
 		if (m_dwOverDockStyle != 0
 		    && (!m_pBar->IsFloating()
 		        || (m_pBar->IsFloating()
-		            && abs(m_ptLast.y - m_start_point.y) + abs(m_ptLast.x - m_start_point.x) > 4)))
+		            && abs(m_ptLast.y - m_start_point.y) + abs(m_ptLast.x - m_start_point.x) > k_drag_threshold)))
 		{
 			SECDockContext::EndDrag();
 			return;
@@ -96,9 +98,9 @@ namespace
 		m_ptMRUFloatPos = m_rectFrameDragVert.TopLeft();
 
 		if (m_pDockSite->IsKindOf(RUNTIME_CLASS(SECMDIFrameWnd)))
-			((SECMDIFrameWnd*)m_pDockSite)->FloatControlBar(m_pBar, m_ptMRUFloatPos, m_dwMRUFloatStyle);
+			static_cast<SECMDIFrameWnd*>(m_pDockSite)->FloatControlBar(m_pBar, m_ptMRUFloatPos, m_dwMRUFloatStyle);
 		else if (m_pDockSite->IsKindOf(RUNTIME_CLASS(SECFrameWnd)))
-			((SECFrameWnd*)m_pDockSite)->FloatControlBar(m_pBar, m_ptMRUFloatPos, m_dwMRUFloatStyle);
+			static_cast<SECFrameWnd*>(m_pDockSite)->FloatControlBar(m_pBar, m_ptMRUFloatPos, m_dwMRUFloatStyle);
 		else
 			m_pDockSite->FloatControlBar(m_pBar, m_ptMRUFloatPos, m_dwMRUFloatStyle);
 		m_bDragging = FALSE;
@@ -137,11 +139,11 @@ namespace
 				break;
 			case WM_KEYUP:
 				if (m_bDragging)
-					OnKey((int)message.wParam, FALSE);
+					OnKey(static_cast<int>(message.wParam), FALSE);
 				break;
 			case WM_KEYDOWN:
 				if (m_bDragging)
-					OnKey((int)message.wParam, TRUE);
+					OnKey(static_cast<int>(message.wParam), TRUE);
 				if (message.wParam == VK_ESCAPE)
 				{
 					CancelLoop();

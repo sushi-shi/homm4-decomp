@@ -11,6 +11,7 @@
 #include "adv_object_model.h"
 #include "isometric_map.h"
 #include "static_vector.h"
+#include "tile_height.h"
 #include "tile_size.h"
 #include "transition_coordinates.h"
 #include "transition_mask.h"
@@ -21,8 +22,6 @@ static t_external_string const k_default_map_name("default_map_name.misc");
 
 namespace
 {
-	int const k_max_tile_height = 255;
-
 	// The objects are found by the part of the view that they are drawn in: the view is
 	// divided into square cells, and each cell has a list of the images in it, from the
 	// farthest to the nearest.

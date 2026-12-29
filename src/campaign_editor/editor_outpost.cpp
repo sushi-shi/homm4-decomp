@@ -37,7 +37,7 @@ std::auto_ptr<t_abstract_adv_object> t_editor_outpost::clone() const
 VA(0x0057ffb0, 0xf1)
 bool t_editor_outpost::read(std::streambuf& stream)
 {
-	int owner;
+	t_player_color owner;
 
 	try
 	{
@@ -47,7 +47,7 @@ bool t_editor_outpost::read(std::streambuf& stream)
 			return false;
 		if (version >= 1)
 		{
-			owner = get<unsigned char>(stream);
+			owner = t_player_color(get<unsigned char>(stream));
 			if (owner < 0 || owner >= k_player_color_count)
 				return false;
 		}
@@ -58,7 +58,7 @@ bool t_editor_outpost::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	set_owner(t_player_color(owner));
+	set_owner(owner);
 	return true;
 }
 

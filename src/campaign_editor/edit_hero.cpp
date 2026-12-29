@@ -1693,9 +1693,10 @@ namespace
 		}
 	}
 
-	int const k_maximum_bonus = 99;
-
-	// What the hero has more than others of the class.
+	// The first two controls are labeled for damage and hit points. The game applies their
+	// bonuses to attack and defense.
+	//
+	// Evidence: dialog 272 uses %damage_label and %hit_point_label. See hero.cpp.
 	class t_bonuses_page : public CPropertyPage
 	{
 	public:
@@ -1769,16 +1770,16 @@ namespace
 		CPropertyPage::OnInitDialog();
 		m_is_initialized = true;
 		m_damage_edit.SetLimitText(2);
-		m_damage_spin.SetRange(0, k_maximum_bonus);
+		m_damage_spin.SetRange(0, k_maximum_hero_bonus);
 		set_window_int(m_damage_edit, m_hero.get_bonus(t_editor_hero::k_bonus_attack));
 		m_hit_point_edit.SetLimitText(2);
-		m_hit_point_spin.SetRange(0, k_maximum_bonus);
+		m_hit_point_spin.SetRange(0, k_maximum_hero_bonus);
 		set_window_int(m_hit_point_edit, m_hero.get_bonus(t_editor_hero::k_bonus_defense));
 		m_spell_point_edit.SetLimitText(2);
-		m_spell_point_spin.SetRange(0, k_maximum_bonus);
+		m_spell_point_spin.SetRange(0, k_maximum_hero_bonus);
 		set_window_int(m_spell_point_edit, m_hero.get_bonus(t_editor_hero::k_bonus_spell_points));
 		m_speed_edit.SetLimitText(2);
-		m_speed_spin.SetRange(0, k_maximum_bonus);
+		m_speed_spin.SetRange(0, k_maximum_hero_bonus);
 		set_window_int(m_speed_edit, m_hero.get_bonus(t_editor_hero::k_bonus_speed));
 		return false;
 	}
@@ -1788,10 +1789,10 @@ namespace
 	{
 		CPropertyPage::OnOK();
 
-		int damage = limit(get_window_int(m_damage_edit), 0, k_maximum_bonus);
-		int hit_points = limit(get_window_int(m_hit_point_edit), 0, k_maximum_bonus);
-		int spell_points = limit(get_window_int(m_spell_point_edit), 0, k_maximum_bonus);
-		int speed = limit(get_window_int(m_speed_edit), 0, k_maximum_bonus);
+		int damage = limit(get_window_int(m_damage_edit), 0, k_maximum_hero_bonus);
+		int hit_points = limit(get_window_int(m_hit_point_edit), 0, k_maximum_hero_bonus);
+		int spell_points = limit(get_window_int(m_spell_point_edit), 0, k_maximum_hero_bonus);
+		int speed = limit(get_window_int(m_speed_edit), 0, k_maximum_hero_bonus);
 
 		m_changed = m_changed || damage != m_hero.get_bonus(t_editor_hero::k_bonus_attack)
 		            || hit_points != m_hero.get_bonus(t_editor_hero::k_bonus_defense)
@@ -1805,7 +1806,7 @@ namespace
 
 	void limit_bonus(CEdit& edit)
 	{
-		keep_in_range(edit, 0, k_maximum_bonus);
+		keep_in_range(edit, 0, k_maximum_hero_bonus);
 	}
 
 	VA(0x005269f0, 0x2f)

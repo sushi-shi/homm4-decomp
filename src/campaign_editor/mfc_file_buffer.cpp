@@ -41,7 +41,7 @@ std::streambuf::pos_type t_mfc_file_buffer::seekoff(off_type offset, std::ios_ba
 		setg(m_buffer.get(), m_buffer.get() + k_buffer_size, m_buffer.get() + k_buffer_size);
 	}
 
-	UINT origin;
+	CFile::SeekPosition origin;
 
 	switch (direction)
 	{

@@ -84,7 +84,7 @@ namespace
 	VA(0x0044cab0, 0x1fc)
 	std::auto_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, int version)
 	{
-		int type = get<signed char>(stream);
+		t_adv_object_image_type type = static_cast<t_adv_object_image_type>(get<signed char>(stream));
 
 		if (type < 0 || type >= k_image_type_count)
 			return std::auto_ptr<t_adv_object_image_24>(NULL);

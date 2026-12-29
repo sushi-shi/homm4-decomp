@@ -259,7 +259,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	}
 
 	long               seed = get<long>(stream);
-	int                place = get<unsigned char>(stream);
+	int                place = get<unsigned char>(stream); // a t_combat_place
 	t_town_image_level castle_level;
 	t_town_type        town_type;
 

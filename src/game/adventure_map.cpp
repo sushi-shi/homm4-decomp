@@ -5601,11 +5601,11 @@ bool t_adventure_map::read_shroud_transition_maps(std::streambuf& stream, int ve
 					for (; i != end; i++)
 					{
 						t_shroud_transition& transition = *i;
-						int                  visibility = get<unsigned char>(stream);
+						t_tile_visibility    visibility = static_cast<t_tile_visibility>(get<unsigned char>(stream));
 
 						if (visibility < 0 || visibility >= k_tile_visibility_count)
 							return false;
-						transition.set_visibility(static_cast<t_tile_visibility>(visibility));
+						transition.set_visibility(visibility);
 						transition.set_id(get<unsigned short>(stream));
 						transition.set_mask_set(get<unsigned char>(stream));
 					}

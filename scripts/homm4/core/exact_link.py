@@ -136,15 +136,16 @@ def read(folder: Path, kinds: tuple[str, ...] = KINDS) -> Decisions:
 
 def functions(object_: coff.Coff) -> list[tuple[int, coff.Symbol, tuple[int, int, int]]]:
     """(section, its first name, and what the section says of itself: checksum, number, kind) of each function in a section of its
-    own, as LINK lists it."""
+    own, as LINK lists it. MFC names such sections `.text$AFX_CORE1` and the like."""
     names, records = {}, {}
     for symbol in object_.symbols:
-        if symbol.section > 0 and symbol.name == ".text" and symbol.aux:
+        if symbol.section > 0 and symbol.aux and symbol.name == object_.sections[symbol.section - 1].name:
             records[symbol.section] = struct.unpack_from("<IhB", symbol.aux, CHECKSUM)
         elif symbol.section > 0 and symbol.storage in (coff.EXTERNAL, coff.STATIC):
             names.setdefault(symbol.section, symbol)
     return [(number, names[number], records[number]) for number, section in enumerate(object_.sections, 1)
-            if section.name == ".text" and section.once and number in names and not names[number].name.startswith(INITIALIZER)]
+            if section.name.partition("$")[0] == ".text" and section.once and number in names and records[number][2] != ASSOCIATIVE
+            and not names[number].name.startswith(INITIALIZER)]
 
 
 def parts(object_: coff.Coff) -> tuple[list[tuple[int, str, str]], dict[int, int]]:
@@ -243,7 +244,7 @@ def told(unit: str, data: bytes, ranks: dict[str, int], merged: dict[str, int], 
     table, at = struct.unpack_from("<I", data, 8)[0], 0
     records = {numbers[name]: checksum for name, checksum in merged.items() if name in numbers}
     for symbol in object_.symbols:
-        if symbol.name == ".text" and symbol.aux and symbol.section in records:
+        if symbol.section in records and symbol.aux and symbol.name == object_.sections[symbol.section - 1].name:
             struct.pack_into("<I", out, table + 18 * (at + 1) + CHECKSUM, records[symbol.section])
         at += 1 + len(symbol.aux) // 18
     return bytes(out)

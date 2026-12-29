@@ -187,7 +187,7 @@ compiler = "msvc5.0-rtm"
 [[unit]]
 unit = "heap"
 source = "vendor/smartheap-6.01/heap.c"
-flags = "smartheap_ox_gy_mt"
+flags = "smartheap_mfc_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
 [[unit]]

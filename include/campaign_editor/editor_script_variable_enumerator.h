@@ -20,6 +20,7 @@ public:
 	{
 	}
 
+	using t_editor_script_crawler::visit;
 	virtual void visit(t_editor_script_set_boolean_variable const& action);
 	virtual void visit(t_editor_script_set_numeric_variable const& action);
 	virtual void visit(t_editor_script_numeric_variable const& expression);

@@ -66,6 +66,12 @@ typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points
 typedef t_editor_script_adjust_hero_attribute<k_script_increase_speed, k_hero_attribute_speed>
 	t_editor_script_increase_speed;
 
+typedef t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression>
+	t_editor_script_set_boolean_variable;
+
+typedef t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression>
+	t_editor_script_set_numeric_variable;
+
 class t_editor_script_action_visitor
 {
 public:
@@ -370,11 +376,11 @@ public:
 	virtual void visit(t_editor_script_sequence const& action)
 	{
 	}
-	virtual void visit(t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression>& action)
+	virtual void visit(t_editor_script_set_boolean_variable& action)
 	{
-		visit(static_cast<t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression> const&>(action));
+		visit(static_cast<t_editor_script_set_boolean_variable const&>(action));
 	}
-	virtual void visit(t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression> const& action)
+	virtual void visit(t_editor_script_set_boolean_variable const& action)
 	{
 	}
 	virtual void visit(t_editor_script_set_player_message<k_script_set_loss_condition_text>& action)
@@ -391,11 +397,11 @@ public:
 	virtual void visit(t_editor_script_set_player_message<k_script_set_loss_message> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression>& action)
+	virtual void visit(t_editor_script_set_numeric_variable& action)
 	{
-		visit(static_cast<t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression> const&>(action));
+		visit(static_cast<t_editor_script_set_numeric_variable const&>(action));
 	}
-	virtual void visit(t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression> const& action)
+	virtual void visit(t_editor_script_set_numeric_variable const& action)
 	{
 	}
 	virtual void visit(t_editor_script_set_player_message<k_script_set_victory_condition_text>& action)

@@ -17,8 +17,6 @@
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 
-bool is_valid_variable_name(std::string const& name);
-
 class t_editor_script_branch_action_base
 {
 public:
@@ -92,16 +90,6 @@ public:
 protected:
 	std::string m_variable_name;
 }; // SIZE(t_editor_script_set_variable_base, 0x10)
-
-class t_editor_script_combat;
-class t_editor_script_conditional;
-class t_editor_script_display_text;
-class t_editor_script_question;
-template <t_script_action_type t_type, class t_expression>
-class t_editor_script_set_variable;
-
-typedef t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression> t_editor_script_set_boolean_variable;
-typedef t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression> t_editor_script_set_numeric_variable;
 
 std::string get_description(t_editor_script_combat const& action,
                             t_edit_script_context_info const& context, int indent);

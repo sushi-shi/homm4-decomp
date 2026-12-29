@@ -2,8 +2,7 @@
 // expression, it goes on to these. A derived class does something with what it is looking for.
 //
 // Evidence: the class is in the type information with its three bases, and its tables show which
-// kinds it has functions for. The names of the two functions that are not virtual are ours: the
-// compiler copied them everywhere.
+// kinds it has functions for. The names of the crawl overloads are ours. Each is expanded in its callers.
 #ifndef EDITOR_SCRIPT_CRAWLER_H
 #define EDITOR_SCRIPT_CRAWLER_H
 
@@ -22,13 +21,16 @@ class t_editor_script_crawler : public t_editor_script_action_visitor,
                                 public t_editor_script_boolean_expression_visitor
 {
 public:
+	using t_editor_script_action_visitor::visit;
+	using t_editor_script_numeric_expression_visitor::visit;
+	using t_editor_script_boolean_expression_visitor::visit;
 	virtual void visit(t_editor_script_combat const& action);
 	virtual void visit(t_editor_script_conditional const& action);
 	virtual void visit(t_editor_script_display_text const& action);
 	virtual void visit(t_editor_script_question const& action);
 	virtual void visit(t_editor_script_sequence const& action);
-	virtual void visit(t_editor_script_set_variable<k_script_set_boolean_variable, t_editor_script_boolean_expression> const& action);
-	virtual void visit(t_editor_script_set_variable<k_script_set_numeric_variable, t_editor_script_numeric_expression> const& action);
+	virtual void visit(t_editor_script_set_boolean_variable const& action);
+	virtual void visit(t_editor_script_set_numeric_variable const& action);
 	virtual void visit(t_editor_script_multiplicative_expression<k_script_numeric_divided_by> const& expression);
 	virtual void visit(t_editor_script_additive_expression<k_script_numeric_minus> const& expression);
 	virtual void visit(t_editor_script_unary_arithmetic_expression<k_script_numeric_negate> const& expression);

@@ -19,9 +19,6 @@ class t_failed_to_read_expression : public std::exception
 {
 };
 
-bool is_variable_name_char(char ch);
-bool is_valid_variable_name(std::string const& name);
-
 template <class t_subexpression>
 class t_editor_script_binary_expression
 {
@@ -295,8 +292,6 @@ struct t_editor_script_numeric_expression_class<k_script_numeric_negate>
 	typedef t_editor_script_unary_arithmetic_expression<k_script_numeric_negate> t_class;
 };
 
-class t_editor_script_numeric_variable;
-
 std::string get_description(t_editor_script_numeric_variable const& expression);
 
 template <>
@@ -543,8 +538,6 @@ struct t_editor_script_boolean_expression_class<k_script_boolean_not>
 {
 	typedef t_editor_script_unary_logical_expression<k_script_boolean_not> t_class;
 };
-
-class t_editor_script_boolean_variable;
 
 std::string get_description(t_editor_script_boolean_variable const& expression);
 

@@ -163,6 +163,9 @@ t_chat_window::~t_chat_window()
 // Retail bug: the place from the configuration is not compared with the screen. After a change to a
 // smaller resolution the window can open below the edge, and drag() does not move a window that is
 // not wholly inside.
+// Chosen for the match, not proven: the last of the four rectangles of get_layer_rect is written
+// with brackets and not with "=". That one of the four is, or that something else here costs 4
+// tuples more, is shown by both compilers.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
@@ -201,13 +204,13 @@ void t_chat_window::initialize()
 	m_input->set_end_edit_handler(handler);
 	m_input->begin_edit();
 
-	t_screen_rect target_rect = get_layer_rect("target");
+	t_screen_rect target_rect(get_layer_rect("target"));
 
 	m_target_text = new t_text_window(get_font(target_rect.height() - 2), target_rect, this, "", color);
 	set_help(m_target_text, help, "chat_target");
 	set_target(0);
 
-	t_screen_rect    button_rect(get_layer_rect("change_target"));
+	t_screen_rect    button_rect = get_layer_rect("change_target");
 	t_hidden_button* button = new t_hidden_button(button_rect, this);
 
 	button->set_click_handler(bound_handler(*this, &t_chat_window::change_target_click));
@@ -391,7 +394,7 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 		std::string line; // Dead in retail (never used): the game constructs it
 
 		if (is_whisper)
-			m_text += format_string("%s %s : %s\n", name.c_str(), static_cast<std::string const&>(k_text_whispering).c_str(),
+			m_text += format_string("%s %s : %s\n", name.c_str(), k_text_whispering.c_str(),
 			                        text.c_str());
 		else
 			m_text += format_string("%s : %s\n", name.c_str(), text.c_str());

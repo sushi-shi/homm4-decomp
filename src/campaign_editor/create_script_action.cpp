@@ -16,6 +16,7 @@
 #include "dialog_template_data.h"
 #include "drag_listbox.h"
 #include "edit_script_context_info.h"
+#include "editor_building_traits.h"
 #include "editor_player_name.h"
 #include "editor_script_action_subtypes.h"
 #include "editor_script_expression_traits.h"
@@ -2877,7 +2878,7 @@ namespace
 		bool has_building(t_town_type town, t_town_building building) const
 		{
 			if (town != k_town_none)
-				return get_traits(town, building).layer_name != NULL;
+				return town_has_building(town, building);
 			return random_town_has_building(building);
 		}
 

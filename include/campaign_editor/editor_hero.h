@@ -54,8 +54,9 @@ enum t_gender
 class t_editor_hero : public t_editor_army_stack, public t_editor_abstract_scriptable_hero
 {
 public:
-	// The page calls the first two "Attack Bonus" and "Defense Bonus", and the game adds them to these
-	// two of its stats. Only the keys of the two texts, damage_label and hit_point_label, say otherwise.
+	// The page calls the first two "Attack Bonus" and "Defense Bonus", and the game adds them to
+	// the stats of these names. Only the keys of the texts, damage_label and hit_point_label, say
+	// something else.
 	enum t_bonus
 	{
 		k_bonus_attack,

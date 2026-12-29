@@ -1460,7 +1460,8 @@ public:
 
 // Ends the connection.
 //
-// Evidence: net_join() and net_host() are other code when they call terminate() of the manager themselves.
+// Evidence: net_join() and net_host() are other code when they call terminate()
+// of the manager themselves.
 static inline void terminate_network()
 {
 	get_network_manager()->terminate();

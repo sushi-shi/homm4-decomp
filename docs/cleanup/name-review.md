@@ -11,11 +11,11 @@ The game:
 <!-- names:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| functions | 10,365 | 9,373 | 647 | 345 | 233 |
+| functions | 10,365 | 9,373 | 646 | 346 | 233 |
 | classes | 1,714 | 1,650 | 2 | 62 | 12 |
 | enumerations | 158 | 116 | 3 | 39 | 13 |
 | values of enumerations | 2,629 | 6 | 1,533 | 1,090 | 397 |
-| constants and tables | 2,765 | 277 | 1,045 | 1,443 | 640 |
+| constants and tables | 2,764 | 277 | 1,045 | 1,442 | 640 |
 | global variables | 330 | 191 | 2 | 137 | 17 |
 | members | 5,043 | 33 | 816 | 4,194 | 1,448 |
 <!-- names:end -->

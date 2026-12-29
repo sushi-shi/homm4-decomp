@@ -537,7 +537,7 @@ function	t_host_game::ok_clicked	src/game/dialog_network_host_game.cpp	proposed 
 function	t_host_game::scrollbar_move	src/game/dialog_network_host_game.cpp	proposed C		
 function	-::t_simple_hidden_button::set_click_handler	src/game/dialog_network_join.cpp	as t_button::set_click_handler		
 function	-::t_simple_hidden_button::set_double_click_handler	src/game/dialog_network_join.cpp	-		
-function	-::t_simple_hidden_button::set_value	src/game/dialog_network_join.cpp	-		
+function	-::t_simple_hidden_button::set_index	src/game/dialog_network_join.cpp	-		
 function	is_same_session	src/game/dialog_network_join.cpp	-		
 function	t_network_join::back_clicked	src/game/dialog_network_join.cpp	-		
 function	t_network_join::clear_servers	src/game/dialog_network_join.cpp	proposed C		
@@ -640,8 +640,8 @@ function	t_network_setup::t_player_panel::get_network_id	src/game/dialog_network
 function	t_network_setup::t_player_panel::get_ready_button	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::get_setup	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::initialize_frame_names	src/game/dialog_network_setup_player_panel.cpp	proposed C		
+function	t_network_setup::t_player_panel::is_human	src/game/dialog_network_setup_player_panel.cpp	-		
 function	t_network_setup::t_player_panel::is_ready	src/game/dialog_network_setup_player_panel.cpp	proposed C		
-function	t_network_setup::t_player_panel::is_taken	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::next_alignment	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::previous_alignment	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::read	src/game/dialog_network_setup_player_panel.cpp	proposed C		
@@ -650,13 +650,13 @@ function	t_network_setup::t_player_panel::select_alignment	src/game/dialog_netwo
 function	t_network_setup::t_player_panel::set_alignments	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_can_be_human	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_color	src/game/dialog_network_setup_player_panel.cpp	proposed C		
+function	t_network_setup::t_player_panel::set_human	src/game/dialog_network_setup_player_panel.cpp	as t_new_map_options_dialog::set_human		
 function	t_network_setup::t_player_panel::set_human_button_locked	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_name	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_name_dimmed	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_network_id	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_ready	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_ready_button_locked	src/game/dialog_network_setup_player_panel.cpp	proposed C		
-function	t_network_setup::t_player_panel::set_taken	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_team	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::set_visible	src/game/dialog_network_setup_player_panel.cpp	proposed C		
 function	t_network_setup::t_player_panel::show_alignment_buttons	src/game/dialog_network_setup_player_panel.cpp	-		
@@ -5167,7 +5167,6 @@ constant	k_text_ip_address	src/game/dialog_network_direct_connect.cpp	key: direc
 constant	k_text_title	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_button	src/game/dialog_network_host_game.cpp	-		
 constant	k_host_game_bitmaps	src/game/dialog_network_host_game.cpp	-		
-constant	k_max_players	src/game/dialog_network_host_game.cpp	-		
 constant	k_min_players	src/game/dialog_network_host_game.cpp	-		
 constant	k_password_value	src/game/dialog_network_host_game.cpp	-		
 constant	k_player_count_value	src/game/dialog_network_host_game.cpp	-		
@@ -6326,6 +6325,7 @@ variable	g_back_buffer	src/game/windows_game.cpp	-
 variable	g_back_buffer_size	src/game/windows_game.cpp	-		
 variable	g_changing_resolutions	src/game/windows_game.cpp	-		
 variable	g_clipper	src/game/windows_game.cpp	-		
+variable	g_current_resolution	src/game/windows_game.cpp	-		
 variable	g_desktop_color_bits	src/game/windows_game.cpp	-		
 variable	g_desktop_has_changed	src/game/windows_game.cpp	-		
 variable	g_desktop_size	src/game/windows_game.cpp	-		
@@ -6341,11 +6341,10 @@ variable	g_mouse_is_captured	src/game/windows_game.cpp	-
 variable	g_mutex	src/game/windows_game.cpp	-		
 variable	g_paint_buffer	src/game/windows_game.cpp	-		
 variable	g_paint_directly	src/game/windows_game.cpp	-		
-variable	g_paint_origin	src/game/windows_game.cpp	-		
+variable	g_paint_offset	src/game/windows_game.cpp	-		
 variable	g_paint_surface	src/game/windows_game.cpp	-		
 variable	g_primary_surface	src/game/windows_game.cpp	-		
 variable	g_product_version	src/game/windows_game.cpp	-		
-variable	g_resolution	src/game/windows_game.cpp	-		
 variable	g_show_command	src/game/windows_game.cpp	-		
 variable	g_unicode_version_name	src/game/windows_game.cpp	-		
 variable	g_was_inactive	src/game/windows_game.cpp	-		
@@ -8668,21 +8667,21 @@ member	t_network_join::m_difficulty_windows	include/game/dialog_network_join.h	-
 member	t_network_join::m_first_server	include/game/dialog_network_join.h	-		
 member	t_network_join::m_is_tcp_ip	include/game/dialog_network_join.h	-		
 member	t_network_join::m_map_name_windows	include/game/dialog_network_join.h	-		
-member	t_network_join::m_name_edit	include/game/dialog_network_join.h	-		
 member	t_network_join::m_offset	include/game/dialog_network_join.h	-		
 member	t_network_join::m_password	include/game/dialog_network_join.h	-		
 member	t_network_join::m_password_background	include/game/dialog_network_join.h	-		
 member	t_network_join::m_password_edit	include/game/dialog_network_join.h	-		
 member	t_network_join::m_password_label	include/game/dialog_network_join.h	-		
 member	t_network_join::m_ping_windows	include/game/dialog_network_join.h	-		
-member	t_network_join::m_player_windows	include/game/dialog_network_join.h	-		
-member	t_network_join::m_row_positions	include/game/dialog_network_join.h	-		
+member	t_network_join::m_player_count_windows	include/game/dialog_network_join.h	-		
+member	t_network_join::m_player_name_edit	include/game/dialog_network_join.h	-		
 member	t_network_join::m_scrollbar	include/game/dialog_network_join.h	-		
 member	t_network_join::m_selected_id	include/game/dialog_network_join.h	-		
 member	t_network_join::m_selected_row	include/game/dialog_network_join.h	-		
 member	t_network_join::m_selected_shadow_color	include/game/dialog_network_join.h	-		
 member	t_network_join::m_selected_text_color	include/game/dialog_network_join.h	-		
 member	t_network_join::m_selection	include/game/dialog_network_join.h	-		
+member	t_network_join::m_selection_positions	include/game/dialog_network_join.h	-		
 member	t_network_join::m_server_ids	include/game/dialog_network_join.h	-		
 member	t_network_join::m_server_name_windows	include/game/dialog_network_join.h	-		
 member	t_network_join::m_servers	include/game/dialog_network_join.h	-		
@@ -8699,7 +8698,7 @@ member	t_server_info::id	include/game/dialog_network_join.h	-
 member	t_server_info::map_difficulty	include/game/dialog_network_join.h	-		
 member	t_server_info::map_name	include/game/dialog_network_join.h	-		
 member	t_server_info::ping	include/game/dialog_network_join.h	-		
-member	t_server_info::players	include/game/dialog_network_join.h	-		
+member	t_server_info::player_count	include/game/dialog_network_join.h	-		
 member	t_server_info::server_name	include/game/dialog_network_join.h	-		
 member	t_server_info::session_id	include/game/dialog_network_join.h	-		
 member	t_dialog_options_base::m_background	include/game/dialog_options_base.h	-		
@@ -9286,16 +9285,16 @@ member	t_network_setup::m_chat_edit	include/game/network_setup.h	-
 member	t_network_setup::m_chat_lines	include/game/network_setup.h	-		
 member	t_network_setup::m_chat_window	include/game/network_setup.h	-		
 member	t_network_setup::m_conditions_window	include/game/network_setup.h	-		
+member	t_network_setup::m_decrease_difficulty_button	include/game/network_setup.h	-		
 member	t_network_setup::m_difficulty	include/game/network_setup.h	-		
 member	t_network_setup::m_difficulty_icon	include/game/network_setup.h	-		
 member	t_network_setup::m_difficulty_text	include/game/network_setup.h	-		
-member	t_network_setup::m_easier_button	include/game/network_setup.h	-		
 member	t_network_setup::m_game_type_icon	include/game/network_setup.h	-		
 member	t_network_setup::m_guards_button	include/game/network_setup.h	-		
 member	t_network_setup::m_guards_move	include/game/network_setup.h	-		
 member	t_network_setup::m_guards_window	include/game/network_setup.h	-		
-member	t_network_setup::m_harder_button	include/game/network_setup.h	-		
 member	t_network_setup::m_host_id	include/game/network_setup.h	-		
+member	t_network_setup::m_increase_difficulty_button	include/game/network_setup.h	-		
 member	t_network_setup::m_is_host	include/game/network_setup.h	-		
 member	t_network_setup::m_is_saved_game	include/game/network_setup.h	-		
 member	t_network_setup::m_kick_buttons	include/game/network_setup.h	-		
@@ -9326,9 +9325,9 @@ member	t_network_setup::t_player_panel::m_can_be_human	include/game/network_setu
 member	t_network_setup::t_player_panel::m_color	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_color_window	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_human_button	include/game/network_setup.h	-		
+member	t_network_setup::t_player_panel::m_is_human	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_is_local	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_is_ready	include/game/network_setup.h	-		
-member	t_network_setup::t_player_panel::m_is_taken	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_is_visible	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_name_background	include/game/network_setup.h	-		
 member	t_network_setup::t_player_panel::m_name_window	include/game/network_setup.h	-		
@@ -10910,8 +10909,8 @@ member	t_high_score_dialog::t_impl::t_line::rank	src/game/dialog_high_score.cpp	
 member	t_high_score_dialog::t_impl::t_line::score	src/game/dialog_high_score.cpp	-		
 member	-::t_simple_hidden_button::m_click_handler	src/game/dialog_network_join.cpp	-		
 member	-::t_simple_hidden_button::m_double_click_handler	src/game/dialog_network_join.cpp	-		
+member	-::t_simple_hidden_button::m_index	src/game/dialog_network_join.cpp	-		
 member	-::t_simple_hidden_button::m_is_pressed	src/game/dialog_network_join.cpp	-		
-member	-::t_simple_hidden_button::m_value	src/game/dialog_network_join.cpp	-		
 member	t_network_setup::t_player_panel::create_windows::t_layout::arrows	src/game/dialog_network_setup_player_panel.cpp	-		
 member	t_network_setup::t_player_panel::create_windows::t_layout::color	src/game/dialog_network_setup_player_panel.cpp	-		
 member	t_network_setup::t_player_panel::create_windows::t_layout::human_button	src/game/dialog_network_setup_player_panel.cpp	-		

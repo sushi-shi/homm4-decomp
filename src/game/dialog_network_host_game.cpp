@@ -12,6 +12,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_code.h"
+#include "player_color.h"
 #include "player_name_value.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
@@ -27,7 +28,6 @@ static char const* k_password_value = "Multiplayer_Password";
 static char const* k_player_count_value = "Multiplayer_Player_Count";
 
 static int const k_min_players = 2;
-static int const k_max_players = 6;
 
 DATA_AT(0x00ab95f8)
 static t_bitmap_group_cache k_host_game_bitmaps("dialog.multiplayer.host");

@@ -38,7 +38,8 @@
 namespace
 {
 	int const k_map_version = 1;
-	int const k_version = 4;
+	int const k_version_with_creature_array_version = 4;
+	int const k_version = k_version_with_creature_array_version;
 
 	DATA_AT(0x00971968)
 	float const k_maximum_loss = 0.95f;
@@ -394,7 +395,7 @@ bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_t
 		if (!t_creature_array::read_version(stream, 0))
 			return false;
 	}
-	else if (version < 4)
+	else if (version < k_version_with_creature_array_version)
 	{
 		if (!t_creature_array::read_version(stream, 1))
 			return false;
@@ -618,7 +619,8 @@ void t_adv_abandoned_mine::read_postplacement(t_adventure_map& map)
 void t_adv_abandoned_mine::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 

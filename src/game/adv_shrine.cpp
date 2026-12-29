@@ -14,6 +14,7 @@
 #include "format_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "map_version.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -36,8 +37,8 @@
 namespace
 {
 	int const k_version = 1;
-	int const k_map_version = 2;
-	int const k_random_map_version = 3;
+	int const k_map_version = k_shrine_map_version_with_spell_set_version;
+	int const k_random_map_version = k_random_shrine_map_version_with_link;
 
 	t_register_with_type<t_adv_shrine>         k_shrine_registration(k_adv_object_shrine);
 	t_object_registration<t_random_adv_shrine> k_random_shrine_registration(k_adv_object_random_shrine);
@@ -232,9 +233,9 @@ bool t_adv_shrine::read_from_map(std::streambuf& stream, t_progress_handler* han
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 2)
+	if (version >= k_shrine_map_version_with_spell_set_version)
 		::read(stream, m_allowed_spells);
-	else if (version >= 1)
+	else if (version >= k_shrine_map_version_with_spells)
 		read_version(stream, m_allowed_spells, 0);
 	else
 		m_allowed_spells.set();
@@ -344,13 +345,13 @@ bool t_random_adv_shrine::read_from_map(std::streambuf& stream, t_progress_handl
 
 	if (version < 0 || version > k_random_map_version)
 		return false;
-	if (version >= 2)
+	if (version >= k_shrine_map_version_with_spell_set_version)
 		::read(stream, m_allowed_spells);
-	else if (version >= 1)
+	else if (version >= k_shrine_map_version_with_spells)
 		read_version(stream, m_allowed_spells, 0);
 	else
 		m_allowed_spells.set();
-	if (version >= 3)
+	if (version >= k_random_shrine_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream))
 			return false;

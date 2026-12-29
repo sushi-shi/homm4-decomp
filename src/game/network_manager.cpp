@@ -31,10 +31,12 @@ t_network_message_processor_registration::~t_network_message_processor_registrat
 	get_network_manager()->remove_message_processor(m_processor);
 }
 
+static int const k_max_payload = 0x1400; // in bytes: the greatest piece of a message that is sent at once
+
 VA(0x007a76e0, 0x121)
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
-	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(0x1400), m_is_suspended(false)
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
+	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(k_max_payload), m_is_suspended(false)
 {
 }
 

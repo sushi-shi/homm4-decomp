@@ -33,6 +33,7 @@
 #include "footprint.h"
 #include "hero.h"
 #include "main_window.h"
+#include "map_version.h"
 #include "options.h"
 #include "path_search_type.h"
 #include "player.h"
@@ -49,8 +50,17 @@
 DATA_AT(0x00a99b60)
 extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
-static int const k_map_version = 9;
-static int const k_version = 9;
+static int const k_map_version = k_army_map_version_with_start_creatures;
+
+// The versions of an army in a saved game, by what came with them.
+static int const k_version_with_boat = 2;
+static int const k_version_with_bridges = 3;
+static int const k_version_with_events = 4;
+static int const k_version_with_initial_strength = 5; // and with the place and the patrol of its creatures
+static int const k_version_with_ai_wander_direction = 6;
+static int const k_version_with_ai_importance = 8;
+static int const k_version_with_creature_array_version = 9;
+static int const k_version = k_version_with_creature_array_version;
 
 namespace
 {
@@ -1045,23 +1055,23 @@ bool t_army::read(std::streambuf& stream, int version)
 		return false;
 	m_initial_color = k_player_gray;
 	m_owner_number = get<signed char>(stream);
-	if (version < 2)
+	if (version < k_version_with_boat)
 		m_boat_type = k_town_none;
 	else
 		m_boat_type = t_town_type(get<signed char>(stream));
-	if (version < 5)
+	if (version < k_version_with_initial_strength)
 	{
 		if (!read_version(stream, 0))
 			return false;
 	}
-	else if (version < 9)
+	else if (version < k_version_with_creature_array_version)
 	{
 		if (!read_version(stream, 1))
 			return false;
 	}
 	else if (!t_creature_array::read(stream))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_bridges)
 		::read(stream, &m_destination, sizeof(m_destination));
 	else
 	{
@@ -1070,7 +1080,7 @@ bool t_army::read(std::streambuf& stream, int version)
 		::read(stream, &destination, sizeof(destination));
 		m_destination = t_adv_map_point(destination, false);
 	}
-	if (version >= 4)
+	if (version >= k_version_with_events)
 	{
 		int script_version = get<unsigned short>(stream);
 
@@ -1080,7 +1090,7 @@ bool t_army::read(std::streambuf& stream, int version)
 		    || !read_events(stream, version, script_version, m_continuous_events))
 			return false;
 	}
-	if (version >= 5)
+	if (version >= k_version_with_initial_strength)
 	{
 		m_initial_alignment = t_town_type(get<signed char>(stream));
 		m_initial_creature_experience = get<int>(stream);
@@ -1089,9 +1099,9 @@ bool t_army::read(std::streambuf& stream, int version)
 	}
 	else
 		compute_initial_alignment_and_xp();
-	if (version >= 6)
+	if (version >= k_version_with_ai_wander_direction)
 		m_ai_wander_direction = get<signed char>(stream);
-	if (version < 8)
+	if (version < k_version_with_ai_importance)
 		m_initial_importance = k_ai_importance_normal;
 	else
 		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
@@ -1110,8 +1120,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count for an army that guards: it gets 3, and
-// 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1121,7 +1130,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		return true;
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 2)
+	if (version >= k_army_map_version_with_owner)
 	{
 		m_initial_color = t_player_color(get<unsigned char>(stream));
 		if (m_initial_color < 0 || m_initial_color >= k_player_color_count)
@@ -1130,7 +1139,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	else
 		m_initial_color = k_player_gray;
 	m_owner_number = -1;
-	if (version >= 3)
+	if (version >= k_army_map_version_with_all_stacks)
 	{
 		if (!t_creature_array::read_from_map(stream))
 			return false;
@@ -1142,21 +1151,21 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		if (!(summary_only ? read_summary_from_map(stream) : t_creature_array::read_from_map(stream)))
 			return false;
 	}
-	if (version >= 4)
+	if (version >= k_army_map_version_with_patrol)
 	{
-		if (version < 5 || get<signed char>(stream) != 0)
+		if (version < k_army_map_version_with_optional_patrol || get<signed char>(stream) != 0)
 		{
 			set_patrol_type(t_patrol_type(get<signed char>(stream) + 1));
 			set_patrol_radius(get<signed char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
 			if (get_patrol_type() == k_patrol_guard)
-				set_patrol_radius(3);
+				set_patrol_radius(k_guard_radius);
 		}
 		else if (m_initial_color == k_player_gray)
 		{
 			set_patrol_type(k_patrol_guard);
-			set_patrol_radius(3);
+			set_patrol_radius(k_guard_radius);
 		}
 		else
 		{
@@ -1164,7 +1173,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			set_patrol_radius(-1);
 		}
 	}
-	if (version >= 6)
+	if (version >= k_army_map_version_with_events)
 	{
 		t_events events;
 
@@ -1172,7 +1181,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			return false;
 		take_events(events);
 	}
-	if (version >= 7)
+	if (version >= k_army_map_version_with_boat)
 	{
 		m_boat_type = t_town_type(get<signed char>(stream));
 		if (m_boat_type != k_town_none && (m_boat_type < 0 || m_boat_type >= k_town_type_count))
@@ -1180,12 +1189,12 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 		m_boat_type = k_town_none;
-	if (version < 8)
+	if (version < k_army_map_version_with_ai_importance)
 		m_initial_importance = k_ai_importance_normal;
 	else
 		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
 	set_importance(m_initial_importance);
-	if (version < 9)
+	if (version < k_army_map_version_with_start_creatures)
 		m_add_start_creatures = false;
 	else
 		m_add_start_creatures = get<unsigned char>(stream) != 0;
@@ -1234,7 +1243,7 @@ VA(0x005242b0, 0xe6)
 bool t_army::preplacement(t_adventure_map& map, int pass)
 {
 	if (!map.guards_can_move() && get_patrol_type() == k_patrol_guard)
-		set_patrol_radius(1);
+		set_patrol_radius(k_guard_radius_in_place);
 
 	t_player* player = map.get_player(m_initial_color);
 
@@ -1879,7 +1888,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				float larger_value = std::_cpp_max(own_value, army_value);
 				float ratio = value / larger_value;
 
-				if (move_cost > 500 || ratio < 0.2f)
+				if (move_cost > 5 * k_basic_terrain_cost || ratio < 0.2f)
 				{
 					if (ai.moving_last_army())
 						value *= 0.05f;

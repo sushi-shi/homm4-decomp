@@ -10,6 +10,15 @@
 
 #include <string.h>
 
+namespace
+{
+	int const k_alpha_bits = 4; // of a pixel in the mask, where a byte holds two; a depth of 1 is a mask without shades
+
+	// set_block_alpha() notes for so many pixels at a time what kind they are.
+	int const k_block_shift = 5;
+	int const k_block_size = 1 << k_block_shift;
+}
+
 VA(0x005905d0, 0xd0)
 t_bitmap_layer::~t_bitmap_layer()
 {
@@ -73,7 +82,7 @@ void t_bitmap_layer::set_block_alpha()
 	*block = 0;
 	while (size > 0)
 	{
-		int count = 0x20;
+		int count = k_block_size;
 
 		if (size < count)
 			count = size;
@@ -88,7 +97,7 @@ void t_bitmap_layer::set_block_alpha()
 
 		if (opacity == 0)
 			state = 0;
-		else if (opacity == 0xf)
+		else if (opacity == k_opaque_alpha)
 			state = 1;
 		else
 			state = 3;
@@ -104,7 +113,7 @@ void t_bitmap_layer::set_block_alpha()
 				if (state == 1)
 					state = 2;
 			}
-			else if (opacity == 0xf)
+			else if (opacity == k_opaque_alpha)
 			{
 				if (state == 0)
 					state = 2;
@@ -152,7 +161,7 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_brightness(int brightness) const
 {
 	t_bitmap_layer_16* result = new t_bitmap_layer_16(*this);
 
-	if (brightness == 0x100)
+	if (brightness == k_normal_brightness)
 		return result;
 
 	int size = get_data_size();
@@ -202,7 +211,7 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 {
 	t_bitmap_layer_16* result = new t_bitmap_layer_16(*this);
 
-	if (saturation == 0x100)
+	if (saturation == k_normal_saturation)
 		return result;
 
 	int size = get_data_size();
@@ -325,7 +334,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 				{
 					int alpha = (*alpha_source >> source_shift) & 0xf;
 
-					source_shift = 4 - source_shift;
+					source_shift = k_alpha_bits - source_shift;
 					if (source_shift == 0)
 						alpha_source++;
 					if (alpha != 0)
@@ -341,7 +350,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 						if (dest_shift == 0)
 						{
 							*alpha_dest = alpha;
-							dest_shift = 4;
+							dest_shift = k_alpha_bits;
 						}
 						else
 						{
@@ -369,13 +378,13 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 			{
 				rect.left = left + m_rect.left;
 				if (rows.size() > 1)
-					alpha_depth = 4;
+					alpha_depth = k_alpha_bits;
 			}
 			if (right + m_rect.left > rect.right)
 			{
 				rect.right = right + m_rect.left;
 				if (rows.size() > 1)
-					alpha_depth = 4;
+					alpha_depth = k_alpha_bits;
 			}
 		}
 		else
@@ -502,10 +511,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			unsigned short const* source = data + offset;
 			int                   remaining = right - left;
 			unsigned short*       dest_ptr = dest_row + left - rect.left;
-			int                   block = offset >> 5;
+			int                   block = offset >> k_block_shift;
 			int                   shift = (block & 3) << 1;
 			unsigned char const*  block_ptr = block_alpha + (block >> 2);
-			int                   count = 0x20 - (offset & 0x1f);
+			int                   count = k_block_size - (offset & (k_block_size - 1));
 
 			while (remaining > 0)
 			{
@@ -560,7 +569,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				}
 				}
 				shift += 2;
-				count = 0x20;
+				count = k_block_size;
 				if (shift == 8)
 				{
 					shift = 0;
@@ -760,7 +769,7 @@ t_bitmap_layer* t_paletted_16_layer::adjust_brightness(int brightness) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
 
-	if (brightness == 0x100)
+	if (brightness == k_normal_brightness)
 		return result;
 
 	unsigned short* color = result->m_palette.begin();
@@ -800,7 +809,7 @@ t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
 
-	if (saturation == 0x100)
+	if (saturation == k_normal_saturation)
 		return result;
 
 	unsigned short* color = result->m_palette.begin();
@@ -914,7 +923,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 				{
 					int alpha = (*alpha_source >> source_shift) & 0xf;
 
-					source_shift = 4 - source_shift;
+					source_shift = k_alpha_bits - source_shift;
 					if (source_shift == 0)
 						alpha_source++;
 					if (alpha != 0)
@@ -930,7 +939,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 						if (dest_shift == 0)
 						{
 							*alpha_dest = alpha;
-							dest_shift = 4;
+							dest_shift = k_alpha_bits;
 						}
 						else
 						{
@@ -1137,10 +1146,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			unsigned char const* source = data + offset;
 			int                  remaining = right - left;
 			unsigned short*      dest_ptr = dest_row + left - rect.left;
-			int                  block = offset >> 5;
+			int                  block = offset >> k_block_shift;
 			int                  shift = (block & 3) << 1;
 			unsigned char const* block_ptr = block_alpha + (block >> 2);
-			int                  count = 0x20 - (offset & 0x1f);
+			int                  count = k_block_size - (offset & (k_block_size - 1));
 
 			while (remaining > 0)
 			{
@@ -1286,7 +1295,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				}
 				}
 				shift += 2;
-				count = 0x20;
+				count = k_block_size;
 				if (shift == 8)
 				{
 					shift = 0;
@@ -1523,7 +1532,7 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 
 	m_data = new unsigned char[size];
 	memcpy(m_data.get(), data, size);
-	if (alpha_depth < 4)
+	if (alpha_depth < k_alpha_bits)
 		m_alpha_mask = NULL;
 	else
 	{
@@ -1560,7 +1569,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
 
-	if (brightness == 0x100)
+	if (brightness == k_normal_brightness)
 		return result;
 
 	t_pixel_24* color = result->m_palette.begin();
@@ -1600,7 +1609,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
 
-	if (saturation == 0x100)
+	if (saturation == k_normal_saturation)
 		return result;
 
 	t_pixel_24* color = result->m_palette.begin();
@@ -1674,7 +1683,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 
 	m_data = new unsigned char[size];
 	::read(stream, m_data.get(), size, handler);
-	if (m_alpha_depth < 4)
+	if (m_alpha_depth < k_alpha_bits)
 		m_alpha_mask = NULL;
 	else
 	{
@@ -1713,7 +1722,7 @@ bool t_bitmap_layer_24::write(std::streambuf& stream) const
 	int                 size = row.get_width() + row.offset;
 
 	::write(stream, m_data.get(), size);
-	if (m_alpha_depth >= 4)
+	if (m_alpha_depth >= k_alpha_bits)
 	{
 		int alpha_size = (size + 1) >> 1;
 		int block_size = (size + 0x83) >> 7;

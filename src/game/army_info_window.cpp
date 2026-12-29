@@ -487,8 +487,8 @@ void t_army_info_window::show_stats()
 		m_shots_text->set_text(k_text_not_applicable);
 	}
 
-	int maximum_movement = army->get_max_movement(*stack) / 100;
-	int movement = army->get_movement(*stack) / 100;
+	int maximum_movement = army->get_max_movement(*stack) / k_basic_terrain_cost;
+	int movement = army->get_movement(*stack) / k_basic_terrain_cost;
 
 	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));

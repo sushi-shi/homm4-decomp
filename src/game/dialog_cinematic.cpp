@@ -120,7 +120,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 	layer = bitmaps->find("animation");
 	m_bink_origin = layer->get_rect().top_left();
 	m_bink_window
-		= new t_bink_window(m_bink_origin, name, loop_name, parent, 100, !loop_name.empty(), selects_sound_track, sound_track);
+		= new t_bink_window(m_bink_origin, name, loop_name, parent, k_full_volume, !loop_name.empty(), selects_sound_track, sound_track);
 
 	t_handler_1<t_window*> handler = bound_handler(*this, &t_cinematic_window::end);
 

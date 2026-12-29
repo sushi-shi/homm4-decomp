@@ -57,7 +57,7 @@ void t_adventure_event_teleport::undo_event(t_adventure_map* map, t_saved_game_h
 VA(0x0049d5e0, 0x22e)
 bool t_adventure_event_teleport::read(std::streambuf& stream, int version)
 {
-	if (version >= 30)
+	if (version >= k_saved_game_version_with_bridges_in_events)
 		stream >> m_from;
 	else
 	{

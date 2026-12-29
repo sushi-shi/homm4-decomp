@@ -229,9 +229,9 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 		pathfinding = hero->get_skill(k_skill_pathfinding);
 	movement = creature.get_combat_movement();
 	// Half of a turn, but never less than a step on good ground.
-	if (movement > 200)
+	if (movement > 2 * k_step_cost)
 		push_back(t_terrain_bit_cost(k_terrain_bit_quicksand, movement >> 1));
-	if (movement > 400)
+	if (movement > 4 * k_step_cost)
 		push_back(t_terrain_bit_cost(k_terrain_bit_unused, movement >> 2));
 	if (pathfinding < k_mastery_expert)
 	{
@@ -262,9 +262,9 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 				bare.cost -= 50;
 				brush.cost -= 50;
 			}
-			if (bare.cost > 100)
+			if (bare.cost > k_step_cost)
 				push_back(bare);
-			if (brush.cost > 100)
+			if (brush.cost > k_step_cost)
 				push_back(brush);
 		}
 	}

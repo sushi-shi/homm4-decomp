@@ -4,6 +4,7 @@
 
 #include <math.h>
 
+#include "map_version.h"
 #include "terrain.h"
 #include "player_color.h"
 #include "skill_type.h"
@@ -48,7 +49,7 @@ namespace
 	{
 		t_terrain_type result;
 
-		if (version >= 2)
+		if (version >= k_tile_version_with_new_terrain_types)
 			result = validate_range(static_cast<t_terrain_type>(get<unsigned char>(stream)), 0, k_terrain_count);
 		else
 			result = translate(validate_range(static_cast<t_old_terrain_type>(get<unsigned char>(stream)), 0, k_old_terrain_count));
@@ -57,9 +58,9 @@ namespace
 
 	unsigned long read_visibility_data(std::streambuf& stream, int version)
 	{
-		if (version < 3)
+		if (version < k_tile_version_with_visibility)
 			return get_default_visibility_data();
-		if (version >= 4)
+		if (version >= k_tile_version_with_anti_stealth)
 			return get<unsigned long>(stream);
 
 		// Version 3 has two bits for each team, and nothing about stealth.
@@ -228,7 +229,7 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 		terrain = read_terrain_type(stream, version);
 		terrain_subtype = validate_range(get<unsigned char>(stream), 0, get_terrain_subtype_count(terrain));
 		road_type = validate_range(static_cast<t_road_type>(get<unsigned char>(stream)), 0, k_road_type_count);
-		if (version >= 1)
+		if (version >= k_tile_version_with_rock_terrain)
 		{
 			rock_terrain_type
 			    = validate_range(static_cast<t_rock_terrain_type>(get<unsigned char>(stream)), 0, k_rock_terrain_type_count);

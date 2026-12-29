@@ -22,6 +22,7 @@
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
 #include "installed_expansion.h"
+#include "map_version.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -43,9 +44,13 @@
 
 namespace
 {
-	int const          k_map_version = 2;
-	int const          k_random_map_version = 3;
-	int const          k_version = 6;
+	int const          k_map_version = k_dwelling_map_version_with_events;
+	int const          k_random_map_version = k_random_dwelling_map_version_with_events;
+	int const          k_version_with_events = 3;
+	int const          k_version_with_creature_array = 4; // before, one kind of creature
+	int const          k_version_with_finer_population = 5;
+	int const          k_version_with_creature_array_version = 6;
+	int const          k_version = k_version_with_creature_array_version;
 	int const          k_creature_level_count = 5;
 	unsigned int const k_old_population_unit = 256; // of a creature
 
@@ -200,7 +205,7 @@ namespace
 	{
 		if (version == 0)
 			return 0;
-		if (version < 3)
+		if (version < k_version_with_events)
 			return 1;
 		return 2;
 	}
@@ -209,7 +214,7 @@ namespace
 	{
 		if (version == 0)
 			return 0;
-		if (version < 3)
+		if (version < k_random_dwelling_map_version_with_events)
 			return 1;
 		return 2;
 	}
@@ -268,7 +273,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 		set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 		return true;
 	}
-	if (version < 4)
+	if (version < k_version_with_creature_array)
 	{
 		int creature_type = get<short>(stream); // only to get past it in the file
 		int creature_count = get<int>(stream); // only to get past it in the file
@@ -276,7 +281,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	}
-	else if (version < 6)
+	else if (version < k_version_with_creature_array_version)
 	{
 		int army_version = get<signed char>(stream);
 
@@ -285,7 +290,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	else
 		t_creature_array::read(stream);
 	m_population = get<int>(stream);
-	if (version < 5)
+	if (version < k_version_with_finer_population)
 		m_population = m_population * k_population_unit / k_old_population_unit;
 	return true;
 }
@@ -594,7 +599,8 @@ void t_adv_dwelling::read_postplacement(t_adventure_map& map)
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
-	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -706,7 +712,7 @@ bool t_random_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_han
 		return false;
 	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, random_to_base_class_map_format_version(version)))
 		return false;
-	if (version >= 2)
+	if (version >= k_random_dwelling_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream))
 			return false;

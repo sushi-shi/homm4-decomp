@@ -49,7 +49,6 @@ DATA_AT(0x00ac0688) static t_bitmap_group_cache const k_options_bitmaps("dialog.
 DATA_AT(0x00ac0670) extern t_external_string const k_text_player("Player.new_game");
 DATA_AT(0x00ac0658) extern t_external_string const k_text_begin("begin");
 
-static int const k_drop_shadow_size = 5;
 static int const k_turn_duration_unlimited = 10;
 
 VA(0x007be9f0, 0x861)
@@ -73,8 +72,8 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	m_difficulty = k_difficulty_intermediate;
 	rect = m_bitmaps->get_rect();
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
-	rect.right += k_drop_shadow_size;
-	rect.bottom += k_drop_shadow_size;
+	rect.right += k_drop_shadow_distance;
+	rect.bottom += k_drop_shadow_distance;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 

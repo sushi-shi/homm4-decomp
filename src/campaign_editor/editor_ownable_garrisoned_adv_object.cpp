@@ -4,11 +4,12 @@
 
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
+#include "map_version.h"
 #include "streambuf_operators.h"
 
 namespace
 {
-	int const k_version = 2;
+	int const k_version = k_garrison_map_version_with_garrison;
 
 	t_editor_adv_object_type_registration<t_editor_ownable_garrisoned_adv_object> const k_mine_registration(k_adv_object_mine);
 	t_editor_adv_object_type_registration<t_editor_ownable_garrisoned_adv_object> const k_garrison_registration(k_adv_object_garrison);

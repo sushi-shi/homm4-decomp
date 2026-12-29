@@ -48,6 +48,8 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	init(m_bitmaps->get_rect());
 }
 
+static int const k_paint_delay = 100; // between two pictures, in milliseconds
+
 VA(0x007e8740, 0x99)
 void t_progress_bar::update_progress()
 {
@@ -64,7 +66,7 @@ void t_progress_bar::update_progress()
 		return;
 	rect.right = rect.left + width;
 	m_bar->move(rect);
-	if (elapsed_time(m_last_paint_time) > 100)
+	if (elapsed_time(m_last_paint_time) > k_paint_delay)
 	{
 		::paint_windows();
 		m_last_paint_time = get_time();

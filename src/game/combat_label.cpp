@@ -15,6 +15,7 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 
+int const k_label_delay = 100;    // between two calls of on_idle, in milliseconds
 int const k_label_height = 52;    // above the creature
 int const k_label_depth = 10000;  // in front of all that stands on the battlefield
 
@@ -33,13 +34,13 @@ namespace
 
 VA(0x00600100, 0x11e)
 t_combat_label::t_combat_label(t_battlefield& battlefield)
-	: t_abstract_combat_object(&battlefield), t_idle_processor(0, 100), m_battlefield(battlefield)
+	: t_abstract_combat_object(&battlefield), t_idle_processor(0, k_label_delay), m_battlefield(battlefield)
 {
 }
 
 VA(0x006003d0, 0x14c)
 t_combat_label::t_combat_label(t_combat_creature& creature, t_player_color color, double scale)
-	: t_abstract_combat_object(&creature.get_battlefield()), t_idle_processor(0, 100), m_battlefield(creature.get_battlefield())
+	: t_abstract_combat_object(&creature.get_battlefield()), t_idle_processor(0, k_label_delay), m_battlefield(creature.get_battlefield())
 {
 	set_creature(&creature, color, scale);
 	creature.set_label(this);

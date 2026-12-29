@@ -16,6 +16,7 @@
 #include "copy_on_write_ptr.h"
 #include "difficulty.h"
 #include "map_point_2d.h"
+#include "player_color.h"
 #include "quad.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -28,6 +29,15 @@
 
 class t_abstract_adv_object;
 class t_shroud_transition_map;
+
+// The objects are found by the part of the view that they are drawn in: the view is divided into
+// square cells, and each cell has a list of the images in it, from the farthest to the nearest.
+int const k_view_cell_shift = 5; // the size as a power of 2
+int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
+
+// The team for which nothing is drawn but the darkness. The frame of the game sets it while the
+// screen belongs to no player.
+int const k_team_view_nothing = k_max_players;
 
 class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex
 {

@@ -39,7 +39,9 @@ namespace
 {
 	t_object_registration<t_creature_bank> registration(k_adv_object_creature_bank);
 
-	int const k_version = 4;
+	int const k_version_with_patrol = 3; // and with the place of the creatures
+	int const k_version_with_creature_array_version = 4;
+	int const k_version = k_version_with_creature_array_version;
 	int const k_days_after_defeat = 28;
 	int const k_maximum_start_days = 35;
 	int const k_gold_unit = 250;
@@ -396,7 +398,8 @@ VA(0x00649850, 0x26)
 void t_creature_bank::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -709,7 +712,7 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 	for (i = 0; i < m_growth.size(); i++)
 	{
 		m_growth[i].amount += traits.growth[i] * days * get_monster_difficulty(map.get_player_difficulty());
-		if (m_growth[i].amount >= 0x100)
+		if (m_growth[i].amount >= k_creature_unit)
 		{
 			int count = m_growth[i].amount >> 8;
 
@@ -813,12 +816,12 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 	m_type = get<t_creature_bank_type>(stream);
 	if (version >= 1)
 	{
-		if (version < 3)
+		if (version < k_version_with_patrol)
 		{
 			if (!t_creature_array::read_version(stream, 0))
 				return false;
 		}
-		else if (version < 4)
+		else if (version < k_version_with_creature_array_version)
 		{
 			if (!t_creature_array::read_version(stream, 1))
 				return false;

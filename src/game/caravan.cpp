@@ -9,7 +9,8 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-static unsigned short const k_caravan_version = 3;
+static unsigned short const k_caravan_version_with_id = 3;
+static unsigned short const k_caravan_version = k_caravan_version_with_id;
 
 VA(0x005b7990, 0x1dd)
 t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
@@ -201,7 +202,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		if (!read_string16(stream, m_origin_name))
 			return false;
 	}
-	if (version < 3)
+	if (version < k_caravan_version_with_id)
 		m_id = m_map->get_new_caravan_id();
 	else
 		m_id = get<unsigned long>(stream);

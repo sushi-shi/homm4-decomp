@@ -16,3 +16,4 @@ warning of clang:conditional-uninitialized	src/campaign_editor/editor_hero.cpp	*
 bare number:in code	src/campaign_editor/edit_hero.cpp	int artifact_tab_stop = 70;	The list box takes a mutable LPINT for its tab positions. At 0x523350 the one tab separating the slot and artifact is 70 dialog units.
 placeholder:cxx_method	src/campaign_editor/edit_hero.cpp	*show_unknown_portrait()*	The portrait is blank and the name and biography take k_unknown_str when the map author did not supply them.
 warning of clang:dangling-assignment-gsl	src/campaign_editor/edit_hero.cpp	name = get_class_name(m_actual_class).c_str();	Retail bug at 0x522d70. The last-owner path calls operator delete at +0x59 before SetWindowText reads the pointer.
+reinterpret_cast:other	src/campaign_editor/disabled_check_listbox.cpp	DrawItem(reinterpret_cast<LPDRAWITEMSTRUCT>(lParam));	WM_DRAWITEM puts a pointer to DRAWITEMSTRUCT in the integer LPARAM. MFC passes it to PreDrawItem with this type.

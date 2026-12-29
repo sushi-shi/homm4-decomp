@@ -98,7 +98,7 @@ std::streambuf::int_type t_mfc_file_buffer::underflow()
 {
 	try
 	{
-		int count = m_file.Read(eback(), k_buffer_size);
+		UINT count = m_file.Read(eback(), k_buffer_size);
 
 		setg(m_buffer.get(), m_buffer.get(), m_buffer.get() + count);
 		if (egptr() > eback())

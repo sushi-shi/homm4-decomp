@@ -9,6 +9,18 @@
 
 namespace
 {
+	int const k_windows_95_major_version = 4;
+
+	// BS_AUTO3STATE cycles through these three values. The third marks an item as disabled.
+	enum t_check_state
+	{
+		k_unchecked = BST_UNCHECKED,
+		k_checked = BST_CHECKED,
+		k_disabled = BST_INDETERMINATE
+	};
+
+	int const k_check_state_count = k_disabled + 1;
+
 	// The size of one check box, as MFC's _AFX_CHECKLIST_STATE has it.
 	struct t_check_size : public CSize
 	{
@@ -34,7 +46,7 @@ namespace
 		{
 			CBitmap bitmap;
 
-			if (LOBYTE(GetVersion()) >= 4)
+			if (LOBYTE(GetVersion()) >= k_windows_95_major_version)
 				bitmap.LoadBitmap(AFX_IDB_CHECKLISTBOX_95);
 			else
 				bitmap.LoadBitmap(AFX_IDB_CHECKLISTBOX_NT);
@@ -42,7 +54,7 @@ namespace
 			BITMAP bm;
 
 			bitmap.GetObject(sizeof(BITMAP), &bm);
-			size.cx = bm.bmWidth / 3;
+			size.cx = bm.bmWidth / k_check_state_count;
 			size.cy = bm.bmHeight;
 		}
 		return size;
@@ -53,7 +65,7 @@ namespace
 	// Evidence: DrawItem has the body; that it was a function of its own is chosen, not proven.
 	HICON get_check_icon(int check)
 	{
-		static HICON icons[3];
+		static HICON icons[k_check_state_count];
 
 		if (icons[check] == NULL)
 		{
@@ -61,15 +73,15 @@ namespace
 			int  height = GetSystemMetrics(SM_CYSMICON);
 			UINT id;
 
-			switch (check)
+			switch (static_cast<t_check_state>(check))
 			{
-			case 0:
+			case k_unchecked:
 				id = IDI_CHECK_LISTBOX_UNCHECKED;
 				break;
-			case 1:
+			case k_checked:
 				id = IDI_CHECK_LISTBOX_CHECKED;
 				break;
-			case 2:
+			case k_disabled:
 				id = IDI_CHECK_LISTBOX_DISABLED;
 				break;
 			}
@@ -94,12 +106,14 @@ t_disabled_check_listbox::t_disabled_check_listbox()
 VA(0x004da060, 0x4e6)
 void t_disabled_check_listbox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 {
+	// Dead in retail (never read): DrawIconEx uses the check size. Loading a new icon
+	// fetches both metrics again.
 	static int icon_width = GetSystemMetrics(SM_CXSMICON);
 	static int icon_height = GetSystemMetrics(SM_CYSMICON);
 
 	CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC);
 
-	if (((LONG)(lpDrawItemStruct->itemID) >= 0) &&
+	if (static_cast<LONG>(lpDrawItemStruct->itemID) >= 0 &&
 		(lpDrawItemStruct->itemAction & (ODA_DRAWENTIRE | ODA_SELECT)))
 	{
 		bool fDisabled = !IsWindowEnabled() || !IsEnabled(lpDrawItemStruct->itemID);
@@ -161,7 +175,7 @@ BOOL t_disabled_check_listbox::OnChildNotify(UINT message, WPARAM wParam, LPARAM
 {
 	if (message == WM_DRAWITEM)
 	{
-		DrawItem((LPDRAWITEMSTRUCT)lParam);
+		DrawItem(reinterpret_cast<LPDRAWITEMSTRUCT>(lParam));
 		return TRUE;
 	}
 	return CCheckListBox::OnChildNotify(message, wParam, lParam, pResult);
@@ -174,7 +188,7 @@ int t_disabled_check_listbox::get_checked_count()
 
 	for (int i = 0; i < GetCount(); i++)
 	{
-		if (GetCheck(i) == 1)
+		if (GetCheck(i) == k_checked)
 			count++;
 	}
 	return count;
@@ -187,7 +201,7 @@ int t_disabled_check_listbox::get_disabled_count()
 
 	for (int i = 0; i < GetCount(); i++)
 	{
-		if (GetCheck(i) == 2)
+		if (GetCheck(i) == k_disabled)
 			count++;
 	}
 	return count;
@@ -196,29 +210,29 @@ int t_disabled_check_listbox::get_disabled_count()
 VA(0x004da660, 0x13)
 bool t_disabled_check_listbox::is_checked(int index)
 {
-	return GetCheck(index) == 1;
+	return GetCheck(index) == k_checked;
 }
 
 VA(0x004da680, 0x17)
 bool t_disabled_check_listbox::is_disabled(int index)
 {
-	return GetCheck(index) == 2;
+	return GetCheck(index) == k_disabled;
 }
 
 VA(0x004da6a0, 0xf)
 void t_disabled_check_listbox::set_checked(int index)
 {
-	SetCheck(index, 1);
+	SetCheck(index, k_checked);
 }
 
 VA(0x004da6b0, 0xf)
 void t_disabled_check_listbox::set_disabled(int index)
 {
-	SetCheck(index, 2);
+	SetCheck(index, k_disabled);
 }
 
 VA(0x004da6c0, 0xf)
 void t_disabled_check_listbox::set_unchecked(int index)
 {
-	SetCheck(index, 0);
+	SetCheck(index, k_unchecked);
 }

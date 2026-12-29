@@ -1,7 +1,7 @@
 // The attack of a creature on another one in combat.
 //
 // Evidence: the debug map has these functions; the constructor 0x00552bf0 shows the layout. The
-// names of the members are guesses.
+// names of the members are ours.
 #ifndef ATTACK_H
 #define ATTACK_H
 

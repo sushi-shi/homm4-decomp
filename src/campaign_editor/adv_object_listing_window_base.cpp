@@ -162,6 +162,8 @@ public:
 	bool           on_drop(COleDataObject* data_object, DROPEFFECT effect, CPoint point);
 	void           on_v_scroll(UINT code, int new_pos);
 	void           redraw_object(int index);
+	void           redraw_selection();
+	void           select_object(int index);
 	void           register_tool_tips();
 	void           update_scroll_bar();
 
@@ -197,26 +199,7 @@ public:
 		draw(get_client_rect());
 		m_window.InvalidateRect(NULL, FALSE);
 	}
-	void redraw_selection()
-	{
-		if (m_selection != -1)
-			redraw_object(m_selection);
-	}
-	void select_object(int index)
-	{
-		int old_selection = m_selection;
 
-		if (index == old_selection)
-			return;
-		m_selection = index;
-		if (m_selection != -1)
-			ensure_visible(m_selection);
-		if (old_selection != -1)
-			redraw_object(old_selection);
-		if (m_selection != -1)
-			redraw_object(m_selection);
-		m_window.UpdateWindow();
-	}
 	void update_tool_tips()
 	{
 		for (int i = m_first_tool; i < m_end_tool; i++)
@@ -299,11 +282,12 @@ BOOL t_adv_object_data_source::OnRenderFileData(LPFORMATETC lpFormatEtc, CFile* 
 	return buffer.pubsync() != -1;
 }
 
-inline t_drop_target::t_drop_target(t_adv_object_listing_window_base::t_impl& window)
+t_drop_target::t_drop_target(t_adv_object_listing_window_base::t_impl& window)
 	: m_window(window)
 {
 	Register(&m_window.m_window);
 }
+
 
 VA(0x0041b540, 0x1f)
 DROPEFFECT t_drop_target::OnDragEnter(CWnd* pWnd, COleDataObject* pDataObject, DWORD dwKeyState, CPoint point)
@@ -914,6 +898,27 @@ void t_adv_object_listing_window_base::t_impl::redraw_object(int index)
 	m_window.InvalidateRect(CRect(to_windows_rect(rect)), FALSE);
 }
 
+void t_adv_object_listing_window_base::t_impl::redraw_selection()
+{
+	if (m_selection != -1)
+		redraw_object(m_selection);
+}
+
+void t_adv_object_listing_window_base::t_impl::select_object(int index)
+{
+	int old_selection = m_selection;
+
+	if (index == old_selection)
+		return;
+	m_selection = index;
+	if (m_selection != -1)
+		ensure_visible(m_selection);
+	if (old_selection != -1)
+		redraw_object(old_selection);
+	if (m_selection != -1)
+		redraw_object(m_selection);
+	m_window.UpdateWindow();
+}
 VA(0x0041ece0, 0x277)
 void t_adv_object_listing_window_base::t_impl::register_tool_tips()
 {

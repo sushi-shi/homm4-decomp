@@ -18,11 +18,6 @@ include/game/abstract_adv_object_visitor.h	1	0		739819370a14d3fa9dfdf83d955674fc
 include/game/abstract_combat_ai_action.h	5	0	read twice	5a84e7117582f81e7e875aa9b5f87237918bccbb44bba750ba46ef666522b8f4
 src/game/abstract_combat_ai_spell_action.cpp	4	0	read twice	d87372b5c4b84de5e721b6a5a5e7adf7c1303a43ba8051a562da0af13774ebf3
 include/game/abstract_combat_ai_spell_action.h	6	0	read twice	8d98daff8d5c6f4448b9f37006bf2651b78de5f3f0f5e9e1822eb08151dee4f7
-src/game/abstract_combat_object.cpp	37	0		989b52c8ad27c117dc43735c0cc89a4f71fa1bc8a5233360aae34c3029495510
-include/game/abstract_combat_object.h	18	0		453c4402ef2ec89cf785fff1095a2438197dc37d75f26228cb2703697db5c18a
-include/game/abstract_combat_ai_action.h	5	0	read twice	71870c4a4261d2f64ccfaea7963dcaa5f4ee16d809a27e8780dce2aa5a9c20ef
-src/game/abstract_combat_ai_spell_action.cpp	4	0	read twice	1c3a49a2f579b596ef4c4ed2b4975c15e96f94081a1813edfa79421b5632d2e3
-include/game/abstract_combat_ai_spell_action.h	6	0	read twice	3be1b77b7958ca3240ce6c5796e4af09e4e5dc2627a515be9a5f26091914629e
 src/game/abstract_combat_object.cpp	37	0		a1884ea6494ea1c69ca973445349fe706a95da4a85eae1f359f89988d1b6a28c
 include/game/abstract_combat_object.h	18	0		3a343fa332f6a44b759ee95cac02c4a7732cdc892eda8948f2b651db8fc964ec
 include/game/abstract_creature.h	3	0		84e6b33824ba4df1eb86b15fd88c0b1b3e92d70a0c04da810ebdf9193ca69c69
@@ -454,16 +449,11 @@ src/game/combat_actor_action.cpp	2	0	-	e4b10f0fd73829b412bb533a433fc68a255e1ffa0
 include/game/combat_actor_model.h	6	0	-	4d3f3e83088cb750a78ee79b9ab129cc5e9729a73043cf6143f34ef31182a46c
 src/game/combat_actor_model.cpp	5	0	-	4288be559478c2d8a16dfcbf2abe3d123401f9e1829cafcf2d8e9c981271ed8c
 include/game/combat_actor_model_cache.h	0	0	-	10ce344ddd86747544ed9d66736403cc6f452fcbb080cfa7cdede18612fddb9d
-src/game/combat_actor_model_cache.cpp	25	0	-	5885f781f36163b054ce64dba8c1a6961d99924e6f6748bba960c56f35c19782
-include/game/combat_actor_model_definition.h	7	0	-	eefb6415014f63eb98969e0217486b52fc1a7abacdd18991c2a646bd111f1f66
-src/game/combat_actor_model_definition.cpp	3	0	-	9891a0582e975e72d967a1a42b9330a2bbf359a981833b50c5bd51f3ccb5fef1
 include/game/combat_ai.h	2	0	read twice	4ecdec7b667ed2ce4b8188bfd1528355c658a9a1daf7e5ba8a35a03bc896180b
 src/game/combat_ai.cpp	23	0	read twice; read only, somebody else held it; layout: the namespace is not indented	45b8a3e1c9bd12a3b03c312b7c2abc863abde0b1e5c71be698961538150e1b87
 src/game/combat_actor_model_cache.cpp	25	0	-	3fe037cc1ef5fd22e459dbb2a8de6b37f3d5d1919dbbdc402ede3e85cffad23c
 include/game/combat_actor_model_definition.h	7	0	-	489789c88740b0ec3b6471946b1a981b5a96c8fd329225d1ca96b4f29a9bf4c7
 src/game/combat_actor_model_definition.cpp	3	0	-	bb1dc6df89d95108260a38d7a8d2f66ef71255b8fc2c765cc645aa2d7dea24f1
-include/game/combat_ai.h	2	0	read twice	c927dd2d505cd0bfd099d218bfa8f81c25927b28f1c726050566f19e98e1848f
-src/game/combat_ai.cpp	23	0	read twice; read only, somebody else held it; layout: the namespace is not indented	4efcfda97933d437aa9e3250a4d0f419311e785fa29ec4f6729ed1e9fb9047d4
 include/game/combat_ai_defend_action.h	1	0	read twice	91c5ac161d033ae3345adb3ba26e938704f510db1f8ad4d6aea8744e636c0602
 src/game/combat_ai_defend_action.cpp	2	0	read twice	4e1c78248605b386abbb56d8de7024f320824d67159c9016012ebd3e56921406
 include/game/combat_ai_melee_action.h	3	0	read twice	e632b44d4870837afc177d06cb6449ca8d44f25f397a9167c89733555f7c5006
@@ -479,31 +469,17 @@ src/game/combat_ai_spell_single_action.cpp	2	0	read twice	6597897acc3083cc911f87
 include/game/combat_ai_wait_action.h	1	0	read twice	0d5c7fea14fa51b7e78774b48e94afbf80354e9b0fe69243e8865d97dd9b48c8
 src/game/combat_ai_wait_action.cpp	2	0	read twice	3f3430ef28a93443a17ebb14a31e06f2fc526cd3c628e80bb46d03a2b46b207a
 include/game/combat_castle.h	2	0	-	74159af9d8ac91ed1e23f829a1daffa774ab57d0604428fbd523ccb493c303d8
-src/game/combat_castle.cpp	2	0	-	76c5105904bd6bf40e895a2bccdcd917a275d480f82faf594475502d96216d49
 include/game/combat_context.h	9	0	-	e2de1ef6b3a90bcc5e5a933a223b75d2076301a043e6d7d0208d0c39741a65ed
 include/game/combat_context_adv_object.h	0	0	-	fab73b74f3d5d4127f6b67bf8f45fa0a3f10764e6097a5d0aa6a722d0dcd5230
 include/game/combat_context_army.h	0	0	-	e25803678ded5a2e4741008a2676a14bea0045cecdda61b54872c6906ce2cefe
 src/game/combat_context_army.cpp	6	0	-	8ae66768b4fab8289a889b903d89eca926eba5e51d230dee2b2be39c2e0ca74e
-include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes; read twice	a65dc9325c36beab8f289ae3a5ffa2440012299a13f3d074d7cd5602681b5763
-src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint; read twice	b85eb4c9dc39273bf8433afc3886a96b07464211e6e08850d6fcaa31ae96b346
 src/game/combat_castle.cpp	2	0	-	0b8885699f0cb712b9d2316bcc572025d5943db52d7d930470e520675b4e2fac
-include/game/combat_context.h	9	0	-	72da159ea722ef821f5bf7f2f03cba9d54885f39af5725706f42bae57b6befd6
-include/game/combat_context_adv_object.h	0	0	-	7013fde7708c1065b6239b147ffc71e51e8c34bd8849ca0e2db5031f54a1bd6d
-include/game/combat_context_army.h	0	0	-	71a8e299230dd869282b38d93d1febef7d1ade6214758d12d883168516993075
-src/game/combat_context_army.cpp	6	0	-	70f58baa06e7c458e879295b053fb5424046b833c4a117f36d52870bc50da3ae
 include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes; read twice	69973f687470e29bedac6b3cabfd329cac42df4bf6ead880bc5935f45278d59a
 src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint; read twice	eea147517af549b084268c9d4185ee3c8cb3f372180d4e67efba0bb9c03f6995
 
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_context_coliseum.h	0	0	the names of the members are ours	7ccad445522022381b0dd116afbdf1b63fc0292d242a8744d74a72588c74c921
 src/game/combat_context_coliseum.cpp	11	2	-	c784991a5e2a2d5b59912f69b1ae9b29fc0bba5aa826bfad674e9d0e4bd8bed9
-include/game/combat_creature.h	59	1	the attacker of the poison is const, as in 2002; one error of the original; read twice	8a3b40a9b64f261b8f4dcc85e8aca1d31833dadcaa04efdd8b7707855375aeee
-src/game/combat_creature.cpp	229	2	seven static functions stand in front of their callers; comments; one include is missing; read twice	844be2435e5cf46842702de2deebe24365cee20a7df5d44097f1420e859405d9
-include/game/combat_creature_icon.h	0	0	-	64a9938ca9fd8e85ea06ef0ed6d3defb60763d960c2701ca12a33291c2233fd1
-src/game/combat_creature_icon.cpp	4	0	-	d02c17ba78dfa83dfb6cc5f571c9151fad40b3d2c9d9699cbef352fb7b44d733
-include/game/combat_creature_list.h	0	0	-	bae04e2f323d800204fade62614a3afe041dd653bd880b741298d94ae6a41295
-include/game/combat_context_coliseum.h	0	0	the names of the members are ours	6ac766480ba429a97a0754d25ce90d09cf5d48964979aa48b968156b0b47aca8
-src/game/combat_context_coliseum.cpp	11	2	-	2ec60dc61b2bf053d968c2c589303c37ec25470c99ff524f095f621cfa9dde6d
 include/game/combat_creature.h	59	1	the attacker of the poison is const, as in 2002; one error of the original; read twice	c1282082f21b98d109b4ed9cd99d07129eea77a25b7a7eb4b7fa34e4a99c2351
 src/game/combat_creature.cpp	229	2	seven static functions stand in front of their callers; comments; one include is missing; read twice	b85ad7e55ca453dc96c50cec26d9767fbde42b7c66718fedd884d5c4f78455eb
 include/game/combat_creature_icon.h	0	0	-	40de3e77ee6669f849e645aad64e027ca4554cc513b03b7e693762a5ad6064c5
@@ -513,20 +489,11 @@ include/game/combat_creature_set.h	0	0	-	19c8e0831c1b5ad6763088a7694c2d444a939cd
 include/game/combat_cursor_mode.h	0	0	the names of the values are ours	fd30fc861fa1f7a0f313939884433df8886c23935dea96ed4b74e3eb80535b03
 include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses	e8fa451eecc965eb1efd0ec9ab0c2d806a46474c29cba4985a08e0ed78be80a1
 src/game/combat_escape_data.cpp	4	1	-	589f3659b236944219c601c238dc100b62250842eafc3f3ea280eac496c372d7
-include/game/combat_flinch.h	1	0	-	d378381a761d3877326c5041c26efee7c451571f5c324ea1e31dbb9db8160c97
-src/game/combat_flinch.cpp	2	0	-	45d84f01491220ca9b27b065594b0db424f9fc2cf8b66a27b0e6c0e99815e441
-include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses	54b0aedc99ad11bcbcd4897bbd124163a307a007a5763ef29a258a1501bf6006
-src/game/combat_escape_data.cpp	4	1	-	f0ddd6a4e87d8d0c29f5e5dac9c111af18591f04814585679c090f14a985b6b2
 include/game/combat_flinch.h	1	0	-	01e4b0bc770514e729bf791bf79868b2f2f2e4ac55a272d4d844ffb4081f8ea6
 src/game/combat_flinch.cpp	2	0	-	0736ea37ac8689c6cea7a6ab0d7a0c671ea6fc14e7be8abf63d6a6006d091fe8
 include/game/combat_footprint.h	3	0	-	b6ffda308909617ccf07d10b3953ee281c68aa5c31feafe9bb3ab415de6d20af
 src/game/combat_footprint.cpp	8	0	-	eaf551bdba7087d2de3c63c3ad9a22d0e25ddeeb4849e77e7b3e3eef33998cfc
 include/game/combat_grid_colors.h	0	0	the names are ours, the odd and the even squares those of the table	301d3fef20df8be99f2754e5621fe2380c0299e21474bcdf5094944f4f214f20
-src/game/combat_grid_colors.cpp	2	1	-	a7adf3c9ae2b33c6e8e0dc756c4ec7f9b6fba017d4f528cb2d28161d411541a2
-include/game/combat_header_table.h	1	0	-	49c128c375f6143754a9bb06fcf1533779539b5371cab76942f24e51884fe2fd
-src/game/combat_header_table.cpp	11	0	get_date_string: how the hour is taken apart is a guess	75c555f41ca11df3805b81c8cd3fb13abcb4794947451d3f730678da14e91e88
-include/game/combat_label.h	1	0	-	508c730651300b88aa547b0c7d54c7889cd74ac39b6982f0cd79bbb36d8f1b1f
-src/game/combat_label.cpp	29	2	-	b2c8495f203b4d61be415efac31f4595fec785636c5c754618c6aafd921922fc
 include/game/combat_model_window.h	0	0	-	d4ac22bb4ce19752935247a2e781e29f6424dcb177731bf07eade162510a2d31
 src/game/combat_model_window.cpp	18	1	layout_cache has no prefix, but its address is known by this name	67a86affc05a57b63a97283e0b24d493c585af19921bf6f7057df780172273c7
 src/game/combat_grid_colors.cpp	2	1	-	c7d50470508a0c2a27b767adb704899101d0041eee53e3c58371224e0b19a464
@@ -534,8 +501,6 @@ include/game/combat_header_table.h	1	0	-	016df196ea3a9767846915d55979189f2252c33
 src/game/combat_header_table.cpp	11	0	get_date_string: how the hour is taken apart is a guess	cfa7b60a29a8134c45e278c6b4ca218c81c50e76166cccffb9d4d7621fdb6c48
 include/game/combat_label.h	1	0	-	a3230308e765127e497709df1c70e326c5712011aa08385fe4e3a512910cc161
 src/game/combat_label.cpp	29	2	-	f353af024c703c7975ee68f7bd2cb1d836d92c836a394434d6d0ba9b76a1a1a5
-include/game/combat_model_window.h	0	0	-	eb47c16042589ec5584eaa793726a05e1e83fd99a437aa410f8191ba8871ab8c
-src/game/combat_model_window.cpp	18	1	layout_cache has no prefix, but its address is known by this name	fcbdc74c473734f9552d202717249dfaa3e95903a72ff7d1cb7a9704d7f9d917
 include/game/combat_non_blocking_message_displayer.h	0	0	-	31f9f810b77370410b91942ce7aab2a14c67ace6ae07ef5dd15c093e65a87f67
 src/game/combat_non_blocking_message_displayer.cpp	4	0	-	a08fef10b6ff88d72110d81a199c14326be248fd1e897228ccefcccdc1bad0cc
 include/game/combat_object_fader.h	1	0	-	206d96724cf8f1c492b8ec4a011618243a4f789c6db5b803b1d83255758d87f2
@@ -553,11 +518,6 @@ src/game/combat_object_visitor.cpp	5	0	-	4b2534d992575c8cc95467b5e8487d35e3ce694
 include/game/combat_obstacle_placer.h	0	0	unknown_1, which nothing reads	1927b4f0e058445d561683a7fa433713607dc77ea0acbe06fb96f49e70c730d8
 src/game/combat_obstacle_placer.cpp	20	9	the locals of clear_start_positions are called after what they hold first	0f7626835d26dd72f7c52a1245e881166a7498d51c24bf686ae9bd2f96fa1647
 include/game/combat_obstruction_finder.h	0	0	-	20bd092388c69da313c1ee7e4f0d8bdaae90f02d8eba2b5445ed39f46321ef6d
-src/game/combat_obstruction_finder.cpp	10	1	-	0fe86b587267560d88a11357a537d6712385b0a89d88f05271874dc3706297e4
-include/game/combat_path_finder.h	1	0	two functions of the debug build that Complete does not have	a965aa647b887110c6567ad250232aa5adaf48a20203833a640e0847cdba83df
-src/game/combat_path_finder.cpp	6	1	-	02ff097ba3dd460e2cb46c674a22252e3e02548eeba486980f6256c89ccf2be7
-include/game/combat_path_finder_base.h	11	0	the names of the bits are ours	b5aaea68f37b9b5dab4f6072e29809f16ba6d2d376b0a3b2057ba0796ba19a6e
-src/game/combat_path_finder_base.cpp	11	2	an assert in mark_obstacle that nobody can read	f850b0f5c026b77e52076dfc22da6beaceea0a47d35cd54391b30949119eacac
 include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls	a7ab9f44be010d4525c44bb4fbd6dc125908a28a0abbf3dc6644ca4425b4634e
 src/game/combat_random_number_generator.cpp	5	3	-	8f8f90f726efeca6f48195c9bf1b59d893abf6a9f10c63161a1cedc38ff2718d
 src/game/combat_obstruction_finder.cpp	10	1	-	544e9310cc4a1d1fb91bfb8c944ae6cb4e4cf441f05ce20fe4390e8cfa252b18
@@ -565,17 +525,11 @@ include/game/combat_path_finder.h	1	0	two functions of the debug build that Comp
 src/game/combat_path_finder.cpp	6	1	-	a544a60938fb3684ef7a0bcf467ddb03d473f1cb0b9988d563f094ed54382eb6
 include/game/combat_path_finder_base.h	11	0	the names of the bits are ours	9ac22a2300ec8286fabb7d8d95f3b585c98a6a0bf0fd2e80489315e3419282a6
 src/game/combat_path_finder_base.cpp	11	2	an assert in mark_obstacle that nobody can read	464b1930b9e1d2bc7d12741db93b9eceb5f8f2b144dc41cad76510a21bfa3e1a
-include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls	1e07a5e85f557abe4c2f05c748f86f9a78bcbc2aecbd19f936968db53625cb74
-src/game/combat_random_number_generator.cpp	5	3	-	3212b1c94a912f0ef2650765d70df3be17c3329da1ba9af87b4b0b76d7aa5ce6
 include/game/combat_reader.h	7	0	-	275332e3055f4dedd45f45c0b52e6309aa4fb5f89e96b83709b426cb166a8be3
-src/game/combat_reader.cpp	11	0	-	03a1bc4e184cde6fcff7816184c6a7d4c76fbb2d7e5fcb3e71d3c8f139df6fdb
 include/game/combat_result.h	4	0	the names of the values are ours	1cabb22c8100510b5b27edebfec62a8751469840a258f949adefbafaa8032f02
 include/game/combat_results_listener.h	2	0	-	421915c2ab3591a6dfe4a9d9a8e8c8ad84aa0b2acdb12ea0504c41fcbc2d6afc
 src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for	c3606d339db4deb9d73732f92947fb266baa6979cecf11cc3d488b8132119bd6
 src/game/combat_reader.cpp	11	0	-	4f88bcbaafe08c11b42eb85003f890f986d9218d8698150459e2cb772f459d93
-include/game/combat_result.h	4	0	the names of the values are ours	316ab345b6ed32814524cea9b269378f3f5431b22e65f197920206408388d9a7
-include/game/combat_results_listener.h	2	0	-	d798d57083c71525c3ff10f381c94171911d6c79757646487d1ee7d3b9de6441
-src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for	332e2389194b69b04a7c192f39c4bb86fd9268adc405115819e0242e0ec6c8e0
 include/game/combat_saveable_object.h	0	0	-	eca753571dc0b9b6d97e91c8662a31e975a9aa8c59a2427f4574ab90df989fc6
 include/game/combat_side.h	1	0	-	9b565f42df4c95844f2738c096365a1a3aa113864a207a8d725fde6519f9d803
 include/game/combat_sounds.h	0	0	-	839f1ef084590706300aa393a4f0c7ed5383ffabc906a417f8493b1fe7f1ba38
@@ -589,24 +543,14 @@ src/game/combat_spell_registration.cpp	4	0	-	bbcc517beadecfa8e128d60134ca8b90973
 include/game/combat_spell_single_target.h	2	0	read twice	903307b16a5b4b7294010897f8818a9447da3655ea2a67b390fe10c4dadec30a
 src/game/combat_spell_single_target.cpp	220	0	read twice	d9fb10b8b94d544ada74db8841f284a3437dd6a7843c8f8a4645773192ea5cd1
 include/game/combat_start_position.h	0	0	-	bfa0f5cfca39726035fb891b8d9e68665d5bd9b34d805346af4d1d6ae0b807e7
-src/game/combat_start_position.cpp	0	0	-	5bf3a2d466695d9bb681b7adbd8b1597774cbc96e13a5c46e63e984c6f957298
 include/game/combat_target.h	6	0	-	d446ad28a12184131540c3d88cede983eb7e8c448ad3b1ee4d5fd666607ef2e1
 src/game/combat_target.cpp	6	0	-	a560eb83a9e0ca03ef1b36faa667124fabc4e0e4492c6fb9b2f0c087a7b06bdb
 include/game/combat_termination_listener.h	1	0	-	1a8d278bfc1ae59a7c3f25a042e07c4c36f6cb335c418f6f394535b1f34e4915
-include/game/combat_terrain_map.h	3	0	k_terrain_bit_unused, which no cell has	ce1c871a72c531dbc2f6715859adc722605fa7b7763ad2fb1ee3d278ac7588f0
-src/game/combat_terrain_map.cpp	8	0	-	acf08a4b0433e8d84577922bd7c7cd8ce3b821bd7959dabd8c4f9d95acebc0a4
 include/game/combat_user_action.h	2	0	-	6c020cde521a2bc04644187882afa098a59b3f4d2d1833f6ee04e4a39cd515a8
 src/game/combat_user_action.cpp	31	1	-	fcca93e8059747d5973925031c830fdaed119d32f9f8610c8fcc06a0effc7240
-include/game/compound_object.h	2	0	-	59aba1ae153ec77da9734cfb2b352d06813859efdd45169793a659d5e64fb7cd
-src/game/compound_object.cpp	13	0	-	25bebbe0fa0fd986beca8d47ddc3c7ece207b6613149ac8a44900c78a8b3eef4
 src/game/combat_start_position.cpp	0	0	-	a7fe7f4a6ab5e72578bc000126e589646bd566e6cdcba9f74466ba5c49b77e7c
-include/game/combat_target.h	6	0	-	d336c62f4a5c2cf75e255de0e3d81e90a7a40f560620cb20283814c408efee52
-src/game/combat_target.cpp	6	0	-	469b3e11cd7025a61e73cac3cea418e3f943f0d0efb99989ccdc49b290c30b73
-include/game/combat_termination_listener.h	1	0	-	304d7ac22e0d8bfd586363745bbc1b3c98ff4986f894a1a6a0a992eb9a4e3278
 include/game/combat_terrain_map.h	3	0	k_terrain_bit_unused, which no cell has	9fd17c1a55aaf49098613c272e562581b5b2a7235491b6bf4d7344d9d3a57c7f
 src/game/combat_terrain_map.cpp	8	0	-	d151eab5ce6cc1dd654ed824ea3d9615e73c9caef07264a87806fc180d9a9a52
-include/game/combat_user_action.h	2	0	-	68d3870a1d3c36c113c78cb5dcec78bebef01039d9d305dc7048bffb3a052161
-src/game/combat_user_action.cpp	31	1	-	9c0f360eb0254aef957efcb3451f4d3a763639ea9d581c3d32479b1cd0c94b19
 include/game/compound_object.h	2	0	-	e4aaa424af91d9f6177c25c060bd04fa8e20f1ade3a5d0ef7b0ebc765c72ee48
 src/game/compound_object.cpp	13	0	-	4a5e314e764d5b1e2aef95b8b2343e3f42132ac668b47e470ce5d7a694be475b
 include/game/compound_object_model.h	6	0	-	75afd71701ede5f4b9a34879dfc1d75e068757618d07011526ebf285e3c57c02

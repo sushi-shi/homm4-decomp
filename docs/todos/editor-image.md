@@ -108,7 +108,9 @@ The [normal Windows link](../tooling/images.md#linking-the-editor) builds a work
 from the user's original program. This link resolves all symbols without `/FORCE`.
 In Wine the rebuilt editor opened a scenario, toggled the grid, opened Map Properties
 and saved a copy. The original editor saved the same 48,859 bytes from the same input.
-The imported names agree (515 in 13 DLLs), though the order differs within ten DLLs.
+The imports agree, their names (515 in 13 DLLs), the order in which LINK met them and their places in the tables, and so
+does the Rich header with its 1,538 objects by compiler. What decides this is in
+[editor-libraries.md](../reference/editor-libraries.md#the-order-of-loading).
 The entire resource section agrees, including the 357 compiled resources and padding.
 
 The file still differs. Separate the remaining work into three measurements.

@@ -31948,9 +31948,9 @@ rva	size	kind	name	unit	evidence
 0x457a00	0x0	data	_g_transitions	transitions	referent
 0x457a08	0x0	data	?g_transition_masks@@3Vt_transition_set_group@@A	-	referent
 0x457a0a	0x0	data	?g_initialized@?%c:\work\campaign_editor\transitions.cpp@@3_NA	-	referent
-0x457a10	0x0	data	_g_control	htmlhelp	referent
-0x457a18	0x0	data	_g_failed	htmlhelp	referent
-0x457a20	0x0	data	_g_html_help	htmlhelp	referent
+0x457a10	0x0	data	_g_control$S28972	htmlhelp	referent
+0x457a18	0x0	data	_g_failed$S28973	htmlhelp	referent
+0x457a20	0x0	data	_g_html_help$S28974	htmlhelp	referent
 0x457a24	0x0	data	?_new_handler@@3P6AXXZA	-	referent
 0x457a28	0x0	data	_?entry@?1??_heapwalk@@9@9$S8580	shmalloc	referent
 0x457a4c	0x0	data	_MemDefaultPool	-	referent
@@ -31965,7 +31965,7 @@ rva	size	kind	name	unit	evidence
 0x457a8c	0x0	data	__shi_mutexMov	-	referent
 0x457a90	0x0	data	_shi_sharedPools$S22688	syswin32	referent
 0x457a94	0x0	data	_shi_poolsToFree	-	referent
-0x457a98	0x0	data	_?version@?1??shi_isNT@@9@9$S23050	syswin32	referent
+0x457a98	0x0	data	_?version@?1??shi_isNT@@9@9$S23052	syswin32	referent
 0x457a9c	0x0	data	__shi_poolTerminating	-	referent
 0x457aa0	0x0	data	_MemDefaultPoolPageSize	-	referent
 0x457aa4	0x0	data	_shi_unusedExtents$S8583	region	referent

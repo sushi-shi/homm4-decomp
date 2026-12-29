@@ -152,6 +152,7 @@ compiler = "msvc6-sp3"
 unit = "htmlhelp"
 source = "vendor/htmlhelp/htmlhelp.cpp"
 flags = "htmlhelp_o1_mt"
+compiler = "msvc5.0-rtm"
 
 [[unit]]
 unit = "shi_new"
@@ -216,7 +217,7 @@ compiler = "msvc5.0-rtm"
 [[unit]]
 unit = "syswin32"
 source = "vendor/smartheap-6.01/syswin32.c"
-flags = "smartheap_ox_gy_mt"
+flags = "smartheap_mfc_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
 [[unit]]

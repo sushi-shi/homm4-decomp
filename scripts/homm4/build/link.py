@@ -75,6 +75,8 @@ TOOLKIT = ROOT / "vendor/objective-toolkit/resources"
 C_FILES = {"smart_heap_first": "abbreviate_number", "smart_heap": "sorted_clip_list",
            **dict.fromkeys(("gamespy_rest_1", "gamespy_rest_2", "gamespy_rest_3", "gamespy_rest_4", "gamespy_query", "gamespy_md5",
                             "gamespy_platform"))}
+#: The object of the editor that left nothing in the program but its count in the Rich header.
+UNTRACED = ROOT / "src/campaign_editor/untraced_object.cpp"
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
 READ = ("src", "include", "vendor", str(MANIFEST.relative_to(ROOT)))       # what the compiler reads
@@ -186,11 +188,17 @@ def compile_script() -> Path:
     return out
 
 
+def compile_rest(source: Path) -> Path:
+    """The object of a source that is no unit."""
+    out = FOLDER / f"{source.stem}.obj"
+    wine.gather()
+    wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(source)], out)
+    return out
+
+
 def compile_c(name: str) -> str:
     """The object of one of C_FILES, with the flags of the game."""
-    out = FOLDER / f"{name}.obj"
-    wine.gather()
-    wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
+    out = compile_rest(ROOT / f"src/game/{name}.c")
     placeholders.add(out, vendor.GAMESPY)
     return out.name
 
@@ -205,7 +213,12 @@ def objects(units: list[str]) -> list[str]:
 
 def editor_libraries(order: list[tables.Unit]) -> list[str]:
     """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members, and SmartHeap's library for MFC
-    stands in front of the other."""
+    stands in front of the other.
+
+    The Rich header has the order: zlib's compiler, then the kinds of an import library and of an import, of which only WINMM's was
+    met so early, then the objects without a compiler, which are HTML Help and SmartHeap, and then MFC. All other libraries come
+    from the directives in stdafx.h and the headers that it includes.
+    """
     files = []
     for name in ("zlib", "htmlhelp", "shmfc", "haw32m"):
         members = [unit.unit for unit in order if unit.lib == name]
@@ -213,7 +226,8 @@ def editor_libraries(order: list[tables.Unit]) -> list[str]:
         files.append(name + ".lib")
         coff.archive(FOLDER / files[-1], [(unit + ".obj", (cc.BASE / f"{unit}.obj").read_bytes()) for unit in members])
     from homm4.build import stingray
-    return [*files, "winmm.lib", stingray.write(FOLDER)]
+    stingray.write(FOLDER)
+    return [files[0], "winmm.lib", *files[1:]]
 
 
 def prepare(force: bool) -> None:
@@ -228,7 +242,7 @@ def prepare(force: bool) -> None:
         inputs = objects(units)
     else:
         libraries = editor_libraries(order)
-        inputs = [f"..\\objdiff\\base\\{unit}.obj" for unit in units]
+        inputs = [*(f"..\\objdiff\\base\\{unit}.obj" for unit in units), compile_rest(UNTRACED).name]
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
              *inputs, compile_script().name, *libraries]
     IMAGE.with_suffix(".rsp").write_text("\n".join(lines) + "\n")

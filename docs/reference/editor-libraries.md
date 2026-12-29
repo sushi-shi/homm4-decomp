@@ -37,24 +37,27 @@ Together 5,304 functions and 598,987 bytes of code; the rest is padding.
 ## The objects by compiler
 
 LINK counts in the Rich header how many objects it met of each compiler, also those of which it dropped every function.
+The rows stand in the order of meeting, the last one first. Ours is `homm4 --image editor link` of 29 December 2026: every count
+and the order of the rows are the original's.
 
-| Compiler | Objects | With code in the program | What these objects are |
-| --- | ---: | ---: | --- |
-| 11/8966 | 316 | | the editor's own C++, Service Pack 5 |
-| 11/8569 | 129 | 121 | MFC: all 233 objects of `NAFXCW.LIB` are stamped so |
-| 10/8047 | 179 | 150 | the runtime in C: 145 of `LIBCMT.LIB`, 5 of `LIBCPMT.LIB` |
-| 11/8047 | 28 | 26 | the runtime in C++: 14 and 12 |
-| 14/7299 | 37 | 35 | the runtime in assembler |
-| 12/7291 | 2 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
-| 11/8447 | 48 | | C++ of another party: the toolkit |
-| 10/8447 | 12 | 11 | zlib, and one more: the Russian editor of 2003, where zlib is built anew, still has one, and `UUID.LIB` holds one such object |
-| 0/0 | 106 | | without a compiler: SmartHeap (18 in the game), the objects of `UUID.LIB` with one identifier each, `CTL3D32S.LIB`, HTML Help |
-| 1/0 | 622 | | one for each imported function |
-| 19/8022, 19/8034 | 37, 21 | | import libraries |
-| 6/1735 | 1 | | the resources |
+| Compiler | Objects | What these objects are |
+| --- | ---: | --- |
+| 12/7291 | 2 | a second name of a runtime function, as all of `OLDNAMES.LIB`: `stricmp` and `memicmp` |
+| 11/8447 | 48 | C++ of another party: Objective Toolkit and Foundation |
+| 19/8022 | 37 | `OLEAUT32.LIB`: 35 imports and two objects of the library itself |
+| 11/8047 | 28 | the runtime in C++ |
+| 14/7299 | 37 | the runtime in assembler |
+| 10/8047 | 179 | the runtime in C |
+| 11/8569 | 129 | MFC |
+| 0/0 | 106 | without a compiler: HTML Help, 18 of SmartHeap, `CTL3D32S.LIB`, and of the SDK's older libraries the objects of `COMCTL32.LIB`, `OLEPRO32.LIB` and, with one identifier each, `UUID.LIB` |
+| 1/0 | 622 | one for each imported function |
+| 19/8034 | 21 | the import libraries, two objects for each of ten and one for all |
+| 10/8447 | 12 | 11 of zlib and one of `UUID.LIB` |
+| 11/8966 | 316 | the editor's own C++, Service Pack 5 |
+| 6/1735 | 1 | the resources |
 
-The objects without code hold only data, or LINK dropped all their functions. Which they are is not yet counted: that
-needs the data sections, or a model of LINK's search as the game has it.
+HTML Help's object is one without a compiler: Visual C++ 5.0 gives the same bytes as 6.0 with our source, and the count fits only
+so. Of the 316 objects of the editor 315 left code or data. The last one left nothing, and `untraced_object.cpp` stands for it.
 
 ## Microsoft's libraries are those of the toolchain
 
@@ -99,10 +102,14 @@ Each function of the game's zlib and SmartHeap objects was looked for in the edi
 - **zlib**: all 54 functions of the editor are the game's, in the game's order of objects: `deflate`, `crc32`, `inflate`, `zutil`,
   `adler32`, `trees`, `infblock`, `infcodes`, `inftrees`, `infutil`, `inffast`. The game has four more, which nothing in the
   editor calls: `deflateInit_`, `inflateInit_`, `compress` and `uncompress`.
-- **SmartHeap** shares 140 functions with the game. When no handler is left, the editor's `shi_New` (0x252660)
-  calls `AfxThrowMemoryException`. The two short functions that follow are `AfxNewHandler` (0x2526e0) and
-  `AfxSetNewHandler` (0x2526f0). MFC names both through its references. The latter exchanges the handler
-  in the module's thread state at offset 0x28.
+- **SmartHeap** shares 140 functions with the game. What operator new calls (0x252660), `AfxNewHandler` (0x2526e0) and
+  `AfxSetNewHandler` (0x2526f0) are one object of a library that LINK searched first, the part of SmartHeap for programs with
+  MFC: when no handler is left it throws MFC's `CMemoryException`, and the third function exchanges the handler in the module's
+  thread state at offset 0x28. The names of the library (`shmfc.lib`) and of its object are ours.
+- **The editor's own files ask for SmartHeap by name.** Two pointers, to `SmartHeap_malloc` and `SmartHeap_new`, stand in front of
+  the data of all objects and once more behind those of `standard_c_file`, where the alphabet puts `stdafx`. SmartHeap's
+  published header `smrtheap.h` declares both variables. So `stdafx.obj` is on LINK's line twice, once in front of all others.
+  The game has the same with a C file.
 
 The [editor manifest](../../config/units.editor.toml) builds all three libraries from [source](../../vendor/README.md).
 The [link order](../../config/retail/editor/link-order.tsv) now follows the library boundaries above.
@@ -164,14 +171,29 @@ list of windows, a tip of the day, and those of parts such as scripted forms and
 
 Beside these the editor creates the toolkit's toolbars, menu bar and status bar as they are.
 
-## Directory functions
+## The order of loading
 
-The [library order](../../config/retail/editor/library-objects.tsv) places `chdir.obj` and `getcwd.obj` at RVAs
-`0x2620c0` and `0x262146`. They stand between `stricmp.obj`, requested by `hero_portrait`, and `pow.obj`, requested
-by `map_window`. The intervening `main_frame` first uses `t_directory_changer`. Its calls to `_chdir` and `_getcwd`
-supply both references on the first library pass. With the old names the two objects stand after `strtod.obj`
-on the second pass. The original Rich header counts two aliases from OLDNAMES, already accounted for by
-`stricmp` and `memicmp`. The shared directory helper also serves the game.
+LINK loads an object of a library for the first name that it needs of it, and what it loads goes to the end of `.text`, of the
+tables of imports and of the Rich header. So the place of each object says which file first asked for it. This is what decides it here:
+
+- **The command line**: `stdafx.obj`, the editor's objects, zlib, WINMM, HTML Help, SmartHeap's part for MFC, SmartHeap. The order of
+  the rows in the Rich header shows it.
+- **The directives in `stdafx.h`**: MFC's headers ask for `NAFXCW.LIB`, `LIBCMT.LIB` and the libraries of Windows, `<string>` for
+  `LIBCPMT.LIB`, the toolkit's headers for Foundation and the toolkit. `OLDNAMES.LIB` comes last. LINK appends `CTL3D32S.LIB` when
+  it meets the object of MFC that asks for it.
+- **The order in which each object names things.** Visual C++ writes an object's functions as they are defined, and behind each one the
+  names that it is the first to use, from its last use to its first; the functions of a virtual table from the last slot to the
+  first. It writes the functions that LINK drops, too. So an ordinary function that its callers took in still shows
+  in the order of the imports, and an `inline` one does not. `adv_object_listing_window_base`, `campaign_editor`,
+  `disabled_check_listbox` and `dialog_template_data` have functions of this kind. `__alldiv`, which nothing calls, shows
+  `color_sum` in the same way.
+- **The directory functions** are `_chdir` and `_getcwd` in `t_directory_changer`: their objects stand between those that
+  `hero_portrait` and `map_window` ask for, at 0x2620c0 and 0x262146. With the old names they would stand behind `strtod.obj`.
+
+The order of loading can be read in full: the names of the imports stand in it, also across the libraries.
+The order inside of an import table shows the dropped ones. LINK sorts all imports by the name of their DLL, with the `qsort` of
+MSVCRT.DLL, which moves equal entries in a way that depends on the length of the list and on what stands where. With 21 more
+imports behind those of the editor's own objects all 515 places of the 13 tables come out right, and with no other number.
 
 ## Linking the Stingray libraries
 
@@ -187,14 +209,25 @@ RTTI, static initializers and data. Two adjacent getters for OLE classes remain 
 The ranges describe the grouped contributions, without assuming the boundaries of
 the original 48 library objects.
 
-The small `stingray.obj` holds the aliases for outside folds and two default
-library requests. LINK searches Foundation before Toolkit. The editor initially
+LINK searches Foundation before Toolkit. The editor initially
 has no references to Foundation, so its member waits for the second pass. On
 the first pass, Toolkit adds references to MFC, the C runtime and Foundation.
 This gives the [observed order](../../config/retail/editor/library-zones.tsv)
 of Toolkit, CTL3D, the last MFC and C runtime members, then Foundation.
 All 15 targets shared across the two archives have public symbols in the
 archive that owns them.
+
+**What the staged object asks for** decides which objects of MFC and of the runtime stand behind the toolkit.
+
+- Its names stand in the order in which the compiler wrote them, by the rule above, read from the kept code and data. This alone
+  puts the 33 imports that only the toolkit names into the original's order.
+- What the dropped functions named stands in [toolkit-requests.tsv](../../config/retail/editor/toolkit-requests.tsv), with the
+  evidence for each name. The program shows how many there were and what LINK loaded for them. The names come from the toolkit's own
+  DLL of version 7.0, `OTP70as.dll`, which has these functions: in the objects that the editor has, it names exactly those 21
+  imports, three members of `COleDocument` and `COleClientItem`, two of `CByteArray`, and `_getdrive` and `_chdrive`.
+  `SECRegistry`, of which the program has nothing but the class record, names 14 of the imports. `SECMultiDocTemplate`,
+  of which it has no more, brings the 18 objects of MFC's OLE documents, all of them without a function in the program.
+- The same table says which class the toolkit meant where LINK kept one body for several.
 
 Direct transfers inside a section keep their displacements. Crossings get relative
 relocations. The absolute fields come from the census, the exception handlers and
@@ -203,13 +236,13 @@ defined. The original class records, library sections, Windows imports and sourc
 placements identify external references. The few virtuals LINK folded into another
 library refer to that definition by alias. The SDK supplies MFC as usual.
 
+Both staged objects have the mark of the toolkit's compiler. 46 more in `toolkit.lib` have nothing else: LINK met 48.
+
 The binary input never enters the repository or the source score. The
 [class and slot inventory](../todos/objective-toolkit.md) documents the interface
 used by the Windows sources. The portable editor uses its own dialog controls.
 
 ## What is not known
 
-- Whether the toolkit is 7.0 or 7.01, its objects and their borders, and the names of the virtual functions that it introduced.
-- Which 8 objects of MFC and 33 of the runtime the Rich header counts beyond those with code here.
-- How the 106 objects without a compiler divide.
-- The three functions of SmartHeap that the game does not have.
+- Whether the toolkit is 7.0 or 7.01, the borders of its objects, and the names of the virtual functions that it introduced.
+- Which file of the editor is the one that left nothing in the program.

@@ -40,25 +40,25 @@ class LibraryInput(unittest.TestCase):
         outside = {0x3010: ("object", 16), 0x4000: ("fold_a", 0), 0x4010: ("fold_b", 0)}
         with patch.object(stingray, "parts", return_value=spans), patch.object(stingray.tables, "functions", return_value=[]), \
                 patch.object(stingray, "fields", return_value=fixups), patch.object(stingray, "callers", return_value=(set(), set())), \
-                patch.object(stingray, "bindings", return_value=(define, outside)):
+                patch.object(stingray, "bindings", return_value=(define, outside)), patch.object(stingray.tsv, "read", return_value=[]), \
+                patch.object(stingray.rtti, "Types", return_value=Mock(tables={})):
             files = stingray.make(program)
-        toolkit = coff.Coff.parse(files["toolkit.lib"].write(), "toolkit.obj")
-        foundation = coff.Coff.parse(files["foundation.lib"].write(), "foundation.obj")
-        obj = coff.Coff.parse(files["stingray.obj"].write(), "stingray.obj")
+        toolkit = coff.Coff.parse(files["toolkit.lib"][0].write(), "toolkit.obj")
+        foundation = coff.Coff.parse(files["foundation.lib"][0].write(), "foundation.obj")
         first, = toolkit.sections
         second, = foundation.sections
-        self.assertEqual(obj.sections[0].name, ".drectve")
-        self.assertLess(obj.sections[0].data.index(b"foundation.lib"), obj.sections[0].data.index(b"toolkit.lib"))
+        self.assertEqual(sum(map(len, files.values())), stingray.OBJECTS)
         self.assertEqual(second.align, 16)
         self.assertEqual(first.data, code[:6] + bytes(4) + b"\xa1\x10\0\0\0\xc3")
         self.assertEqual([(r.offset, r.kind, r.symbol.section) for r in first.relocations],
                          [(6, coff.REL32, 0), (11, coff.DIR32, 0)])
         self.assertEqual(first.relocations[0].symbol.storage, coff.EXTERNAL)
-        other, = foundation.symbols
+        mark, other = foundation.symbols
+        self.assertEqual((mark.name, mark.value), (coff.COMPILER, 11 << 16 | 8447))
         self.assertEqual((other.name, other.section, other.storage), (first.relocations[0].symbol.name, 1, coff.EXTERNAL))
         self.assertEqual(first.relocations[1].symbol.name, "object")
         targets, index, weak = {}, 0, {}
-        for symbol in obj.symbols:
+        for symbol in toolkit.symbols:
             targets[index] = symbol.name
             index += 1 + len(symbol.aux) // 18
             if symbol.storage == coff.WEAK:
@@ -66,6 +66,16 @@ class LibraryInput(unittest.TestCase):
                 self.assertEqual(alias, coff.ALIAS)
                 weak[symbol.name] = targets[to]
         self.assertEqual(weak, {"one": "fold_a", "two": "fold_b"})
+
+    def test_names_stand_in_the_order_of_the_compiler(self):
+        # A function names a virtual table with two slots, then two others:
+        # the slots from the last to the first, then the rest from the last to the first.
+        spans = [stingray.Part("toolkit", ".text", 0x1000, 0x1010, 1), stingray.Part("toolkit", ".rdata", 0x2000, 0x2008, 4)]
+        fixups = [(at, to, coff.DIR32) for at, to in [(0x1001, 0x2000), (0x1006, 0x3020), (0x100B, 0x3030), (0x2000, 0x3000), (0x2004, 0x3010)]]
+        with patch.object(stingray.tables, "functions", return_value=[Mock(rva=0x1000, size=16)]), \
+                patch.object(stingray.rtti, "Types", return_value=Mock(tables={0x2000: None})):
+            order = [to for _, to, function in stingray.mentions(Mock(), spans, fixups) if function]
+        self.assertEqual(order, [0x2000, 0x3010, 0x3000, 0x3030, 0x3020])
 
     def test_indexed_bitmap_keeps_the_complete_dib_and_its_palette(self):
         for bits, explicit in [(1, 0), (4, 3), (8, 0)]:

@@ -14,7 +14,7 @@
 typedef void (__cdecl* t_new_handler)(void);
 
 #ifdef SHI_MFC
-/* The program's own files name it as they name SmartHeap_malloc. The name is ours. */
+/* The program's own files name it as they name SmartHeap_malloc. */
 extern "C" int SmartHeap_new = 1;
 #endif
 

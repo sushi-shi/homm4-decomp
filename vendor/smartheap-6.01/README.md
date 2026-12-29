@@ -54,7 +54,10 @@ searches first, and `shi_new.cpp` with `SHI_MFC` is its one object there: what o
 `SmartHeap_new`, the second variable that the editor's own files name (`src/campaign_editor/stdafx.cpp`). That the three
 functions are one object shows in the program: they stand together in front of operator new, although the editor names operator
 delete first; each is filled up with `nop`, as by VC5; the mark stands in front of `SmartHeap_malloc`; and the Rich header has
-no further object of VC6. The names of the library and of the variable are ours. See [the editor's libraries](../../docs/reference/editor-libraries.md).
+no further object of VC6. The name of the library is ours; the variable's is that of
+SmartHeap's published header. The editor also shows one more dropped function, `shi_sysYield` in `syswin32.c`, by its import
+`Sleep`. The game's library has it as well, but the game's own code names `Sleep` first, and its source here waits for the next
+writing of the game's forced link. See [the editor's libraries](../../docs/reference/editor-libraries.md).
 
 ### Exact, but not proven
 

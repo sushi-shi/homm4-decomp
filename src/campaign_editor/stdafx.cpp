@@ -5,8 +5,8 @@
 // and nothing reads them: at 0x007dd230, in front of the data of all other objects, and at
 // 0x00814898, between those of standard_c_file and streambuf_operators. So this text is in the
 // program twice, as the C file with the one pointer is in the game (src/game/smart_heap_first.c).
-// The object at 0x00401000 is the first of the two. The game's debug build calls the first variable
-// SmartHeap_malloc. The name of the second and those of the pointers are ours.
+// The object at 0x00401000 is the first of the two. SmartHeap's published header
+// smrtheap.h declares both variables. The names of the pointers are ours.
 #include "stdafx.h"
 
 extern "C" int SmartHeap_malloc;

@@ -870,6 +870,20 @@ unsigned long __fastcall _shi_getCurrentThreadID(void)
 	return GetCurrentThreadId();
 }
 
+/*
+ * Dropped: nothing in the programs calls it. The name is ours. The DLLs of 6.02 have it in this place, and in the campaign editor
+ * LINK met Sleep behind the names of this file and in front of MFC's.
+ *
+ * The game's library has it, too. There the game itself names Sleep first, and the tables of the game's forced link
+ * (config/exact/fold.tsv) are written for an object without this function: take the condition away when they are written again.
+ */
+#ifdef SHI_MFC
+void __fastcall shi_sysYield(void)
+{
+	Sleep(0);
+}
+#endif
+
 VA(0x008dd230, 0x1e)
 int __cdecl shi_isNT(void)
 {

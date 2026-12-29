@@ -50,19 +50,25 @@ template <int (CDC::*t_set_mode)(int)>
 class t_dc_mode
 {
 public:
-	t_dc_mode(CDC& dc, int mode)
-		: m_dc(dc), m_old_mode((dc.*t_set_mode)(mode))
-	{
-	}
-	~t_dc_mode()
-	{
-		(m_dc.*t_set_mode)(m_old_mode);
-	}
+	t_dc_mode(CDC& dc, int mode);
+	~t_dc_mode();
 
 private:
 	CDC& m_dc;
 	int  m_old_mode;
 }; // SIZE(t_dc_mode, 0x8)
+
+template <int (CDC::*t_set_mode)(int)>
+t_dc_mode<t_set_mode>::t_dc_mode(CDC& dc, int mode)
+	: m_dc(dc), m_old_mode((dc.*t_set_mode)(mode))
+{
+}
+
+template <int (CDC::*t_set_mode)(int)>
+t_dc_mode<t_set_mode>::~t_dc_mode()
+{
+	(m_dc.*t_set_mode)(m_old_mode);
+}
 
 typedef t_dc_mode<&CDC::SetBkMode>         t_dc_background_mode; // whether the space around letters is painted
 typedef t_dc_mode<&CDC::SetROP2>           t_dc_drawing_mode;

@@ -1897,6 +1897,31 @@ void t_map_window::t_impl::drag_elevation(int y)
 	}
 }
 
+namespace
+{
+	class t_is_system_object_func
+	{
+	public:
+		t_is_system_object_func(t_editor_adventure_map const& adventure_map)
+			: m_adventure_map(adventure_map)
+		{
+		}
+
+		int operator()(int object_id) const
+		{
+			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != NULL;
+		}
+
+	private:
+		t_editor_adventure_map const& m_adventure_map;
+	}; // SIZE(t_is_system_object_func, 0x4)
+}
+
+inline int t_map_window::t_impl::get_object_at(t_screen_point const& point) const
+{
+	return m_renderer->adv_object_hit_test(point, t_is_system_object_func(m_adventure_map));
+}
+
 inline void t_map_window::t_impl::draw_brush(CDC& dc) const
 {
 	CRect rect;
@@ -2358,31 +2383,6 @@ inline void t_map_window::t_impl::on_mouse_left()
 		clear_tool_tip();
 	if (m_is_mouse_on_map)
 		m_client.on_mouse_left(m_window);
-}
-
-namespace
-{
-	class t_is_system_object_func
-	{
-	public:
-		t_is_system_object_func(t_editor_adventure_map const& adventure_map)
-			: m_adventure_map(adventure_map)
-		{
-		}
-
-		int operator()(int object_id) const
-		{
-			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != NULL;
-		}
-
-	private:
-		t_editor_adventure_map const& m_adventure_map;
-	}; // SIZE(t_is_system_object_func, 0x4)
-}
-
-inline int t_map_window::t_impl::get_object_at(t_screen_point const& point) const
-{
-	return m_renderer->adv_object_hit_test(point, t_is_system_object_func(m_adventure_map));
 }
 
 // Windows does not tell when the mouse leaves the window.

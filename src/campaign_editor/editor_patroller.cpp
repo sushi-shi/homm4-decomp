@@ -4,13 +4,6 @@
 
 #include "streambuf_operators.h"
 
-namespace
-{
-	int const k_max_guard_radius = 5;
-	int const k_max_wander_radius = 40;
-	int const k_min_radius = 3;
-}
-
 VA(0x00582160, 0xf8)
 bool read(std::streambuf& stream, t_editor_patrol_info& info)
 {
@@ -33,10 +26,10 @@ bool read(std::streambuf& stream, t_editor_patrol_info& info)
 		if (radius < 1 || radius > k_max_guard_radius)
 			return false;
 	}
-	else if (radius != -1 && (radius < 1 || radius > k_max_wander_radius))
+	else if (radius != k_unlimited_patrol_radius && (radius < 1 || radius > k_max_wander_radius))
 		return false;
-	if (radius != -1 && radius < k_min_radius)
-		radius = k_min_radius;
+	if (radius != k_unlimited_patrol_radius && radius < k_min_patrol_radius)
+		radius = k_min_patrol_radius;
 	info = t_editor_patrol_info(t_editor_patrol_info::t_type(type), radius);
 	return true;
 }

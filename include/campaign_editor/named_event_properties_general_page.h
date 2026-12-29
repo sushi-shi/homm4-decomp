@@ -23,10 +23,7 @@ public:
 	{
 	}
 
-	bool is_changed() const
-	{
-		return t_base::is_changed() || m_changed;
-	}
+	bool is_changed() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -43,6 +40,12 @@ private:
 	std::string                      m_name;
 	CEdit                            m_name_edit;
 };
+
+template <class t_base>
+bool t_named_event_properties_general_page<t_base>::is_changed() const
+{
+	return t_base::is_changed() || m_changed;
+}
 
 template <class t_base>
 void t_named_event_properties_general_page<t_base>::DoDataExchange(CDataExchange* pDX)

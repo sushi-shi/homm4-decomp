@@ -9,7 +9,6 @@
 #include "edit_script_context_info.h"
 #include "editor_player_name.h"
 #include "editor_script_action_factory.h"
-#include "editor_script_quote.h"
 #include "editor_script_target_names.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -20,9 +19,28 @@
 #include "skill_properties.h"
 #include "spell_properties.h"
 
-// Each action registers a factory that has the next one as its only member.
+// Evidence: quote is the first function in the object. Its two ways out share one
+// exit, as they do behind a function without exception states. LINK folded what().
+char const* t_failed_to_read_script_action::what() const
+{
+	return "";
+}
+
 namespace
 {
+	VA(0x00598be0, 0x1b4)
+	std::string quote(std::string const& text)
+	{
+		std::string result;
+
+		result.reserve(text.size() + 2);
+		result += '\'';
+		result += text;
+		result += '\'';
+		return result;
+	}
+
+	// Each action registers a factory that has the next one as its only member.
 	template <t_script_action_type t_type>
 	class t_action_subtype_factory : public t_editor_script_action_factory
 	{
@@ -60,11 +78,6 @@ namespace
 
 	int const k_indent_width = 4;
 	int const k_ellipsis_size = sizeof("...") - 1;
-}
-
-char const* t_failed_to_read_script_action::what() const
-{
-	return "";
 }
 
 VA(0x005993a0, 0x194)

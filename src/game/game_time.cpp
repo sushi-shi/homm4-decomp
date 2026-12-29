@@ -17,5 +17,5 @@ void sleep_for(u32 milliseconds)
 {
 	static t_signal s_signal;
 
-	s_signal.wait_for_message(milliseconds);
+	s_signal.wait(milliseconds);
 }

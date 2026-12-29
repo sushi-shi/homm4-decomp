@@ -45,7 +45,7 @@ public:
 
 private:
 	t_attack_angle            m_angle;
-	t_attackable_object*      m_target;
+	t_attackable_object*      m_attackable_object; // that of m_object
 	t_abstract_combat_object* m_object;
 }; // SIZE(t_combat_user_action_melee, 0x2c)
 
@@ -144,7 +144,7 @@ t_combat_user_action_melee::t_combat_user_action_melee(t_screen_point const& poi
 {
 	m_angle = angle;
 	m_object = object;
-	m_target = object->get_attackable_object();
+	m_attackable_object = object->get_attackable_object();
 }
 
 VA(0x006261b0, 0xb6)
@@ -169,14 +169,14 @@ t_mouse_window* t_combat_user_action_melee::get_cursor(t_battlefield& battlefiel
 	t_combat_creature* creature = battlefield.get_acting_creature();
 
 	if (creature->has_ability(k_ability_breath_attack))
-		battlefield.show_breath_targets(*creature, *m_target, m_screen_point);
+		battlefield.show_breath_targets(*creature, *m_attackable_object, m_screen_point);
 	else if (creature->has_ability(k_ability_arc_breath_attack))
-		battlefield.show_multi_attack_targets(*creature, *m_target, m_screen_point, true);
+		battlefield.show_multi_attack_targets(*creature, *m_attackable_object, m_screen_point, true);
 	else if (creature->has_ability(k_ability_3_headed_attack) || creature->has_ability(k_ability_hydra_strike))
-		battlefield.show_multi_attack_targets(*creature, *m_target, m_screen_point, false);
+		battlefield.show_multi_attack_targets(*creature, *m_attackable_object, m_screen_point, false);
 	else
 		battlefield.select_target(dynamic_cast<t_combat_creature*>(m_object));
-	return battlefield.get_melee_cursor(m_screen_point, m_target, help_text);
+	return battlefield.get_melee_cursor(m_screen_point, m_attackable_object, help_text);
 }
 
 t_combat_user_action_move::t_combat_user_action_move(t_screen_point const& point, t_map_point_2d const& position)

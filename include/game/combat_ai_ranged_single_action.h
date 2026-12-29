@@ -22,7 +22,7 @@ private:
 
 protected:
 	t_counted_ptr<t_combat_creature> m_target;
-	int                              m_range_factor;
+	int                              m_range_factor; // Dead in retail (never read)
 }; // SIZE(t_combat_ai_ranged_single_action, 0x28)
 
 #endif

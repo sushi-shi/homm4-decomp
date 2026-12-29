@@ -1,8 +1,7 @@
 // Waits while a combat runs on the computer of the defender, another player of a network game, and
 // takes over the results.
 //
-// Evidence: new in Complete. The names of the class and of its functions are
-// those of homm4-symbols.
+// Evidence: new in Complete, whose type information has the class.
 #ifndef COMBAT_RESULTS_LISTENER_H
 #define COMBAT_RESULTS_LISTENER_H
 

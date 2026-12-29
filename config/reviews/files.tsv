@@ -278,7 +278,7 @@ src/game/artifact_keyword.cpp	8	0	read twice	0c07e088255209e0adcdddf5ad1fdd0ac3c
 include/game/artifact_prop_ability.h	3	0	-	86a133b7cfbdda1a3c096bad15e3c8859b4d68b584dbf2590cdf647c6ae0d500
 src/game/artifact_prop_ability.cpp	5	0	-	d91fc20d3828594f2c64d12a7289a1401286f5ff1e3991a639c8e4315acb1185
 include/game/artifact_properties.h	0	0	-	617534a99be59bcfda897c1a6eb965848a010615d3df97ed3555656120c3c3e3
-src/game/artifact_properties.cpp	15	1	what the assert behind the table tests is a guess; get_icon: 6 bytes more in the loop of 2002, not known	2730660fd86c23e6fffc7445a7fa40a16e15570de74bbe03a7f372d812d93cbc
+src/game/artifact_properties.cpp	15	1	what the assert behind the table tests is a guess; get_icon: 6 bytes more in the loop of 2002, not known	871c60cefff6527cba67aaa559b5b393347e5ccbb09ac44af2472bd271d58f85
 include/game/artifact_set.h	2	0	-	31796d9513bed1f81e644f21a810ca1371a89eaa690904054d6b2c6d8cb9379f
 src/game/artifact_set.cpp	4	0	-	6272f0214661f9e32d36854a3b395d8eedade36c912a6722557560052b8920ce
 include/game/artifact_spell_icon.h	0	0	-	b67556a84e23c76cc895c48cd21c76bcd5fbb32e0506a17c74c669e1b46a6f58

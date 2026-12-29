@@ -4434,8 +4434,8 @@ constant	-::k_type_keywords	src/game/artifact_keyword.cpp	-	keep	the table of th
 constant	-::k_type_map	src/game/artifact_keyword.cpp	-	keep	the t_enum_map between the keywords and the values
 constant	k_cut_artifacts	src/game/artifact_properties.cpp	-	keep	the list of those that came with this expansion, or that the game has no more
 constant	k_gathering_storm_artifacts	src/game/artifact_properties.cpp	-	keep	the list of those that came with this expansion, or that the game has no more
-constant	k_text_parchment	src/game/artifact_properties.cpp	key: parchment.artifact	keep	the text of that key; the place in .bss fits with it where the unit has a measured order
-constant	k_text_scroll	src/game/artifact_properties.cpp	key: scroll.artifact	keep	the text of that key; the place in .bss fits with it where the unit has a measured order
+constant	k_parchment_text	src/game/artifact_properties.cpp	key: parchment.artifact	keep	the text of that key; with this spelling the variables of the unit stand in the editor's order of .bss, with k_text_scroll and k_text_parchment they do not
+constant	k_scroll_text	src/game/artifact_properties.cpp	key: scroll.artifact	keep	the text of that key; with this spelling the variables of the unit stand in the editor's order of .bss, with k_text_scroll and k_text_parchment they do not
 constant	-::k_bits_per_byte	src/game/artifact_set.cpp	-	keep	the set is written in bytes
 constant	-::k_version	src/game/artifact_set.cpp	as in battlefield_passablity_map	keep	the version that the class writes; the debug map has the name in battlefield_passablity_map
 constant	k_combat_action_devour	src/game/attack.cpp	key: combat_action.devour	keep	the text or picture "combat_action.devour"

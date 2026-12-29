@@ -121,9 +121,9 @@ static t_artifact_type const k_gathering_storm_artifacts[] =
 // The table has the names of a scroll and a parchment with a spell. These two are
 // for the kinds of artifacts.
 DATA_AT(0x00aa0af8)
-static t_external_string const k_text_scroll("scroll.artifact");
+static t_external_string const k_scroll_text("scroll.artifact");
 DATA_AT(0x00aa0ae0)
-static t_external_string const k_text_parchment("parchment.artifact");
+static t_external_string const k_parchment_text("parchment.artifact");
 
 VA(0x00550820, 0x8b)
 static t_artifact_file read_file_id(std::string keyword)
@@ -299,9 +299,9 @@ std::string get_artifact_type_name(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 	if (artifact == k_artifact_scroll)
-		return k_text_scroll;
+		return k_scroll_text;
 	if (artifact == k_artifact_parchment)
-		return k_text_parchment;
+		return k_parchment_text;
 	return get_name(artifact, false);
 }
 

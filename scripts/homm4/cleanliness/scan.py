@@ -559,8 +559,12 @@ class Scan:
 
     def class_decl(self, cursor, above):
         if cursor.is_definition() and cursor.spelling and not cursor.is_anonymous():
+            tokens = self.tokens(self.text(cursor))
+            # clang.message_maps adds this nested class to qualify member pointers in MFC macros.
+            if not image.IS_GAME and cursor.spelling == "_MessageMapOwner" and tokens.startswith("BEGIN_MESSAGE_MAP ("):
+                return
             name = self.scope(cursor).removesuffix(cursor.spelling) + cursor.displayname
-            self.record("class", name, self.tokens(self.text(cursor)), cursor)
+            self.record("class", name, tokens, cursor)
             if (size := cursor.type.get_size()) > 0:                    # not a template
                 self.record("size", name, json.dumps([size, cursor.extent.end.line, self.places(cursor)]), cursor)
 

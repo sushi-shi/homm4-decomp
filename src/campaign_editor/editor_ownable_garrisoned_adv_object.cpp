@@ -73,17 +73,17 @@ bool t_editor_ownable_garrisoned_adv_object::read(std::streambuf& stream)
 	if (version > k_version)
 		return false;
 
-	int owner;
+	t_player_color owner;
 
 	if (version >= 1)
 	{
-		owner = get<unsigned char>(stream);
+		owner = t_player_color(get<unsigned char>(stream));
 		if (owner < 0 || owner >= k_player_color_count)
 			return false;
 	}
 	else
 		owner = k_player_gray;
-	set_owner(t_player_color(owner));
+	set_owner(owner);
 
 	unsigned short garrison_version;
 

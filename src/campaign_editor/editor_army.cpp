@@ -80,7 +80,7 @@ static t_cached_ptr<t_adv_actor_model> get_model(std::string const& name)
 	return model;
 }
 
-// In version 4 a guard with the default radius stands for no patrol. Version 5 adds a presence flag.
+// In version 4 a guard at the default radius means no patrol. Version 5 adds a presence flag.
 VA(0x0055fce0, 0x194)
 std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int version)
 {
@@ -203,7 +203,8 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, t_town_type boat_type)
 }
 
 // Chosen for the match, not proven: the map reader gets the name and calls load_model separately.
-// Calling create_model here loses an unwind state. Making create_model call load_model instead
+//
+// Evidence: calling create_model here loses an unwind state. Calling load_model in create_model
 // loses one in the constructors for a new army and an army with one stack.
 VA(0x005603e0, 0x3a2)
 t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int version)

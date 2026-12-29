@@ -1,0 +1,1282 @@
+// The actions that change a hero, army, player or town, and those identified by a name.
+#ifndef EDITOR_SCRIPT_ACTION_VALUES_H
+#define EDITOR_SCRIPT_ACTION_VALUES_H
+
+#include <vector>
+
+#include "fixed_ints.h"
+#include "creature_type.h"
+#include "editor_artifact.h"
+#include "editor_hero_attribute.h"
+#include "editor_material_range.h"
+#include "editor_script_action_subtypes.h"
+#include "material.h"
+#include "shared_ptr.h"
+#include "skill.h"
+#include "spell.h"
+#include "town_building.h"
+
+template <>
+struct t_editor_script_action_class<k_script_no_op>
+{
+	typedef t_editor_script_simple_action<k_script_no_op> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_remove_script>
+{
+	typedef t_editor_script_simple_action<k_script_remove_script> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_remove_this_adv_object>
+{
+	typedef t_editor_script_simple_action<k_script_remove_this_adv_object> t_class;
+};
+
+std::string describe(t_editor_script_action const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_simple_action : public t_editor_script_action_subtype_base<t_type>
+{
+public:
+	t_editor_script_simple_action()
+	{
+	}
+	t_editor_script_simple_action(std::streambuf& stream, i32 version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return true;
+	}
+};
+
+template <t_script_action_type t_type>
+inline bool operator==(t_editor_script_simple_action<t_type> const& left,
+                       t_editor_script_simple_action<t_type> const& right)
+{
+	return true;
+}
+
+class t_editor_script_player_action_base
+{
+public:
+	t_editor_script_player_action_base(t_script_player_target target)
+		: m_target(target)
+	{
+	}
+	~t_editor_script_player_action_base()
+	{
+	}
+	t_editor_script_player_action_base(std::streambuf& stream, i32 version)
+	{
+		if (!read(stream, version))
+			throw t_failed_to_read_script_action();
+	}
+
+	t_script_player_target get_target() const
+	{
+		return m_target;
+	}
+
+protected:
+	bool read(std::streambuf& stream, i32 version);
+	bool write(std::streambuf& stream) const;
+
+private:
+	t_script_player_target m_target;
+};
+
+inline bool operator==(t_editor_script_player_action_base const& left, t_editor_script_player_action_base const& right)
+{
+	return left.get_target() == right.get_target();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_clear_loss_condition_text>
+{
+	typedef t_editor_script_simple_player_action<k_script_clear_loss_condition_text> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_clear_loss_message>
+{
+	typedef t_editor_script_simple_player_action<k_script_clear_loss_message> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_clear_victory_condition_text>
+{
+	typedef t_editor_script_simple_player_action<k_script_clear_victory_condition_text> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_clear_victory_message>
+{
+	typedef t_editor_script_simple_player_action<k_script_clear_victory_message> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_disable_std_victory_condition>
+{
+	typedef t_editor_script_simple_player_action<k_script_disable_std_victory_condition> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_enable_std_victory_condition>
+{
+	typedef t_editor_script_simple_player_action<k_script_enable_std_victory_condition> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_lose>
+{
+	typedef t_editor_script_simple_player_action<k_script_lose> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_win>
+{
+	typedef t_editor_script_simple_player_action<k_script_win> t_class;
+};
+
+std::string describe(t_editor_script_simple_player_action<k_script_clear_loss_condition_text> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_clear_loss_message> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_clear_victory_condition_text> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_clear_victory_message> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_disable_std_victory_condition> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_enable_std_victory_condition> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_lose> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_simple_player_action<k_script_win> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_simple_player_action : public t_editor_script_action_subtype_base<t_type>,
+                                             public t_editor_script_player_action_base
+{
+public:
+	t_editor_script_simple_player_action(t_script_player_target target)
+		: t_editor_script_player_action_base(target)
+	{
+	}
+	t_editor_script_simple_player_action(std::streambuf& stream, i32 version)
+		: t_editor_script_player_action_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_player_action_base::write(stream);
+	}
+};
+
+template <t_script_action_type t_type>
+inline bool operator==(t_editor_script_simple_player_action<t_type> const& left,
+                       t_editor_script_simple_player_action<t_type> const& right)
+{
+	return left.get_target() == right.get_target();
+}
+
+class t_editor_script_set_player_message_base : public t_editor_script_player_action_base
+{
+public:
+	t_editor_script_set_player_message_base(t_script_player_target target, std::string const& text)
+		: t_editor_script_player_action_base(target), m_text(text)
+	{
+	}
+	t_editor_script_set_player_message_base(std::streambuf& stream, i32 version)
+		: t_editor_script_player_action_base(stream, version)
+	{
+		if (!read_string16(stream, m_text))
+			throw t_failed_to_read_script_action();
+	}
+
+	void export_text(std::ostream& stream) const;
+	bool has_text() const;
+	void import_text(std::istream& stream);
+	std::string const& get_text() const
+	{
+		return m_text;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	std::string m_text;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_set_loss_condition_text>
+{
+	typedef t_editor_script_set_player_message<k_script_set_loss_condition_text> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_set_loss_message>
+{
+	typedef t_editor_script_set_player_message<k_script_set_loss_message> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_set_victory_condition_text>
+{
+	typedef t_editor_script_set_player_message<k_script_set_victory_condition_text> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_set_victory_message>
+{
+	typedef t_editor_script_set_player_message<k_script_set_victory_message> t_class;
+};
+
+std::string describe(t_editor_script_set_player_message<k_script_set_loss_condition_text> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_set_player_message<k_script_set_loss_message> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_set_player_message<k_script_set_victory_condition_text> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_set_player_message<k_script_set_victory_message> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_set_player_message : public t_editor_script_action_subtype_base<t_type>,
+                                           public t_editor_script_set_player_message_base
+{
+public:
+	t_editor_script_set_player_message(t_script_player_target target, std::string const& text)
+		: t_editor_script_set_player_message_base(target, text)
+	{
+	}
+	t_editor_script_set_player_message(std::streambuf& stream, i32 version)
+		: t_editor_script_set_player_message_base(stream, version)
+	{
+	}
+
+	virtual void export_text(std::ostream& stream) const
+	{
+		t_editor_script_action::export_text(stream);
+		t_editor_script_set_player_message_base::export_text(stream);
+	}
+	virtual bool has_text() const
+	{
+		return t_editor_script_action::has_text() || t_editor_script_set_player_message_base::has_text();
+	}
+	virtual void import_text(std::istream& stream)
+	{
+		try
+		{
+			t_editor_script_action::import_text(stream);
+			t_editor_script_set_player_message_base::import_text(stream);
+		}
+		catch (t_import_text_error const&)
+		{
+			typedef t_typed_import_text_error<t_editor_script_action, t_import_text_error> t_base_error;
+
+			throw t_typed_import_text_error<t_editor_script_set_player_message, t_base_error>();
+		}
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_set_player_message_base::write(stream);
+	}
+};
+
+template <t_script_action_type t_type>
+inline bool operator==(t_editor_script_set_player_message<t_type> const& left,
+                       t_editor_script_set_player_message<t_type> const& right)
+{
+	return left.get_target() == right.get_target() && left.get_text() == right.get_text();
+}
+
+template <class t_target, class t_amount>
+class t_editor_script_adjustment_action_base
+{
+public:
+	t_editor_script_adjustment_action_base(t_target target, i32 adjustment)
+		: m_target(target), m_adjustment(adjustment)
+	{
+	}
+	~t_editor_script_adjustment_action_base()
+	{
+	}
+	t_editor_script_adjustment_action_base(std::streambuf& stream, i32 version, i32 minimum, i32 maximum)
+	{
+		try
+		{
+			if (!read_script_target_from_map(stream, version, m_target))
+				throw t_failed_to_read_script_action();
+			m_adjustment = get<t_amount>(stream);
+			if (m_adjustment < minimum || m_adjustment > maximum)
+				throw t_failed_to_read_script_action();
+		}
+		catch (t_streambuf_read_failure const&)
+		{
+			throw t_failed_to_read_script_action();
+		}
+	}
+
+	i32 get_adjustment() const
+	{
+		return m_adjustment;
+	}
+	t_target get_target() const
+	{
+		return m_target;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const
+	{
+		try
+		{
+			put<u8>(stream, get_target());
+			put<t_amount>(stream, m_adjustment);
+		}
+		catch (t_streambuf_write_failure const&)
+		{
+			return false;
+		}
+		return true;
+	}
+
+private:
+	t_target m_target;
+	i32      m_adjustment;
+};
+
+template <class t_target, class t_amount>
+inline bool operator==(t_editor_script_adjustment_action_base<t_target, t_amount> const& left,
+                       t_editor_script_adjustment_action_base<t_target, t_amount> const& right)
+{
+	return left.get_target() == right.get_target() && left.get_adjustment() == right.get_adjustment();
+}
+
+class t_editor_script_adjust_cur_spell_points_base
+	: public t_editor_script_adjustment_action_base<t_script_hero_target, u16>
+{
+public:
+	t_editor_script_adjust_cur_spell_points_base(t_script_hero_target target, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u16>(target, adjustment)
+	{
+	}
+	t_editor_script_adjust_cur_spell_points_base(std::streambuf& stream, i32 version)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u16>(stream, version, 1, 99)
+	{
+	}
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_cur_spell_points>
+{
+	typedef t_editor_script_adjust_cur_spell_points<k_script_decrease_cur_spell_points> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_cur_spell_points>
+{
+	typedef t_editor_script_adjust_cur_spell_points<k_script_increase_cur_spell_points> t_class;
+};
+
+std::string describe(t_editor_script_adjust_cur_spell_points<k_script_decrease_cur_spell_points> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_cur_spell_points<k_script_increase_cur_spell_points> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_adjust_cur_spell_points : public t_editor_script_action_subtype_base<t_type>,
+                                                public t_editor_script_adjust_cur_spell_points_base
+{
+public:
+	t_editor_script_adjust_cur_spell_points(t_script_hero_target target, i32 adjustment)
+		: t_editor_script_adjust_cur_spell_points_base(target, adjustment)
+	{
+	}
+	t_editor_script_adjust_cur_spell_points(std::streambuf& stream, i32 version)
+		: t_editor_script_adjust_cur_spell_points_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjust_cur_spell_points_base::write(stream);
+	}
+};
+
+class t_editor_script_adjust_luck_or_morale_base
+	: public t_editor_script_adjustment_action_base<t_script_stack_target, u8>
+{
+public:
+	t_editor_script_adjust_luck_or_morale_base(t_script_stack_target target, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_stack_target, u8>(target, adjustment)
+	{
+	}
+	t_editor_script_adjust_luck_or_morale_base(std::streambuf& stream, i32 version)
+		: t_editor_script_adjustment_action_base<t_script_stack_target, u8>(stream, version, 1, 20)
+	{
+	}
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_luck>
+{
+	typedef t_editor_script_adjust_luck_or_morale<k_script_decrease_luck> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_morale>
+{
+	typedef t_editor_script_adjust_luck_or_morale<k_script_decrease_morale> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_luck>
+{
+	typedef t_editor_script_adjust_luck_or_morale<k_script_increase_luck> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_morale>
+{
+	typedef t_editor_script_adjust_luck_or_morale<k_script_increase_morale> t_class;
+};
+
+std::string describe(t_editor_script_adjust_luck_or_morale<k_script_decrease_luck> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_luck_or_morale<k_script_decrease_morale> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_luck_or_morale<k_script_increase_luck> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_luck_or_morale<k_script_increase_morale> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_adjust_luck_or_morale : public t_editor_script_action_subtype_base<t_type>,
+                                              public t_editor_script_adjust_luck_or_morale_base
+{
+public:
+	t_editor_script_adjust_luck_or_morale(t_script_stack_target target, i32 adjustment)
+		: t_editor_script_adjust_luck_or_morale_base(target, adjustment)
+	{
+	}
+	t_editor_script_adjust_luck_or_morale(std::streambuf& stream, i32 version)
+		: t_editor_script_adjust_luck_or_morale_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjust_luck_or_morale_base::write(stream);
+	}
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_cur_movement>
+{
+	typedef t_editor_script_increase_cur_movement t_class;
+};
+
+std::string describe(t_editor_script_increase_cur_movement const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_increase_cur_movement : public t_editor_script_action_subtype_base<k_script_increase_cur_movement>,
+                                              public t_editor_script_adjustment_action_base<t_script_army_target, u8>
+{
+public:
+	t_editor_script_increase_cur_movement(t_script_army_target target, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_army_target, u8>(target, adjustment)
+	{
+	}
+	t_editor_script_increase_cur_movement(std::streambuf& stream, i32 version)
+		: t_editor_script_adjustment_action_base<t_script_army_target, u8>(stream, version, 1, 50)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjustment_action_base<t_script_army_target, u8>::write(stream);
+	}
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_experience>
+{
+	typedef t_editor_script_increase_experience t_class;
+};
+
+std::string describe(t_editor_script_increase_experience const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_increase_experience : public t_editor_script_action_subtype_base<k_script_increase_experience>,
+                                            public t_editor_script_adjustment_action_base<t_script_hero_target, u32>
+{
+public:
+	t_editor_script_increase_experience(t_script_hero_target target, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u32>(target, adjustment)
+	{
+	}
+	t_editor_script_increase_experience(std::streambuf& stream, i32 version)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u32>(stream, version, 1, 9999999)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjustment_action_base<t_script_hero_target, u32>::write(stream);
+	}
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_experience_level>
+{
+	typedef t_editor_script_increase_experience_level t_class;
+};
+
+std::string describe(t_editor_script_increase_experience_level const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_increase_experience_level : public t_editor_script_action_subtype_base<k_script_increase_experience_level>,
+                                                  public t_editor_script_adjustment_action_base<t_script_hero_target, u8>
+{
+public:
+	t_editor_script_increase_experience_level(t_script_hero_target target, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u8>(target, adjustment)
+	{
+	}
+	t_editor_script_increase_experience_level(std::streambuf& stream, i32 version)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u8>(stream, version, 1, 70)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjustment_action_base<t_script_hero_target, u8>::write(stream);
+	}
+};
+
+class t_editor_script_adjust_hero_attribute_base
+	: public t_editor_script_adjustment_action_base<t_script_hero_target, u16>
+{
+public:
+	t_editor_script_adjust_hero_attribute_base(t_script_hero_target target, i32 adjustment, bool is_permanent)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u16>(target, adjustment),
+		  m_is_permanent(is_permanent)
+	{
+	}
+	t_editor_script_adjust_hero_attribute_base(std::streambuf& stream, i32 version, i32 maximum);
+
+	bool is_permanent() const
+	{
+		return m_is_permanent;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	bool m_is_permanent;
+};
+
+inline bool operator==(t_editor_script_adjust_hero_attribute_base const& left,
+                       t_editor_script_adjust_hero_attribute_base const& right)
+{
+	typedef t_editor_script_adjustment_action_base<t_script_hero_target, u16> t_base;
+
+	return static_cast<t_base const&>(left) == static_cast<t_base const&>(right)
+	    && left.is_permanent() == right.is_permanent();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_damage>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_max_hit_points>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_max_spell_points>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_speed>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_damage>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_max_hit_points>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_max_spell_points>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_speed>
+{
+	typedef t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> t_class;
+};
+
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type, i32 t_attribute>
+class t_editor_script_adjust_hero_attribute : public t_editor_script_action_subtype_base<t_type>,
+                                              public t_editor_script_adjust_hero_attribute_base
+{
+public:
+	static t_editor_hero_attribute get_attribute()
+	{
+		return static_cast<t_editor_hero_attribute>(t_attribute);
+	}
+
+	t_editor_script_adjust_hero_attribute(t_script_hero_target target, i32 adjustment, bool is_permanent)
+		: t_editor_script_adjust_hero_attribute_base(target, adjustment, is_permanent)
+	{
+	}
+	t_editor_script_adjust_hero_attribute(std::streambuf& stream, i32 version)
+		: t_editor_script_adjust_hero_attribute_base(stream, version, 99)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjust_hero_attribute_base::write(stream);
+	}
+};
+
+template <t_script_action_type t_type, i32 t_attribute>
+inline bool operator==(t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& left,
+                       t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& right)
+{
+	typedef t_editor_script_adjust_hero_attribute_base t_base;
+
+	return static_cast<t_base const&>(left) == static_cast<t_base const&>(right);
+}
+
+template <>
+struct t_editor_script_action_class<k_script_increase_skill>
+{
+	typedef t_editor_script_increase_skill t_class;
+};
+
+std::string describe(t_editor_script_increase_skill const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_increase_skill : public t_editor_script_action_subtype_base<k_script_increase_skill>,
+                                       public t_editor_script_adjustment_action_base<t_script_hero_target, u8>
+{
+public:
+	t_editor_script_increase_skill(t_script_hero_target target, t_skill_type skill_type, i32 adjustment)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, u8>(target, adjustment),
+		  m_skill_type(skill_type)
+	{
+	}
+	t_editor_script_increase_skill(std::streambuf& stream, i32 version);
+
+	t_skill_type get_skill_type() const
+	{
+		return m_skill_type;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	t_skill_type m_skill_type;
+};
+
+inline bool operator==(t_editor_script_increase_skill const& left, t_editor_script_increase_skill const& right)
+{
+	typedef t_editor_script_adjustment_action_base<t_script_hero_target, u8> t_base;
+
+	return static_cast<t_base const&>(left) == static_cast<t_base const&>(right)
+	    && left.get_skill_type() == right.get_skill_type();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_build_building>
+{
+	typedef t_editor_script_build_building t_class;
+};
+
+std::string describe(t_editor_script_build_building const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_build_building : public t_editor_script_action_subtype_base<k_script_build_building>
+{
+public:
+	t_editor_script_build_building(t_town_building building)
+		: m_building(building)
+	{
+	}
+	t_editor_script_build_building(std::streambuf& stream, i32 version);
+
+	t_town_building get_building() const
+	{
+		return m_building;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	t_town_building m_building;
+};
+
+inline bool operator==(t_editor_script_build_building const& left, t_editor_script_build_building const& right)
+{
+	return left.get_building() == right.get_building();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_change_owner>
+{
+	typedef t_editor_script_change_owner t_class;
+};
+
+std::string describe(t_editor_script_change_owner const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_change_owner : public t_editor_script_action_subtype_base<k_script_change_owner>
+{
+public:
+	t_editor_script_change_owner(t_player_color owner)
+		: m_owner(owner)
+	{
+	}
+	t_editor_script_change_owner(std::streambuf& stream, i32 version);
+
+	t_player_color get_owner() const
+	{
+		return m_owner;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	t_player_color m_owner;
+};
+
+inline bool operator==(t_editor_script_change_owner const& left, t_editor_script_change_owner const& right)
+{
+	return left.get_owner() == right.get_owner();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_give_spell>
+{
+	typedef t_editor_script_give_spell t_class;
+};
+
+std::string describe(t_editor_script_give_spell const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_give_spell : public t_editor_script_action_subtype_base<k_script_give_spell>
+{
+public:
+	t_editor_script_give_spell(t_script_hero_target target, t_spell spell)
+		: m_target(target), m_spell(spell)
+	{
+	}
+	t_editor_script_give_spell(std::streambuf& stream, i32 version);
+
+	t_script_hero_target get_target() const
+	{
+		return m_target;
+	}
+	t_spell get_spell() const
+	{
+		return m_spell;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	t_script_hero_target m_target;
+	t_spell              m_spell;
+};
+
+inline bool operator==(t_editor_script_give_spell const& left, t_editor_script_give_spell const& right)
+{
+	return left.get_target() == right.get_target()
+	    && left.get_spell() == right.get_spell();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_give_skill>
+{
+	typedef t_editor_script_give_skill t_class;
+};
+
+std::string describe(t_editor_script_give_skill const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_give_skill : public t_editor_script_action_subtype_base<k_script_give_skill>
+{
+public:
+	t_editor_script_give_skill(t_script_hero_target target, t_skill_type skill_type, t_skill_mastery mastery)
+		: m_target(target), m_skill_type(skill_type), m_mastery(mastery)
+	{
+	}
+	t_editor_script_give_skill(std::streambuf& stream, i32 version);
+
+	t_script_hero_target get_target() const
+	{
+		return m_target;
+	}
+	t_skill_type get_skill_type() const
+	{
+		return m_skill_type;
+	}
+	t_skill_mastery get_mastery() const
+	{
+		return m_mastery;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	t_script_hero_target m_target;
+	t_skill_type         m_skill_type;
+	t_skill_mastery      m_mastery;
+};
+
+inline bool operator==(t_editor_script_give_skill const& left, t_editor_script_give_skill const& right)
+{
+	return left.get_target() == right.get_target()
+	    && left.get_skill_type() == right.get_skill_type()
+	    && left.get_mastery() == right.get_mastery();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_delete_adv_objects>
+{
+	typedef t_editor_script_delete_adv_objects t_class;
+};
+
+std::string describe(t_editor_script_delete_adv_objects const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_delete_adv_objects : public t_editor_script_action_subtype_base<k_script_delete_adv_objects>
+{
+public:
+	t_editor_script_delete_adv_objects(std::string const& marker_name)
+		: m_marker_name(marker_name)
+	{
+	}
+	t_editor_script_delete_adv_objects(std::streambuf& stream, i32 version)
+	{
+		if (!read_string16(stream, m_marker_name))
+			throw t_failed_to_read_script_action();
+	}
+
+	std::string const& get_marker_name() const
+	{
+		return m_marker_name;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	std::string m_marker_name;
+};
+
+inline bool operator==(t_editor_script_delete_adv_objects const& left, t_editor_script_delete_adv_objects const& right)
+{
+	return left.get_marker_name() == right.get_marker_name();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_trigger_event>
+{
+	typedef t_editor_script_trigger_event t_class;
+};
+
+std::string describe(t_editor_script_trigger_event const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+class t_editor_script_trigger_event : public t_editor_script_action_subtype_base<k_script_trigger_event>
+{
+public:
+	t_editor_script_trigger_event(std::string const& event_name)
+		: m_event_name(event_name)
+	{
+	}
+	t_editor_script_trigger_event(std::streambuf& stream, i32 version)
+	{
+		if (!read_string16(stream, m_event_name))
+			throw t_failed_to_read_script_action();
+	}
+
+	std::string const& get_event_name() const
+	{
+		return m_event_name;
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
+
+private:
+	std::string m_event_name;
+};
+
+inline bool operator==(t_editor_script_trigger_event const& left, t_editor_script_trigger_event const& right)
+{
+	return left.get_event_name() == right.get_event_name();
+}
+
+class t_editor_script_adjust_population_base
+{
+public:
+	t_editor_script_adjust_population_base(i32 dwelling_number, i32 adjustment)
+		: m_dwelling_number(dwelling_number), m_adjustment(adjustment)
+	{
+	}
+	t_editor_script_adjust_population_base(std::streambuf& stream, i32 version);
+
+	i32 get_dwelling_number() const
+	{
+		return m_dwelling_number;
+	}
+	i32 get_adjustment() const
+	{
+		return m_adjustment;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	i32 m_dwelling_number;
+	i32 m_adjustment;
+};
+
+inline bool operator==(t_editor_script_adjust_population_base const& left,
+                       t_editor_script_adjust_population_base const& right)
+{
+	return left.get_dwelling_number() == right.get_dwelling_number()
+	    && left.get_adjustment() == right.get_adjustment();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_decrease_population>
+{
+	typedef t_editor_script_adjust_population<k_script_decrease_population> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_increase_population>
+{
+	typedef t_editor_script_adjust_population<k_script_increase_population> t_class;
+};
+
+std::string describe(t_editor_script_adjust_population<k_script_decrease_population> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_adjust_population<k_script_increase_population> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_adjust_population : public t_editor_script_action_subtype_base<t_type>,
+                                          public t_editor_script_adjust_population_base
+{
+public:
+	t_editor_script_adjust_population(i32 dwelling_number, i32 adjustment)
+		: t_editor_script_adjust_population_base(dwelling_number, adjustment)
+	{
+	}
+	t_editor_script_adjust_population(std::streambuf& stream, i32 version)
+		: t_editor_script_adjust_population_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_adjust_population_base::write(stream);
+	}
+};
+
+class t_editor_script_creature_action_base
+{
+public:
+	t_editor_script_creature_action_base(t_script_army_target target, t_creature_type creature_type, i32 quantity)
+		: m_target(target), m_creature_type(creature_type), m_quantity(quantity)
+	{
+	}
+	t_editor_script_creature_action_base(std::streambuf& stream, i32 version);
+
+	t_script_army_target get_target() const
+	{
+		return m_target;
+	}
+	t_creature_type get_creature_type() const
+	{
+		return m_creature_type;
+	}
+	i32 get_quantity() const
+	{
+		return m_quantity;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	t_script_army_target m_target;
+	t_creature_type      m_creature_type;
+	i32                  m_quantity;
+};
+
+inline bool operator==(t_editor_script_creature_action_base const& left,
+                       t_editor_script_creature_action_base const& right)
+{
+	return left.get_target() == right.get_target()
+	    && left.get_creature_type() == right.get_creature_type()
+	    && left.get_quantity() == right.get_quantity();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_give_creatures>
+{
+	typedef t_editor_script_creature_action<k_script_give_creatures> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_take_creatures>
+{
+	typedef t_editor_script_creature_action<k_script_take_creatures> t_class;
+};
+
+std::string describe(t_editor_script_creature_action<k_script_give_creatures> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_creature_action<k_script_take_creatures> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_creature_action : public t_editor_script_action_subtype_base<t_type>,
+                                        public t_editor_script_creature_action_base
+{
+public:
+	t_editor_script_creature_action(t_script_army_target target, t_creature_type creature_type, i32 quantity)
+		: t_editor_script_creature_action_base(target, creature_type, quantity)
+	{
+	}
+	t_editor_script_creature_action(std::streambuf& stream, i32 version)
+		: t_editor_script_creature_action_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_creature_action_base::write(stream);
+	}
+};
+
+t_material_range get_script_material_range(t_material material);
+
+class t_editor_script_material_action_base
+{
+public:
+	typedef t_static_vector<i32, k_material_count> t_materials;
+
+	t_editor_script_material_action_base(t_script_player_target target, t_materials const& materials)
+		: m_target(target), m_materials(materials)
+	{
+	}
+	t_editor_script_material_action_base(std::streambuf& stream, i32 version);
+
+	t_script_player_target get_target() const
+	{
+		return m_target;
+	}
+	t_materials const& get_materials() const
+	{
+		return m_materials;
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	t_script_player_target m_target;
+	t_materials            m_materials;
+};
+
+inline bool operator==(t_editor_script_material_action_base const& left,
+                       t_editor_script_material_action_base const& right)
+{
+	return left.get_target() == right.get_target()
+	    && left.get_materials() == right.get_materials();
+}
+
+template <>
+struct t_editor_script_action_class<k_script_give_materials>
+{
+	typedef t_editor_script_material_action<k_script_give_materials> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_take_materials>
+{
+	typedef t_editor_script_material_action<k_script_take_materials> t_class;
+};
+
+std::string describe(t_editor_script_material_action<k_script_give_materials> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_material_action<k_script_take_materials> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_material_action : public t_editor_script_action_subtype_base<t_type>,
+                                        public t_editor_script_material_action_base
+{
+public:
+	t_editor_script_material_action(t_script_player_target target, t_materials const& materials)
+		: t_editor_script_material_action_base(target, materials)
+	{
+	}
+	t_editor_script_material_action(std::streambuf& stream, i32 version)
+		: t_editor_script_material_action_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_material_action_base::write(stream);
+	}
+};
+
+class t_editor_script_artifact_action_base
+{
+public:
+	typedef std::vector<t_shared_ptr<t_editor_artifact> > t_artifact_vector;
+
+	t_editor_script_artifact_action_base(t_script_stack_target target, t_artifact_vector const& artifacts);
+	t_editor_script_artifact_action_base(std::streambuf& stream, i32 version);
+	t_editor_script_artifact_action_base(t_editor_script_artifact_action_base const& other);
+	~t_editor_script_artifact_action_base();
+
+	t_script_stack_target get_target() const
+	{
+		return m_target;
+	}
+	t_artifact_vector const& get_artifacts() const
+	{
+		return m_artifacts;
+	}
+	i32 get_artifact_count() const
+	{
+		return m_artifacts.size();
+	}
+	t_editor_artifact const& get_artifact(i32 index) const
+	{
+		return *m_artifacts[index];
+	}
+
+protected:
+	bool write(std::streambuf& stream) const;
+
+private:
+	t_script_stack_target m_target;
+	t_artifact_vector     m_artifacts;
+};
+
+bool operator==(t_editor_script_artifact_action_base const& left, t_editor_script_artifact_action_base const& right);
+
+template <>
+struct t_editor_script_action_class<k_script_give_artifacts>
+{
+	typedef t_editor_script_artifact_action<k_script_give_artifacts> t_class;
+};
+
+template <>
+struct t_editor_script_action_class<k_script_take_artifacts>
+{
+	typedef t_editor_script_artifact_action<k_script_take_artifacts> t_class;
+};
+
+std::string describe(t_editor_script_artifact_action<k_script_give_artifacts> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+std::string describe(t_editor_script_artifact_action<k_script_take_artifacts> const& action,
+                            t_edit_script_context_info const& context, i32 indent);
+
+template <t_script_action_type t_type>
+class t_editor_script_artifact_action : public t_editor_script_action_subtype_base<t_type>,
+                                        public t_editor_script_artifact_action_base
+{
+public:
+	t_editor_script_artifact_action(t_script_stack_target target, t_artifact_vector const& artifacts)
+		: t_editor_script_artifact_action_base(target, artifacts)
+	{
+	}
+	t_editor_script_artifact_action(std::streambuf& stream, i32 version)
+		: t_editor_script_artifact_action_base(stream, version)
+	{
+	}
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const
+	{
+		return t_editor_script_artifact_action_base::write(stream);
+	}
+};
+
+#endif

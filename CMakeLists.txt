@@ -35,6 +35,14 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 add_compile_definitions("HOMM4_FIX_BUGS=$<BOOL:${HOMM4_FIX_BUGS}>")
 
+# The game alone needs no Dear ImGui. The Nix environments and Mac build supply it.
+set(HOMM4_IMGUI "$ENV{HOMM4_IMGUI}" CACHE PATH "Source folder of Dear ImGui")
+set(editor_default OFF)
+if(HOMM4_IMGUI)
+  set(editor_default ON)
+endif()
+option(HOMM4_BUILD_EDITOR "Build the campaign editor alongside the game" ${editor_default})
+
 include(CTest)
 include(cmake/heroes4.cmake)
 # What the build does differently for this system: its libraries, its own sources of the platform library, options

@@ -99,8 +99,8 @@ if [ "$(cat "$libraries/versions" 2> /dev/null)" != "$stamp" ]; then
   echo "$stamp" > "$libraries/versions"
 fi
 
-cmake --preset mac -DHOMM4_LIBRARIES="$libraries" -DHOMM4_IMGUI="$libraries/imgui" \
+cmake --preset mac -DHOMM4_BUILD_EDITOR=ON -DHOMM4_LIBRARIES="$libraries" -DHOMM4_IMGUI="$libraries/imgui" \
   -DCMAKE_OSX_ARCHITECTURES="$(IFS=';'; echo "${architectures[*]}")"
 cmake --build --preset mac "$@"
 ctest --preset mac
-echo "Built $PWD/build/mac/Heroes IV.app"
+echo "Built $PWD/build/mac/Heroes IV.app and Heroes IV Campaign Editor.app"

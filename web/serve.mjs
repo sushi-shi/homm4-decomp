@@ -3,7 +3,7 @@
 //
 //     node web/serve.mjs [--port 8080] [--host 127.0.0.1] FOLDER
 //
-// FOLDER holds heroes4.html, .js and .wasm and, if
+// FOLDER holds the game or editor .html, .js and .wasm files and, if
 // tools/package_web_data.py put it there, the game's data/. The page
 // reads the data in pieces with range requests, which this server answers
 // (Python's http.server does not). Links in FOLDER are followed, so a
@@ -107,5 +107,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   }
   const server = await serve(root, { port, host });
   const address = server.address();
-  console.log(`http://${address.address}:${address.port}/heroes4.html`);
+  for (const page of ['heroes4.html', 'campaign_editor.html']) {
+    const file = await fs.stat(path.join(root, page)).catch(() => null);
+    if (file?.isFile()) console.log(`http://${address.address}:${address.port}/${page}`);
+  }
 }

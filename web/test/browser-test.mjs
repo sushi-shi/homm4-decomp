@@ -447,6 +447,177 @@ async function inputTest(session, base, work) {
   return opened > 5000 && back > 5000 && audio === 'running';
 }
 
+// The same tab as a player. Let the editor start, import a map from the
+// computer, then issue normal keyboard commands and look at the result.
+async function editorTest(session, base, work, data) {
+  const shot = async (name) => {
+    const { data } = await session.send('Page.captureScreenshot', { format: 'png' });
+    await fs.writeFile(path.join(work, name + '.png'), Buffer.from(data, 'base64'));
+    return data;
+  };
+  const key = async (key, code, number, modifiers = 0) => {
+    const send = async (type, key, code, number, modifiers) => {
+      await session.send('Input.dispatchKeyEvent', {
+        type, key, code, windowsVirtualKeyCode: number, nativeVirtualKeyCode: number, modifiers,
+      });
+      await sleep(160);
+    };
+    if (modifiers & 1) await send('rawKeyDown', 'Alt', 'AltLeft', 18, 1);
+    if (modifiers & 2) await send('rawKeyDown', 'Control', 'ControlLeft', 17, 2);
+    await send('rawKeyDown', key, code, number, modifiers);
+    await send('keyUp', key, code, number, modifiers);
+    if (modifiers & 1) await send('keyUp', 'Alt', 'AltLeft', 18, 0);
+    if (modifiers & 2) await send('keyUp', 'Control', 'ControlLeft', 17, 0);
+  };
+  const wait = async (expression, label) => {
+    const until = Date.now() + 90000;
+    while (!(await session.evaluate(expression))) {
+      if (Date.now() > until) throw new Error('editor did not ' + label);
+      await sleep(200);
+    }
+  };
+  await session.send('Page.navigate', { url: base + '/campaign_editor.html' });
+  await waitFor(session, ['ready'], 120000);
+  await wait('!document.getElementById("start").hidden', 'offer Start');
+  log('editor: offered Start');
+  await session.evaluate('document.getElementById("start").click()');
+  await waitFor(session, ['running'], 30000);
+  await wait('Module._homm4_page_editor_ready()', 'open its window');
+  log('editor: opened window');
+  await sleep(2500);
+  log('editor: ' + await session.evaluate('document.title'));
+  const empty = await shot('empty');
+  const folder = path.join(data, (await fs.readdir(data)).find((name) => name.toLowerCase() === 'maps'));
+  const filename = (await fs.readdir(folder)).find((name) => name.toLowerCase().endsWith('.h4c'));
+  if (!filename) throw new Error('No installed scenario for the editor test');
+  const inbox = '/tmp';
+  await copyIn(session, inbox, { 'Test.h4c': await fs.readFile(path.join(folder, filename)) });
+  log('editor: importing ' + filename);
+  await session.evaluate('Module.ccall("homm4_page_file_chosen", null, ["string"], [' + JSON.stringify(inbox + '/Test.h4c') + '])');
+  await wait('document.title.includes(" - Heroes IV Campaign Editor")', 'load a map');
+  await sleep(1500);
+  log('editor: ' + await session.evaluate('document.title'));
+  const click = async (x, y) => {
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
+      await session.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mousePressed' ? 1 : 0, clickCount: type === 'mouseMoved' ? 0 : 1 });
+      await sleep(220);
+    }
+  };
+  const canvas = await session.evaluate('document.getElementById("canvas").getBoundingClientRect().toJSON()');
+  const map = await shot('map');
+  // Sample the map only. A title, a blinking caret or a working overview
+  // used to conceal a black view until the first grid command.
+  const sample = async (image) => session.evaluate(`(async () => {
+    const bytes = Uint8Array.from(atob('${image}'), c => c.charCodeAt(0));
+    const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(160, 110).getContext('2d');
+    context.drawImage(bmp, 0, 0, 160, 110);
+    bmp.close();
+    const data = context.getImageData(2, 12, 118, 88).data;
+    const pixels = [];
+    for (let i = 0; i < data.length; i += 4)
+      pixels.push((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+    return pixels;
+  })()`);
+  const drawn = await sample(map);
+  if (new Set(drawn).size < 100) throw new Error('editor did not draw the initial map');
+  const changes = (left, right) => left.filter((color, i) => color !== right[i]).length;
+  await key('Enter', 'Enter', 13, 1);
+  const properties = await shot('properties');
+  // Click on the Win / Loss tab. The browser reserves Ctrl+Tab.
+  await click(canvas.x + canvas.width / 2 - 150, canvas.y + canvas.height / 2 - 230);
+  const objectives = await shot('objectives');
+  const general = await sample(properties);
+  if (changes(drawn, general) < 500 || changes(general, await sample(objectives)) < 100)
+    throw new Error('editor did not switch map properties pages');
+  await click(canvas.x + canvas.width / 2 + 60, canvas.y + canvas.height / 2 - 230);
+  const restrictions = await shot('restrictions');
+  if (changes(await sample(objectives), await sample(restrictions)) < 100)
+    throw new Error('editor did not open the allowed heroes page');
+  await key('Escape', 'Escape', 27);
+  await key('g', 'KeyG', 71, 2);
+  await sleep(1200);
+  const grid = await shot('grid');
+  if (map === empty || changes(drawn, await sample(grid)) < 500) throw new Error('editor map did not change');
+  const dirty = 'document.title.includes(" * - ")';
+  // A site's installed maps vary. Try a few tiles to find one that takes
+  // dry grass. Painting the same ground twice makes no undo entry.
+  for (const [x, y] of [[320, 300], [400, 180], [150, 500], [260, 440], [96, 120]]) {
+    await click(canvas.x + x, canvas.y + y);
+    if (await session.evaluate(dirty)) break;
+  }
+  await shot('paint');
+  if (!(await session.evaluate(dirty))) throw new Error('editor did not mark the painted map as changed');
+  await key('z', 'KeyZ', 90, 2);
+  await wait('!' + dirty, 'undo the stroke');
+  await key('y', 'KeyY', 89, 2);
+  await wait(dirty, 'redo the stroke');
+  await key('s', 'KeyS', 83, 2);
+  await wait('!' + dirty, 'save the imported file');
+  const saved = await session.evaluate(`(() => {
+    const fs = Module.FS;
+    const directory = fs.readdir('/user').find(name => name.toLowerCase() === 'maps');
+    const folder = '/user/' + directory;
+    const name = fs.readdir(folder).find(name => name.toLowerCase() === 'test.h4c');
+    const bytes = fs.readFile(folder + '/' + name);
+    return [String.fromCharCode(...bytes.slice(0, 10)), bytes[10], bytes.length, bytes[14], bytes[24]];
+  })()`);
+  if (saved[0] !== 'H4CAMPAIGN' || saved[1] !== 22 || saved[2] <= 20)
+    throw new Error('editor saved an invalid campaign');
+  if (saved[3] === 0 && saved[4] !== 11) throw new Error('editor changed the scenario gzip header');
+  log('editor: painted a stroke, undid it, redid it and saved ' + saved[2] + ' bytes');
+  // The leftmost toolbar button creates a new document.
+  await click(canvas.x + 18, canvas.y + 42);
+  await sleep(1000);
+  const dialog = await shot('new');
+  if (dialog === grid) throw new Error('editor did not open the New dialog');
+  const title = await session.evaluate('document.title');
+  await key('Enter', 'Enter', 13);
+  await sleep(1800);
+  await shot('new-map');
+  if (title === await session.evaluate('document.title')) throw new Error('editor did not create a new scenario');
+  // The new map is flat and empty. Pick the first town on the right,
+  // put it in the middle, open Properties and undo the placement.
+  await click(canvas.x + canvas.width - 206, canvas.y + 710);
+  await click(canvas.x + 450, canvas.y + 380);
+  await wait(dirty, 'place a town');
+  const town = await sample(await shot('town'));
+  await key('Enter', 'Enter', 13);
+  const page = await sample(await shot('town-properties'));
+  if (changes(town, page) < 500) throw new Error('editor did not open the town properties');
+  // Enable the custom garrison, select its first slot and pick Hero
+  // from the two commands under New. Escape goes back one sheet at a time.
+  const townClick = (dx, dy) => click(canvas.x + canvas.width / 2 + dx, canvas.y + canvas.height / 2 + dy);
+  await townClick(-192, -63);
+  await townClick(-145, -38);
+  await townClick(-112, 88);
+  await shot('new-stack');
+  await townClick(-85, 125);
+  await sleep(500);
+  const hero = await sample(await shot('hero'));
+  if (changes(page, hero) < 500) throw new Error('editor did not open the hero properties');
+  await key('Escape', 'Escape', 27);
+  const back = await sample(await shot('back-to-town'));
+  if (changes(hero, back) < 500 || changes(page, back) > changes(page, hero) / 2)
+    throw new Error('cancelling the hero did not return to the town');
+  await townClick(-142, -213);
+  await townClick(-212, -174);
+  const buildings = await sample(await shot('buildings'));
+  await townClick(-84, -213);
+  await townClick(-190, -149);
+  const school = await sample(await shot('school'));
+  await townClick(55, -213);
+  const guild = await sample(await shot('guild'));
+  if (changes(back, buildings) < 100 || changes(buildings, school) < 100 || changes(school, guild) < 100)
+    throw new Error('town buildings, school or mage guild page did not open');
+  await key('Escape', 'Escape', 27);
+  await key('z', 'KeyZ', 90, 2);
+  await wait('!' + dirty, 'undo town placement');
+  log('editor: opened map properties, edited a town with its buildings, school, spells and garrison hero, cancelled and undid the placement');
+  log('editor: opened a campaign, drew its grid and created a map');
+}
+
 async function main() {
   const option = options();
   if (!option.data || !existsSync(option.data)) {
@@ -462,7 +633,8 @@ async function main() {
   const site = path.join(work, 'site');
   mkdirSync(path.join(site, 'replays'), { recursive: true });
   let download = 0;
-  for (const name of ['heroes4.html', 'heroes4.js', 'heroes4.wasm']) {
+  const program = option.editor !== undefined ? 'campaign_editor' : 'heroes4';
+  for (const name of ['html', 'js', 'wasm'].map((suffix) => program + '.' + suffix)) {
     symlinkSync(path.resolve(option.page, name), path.join(site, name));
     download += (await fs.stat(path.join(site, name))).size;
   }
@@ -487,6 +659,7 @@ async function main() {
   const { browser, session } = await launch(option.chromium, path.join(work, 'profile'));
   const failures = [];
   try {
+    if (option.editor !== undefined) await editorTest(session, base, work, option.data);
     if (option.user) {
       await session.send('Page.navigate', { url: `${base}/heroes4.html` });
       await waitFor(session, ['ready'], 120 * 1000);

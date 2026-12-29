@@ -1354,6 +1354,15 @@ exception stands behind `OnInitDialog` and not behind the two constructors that 
 function that stands there. A string stands between the type information of two classes (0x7ea2b4), so a method of the first names it
 and not the class template behind them.
 
+**The place of a member tells when its class was complete, not only where the body stands.** The second row goes by the completion of the
+classes, and a class can have its turn while another one waits. In `create_script_expression` `DoDataExchange` of two dialogs stands
+behind the members of the expression that their own `get_expression` makes (0x4c2220, 0x4c26e0). So the expression's class was complete
+in front of the dialog's, and something that needs only its definition stands above. The copy constructor of an exception tells the same,
+because a virtual function's body is read when its class is complete: 0x4c5490 and 0x4c5770 stand in front of the panes. And where a
+whole class template stands a round too early, as the numeric pane does there (0x4c1ac0), an ordinary function has asked for it, which LINK
+dropped. Factories that stand together by type, and not all of one kind behind each other, are one template with a table of its
+arguments: an explicit specialization for each is complete where it is written.
+
 **The first function of a unit** is compiled after none, which decides some shared exits
 ([the function before](../vc6/control-flow.md#the-function-before-decides)). `quote` (0x598be0) opens the interval of its unit and is
 right only behind a function without a frame by EBP: `what()` of the exception, which LINK merged with others.

@@ -42,6 +42,15 @@ enum t_offense_type;
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
 
+// Evidence: the debug map has the assert `m_gender != k_gender_unknown` in army.cpp, which calls
+// is_male(). The other names are ours.
+enum t_gender
+{
+	k_gender_unknown = -1, // until the map is ready
+	k_gender_female,
+	k_gender_male
+};
+
 class t_hero : public t_stack_with_backpack
 {
 public:

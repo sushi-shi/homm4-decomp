@@ -288,7 +288,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 namespace
 {
 	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
-	std::string const k_extension = ".h4d";
+	std::string const k_extension = ".h4d"; // Dead in retail (never read)
 }
 
 VA(0x00412720, 0x17e)

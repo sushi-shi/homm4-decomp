@@ -556,6 +556,17 @@ t_shared_ptr<CWnd> t_main_frame::get_tool_options(t_map_window_mode mode) const
 namespace
 {
 
+// Evidence: With a short-lived TEXTMETRIC, VC6 loads tmAveCharWidth into EDI
+// at 0x005cd896, just after GetTextExtent. The helper is chosen, not proven. A local
+// block in set_pane_sizes gives the same code.
+inline int get_average_char_width(CDC& dc)
+{
+	TEXTMETRIC metrics;
+
+	dc.GetTextMetrics(&metrics);
+	return metrics.tmAveCharWidth;
+}
+
 inline int get_text_width(CDC& dc, std::string const& text)
 {
 	return dc.GetTextExtent(text.c_str(), text.length()).cx;
@@ -568,20 +579,16 @@ void t_main_frame::set_pane_sizes()
 {
 	CClientDC             dc(m_status_bar.get());
 	t_dc_selection<CFont> font(dc, m_status_bar->GetFont());
-	TEXTMETRIC            metrics;
+	int                   char_width = get_average_char_width(dc);
 
-	dc.GetTextMetrics(&metrics);
-
-	int row_width = get_text_width(dc, k_row_coordinate_label_str);
-	int width = metrics.tmAveCharWidth;
-
-	m_status_bar->SetPaneInfo(1, 0, 0, row_width + width * 5);
+	m_status_bar->SetPaneInfo(1, 0, 0,
+	                          get_text_width(dc, k_row_coordinate_label_str) + char_width * 5);
 	m_status_bar->SetPaneText(1, k_row_coordinate_label_str.c_str());
 	m_status_bar->SetPaneInfo(2, 0, 0,
-	                          get_text_width(dc, k_column_coordinate_label_str) + width * 5);
+	                          get_text_width(dc, k_column_coordinate_label_str) + char_width * 5);
 	m_status_bar->SetPaneText(2, k_column_coordinate_label_str.c_str());
 	m_status_bar->SetPaneInfo(3, 0, 0,
-	                          get_text_width(dc, k_level_coordinate_label_str) + width * 3);
+	                          get_text_width(dc, k_level_coordinate_label_str) + char_width * 3);
 	m_status_bar->SetPaneText(3, k_level_coordinate_label_str.c_str());
 }
 

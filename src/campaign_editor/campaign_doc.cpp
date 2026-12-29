@@ -480,6 +480,9 @@ namespace
 	}
 
 	// Before version 21 the compressed stream continues straight into one map.
+	//
+	// Evidence: !! and the loop initializer are choices. With != 0 or the count
+	// before the loop VC6 expands one more base constructor in the second catch.
 	VA(0x00462c20, 0x22c)
 	std::auto_ptr<t_editor_campaign> load_campaign(std::streambuf& stream, std::string const& name)
 	{
@@ -501,26 +504,26 @@ namespace
 			{
 				throw new t_campaign_file_invalid();
 			}
-			bool multiple = get<unsigned char>(stream) != 0;
+			bool multiple = !!get<unsigned char>(stream);
 
 			if (multiple)
 				campaign.reset(read_campaign<t_editor_multi_scenario_campaign>(stream).release());
 			else
 				campaign.reset(read_campaign<t_editor_single_scenario_campaign>(stream).release());
-			if (version < 22)
-			{
-				t_editor_campaign& result = *campaign;
-				int count = result.get_map_count();
 
-				for (int i = 0; i < count; ++i)
-					update_transitions(result.get_map(result.get_map_id(i)));
-			}
-			return std::auto_ptr<t_editor_campaign>(campaign.release());
+			t_editor_campaign const& source = *campaign;
+			int                      count;
+			int                      i;
+
+			if (version < 22)
+				for (count = source.get_map_count(), i = 0; i < count; ++i)
+					update_transitions(campaign->get_map(source.get_map_id(i)));
 		}
 		catch (t_streambuf_read_failure const&)
 		{
 			throw new t_campaign_file_invalid();
 		}
+		return std::auto_ptr<t_editor_campaign>(campaign.release());
 	}
 
 	VA(0x00462e90, 0x21b)

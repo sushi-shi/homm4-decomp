@@ -18,8 +18,7 @@ rva	unit	name
 0x12730	actor_sequence	??1?$t_shared_array@E@@QAE@XZ
 0x14a80	actor_sequence_cache	?get_load_cost@?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@UAEHXZ
 0x14aa0	actor_sequence_cache	?release_memory@?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@MAEXXZ
-0x16100	adv_actor_model	??Yt_screen_point@@QAEAAU0@ABU0@@Z
-0x19540	adv_actor_model_cache	??1?$t_abstract_cache@Vt_adv_actor_model@@@@UAE@XZ
+0x16400	adv_actor_model	??H@YI?AUt_screen_point@@ABU0@0@Z
 0x19a60	adv_actor_model_cache	?add_reference@?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@MAEXXZ
 0x19a80	adv_actor_model_cache	?remove_reference@?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@MAEXXZ
 0x19bf0	adv_actor_model_cache	??1?$t_actor_model_definition@Ut_adv_actor_model_definition_traits@@@@UAE@XZ
@@ -30,7 +29,6 @@ rva	unit	name
 0x1bcf0	adv_object_listing_window_base	??1t_variable_enumerator@t_internal_edit_context@?%c:\work\campaign_editor\adv_object_listing_window_base.cpp@@UAE@XZ
 0x1bea0	adv_object_listing_window_base	?get_campaign_hero_names@t_internal_edit_context@?%c:\work\campaign_editor\adv_object_listing_window_base.cpp@@UBEABV?$t_counted_set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_string_insensitive_less@@V?$allocator@I@2@@@XZ
 0x21560	adv_object_listing_window_base	?OnUpdateEditCut@t_adv_object_listing_window_base@@IAEXPAVCCmdUI@@@Z
-0x22240	adv_object_listing_window_base	??1?$t_owned_ptr@Vt_drop_target@?%c:\work\campaign_editor\adv_object_listing_window_base.cpp@@@@QAE@XZ
 0x24230	adv_object_model	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
 0x24260	adv_object_model	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
 0x25d50	adv_object_model_cache	?do_get@?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@MAEPAVt_adv_object_model@@PAVt_progress_handler@@@Z
@@ -88,6 +86,7 @@ rva	unit	name
 0x90b00	campaign_view	?on_update_remove_scenario@t_multi_scenario_campaign_window@?%c:\work\campaign_editor\campaign_view.cpp@@IAEXPAVCCmdUI@@@Z
 0x924d0	campaign_view	?make_pair@std@@YA?AU?$pair@HV?$t_shared_ptr@Vt_map_window@@@@@1@ABHABV?$t_shared_ptr@Vt_map_window@@@@@Z
 0x94bb0	clip_list	?insert@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@ABUt_screen_rect@@@Z
+0x97a30	create_default_army	??1t_creature_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@UAE@XZ
 0x98d60	create_default_army	?_Buynode@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z
 0x98e30	create_default_army	??0?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@QAE@ABV0@@Z
 0x9a740	create_script_action	??1t_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ
@@ -196,6 +195,7 @@ rva	unit	name
 0xcb790	create_script_expression	?accept@?$t_editor_script_boolean_expression_subtype_base@$0L@@@UBEXAAVt_editor_script_boolean_expression_visitor@@@Z
 0xcb7a0	create_script_expression	?accept@?$t_editor_script_boolean_expression_subtype_base@$0L@@@UAEXAAVt_editor_script_boolean_expression_visitor@@@Z
 0xcbb60	create_script_expression	??1?$t_editor_script_boolean_expression_subtype_base@$0L@@@UAE@XZ
+0xcbc80	create_script_expression	?is_binary_logical@?$t_editor_script_binary_logical_expression@$0A@@@UBE_NXZ
 0xcbc90	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$0M@@@UBEXAAVt_editor_script_numeric_expression_visitor@@@Z
 0xcbca0	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$0M@@@UAEXAAVt_editor_script_numeric_expression_visitor@@@Z
 0xcc070	create_script_expression	??1?$t_editor_script_numeric_expression_subtype_base@$0L@@@UAE@XZ
@@ -356,6 +356,7 @@ rva	unit	name
 0x1a1fb0	editor_script_action_subtypes	?get_type@?$t_editor_script_action_subtype_base@$05@@UBE?AW4t_script_action_type@@XZ
 0x1a7630	editor_script_crawler	?visit@t_editor_script_crawler@@UAEXABV?$t_editor_script_binary_logical_expression@$0A@@@@Z
 0x1a7be0	editor_script_event	??0?$auto_ptr@Vt_editor_script_action@@@std@@QAE@PAVt_editor_script_action@@@Z
+0x1a7e50	editor_script_event	??R?$t_cloner@Vt_editor_script_action@@@@QBE?AV?$auto_ptr@Vt_editor_script_action@@@std@@PBVt_editor_script_action@@@Z
 0x1a9620	editor_script_expression_subtypes	?get_description@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_editor_script_numeric_variable@@@Z
 0x1ad810	editor_script_expression_subtypes	?has_text@t_editor_script_player_owns_town@@UBE_NXZ
 0x1b3c40	editor_shrine	?get_spell_level@t_editor_shrine_base@@QBEHXZ
@@ -427,7 +428,6 @@ rva	unit	name
 0x240ac0	terrain_tool_options_dialog	?DoDataExchange@t_road_tool_options_dialog@@MAEXPAVCDataExchange@@@Z
 0x240b40	terrain_tool_options_dialog	?OnDestroy@t_road_tool_options_dialog@@IAEXXZ
 0x240b50	terrain_tool_options_dialog	?on_brush_size_changed@t_rock_terrain_tool_options_dialog_client@@UAEXAAVt_rock_terrain_tool_options_dialog@@H@Z
-0x240bd0	terrain_tool_options_dialog	?update_data@t_impl@t_rock_terrain_tool_options_dialog@@MAEX_N@Z
 0x245c50	text_tag	??1?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ
 0x24c120	transitions	??_G?$t_abstract_cache@Vt_transition_set_array@@@@UAEPAXI@Z
 0x24c140	transitions	??1?$t_abstract_cache@Vt_transition_set_array@@@@UAE@XZ
@@ -438,7 +438,6 @@ rva	unit	name
 0x25a4d6	nafxcw/occcont	?ContextSensitiveHelp@XOleIPFrame@COleControlContainer@@UAGJH@Z
 0x25c09d	nafxcw/occsite	?RequestNewObjectLayout@XOleClientSite@COleControlSite@@UAGJXZ
 0x25c617	nafxcw/occsite	?GetTypeInfo@XEventSink@COleControlSite@@UAGJIKPAPAUITypeInfo@@@Z
-0x25c61f	nafxcw/occsite	?GetIDsOfNames@XEventSink@COleControlSite@@UAGJABU_GUID@@PAPAGIKPAJ@Z
 0x25f167	nafxcw/occsite	?AddRef@XRowsetNotify@COleControlSite@@UAGKXZ
 0x260c1d	libcmt/ehvecdtr	?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 0x260cd7	libcmt/rtti	??1__non_rtti_object@@UAE@XZ
@@ -451,6 +450,7 @@ rva	unit	name
 0x278f84	libcpmt/wlocale	?do_frac_digits@?$_Mpunct@G@std@@MBEHXZ
 0x278fa0	libcpmt/wlocale	?do_date_order@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBEHXZ
 0x27941f	libcpmt/wlocale	??1?$moneypunct@G$00@std@@UAE@XZ
+0x27d969	libcpmt/xlocale	?do_grouping@?$_Mpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 0x27de01	libcpmt/xlocale	??1?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ
 0x27dee9	libcpmt/xlocale	??1?$moneypunct@D$00@std@@UAE@XZ
 0x27eee0	libcpmt/xlocale	?_Init@?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@IAEXABV_Locinfo@2@@Z

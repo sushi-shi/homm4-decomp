@@ -32,12 +32,12 @@ class t_edit_script_context_info;
 template <class t_object>
 struct t_complex_scriptable_traits;
 
-template <class t_object, int t_count>
+template <class t_object, size_t t_count>
 class t_complex_scriptable_built_in_event_list_dialog : public t_built_in_event_list_dialog<t_count>
 {
 public:
 	t_complex_scriptable_built_in_event_list_dialog(CWnd* parent, t_edit_script_context_info const& context,
-	                                                t_editor_ownable_built_in_event* events);
+	                                                t_static_vector<t_editor_ownable_built_in_event, t_count>& events);
 
 protected:
 	virtual t_script_context get_script_context(int index) const;
@@ -47,9 +47,9 @@ private:
 	t_dialog_template m_template;
 }; // SIZE(t_complex_scriptable_built_in_event_list_dialog, 0xe0)
 
-template <class t_object, int t_count>
+template <class t_object, size_t t_count>
 t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::t_complex_scriptable_built_in_event_list_dialog(
-	CWnd* parent, t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
+	CWnd* parent, t_edit_script_context_info const& context, t_static_vector<t_editor_ownable_built_in_event, t_count>& events)
 	: t_built_in_event_list_dialog<t_count>(context, events)
 {
 	typedef t_complex_scriptable_traits<t_object> t_traits;
@@ -59,13 +59,13 @@ t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::t_complex_sc
 		throw t_constructor_failure<t_complex_scriptable_built_in_event_list_dialog>();
 }
 
-template <class t_object, int t_count>
+template <class t_object, size_t t_count>
 t_script_context t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::get_script_context(int index) const
 {
 	return t_object::get_script_context(index);
 }
 
-template <class t_object, int t_count>
+template <class t_object, size_t t_count>
 std::string t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::get_event_name(int index) const
 {
 	return t_complex_scriptable_traits<t_object>::get_built_in_event_name(index);
@@ -108,10 +108,11 @@ private:
 	{
 		k_built_in_event_count = t_traits::k_built_in_event_count
 	};
-	typedef t_static_vector<t_editor_ownable_built_in_event, k_built_in_event_count> t_built_in_event_vector;
-	typedef std::vector<t_editor_ownable_timed_event>                                t_timed_event_vector;
-	typedef std::vector<t_editor_ownable_triggerable_event>                          t_triggerable_event_vector;
-	typedef std::vector<t_editor_ownable_continuous_event>                           t_continuous_event_vector;
+	typedef t_complex_scriptable_built_in_event_list_dialog<t_object, k_built_in_event_count> t_built_in_event_list;
+	typedef typename t_built_in_event_list::t_event_vector                                    t_built_in_event_vector;
+	typedef std::vector<t_editor_ownable_timed_event>                                         t_timed_event_vector;
+	typedef std::vector<t_editor_ownable_triggerable_event>                                   t_triggerable_event_vector;
+	typedef std::vector<t_editor_ownable_continuous_event>                                    t_continuous_event_vector;
 
 	void create_event_lists();
 	bool have_built_in_events_changed() const;
@@ -224,7 +225,6 @@ void t_complex_scriptable_properties_events_page<t_object>::select_category(t_ev
 template <class t_object>
 void t_complex_scriptable_properties_events_page<t_object>::create_event_lists()
 {
-	typedef t_complex_scriptable_built_in_event_list_dialog<t_object, k_built_in_event_count> t_built_in_event_list;
 	typedef t_timed_event_list_dialog<t_editor_ownable_timed_event>                           t_timed_event_list;
 	typedef t_named_event_list_dialog<t_editor_ownable_triggerable_event>                     t_triggerable_event_list;
 	typedef t_named_event_list_dialog<t_editor_ownable_continuous_event>                      t_continuous_event_list;
@@ -234,7 +234,7 @@ void t_complex_scriptable_properties_events_page<t_object>::create_event_lists()
 
 	placeholder->GetWindowRect(&rect);
 	ScreenToClient(&rect);
-	m_event_lists[k_event_category_built_in].reset(new t_built_in_event_list(this, m_context, m_built_in_events.begin()));
+	m_event_lists[k_event_category_built_in].reset(new t_built_in_event_list(this, m_context, m_built_in_events));
 	m_event_lists[k_event_category_built_in]->SetWindowPos(placeholder, rect.left, rect.top, rect.Width(), rect.Height(),
 	                                                       SWP_HIDEWINDOW);
 	m_event_lists[k_event_category_timed].reset(

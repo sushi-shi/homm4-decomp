@@ -78,11 +78,11 @@ VA(0x0050bc10, 0x1f6)
 void t_ai_combat_data_cache::new_action()
 {
 	m_approximate_battle_length = -1;
-	m_unknown_10c.clear();
+	m_best_damages.clear();
 	m_unknown_11c.clear();
 	m_unknown_12c.clear();
 	m_unknown_1a8.clear();
-	m_unknown_1f0.clear();
+	m_turns_to_combat.clear();
 	m_creature_interferes_with.clear();
 	m_influence_map_is_valid = false;
 	m_interferes_with_creature.clear();

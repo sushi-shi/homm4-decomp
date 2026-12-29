@@ -215,8 +215,8 @@ include/game/adventure_frame_listener.h	1	0	-	c4b421bd32ad5a6ab935d70416e7135598
 src/game/adventure_frame_listener.cpp	8	0	the Mac version has the four empty functions in front of stop_listening	c091e3f7916eeba70a30473d2cb5010d44bb810bca72b6f600f0abc50414db54
 include/game/adventure_map.h	86	0		19dbd76445da1a05f81a464fe96e228e629364572c918b1c3a4282885ee879d0
 src/game/adventure_map.cpp	286	1	choose_next_month_creature is not exact. Against the debug build stay: one place in the frame of get_or_add_player_number, 6 bytes in get_random_potion, two calls in attach_event_to_adventure_map; what Complete arranged anew is not worked out	4aeb8e06fa001c581351c92da2d8c70d9dba6fe7528cb563a3349b428a73e22f
-include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads	c47ea0f04a3de2acf5c7f4e5eb5bcae19fa0a939509c54790c1b85dcd8a4d13c
-src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses	4f909733b4f83ada7c4559149f83dbac4f7f32165a582561896e1ce95f30b17a
+include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads	0fbd6c06eef2d5ab7da523eecaa5b55976640f2f0321f94846e2cd754d1466ab
+src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses	6405c4438fbf8d0f9b6693f620dfcaea1ebd61adf2980bc7d4eeac00c34ebb01
 include/game/ai_town_data_cache.h	6	0	read twice	136f20b03fbcfffc9275008a9a994dd6e87b089fac6fe287c42b030d8abe7ca2
 src/game/ai_town_data_cache.cpp	2	0	read twice	0d00db78e2bc99dcb7f516b885184abe5980cba5cc676d7217a2bd538c31d0fa
 include/game/attackable_obstacle.h	1	0	-	4f20cb92a0c07e9164aa78dfaedc51ef770a25030ea279e92c029016751dd396
@@ -536,8 +536,8 @@ include/game/combat_sounds.h	0	0	-	839f1ef084590706300aa393a4f0c7ed5383ffabc906a
 src/game/combat_sounds.cpp	5	0	-	f85225ed24fc9afb7383600008a86786150ca03de13788d763c050f6dbcf4ddf
 include/game/combat_spell.h	6	0	-	650c0007a3ae5009387ac1e5d626124f2ff026bb52b5984c0b62e6b533425449
 src/game/combat_spell.cpp	21	0	read twice	9903a1f88f4a9b62f1dfa6fc6ea1848721c33a222b5730ff0dce78767999c86a
-include/game/combat_spell_cell_target.h	0	0	-	93fec9637099df5b97cad4241560f83470677e92e5489713eefd49ec6718519e
-src/game/combat_spell_cell_target.cpp	8	0	-	160634770d02db4be48f5ca69b273eca64561c72788cbd58c5f5f860e78c973a
+include/game/combat_spell_cell_target.h	0	0	-	03eeada84f54e4b6d81ef2f3a3c4e3e03907d03fb54c699bcbbff25345729837
+src/game/combat_spell_cell_target.cpp	8	0	-	09d5dc1f34852e35eadda834310c16ff8f2813fb5ac763b5aadfc8e0c0d8e874
 include/game/combat_spell_registration.h	3	0	-	6440bc8239dbaab7f577445898b2bbc1df891028c7e3bff3d44e9bf8290a0b60
 src/game/combat_spell_registration.cpp	4	0	-	bbcc517beadecfa8e128d60134ca8b9097316e45fcfae21d99e3443d9d2dfee6
 include/game/combat_spell_single_target.h	2	0	read twice	903307b16a5b4b7294010897f8818a9447da3655ea2a67b390fe10c4dadec30a
@@ -550,7 +550,7 @@ include/game/combat_termination_listener.h	1	0	-	1a8d278bfc1ae59a7c3f25a042e07c4
 include/game/combat_terrain_map.h	3	0	k_terrain_bit_unused, which no cell has	ce1c871a72c531dbc2f6715859adc722605fa7b7763ad2fb1ee3d278ac7588f0
 src/game/combat_terrain_map.cpp	8	0	-	acf08a4b0433e8d84577922bd7c7cd8ce3b821bd7959dabd8c4f9d95acebc0a4
 include/game/combat_user_action.h	2	0	-	6c020cde521a2bc04644187882afa098a59b3f4d2d1833f6ee04e4a39cd515a8
-src/game/combat_user_action.cpp	31	1	-	1e7ea09e33103e1a364d472bd5d39fca2608cca8fcd3b8a0d21757a4168e6e21
+src/game/combat_user_action.cpp	31	1	-	fcca93e8059747d5973925031c830fdaed119d32f9f8610c8fcc06a0effc7240
 include/game/compound_object.h	2	0	-	59aba1ae153ec77da9734cfb2b352d06813859efdd45169793a659d5e64fb7cd
 src/game/compound_object.cpp	13	0	-	25bebbe0fa0fd986beca8d47ddc3c7ece207b6613149ac8a44900c78a8b3eef4
 include/game/compound_object_model.h	6	0	-	75afd71701ede5f4b9a34879dfc1d75e068757618d07011526ebf285e3c57c02

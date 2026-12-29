@@ -20,8 +20,8 @@ t_combat_spell_cell_target::t_combat_spell_cell_target(t_battlefield& battlefiel
 VA(0x00613950, 0xd0)
 t_combat_spell_cell_target::~t_combat_spell_cell_target()
 {
-	if (m_shadow.get() != NULL && m_shadow->get_list_position() != NULL)
-		m_battlefield.remove_object(m_shadow);
+	if (m_target_shadow.get() != NULL && m_target_shadow->get_list_position() != NULL)
+		m_battlefield.remove_object(m_target_shadow);
 }
 
 VA(0x00613a20, 0x1ba)
@@ -34,7 +34,7 @@ bool t_combat_spell_cell_target::begin_casting()
 
 	name = format_string("target_shadow.%i", size);
 	model = get_combat_object_model_cache(name, m_battlefield.get_model_scale());
-	m_shadow = new t_stationary_combat_object(m_battlefield, model, false);
+	m_target_shadow = new t_stationary_combat_object(m_battlefield, model, false);
 	return true;
 }
 
@@ -75,7 +75,7 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 	if (!m_battlefield.cell_hit_test(point, cell) || !check_line_of_sight(*m_caster, m_spell, cell, &help_text)
 	    || !can_cast_here(cell, &help_text))
 	{
-		m_battlefield.remove_object(m_shadow);
+		m_battlefield.remove_object(m_target_shadow);
 		return m_battlefield.get_blocked_cursor();
 	}
 
@@ -83,10 +83,10 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 	int            offset = (size - 1) / 2;
 	t_map_point_2d corner = cell - t_map_point_2d(offset, offset);
 
-	if (m_shadow->get_list_position() == NULL)
-		m_battlefield.place_object(m_shadow, corner << 4);
-	else if (corner != m_shadow->get_cell_position())
-		m_battlefield.move_object(*m_shadow, corner << 4);
+	if (m_target_shadow->get_list_position() == NULL)
+		m_battlefield.place_object(m_target_shadow, corner << 4);
+	else if (corner != m_target_shadow->get_cell_position())
+		m_battlefield.move_object(*m_target_shadow, corner << 4);
 	help_text = replace_keywords(k_text_cast_spell, "%spell_name", get_spell_name(m_spell));
 	return m_battlefield.get_spell_cursor();
 }
@@ -99,7 +99,7 @@ bool t_combat_spell_cell_target::left_click(t_screen_point const& point)
 	if (!m_battlefield.cell_hit_test(point, cell) || !check_line_of_sight(*m_caster, m_spell, cell, NULL) || !can_cast_here(cell, NULL))
 		return false;
 	m_target_cell = cell;
-	m_battlefield.remove_object(m_shadow);
+	m_battlefield.remove_object(m_target_shadow);
 	m_battlefield.begin_spell(cell);
 	return true;
 }

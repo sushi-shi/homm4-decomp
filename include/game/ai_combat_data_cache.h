@@ -1,9 +1,9 @@
 // What the computer player computed about the present state of a combat.
 //
 // Evidence: the constructor 0x0050b1b0, clear_paths (0x0050bbc0) and new_action (0x0050bc10)
-// have all members. The debug map has the names of the functions and of the types of the
-// maps. Nothing in Complete reads the members without a name, and none of the functions of
-// the debug build speaks of them.
+// have all members. The debug map has the names of the functions and of the types of the maps,
+// after which m_best_damages and m_turns_to_combat are named. Nothing in Complete reads these two
+// or the members without a name, and no function of the debug build speaks of them.
 #ifndef AI_COMBAT_DATA_CACHE_H
 #define AI_COMBAT_DATA_CACHE_H
 
@@ -152,7 +152,7 @@ private:
 	t_attack_angle_map                      m_attack_angles;
 	double                                  m_unknown_0f8[2]; // Dead in retail (never read): new_action sets them to -1
 	t_battlefield*                          m_battlefield;
-	t_best_damage_map                       m_unknown_10c; // Dead in retail (never read): new_action clears these three
+	t_best_damage_map                       m_best_damages; // Dead in retail (never read): new_action clears these three
 	t_creature_effect_map                   m_unknown_11c; // Dead in retail (never read)
 	t_creature_effect_map                   m_unknown_12c; // Dead in retail (never read)
 	int                                     m_unknown_13c[2]; // Dead in retail (never read): new_action sets these four to -1
@@ -168,7 +168,7 @@ private:
 	bool                                    m_retaliation_weight_reductions_are_valid[2][2]; // for each side, melee and ranged
 	t_terrain_map_map                       m_terrain_maps;
 	double                                  m_total_combat_values[2];
-	t_turns_to_combat_map                   m_unknown_1f0; // Dead in retail (never read): new_action clears it
+	t_turns_to_combat_map                   m_turns_to_combat; // Dead in retail (never read): new_action clears it
 }; // SIZE(t_ai_combat_data_cache, 0x200)
 
 #endif

@@ -6734,6 +6734,7 @@ member	t_ai_combat_data_cache::m_approximate_battle_length	include/game/ai_comba
 member	t_ai_combat_data_cache::m_area_effect_points	include/game/ai_combat_data_cache.h	-	keep	set in new_action, read in get_base_area_effect_point_set
 member	t_ai_combat_data_cache::m_attack_angles	include/game/ai_combat_data_cache.h	get_attack_angles	keep	the proven get_attack_angles() returns it
 member	t_ai_combat_data_cache::m_battlefield	include/game/ai_combat_data_cache.h	-	keep	set in the constructor and others, read in clear_paths, calculate_approximate_battle_length and others
+member	t_ai_combat_data_cache::m_best_damages	include/game/ai_combat_data_cache.h	-	keep	the word of its type t_best_damage_map, which the debug map names; nobody fills it or reads it
 member	t_ai_combat_data_cache::m_blockage_map	include/game/ai_combat_data_cache.h	-	keep	a t_combat_path_blockage_map, from which get_obstacle_map makes the map for each size
 member	t_ai_combat_data_cache::m_creature_interferes_with	include/game/ai_combat_data_cache.h	-	keep	the proven get_creature_interferes_with_list keeps its lists there
 member	t_ai_combat_data_cache::m_influence_map	include/game/ai_combat_data_cache.h	-	keep	the proven create_influence_map fills it, get_influence_weight reads it
@@ -6744,14 +6745,13 @@ member	t_ai_combat_data_cache::m_obstacle_maps	include/game/ai_combat_data_cache
 member	t_ai_combat_data_cache::m_retaliation_weight_reductions_are_valid	include/game/ai_combat_data_cache.h	-	keep	the proven compute_retaliation_weight_reductions sets it and does nothing if it is true
 member	t_ai_combat_data_cache::m_terrain_maps	include/game/ai_combat_data_cache.h	-	keep	set in clear_terrain_maps and others, read in get_terrain_map
 member	t_ai_combat_data_cache::m_total_combat_values	include/game/ai_combat_data_cache.h	-	keep	set in new_action and others, read in get_total_combat_value
+member	t_ai_combat_data_cache::m_turns_to_combat	include/game/ai_combat_data_cache.h	-	keep	the word of its type t_turns_to_combat_map, which the debug map names; nobody fills it or reads it
 member	t_ai_combat_data_cache::m_unknown_0f8	include/game/ai_combat_data_cache.h	-	unresolved	two doubles that new_action sets to -1 and nobody reads. Settled by a program that reads them
-member	t_ai_combat_data_cache::m_unknown_10c	include/game/ai_combat_data_cache.h	-	unresolved	the debug map names its type t_best_damage_map; nobody fills it. Settled by a program that does
 member	t_ai_combat_data_cache::m_unknown_11c	include/game/ai_combat_data_cache.h	-	unresolved	the debug map names its type t_creature_effect_map; nobody fills it. Settled by a program that does
 member	t_ai_combat_data_cache::m_unknown_12c	include/game/ai_combat_data_cache.h	-	unresolved	the debug map names its type t_creature_effect_map; nobody fills it. Settled by a program that does
 member	t_ai_combat_data_cache::m_unknown_13c	include/game/ai_combat_data_cache.h	-	unresolved	two ints that new_action sets to -1 and nobody reads. Settled by a program that reads them
 member	t_ai_combat_data_cache::m_unknown_144	include/game/ai_combat_data_cache.h	-	unresolved	two ints that new_action sets to -1 and nobody reads. Settled by a program that reads them
 member	t_ai_combat_data_cache::m_unknown_1a8	include/game/ai_combat_data_cache.h	-	unresolved	the debug map names its type t_creature_number_map; nobody fills it. Settled by a program that does
-member	t_ai_combat_data_cache::m_unknown_1f0	include/game/ai_combat_data_cache.h	-	unresolved	the debug map names its type t_turns_to_combat_map; nobody fills it. Settled by a program that does
 member	t_ai_combat_data_cache::t_attacker_defender_key::attacker	include/game/ai_combat_data_cache.h	-	keep	get_attack_angles stores the creature that attacks; the type is proven
 member	t_ai_combat_data_cache::t_attacker_defender_key::defender	include/game/ai_combat_data_cache.h	-	keep	get_attack_angles stores the target; the type is proven
 member	t_ai_combat_data_cache::t_attacker_defender_key::ignores_targets	include/game/ai_combat_data_cache.h	-	keep	handed to get_path_finder, which leaves out what can be destroyed if it is true
@@ -7761,8 +7761,8 @@ member	t_combat_spell::m_cast_spell	include/game/combat_spell.h	set_cast_spell	k
 member	t_combat_spell::m_caster	include/game/combat_spell.h	get_caster	keep	the proven get_caster() returns it
 member	t_combat_spell::m_is_from_artifact	include/game/combat_spell.h	-	keep	set_artifact sets it; pay_cost takes charges and not spell points then
 member	t_combat_spell::m_spell	include/game/combat_spell.h	-	keep	set in the constructor, read in get_spell, can_cast_on and others
-member	t_combat_spell_cell_target::m_shadow	include/game/combat_spell_cell_target.h	-	keep	the object "target_shadow." that begin_casting makes and mouse_move moves
 member	t_combat_spell_cell_target::m_target_cell	include/game/combat_spell_cell_target.h	-	keep	set in begin_remote_casting and others, read in initiate_remote_casting
+member	t_combat_spell_cell_target::m_target_shadow	include/game/combat_spell_cell_target.h	-	keep	begin_casting makes it from the picture "target_shadow." of the size, mouse_move moves it
 member	t_combat_spell_registration::m_factory	include/game/combat_spell_registration.h	-	keep	a t_spell_factory, which register_spell enters
 member	t_combat_spell_single_target::m_target	include/game/combat_spell_single_target.h	set_target	keep	the proven set_target() sets it
 member	t_combat_target::m_creature	include/game/combat_target.h	-	keep	set in the constructor and others, read in get_creature, get_object and others
@@ -10497,8 +10497,8 @@ member	t_terrain_bit_data::terrain	src/game/combat_terrain_map.cpp	-
 member	-::t_combat_user_action_area::m_creature	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in get_cursor
 member	-::t_combat_user_action_area::m_position	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in execute, get_cursor
 member	-::t_combat_user_action_melee::m_angle	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in execute
+member	-::t_combat_user_action_melee::m_attackable_object	src/game/combat_user_action.cpp	-	keep	what the proven get_attackable_object of m_object returns
 member	-::t_combat_user_action_melee::m_object	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in execute, get_cursor
-member	-::t_combat_user_action_melee::m_target	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in get_cursor
 member	-::t_combat_user_action_move::m_position	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in execute, get_cursor
 member	-::t_combat_user_action_none::m_creature	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in get_cursor
 member	-::t_combat_user_action_none::m_help_text	src/game/combat_user_action.cpp	-	keep	set in the constructor, read in get_cursor

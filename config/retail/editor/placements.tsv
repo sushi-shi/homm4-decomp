@@ -31899,7 +31899,7 @@ rva	size	kind	name	unit	evidence
 0x449158	0x0	data	_?is_initialized@?1??get_portrait_ids@@YIABV?$vector@HV?$allocator@H@std@@@std@@W4t_hero_class@@_N@Z@4_NA	portrait_ids	referent
 0x449160	0x0	data	_g_markers	profile	referent
 0x449170	0x0	data	?random@@3Vt_random_number_generator@@A	-	referent
-0x449174	0x0	data	_g_start_time	random	referent
+0x449174	0x0	data	_g_random_seed	random	referent
 0x449178	0x0	data	_?k_traits@?1??get_traits@?%c:\work\campaign_editor\random_town_building_traits.cpp@@YIABUt_random_town_building_traits@2@W4t_town_building@@@Z@4QBU32@B	random_town_building_traits	referent
 0x449428	0x0	data	_?$S217@?1??get_traits@?%c:\work\campaign_editor\random_town_building_traits.cpp@@YIABUt_random_town_building_traits@2@W4t_town_building@@@Z@4EA	random_town_building_traits	referent
 0x449430	0x0	data	_k_no_name	random_town_building_traits	referent

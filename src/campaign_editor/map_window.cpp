@@ -3183,7 +3183,10 @@ int t_map_window::get_view_level() const
 VA(0x005ec4b0, 0x4f)
 t_screen_rect t_map_window::get_view_rect() const
 {
-	return t_screen_rect(m_impl->m_renderer->get_view_pos(), m_impl->m_renderer->get_view_size());
+	t_impl&         impl = *m_impl;
+	t_map_renderer& renderer = *impl.m_renderer;
+
+	return t_screen_rect(renderer.get_view_pos(), renderer.get_view_size());
 }
 
 VA(0x005ec500, 0x7)

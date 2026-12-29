@@ -1,405 +1,415 @@
 # Our names in include/campaign_editor/objective_toolkit.h, the header that we wrote for a bought library, and the names that its
 # maker published. Classes with type information and overrides of a function of MFC are not here: their names are proven.
-# published  the name in the vendor's class reference, or `needs the reference`: look it up there, never in a header or source of the vendor
-# basis      what gives the published name; `lead` is a likeness with MFC that proves nothing; `-` none
+# published   the name, or `needs the reference`: neither the published reference nor MFC names it
+# confidence  documented  the maker's reference or user's guide has it, and the program does what they say
+#             MFC equal   the toolkit's version of a function or member of MFC, read side by side; or MFC's macro names the handler
+#             lead        no name, only what may lead to one
+#             -           nothing
+# witness     ref/ and guide/ are pages of the maker's documentation of 2026.1, below
+#                 https://help.perforce.com/stingray/2026.1/stingray_doc/Content/Stingray_Studio_API_Documentation/Toolkit/
+#                 https://help.perforce.com/stingray/2026.1/stingray_doc/Content/Stingray_Studio_HTML_User_Guide/otugTOC/
+#             a file in capitals is MFC 6's own, in mfc/src or mfc/include of the compiler's tree
+# signature   as the witness has it; two declarations are two overloads that have one name of ours
+# note        `differs:` says where our declaration contradicts the witness or the program. Addresses are of campaign_editor.exe
+# The documentation is of a later version than the editor's 7.0. A row counts only where the program agrees with it.
 # No vendor header or source enters this repository.
-kind	name	published	basis
-function	SECBar::set_font	needs the reference	-
-function	SECControlBar::add_gripper	needs the reference	-
-function	SECControlBar::before_docking	needs the reference	-
-function	SECControlBar::before_floating	needs the reference	-
-function	SECControlBar::before_floating_among_frames	needs the reference	-
-function	SECControlBar::calc_client_rect	needs the reference	-
-function	SECControlBar::calc_inside_rect	needs the reference	lead: CControlBar::CalcInsideRect has the first two parameters
-function	SECControlBar::create_dock_context	needs the reference	-
-function	SECControlBar::draw_borders	needs the reference	lead: CControlBar::DrawBorders has the same parameters
-function	SECControlBar::draw_close_button	needs the reference	-
-function	SECControlBar::draw_expand_button	needs the reference	-
-function	SECControlBar::draw_gripper	needs the reference	lead: CControlBar::DrawGripper has the same parameters
-function	SECControlBar::draw_pressed_close_button	needs the reference	-
-function	SECControlBar::draw_pressed_expand_button	needs the reference	-
-function	SECControlBar::get_extra_info	needs the reference	-
-function	SECControlBar::get_info	needs the reference	lead: CControlBar::GetBarInfo has the parameter of MFC's own class
-function	SECControlBar::has_close_button	needs the reference	-
-function	SECControlBar::has_expand_button	needs the reference	-
-function	SECControlBar::modify_extended_style	needs the reference	-
-function	SECControlBar::on_before_docking	needs the reference	-
-function	SECControlBar::on_before_floating	needs the reference	-
-function	SECControlBar::on_before_floating_among_frames	needs the reference	-
-function	SECControlBar::on_docked	needs the reference	-
-function	SECControlBar::on_floated	needs the reference	-
-function	SECControlBar::on_floated_among_frames	needs the reference	-
-function	SECControlBar::on_size_changed	needs the reference	-
-function	SECControlBar::place_close_button	needs the reference	-
-function	SECControlBar::place_expand_button	needs the reference	-
-function	SECControlBar::set_extended_style	needs the reference	-
-function	SECControlBar::set_extra_info	needs the reference	-
-function	SECControlBar::update_expand_button	needs the reference	-
-function	SECControlBarManager::virtual_10	needs the reference	-
-function	SECControlBarManager::virtual_3	needs the reference	-
-function	SECControlBarManager::virtual_4	needs the reference	-
-function	SECControlBarManager::virtual_5	needs the reference	-
-function	SECControlBarManager::virtual_6	needs the reference	-
-function	SECControlBarManager::virtual_7	needs the reference	-
-function	SECControlBarManager::virtual_8	needs the reference	-
-function	SECControlBarManager::virtual_9	needs the reference	-
-function	SECCustomToolBar::find_button	needs the reference	-
-function	SECCustomToolBar::get_button	needs the reference	-
-function	SECCustomToolBar::get_button_count	needs the reference	-
-function	SECCustomToolBar::remove_button	needs the reference	-
-function	SECCustomToolBar::virtual_88	needs the reference	-
-function	SECCustomToolBar::virtual_89	needs the reference	-
-function	SECDockBar::add_client_edge	needs the reference	-
-function	SECDockBar::add_share	needs the reference	-
-function	SECDockBar::add_splitter	needs the reference	-
-function	SECDockBar::begin_client_edges	needs the reference	-
-function	SECDockBar::begin_splitters	needs the reference	-
-function	SECDockBar::dock_bar	needs the reference	lead: CDockBar::DockControlBar has the same parameters
-function	SECDockBar::dock_bar_at	needs the reference	-
-function	SECDockBar::dock_bar_at_place	needs the reference	-
-function	SECDockBar::drag_splitter	needs the reference	-
-function	SECDockBar::end_client_edges	needs the reference	-
-function	SECDockBar::end_splitters	needs the reference	-
-function	SECDockBar::expand_bar	needs the reference	-
-function	SECDockBar::get_drag_rect	needs the reference	-
-function	SECDockBar::get_next_visible_bar	needs the reference	-
-function	SECDockBar::get_row	needs the reference	-
-function	SECDockBar::insert_bar	needs the reference	-
-function	SECDockBar::insert_bar_at	needs the reference	-
-function	SECDockBar::insert_bar_at_place	needs the reference	-
-function	SECDockBar::insert_bar_at_point	needs the reference	lead: CDockBar::Insert has the same parameters
-function	SECDockBar::insert_bar_in_first_row	needs the reference	-
-function	SECDockBar::is_alone_in_row	needs the reference	-
-function	SECDockBar::is_expanded	needs the reference	-
-function	SECDockBar::move_splitter	needs the reference	-
-function	SECDockBar::redraw_edges	needs the reference	-
-function	SECDockBar::redraw_row	needs the reference	-
-function	SECDockBar::redraw_rows_from	needs the reference	-
-function	SECDockBar::remove_bar	needs the reference	lead: CDockBar::RemoveControlBar has the same parameters
-function	SECDockBar::set_changed_bar	needs the reference	-
-function	SECDockBar::set_shares	needs the reference	-
-function	SECDockBar::set_smallest_share	needs the reference	-
-function	SECDockBar::set_splitter_range	needs the reference	-
-function	SECDockContext::toggle_docking_of_docked_bar	needs the reference	-
-function	SECFrameWnd::create_dock_bar	needs the reference	-
-function	SECGripperInfo::get_horizontal_size	needs the reference	-
-function	SECGripperInfo::get_vertical_size	needs the reference	-
-function	SECListBoxEditor::add_item	needs the reference	-
-function	SECListBoxEditor::attach	needs the reference	-
-function	SECListBoxEditor::begin_edit	needs the reference	-
-function	SECListBoxEditor::end_edit	needs the reference	-
-function	SECListBoxEditor::exchange_with_previous	needs the reference	-
-function	SECListBoxEditor::get_listbox	needs the reference	-
-function	SECListBoxEditor::get_title_height	needs the reference	-
-function	SECListBoxEditor::layout	needs the reference	-
-function	SECListBoxEditor::move_down	needs the reference	-
-function	SECListBoxEditor::move_up	needs the reference	-
-function	SECListBoxEditor::on_added	needs the reference	-
-function	SECListBoxEditor::on_begin_edit	needs the reference	-
-function	SECListBoxEditor::on_end_edit	needs the reference	-
-function	SECListBoxEditor::on_moved	needs the reference	-
-function	SECListBoxEditor::on_removing	needs the reference	-
-function	SECListBoxEditor::on_renamed	needs the reference	-
-function	SECListBoxEditor::open_item	needs the reference	-
-function	SECListBoxEditor::place_buttons	needs the reference	-
-function	SECListBoxEditor::remove_item	needs the reference	-
-function	SECListBoxEditor::remove_selected_item	needs the reference	-
-function	SECListBoxEditor::set_flags	needs the reference	-
-function	SECListBoxEditor::set_spaces_to_tab	needs the reference	-
-function	SECListBoxEditor::set_tab_on_space	needs the reference	-
-function	SECListBoxEditor::unknown_70	needs the reference	-
-function	SECListBoxEditor::update_tool_tips	needs the reference	-
-function	SECMDIChildWnd::update_frame_menu	needs the reference	-
-function	SECMDIChildWnd::virtual_64	needs the reference	-
-function	SECMDIFrameWnd::create_dock_bar	needs the reference	-
-function	SECMDIFrameWnd::create_floating_frame	needs the reference	lead: CFrameWnd::CreateFloatingFrame has the last parameter
-function	SECMDIFrameWnd::create_menu_font	needs the reference	-
-function	SECMDIFrameWnd::create_menu_font_2	needs the reference	-
-function	SECMDIFrameWnd::deactivate_docked_frame	needs the reference	-
-function	SECMDIFrameWnd::dock_control_bar	needs the reference	lead: CFrameWnd::DockControlBar docks a bar with a rectangle and the number of the dock bar
-function	SECMDIFrameWnd::get_menu	needs the reference	-
-function	SECMDIFrameWnd::get_menu_bar	needs the reference	-
-function	SECMDIFrameWnd::get_tool_bar_manager	needs the reference	-
-function	SECMDIFrameWnd::load_bar_state	needs the reference	lead: CFrameWnd::LoadBarState has the same parameters
-function	SECMDIFrameWnd::save_bar_state	needs the reference	lead: CFrameWnd::SaveBarState has the same parameters
-function	SECMDIFrameWnd::set_menu_bar_options	needs the reference	-
-function	SECMDIFrameWnd::set_tool_bar_manager	needs the reference	-
-function	SECMDIFrameWnd::virtual_67	needs the reference	-
-function	SECMDIFrameWnd::virtual_69	needs the reference	-
-function	SECMDIFrameWnd::virtual_73	needs the reference	-
-function	SECMDIFrameWnd::virtual_74	needs the reference	-
-function	SECMDIFrameWnd::virtual_79	needs the reference	-
-function	SECMDIFrameWnd::virtual_80	needs the reference	-
-function	SECMDIFrameWnd::virtual_82	needs the reference	-
-function	SECMDIFrameWnd::virtual_83	needs the reference	-
-function	SECMDIFrameWnd::virtual_84	needs the reference	-
-function	SECMDIFrameWnd::virtual_86	needs the reference	-
-function	SECMDIFrameWnd::virtual_87	needs the reference	-
-function	SECMDIFrameWnd::virtual_88	needs the reference	-
-function	SECMDIFrameWnd::virtual_89	needs the reference	-
-function	SECMDIFrameWnd::virtual_90	needs the reference	-
-function	SECMDIFrameWnd::virtual_91	needs the reference	-
-function	SECMDIFrameWnd::virtual_92	needs the reference	-
-function	SECMDIFrameWnd::virtual_93	needs the reference	-
-function	SECMiniDockFrameWnd::move_and_recalc_layout	needs the reference	-
-function	SECShortcutBar::add_list	needs the reference	-
-function	SECShortcutBar::add_window	needs the reference	-
-function	SECShortcutBar::can_add_bar	needs the reference	-
-function	SECShortcutBar::can_add_window	needs the reference	-
-function	SECShortcutBar::can_hide_bar	needs the reference	-
-function	SECShortcutBar::can_remove_bar	needs the reference	-
-function	SECShortcutBar::can_select_bar	needs the reference	-
-function	SECShortcutBar::can_show_bar	needs the reference	-
-function	SECShortcutBar::create_list_bar	needs the reference	-
-function	SECShortcutBar::create_resources	needs the reference	-
-function	SECShortcutBar::create_window_bar	needs the reference	-
-function	SECShortcutBar::delete_resources	needs the reference	-
-function	SECShortcutBar::do_add_window	needs the reference	-
-function	SECShortcutBar::do_insert_window	needs the reference	-
-function	SECShortcutBar::draw	needs the reference	-
-function	SECShortcutBar::find_visible_after	needs the reference	-
-function	SECShortcutBar::find_visible_before	needs the reference	-
-function	SECShortcutBar::get_bar	needs the reference	-
-function	SECShortcutBar::get_bar_count	needs the reference	-
-function	SECShortcutBar::get_selected_bar	needs the reference	-
-function	SECShortcutBar::hide_bar	needs the reference	-
-function	SECShortcutBar::insert_list	needs the reference	-
-function	SECShortcutBar::insert_window	needs the reference	-
-function	SECShortcutBar::layout	needs the reference	-
-function	SECShortcutBar::on_style_changed	needs the reference	-
-function	SECShortcutBar::open_bar	needs the reference	-
-function	SECShortcutBar::place_bars	needs the reference	-
-function	SECShortcutBar::place_windows	needs the reference	-
-function	SECShortcutBar::redraw_bar	needs the reference	-
-function	SECShortcutBar::redraw_button	needs the reference	-
-function	SECShortcutBar::remove_bar	needs the reference	-
-function	SECShortcutBar::rename_bar	needs the reference	-
-function	SECShortcutBar::scroll_to_bar	needs the reference	-
-function	SECShortcutBar::select_bar	needs the reference	-
-function	SECShortcutBar::set_sizes	needs the reference	-
-function	SECShortcutBar::show_bar	needs the reference	-
-function	SECStatusBar::DrawItem	DrawItem	MFC's CStatusBar: the toolkit compiled MFC's source of the status bar anew for this class (docs/reference/editor-libraries.md)
-function	SECStatusBar::SetIndicators	SetIndicators	MFC's CStatusBar: the toolkit compiled MFC's source of the status bar anew for this class (docs/reference/editor-libraries.md)
-function	SECStatusBar::SetPaneInfo	SetPaneInfo	MFC's CStatusBar: the toolkit compiled MFC's source of the status bar anew for this class (docs/reference/editor-libraries.md)
-function	SECStatusBar::SetPaneText	SetPaneText	MFC's CStatusBar: the toolkit compiled MFC's source of the status bar anew for this class (docs/reference/editor-libraries.md)
-function	SECToolBarCmdPage::add_group	needs the reference	-
-function	SECToolBarCmdPage::add_menu_group	needs the reference	-
-function	SECToolBarCmdPage::set_manager	needs the reference	-
-function	SECToolBarManager::add_menus	needs the reference	-
-function	SECToolBarManager::create_tool_bars	needs the reference	-
-function	SECToolBarManager::define_tool_bar	needs the reference	-
-function	SECToolBarManager::load_pictures	needs the reference	-
-function	SECToolBarManager::set_button_infos	needs the reference	-
-function	SECToolBarManager::set_look	needs the reference	-
-function	SECToolBarManager::virtual_11	needs the reference	-
-function	SECToolBarManager::virtual_12	needs the reference	-
-function	SECToolBarManager::virtual_14	needs the reference	-
-function	SECToolBarManager::virtual_15	needs the reference	-
-function	SECToolBarsBase::set_manager	needs the reference	-
-function	SECWorkbook::show_tabs	needs the reference	-
-function	SECWorkbook::virtual_100	needs the reference	-
-function	SECWorkbook::virtual_101	needs the reference	-
-function	SECWorkbook::virtual_102	needs the reference	-
-function	SECWorkbook::virtual_103	needs the reference	-
-function	SECWorkbook::virtual_104	needs the reference	-
-function	SECWorkbook::virtual_105	needs the reference	-
-function	SECWorkbook::virtual_106	needs the reference	-
-function	SECWorkbook::virtual_94	needs the reference	-
-function	SECWorkbook::virtual_95	needs the reference	-
-function	SECWorkbook::virtual_96	needs the reference	-
-function	SECWorkbook::virtual_97	needs the reference	-
-function	SECWorkbook::virtual_98	needs the reference	-
-function	SECWorkbook::virtual_99	needs the reference	-
-function	sec_reposition_window	needs the reference	-
-class	SECButtonInfo	needs the reference	-
-class	SECDockBar::t_place	needs the reference	-
-class	SECMDIFrameWnd::t_dock_share	needs the reference	-
-class	SECSystemData	needs the reference	-
-enum	t_sec_bar_style	needs the reference	-
-enumerator	-::k_sec_drag_help_id	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_border_space	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_close_button	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_expand_button	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_fixed_size	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_gripper	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_in_fixed_row	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_maximized	needs the reference	-
-enumerator	t_sec_bar_style::k_sec_bar_own_borders	needs the reference	-
-variable	SECDockBar::s_edge_height	needs the reference	-
-variable	SECDockBar::s_edge_width	needs the reference	-
-variable	SECDockBar::s_splitter_height	needs the reference	-
-variable	SECDockBar::s_splitter_width	needs the reference	-
-variable	g_sec_moves_without_redraw	needs the reference	-
-variable	g_sec_shows_tabs	needs the reference	-
-variable	g_sec_system_data	needs the reference	-
-member	SECButtonInfo::button_class	needs the reference	-
-member	SECButtonInfo::control_id	needs the reference	-
-member	SECButtonInfo::control_style	needs the reference	-
-member	SECButtonInfo::height	needs the reference	-
-member	SECButtonInfo::id	needs the reference	-
-member	SECButtonInfo::smallest_width	needs the reference	-
-member	SECButtonInfo::style	needs the reference	-
-member	SECButtonInfo::unknown_1c	needs the reference	-
-member	SECButtonInfo::width	needs the reference	-
-member	SECControlBar::m_border_space	needs the reference	-
-member	SECControlBar::m_can_contract	needs the reference	-
-member	SECControlBar::m_can_expand	needs the reference	-
-member	SECControlBar::m_close_button_rect	needs the reference	-
-member	SECControlBar::m_close_button_state	needs the reference	-
-member	SECControlBar::m_column	needs the reference	-
-member	SECControlBar::m_expand_button_rect	needs the reference	-
-member	SECControlBar::m_expand_button_state	needs the reference	-
-member	SECControlBar::m_extended_style	needs the reference	-
-member	SECControlBar::m_floating_size	needs the reference	-
-member	SECControlBar::m_gripper	needs the reference	-
-member	SECControlBar::m_height_share	needs the reference	-
-member	SECControlBar::m_horizontal_size	needs the reference	-
-member	SECControlBar::m_is_horizontal	needs the reference	-
-member	SECControlBar::m_last_size	needs the reference	-
-member	SECControlBar::m_manager	needs the reference	-
-member	SECControlBar::m_unknown_12c	needs the reference	-
-member	SECControlBar::m_unknown_130	needs the reference	-
-member	SECControlBar::m_vertical_size	needs the reference	-
-member	SECControlBar::m_width_share	needs the reference	-
-member	SECControlBarManager::m_frame	needs the reference	-
-member	SECCustomToolBar::m_buttons	needs the reference	-
-member	SECCustomToolBar::m_unknown_134	needs the reference	-
-member	SECDockBar::m_changed_bar	needs the reference	-
-member	SECDockBar::m_client_edges	needs the reference	-
-member	SECDockBar::m_is_redrawing_edges	needs the reference	-
-member	SECDockBar::m_moved_bars	needs the reference	-
-member	SECDockBar::m_smallest_share	needs the reference	-
-member	SECDockBar::m_splitters	needs the reference	-
-member	SECDockBar::m_unknown_e0	needs the reference	-
-member	SECDockBar::m_unknown_e4	needs the reference	-
-member	SECDockBar::m_unknown_e8	needs the reference	-
-member	SECDockBar::m_unknown_f4	needs the reference	-
-member	SECDockBar::m_unknown_fc	needs the reference	-
-member	SECDockBar::t_place::column	needs the reference	-
-member	SECDockBar::t_place::is_new_row	needs the reference	-
-member	SECDockBar::t_place::row	needs the reference	-
-member	SECDockContext::m_last_index	needs the reference	-
-member	SECDockContext::m_last_rect	needs the reference	-
-member	SECDockContext::m_sizes	needs the reference	-
-member	SECDockContext::m_start_point	needs the reference	-
-member	SECDockContext::m_unknown_c8	needs the reference	-
-member	SECDockContext::m_unknown_d4	needs the reference	-
-member	SECGripperInfo::m_border	needs the reference	-
-member	SECGripperInfo::m_close_text	needs the reference	-
-member	SECGripperInfo::m_contract_text	needs the reference	-
-member	SECGripperInfo::m_expand_text	needs the reference	-
-member	SECGripperInfo::m_horizontal_spaces	needs the reference	-
-member	SECGripperInfo::m_vertical_spaces	needs the reference	-
-member	SECListBoxEditor::m_browse_button	needs the reference	-
-member	SECListBoxEditor::m_button_rects	needs the reference	-
-member	SECListBoxEditor::m_edit	needs the reference	-
-member	SECListBoxEditor::m_flags	needs the reference	-
-member	SECListBoxEditor::m_has_buttons	needs the reference	-
-member	SECListBoxEditor::m_is_attached	needs the reference	-
-member	SECListBoxEditor::m_is_cancelled	needs the reference	-
-member	SECListBoxEditor::m_is_new	needs the reference	-
-member	SECListBoxEditor::m_listbox	needs the reference	-
-member	SECListBoxEditor::m_moved_from	needs the reference	-
-member	SECListBoxEditor::m_moved_to	needs the reference	-
-member	SECListBoxEditor::m_old_text	needs the reference	-
-member	SECListBoxEditor::m_spaces_to_tab	needs the reference	-
-member	SECListBoxEditor::m_tab_on_space	needs the reference	-
-member	SECListBoxEditor::m_title_height	needs the reference	-
-member	SECListBoxEditor::m_tool_tip	needs the reference	-
-member	SECMDIChildWnd::m_menu	needs the reference	-
-member	SECMDIChildWnd::m_unknown_c4	needs the reference	-
-member	SECMDIChildWnd::m_unknown_d0	needs the reference	-
-member	SECMDIChildWnd::m_unknown_d4	needs the reference	-
-member	SECMDIFrameWnd::m_active_docked_frame	needs the reference	-
-member	SECMDIFrameWnd::m_child_frame_class	needs the reference	-
-member	SECMDIFrameWnd::m_default_menu_id	needs the reference	-
-member	SECMDIFrameWnd::m_dock_bar_class	needs the reference	-
-member	SECMDIFrameWnd::m_is_activating	needs the reference	-
-member	SECMDIFrameWnd::m_menu	needs the reference	-
-member	SECMDIFrameWnd::m_menu_bar	needs the reference	-
-member	SECMDIFrameWnd::m_menu_id	needs the reference	-
-member	SECMDIFrameWnd::m_next_child_position	needs the reference	-
-member	SECMDIFrameWnd::m_tool_bar_manager	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_110	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_114	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_11c	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_120	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_124	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_12c	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_150	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_16c	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_170	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_174	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_188	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_c0	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_ec	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_f8	needs the reference	-
-member	SECMDIFrameWnd::m_unknown_fc	needs the reference	-
-member	SECMDIFrameWnd::t_dock_share::index	needs the reference	-
-member	SECMDIFrameWnd::t_dock_share::length	needs the reference	-
-member	SECMDIFrameWnd::t_dock_share::share	needs the reference	-
-member	SECMDIMenuBar::m_unknown_1ec	needs the reference	-
-member	SECMenuBar::m_unknown_1a4	needs the reference	-
-member	SECMiniDockFrameWnd::m_sec_dock_bar	needs the reference	lead: CMiniDockFrameWnd::m_wndDockBar is the member of MFC in the base
-member	SECShortcutBar::m_bars	needs the reference	-
-member	SECShortcutBar::m_brush	needs the reference	-
-member	SECShortcutBar::m_button_size	needs the reference	-
-member	SECShortcutBar::m_face_color	needs the reference	-
-member	SECShortcutBar::m_font_name	needs the reference	-
-member	SECShortcutBar::m_has_selection	needs the reference	-
-member	SECShortcutBar::m_horizontal_font	needs the reference	-
-member	SECShortcutBar::m_list_bar_class	needs the reference	-
-member	SECShortcutBar::m_list_class	needs the reference	-
-member	SECShortcutBar::m_orientation	needs the reference	-
-member	SECShortcutBar::m_selected_index	needs the reference	-
-member	SECShortcutBar::m_size	needs the reference	-
-member	SECShortcutBar::m_style	needs the reference	-
-member	SECShortcutBar::m_text_color	needs the reference	-
-member	SECShortcutBar::m_unknown_3c	needs the reference	-
-member	SECShortcutBar::m_unknown_44	needs the reference	-
-member	SECShortcutBar::m_unknown_60	needs the reference	-
-member	SECShortcutBar::m_unknown_b4	needs the reference	-
-member	SECShortcutBar::m_vertical_font	needs the reference	-
-member	SECShortcutBar::m_window_bar_class	needs the reference	-
-member	SECStatusBar::m_unknown_134	m_nMinHeight	MFC's CStatusBar: the toolkit compiled MFC's source of the status bar anew for this class (docs/reference/editor-libraries.md), whose only member it is
-member	SECStdBtn::m_id	needs the reference	-
-member	SECSystemData::arrow_cursor	needs the reference	-
-member	SECSystemData::border_height	needs the reference	-
-member	SECSystemData::border_width	needs the reference	-
-member	SECSystemData::cursors	needs the reference	-
-member	SECSystemData::dark_shadow	needs the reference	-
-member	SECSystemData::face	needs the reference	-
-member	SECSystemData::highlight	needs the reference	-
-member	SECSystemData::is_windows_4	needs the reference	-
-member	SECSystemData::light	needs the reference	-
-member	SECSystemData::selected_text	needs the reference	-
-member	SECSystemData::selection	needs the reference	-
-member	SECSystemData::shadow	needs the reference	-
-member	SECSystemData::window	needs the reference	-
-member	SECSystemData::window_frame	needs the reference	-
-member	SECSystemData::window_text	needs the reference	-
-member	SECToolBarCmdPage::m_groups	needs the reference	-
-member	SECToolBarCmdPage::m_unknown_a0	needs the reference	-
-member	SECToolBarManager::m_unknown_8	needs the reference	-
-member	SECToolBarsBase::m_unknown_4	needs the reference	-
-member	SECToolBarsPage::m_unknown_ac	needs the reference	-
-member	SECWorkbook::m_client	needs the reference	-
-member	SECWorkbook::m_client_rect	needs the reference	-
-member	SECWorkbook::m_font	needs the reference	-
-member	SECWorkbook::m_pens	needs the reference	-
-member	SECWorkbook::m_sheets	needs the reference	-
-member	SECWorkbook::m_shows_icons	needs the reference	-
-member	SECWorkbook::m_shows_tabs	needs the reference	-
-member	SECWorkbook::m_tab_height	needs the reference	-
-member	SECWorkbook::m_tab_width	needs the reference	-
-member	SECWorkbook::m_tool_tip	needs the reference	-
-member	SECWorkbook::m_unknown_1b0	needs the reference	-
-member	SECWorkbook::m_unknown_1e0	needs the reference	-
-member	SECWorkbook::m_unknown_1e4	needs the reference	-
-member	SECWorkbook::m_unknown_1e8	needs the reference	-
-member	SECWorkbook::m_unknown_1ec	needs the reference	-
-member	SECWorkbook::m_unknown_200	needs the reference	-
-member	SECWorkbook::m_unknown_204	needs the reference	-
-member	SECWorksheet::m_icon	needs the reference	-
-member	SECWorksheet::m_index	needs the reference	-
-member	SECWorksheet::m_unknown_f0	needs the reference	-
+kind	name	published	confidence	witness	signature	note
+function	SECBar::set_font	SetFont	documented	ref/secbar.htm	void SetFont(const CFont* const pFont)	differs: the parameter is const
+function	SECControlBar::add_gripper	needs the reference	lead	-	-	called by CalcInsideRect where MFC adds the gripper's width itself
+function	SECControlBar::before_docking	OnBarBeginDock	documented	ref/seccontrolbar__onbarbegindock.htm	virtual void OnBarBeginDock()	its default calls OnBarDock, as ours does
+function	SECControlBar::before_floating	OnBarBeginFloat	documented	ref/seccontrolbar__onbarbeginfloat.htm	virtual void OnBarBeginFloat()	-
+function	SECControlBar::before_floating_among_frames	OnBarBeginMDIFloat	documented	ref/seccontrolbar__onbarbeginmdifloat.htm	virtual void OnBarBeginMDIFloat()	-
+function	SECControlBar::calc_client_rect	GetInsideRect	documented	ref/seccontrolbar.htm	virtual void GetInsideRect(CRect& rectInside) const	differs: const, and listed among the public functions
+function	SECControlBar::calc_inside_rect	CalcInsideRect	MFC equal	BARCORE.CPP CControlBar::CalcInsideRect	void CalcInsideRect(CRect& rect, BOOL bHorz) const	the same borders, and it calls MFC's function for a bar without cool borders; virtual, with a third parameter that MFC lacks
+function	SECControlBar::create_dock_context	NewDockContext	documented	ref/seccontrolbar.htm	virtual SECDockContext* NewDockContext()	differs: returns SECDockContext*, not CDockContext*
+function	SECControlBar::draw_borders	DrawBorders	MFC equal	BARCORE.CPP CControlBar::DrawBorders	void DrawBorders(CDC* pDC, CRect& rect)	the same lines and colors, with branches for the extended styles; virtual here
+function	SECControlBar::draw_close_button	needs the reference	-	-	-	-
+function	SECControlBar::draw_expand_button	needs the reference	-	-	-	-
+function	SECControlBar::draw_gripper	needs the reference	lead	BARCORE.CPP CControlBar::DrawGripper	-	DrawGripper: CControlBar::DrawGripper has the parameters, and MFC's DrawBorders calls it at the same place, but the picture is another one. The guide says only that `the gripper drawing code has been made virtual`
+function	SECControlBar::draw_pressed_close_button	needs the reference	-	-	-	-
+function	SECControlBar::draw_pressed_expand_button	needs the reference	-	-	-	-
+function	SECControlBar::get_extra_info	GetBarInfoEx	documented	ref/seccontrolbar__getbarinfoex.htm	virtual void GetBarInfoEx(SECControlBarInfo* pInfo)	slot 74, called at the end of GetBarInfo
+function	SECControlBar::get_info	GetBarInfo	MFC equal	DOCKSTAT.CPP CControlBar::GetBarInfo	void GetBarInfo(CControlBarInfo* pInfo)	the same fields and then the toolkit's own; virtual, with SECControlBarInfo*
+function	SECControlBar::has_close_button	OnGripperExpand	documented	ref/seccontrolbar.htm	virtual BOOL OnGripperExpand()	differs: slot 78 is asked at 0x690cd3 before the EXPAND button goes down. See has_expand_button
+function	SECControlBar::has_expand_button	OnGripperClose	documented	ref/seccontrolbar.htm	virtual BOOL OnGripperClose()	differs: slot 77 is asked at 0x690c44 before the CLOSE button goes down; FALSE stops it. Our two names stand at each other's place
+function	SECControlBar::modify_extended_style	ModifyBarStyleEx	documented	ref/seccontrolbar.htm	virtual void ModifyBarStyleEx(DWORD dwRemove, DWORD dwAdd, BOOL bAutoUpdate = FALSE)	differs: a default for the third parameter
+function	SECControlBar::on_before_docking	OnBarDock	documented	guide/Using_the_Docking_Window.htm	-	no signature published; the program agrees with ours
+function	SECControlBar::on_before_floating	OnBarFloat	documented	guide/Using_the_Docking_Window.htm	-	no signature published; the program agrees with ours
+function	SECControlBar::on_before_floating_among_frames	OnBarMDIFloat	documented	guide/Using_the_Docking_Window.htm	-	no signature published; the program agrees with ours
+function	SECControlBar::on_docked	OnBarEndDock	documented	ref/seccontrolbar.htm	virtual void OnBarEndDock()	-
+function	SECControlBar::on_floated	OnBarEndFloat	documented	ref/seccontrolbar.htm	virtual void OnBarEndFloat()	-
+function	SECControlBar::on_floated_among_frames	OnBarEndMDIFloat	documented	ref/seccontrolbar.htm	virtual void OnBarEndMDIFloat()	-
+function	SECControlBar::on_size_changed	SetBarInfoEx	documented	ref/seccontrolbar__setbarinfoex.htm	virtual void SetBarInfoEx(SECControlBarInfo* pInfo, CFrameWnd* pFrameWnd)	differs: slot 75 has nothing to do with sizes. 0x691c33, the copy of CControlBar::SetBarInfo, calls it with the record and the frame
+function	SECControlBar::place_close_button	needs the reference	-	-	-	-
+function	SECControlBar::place_expand_button	needs the reference	-	-	-	-
+function	SECControlBar::set_extended_style	SetExBarStyle	documented	ref/seccontrolbar.htm	virtual void SetExBarStyle(DWORD dwExStyle, BOOL bAutoUpdate = FALSE)	differs: a default for the second parameter
+function	SECControlBar::set_extra_info	OnExtendContextMenu	documented	guide/Using_the_Docking_Window.htm	-	differs: slot 76 gets a menu. OnContextMenu at 0x690fea calls it before it sends WM_EXTENDCONTEXTMENU. One parameter, pMenu by the guide, a CMenu* by the call
+function	SECControlBar::update_expand_button	needs the reference	-	-	-	-
+function	SECControlBarManager::virtual_10	needs the reference	lead	-	-	makes a bar from a SECControlBarInfo and returns it (0x69d37e)
+function	SECControlBarManager::virtual_3	GetFrameWnd	documented	ref/seccontrolbarmanager.htm	virtual CFrameWnd* GetFrameWnd() const	differs: returns m_frame
+function	SECControlBarManager::virtual_4	needs the reference	lead	-	-	an overload of LoadState: the slot in front of it, which reads the same three settings from a tree of nodes. BOOL f(SECPersistentTreeNode*)
+function	SECControlBarManager::virtual_5	LoadState	documented	guide/Using_the_Customizable_T.htm	-	differs: takes the name of a profile, a text (`%s-ToolBarManager` at 0x69d4d2). The guide shows only the call LoadState(_T("..."))
+function	SECControlBarManager::virtual_6	needs the reference	lead	-	-	an overload of SaveState: the slot in front of it, which writes the same settings to a tree of nodes. BOOL f(factory of nodes&, SECPersistentTreeNode*)
+function	SECControlBarManager::virtual_7	SaveState	documented	guide/Using_the_Customizable_T.htm	-	differs: takes the name of a profile, a text (0x69d69f)
+function	SECControlBarManager::virtual_8	GetBarTypeID	documented	ref/seccontrolbarmanager.htm	virtual DWORD GetBarTypeID(CControlBar* pBar) const	differs: result, parameter and const
+function	SECControlBarManager::virtual_9	CreateControlBarInfoEx	documented	ref/seccontrolbarmanager.htm	virtual SECControlBarInfoEx* CreateControlBarInfoEx(SECControlBarInfo* pBarInfo) const	differs: result, parameter and const
+function	SECCustomToolBar::find_button	CommandToIndex	documented	ref/seccustomtoolbar.htm	int CommandToIndex(UINT nID) const	-
+function	SECCustomToolBar::get_button	needs the reference	lead	guide/Using_the_Customizable_T.htm	-	the guide indexes the member itself: m_btns[nIndex]->m_nID
+function	SECCustomToolBar::get_button_count	GetBtnCount	documented	ref/seccustomtoolbar.htm	inline int GetBtnCount() const	-
+function	SECCustomToolBar::remove_button	RemoveButton	documented	ref/seccustomtoolbar.htm	virtual BOOL RemoveButton(int nIndex, BOOL bNoUpdate = FALSE)	differs: returns BOOL
+function	SECCustomToolBar::virtual_88	Create	documented	ref/seccustomtoolbar__create.htm	virtual BOOL Create(CWnd* pParentWnd, DWORD dwStyle, UINT nID, LPCTSTR lpszTitle)	differs: the parameters. 0x692693 calls CreateEx with 0 in front of them
+function	SECCustomToolBar::virtual_89	CreateEx	documented	ref/seccustomtoolbar.htm	virtual BOOL CreateEx(DWORD dwExStyle, CWnd* pParentWnd, DWORD dwStyle = WS_VISIBLE | WS_CHILD | CBRS_TOP, UINT nID = AFX_IDW_TOOLBAR, LPCTSTR lpszTitle = NULL)	differs: returns BOOL, and the parameters
+function	SECDockBar::add_client_edge	needs the reference	-	-	-	-
+function	SECDockBar::add_share	needs the reference	-	-	-	-
+function	SECDockBar::add_splitter	needs the reference	-	-	-	-
+function	SECDockBar::begin_client_edges	needs the reference	-	-	-	-
+function	SECDockBar::begin_splitters	needs the reference	-	-	-	-
+function	SECDockBar::dock_bar	ReDockControlBar	MFC equal	BARDOCK.CPP CDockBar::ReDockControlBar	void ReDockControlBar(CControlBar* pBar, LPCRECT lpRect = NULL)	the same steps, a placeholder's place included; virtual here. SECMDIFrameWnd::ReDockControlBar (0x68805a) calls it, or MFC's for another dock bar. The copy of DockControlBar is 0x68ec32, no virtual function, which our header lacks
+function	SECDockBar::dock_bar_at	needs the reference	lead	-	-	differs: the parameters are (bar, column, row): 0x68ea89 stores the last one first in the SECDockPos. See dock_bar_at_place
+function	SECDockBar::dock_bar_at_place	needs the reference	lead	-	-	slots 59 and 60 are a pair like the two DockControlBarEx of the frame, which calls this one; so probably overloads. The second parameter is a SECDockPos
+function	SECDockBar::drag_splitter	needs the reference	-	-	-	-
+function	SECDockBar::end_client_edges	needs the reference	-	-	-	-
+function	SECDockBar::end_splitters	needs the reference	-	-	-	-
+function	SECDockBar::expand_bar	needs the reference	-	-	-	-
+function	SECDockBar::get_drag_rect	needs the reference	-	-	-	-
+function	SECDockBar::get_next_visible_bar	needs the reference	-	-	-	-
+function	SECDockBar::get_row	needs the reference	-	-	-	-
+function	SECDockBar::insert_bar	needs the reference	-	-	-	-
+function	SECDockBar::insert_bar_at	needs the reference	lead	-	-	differs: the parameters are (bar, column, row), as in dock_bar_at (0x68e33d)
+function	SECDockBar::insert_bar_at_place	needs the reference	lead	-	-	slots 74 and 75 are a pair like 59 and 60. The second parameter is a SECDockPos
+function	SECDockBar::insert_bar_at_point	needs the reference	lead	BARDOCK.CPP CDockBar::Insert	-	Insert: it has the parameters of CDockBar::Insert and is called in its place, but MFC's code of Insert stands at 0x68e971
+function	SECDockBar::insert_bar_in_first_row	needs the reference	-	-	-	-
+function	SECDockBar::is_alone_in_row	needs the reference	-	-	-	-
+function	SECDockBar::is_expanded	needs the reference	-	-	-	-
+function	SECDockBar::move_splitter	needs the reference	-	-	-	-
+function	SECDockBar::redraw_edges	needs the reference	-	-	-	-
+function	SECDockBar::redraw_row	needs the reference	-	-	-	-
+function	SECDockBar::redraw_rows_from	needs the reference	-	-	-	-
+function	SECDockBar::remove_bar	RemoveControlBar	MFC equal	BARDOCK.CPP CDockBar::RemoveControlBar	BOOL RemoveControlBar(CControlBar* pBar, int nPosExclude = -1, int nAddPlaceHolder = 0)	the same steps, but it leaves a placeholder for every bar with a window; virtual here
+function	SECDockBar::set_changed_bar	needs the reference	-	-	-	-
+function	SECDockBar::set_shares	needs the reference	-	-	-	-
+function	SECDockBar::set_smallest_share	needs the reference	-	-	-	-
+function	SECDockBar::set_splitter_range	needs the reference	-	-	-	-
+function	SECDockContext::toggle_docking_of_docked_bar	needs the reference	lead	-	-	moves the bar into a MDI child frame and back again (0x697b23), so our name is wrong; the menu item 0xa822 of CBRS_EX_ALLOW_MDI_FLOAT
+function	SECFrameWnd::create_dock_bar	CreateNewDockBar	documented	ref/secframewnd.htm	virtual CDockBar* CreateNewDockBar()	-
+function	SECGripperInfo::get_horizontal_size	needs the reference	-	-	-	-
+function	SECGripperInfo::get_vertical_size	needs the reference	-	-	-	-
+function	SECListBoxEditor::add_item	DoAdd	documented	ref/seclistboxeditor.htm	virtual BOOL DoAdd()	-
+function	SECListBoxEditor::attach	Initialize	documented	ref/seclistboxeditor__initialize.htm	virtual BOOL Initialize(CWnd* pwndParent, UINT uiID, int iFlags = LBE_DEFAULT); BOOL Initialize(UINT uiID, CWnd* pwndParent, int iFlags)	differs: the flags are an int, with a default. They are LBE_BROWSE 0x1, LBE_AUTOEDIT 0x2, LBE_BUTTONS 0x4, LBE_TOOLTIPS 0x8, LBE_SHORTCUTS 0x10, LBE_DRAGNDROP 0x20, LBE_NOTRAILBLANK 0x40, LBE_NEWBUTTON 0x100, LBE_DELBUTTON 0x200, LBE_UPBUTTON 0x400, LBE_DOWNBUTTON 0x800
+function	SECListBoxEditor::begin_edit	EditCore	documented	ref/seclistboxeditor.htm	virtual BOOL EditCore(int iIndex, BOOL bDelOnCancel, LPCTSTR p = NULL)	differs: the BOOL is the second parameter and the text the third. DoAdd at 0x6844d4 passes (index, 1, 0), and 0x68480e passes (index, 0, text)
+function	SECListBoxEditor::end_edit	StopEditing	documented	ref/seclistboxeditor.htm	virtual void StopEditing()	-
+function	SECListBoxEditor::exchange_with_previous	MoveUpCore	documented	ref/seclistboxeditor.htm	virtual void MoveUpCore(int iIndex)	-
+function	SECListBoxEditor::get_listbox	GetListBoxPtr	documented	ref/seclistboxeditor.htm	CListBox* GetListBoxPtr() const	-
+function	SECListBoxEditor::get_title_height	CalculateHeight	documented	ref/seclistboxeditor.htm	virtual int CalculateHeight()	-
+function	SECListBoxEditor::layout	ResetEditorSizePos	documented	ref/seclistboxeditor.htm	virtual void ResetEditorSizePos()	-
+function	SECListBoxEditor::move_down	DoMoveDown	documented	ref/seclistboxeditor.htm	virtual BOOL DoMoveDown()	-
+function	SECListBoxEditor::move_up	DoMoveUp	documented	ref/seclistboxeditor.htm	virtual BOOL DoMoveUp()	-
+function	SECListBoxEditor::on_added	OnItemAdded	documented	ref/seclistboxeditor.htm	virtual void OnItemAdded(int nIndexNewItem, CString strTextInserted)	-
+function	SECListBoxEditor::on_begin_edit	OnEditingJustStarted	documented	ref/seclistboxeditor.htm	virtual void OnEditingJustStarted()	-
+function	SECListBoxEditor::on_end_edit	OnEditingStopped	documented	ref/seclistboxeditor.htm	virtual void OnEditingStopped()	-
+function	SECListBoxEditor::on_moved	OnItemMoved	documented	ref/seclistboxeditor.htm	virtual void OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged)	differs: the last parameter is the BOOL WasDragged, no DWORD of data; DoMoveUp and DoMoveDown pass 0. The editor's two overrides have it too
+function	SECListBoxEditor::on_removing	OnItemDelete	documented	ref/seclistboxeditor.htm	virtual BOOL OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted)	-
+function	SECListBoxEditor::on_renamed	OnItemRenamed	documented	ref/seclistboxeditor.htm	virtual void OnItemRenamed(int nIndexRenamed, CString strOldName, CString strNewName)	-
+function	SECListBoxEditor::open_item	StartEditing	documented	ref/seclistboxeditor.htm	virtual BOOL StartEditing(TCHAR c = NULL)	differs: a default
+function	SECListBoxEditor::place_buttons	CalculateButtonRectangles	documented	ref/seclistboxeditor.htm	virtual void CalculateButtonRectangles()	-
+function	SECListBoxEditor::remove_item	DeleteItem	documented	ref/seclistboxeditor.htm	virtual BOOL DeleteItem(int nItem)	-
+function	SECListBoxEditor::remove_selected_item	DoDelete	documented	ref/seclistboxeditor.htm	virtual BOOL DoDelete()	-
+function	SECListBoxEditor::set_flags	SetButtonVisibility	documented	ref/seclistboxeditor.htm	virtual void SetButtonVisibility(int iFlags)	differs: an int
+function	SECListBoxEditor::set_spaces_to_tab	SetSpacesToTab	documented	ref/seclistboxeditor.htm	virtual void SetSpacesToTab(int nSpaces = 1)	differs: a default
+function	SECListBoxEditor::set_tab_on_space	SetQuick	documented	ref/seclistboxeditor.htm	virtual void SetQuick(BOOL bQuick = TRUE)	differs: a default
+function	SECListBoxEditor::unknown_70	OnBrowse	documented	ref/seclistboxeditor.htm	virtual void OnBrowse()	slot 70, the last one in the documented order
+function	SECListBoxEditor::update_tool_tips	RecycleTooltips	documented	ref/seclistboxeditor.htm	virtual void RecycleTooltips()	-
+function	SECMDIChildWnd::update_frame_menu	needs the reference	lead	-	-	calls OnUpdateFrameMenu(TRUE, window, the last menu)
+function	SECMDIChildWnd::virtual_64	EnableSysCommandEx	documented	guide/Using_the_Docking_Views_Architecture.htm	-	called there as ((SECMDIChildWnd*)pFrame)->EnableSysCommandEx(dwScxFlags), a DWORD. 0x68ad55 reads SCXOPT_ENABLED 1, SCXOPT_NO_CAPTION_BUTTON 2, SCXOPT_NO_HANDLE_RDBLCLK 4 and SCXOPT_NO_CONTEXTMENU 8 (ref/secmultidoctemplate__onenablesyscommandex.htm)
+function	SECMDIFrameWnd::create_dock_bar	CreateNewDockBar	documented	ref/secframewnd.htm	virtual CDockBar* CreateNewDockBar()	documented for SECFrameWnd; EnableDocking of both classes calls its slot in the same way
+function	SECMDIFrameWnd::create_floating_frame	needs the reference	lead	-	-	makes the MDI child frame for a bar. FloatControlBarInMDIChild calls it with (dwStyle, pBar), and it returns that frame: our parameters and result are wrong
+function	SECMDIFrameWnd::create_menu_font	CreateCaptionAppFont	documented	ref/secmdiframewnd.htm	virtual void CreateCaptionAppFont(CFont& font)	differs: a reference; the font of the caption, not of a menu
+function	SECMDIFrameWnd::create_menu_font_2	CreateCaptionDocFont	documented	ref/secmdiframewnd.htm	virtual void CreateCaptionDocFont(CFont& font)	differs: a reference; the font of the caption, not of a menu
+function	SECMDIFrameWnd::deactivate_docked_frame	needs the reference	-	-	-	-
+function	SECMDIFrameWnd::dock_control_bar	DockControlBarEx	documented	ref/secmdiframewnd__dockcontrolbarex.htm	virtual void DockControlBarEx(CControlBar* pBar, UINT nDockBarID = 0, int nCol = 0, int nRow = 0, float fPctWidth = (float)1.0, int nHeight = 150); virtual void DockControlBarEx(CControlBar* pBar, const SECDockPos& rDockPos, UINT nDockBarID, const SECDockSize& rDockSize)	differs: the first has defaults, and its 3rd and 4th parameters are column and row; the second takes a SECDockPos where we have a RECT, and references
+function	SECMDIFrameWnd::get_menu	needs the reference	lead	ref/secframewnd.htm	-	returns a HMENU. The documented GetMenu() returns a CMenu* and is another function, 0x68a6d2
+function	SECMDIFrameWnd::get_menu_bar	needs the reference	lead	ref/secframewnd__getmenubar.htm	-	the documented GetMenuBar() is no virtual function: 0x689f52, with the same body, which the toolkit's own code calls. This is slot 85
+function	SECMDIFrameWnd::get_tool_bar_manager	needs the reference	lead	-	-	GetControlBarManager, beside the published SetControlBarManager. Returns SECControlBarManager*
+function	SECMDIFrameWnd::load_bar_state	LoadBarState	documented	guide/Using_the_Customizable_T.htm	-	a member of SECFrameWnd and SECMDIFrameWnd by the guide; the parameter is that of CFrameWnd::LoadBarState
+function	SECMDIFrameWnd::save_bar_state	SaveBarState	documented	guide/Using_the_Customizable_T.htm	-	as LoadBarState
+function	SECMDIFrameWnd::set_menu_bar_options	EnableBmpMenus	documented	guide/Using_the_Menu_Bar_Class.htm	-	pictures in menus: OnCreate (0x68a0ef) makes the plug-in for them if the first BOOL is set. The guide calls it without arguments, so both have defaults
+function	SECMDIFrameWnd::set_tool_bar_manager	SetControlBarManager	documented	guide/Using_the_Docking_Window.htm	-	differs: takes a SECControlBarManager*, not void*. The guide calls it on a SECFrameWnd
+function	SECMDIFrameWnd::virtual_67	FloatControlBarInMDIChild	documented	ref/secmdiframewnd.htm	virtual void FloatControlBarInMDIChild(CControlBar* pBar, CPoint point, DWORD dwStyle = CBRS_ALIGN_TOP)	differs: a default for the third parameter
+function	SECMDIFrameWnd::virtual_69	needs the reference	lead	ref/secmultidoctemplate.htm	-	activates the docked frame of the first parameter: focus, caption, title and menu (0x689ac9). SECMultiDocTemplate::ActivateDockableFrame is the published neighbour
+function	SECMDIFrameWnd::virtual_73	needs the reference	lead	AFXWIN.H CFrameWnd	-	SetDockState: CFrameWnd declares LoadBarState, SaveBarState, SetDockState, GetDockState in this order, and slots 71 to 74 do these four jobs. The parameter is a SECDockState, which it applies to the frame
+function	SECMDIFrameWnd::virtual_74	needs the reference	lead	AFXWIN.H CFrameWnd	-	GetDockState, by the same order. The parameter is a SECDockState, which it fills from the frame
+function	SECMDIFrameWnd::virtual_79	DrawCaptionText	documented	ref/secmdiframewnd.htm	virtual void DrawCaptionText()	calls the two fonts' functions and draws the caption (0x688a42)
+function	SECMDIFrameWnd::virtual_80	needs the reference	lead	guide/Using_the_Docking_Views_Architecture.htm	-	EnableSysCommandEx: the like of SECMDIChildWnd's slot 64, with only the bit SCXOPT_ENABLED of a DWORD dwScxFlags in use (0x688993). The documentation has it for SECMDIChildWnd and SECDockableFrame
+function	SECMDIFrameWnd::virtual_82	ActivateMenu	documented	guide/Using_the_Menu_Bar_Class.htm	-	`When an SECMDIChildWnd is activated, it calls into SECMDIFrameWnd::ActivateMenu() with the ID of its menu resource`: 0x68b423 does. Our parameter fits as UINT
+function	SECMDIFrameWnd::virtual_83	needs the reference	lead	-	-	no parameter: lets a SECMDIMenuBar show the system menu and the caption buttons of the maximized child, or take them away (0x68a672)
+function	SECMDIFrameWnd::virtual_84	needs the reference	lead	-	-	no parameter: gives the MDI client the Window menu of the active menu, WM_MDISETMENU (0x68a469)
+function	SECMDIFrameWnd::virtual_86	InitWorkspaceMgrEx	documented	ref/secmdiframewnd.htm	virtual SECWorkspaceManagerEx* InitWorkspaceMgrEx(const CString& strAppKey, BOOL bRegistryMode = FALSE, CRuntimeClass* pWSClass = RUNTIME_CLASS(SECWorkspaceManagerEx), BOOL bSectionKey = FALSE)	differs: result, first parameter and defaults
+function	SECMDIFrameWnd::virtual_87	needs the reference	lead	-	-	returns the SECFrameWnd that is the first child of a bar, the docked frame
+function	SECMDIFrameWnd::virtual_88	needs the reference	lead	-	-	(CWnd*, BOOL): keeps the styles of a docked frame as window properties while it floats, and gives them back (0x688170)
+function	SECMDIFrameWnd::virtual_89	needs the reference	lead	-	-	(CWnd*): fits a docked frame into its floating frame (0x688295)
+function	SECMDIFrameWnd::virtual_90	needs the reference	-	-	-	-
+function	SECMDIFrameWnd::virtual_91	needs the reference	lead	-	-	(UINT): the menu with this number, from the frame, the document templates or the additional menus. Returns a HMENU (0x68a3d2)
+function	SECMDIFrameWnd::virtual_92	OnSetDefaultDockPosAndSize	documented	ref/secmultidoctemplate__dock_1.htm	-	differs: the parameters are a dock bar's number, a SECDockPos and a SECDockSize to fill (0x687d91), by pointer or reference. `Called to determine a value` where SECMultiDocTemplate::Dock gets none
+function	SECMDIFrameWnd::virtual_93	OnEnterIdle	MFC equal	AFXMSG_.H ON_WM_ENTERIDLE	afx_msg void OnEnterIdle(UINT nWhy, CWnd* pWho)	the message map at 0x755ef8 reaches slot 93 for WM_ENTERIDLE, and the function calls CFrameWnd::OnEnterIdle; virtual here
+function	SECMiniDockFrameWnd::move_and_recalc_layout	needs the reference	-	-	-	-
+function	SECShortcutBar::add_list	AddBar	documented	ref/secshortcutbar.htm	virtual SECListBar* AddBar(LPCTSTR lpszLabel, BOOL bRecalc = FALSE)	differs: returns SECListBar*, and the default is FALSE. The three AddBar are overloads: slots 47 to 49 have them in the reverse of the documented order
+function	SECShortcutBar::add_window	AddBar	documented	ref/secshortcutbar.htm	virtual SECBar* AddBar(CWnd* pWnd, LPCTSTR lpszLabel, BOOL bRecalc = FALSE); virtual SECBar* AddBar(CRuntimeClass* pViewClass, LPCTSTR lpszLabel, CCreateContext* pContext = NULL, BOOL bRecalc = FALSE, UINT nID = SEC_DEFAULT_ID)	differs: the second returns the SECBar*, not a CWnd* (0x68050e); the default of bRecalc is FALSE
+function	SECShortcutBar::can_add_bar	OnCreateBar	documented	ref/secshortcutbar.htm	virtual BOOL OnCreateBar(SECBar* pbar)	-
+function	SECShortcutBar::can_add_window	OnCreatePaneWnd	documented	ref/secshortcutbar.htm	virtual BOOL OnCreatePaneWnd(CWnd* pwnd)	-
+function	SECShortcutBar::can_hide_bar	OnDisableBar	documented	ref/secshortcutbar.htm	virtual BOOL OnDisableBar(int iIndex)	-
+function	SECShortcutBar::can_remove_bar	OnRemoveBar	documented	ref/secshortcutbar.htm	virtual BOOL OnRemoveBar(int iIndex)	-
+function	SECShortcutBar::can_select_bar	OnChangeBar	documented	ref/secshortcutbar.htm	virtual BOOL OnChangeBar(int iIndex)	-
+function	SECShortcutBar::can_show_bar	OnEnableBar	documented	ref/secshortcutbar.htm	virtual BOOL OnEnableBar(int iIndex)	-
+function	SECShortcutBar::create_list_bar	CreateNewListBar	documented	ref/secshortcutbar.htm	virtual SECListBar* CreateNewListBar() const	differs: const, and returns SECListBar*
+function	SECShortcutBar::create_resources	ConstructGDIObjects	documented	ref/secshortcutbar.htm	virtual void ConstructGDIObjects()	-
+function	SECShortcutBar::create_window_bar	CreateNewBar	documented	ref/secshortcutbar.htm	virtual SECBar* CreateNewBar() const	differs: const
+function	SECShortcutBar::delete_resources	DestructGDIObjects	documented	ref/secshortcutbar.htm	virtual void DestructGDIObjects()	-
+function	SECShortcutBar::do_add_window	needs the reference	-	-	-	-
+function	SECShortcutBar::do_insert_window	needs the reference	-	-	-	-
+function	SECShortcutBar::draw	needs the reference	-	-	-	-
+function	SECShortcutBar::find_visible_after	needs the reference	-	-	-	-
+function	SECShortcutBar::find_visible_before	needs the reference	-	-	-	-
+function	SECShortcutBar::get_bar	GetBarPtr	documented	ref/secshortcutbar.htm	SECBar* GetBarPtr(int iIndex) const	0x680aec returns NULL for a wrong index. GetBar, which returns a reference, is 0x680b10 and throws
+function	SECShortcutBar::get_bar_count	GetBarCount	documented	ref/secshortcutbar.htm	int GetBarCount() const	-
+function	SECShortcutBar::get_selected_bar	GetActiveBar	documented	ref/secshortcutbar.htm	SECBar& GetActiveBar() const	differs: returns a reference
+function	SECShortcutBar::hide_bar	DisableBar	documented	ref/secshortcutbar.htm	virtual void DisableBar(int iIndex)	disables, does not hide
+function	SECShortcutBar::insert_list	InsertBar	documented	ref/secshortcutbar.htm	virtual SECListBar* InsertBar(int iIndex, LPCTSTR lpszLabel, BOOL bRecalc = FALSE)	differs: returns SECListBar*, and the default is FALSE. Overloads as AddBar, slots 50 to 52
+function	SECShortcutBar::insert_window	InsertBar	documented	ref/secshortcutbar.htm	virtual SECBar* InsertBar(int iIndex, CWnd* pWnd, LPCTSTR lpszLabel, BOOL bRecalc = FALSE); virtual SECBar* InsertBar(int iIndex, CRuntimeClass* pViewClass, LPCTSTR lpszLabel, CCreateContext* pContext = NULL, BOOL bRecalc = FALSE, UINT uID = SEC_DEFAULT_ID)	differs: the second returns the SECBar*, not a CWnd* (0x68078e); the default of bRecalc is FALSE
+function	SECShortcutBar::layout	needs the reference	-	-	-	-
+function	SECShortcutBar::on_style_changed	OnStyleChange	documented	ref/secshortcutbar.htm	virtual void OnStyleChange(DWORD dwRemovedStyles, DWORD dwAddedStyles)	differs: protected
+function	SECShortcutBar::open_bar	needs the reference	-	-	-	-
+function	SECShortcutBar::place_bars	needs the reference	-	-	-	-
+function	SECShortcutBar::place_windows	needs the reference	-	-	-	-
+function	SECShortcutBar::redraw_bar	needs the reference	-	-	-	-
+function	SECShortcutBar::redraw_button	needs the reference	-	-	-	-
+function	SECShortcutBar::remove_bar	RemoveBar	documented	ref/secshortcutbar.htm	virtual void RemoveBar(int iIndex)	-
+function	SECShortcutBar::rename_bar	RenameBar	documented	ref/secshortcutbar.htm	virtual void RenameBar(int iIndex, LPCTSTR lpszLabel)	-
+function	SECShortcutBar::scroll_to_bar	needs the reference	-	-	-	-
+function	SECShortcutBar::select_bar	ActivateBar	documented	ref/secshortcutbar.htm	virtual void ActivateBar(int nIndex)	-1 closes all
+function	SECShortcutBar::set_sizes	needs the reference	-	-	-	-
+function	SECShortcutBar::show_bar	EnableBar	documented	ref/secshortcutbar.htm	virtual void EnableBar(int iIndex)	enables, does not show
+function	SECStatusBar::DrawItem	DrawItem	MFC equal	BARSTAT.CPP CStatusBar::DrawItem	virtual void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)	the toolkit compiled MFC's source anew (docs/reference/editor-libraries.md); `an interface equivalent replacement for CStatusBar` (ref/secstatusbar.htm)
+function	SECStatusBar::SetIndicators	SetIndicators	MFC equal	BARSTAT.CPP CStatusBar::SetIndicators	BOOL SetIndicators(const UINT* lpIDArray, int nIDCount)	the toolkit compiled MFC's source anew (docs/reference/editor-libraries.md); `an interface equivalent replacement for CStatusBar` (ref/secstatusbar.htm)
+function	SECStatusBar::SetPaneInfo	SetPaneInfo	MFC equal	BARSTAT.CPP CStatusBar::SetPaneInfo	void SetPaneInfo(int nIndex, UINT nID, UINT nStyle, int cxWidth)	the toolkit compiled MFC's source anew (docs/reference/editor-libraries.md); `an interface equivalent replacement for CStatusBar` (ref/secstatusbar.htm)
+function	SECStatusBar::SetPaneText	SetPaneText	MFC equal	BARSTAT.CPP CStatusBar::SetPaneText	BOOL SetPaneText(int nIndex, LPCTSTR lpszNewText, BOOL bUpdate = TRUE)	the toolkit compiled MFC's source anew (docs/reference/editor-libraries.md); `an interface equivalent replacement for CStatusBar` (ref/secstatusbar.htm)
+function	SECToolBarCmdPage::add_group	DefineBtnGroup	documented	ref/sectoolbarcmdpage.htm	void DefineBtnGroup(LPCTSTR lpszTitle, int nBtnCount, UINT* lpBtnIDs)	differs: the count is an int, and the numbers are not const
+function	SECToolBarCmdPage::add_menu_group	needs the reference	lead	-	-	collects the menu bar's buttons without a picture and calls 0x69db1d, a neighbour of DefineBtnGroup
+function	SECToolBarCmdPage::set_manager	SetManager	documented	ref/sectoolbarcmdpage.htm	void SetManager(SECToolBarManager* pManager)	-
+function	SECToolBarManager::add_menus	SetMenuInfo	documented	guide/Using_the_Menu_Bar_Class.htm	-	differs: no static function. A member with `...` is __cdecl and gets `this` as its first argument on the stack, which our header declares as a parameter. The guide shows the call; by SECMenuBar::SetMenuInfo (ref/secmenubar.htm) it is BOOL SetMenuInfo(int nCount, UINT nIDMenu, ...), and 0x69c392 reads its parameters so
+function	SECToolBarManager::create_tool_bars	SetDefaultDockState	documented	ref/sectoolbarmanager.htm	virtual void SetDefaultDockState()	-
+function	SECToolBarManager::define_tool_bar	DefineDefaultToolBar	documented	ref/sectoolbarmanager.htm	void DefineDefaultToolBar(UINT nID, const CString& strTitle, UINT nToolbarID, UINT& nRetButtonCount, UINT*& pRetButtonArray, DWORD dwAlignment = CBRS_ALIGN_ANY, UINT nDockBarID = AFX_IDW_DOCKBAR_TOP, UINT nDockNextToID = NULL, BOOL bDocked = TRUE, BOOL bVisible = TRUE)	differs: the 8th parameter is the UINT nDockNextToID, no BOOL
+function	SECToolBarManager::load_pictures	LoadToolBarResource	documented	ref/sectoolbarmanager.htm	BOOL LoadToolBarResource(UINT nIDStdBmp, UINT nIDLargeBmp = 0)	differs: a default for the second parameter
+function	SECToolBarManager::set_button_infos	SetButtonMap	documented	ref/sectoolbarmanager.htm	void SetButtonMap(const SECBtnMapEntry* pMap)	differs: the type is SECBtnMapEntry
+function	SECToolBarManager::set_look	EnableCoolLook	documented	ref/sectoolbarmanager.htm	void EnableCoolLook(BOOL bEnable = TRUE, DWORD dwExCoolLookStyles = CBRS_EX_COOLBORDERS | CBRS_EX_GRIPPER)	differs: the first parameter is a BOOL; both have defaults. The editor's 0x300 is the default
+function	SECToolBarManager::virtual_11	ToolBarUnderRect	documented	ref/sectoolbarmanager.htm	virtual SECCustomToolBar* ToolBarUnderRect(const CRect& rect) const	differs: result, parameter and const
+function	SECToolBarManager::virtual_12	ToolBarFromID	documented	ref/sectoolbarmanager.htm	virtual SECCustomToolBar* ToolBarFromID(const UINT nToolBarID) const	differs: result and const
+function	SECToolBarManager::virtual_14	needs the reference	lead	-	-	no parameter, returns TRUE: gives all toolbars small or large pictures after the setting for large buttons changed (0x69cf7c)
+function	SECToolBarManager::virtual_15	needs the reference	lead	-	-	no parameter: gives every toolbar of the frame this manager and its pictures, and calls SetDefaultDockState if there is none (0x69cff9)
+function	SECToolBarsBase::set_manager	SetManager	documented	guide/Using_the_Customizable_T.htm	-	the guide calls it on a SECToolBarsPage; the parameter is that of SECToolBarCmdPage::SetManager
+function	SECWorkbook::show_tabs	SetWorkbookMode	documented	ref/secworkbook.htm	void SetWorkbookMode(BOOL bEnabled = TRUE)	differs: a default
+function	SECWorkbook::virtual_100	GetTabLabel	documented	ref/secworkbook.htm	virtual const TCHAR* GetTabLabel(SECWorksheet* pSheet) const	differs: result, parameter and const
+function	SECWorkbook::virtual_101	needs the reference	lead	-	-	(POINT*, int width of the icon, RECT*): BOOL, the place of the label on the tab (0x68634a)
+function	SECWorkbook::virtual_102	OnDrawTab	documented	ref/secworkbook.htm	virtual void OnDrawTab(CDC* pDC, SECWorksheet* pSheet)	differs: the parameters
+function	SECWorkbook::virtual_103	needs the reference	lead	-	-	(CDC*): draws the border around the client window (0x6869f9)
+function	SECWorkbook::virtual_104	OnDrawTabIconAndLabel	documented	ref/secworkbook.htm	virtual void OnDrawTabIconAndLabel(CDC* pDC, SECWorksheet* pSheet)	differs: the parameters
+function	SECWorkbook::virtual_105	GetTabIcon	documented	ref/secworkbook.htm	virtual HICON GetTabIcon(SECWorksheet* pSheet) const	differs: result, parameter and const
+function	SECWorkbook::virtual_106	SetTabIcon	documented	ref/secworkbook.htm	virtual BOOL SetTabIcon(SECWorksheet* pSheet, HICON hIcon, BOOL bRedraw = TRUE)	differs: result and parameters
+function	SECWorkbook::virtual_94	needs the reference	lead	-	-	(LPRECT): the client window with the border around it (0x685fdf)
+function	SECWorkbook::virtual_95	needs the reference	lead	-	-	(SECWorksheet*): BOOL, asked when a tab is clicked (0x68708c); FALSE refuses the click
+function	SECWorkbook::virtual_96	AddSheet	documented	ref/secworkbook.htm	virtual void AddSheet(SECWorksheet* pSheet)	differs: the parameter
+function	SECWorkbook::virtual_97	RemoveSheet	documented	ref/secworkbook.htm	virtual void RemoveSheet(SECWorksheet* pSheet)	differs: the parameter
+function	SECWorkbook::virtual_98	needs the reference	lead	-	-	(SECWorksheet*): BOOL, whether the whole label fits on the tab; for the tool tip of a cut label (0x686067)
+function	SECWorkbook::virtual_99	needs the reference	lead	-	-	(SECWorksheet*, POINT*&, int&): makes the seven points of the tab's outline, which the caller deletes (0x68613a)
+function	sec_reposition_window	needs the reference	lead	WINCORE.CPP AfxRepositionWindow	-	AfxRepositionWindow with a fourth parameter for flags: the same steps
+class	SECButtonInfo	SECBtnMapEntry	documented	ref/sectoolbarmanager__setbuttonmap.htm	-	the entries that BEGIN_BUTTON_MAP and its macros write
+class	SECDockBar::t_place	SECDockPos	documented	ref/secmdiframewnd__dockcontrolbarex.htm	-	differs: a type of its own (sbardock.h), not inside SECDockBar. The guide builds one: `dockbar row 3, col 2: SECDockPos pos(3,2)` (guide/Using_the_Docking_Views_Architecture.htm)
+class	SECMDIFrameWnd::t_dock_share	SECDockSize	documented	ref/secmdiframewnd__dockcontrolbarex.htm	-	differs: a type of its own (sbardock.h), not inside SECMDIFrameWnd. The guide builds one: `50% width, 100 height: SECDockSize size(0.50f,100)` (guide/Using_the_Docking_Views_Architecture.htm)
+class	SECSystemData	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	MFC's AUX_DATA, cut to what the toolkit's copies of MFC's functions need: 0x69651a is its constructor, 0x696560 its UpdateSysColors
+enum	t_sec_bar_style	needs the reference	lead	guide/Extended_ControlBar_Styl.htm	-	the guide calls them `extended control bar styles`. Others with proven values: CBRS_EX_STDCONTEXTMENU 0x1, CBRS_EX_STRETCH_ON_SIZE 0x2, CBRS_EX_ALLOW_MDI_FLOAT 0x20, CBRS_EX_SIZE_TO_FIT 0x40
+enumerator	-::k_sec_drag_help_id	needs the reference	-	-	-	-
+enumerator	t_sec_bar_style::k_sec_bar_border_space	CBRS_EX_BORDERSPACE	documented	guide/Extended_ControlBar_Styl.htm	-	-
+enumerator	t_sec_bar_style::k_sec_bar_close_button	CBRS_EX_GRIPPER_CLOSE	documented	guide/Extended_ControlBar_Styl.htm	-	-
+enumerator	t_sec_bar_style::k_sec_bar_expand_button	CBRS_EX_GRIPPER_EXPAND	documented	guide/Extended_ControlBar_Styl.htm	-	-
+enumerator	t_sec_bar_style::k_sec_bar_fixed_size	CBRS_EX_UNIDIRECTIONAL	documented	guide/Extended_ControlBar_Styl.htm	-	differs: sized in one direction at a time, not fixed. A floating bar without it gets a frame for all directions
+enumerator	t_sec_bar_style::k_sec_bar_gripper	CBRS_EX_GRIPPER	documented	guide/Extended_ControlBar_Styl.htm	-	-
+enumerator	t_sec_bar_style::k_sec_bar_in_fixed_row	CBRS_EX_DRAWBORDERS	documented	guide/Extended_ControlBar_Styl.htm	-	differs: DrawBorders gives the lines their color only with this bit
+enumerator	t_sec_bar_style::k_sec_bar_maximized	CBRS_EX_FULL_ROW	documented	guide/Extended_ControlBar_Styl.htm	-	differs: `always occupies entire row`; 0x68e7ba puts a row's end on both sides
+enumerator	t_sec_bar_style::k_sec_bar_own_borders	CBRS_EX_COOLBORDERS	documented	guide/Extended_ControlBar_Styl.htm	-	-
+variable	SECDockBar::s_edge_height	needs the reference	-	-	-	-
+variable	SECDockBar::s_edge_width	needs the reference	-	-	-	-
+variable	SECDockBar::s_splitter_height	needs the reference	-	-	-	-
+variable	SECDockBar::s_splitter_width	needs the reference	-	-	-	-
+variable	g_sec_moves_without_redraw	SECControlBar::m_bOptimizedRedrawEnabled	documented	ref/seccontrolbar__m_boptimizedredrawenabled.htm	static BOOL m_bOptimizedRedrawEnabled	differs: a static member of SECControlBar, no global variable. OnSize and the dock bar add SWP_NOREDRAW for it; it stands behind the class record of SECControlBar
+variable	g_sec_shows_tabs	needs the reference	lead	ref/secworkbook.htm	-	SetWorkbookMode copies its parameter to it
+variable	g_sec_system_data	needs the reference	lead	AUXDATA.CPP afxData	-	MFC's afxData, which the copies of its functions read
+member	SECButtonInfo::button_class	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	chosen by the macro: STD_BUTTON, COMBO_BUTTON, TEXT_BUTTON, TWOPART_BUTTON
+member	SECButtonInfo::control_id	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ComboID of the macro COMBO_BUTTON
+member	SECButtonInfo::control_style	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ComboStyle of the macro COMBO_BUTTON
+member	SECButtonInfo::height	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ComboHeight of the macro COMBO_BUTTON
+member	SECButtonInfo::id	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ButtonID of the macro COMBO_BUTTON
+member	SECButtonInfo::smallest_width	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ComboMinWidth of the macro COMBO_BUTTON
+member	SECButtonInfo::style	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter Style of the macro COMBO_BUTTON
+member	SECButtonInfo::unknown_1c	needs the reference	-	-	-	-
+member	SECButtonInfo::width	needs the reference	lead	guide/Toolbar_Button_Map.htm	-	the parameter ComboDefWidth of the macro COMBO_BUTTON
+member	SECControlBar::m_border_space	m_rcBorderSpace	documented	ref/seccontrolbar.htm	CRect m_rcBorderSpace	-
+member	SECControlBar::m_can_contract	needs the reference	-	-	-	-
+member	SECControlBar::m_can_expand	needs the reference	-	-	-	-
+member	SECControlBar::m_close_button_rect	m_rcGripperCloseButton	documented	ref/seccontrolbar.htm	CRect m_rcGripperCloseButton	-
+member	SECControlBar::m_close_button_state	needs the reference	-	-	-	-
+member	SECControlBar::m_column	m_dwMRUDockingState	documented	ref/seccontrolbar.htm	DWORD m_dwMRUDockingState	differs: no column. 0x69116a keeps m_dwDockStyle here while `Allow Docking` is off
+member	SECControlBar::m_expand_button_rect	m_rcGripperExpandButton	documented	ref/seccontrolbar.htm	CRect m_rcGripperExpandButton	-
+member	SECControlBar::m_expand_button_state	needs the reference	-	-	-	-
+member	SECControlBar::m_extended_style	m_dwExStyle	documented	ref/seccontrolbar.htm	DWORD m_dwExStyle	-
+member	SECControlBar::m_floating_size	m_szFloat	documented	ref/seccontrolbar.htm	CSize m_szFloat	-
+member	SECControlBar::m_gripper	m_GripperInfo	documented	ref/seccontrolbar.htm	SECGripperInfo m_GripperInfo	-
+member	SECControlBar::m_height_share	m_fDockedPctWidth	documented	ref/seccontrolbar.htm	float m_fDockedPctWidth	differs: no height. SECDockContext::ToggleDocking keeps m_fPctWidth here while the bar floats
+member	SECControlBar::m_horizontal_size	m_szDockHorz	documented	ref/seccontrolbar.htm	CSize m_szDockHorz	-
+member	SECControlBar::m_is_horizontal	needs the reference	-	-	-	-
+member	SECControlBar::m_last_size	m_ptDockHorz	documented	ref/seccontrolbar.htm	CPoint m_ptDockHorz	differs: a CPoint, where the bar stands when docked horizontally. Placed by the documented order: every member around it is proven by its use, and only the constructor touches this one
+member	SECControlBar::m_manager	m_pManager	documented	ref/seccontrolbar.htm	SECControlBarManager* m_pManager	differs: SECControlBarManager*, not void*
+member	SECControlBar::m_unknown_12c	needs the reference	lead	ref/seccontrolbar__initlayoutinfo.htm	-	the layout information that InitLayoutInfo (0x69054b) makes and DeleteLayoutInfo (0x69060f) deletes; a pointer to an array of windows and rectangles
+member	SECControlBar::m_unknown_130	needs the reference	lead	-	-	a window that DoPaint redraws
+member	SECControlBar::m_vertical_size	m_szDockVert	documented	ref/seccontrolbar.htm	CSize m_szDockVert	-
+member	SECControlBar::m_width_share	m_fPctWidth	documented	ref/seccontrolbar.htm	float m_fPctWidth	the share of the dock bar, along its direction
+member	SECControlBarManager::m_frame	needs the reference	lead	ref/seccontrolbarmanager.htm	-	GetFrameWnd returns it
+member	SECCustomToolBar::m_buttons	m_btns	documented	guide/Using_the_Customizable_T.htm	-	its elements are used as SECStdBtn* without a cast, so probably a typed array
+member	SECCustomToolBar::m_unknown_134	needs the reference	-	-	-	-
+member	SECDockBar::m_changed_bar	needs the reference	-	-	-	-
+member	SECDockBar::m_client_edges	needs the reference	-	-	-	-
+member	SECDockBar::m_is_redrawing_edges	needs the reference	-	-	-	-
+member	SECDockBar::m_moved_bars	m_arrInvalidBars	documented	ref/seccontrolbar__ondestroy.htm	-	`a list of invalidated control bars used to implement deferred painting`: DoPaint redraws them, and SECControlBar::OnDestroy (0x690415) takes the bar out
+member	SECDockBar::m_smallest_share	needs the reference	-	-	-	-
+member	SECDockBar::m_splitters	needs the reference	-	-	-	-
+member	SECDockBar::m_unknown_e0	needs the reference	lead	-	-	the second parameter of the constructor; TRUE for the dock bar inside a MDI child frame (0x68b516)
+member	SECDockBar::m_unknown_e4	needs the reference	lead	ref/secframewnd__enabledocking.htm	-	the extended style that the frame's EnableDocking hands to Create; SEC_DOCKBAR_NOWEIGHT is the only documented one
+member	SECDockBar::m_unknown_e8	needs the reference	-	-	-	-
+member	SECDockBar::m_unknown_f4	needs the reference	-	-	-	-
+member	SECDockBar::m_unknown_fc	needs the reference	-	-	-	-
+member	SECDockBar::t_place::column	needs the reference	lead	ref/secmdiframewnd__dockcontrolbarex.htm	-	differs: the first member is the ROW. 0x68e366 counts it down at the ends of rows, and DockControlBarEx stores nRow here
+member	SECDockBar::t_place::is_new_row	needs the reference	lead	-	-	differs: bits. 1 counts the rows from the end, 2 the columns, 4 is a new row (0x68e366)
+member	SECDockBar::t_place::row	needs the reference	lead	ref/secmdiframewnd__dockcontrolbarex.htm	-	differs: the second member is the COLUMN: 0x68e366 counts it down at the visible bars of the row, and DockControlBarEx stores nCol here
+member	SECDockContext::m_last_index	needs the reference	-	-	-	-
+member	SECDockContext::m_last_rect	needs the reference	-	-	-	-
+member	SECDockContext::m_sizes	needs the reference	-	-	-	-
+member	SECDockContext::m_start_point	needs the reference	-	-	-	-
+member	SECDockContext::m_unknown_c8	needs the reference	-	-	-	-
+member	SECDockContext::m_unknown_d4	needs the reference	-	-	-	-
+member	SECGripperInfo::m_border	needs the reference	-	-	-	-
+member	SECGripperInfo::m_close_text	needs the reference	-	-	-	-
+member	SECGripperInfo::m_contract_text	needs the reference	-	-	-	-
+member	SECGripperInfo::m_expand_text	needs the reference	-	-	-	-
+member	SECGripperInfo::m_horizontal_spaces	needs the reference	-	-	-	-
+member	SECGripperInfo::m_vertical_spaces	needs the reference	-	-	-	-
+member	SECListBoxEditor::m_browse_button	m_btnBrowse	documented	ref/seclistboxeditor.htm	CButton m_btnBrowse	-
+member	SECListBoxEditor::m_button_rects	m_rcButtons	documented	ref/seclistboxeditor.htm	CRect m_rcButtons[NUM_BUTTONS]	-
+member	SECListBoxEditor::m_edit	m_pEdit	documented	ref/seclistboxeditor.htm	SECListBoxEdit* m_pEdit	differs: SECListBoxEdit*, not CEdit*
+member	SECListBoxEditor::m_flags	m_iFlags	documented	ref/seclistboxeditor.htm	int m_iFlags	differs: an int
+member	SECListBoxEditor::m_has_buttons	m_bUseButton	documented	ref/seclistboxeditor.htm	BOOL m_bUseButton[NUM_BUTTONS]	-
+member	SECListBoxEditor::m_is_attached	m_bInitialized	documented	ref/seclistboxeditor.htm	BOOL m_bInitialized	-
+member	SECListBoxEditor::m_is_cancelled	m_bEscape	documented	ref/seclistboxeditor.htm	BOOL m_bEscape	-
+member	SECListBoxEditor::m_is_new	m_bAddInProgress	documented	ref/seclistboxeditor.htm	BOOL m_bAddInProgress	-
+member	SECListBoxEditor::m_listbox	m_pHelper	documented	ref/seclistboxeditor.htm	SECListBoxEditorHelper* m_pHelper	differs: SECListBoxEditorHelper*, not CListBox*. Initialize makes the object, 0x44 bytes, and GetListBoxPtr returns it
+member	SECListBoxEditor::m_moved_from	mnChangedLine	documented	ref/seclistboxeditor.htm	int mnChangedLine	-
+member	SECListBoxEditor::m_moved_to	mnNewLine	documented	ref/seclistboxeditor.htm	int mnNewLine	-
+member	SECListBoxEditor::m_old_text	m_strRenameOldName	documented	ref/seclistboxeditor.htm	CString m_strRenameOldName	-
+member	SECListBoxEditor::m_spaces_to_tab	mnSpaces	documented	ref/seclistboxeditor.htm	int mnSpaces	-
+member	SECListBoxEditor::m_tab_on_space	mbQuick	documented	ref/seclistboxeditor.htm	BOOL mbQuick	-
+member	SECListBoxEditor::m_title_height	m_calcdHeight	documented	ref/seclistboxeditor.htm	int m_calcdHeight	-
+member	SECListBoxEditor::m_tool_tip	m_ToolTip	documented	ref/seclistboxeditor.htm	CToolTipCtrl m_ToolTip	-
+member	SECMDIChildWnd::m_menu	needs the reference	-	-	-	-
+member	SECMDIChildWnd::m_unknown_c4	needs the reference	lead	guide/Using_the_Menu_Bar_Class.htm	-	the first is the number of the menu that OnMDIActivate hands to ActivateMenu
+member	SECMDIChildWnd::m_unknown_d0	needs the reference	-	-	-	-
+member	SECMDIChildWnd::m_unknown_d4	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_active_docked_frame	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_child_frame_class	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_default_menu_id	needs the reference	lead	ref/secmdiframewnd.htm	-	the number of the menu without a child, which ActivateMenu shows for 0 and -1
+member	SECMDIFrameWnd::m_dock_bar_class	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_is_activating	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_menu	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_menu_bar	m_pMenuBar	documented	guide/Using_the_Menu_Bar_Class.htm	-	`m_pMenuBar is a member variable of SECFrameWnd or SECMDIFrameWnd`
+member	SECMDIFrameWnd::m_menu_id	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_next_child_position	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_tool_bar_manager	m_pControlBarManager	documented	guide/Using_the_Customizable_T.htm	SECControlBarManager* m_pControlBarManager	differs: SECControlBarManager*, not void*. The type also in ref/secframewnd__m_pcontrolbarmanager.htm
+member	SECMDIFrameWnd::m_unknown_110	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_114	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_11c	needs the reference	lead	-	-	the plug-in that OnCreate makes for the menu bar or for pictures in menus, SECMenuBarFeature or SECBmpMenuPlugIn
+member	SECMDIFrameWnd::m_unknown_120	needs the reference	lead	guide/Using_the_Menu_Bar_Class.htm	-	the first parameter of EnableBmpMenus
+member	SECMDIFrameWnd::m_unknown_124	needs the reference	lead	guide/Using_the_Menu_Bar_Class.htm	-	the second parameter of EnableBmpMenus
+member	SECMDIFrameWnd::m_unknown_12c	needs the reference	lead	ref/secmdiframewnd.htm	-	a map from numbers to menus, which slot 91 searches last; LoadAdditionalMenus is what fills one
+member	SECMDIFrameWnd::m_unknown_150	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_16c	needs the reference	lead	ref/secmdiframewnd.htm	-	the manager that InitWorkspaceMgrEx makes and returns
+member	SECMDIFrameWnd::m_unknown_170	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_174	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_188	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_c0	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_ec	needs the reference	lead	ref/secframewnd.htm	-	three members: how the caption's text is aligned (SetCaptionTextAlign), whether the frame is active, and whether EnableCustomCaption is on. SECFrameWnd documents m_uiTextAlign, m_bActive and m_bHandleCaption
+member	SECMDIFrameWnd::m_unknown_f8	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::m_unknown_fc	needs the reference	-	-	-	-
+member	SECMDIFrameWnd::t_dock_share::index	needs the reference	lead	ref/secmdiframewnd__dockcontrolbarex.htm	-	DockControlBarEx stores 0; nothing reads it there
+member	SECMDIFrameWnd::t_dock_share::length	needs the reference	lead	ref/secmdiframewnd__dockcontrolbarex.htm	-	the parameter nHeight of DockControlBarEx
+member	SECMDIFrameWnd::t_dock_share::share	needs the reference	lead	ref/secmdiframewnd__dockcontrolbarex.htm	-	the parameter fPctWidth of DockControlBarEx
+member	SECMDIMenuBar::m_unknown_1ec	needs the reference	-	-	-	-
+member	SECMenuBar::m_unknown_1a4	needs the reference	-	-	-	-
+member	SECMiniDockFrameWnd::m_sec_dock_bar	needs the reference	lead	AFXPRIV.H CMiniDockFrameWnd	-	CMiniDockFrameWnd::m_wndDockBar is the member of MFC in the base
+member	SECShortcutBar::m_bars	needs the reference	lead	ref/secshortcutbar.htm	-	CreateBarIterator runs through it
+member	SECShortcutBar::m_brush	needs the reference	lead	ref/secshortcutbar.htm	-	SetBackFillColor sets it
+member	SECShortcutBar::m_button_size	needs the reference	-	-	-	-
+member	SECShortcutBar::m_face_color	needs the reference	lead	ref/secshortcutbar.htm	-	SetBkColor sets it (0x68121b)
+member	SECShortcutBar::m_font_name	needs the reference	lead	ref/secshortcutbar.htm	-	GetFontName returns it
+member	SECShortcutBar::m_has_selection	needs the reference	-	-	-	-
+member	SECShortcutBar::m_horizontal_font	needs the reference	-	-	-	-
+member	SECShortcutBar::m_list_bar_class	needs the reference	lead	ref/secshortcutbar.htm	-	GetListBarClass returns it
+member	SECShortcutBar::m_list_class	needs the reference	lead	ref/secshortcutbar.htm	-	GetListCtrlClass returns it
+member	SECShortcutBar::m_orientation	needs the reference	lead	ref/secshortcutbar.htm	-	GetAlignStyle returns it: SEC_OBS_VERT 1, SEC_OBS_HORZ 2
+member	SECShortcutBar::m_selected_index	needs the reference	lead	ref/secshortcutbar.htm	-	GetActiveIndex returns it; HasActiveBar compares it with -1
+member	SECShortcutBar::m_size	needs the reference	-	-	-	-
+member	SECShortcutBar::m_style	needs the reference	lead	ref/secshortcutbar.htm	-	GetBarStyle returns it: SEC_OBS_ANIMATESCROLL 0x10, SEC_OBS_BUTTONFEEDBACK 0x20
+member	SECShortcutBar::m_text_color	needs the reference	lead	ref/secshortcutbar.htm	-	SetTextColor sets it (0x681188)
+member	SECShortcutBar::m_unknown_3c	needs the reference	-	-	-	-
+member	SECShortcutBar::m_unknown_44	needs the reference	lead	ref/secshortcutbar.htm	-	among them, from 0x50: GetFontPointSize, GetAnimationSpeed and GetAnimationStep return one each
+member	SECShortcutBar::m_unknown_60	needs the reference	-	-	-	-
+member	SECShortcutBar::m_unknown_b4	needs the reference	-	-	-	-
+member	SECShortcutBar::m_vertical_font	needs the reference	-	-	-	-
+member	SECShortcutBar::m_window_bar_class	needs the reference	lead	ref/secshortcutbar.htm	-	GetBarClass returns it
+member	SECStatusBar::m_unknown_134	m_nMinHeight	MFC equal	AFXEXT.H CStatusBar	int m_nMinHeight	its only member
+member	SECStdBtn::m_id	m_nID	documented	guide/Using_the_Customizable_T.htm	-	m_btns[nIndex]->m_nID; the next member is m_nStyle (guide/Toolbar_Button_Styles.htm)
+member	SECSystemData::arrow_cursor	hcurArrow	MFC equal	AUXDATA.CPP AUX_DATA::AUX_DATA	-	LoadCursor(NULL, IDC_ARROW)
+member	SECSystemData::border_height	cyBorder2	MFC equal	AUXDATA.CPP AUX_DATA::AUX_DATA	-	2 for Windows 4, 1 before; the copies of MFC's functions read it in the place of afxData.cyBorder2
+member	SECSystemData::border_width	cxBorder2	MFC equal	AUXDATA.CPP AUX_DATA::AUX_DATA	-	2 for Windows 4, 1 before
+member	SECSystemData::cursors	needs the reference	-	-	-	-
+member	SECSystemData::dark_shadow	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_3DDKSHADOW, not in AUX_DATA
+member	SECSystemData::face	clrBtnFace	MFC equal	AUXDATA.CPP AUX_DATA::UpdateSysColors	-	COLOR_BTNFACE
+member	SECSystemData::highlight	clrBtnHilite	MFC equal	AUXDATA.CPP AUX_DATA::UpdateSysColors	-	COLOR_BTNHIGHLIGHT
+member	SECSystemData::is_windows_4	bWin4	MFC equal	AUXDATA.CPP AUX_DATA::AUX_DATA	-	GetVersion() >= 4; DrawBorders and DrawFocusRect read it in the place of afxData.bWin4
+member	SECSystemData::light	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_3DLIGHT, not in AUX_DATA
+member	SECSystemData::selected_text	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_HIGHLIGHTTEXT, not in AUX_DATA
+member	SECSystemData::selection	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_HIGHLIGHT, not in AUX_DATA
+member	SECSystemData::shadow	clrBtnShadow	MFC equal	AUXDATA.CPP AUX_DATA::UpdateSysColors	-	COLOR_BTNSHADOW
+member	SECSystemData::window	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_WINDOW, not in AUX_DATA
+member	SECSystemData::window_frame	clrWindowFrame	MFC equal	AUXDATA.CPP AUX_DATA::UpdateSysColors	-	COLOR_WINDOWFRAME
+member	SECSystemData::window_text	needs the reference	lead	AUXDATA.CPP AUX_DATA	-	COLOR_WINDOWTEXT, not in AUX_DATA
+member	SECToolBarCmdPage::m_groups	needs the reference	lead	ref/sectoolbarcmdpage.htm	-	what DefineBtnGroup fills
+member	SECToolBarCmdPage::m_unknown_a0	needs the reference	lead	ref/sectoolbarcmdpage.htm	-	the first of the three is the manager of SetManager, the last an array that the destructor deletes
+member	SECToolBarManager::m_unknown_8	needs the reference	-	-	-	-
+member	SECToolBarsBase::m_unknown_4	needs the reference	-	-	-	-
+member	SECToolBarsPage::m_unknown_ac	needs the reference	-	-	-	-
+member	SECWorkbook::m_client	needs the reference	-	-	-	-
+member	SECWorkbook::m_client_rect	needs the reference	-	-	-	-
+member	SECWorkbook::m_font	needs the reference	-	-	-	-
+member	SECWorkbook::m_pens	needs the reference	-	-	-	-
+member	SECWorkbook::m_sheets	needs the reference	lead	ref/secworkbook.htm	-	GetWorksheet indexes it, GetSheetCount returns its size
+member	SECWorkbook::m_shows_icons	needs the reference	lead	ref/secworkbook.htm	-	SetShowIcons sets it
+member	SECWorkbook::m_shows_tabs	m_bWorkbookMode	documented	guide/Workspace_Manager.htm	-	`BOOL bWorkbookMode=pWB->m_bWorkbookMode`, of SECWorkbookWnd, the class's later name
+member	SECWorkbook::m_tab_height	needs the reference	-	-	-	-
+member	SECWorkbook::m_tab_width	needs the reference	-	-	-	-
+member	SECWorkbook::m_tool_tip	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_1b0	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_1e0	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_1e4	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_1e8	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_1ec	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_200	needs the reference	-	-	-	-
+member	SECWorkbook::m_unknown_204	needs the reference	-	-	-	-
+member	SECWorksheet::m_icon	needs the reference	lead	ref/secworkbook.htm	-	SetTabIcon sets it, GetTabIcon returns it
+member	SECWorksheet::m_index	m_nPosition	documented	guide/Benefits_of_MDI_Alternat.htm	-	`These members are expected to assign values to SECWorksheetWnd::m_nPosition`: AddSheet and RemoveSheet do; SECWorksheetWnd is the class's later name
+member	SECWorksheet::m_unknown_f0	needs the reference	lead	-	-	TRUE while the mouse button is down on the tab (0x68708c, 0x687187)

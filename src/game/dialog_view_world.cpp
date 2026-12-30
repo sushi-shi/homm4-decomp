@@ -30,6 +30,7 @@
 #include "shared_ptr.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "tile_height.h"
 #include "tile_size.h"
 #include "toggle_button.h"
 
@@ -291,7 +292,7 @@ namespace
 	{
 		t_screen_point size = adventure_map.get_view_size();
 
-		return t_screen_rect(0, -255, size.x, size.y);
+		return t_screen_rect(0, -k_max_tile_height, size.x, size.y);
 	}
 
 	class t_compare_depth

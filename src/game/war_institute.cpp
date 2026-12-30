@@ -19,6 +19,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "random.h"
 #include "school_subtype.h"
 #include "simple_dialog.h"
@@ -85,7 +86,7 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	center.y += 45;
 
-	rect = t_screen_rect(0, 0, 52, 52);
+	rect = t_screen_rect(0, 0, k_small_portrait_size, k_small_portrait_size);
 
 	t_window* portrait = new t_creature_icon_window(rect, window, hero, false);
 

@@ -287,7 +287,7 @@ member -::t_strength_page_base::m_maximum	0	-	2	number	counter or start value
 member -::t_strength_page_base::m_maximum	1	-	1	number	counter or start value
 member -::t_strength_page_base::m_minimum	0	-	2	number	counter or start value
 member -::t_strength_page_base::m_minimum	1	-	1	number	counter or start value
-member -::t_tab_ctrl_base::m_selection	-1	-	6	no name	-1: nothing is chosen
+member -::t_tab_ctrl_base::m_selection	-1	-	6	named	k_no_tab
 member -::t_tab_ctrl_base::m_selection	0	-	1	index	
 member -::t_targeted_action_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
 member -::t_targeted_expression_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
@@ -325,8 +325,8 @@ member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	2	-	3	amount
 member t_abstract_adventure_map::t_params::size	76	-	1	original	k_small_map_size fits, but its header moves import_text (0x54be90) to 99.97
 member t_adv_object_listing_window_base::t_impl::m_end_tool	0	-	2	index	
 member t_adv_object_listing_window_base::t_impl::m_first_tool	0	-	2	index	
-member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	no name	-1: nothing is chosen
-member t_adv_object_palette_metagroup_page::m_selected_group	-1	-	2	no name	-1: no group is chosen
+member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	named	t_adv_object_listing_window_base::k_no_selection
+member t_adv_object_palette_metagroup_page::m_selected_group	-1	-	2	named	t_adv_object_palette_metagroup_page::k_no_group
 member t_adv_object_palette_metagroup_page::m_selected_group	0	-	1	index	
 member t_basic_isometric_map::m_levels	1	-	5	amount	
 member t_campaign_position_choice::t_position::portrait	-1	-	3	no name	-1: any portrait
@@ -389,7 +389,7 @@ member t_obstacle_paint_brush_layer::m_outer_extension	0	-	2	number	counter or s
 member t_obstacle_paint_brush_layer::m_outer_extension	1	-	1	number	counter or start value
 member t_obstacle_paint_brush_layer::m_width	1	-	1	geometry	
 member t_obstacle_paint_brush_layer_entry::m_weight	100	-	2	number	counter or start value
-member t_patrol_info_pane::m_type	-1	-	2	library	-1: no button of the group is set, as DDX_Radio takes it; MFC has no name
+member t_patrol_info_pane::m_type	-1	-	2	named	t_patrol_info_pane::k_no_type
 member t_qualified_adv_object_type::m_major_subtype	0	k_town_life	3	number	0 where a type has no subtype; k_town_life is that of towns
 member t_screen_point::x	0	-	56	geometry	
 member t_screen_point::x	1	-	4	geometry	
@@ -573,7 +573,7 @@ parameter enum_incr(amount)	2	-	2	transport
 parameter enum_subtract(amount)	1	-	1	transport	
 parameter get_creature_name(count)	1	-	4	amount	
 parameter get_creature_name(count)	2	-	5	amount	
-parameter get_random_monster_experience_range(level)	3	-	1	amount	highest level of a random monster; the game has the same 3
+parameter get_random_monster_experience_range(level)	3	-	1	named	k_random_monster_level
 parameter get_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
 parameter get_window_int(minimum)	0	-	4	amount	
 parameter get_window_int(minimum)	1	-	4	amount	
@@ -709,7 +709,7 @@ result std::list::size()	1	-	3	amount
 result std::map::size()	1	-	2	amount	
 result std::vector::size()	0	-	13	amount	
 result std::vector::size()	1	-	15	amount	
-result t_adv_object_listing_window_base::t_impl::hit_test()	-1	-	4	no name	-1: no object under the mouse
+result t_adv_object_listing_window_base::t_impl::hit_test()	-1	-	4	named	t_adv_object_listing_window_base::k_no_selection
 result t_counted_set::erase()	0	-	1	amount	
 result t_counted_set::erase()	1	-	1	amount	
 result t_deflate_filter::close()	-1	EOF	5	named	EOF, for which its two callers ask

@@ -864,16 +864,16 @@ index of get_rank_creature::creatures	8	-	2	index	row of the list, one by one
 index of get_rank_creature::creatures	9	-	2	index	row of the list, one by one
 index of gz_magic	0	-	2	index	first or fixed element
 index of gz_magic	1	-	2	index	first or fixed element
-index of k_army_size_names	0	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	1	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	2	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	3	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	4	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	5	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	6	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	7	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	8	-	1	no name	size class of an army, from few to thousands
-index of k_army_size_names	9	-	1	no name	size class of an army, from few to thousands
+index of k_army_size_names	0	-	1	named	k_army_size_few
+index of k_army_size_names	1	-	1	named	k_army_size_several
+index of k_army_size_names	2	-	1	named	k_army_size_band
+index of k_army_size_names	3	-	1	named	k_army_size_dozens
+index of k_army_size_names	4	-	1	named	k_army_size_scores
+index of k_army_size_names	5	-	1	named	k_army_size_company
+index of k_army_size_names	6	-	1	named	k_army_size_hundreds
+index of k_army_size_names	7	-	1	named	k_army_size_host
+index of k_army_size_names	8	-	1	named	k_army_size_legion
+index of k_army_size_names	9	-	1	named	k_army_size_thousands
 index of k_combat_start_position[][]	0	-	8	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	1	-	2	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	5	-	2	index	place in the army, 0 to 6
@@ -951,12 +951,12 @@ index of t_circle_calculator::m_points	5	-	1	index	point of the circle
 index of t_circle_calculator::m_points	6	-	1	index	point of the circle
 index of t_circle_calculator::m_points	7	-	1	index	point of the circle
 index of t_combat_ai_move_action::perform_move::path	0	-	3	index	the first step of the path
-index of t_combat_creature::get_threat_type_weight::damages	0	-	2	index	by a bool, 1 for ranged attacks
-index of t_combat_creature::get_threat_type_weight::damages	1	-	2	index	by a bool, 1 for ranged attacks
-index of t_combat_creature::m_defense_factors	0	-	1	index	by a bool, 1 for ranged attacks
-index of t_combat_creature::m_defense_factors	1	-	1	index	by a bool, 1 for ranged attacks
-index of t_combat_creature_ai_data::threat_type_weights	0	-	2	index	by a bool, 1 for ranged attacks
-index of t_combat_creature_ai_data::threat_type_weights	1	-	2	index	by a bool, 1 for ranged attacks
+index of t_combat_creature::get_threat_type_weight::damages	0	-	2	named	k_melee_attack
+index of t_combat_creature::get_threat_type_weight::damages	1	-	2	named	k_ranged_attack
+index of t_combat_creature::m_defense_factors	0	-	1	named	k_melee_attack
+index of t_combat_creature::m_defense_factors	1	-	1	named	k_ranged_attack
+index of t_combat_creature_ai_data::threat_type_weights	0	-	2	named	k_melee_attack
+index of t_combat_creature_ai_data::threat_type_weights	1	-	2	named	k_ranged_attack
 index of t_combat_label::m_frames	0	-	1	index	by a bool: selected or not
 index of t_combat_label::m_frames	1	-	1	index	by a bool: selected or not
 index of t_combat_label::m_frames[]	0	-	1	index	the first frame
@@ -1146,7 +1146,7 @@ length of t_adventure_tile::m_right_trigger_counts	2	-	1	length	index is a bool
 length of t_adventure_tile::m_triggers	2	-	1	length	length of an array
 length of t_ai_combat_data_cache::m_area_effect_points[]	2	-	2	length	fire or not, index is a bool
 length of t_ai_combat_data_cache::m_losses_without_spells	2	k_combat_side_count	2	partly	the members have the count of the sides; two loops of the source go over other pairs too and keep the 2
-length of t_ai_combat_data_cache::m_retaliation_weight_reductions_are_valid[]	2	-	1	length	melee and ranged, index is a bool
+length of t_ai_combat_data_cache::m_retaliation_weight_reductions_are_valid[]	2	-	1	length	melee and ranged, index is a bool; k_attack_type_count stands in combat_creature.h, which this header does not read
 length of t_ai_combat_data_cache::m_total_combat_values	2	k_combat_side_count	1	partly	the members have the count of the sides; two loops of the source go over other pairs too and keep the 2
 length of t_ai_combat_data_cache::m_unknown_0f8	2	-	2	length	never read, meaning unknown
 length of t_ai_combat_data_cache::m_unknown_13c	2	-	3	length	never read, meaning unknown
@@ -1164,14 +1164,14 @@ length of t_color_cube::m_min_color	3	-	1	length	one for each t_axis, which has 
 length of t_color_sum::m_sum	3	-	1	length	one for each t_axis, which has no count
 length of t_combat_area_shader_map::add_color()	2	k_square_kind_count	0	named	k_square_kind_count
 length of t_combat_context::m_losses	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
-length of t_combat_creature::get_threat_type_weight::damages	2	-	2	length	by a bool: melee, ranged; path_finders by ignores_targets
-length of t_combat_creature::m_ai_retaliation_weight_reduction	2	-	1	length	by a bool: melee, ranged; path_finders by ignores_targets
-length of t_combat_creature::m_defense_factors	2	-	1	length	by a bool: melee, ranged; path_finders by ignores_targets
+length of t_combat_creature::get_threat_type_weight::damages	2	-	2	named	k_attack_type_count
+length of t_combat_creature::m_ai_retaliation_weight_reduction	2	-	1	named	k_attack_type_count
+length of t_combat_creature::m_defense_factors	2	-	1	named	k_attack_type_count
 length of t_combat_creature::m_unused_values	2	-	1	length	dead values, nothing tells of what
-length of t_combat_creature_ai_data::damage_done_limits	2	-	2	length	by a bool: melee, ranged; path_finders by ignores_targets
-length of t_combat_creature_ai_data::damage_taken_limits	2	-	2	length	by a bool: melee, ranged; path_finders by ignores_targets
-length of t_combat_creature_ai_data::path_finders	2	-	2	length	by a bool: melee, ranged; path_finders by ignores_targets
-length of t_combat_creature_ai_data::threat_type_weights	2	-	4	length	by a bool: melee, ranged; path_finders by ignores_targets
+length of t_combat_creature_ai_data::damage_done_limits	2	-	2	named	k_attack_type_count
+length of t_combat_creature_ai_data::damage_taken_limits	2	-	2	named	k_attack_type_count
+length of t_combat_creature_ai_data::path_finders	2	-	2	length	one for each value of the bool ignores_targets
+length of t_combat_creature_ai_data::threat_type_weights	2	-	4	named	k_attack_type_count
 length of t_combat_escape_data::gold	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
 length of t_combat_escape_data::retreat_status	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
 length of t_combat_escape_data::surrender_status	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
@@ -1827,9 +1827,9 @@ local t_army_list_window::move_selection::index	0	-	2	index
 local t_army_list_window::move_selection_over_sleepers::moved	0	-	1	amount	
 local t_army_list_window::select_army::i	0	-	1	index	counts down
 local t_army_list_window::set_highlight::i	0	-	1	index	first place in the list
-local t_army_list_window::set_scrollbar::limits	0	-	1	no name	bits: neither end of the list in sight
-local t_army_list_window::set_scrollbar::limits	1	-	1	no name	bit: the first army is in sight
-local t_army_list_window::set_scrollbar::limits	2	-	1	no name	bit: the last army is in sight
+local t_army_list_window::set_scrollbar::limits	0	-	1	number	no bit is set: neither end of the list is in sight
+local t_army_list_window::set_scrollbar::limits	1	-	1	named	t_army_list_window::k_shows_first_army
+local t_army_list_window::set_scrollbar::limits	2	-	1	named	t_army_list_window::k_shows_last_army
 local t_army_list_window::update::i	0	-	1	index	
 local t_army_list_window::update::value	0	-	1	number	
 local t_army_mover::do_movement::frame	0	-	1	index	first frame
@@ -1996,9 +1996,9 @@ local t_combat_creature::get_new_poison::poison	0	-	1	amount	morale, poison, dam
 local t_combat_creature::get_ranged_damage::range_factor	1	-	2	number	divisor for the range
 local t_combat_creature::get_spell_cost::cost	1	-	2	amount	spell points, at least 1
 local t_combat_creature::get_threat_type_weight::damages	0	-	1	amount	damage
-local t_combat_creature::get_threat_type_weight::i	0	-	2	no name	i is the bool `ranged` (0 melee, 1 ranged); t_offense_type is of heroes and has a third value
-local t_combat_creature::get_threat_type_weight::i	1	-	1	no name	i is the bool `ranged` (0 melee, 1 ranged); t_offense_type is of heroes and has a third value
-local t_combat_creature::get_threat_type_weight::i	2	-	3	no name	2: melee and ranged: the arrays go by a bool `ranged`, no count has a name
+local t_combat_creature::get_threat_type_weight::i	0	-	2	named	k_melee_attack
+local t_combat_creature::get_threat_type_weight::i	1	-	1	named	k_ranged_attack
+local t_combat_creature::get_threat_type_weight::i	2	-	3	named	k_attack_type_count
 local t_combat_creature::get_wait_direction::angle	180	-	1	geometry	angle in degrees
 local t_combat_creature::project_ranged_damage::attacks	0	-	1	number	attacks
 local t_combat_creature::project_ranged_damage::result	0	-	1	amount	damage
@@ -2012,8 +2012,8 @@ local t_combat_creature::set_spell::duration	0	-	1	number	turns of a spell; only
 local t_combat_creature::set_spell::duration	1	-	5	number	turns of a spell; only k_sanctuary_turns has a name
 local t_combat_creature::set_spell::duration	2	-	3	number	turns of a spell; only k_sanctuary_turns has a name
 local t_combat_creature::set_spell::duration	3	-	3	number	turns of a spell; only k_sanctuary_turns has a name
-local t_combat_creature_ai_data::clear::i	0	-	1	no name	2: both values of the bools ranged and ignores_targets, by which the arrays go
-local t_combat_creature_ai_data::clear::i	2	-	2	no name	2: both values of the bools ranged and ignores_targets, by which the arrays go
+local t_combat_creature_ai_data::clear::i	0	-	1	number	the loops begin with it
+local t_combat_creature_ai_data::clear::i	2	-	2	named	k_attack_type_count; ELEMENTS_OF(path_finders)
 local t_combat_model_window::set::actor_count	1	-	1	number	creatures in the window
 local t_combat_obstacle_placer::cut_path::bend	0	-	1	geometry	cells
 local t_combat_obstacle_placer::examine::max_count	0	-	1	number	
@@ -2797,7 +2797,7 @@ member t_army_dialog_base::m_backpack_offset	0	-	3	index	first artifact of the b
 member t_army_dialog_base::m_selected_slot	-1	-	1	no name	no slot chosen
 member t_army_info_window::m_selected	-1	-	2	no name	no slot chosen
 member t_army_list_window::m_first_visible	0	-	4	index	
-member t_army_list_window::m_selected	-1	-	3	no name	no army of the list chosen
+member t_army_list_window::m_selected	-1	-	3	named	t_army_list_window::k_no_army
 member t_army_mover::m_distance	0	-	2	geometry	
 member t_army_mover::m_half_distance	-1	-	1	geometry	no path
 member t_army_mover::m_movement_used	0	-	1	amount	
@@ -3412,9 +3412,9 @@ member t_deflate_filter::m_compression	3	k_carryover_compression k_compression k
 member t_dialog_altar::m_hero_index	0	-	1	index	first of a list
 member t_dialog_blacksmith::m_selected_slot	-1	-	3	index	-1: no slot chosen
 member t_dialog_blacksmith::m_total_cost	0	-	2	number	
-member t_dialog_booty::m_dragged	-1	-	3	index	-1: no artifact is dragged
+member t_dialog_booty::m_dragged	-1	-	3	named	t_dialog_booty::k_no_artifact
 member t_dialog_booty::m_first	0	-	1	index	first of a list
-member t_dialog_booty::t_booty_display::m_index	-1	-	1	index	-1: nothing in this place
+member t_dialog_booty::t_booty_display::m_index	-1	-	1	named	t_dialog_booty::k_no_artifact
 member t_dialog_campaign_score::m_days	0	-	1	number	
 member t_dialog_campaign_score::m_position	0	-	1	index	first of a list
 member t_dialog_campaign_score::m_score	0	-	1	number	
@@ -3422,12 +3422,12 @@ member t_dialog_caravan_creation::m_selection	0	-	2	index	first of a list
 member t_dialog_caravan_view::m_first_visible	0	-	1	index	first of a list
 member t_dialog_charm::m_diplomacy_cost	0	-	1	number	
 member t_dialog_choose_lord::m_selected_hero	0	-	1	index	first of a list
-member t_dialog_choose_lord::t_hero_display::hero	-1	-	3	index	-1: no hero in this place
+member t_dialog_choose_lord::t_hero_display::hero	-1	-	3	partly	t_dialog_choose_lord::k_no_hero; the assert keeps its number
 member t_dialog_file::m_first_file	0	-	2	index	first of a list
 member t_dialog_file::m_selected_file	0	-	1	index	first of a list
 member t_dialog_kingdom_trade::m_amount	0	-	3	amount	
 member t_dialog_kingdom_trade::m_material	-1	-	1	no name	-1: no material chosen; t_material has no none
-member t_dialog_kingdom_trade::m_selected_flag	-1	-	1	index	-1: no flag chosen
+member t_dialog_kingdom_trade::m_selected_flag	-1	-	1	named	t_dialog_kingdom_trade::k_no_flag
 member t_dialog_kingdom_trade::m_selected_flag	0	-	1	index	first of a list
 member t_dialog_magic_gem::m_hero_index	0	-	1	index	first of a list
 member t_dialog_marketplace::m_exchange_rate	2	-	1	number	
@@ -3441,7 +3441,7 @@ member t_dialog_resurrect::m_price	0	-	3	number
 member t_dialog_school_of_magic::m_cost	0	-	5	number	
 member t_dialog_school_of_magic::m_skill_index	0	-	2	index	first of a list
 member t_dialog_teleporter_entrance::m_first_exit	0	-	1	index	first of a list
-member t_dialog_teleporter_entrance::m_selected_map	-1	-	2	index	-1: no exit chosen
+member t_dialog_teleporter_entrance::m_selected_map	-1	-	2	named	k_no_exit
 member t_dialog_teleporter_entrance::m_selected_map	0	-	3	index	first of a list
 member t_dialog_tree_of_knowledge::m_price	0	-	3	number	
 member t_dialog_war_institute::m_cost	0	-	3	number	
@@ -4013,7 +4013,7 @@ member t_town::m_tavern_delay	0	-	4	number
 member t_town::m_tavern_delay	1	-	1	number	
 member t_town::m_training_grounds_id	-1	-	3	no name	no id yet
 member t_town_list_window::m_first_visible	0	-	2	number	
-member t_town_list_window::m_selected	-1	-	3	index	no town
+member t_town_list_window::m_selected	-1	-	3	named	t_town_list_window::k_no_town
 member t_town_list_window::m_team	-1	-	1	no name	no team that looks
 member t_town_prison_window::m_first_prisoner	0	-	1	number	
 member t_town_prison_window::m_highlighted_frame	0	-	1	number	
@@ -4381,8 +4381,8 @@ parameter get_movement(amount)	25	-	2	amount	how much or how many
 parameter get_movement(amount)	50	-	3	amount	how much or how many
 parameter get_production_options(count)	0	-	1	amount	how much or how many
 parameter get_production_options(count)	2	-	1	amount	how much or how many
-parameter get_random_monster_experience_range(level)	1	-	1	number	a level counted from 1; in the asserts the limits stay
-parameter get_random_monster_experience_range(level)	3	-	1	number	a level counted from 1; in the asserts the limits stay
+parameter get_random_monster_experience_range(level)	1	-	1	number	the least level, in an assert whose upper limit is k_monster_level_count
+parameter get_random_monster_experience_range(level)	3	-	1	named	k_random_monster_level
 parameter get_resistance(amount)	30	-	2	amount	how much or how many
 parameter get_resistance(amount)	50	-	1	amount	how much or how many
 parameter get_resistance(amount)	70	-	1	amount	how much or how many
@@ -4424,10 +4424,10 @@ parameter get_spell_icon(size)	100	-	1	amount	how much or how many
 parameter get_spell_icon(size)	180	-	2	amount	how much or how many
 parameter get_statue(amount)	100	-	1	amount	how much or how many
 parameter get_statue_piece(amount)	50	-	4	amount	how much or how many
-parameter get_statue_piece(level)	0	-	1	no name	level of the creatures, from 0
-parameter get_statue_piece(level)	1	-	1	no name	level of the creatures, from 0
-parameter get_statue_piece(level)	2	-	1	no name	level of the creatures, from 0
-parameter get_statue_piece(level)	3	-	1	no name	level of the creatures, from 0
+parameter get_statue_piece(level)	0	-	1	index	a level counted from 0, an index of the bonuses of t_creature_growth; the piece of the statue stands beside it
+parameter get_statue_piece(level)	1	-	1	index	a level counted from 0, an index of the bonuses of t_creature_growth; the piece of the statue stands beside it
+parameter get_statue_piece(level)	2	-	1	index	a level counted from 0, an index of the bonuses of t_creature_growth; the piece of the statue stands beside it
+parameter get_statue_piece(level)	3	-	1	index	a level counted from 0, an index of the bonuses of t_creature_growth; the piece of the statue stands beside it
 parameter get_sword(damage)	30	-	5	amount	how much or how many
 parameter get_sword(damage)	40	-	1	amount	how much or how many
 parameter get_sword(damage)	60	-	1	amount	how much or how many
@@ -4639,8 +4639,8 @@ parameter t_alpha_iterator::check_iso_cell_invisible(alpha)	0	-	1	amount	opacity
 parameter t_animation::get_frame(frame)	0	-	1	index	first frame
 parameter t_army::read_built_in_events(version)	4	-	1	version	words of a proven assert; k_version_with_events is the same number
 parameter t_army::t_events::read_from_map(version)	0	-	2	version	of the scripts, where the map has none
-parameter t_army_dialog::update_scroll_buttons(limits)	1	-	1	no name	bit: the first army is in sight
-parameter t_army_dialog::update_scroll_buttons(limits)	2	-	1	no name	bit: the last army is in sight
+parameter t_army_dialog::update_scroll_buttons(limits)	1	-	1	named	t_army_list_window::k_shows_first_army
+parameter t_army_dialog::update_scroll_buttons(limits)	2	-	1	named	t_army_list_window::k_shows_last_army
 parameter t_army_dialog_base::get_transfer_costs(army_cost)	0	-	2	amount	
 parameter t_army_dialog_base::get_transfer_costs(creature_cost)	0	-	2	amount	
 parameter t_army_dialog_garrison::t_army_dialog_garrison(slot)	-1	-	1	no name	no slot chosen
@@ -4881,7 +4881,7 @@ parameter t_main_menu::create_buttons(width)	800	-	1	named	k_low_resolution_widt
 parameter t_main_menu::create_buttons(width)	1024	-	1	named	k_medium_resolution_width
 parameter t_main_menu::create_buttons(width)	1280	-	1	named	k_high_resolution_width
 parameter t_main_menu::net_join(password)	0	-	1	number	end of a text
-parameter t_main_menu::select(index)	-1	-	1	index	-1: no line of the menu
+parameter t_main_menu::select(index)	-1	-	1	named	t_main_menu::k_item_none
 parameter t_main_menu::set_resolution(width)	800	-	1	named	k_low_resolution_width
 parameter t_main_menu::set_resolution(width)	1024	-	1	named	k_medium_resolution_width
 parameter t_main_menu::set_resolution(width)	1280	-	1	named	k_high_resolution_width
@@ -5324,7 +5324,7 @@ result t_deflate_filter::sync_compressed()	-1	-	3	library	-1: failed. The librar
 result t_deflate_filter::sync_compressed()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
 result t_deflate_filter::sync_raw()	-1	-	2	library	-1: failed. The library asks for the bare number itself, ostream::flush with pubsync() == -1
 result t_deflate_filter::sync_raw()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
-result t_dialog_teleporter_entrance::get_selected_exit()	-1	-	4	index	-1: no exit chosen
+result t_dialog_teleporter_entrance::get_selected_exit()	-1	-	4	named	k_no_exit
 result t_dialog_teleporter_entrance::get_selected_exit()	0	-	1	index	first of a list
 result t_font::wrap_text()	0	-	1	geometry	
 result t_game_application::run()	0	-	1	named	EXIT_SUCCESS

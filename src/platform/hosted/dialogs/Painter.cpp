@@ -725,8 +725,10 @@ private:
             CommandState state;
             if (main && item.command)
                 state = main->state(item.command);
-            else
+            else {
                 state.enabled = true;
+                state.checked = item.checked;
+            }
             if (state.hidden)
                 continue;
             const std::string& text = state.text.empty() ? item.text : state.text;

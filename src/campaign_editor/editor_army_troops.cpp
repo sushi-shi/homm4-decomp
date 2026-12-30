@@ -20,7 +20,7 @@ bool write_stack(std::streambuf& stream, t_stack const& stack);
 // Evidence: the type information has both classes in the unnamed namespace of this file.
 namespace
 {
-	enum // the numbers of the file
+	enum // the numbers of the file, which the game reads in creature_array.cpp
 	{
 		k_stack_type_none = -1,
 		k_stack_type_creatures,

@@ -29,6 +29,27 @@
 int const k_version_with_ai_importance = 3;
 int const k_version = k_version_with_ai_importance;
 
+namespace
+{
+	// What stands at a place of the army, in a map: the campaign editor writes these numbers.
+	//
+	// Evidence: the names are ours, and so are those below.
+	enum
+	{
+		k_stack_type_none = -1,
+		k_stack_type_creatures,
+		k_stack_type_hero
+	};
+
+	// The same in a saved game.
+	enum
+	{
+		k_saved_stack_type_none,
+		k_saved_stack_type_creatures,
+		k_saved_stack_type_hero
+	};
+}
+
 VA(0x0063f3c0, 0x1bd)
 t_creature_array::t_creature_array()
 	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
@@ -553,8 +574,8 @@ int t_creature_array::get_morale(t_town_type alignment) const
 //     ...  | patrol | radius | formation | importance |
 //          +--------+--------+-----------+------------+
 //
-// The kind is 0 for an empty place, which has no data, 1 for creatures and 2 for a hero. The four
-// numbers in the middle are the place where the army began.
+// The kind is k_saved_stack_type_none for an empty place, which has no data, or one of the two
+// behind it. The four numbers in the middle are the place where the army began.
 VA(0x006403b0, 0x2c5)
 bool t_creature_array::write(std::streambuf& stream) const
 {
@@ -565,7 +586,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (creature != NULL)
 		{
-			put<unsigned char>(stream, 1);
+			put<unsigned char>(stream, k_saved_stack_type_creatures);
 			creature->write(stream);
 			continue;
 		}
@@ -574,11 +595,11 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (hero != NULL)
 		{
-			put<unsigned char>(stream, 2);
+			put<unsigned char>(stream, k_saved_stack_type_hero);
 			hero->write(stream);
 			continue;
 		}
-		put<unsigned char>(stream, 0);
+		put<unsigned char>(stream, k_saved_stack_type_none);
 	}
 	put<long>(stream, m_initial_location.row);
 	put<long>(stream, m_initial_location.column);
@@ -604,13 +625,13 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 
 		switch (get<unsigned char>(stream))
 		{
-		case 0:
+		case k_saved_stack_type_none:
 			m_stacks[i] = new t_creature_stack;
 			break;
-		case 1:
+		case k_saved_stack_type_creatures:
 			m_stacks[i] = new t_creature;
 			break;
-		case 2:
+		case k_saved_stack_type_hero:
 			m_stacks[i] = new t_hero;
 			break;
 		default:
@@ -678,13 +699,13 @@ namespace
 
 		switch (kind)
 		{
-		case -1:
+		case k_stack_type_none:
 			result = new t_creature_stack;
 			break;
-		case 0:
+		case k_stack_type_creatures:
 			result = new t_creature;
 			break;
-		case 1:
+		case k_stack_type_hero:
 			result = new t_hero;
 			break;
 		default:

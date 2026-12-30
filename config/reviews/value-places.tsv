@@ -1249,9 +1249,9 @@ local -::read_objects::count	0	-	1	number
 local -::read_table_helper::portrait_biographies	-1	-	1	named	k_no_biography
 local -::read_visibility_data::old_data	3	-	1	arithmetic	mask of two bits
 local -::read_visibility_data::shift	0	-	1	number	
-local -::reconstruct_stack_from_map::kind	-1	-	1	no name	stack in a map: -1 empty, 0 creatures, 1 hero
-local -::reconstruct_stack_from_map::kind	0	-	1	no name	stack in a map: -1 empty, 0 creatures, 1 hero
-local -::reconstruct_stack_from_map::kind	1	-	1	no name	stack in a map: -1 empty, 0 creatures, 1 hero
+local -::reconstruct_stack_from_map::kind	-1	-	1	named	k_stack_type_none
+local -::reconstruct_stack_from_map::kind	0	-	1	named	k_stack_type_creatures
+local -::reconstruct_stack_from_map::kind	1	-	1	named	k_stack_type_hero
 local -::t_bank_traits_table::t_bank_traits_table::value	0	-	1	number	
 local -::t_bitmap16_scaler::accumulate_src_row::dest_x	0	-	1	geometry	
 local -::t_bitmap16_scaler::accumulate_src_row::x	0	-	1	geometry	
@@ -4464,9 +4464,9 @@ parameter operator/(divisor) in draw_terrain.h	2	-	6	arithmetic
 parameter pause(time)	3000	-	1	amount	milliseconds; k_text_duration is another 3000
 parameter place_terrain(texture)	0	-	2	index	a river, which has one look
 parameter player_can_afford(gold)	2000	k_price price	0	amount	no bare number here
-parameter put(value)	0	k_artifact_map_version k_artifact_version k_combat_actor_version k_compound_object_version k_current_version k_file_version k_overlay_image k_path_data_version k_path_point_version k_path_version k_place_town k_skill_set_version k_spell_map_version k_town_type_set_version k_version	19	transport	versions, counts and "nothing follows"; in creature_array 0: an empty stack, a kind without a name
-parameter put(value)	1	k_footprint_version k_place_garrison k_stationary_object_version k_underlay_image k_version	17	transport	versions and "something follows"; in creature_array 1: creatures, a kind without a name
-parameter put(value)	2	k_place_other k_spell_set_version k_version	1	no name	the kind of a stack in a saved game: 0 empty, 1 creatures, 2 hero
+parameter put(value)	0	k_artifact_map_version k_artifact_version k_combat_actor_version k_compound_object_version k_current_version k_file_version k_overlay_image k_path_data_version k_path_point_version k_path_version k_place_town k_saved_stack_type_none k_skill_set_version k_spell_map_version k_town_type_set_version k_version	18	transport	versions, counts and "nothing follows"
+parameter put(value)	1	k_footprint_version k_place_garrison k_saved_stack_type_creatures k_stationary_object_version k_underlay_image k_version	16	transport	versions and "something follows"
+parameter put(value)	2	k_place_other k_saved_stack_type_hero k_spell_set_version k_version	0	named	k_saved_stack_type_hero, k_place_other of a combat in the network, and versions
 parameter put(value)	3	k_hero_version k_site_version k_version	0	transport	no bare number here
 parameter put(value)	5	k_version	0	transport	no bare number here
 parameter put(value)	6	k_battlefield_version k_max_players k_version	0	transport	no bare number here
@@ -5167,9 +5167,9 @@ result count_mask_bits16()	4	-	1	amount	bits of a color
 result count_mask_bits16()	5	-	4	amount	bits of a color
 result count_mask_bits16()	6	-	3	amount	bits of a color
 result elapsed_time()	100	k_fade_delay k_paint_delay	0	amount	no bare number
-result get()	0	k_artifact_version k_message_connected k_version	80	transport	bool in a file, and stack in a saved game: 0 empty
-result get()	1	k_message_disconnected	1	transport	stack in a saved game: 1 creatures, 2 hero; no name
-result get()	2	-	1	transport	stack in a saved game: 1 creatures, 2 hero; no name
+result get()	0	k_artifact_version k_message_connected k_saved_stack_type_none k_version	79	transport	bool in a file
+result get()	1	k_message_disconnected k_saved_stack_type_creatures	0	named	k_saved_stack_type_creatures; k_message_disconnected is a kind of message
+result get()	2	k_saved_stack_type_hero	0	named	k_saved_stack_type_hero
 result get_alternate_move_time()	1	-	1	amount	
 result get_area_attack_radius()	0	-	1	amount	
 result get_area_attack_radius()	80	-	1	amount	

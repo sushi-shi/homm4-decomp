@@ -34,6 +34,10 @@ enum t_article_type
 
 int const k_creature_unit = 256; // one creature, where parts of one count
 
+// The ends of the scale of t_creature_traits::level. The names are ours.
+int const k_lowest_creature_level = 1;
+int const k_highest_creature_level = 4;
+
 struct t_creature_traits
 {
 	bool has_ability(t_creature_ability ability) const
@@ -45,7 +49,7 @@ struct t_creature_traits
 	std::string                     plural_name;
 	std::string                     name_with_article;
 	std::string                     plural_name_with_article;
-	int                             level; // 1 to 4
+	int                             level;
 	t_town_type                     alignment;
 	int                             hit_points;
 	int                             damage_low;

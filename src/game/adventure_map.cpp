@@ -3237,6 +3237,8 @@ void t_adventure_map::do_new_month()
 int const          k_water_group = k_town_type_count;
 unsigned int const k_group_count = k_town_type_count + 1;
 
+int const k_early_level_limit = 2; // no creature above it is chosen for the first change of the month
+
 // Chooses the creature whose armies appear at the start of the next month, by what was defeated.
 VA(0x004d8ef0, 0x73a)
 void t_adventure_map::choose_next_month_creature()
@@ -3370,7 +3372,7 @@ void t_adventure_map::choose_next_month_creature()
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
 						continue;
-					if (traits.level > 2 && day <= k_days_in_month)
+					if (traits.level > k_early_level_limit && day <= k_days_in_month)
 						continue;
 				}
 				else if (creature_counts[creature] == 0)
@@ -3385,7 +3387,7 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(creature);
 
-			if (traits.level == 1 && get_expansion() >= traits.expansion)
+			if (traits.level == k_lowest_creature_level && get_expansion() >= traits.expansion)
 				creatures.push_back(creature);
 		}
 	}

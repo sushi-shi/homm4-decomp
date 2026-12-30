@@ -3544,7 +3544,7 @@ bool t_combat_creature::is_giant() const
 {
 	t_creature_type type = get_creature_type();
 
-	return type != k_creature_none && get_traits(type).level >= 4;
+	return type != k_creature_none && get_traits(type).level >= k_highest_creature_level;
 }
 
 VA(0x005f6570, 0x7)

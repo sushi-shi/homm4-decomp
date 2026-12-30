@@ -1997,6 +1997,11 @@ static t_external_string const k_text_icon_label("town_icon_label.misc");
 
 // Whether a number of creatures is so small, and so far from a whole number, that
 // its first decimal counts.
+//
+//      part of a creature    0     0.05                        0.95    1
+//                            +------+----------------------------+------+
+//                            |  no  |  yes, up to 5 creatures    |  no  |
+//                            +------+----------------------------+------+
 static bool number_needs_decimal(int population)
 {
 	int const k_maximum_population = 5 * k_population_scale;

@@ -122,7 +122,7 @@ BOOL t_patrol_info_pane::OnInitDialog()
 	else
 	{
 		m_is_custom = false;
-		m_type = -1;
+		m_type = k_no_type;
 	}
 
 	BOOL result = CDialog::OnInitDialog();
@@ -144,7 +144,7 @@ void t_patrol_info_pane::on_custom_patrol_clicked()
 	}
 	else
 	{
-		m_type = -1;
+		m_type = k_no_type;
 		m_radius_slider.SetRange(k_min_patrol_radius, k_max_guard_radius);
 		m_radius_slider.SetPos(k_max_guard_radius);
 		m_radius_slider.Invalidate();

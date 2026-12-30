@@ -238,7 +238,7 @@ void t_adv_object_palette_metagroup_page::on_removing(t_adv_object_palette_group
 VA(0x00430f70, 0x266)
 BOOL t_adv_object_palette_metagroup_page::OnInitDialog()
 {
-	m_selected_group = -1;
+	m_selected_group = k_no_group;
 	CPropertyPage::OnInitDialog();
 	if (!m_group_listbox->Initialize(this, IDC_PALETTE_GROUPS, k_listbox_flags))
 		throw std::runtime_error("");
@@ -285,7 +285,7 @@ void t_adv_object_palette_metagroup_page::on_groups_changed()
 		m_selected_group = 0;
 	}
 	else
-		m_selected_group = -1;
+		m_selected_group = k_no_group;
 	on_palettes_changed();
 }
 

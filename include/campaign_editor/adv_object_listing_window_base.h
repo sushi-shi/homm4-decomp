@@ -27,6 +27,11 @@ class t_adv_object_listing_window_base : public CWnd
 public:
 	class t_impl;
 
+	enum
+	{
+		k_no_selection = -1 // no object is chosen, or none is under the mouse; the name is ours
+	};
+
 	// The format under which objects are dragged and stand in the clipboard. The program
 	// registers it when it starts.
 	static void set_clipboard_format(UINT format);
@@ -38,7 +43,7 @@ public:
 
 	t_screen_point             get_cell_size() const; // with the frame and the space around the picture
 	t_editor_adv_object const* get_selected_object() const;
-	int                        get_selection() const; // -1 for none
+	int                        get_selection() const; // or k_no_selection
 	void                       offset_selection(int offset);
 	void                       redraw();
 	void                       select_object(int index);

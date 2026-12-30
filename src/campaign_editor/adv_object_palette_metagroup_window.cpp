@@ -19,11 +19,16 @@ UINT const k_tab_ctrl_id = 1;
 class t_tab_ctrl_base : public CTabCtrl
 {
 public:
+	enum
+	{
+		k_no_tab = -1 // is selected; the name is ours
+	};
+
 	t_tab_ctrl_base(CWnd* parent, UINT id);
 
 	void clear()
 	{
-		select(-1);
+		select(k_no_tab);
 		m_windows.clear();
 	}
 	BOOL delete_all_items()
@@ -62,7 +67,7 @@ public:
 		return result;
 	}
 	std::auto_ptr<CWnd> remove(int index);
-	void                select(int index); // -1 for none
+	void                select(int index); // or k_no_tab
 	int                 select_item(int item)
 	{
 		int result = CTabCtrl::SetCurSel(item);
@@ -92,7 +97,7 @@ private:
 	void update_window_rect(); // the number of rows of tabs may have changed
 
 	CFont         m_font;
-	int           m_selection; // -1 for none
+	int           m_selection; // or k_no_tab
 	t_window_list m_windows;
 	CRect         m_window_rect;
 }; // SIZE(t_tab_ctrl_base, 0x68)
@@ -103,7 +108,7 @@ END_MESSAGE_MAP()
 
 VA(0x004316e0, 0x188)
 t_tab_ctrl_base::t_tab_ctrl_base(CWnd* parent, UINT id)
-	: m_selection(-1)
+	: m_selection(k_no_tab)
 {
 	if (!Create(WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | TCS_FOCUSNEVER | TCS_MULTILINE, CRect(0, 0, 0, 0), parent,
 	            id))
@@ -128,7 +133,7 @@ VA(0x00431b70, 0x143)
 std::auto_ptr<CWnd> t_tab_ctrl_base::remove(int index)
 {
 	if (m_selection == index)
-		select(-1);
+		select(k_no_tab);
 	else if (m_selection > index)
 		m_selection--;
 
@@ -143,9 +148,9 @@ void t_tab_ctrl_base::select(int index)
 {
 	if (index == m_selection)
 		return;
-	if (index != -1)
+	if (index != k_no_tab)
 		m_windows[index]->ShowWindow(SW_SHOW);
-	if (m_selection != -1)
+	if (m_selection != k_no_tab)
 		m_windows[m_selection]->ShowWindow(SW_HIDE);
 	m_selection = index;
 }
@@ -182,7 +187,7 @@ public:
 
 	t_editor_adv_object const* get_selected_object() const // null for none
 	{
-		if (get_selection() == -1)
+		if (get_selection() == k_no_tab)
 			return NULL;
 		return static_cast<t_adv_object_palette_group_window*>(get_window(get_selection()))->get_selected_object();
 	}

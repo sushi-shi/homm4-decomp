@@ -403,7 +403,7 @@ std::auto_ptr<t_editor_adv_object> clone_adv_object(t_editor_adv_object const& o
 
 VA(0x0041bfc0, 0x42)
 t_adv_object_listing_window_base::t_impl::t_impl(t_adv_object_listing_window_base& window)
-	: m_window(window), m_selection(-1), m_first_tool(0), m_end_tool(0), m_is_own_object(false), m_was_moved(false),
+	: m_window(window), m_selection(k_no_selection), m_first_tool(0), m_end_tool(0), m_is_own_object(false), m_was_moved(false),
 	  m_moves_by_default(true)
 {
 }
@@ -692,18 +692,18 @@ int t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 	int            num_columns = get_grid_size(get_client_rect().width()).x;
 
 	if (column >= num_columns)
-		return -1;
+		return k_no_selection;
 
 	int index = row * num_columns + column;
 
 	if (index >= m_window.get_num_objects())
-		return -1;
+		return k_no_selection;
 
 	t_screen_point rest(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y);
 	t_screen_rect  rect(k_margin_size, k_frame_size * 2 + m_window.get_image_size());
 
 	if (!is_point_in_rect(rest, rect))
-		return -1;
+		return k_no_selection;
 	return index;
 }
 
@@ -930,7 +930,7 @@ void t_adv_object_listing_window_base::t_impl::redraw_object(int index)
 
 void t_adv_object_listing_window_base::t_impl::redraw_selection()
 {
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		redraw_object(m_selection);
 }
 
@@ -972,11 +972,11 @@ void t_adv_object_listing_window_base::t_impl::select_object(int index)
 	if (index == old_selection)
 		return;
 	m_selection = index;
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		ensure_visible(m_selection);
-	if (old_selection != -1)
+	if (old_selection != k_no_selection)
 		redraw_object(old_selection);
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		redraw_object(m_selection);
 	m_window.UpdateWindow();
 }
@@ -1269,7 +1269,7 @@ void t_adv_object_listing_window_base::OnLButtonDown(UINT nFlags, CPoint point)
 	int index = impl.hit_test(t_screen_point(point.x, point.y));
 
 	impl.select_object(index);
-	if (index == -1)
+	if (index == k_no_selection)
 		return;
 
 	std::auto_ptr<t_editor_adv_object> object(dynamic_cast<t_editor_adv_object*>(get_adv_object(index).clone().release()));
@@ -1327,7 +1327,7 @@ void t_adv_object_listing_window_base::OnKeyDown(UINT nChar, UINT nRepCnt, UINT 
 	case VK_DOWN:
 	case VK_LEFT:
 	case VK_RIGHT:
-		if (impl.m_selection != -1)
+		if (impl.m_selection != k_no_selection)
 		{
 			t_screen_point grid_size = impl.get_grid_size(impl.get_client_rect().width());
 			int            row = impl.m_selection / grid_size.x;
@@ -1403,14 +1403,14 @@ BOOL t_adv_object_listing_window_base::OnToolTipText(UINT id, NMHDR* pNMHDR, LRE
 VA(0x00421260, 0x14)
 void t_adv_object_listing_window_base::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
 VA(0x00421280, 0x4c)
 void t_adv_object_listing_window_base::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	if (m_impl->m_selection == -1)
+	if (m_impl->m_selection == k_no_selection)
 	{
 		Default();
 		return;
@@ -1475,21 +1475,21 @@ void t_adv_object_listing_window_base::set_selection(int index)
 VA(0x004214b0, 0x12)
 void t_adv_object_listing_window_base::OnEditProperties()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
 VA(0x004214d0, 0x15)
 void t_adv_object_listing_window_base::OnEditDelete()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		remove_adv_object(m_impl->m_selection);
 }
 
 VA(0x004214f0, 0x19)
 t_editor_adv_object const* t_adv_object_listing_window_base::get_selected_object() const
 {
-	if (m_impl->m_selection == -1)
+	if (m_impl->m_selection == k_no_selection)
 		return NULL;
 	return &get_adv_object(m_impl->m_selection);
 }
@@ -1502,7 +1502,7 @@ void t_adv_object_listing_window_base::OnEditCut()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	if (copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format))
 		remove_adv_object(impl.m_selection);
@@ -1511,7 +1511,7 @@ void t_adv_object_listing_window_base::OnEditCut()
 VA(0x00421560, 0x37)
 void t_adv_object_listing_window_base::OnUpdateEditCut(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != k_no_selection);
 }
 
 VA(0x004215a0, 0x35)
@@ -1522,14 +1522,14 @@ void t_adv_object_listing_window_base::OnEditCopy()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format);
 }
 
 void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != k_no_selection);
 }
 
 // Evidence: get_num_objects() is called twice, and VC6 merges the two assignments. With the two
@@ -1549,7 +1549,7 @@ void t_adv_object_listing_window_base::OnEditPaste()
 	int selection = get_selection();
 	int index;
 
-	if (selection == -1)
+	if (selection == k_no_selection)
 		index = get_num_objects();
 	else
 	{

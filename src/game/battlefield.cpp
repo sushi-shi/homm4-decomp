@@ -4412,7 +4412,7 @@ void t_battlefield::end_combat()
 	// and the losses below are done for both lists.
 	reset_wands(m_creatures);
 #if HOMM4_FIX_BUGS
-	reset_wands(m_removed_creatures);
+	reset_wands(m_escaped_creatures);
 #endif
 
 	t_artifact_list artifacts;

@@ -618,7 +618,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			if (type == k_to_town)
 			{
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
-				m_unreachable_origins.erase(m_unreachable_origins.begin() + index);
+				m_origin_is_enclosed.erase(m_origin_is_enclosed.begin() + index);
 			}
 #else
 			if (type == k_to_town)

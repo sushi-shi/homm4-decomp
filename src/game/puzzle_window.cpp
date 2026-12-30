@@ -169,7 +169,7 @@ void t_puzzle_window::display_artifact_location()
 	i32 i;
 
 #if HOMM4_FIX_BUGS
-	if (m_color < 0 || m_color >= k_obelisk_color_count)
+	if (m_selected_color < 0 || m_selected_color >= k_obelisk_color_count)
 		return;
 #else
 	if (m_selected_color < 0 || m_selected_color > k_obelisk_color_count)

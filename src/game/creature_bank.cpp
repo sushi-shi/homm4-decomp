@@ -725,8 +725,8 @@ void t_creature_bank::set_reward()
 	// is then that share of a new one's, and nothing while it is worth nothing.
 	if (m_value <= 0)
 		return;
-	if (start_value > m_value)
-		start_value = m_value;
+	if (initial_value > m_value)
+		initial_value = m_value;
 #endif
 	i32                  added_value = m_value - initial_value;
 

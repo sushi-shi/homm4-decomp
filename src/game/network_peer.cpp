@@ -266,7 +266,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
 #if HOMM4_FIX_BUGS
-		if (memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+		if (memcmp(&position->session_id, &description->guidInstance, sizeof(GUID)) == 0)
 #else
 		if ((data != NULL && data->is_started) || memcmp(&position->session_id, &description->guidInstance, sizeof(GUID)) == 0)
 #endif

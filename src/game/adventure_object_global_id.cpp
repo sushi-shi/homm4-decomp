@@ -21,7 +21,7 @@ void write_adventure_global_id(std::streambuf& stream, unsigned int id)
 
 VA(0x004fb620, 0x9)
 t_adventure_global_id_factory::t_adventure_global_id_factory()
-	: m_counter(1)
+	: m_counter(k_first_global_id)
 {
 }
 

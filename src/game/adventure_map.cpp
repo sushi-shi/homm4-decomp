@@ -106,9 +106,6 @@ t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {
-	DATA_AT(0x00979ac8)
-	unsigned int const k_first_global_id = 1;
-
 	int const k_gateway_type_count = 6;
 
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes

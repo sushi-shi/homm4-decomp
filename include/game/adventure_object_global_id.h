@@ -4,10 +4,11 @@
 
 #include <streambuf>
 
-// Of no object. The map counts from 1.
+// The map numbers its objects from the second of these on; the first stands for no object.
 //
-// Evidence: the name is ours.
+// Evidence: the names are ours.
 unsigned int const k_no_global_id = 0;
+unsigned int const k_first_global_id = 1;
 
 class t_adventure_global_id_factory
 {

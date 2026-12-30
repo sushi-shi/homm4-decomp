@@ -1088,6 +1088,7 @@ rva	kind	unit	name
 0x579924	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_creature_array_window_change_type@@@@6Bt_counted_object@@@
 0x57992c	data	-	??_7?$t_abstract_function_1@XW4t_creature_array_window_change_type@@@@6B@
 0x579aa4	data	-	??_7t_adventure_frame_listener@@6B@
+0x579ac8	data	adventure_map	_k_first_global_id
 0x579b90	data	-	??_8t_adventure_object@@7B@
 0x579da8	data	adventure_path_finder	_k_barrier_weight
 0x579dac	data	adventure_path_finder	_k_danger_weight

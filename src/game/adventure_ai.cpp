@@ -2256,7 +2256,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
 		if (target == k_wander_nowhere)
 		{
-			if (direction != -1)
+			if (direction != k_no_wander_direction)
 			{
 				direction = new_direction;
 				army.ai_set_wander_direction(direction);
@@ -2278,7 +2278,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 				direction = offset_to_direction(row_offset, column_offset, angle);
 			}
 		}
-		else if (direction == -1)
+		else if (direction == k_no_wander_direction)
 			direction = new_direction;
 	} while (is_changed && tries++ < 2);
 
@@ -2327,7 +2327,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 {
 	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	new_direction = -1;
+	new_direction = k_no_wander_direction;
 
 	std::list<t_adv_map_point> reachable;
 	t_adventure_path_finder    path_finder(m_map);
@@ -2387,7 +2387,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 			if (only_enemies || enemy_cost != -1 || data.enemy_near)
 				continue;
 
-			if (direction != -1 && !any_direction)
+			if (direction != k_no_wander_direction && !any_direction)
 			{
 				double difference = k_direction_angles[direction];
 
@@ -2416,7 +2416,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 						continue;
 				}
 			}
-			if (direction != -1 || any_direction)
+			if (direction != k_no_wander_direction || any_direction)
 				possible_destinations.push_back(point);
 			else
 				direction_destinations[point_direction].push_back(point);
@@ -2512,7 +2512,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	else
 	{
 		std::vector<t_adv_map_point>& candidates =
-			direction == -1 && !any_direction ? direction_destinations[new_direction] : possible_destinations;
+			direction == k_no_wander_direction && !any_direction ? direction_destinations[new_direction] : possible_destinations;
 		int count = candidates.size();
 
 		if (count == 0)

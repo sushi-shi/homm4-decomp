@@ -14,6 +14,10 @@
 
 class t_town;
 
+// Instead of a t_direction: the army has not wandered yet, and the first place to go to gives the
+// direction. The name is ours.
+int const k_no_wander_direction = -1;
+
 class t_ai_army_data_cache : public t_counted_object
 {
 public:

@@ -143,7 +143,7 @@ void t_army::init()
 	m_is_in_owner_graveyard_list = false;
 	m_is_in_owner_object_list = false;
 	m_scouting_range = 0;
-	m_ai_wander_direction = -1;
+	m_ai_wander_direction = k_no_wander_direction;
 	m_ai_importance = k_ai_importance_normal;
 	m_sleeping = false;
 	m_add_start_creatures = false;

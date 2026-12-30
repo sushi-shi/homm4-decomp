@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 // Goes through every sound, piece of music and film of an installed game, decodes each the way the game does, and
 // says what does not open or decode. No sound comes out and no window opens.
 //

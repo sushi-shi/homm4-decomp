@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 // A small program in the place of the game, which calls only include/platform as the game does. It draws a picture
 // that shows whether the screen is right and writes down what the platform tells it, so that a replay can be
 // compared with what it should give. It needs no installed game.

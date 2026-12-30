@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 // What the platform promises without an installed game.
 #include "platform/random.h"
 #include "platform/runtime.h"

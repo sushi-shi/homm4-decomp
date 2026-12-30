@@ -638,7 +638,7 @@ void t_main_frame::on_customize()
 		sheet.AddPage(&brushes_page);
 	if (sheet.DoModal() == IDOK)
 	{
-		if (brushes_page.is_changed())
+		if (brushes_page.is_modified())
 			m_obstacle_tool_options->refresh_brushes();
 		if (get_installed_expansion() < k_winds_of_war)
 			remove_second_expansion_buttons();

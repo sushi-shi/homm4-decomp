@@ -32,7 +32,7 @@ protected:
 	virtual void OnOK();
 
 private:
-	t_dialog_template  m_template;
+	t_dialog_template  m_dialog_template;
 	t_new_map_options& m_options;
 	CButton            m_two_level_button;
 	int                m_size; // DDX_Radio indexes the four sizes in t_map_size order

@@ -183,10 +183,10 @@ t_spells_pane::t_spells_pane(CWnd* parent, t_editor_conservatory_base& object)
 
 inline bool t_spells_pane::apply()
 {
-	if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_allowed_spells())
+	if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_potential_spells())
 	{
 		m_object.set_required_spells(m_required_spells);
-		m_object.set_allowed_spells(m_potential_spells);
+		m_object.set_potential_spells(m_potential_spells);
 		return true;
 	}
 	return false;
@@ -277,7 +277,7 @@ VA(0x00517e20, 0x269)
 BOOL t_spells_pane::OnInitDialog()
 {
 	m_required_spells = m_object.get_required_spells();
-	m_potential_spells = m_object.get_allowed_spells();
+	m_potential_spells = m_object.get_potential_spells();
 	CDialog::OnInitDialog();
 	fill_alignment_box();
 	fill_level_box();

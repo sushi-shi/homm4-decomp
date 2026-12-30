@@ -122,7 +122,7 @@ public:
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor) const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
 	virtual void                                 get_alignments(t_alignment_set& result) const; // its own
-	t_spell_set const&                           get_allowed_spells() const                     // that its mage guild may teach
+	t_spell_set const&                           get_potential_spells() const                   // that its mage guild may teach
 	{
 		return m_potential_spells;
 	}
@@ -133,7 +133,7 @@ public:
 	}
 	t_town_type  get_type() const;
 	virtual bool read(std::streambuf& stream);
-	void         set_allowed_spells(t_spell_set const& spells)
+	void         set_potential_spells(t_spell_set const& spells)
 	{
 		m_potential_spells = spells;
 	}

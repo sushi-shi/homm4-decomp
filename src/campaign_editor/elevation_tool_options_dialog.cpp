@@ -29,8 +29,8 @@ t_elevation_tool_options_dialog::t_elevation_tool_options_dialog(CWnd* parent,
                                                                  int brush_size, int max_distance)
 	: m_initialized(false), m_client(client), m_brush_size(brush_size), m_max_distance(max_distance)
 {
-	create_dialog_template(IDD_ELEVATION_TOOL, "elevation_tool", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_ELEVATION_TOOL, "elevation_tool", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_elevation_tool_options_dialog>();
 }
 

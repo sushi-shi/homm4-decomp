@@ -1177,19 +1177,19 @@ DATA_AT(0x00832dd8)
 t_external_string const k_failed_to_import_text_fmt_str(get_table_key("failed_to_import_text_fmt"));
 
 DATA_AT(0x00834560)
-t_external_string const k_basic_edit_hero_str(get_table_key("basic.edit_hero"));
+t_external_string const k_edit_hero_mastery_menu_basic_str(get_table_key("basic.edit_hero"));
 
 DATA_AT(0x00832d00)
-t_external_string const k_advanced_edit_hero_str(get_table_key("advanced.edit_hero"));
+t_external_string const k_edit_hero_mastery_menu_advanced_str(get_table_key("advanced.edit_hero"));
 
 DATA_AT(0x00833858)
-t_external_string const k_expert_edit_hero_str(get_table_key("expert.edit_hero"));
+t_external_string const k_edit_hero_mastery_menu_expert_str(get_table_key("expert.edit_hero"));
 
 DATA_AT(0x008341d0)
-t_external_string const k_master_edit_hero_str(get_table_key("master.edit_hero"));
+t_external_string const k_edit_hero_mastery_menu_master_str(get_table_key("master.edit_hero"));
 
 DATA_AT(0x00833180)
-t_external_string const k_grandmaster_edit_hero_str(get_table_key("grandmaster.edit_hero"));
+t_external_string const k_edit_hero_mastery_menu_grandmaster_str(get_table_key("grandmaster.edit_hero"));
 
 DATA_AT(0x008328f8)
 t_external_string const k_artifact_slot_bow_str(get_table_key("bow.slot_properties"));

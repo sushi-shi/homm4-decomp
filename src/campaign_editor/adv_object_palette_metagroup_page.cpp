@@ -144,9 +144,9 @@ t_adv_object_palette_metagroup_page::t_adv_object_palette_metagroup_page(t_adv_o
 {
 	m_palette_listbox.reset(new t_adv_object_palette_listbox(this));
 	m_group_listbox.reset(new t_adv_object_palette_group_listbox(this));
-	create_dialog_template(IDD_OBJECT_PALETTES, "object_palettes", m_template);
+	create_dialog_template(IDD_OBJECT_PALETTES, "object_palettes", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x004309c0, 0xd6)

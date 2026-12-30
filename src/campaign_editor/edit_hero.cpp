@@ -153,7 +153,7 @@ namespace
 
 	VA(0x005212d0, 0x21a)
 	t_general_page::t_general_page(t_general_page_client& client, t_editor_hero& hero)
-		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(m_hero.get_hero_class()),
+		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(m_hero.get_class()),
 		  m_actual_class(get_hero_class(m_hero_class, m_hero.get_skills()))
 	{
 		create_dialog_template(IDD_HERO_PROPERTIES, "hero_properties_general", m_dialog_template);
@@ -243,10 +243,10 @@ namespace
 		std::string biography;
 
 		get_biography().swap(biography);
-		m_modified = m_modified || m_hero_class != m_hero.get_hero_class() || m_gender != m_hero.get_gender()
+		m_modified = m_modified || m_hero_class != m_hero.get_class() || m_gender != m_hero.get_gender()
 		            || portrait_id != m_hero.get_portrait_id() || name != m_hero.get_name()
 		            || biography != m_hero.get_biography();
-		m_hero.set_hero_class(m_hero_class);
+		m_hero.set_class(m_hero_class);
 		m_hero.set_gender(m_gender);
 		m_hero.set_portrait_id(portrait_id);
 		m_hero.set_name(name);
@@ -1115,7 +1115,7 @@ namespace
 
 	VA(0x005246f0, 0x294)
 	t_skills_page::t_skills_page(t_skills_page_client& client, t_editor_hero& hero)
-		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(hero.get_hero_class())
+		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(hero.get_class())
 	{
 		create_dialog_template(IDD_HERO_SKILLS, "hero_properties_skills", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
@@ -1426,11 +1426,11 @@ namespace
 	void t_skills_page::show_mastery_menu(CPoint position)
 	{
 		static t_external_string const* k_names[k_skill_mastery_count] = {
-			&k_basic_edit_hero_str,
-			&k_advanced_edit_hero_str,
-			&k_expert_edit_hero_str,
-			&k_master_edit_hero_str,
-			&k_grandmaster_edit_hero_str,
+			&k_edit_hero_mastery_menu_basic_str,
+			&k_edit_hero_mastery_menu_advanced_str,
+			&k_edit_hero_mastery_menu_expert_str,
+			&k_edit_hero_mastery_menu_master_str,
+			&k_edit_hero_mastery_menu_grandmaster_str,
 		};
 		static int const k_commands[k_skill_mastery_count] = {
 			ID_MASTERY_BASIC, ID_MASTERY_ADVANCED, ID_MASTERY_EXPERT, ID_MASTERY_MASTER, ID_MASTERY_GRANDMASTER,

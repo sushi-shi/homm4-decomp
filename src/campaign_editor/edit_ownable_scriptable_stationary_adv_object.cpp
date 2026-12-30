@@ -55,7 +55,7 @@ namespace
 
 		bool is_modified() const
 		{
-			return m_general_page->is_modified() || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_events_page->is_modified();
 		}
 
 	private:

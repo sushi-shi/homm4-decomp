@@ -190,6 +190,16 @@ private:
 	int              m_ai_shipyard_id;
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
+	// Two tiles share an edge, and only one of them counts what is on it: each tile has its two
+	// upper edges. [0] and left_ are the edge to the tile in the column before, [1] and right_ the
+	// one to the tile in the row before. Its two lower edges are upper ones of the next tiles:
+	//
+	//     column - 1    /\    row - 1
+	//              [0] /  \ [1]
+	//                 /    \
+	//                 \    /
+	//       its [1] in \  / its [0] in
+	//          row + 1  \/  column + 1
 	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
 	unsigned char    m_left_trigger_counts[2]; // objects that are set off over this edge, on the ground and on a bridge
 	unsigned char    m_ramp_count;

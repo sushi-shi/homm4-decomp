@@ -115,7 +115,7 @@ namespace
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
 
-	// To the cell on the other side of each of the two edges that a tile counts for itself.
+	// To the tile that counts a lower edge of this one: [0] the lower right, [1] the lower left.
 	DATA_AT(0x00a99340)
 	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
@@ -2678,6 +2678,24 @@ void t_adventure_map::post_trigger(t_army* army, t_adventure_object* object, t_a
 	}
 }
 
+// A step over a corner touches the four edges that meet there, and one that is blocked closes it.
+// For a step to the north, as it looks on the screen:
+//
+//            - 3 \    to    / + 3
+//                 \        /
+//                  \      /
+//                   \    /
+//                    \  /
+//                     \/
+//                     /\
+//                    /  \
+//                   /    \
+//                  /      \
+//                 /        \
+//            - 1 /   from   \ + 1
+//
+// The numbers are the steps clockwise from the direction of the step, seen from the cell that the
+// edge belongs to.
 VA(0x004d7950, 0x7a)
 bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const
 {
@@ -4642,6 +4660,15 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 }
 
 // A boat needs land beside it, and a way from there over the water.
+//
+// What blocks a side of the boat closes the two corners beside it, too. Here the northeast is
+// blocked (#), and with it the north and the east (x):
+//
+//                N  x
+//          NW .        #  NE
+//       W .      boat      x  E
+//          SW .        .  SE
+//                S  .
 //
 // Retail bug: an "else" is missing behind the test of the edge. For a cell at the edge of the map
 // the game asks for the terrain of tiles that are not there, and what it finds in their place

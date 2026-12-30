@@ -318,7 +318,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 	t_shared_array<unsigned char>  alpha_mask;
 
 	if (rows.size() == 0)
-		return new t_bitmap_layer_16(layer.get_name(), dest_rect, 0, 0, data, alpha_mask);
+		return new t_bitmap_layer_16(layer.get_name(), dest_rect, 0, NULL, data, alpha_mask);
 	if (dest_depth == 1)
 		dest_depth = 4;
 	scan_line.resize(dest_rect.width());

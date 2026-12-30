@@ -77,6 +77,7 @@ namespace
 		auto& document = *window.current();
 		auto const now = [&] { return written(object_of<t_object>(document, id)); };
 		auto const before = now();
+		bool const modified = document.modified();
 
 		session.player.then([&](Dialog& dialog) {
 			check_words(dialog);
@@ -85,7 +86,8 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && now() == before, "Cancel changed the object.");
 		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
-		check(window.command(ID_EDIT_PROPERTIES) && now() == before, "OK alone changed the object.");
+		check(window.command(ID_EDIT_PROPERTIES) && now() == before && document.modified() == modified,
+		      "OK alone changed the object.");
 		session.player.then([&](Dialog& dialog) {
 			steps(dialog);
 			press(dialog, IDOK);

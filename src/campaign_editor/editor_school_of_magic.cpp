@@ -18,6 +18,8 @@ namespace
 	int const k_university_skill_count = 4;
 	int const k_school_skill_count = 2;
 	int const k_hut_skill_count = 1;
+	// A library or an institute of war improves one skill of a hero. The name is ours.
+	int const k_institute_skill_count = 1;
 
 	t_editor_adv_object_type_registration<t_editor_magic_university> const k_university_of_magic_registration(
 		k_adv_object_school, k_magic_university_subtype);
@@ -251,7 +253,7 @@ int t_editor_library::get_maximum_preferred_skills() const
 
 int t_editor_library::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_institute_skill_count;
 }
 
 VA(0x00596520, 0xe)
@@ -288,7 +290,7 @@ int t_editor_war_institute::get_maximum_preferred_skills() const
 
 int t_editor_war_institute::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_institute_skill_count;
 }
 
 VA(0x005966e0, 0xe)

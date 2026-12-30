@@ -106,12 +106,12 @@ bool t_text_edit_window::key_down(t_key_event event)
 		return false;
 	switch (event.code)
 	{
-	case VK_RETURN:
+	case k_key_enter:
 		m_is_editing = false;
 		m_caret_window->set_visible(false);
 		m_end_edit_handler(this);
 		return true;
-	case VK_BACK:
+	case k_key_backspace:
 		if (m_caret_position > 0)
 		{
 			m_caret_position--;
@@ -119,20 +119,20 @@ bool t_text_edit_window::key_down(t_key_event event)
 			m_change_handler(this);
 		}
 		return true;
-	case VK_DELETE:
+	case k_key_delete:
 		delete_char();
 		m_change_handler(this);
 		return true;
-	case VK_LEFT:
-	case VK_NUMPAD4:
+	case k_key_left:
+	case k_keypad_4:
 		if (m_caret_position > 0)
 		{
 			m_caret_position--;
 			position_caret();
 		}
 		return true;
-	case VK_RIGHT:
-	case VK_NUMPAD6:
+	case k_key_right:
+	case k_keypad_6:
 		if (m_caret_position < m_text.size())
 		{
 			m_caret_position++;

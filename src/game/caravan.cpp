@@ -12,10 +12,12 @@
 static unsigned short const k_caravan_version_with_id = 3;
 static unsigned short const k_caravan_version = k_caravan_version_with_id;
 
+static unsigned long const k_no_caravan_id = 0; // the map counts from 1; the name is ours
+
 VA(0x005b7990, 0x1dd)
 t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
                      int owner_number)
-	: m_arrival_day(arrival_day), m_destination(destination), m_id(0), m_map(map),
+	: m_arrival_day(arrival_day), m_destination(destination), m_id(k_no_caravan_id), m_map(map),
 	  m_origin_name(origin != NULL ? origin->get_name() : ""), m_owner_number(owner_number)
 {
 }
@@ -23,7 +25,7 @@ t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* 
 VA(0x005b7c70, 0x1f)
 void t_caravan::assign_id()
 {
-	if (m_id == 0)
+	if (m_id == k_no_caravan_id)
 		m_id = m_map->get_new_caravan_id();
 }
 

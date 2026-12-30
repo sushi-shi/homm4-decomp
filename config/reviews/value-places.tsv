@@ -2879,7 +2879,7 @@ member t_cache_base::m_size	0	-	1	amount
 member t_campaign_position_choice::m_max_human_positions	1	-	1	amount	
 member t_campaign_position_choice::t_position::portrait	-1	-	1	named	k_no_portrait
 member t_caravan::m_arrival_day	-1	-	5	number	no day: only the town counts for the search
-member t_caravan::m_id	0	-	2	number	no id yet, a running number
+member t_caravan::m_id	0	-	2	named	k_no_caravan_id
 member t_caravan::m_owner_number	-1	-	5	no name	the number of no player; k_player_none is a color and does not fit
 member t_carryover_hero::m_patrol_radius	-1	-	1	no name	a radius without a limit; only the editor has a name, k_unlimited_patrol_radius, in a header of its own
 member t_castle_window::m_creature_count	0	-	1	amount	

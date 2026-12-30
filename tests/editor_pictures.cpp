@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <iostream>
 #include <map>
 #include <set>
 #include <sstream>
@@ -91,8 +92,11 @@ namespace
 
 	void t_album::find(std::string const& file, std::string const& finding)
 	{
-		if (findings.insert(file + '\t' + one_line(finding)).second)
-			std::ofstream(folder / "findings.tsv", std::ios::app) << file << '\t' << one_line(finding) << '\n';
+		if (!findings.insert(file + '\t' + one_line(finding)).second)
+			return;
+		std::ofstream(folder / "findings.tsv", std::ios::app) << file << '\t' << one_line(finding) << '\n';
+		// Between the lines of the test, which tell where it was.
+		std::cout << "Found in " << file << ": " << one_line(finding) << '\n';
 	}
 
 	t_album& album()

@@ -25,6 +25,8 @@ namespace
 	DATA_AT(0x00ac18b8)
 	t_pointer_cache<t_table> g_random_names_table("random_names");
 
+	int const k_any_subtype = -1; // the list is for all objects of the type
+
 	struct t_type_string
 	{
 		VA(0x007f4c80, 0x13b)
@@ -34,7 +36,7 @@ namespace
 		}
 
 		t_adv_object_type type;
-		int               subtype; // -1 for all
+		int               subtype; // or k_any_subtype
 		std::string       name;    // in the first column of the table
 	};
 }
@@ -48,10 +50,10 @@ static t_type_string const k_type_strings[] =
 	t_type_string(k_adv_object_town, k_town_nature, "nature_town"),
 	t_type_string(k_adv_object_town, k_town_chaos, "chaos_town"),
 	t_type_string(k_adv_object_town, k_town_might, "might_town"),
-	t_type_string(k_adv_object_teleporter_entrance, -1, "Teleporter_Entrance"),
-	t_type_string(k_adv_object_teleporter_exit, -1, "Teleporter_Exit"),
-	t_type_string(k_adv_object_ferry, -1, "Ferry"),
-	t_type_string(k_adv_object_gateway, -1, "Gateway"),
+	t_type_string(k_adv_object_teleporter_entrance, k_any_subtype, "Teleporter_Entrance"),
+	t_type_string(k_adv_object_teleporter_exit, k_any_subtype, "Teleporter_Exit"),
+	t_type_string(k_adv_object_ferry, k_any_subtype, "Ferry"),
+	t_type_string(k_adv_object_gateway, k_any_subtype, "Gateway"),
 };
 static int const k_type_string_count = ELEMENTS_OF(k_type_strings);
 
@@ -62,7 +64,7 @@ int get_random_name_list_index(t_qualified_adv_object_type const& type)
 
 	while (i < k_type_string_count
 	       && !(k_type_strings[i].type == type.get()
-	            && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
+	            && (k_type_strings[i].subtype == k_any_subtype || k_type_strings[i].subtype == type.major_subtype())))
 		i++;
 	if (i == k_type_string_count)
 		return -1;

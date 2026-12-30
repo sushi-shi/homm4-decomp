@@ -25,7 +25,7 @@
 #include "sound_configurations.h"
 
 DATA_AT(0x00a8ef58)
-extern t_external_string const k_map_needs_addition("gathering_storm_required_error");
+extern t_external_string const k_text_gathering_storm_required_error("gathering_storm_required_error");
 
 namespace
 {
@@ -46,7 +46,7 @@ t_adv_coliseum::t_adv_coliseum(std::string const& model_name)
 {
 	if (get_installed_expansion() < k_gathering_storm)
 	{
-		ok_dialog(k_map_needs_addition);
+		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }

@@ -1037,8 +1037,8 @@ namespace
 			unsigned reward_id = 1;
 
 			m_has_custom_rewards[color] = data.has_custom_rewards();
-			for (t_editor_obelisk_data::t_reward_list::const_iterator reward = data.get_rewards().begin();
-			     reward != data.get_rewards().end(); ++reward)
+			for (t_editor_obelisk_data::t_reward_list::const_iterator reward = data.get_reward_list().begin();
+			     reward != data.get_reward_list().end(); ++reward)
 			{
 				m_rewards[color].insert(t_reward_map::value_type(reward_id, *reward));
 				reward_id++;
@@ -1299,13 +1299,13 @@ namespace
 
 				bool is_different;
 
-				if (!data.has_custom_rewards() || data.get_rewards().size() != rewards.size())
+				if (!data.has_custom_rewards() || data.get_reward_list().size() != rewards.size())
 					is_different = true;
 				else
 				{
 					is_different = false;
 
-					t_editor_obelisk_data::t_reward_list::const_iterator old_reward = data.get_rewards().begin();
+					t_editor_obelisk_data::t_reward_list::const_iterator old_reward = data.get_reward_list().begin();
 
 					for (t_editor_obelisk_data::t_reward_list::const_iterator new_reward = rewards.begin();
 					     !is_different && new_reward != rewards.end(); new_reward++)
@@ -1320,13 +1320,13 @@ namespace
 				if (is_different)
 				{
 					m_modified = true;
-					m_map.get_obelisk_data(color).set_rewards(rewards);
+					m_map.get_obelisk_data(color).set_reward_list(rewards);
 				}
 			}
 			else if (data.has_custom_rewards())
 			{
 				m_modified = true;
-				m_map.get_obelisk_data(color).set_default_rewards(color);
+				m_map.get_obelisk_data(color).set_reward_list_to_defaults(color);
 			}
 			if (m_has_needed_count[i])
 			{
@@ -1618,8 +1618,8 @@ namespace
 	}; // SIZE(t_winloss_page, 0x1c4)
 
 	BEGIN_MESSAGE_MAP(t_winloss_page, CPropertyPage)
-		ON_BN_CLICKED(IDC_CUSTOM_LOSS, on_customize_clicked)
-		ON_BN_CLICKED(IDC_CUSTOM_VICTORY, on_customize_clicked)
+		ON_BN_CLICKED(IDC_LOSS_CUSTOMIZE, on_customize_clicked)
+		ON_BN_CLICKED(IDC_VICTORY_CUSTOMIZE, on_customize_clicked)
 	END_MESSAGE_MAP()
 
 	VA(0x004efb20, 0x18e)
@@ -1636,10 +1636,10 @@ namespace
 	VA(0x004efd70, 0x67)
 	void t_winloss_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_STANDARD_VICTORY, m_enable_standard_victory_button);
-		DDX_Control(pDX, IDC_CUSTOM_LOSS, m_loss_customize_button);
+		DDX_Control(pDX, IDC_ENABLE_STANDARD_VICTORY, m_enable_standard_victory_button);
+		DDX_Control(pDX, IDC_LOSS_CUSTOMIZE, m_loss_customize_button);
 		DDX_Control(pDX, IDC_LOSS_CONDITION, m_loss_edit);
-		DDX_Control(pDX, IDC_CUSTOM_VICTORY, m_victory_customize_button);
+		DDX_Control(pDX, IDC_VICTORY_CUSTOMIZE, m_victory_customize_button);
 		DDX_Control(pDX, IDC_VICTORY_CONDITION, m_victory_edit);
 	}
 

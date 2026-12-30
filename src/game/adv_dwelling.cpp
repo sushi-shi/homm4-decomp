@@ -236,7 +236,7 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 	if (get_installed_expansion() < k_winds_of_war
 	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > k_original_game)
 	{
-		ok_dialog(k_map_needs_second_addition);
+		ok_dialog(k_text_x2_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }

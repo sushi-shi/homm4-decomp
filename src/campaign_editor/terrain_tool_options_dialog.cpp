@@ -71,7 +71,7 @@ public:
 	void on_destroy();
 	void set_brush_size(int size);
 
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 
 protected:
 	virtual void on_brush_size_changed() = 0;
@@ -279,8 +279,8 @@ t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(
 	int brush_size)
 	: m_impl(new t_impl(client, *this, t_full_terrain_type(type, subtype), brush_size))
 {
-	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_template);
-	if (!CreateIndirect(m_impl->m_template.get(), parent))
+	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_dialog_template);
+	if (!CreateIndirect(m_impl->m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_terrain_tool_options_dialog>();
 }
 
@@ -425,8 +425,8 @@ t_road_tool_options_dialog::t_road_tool_options_dialog(
 	int brush_size)
 	: m_impl(new t_impl(client, *this, type, brush_size))
 {
-	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_template);
-	if (!CreateIndirect(m_impl->m_template.get(), parent))
+	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_dialog_template);
+	if (!CreateIndirect(m_impl->m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_road_tool_options_dialog>();
 }
 
@@ -563,8 +563,8 @@ t_rock_terrain_tool_options_dialog::t_rock_terrain_tool_options_dialog(
 	int brush_size)
 	: m_impl(new t_impl(client, *this, type, brush_size))
 {
-	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_template);
-	if (!CreateIndirect(m_impl->m_template.get(), parent))
+	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_impl->m_dialog_template);
+	if (!CreateIndirect(m_impl->m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_rock_terrain_tool_options_dialog>();
 }
 

@@ -1137,7 +1137,7 @@ namespace
 	{
 		m_modified = false;
 		m_required_spells = m_object.get_required_spells();
-		m_potential_spells = m_object.get_allowed_spells();
+		m_potential_spells = m_object.get_potential_spells();
 		CPropertyPage::OnInitDialog();
 		init_building_box();
 		init_level_box();
@@ -1150,11 +1150,11 @@ namespace
 	void t_spells_page::OnOK()
 	{
 		CPropertyPage::OnOK();
-		if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_allowed_spells())
+		if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_potential_spells())
 		{
 			m_modified = true;
 			m_object.set_required_spells(m_required_spells);
-			m_object.set_allowed_spells(m_potential_spells);
+			m_object.set_potential_spells(m_potential_spells);
 		}
 	}
 

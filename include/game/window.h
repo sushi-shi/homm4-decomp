@@ -159,7 +159,7 @@ private:
 	t_window_list::iterator       m_position; // among the children of the parent
 	bool                          m_has_mouse;
 	bool                          m_is_open;
-	t_window_clip_list            m_transparent_regions;
+	t_window_clip_list            m_obscured_regions;
 
 protected:
 	t_window*                     m_parent; // the dialog for the score of a campaign reads it
@@ -167,7 +167,7 @@ protected:
 private:
 	std::string                   m_right_click_text;
 	t_screen_rect                 m_screen_rect;
-	bool                          m_is_visible;
+	bool                          m_visible;
 	t_clip_list                   m_visible_regions;
 }; // SIZE(t_window, 0xc4)
 
@@ -245,7 +245,7 @@ inline bool t_window::is_open() const
 
 inline bool t_window::is_visible() const
 {
-	return m_is_visible;
+	return m_visible;
 }
 
 inline void t_window::set_help_balloon_text(std::string const& text)

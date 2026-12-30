@@ -24,7 +24,7 @@ public:
 	t_editor_obelisk_data(t_obelisk_color color)
 		: m_needed_count(k_all)
 	{
-		set_default_rewards(color);
+		set_reward_list_to_defaults(color);
 	}
 
 	void clear_needed_count() // all are needed
@@ -35,7 +35,7 @@ public:
 	{
 		return m_needed_count;
 	}
-	t_reward_list const& get_rewards() const
+	t_reward_list const& get_reward_list() const
 	{
 		return m_reward_list;
 	}
@@ -48,12 +48,12 @@ public:
 		return m_needed_count != k_all;
 	}
 	bool read(t_obelisk_color color, std::streambuf& stream);
-	void set_default_rewards(t_obelisk_color color);
+	void set_reward_list_to_defaults(t_obelisk_color color);
 	void set_needed_count(unsigned short count)
 	{
 		m_needed_count = count;
 	}
-	void set_rewards(t_reward_list const& rewards)
+	void set_reward_list(t_reward_list const& rewards)
 	{
 		m_has_custom_rewards = true;
 		m_reward_list = rewards;

@@ -30,7 +30,7 @@ enum t_missile_type
 	k_missile_spear,
 	k_missile_spittle,
 	k_missile_thorn,
-	k_missile_fireball_2,
+	k_missile_catapult_fireball,
 	k_missile_type_count
 };
 

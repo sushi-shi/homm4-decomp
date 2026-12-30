@@ -39,7 +39,7 @@ struct t_saved_game_header
 	bool                is_multi_scenario;            // from 31
 	bool                is_password_protected;        // from 56
 	bool                is_present[k_max_players];    // from 48
-	t_difficulty        difficulty;                   // from 29
+	t_difficulty        player_difficulty;            // from 29
 	int                 random_seed;                  // where the random numbers of the game go on
 	int                 size;                         // rows, and columns
 	int                 teams[k_max_players];         // from 49, else 1

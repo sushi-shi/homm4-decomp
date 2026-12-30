@@ -387,7 +387,7 @@ namespace
 	BEGIN_MESSAGE_MAP(t_choose_position_page, CPropertyPage)
 		ON_BN_CLICKED(IDC_ENABLE_POSITION_CHOICE, on_option_clicked)
 		ON_BN_CLICKED(IDC_HUMAN_CHECKBOX, on_option_clicked)
-		ON_BN_CLICKED(IDC_CUSTOM_POSITION_TEXT, on_option_clicked)
+		ON_BN_CLICKED(IDC_CUSTOMIZE_HELP_STRINGS, on_option_clicked)
 		ON_CBN_SELCHANGE(IDC_CHOICE_PLAYER, on_player_selected)
 		ON_CBN_SELCHANGE(IDC_HERO_CLASS, on_portrait_group_selected)
 		ON_CBN_SELCHANGE(IDC_GENDER, on_portrait_group_selected)
@@ -408,9 +408,9 @@ namespace
 		DDX_Control(pDX, IDC_ENABLE_POSITION_CHOICE, m_enable_button);
 		DDX_Control(pDX, IDC_CHOICE_TEXT_LABEL, m_text_label);
 		DDX_Control(pDX, IDC_CHOICE_TEXT, m_text_edit);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_LABEL, m_max_human_positions_label);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT, m_max_human_positions_edit);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_SPIN, m_max_human_positions_spin);
+		DDX_Control(pDX, IDC_MAX_HUMAN_POSITIONS_LABEL, m_max_human_positions_label);
+		DDX_Control(pDX, IDC_MAX_HUMAN_POSITIONS, m_max_human_positions_edit);
+		DDX_Control(pDX, IDC_MAX_HUMAN_POSITIONS_SPIN, m_max_human_positions_spin);
 		DDX_Control(pDX, IDC_CHOICE_PLAYER_LABEL, m_player_label);
 		DDX_Control(pDX, IDC_CHOICE_PLAYER, m_player_box);
 		DDX_Control(pDX, IDC_HUMAN_CHECKBOX, m_human_button);
@@ -418,9 +418,9 @@ namespace
 		DDX_Control(pDX, IDC_HERO_CLASS, m_hero_class_box);
 		DDX_Control(pDX, IDC_GENDER, m_gender_box);
 		DDX_Control(pDX, IDC_PORTRAIT_SPIN, m_portrait_spin);
-		DDX_Control(pDX, IDC_CUSTOM_POSITION_TEXT, m_custom_help_button);
-		DDX_Control(pDX, IDC_POSITION_NAME, m_balloon_help_edit);
-		DDX_Control(pDX, IDC_POSITION_BIOGRAPHY, m_right_click_text_edit);
+		DDX_Control(pDX, IDC_CUSTOMIZE_HELP_STRINGS, m_custom_help_button);
+		DDX_Control(pDX, IDC_BALLOON_HELP, m_balloon_help_edit);
+		DDX_Control(pDX, IDC_RIGHT_CLICK_TEXT, m_right_click_text_edit);
 	}
 
 	VA(0x00514360, 0x203)
@@ -440,14 +440,14 @@ namespace
 			else
 				m_choice.set_portrait(m_color, -1);
 			if (m_custom_help_button.GetCheck() != BST_UNCHECKED)
-				m_choice.set_custom_text(m_color, get_window_text(m_balloon_help_edit), get_window_text(m_right_click_text_edit));
+				m_choice.set_custom_help(m_color, get_window_text(m_balloon_help_edit), get_window_text(m_right_click_text_edit));
 			else
-				m_choice.clear_custom_text(m_color);
+				m_choice.clear_custom_help(m_color);
 		}
 		else
 		{
 			m_choice.set_portrait(m_color, -1);
-			m_choice.clear_custom_text(m_color);
+			m_choice.clear_custom_help(m_color);
 		}
 	}
 
@@ -501,7 +501,7 @@ namespace
 		CPropertyPage::OnInitDialog();
 		m_enable_button.SetCheck(m_choice.is_enabled());
 		set_window_text(m_text_edit, m_choice.get_text());
-		set_window_int(m_max_human_positions_edit, m_choice.get_maximum_count());
+		set_window_int(m_max_human_positions_edit, m_choice.get_max_human_positions());
 		init_portrait_control();
 		init_hero_class_box();
 		insert_item(m_gender_box, k_male_str, TRUE);
@@ -511,7 +511,7 @@ namespace
 		read_position();
 		update_controls();
 		m_max_human_positions_spin.SetRange(1, k_max_players);
-		m_max_human_positions_spin.SetPos(m_choice.get_maximum_count());
+		m_max_human_positions_spin.SetPos(m_choice.get_max_human_positions());
 		return TRUE;
 	}
 
@@ -522,7 +522,7 @@ namespace
 		write_position();
 		m_choice.set_enabled(m_enable_button.GetCheck() != BST_UNCHECKED);
 		m_choice.set_text(get_window_text(m_text_edit));
-		m_choice.set_maximum_count(get_window_int(m_max_human_positions_edit));
+		m_choice.set_max_human_positions(get_window_int(m_max_human_positions_edit));
 	}
 
 	VA(0x00514960, 0x25)
@@ -577,11 +577,11 @@ namespace
 					}
 				}
 			}
-			if (m_choice.has_custom_text(color))
+			if (m_choice.has_custom_help(color))
 			{
 				m_custom_help_button.SetCheck(BST_CHECKED);
-				m_balloon_help_edit.SetWindowText(m_choice.get_name(color).c_str());
-				m_right_click_text_edit.SetWindowText(m_choice.get_biography(color).c_str());
+				m_balloon_help_edit.SetWindowText(m_choice.get_help_balloon_text(color).c_str());
+				m_right_click_text_edit.SetWindowText(m_choice.get_right_click_text(color).c_str());
 			}
 		}
 		if (is_portrait_missing)

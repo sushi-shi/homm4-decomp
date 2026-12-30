@@ -64,7 +64,7 @@ namespace
 	{
 		return static_cast<t_editor_army_stack const&>(left) == static_cast<t_editor_army_stack const&>(right)
 		    && left.get_creature_type() == right.get_creature_type()
-		    && left.get_count() == right.get_count();
+		    && left.get_quantity() == right.get_quantity();
 	}
 }
 

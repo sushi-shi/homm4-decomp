@@ -137,7 +137,7 @@ namespace
 		void create(UINT id, char const* table, CWnd* parent);
 
 	private:
-		t_dialog_template m_template;
+		t_dialog_template m_dialog_template;
 	}; // SIZE(t_action_dialog, 0x60)
 
 	char const* t_action_dialog::t_create_failure::what() const
@@ -148,8 +148,8 @@ namespace
 	VA(0x0049a590, 0x104)
 	void t_action_dialog::create(UINT id, char const* table, CWnd* parent)
 	{
-		create_dialog_template(id, table, m_template);
-		if (!CreateIndirect(m_template.get(), parent))
+		create_dialog_template(id, table, m_dialog_template);
+		if (!CreateIndirect(m_dialog_template.get(), parent))
 			throw t_create_failure();
 	}
 
@@ -3065,7 +3065,7 @@ namespace
 		void edit(t_owned_ptr<t_editor_script_action>& action, CEdit& text);
 		void init_actions();
 
-		t_dialog_template                     m_template;
+		t_dialog_template                     m_dialog_template;
 		t_script_context                      m_script_context;
 		t_edit_script_context_info const&     m_context;
 		t_owned_ptr<t_editor_script_action>&  m_victory;
@@ -3086,8 +3086,8 @@ namespace
 	                                                     t_owned_ptr<t_editor_script_action>& defeat)
 		: m_script_context(script_context), m_context(context), m_victory(victory), m_defeat(defeat)
 	{
-		create_dialog_template(IDD_SCRIPT_COMBAT_SUBACTIONS, "script_combat_subactions", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
+		create_dialog_template(IDD_SCRIPT_COMBAT_SUBACTIONS, "script_combat_subactions", m_dialog_template);
+		if (!CreateIndirect(m_dialog_template.get(), parent))
 			throw t_action_dialog::t_create_failure();
 	}
 
@@ -3740,7 +3740,7 @@ namespace
 		void create(CWnd* parent);
 		void replace_dialog(CWnd* previous, std::auto_ptr<t_action_dialog> dialog);
 
-		t_dialog_template                  m_template;
+		t_dialog_template                  m_dialog_template;
 		t_script_context                   m_script_context;
 		t_edit_script_context_info const&  m_context;
 		t_editor_script_action const*      m_action;
@@ -3816,8 +3816,8 @@ namespace
 	// the two constructors that contain its throw. So an ordinary function here has it.
 	void t_action_pane::create(CWnd* parent)
 	{
-		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
+		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_dialog_template);
+		if (!CreateIndirect(m_dialog_template.get(), parent))
 			throw t_create_failure();
 	}
 
@@ -3864,7 +3864,7 @@ namespace
 		t_script_action_type                 m_type;
 		t_action_set const&                  m_allowed;
 		t_owned_ptr<t_action_pane>           m_pane;
-		t_dialog_template                    m_template;
+		t_dialog_template                    m_dialog_template;
 	}; // SIZE(t_create_action_dialog, 0x78)
 
 	VA(0x004a1f30, 0x11f)
@@ -3873,8 +3873,8 @@ namespace
 	                                               t_owned_ptr<t_editor_script_action>& action, t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(action), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_CREATE_SCRIPT_ACTION, "create_script_action", m_template);
-		InitModalIndirect(m_template.get(), parent);
+		create_dialog_template(IDD_CREATE_SCRIPT_ACTION, "create_script_action", m_dialog_template);
+		InitModalIndirect(m_dialog_template.get(), parent);
 	}
 
 	VA(0x004a20d0, 0x126)
@@ -3884,8 +3884,8 @@ namespace
 	                                               t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(action), m_type(type), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_CREATE_SCRIPT_ACTION, "create_script_action", m_template);
-		InitModalIndirect(m_template.get(), parent);
+		create_dialog_template(IDD_CREATE_SCRIPT_ACTION, "create_script_action", m_dialog_template);
+		InitModalIndirect(m_dialog_template.get(), parent);
 	}
 
 	void t_create_action_dialog::DoDataExchange(CDataExchange* pDX)

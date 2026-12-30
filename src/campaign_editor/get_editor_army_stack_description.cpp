@@ -39,7 +39,7 @@ namespace
 		if (hero.get_level() != 0)
 			return hero.get_level();
 		if (hero.get_skills() != NULL)
-			return compute_default_experience_level(hero.get_hero_class(), get_skills(*hero.get_skills()));
+			return compute_default_experience_level(hero.get_class(), get_skills(*hero.get_skills()));
 		return 1;
 	}
 
@@ -78,7 +78,7 @@ namespace
 	{
 		std::string     description;
 		t_creature_type type = stack.get_creature_type();
-		int             count = stack.get_count();
+		int             count = stack.get_quantity();
 
 		// A stack without a fixed count uses the plural name alone.
 		if (count == 0)
@@ -96,7 +96,7 @@ namespace
 	void t_description_getter::visit(t_editor_hero const& hero)
 	{
 		std::string  description;
-		t_hero_class hero_class = get_hero_class(hero.get_hero_class(), hero.get_skills());
+		t_hero_class hero_class = get_hero_class(hero.get_class(), hero.get_skills());
 
 		if (hero_class == k_random_hero_class)
 			description = k_hero_str;

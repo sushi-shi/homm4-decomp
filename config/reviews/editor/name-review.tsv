@@ -167,15 +167,15 @@ function	t_editor_single_scenario_campaign::get_map	include/campaign_editor/edit
 function	t_editor_carryover_hero::get_hero_name	include/campaign_editor/editor_carryover_hero.h	as t_script_army_has_hero::get_hero_name	keep	returns m_hero_name
 function	t_editor_carryover_hero::set_hero_name	include/campaign_editor/editor_carryover_hero.h	-	keep	sets m_hero_name
 function	supports_object_clipboard	include/campaign_editor/editor_clipboard.h	-	keep	whether the expansion that is installed knows the format
-function	t_editor_conservatory_base::get_allowed_spells	include/campaign_editor/editor_conservatory.h	as t_adventure_map::get_allowed_spells	rename get_potential_spells	the label potential_spells_label; used by edit_conservatory.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_conservatory_base::get_potential_spells	include/campaign_editor/editor_conservatory.h	-	keep	the label potential_spells_label; the member and the game's t_adv_conservatory have the word
 function	t_editor_conservatory_base::get_required_spells	include/campaign_editor/editor_conservatory.h	-	keep	returns m_required_spells
-function	t_editor_conservatory_base::set_allowed_spells	include/campaign_editor/editor_conservatory.h	-	rename set_potential_spells	the label potential_spells_label; used by edit_conservatory.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_conservatory_base::set_potential_spells	include/campaign_editor/editor_conservatory.h	-	keep	the label potential_spells_label; the member and the game's t_adv_conservatory have the word
 function	t_editor_conservatory_base::set_required_spells	include/campaign_editor/editor_conservatory.h	-	keep	sets m_required_spells
 function	t_editor_continuous_event::swap	include/campaign_editor/editor_continuous_event.h	-	keep	exchanges the contents of two, as the containers of the library do
-function	t_editor_creature_stack::get_count	include/campaign_editor/editor_creature_stack.h	-	rename get_quantity	the label quantity_label; used by edit_creature_stack.cpp, so the last lane renames it (renames/E3.tsv)
 function	t_editor_creature_stack::get_creature_type	include/campaign_editor/editor_creature_stack.h	-	keep	returns m_creature_type
-function	t_editor_creature_stack::set_count	include/campaign_editor/editor_creature_stack.h	-	rename set_quantity	the label quantity_label; used by edit_creature_stack.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_creature_stack::get_quantity	include/campaign_editor/editor_creature_stack.h	as t_script_creature_action::get_quantity	keep	the label quantity_label, the member m_quantity, and the proven get_quantity of the scripts
 function	t_editor_creature_stack::set_creature_type	include/campaign_editor/editor_creature_stack.h	-	keep	sets m_creature_type
+function	t_editor_creature_stack::set_quantity	include/campaign_editor/editor_creature_stack.h	-	keep	the label quantity_label, the member m_quantity, and the proven get_quantity of the scripts
 function	t_editor_deletion_marker::get_marker_name	include/campaign_editor/editor_deletion_marker.h	as t_script_delete_adv_objects::get_marker_name	keep	returns m_marker_name
 function	t_editor_deletion_marker::set_marker_name	include/campaign_editor/editor_deletion_marker.h	-	keep	sets m_marker_name
 function	t_editor_discrete_event::get_materials	include/campaign_editor/editor_discrete_event.h	-	keep	returns m_materials
@@ -218,8 +218,8 @@ function	t_editor_hero::get_artifact	include/campaign_editor/editor_hero.h	-	kee
 function	t_editor_hero::get_biography	include/campaign_editor/editor_hero.h	-	keep	returns m_biography
 function	t_editor_hero::get_bonus	include/campaign_editor/editor_hero.h	-	keep	returns m_bonuses
 function	t_editor_hero::get_bonuses	include/campaign_editor/editor_hero.h	-	keep	returns m_bonuses
+function	t_editor_hero::get_class	include/campaign_editor/editor_hero.h	-	keep	the proven name in the game's t_hero; the member is m_class
 function	t_editor_hero::get_gender	include/campaign_editor/editor_hero.h	-	keep	returns m_gender
-function	t_editor_hero::get_hero_class	include/campaign_editor/editor_hero.h	as get_hero_class	rename get_class	the proven name in the game's t_hero; used by edit_hero.cpp and campaign_doc.cpp, so the last lane renames it (renames/E3.tsv)
 function	t_editor_hero::get_level	include/campaign_editor/editor_hero.h	-	keep	returns m_level
 function	t_editor_hero::get_name	include/campaign_editor/editor_hero.h	-	keep	returns m_name
 function	t_editor_hero::get_portrait_id	include/campaign_editor/editor_hero.h	-	keep	returns m_portrait_id
@@ -229,8 +229,8 @@ function	t_editor_hero::remove_artifact	include/campaign_editor/editor_hero.h	-	
 function	t_editor_hero::set_artifact	include/campaign_editor/editor_hero.h	-	keep	sets m_artifacts
 function	t_editor_hero::set_biography	include/campaign_editor/editor_hero.h	as t_hero_carryover_data::set_biography	keep	sets m_biography
 function	t_editor_hero::set_bonus	include/campaign_editor/editor_hero.h	as t_artifact_prop::t_creature_growth::set_bonus	keep	sets m_bonuses
+function	t_editor_hero::set_class	include/campaign_editor/editor_hero.h	-	keep	the word of the proven get_class() in the game's t_hero; the member is m_class
 function	t_editor_hero::set_gender	include/campaign_editor/editor_hero.h	-	keep	sets m_gender
-function	t_editor_hero::set_hero_class	include/campaign_editor/editor_hero.h	-	rename set_class	the proven name in the game's t_hero; used by edit_hero.cpp, so the last lane renames it (renames/E3.tsv)
 function	t_editor_hero::set_level	include/campaign_editor/editor_hero.h	as t_artifact::set_level	keep	sets m_level
 function	t_editor_hero::set_name	include/campaign_editor/editor_hero.h	-	keep	sets m_name
 function	t_editor_hero::set_portrait_id	include/campaign_editor/editor_hero.h	as t_hero_carryover_data::set_portrait_id	keep	sets m_portrait_id
@@ -249,11 +249,11 @@ function	t_editor_named_event::set_name	include/campaign_editor/editor_named_eve
 function	t_editor_named_event::swap	include/campaign_editor/editor_named_event.h	-	keep	exchanges the contents of two, as the containers of the library do
 function	t_editor_obelisk_data::clear_needed_count	include/campaign_editor/editor_obelisk_data.h	as t_obelisk_data::clear_needed_count	keep	t_obelisk_data::clear_needed_count of the debug map is the function of the game's class for the same thing
 function	t_editor_obelisk_data::get_needed_count	include/campaign_editor/editor_obelisk_data.h	as t_obelisk_data::get_needed_count	keep	t_obelisk_data::get_needed_count of the debug map is the function of the game's class for the same thing; it returns m_needed_count
-function	t_editor_obelisk_data::get_rewards	include/campaign_editor/editor_obelisk_data.h	-	rename get_reward_list	the proven name in the game's t_obelisk_data; used by edit_adventure_map.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_obelisk_data::get_reward_list	include/campaign_editor/editor_obelisk_data.h	as t_obelisk_data::get_reward_list	keep	the proven name in the game's t_obelisk_data
 function	t_editor_obelisk_data::has_custom_rewards	include/campaign_editor/editor_obelisk_data.h	-	keep	returns m_has_custom_rewards
 function	t_editor_obelisk_data::has_needed_count	include/campaign_editor/editor_obelisk_data.h	-	keep	whether the map says how many obelisks are needed
 function	t_editor_obelisk_data::set_needed_count	include/campaign_editor/editor_obelisk_data.h	-	keep	sets m_needed_count
-function	t_editor_obelisk_data::set_rewards	include/campaign_editor/editor_obelisk_data.h	-	rename set_reward_list	the word of the proven get_reward_list() in the game's t_obelisk_data; used by edit_adventure_map.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_obelisk_data::set_reward_list	include/campaign_editor/editor_obelisk_data.h	-	keep	the word of the proven get_reward_list() in the game's t_obelisk_data
 function	t_editor_obelisk_marker::get_radius	include/campaign_editor/editor_obelisk_marker.h	-	keep	returns m_radius
 function	t_editor_obelisk_marker::set_radius	include/campaign_editor/editor_obelisk_marker.h	-	keep	sets m_radius
 function	t_editor_obelisk_reward::get_amount	include/campaign_editor/editor_obelisk_reward.h	-	keep	returns m_amount
@@ -286,7 +286,7 @@ function	t_editor_ownable_garrisoned_adv_object::set_can_remove_garrison	include
 function	t_editor_ownable_scriptable_stationary_adv_object::get_triggerable_events	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object.h	-	keep	returns m_triggerable_events
 function	t_editor_ownable_scriptable_stationary_adv_object::set_triggerable_events	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object.h	-	keep	sets m_triggerable_events and leaves the argument empty
 function	t_editor_ownable_scriptable_stationary_adv_object::swap	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object.h	-	keep	exchanges the contents of two, as the containers of the library do
-function	t_editor_ownable_scriptable_stationary_adv_object_events_page::is_changed	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	returns m_changed
+function	t_editor_ownable_scriptable_stationary_adv_object_events_page::is_modified	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	the two sheets with the page ask it after OK whether the object was changed; the word of all other pages
 function	t_editor_patrol_info::get_radius	include/campaign_editor/editor_patroller.h	-	keep	returns m_radius
 function	t_editor_patrol_info::get_type	include/campaign_editor/editor_patroller.h	-	keep	returns m_type
 function	t_editor_patroller::get_patrol_info	include/campaign_editor/editor_patroller.h	-	keep	the patrol, NULL without one; the window for it is the proven t_patrol_info_pane
@@ -522,9 +522,9 @@ function	t_editor_timed_event::get_recurrence_interval	include/campaign_editor/e
 function	t_editor_timed_event::set_first_occurrence	include/campaign_editor/editor_timed_event.h	as t_timed_event::set_first_occurrence	keep	t_timed_event::set_first_occurrence of the debug map is the function of the game's class for the same thing; it sets m_first_occurrence
 function	t_editor_timed_event::set_recurrence_interval	include/campaign_editor/editor_timed_event.h	as t_timed_event::set_recurrence_interval	keep	t_timed_event::set_recurrence_interval of the debug map is the function of the game's class for the same thing; it sets m_recurrence_interval
 function	t_editor_timed_event::swap	include/campaign_editor/editor_timed_event.h	-	keep	exchanges the contents of two, as the containers of the library do
-function	t_editor_town::get_allowed_spells	include/campaign_editor/editor_town.h	as t_adventure_map::get_allowed_spells	rename get_potential_spells	the label potential_spells_label; used by edit_town.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_town::get_potential_spells	include/campaign_editor/editor_town.h	-	keep	the label potential_spells_label; the debug map has k_town_default_potential_spells
 function	t_editor_town::get_required_spells	include/campaign_editor/editor_town.h	-	keep	returns m_required_spells
-function	t_editor_town::set_allowed_spells	include/campaign_editor/editor_town.h	-	rename set_potential_spells	the label potential_spells_label; used by edit_town.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_town::set_potential_spells	include/campaign_editor/editor_town.h	-	keep	the label potential_spells_label; the debug map has k_town_default_potential_spells
 function	t_editor_town::set_required_spells	include/campaign_editor/editor_town.h	-	keep	sets m_required_spells
 function	t_editor_town_base::get_facing	include/campaign_editor/editor_town.h	-	keep	gives a t_two_way_facing, a proven type, from the subtype of the town
 function	t_editor_triggerable_event::swap	include/campaign_editor/editor_triggerable_event.h	-	keep	exchanges the contents of two, as the containers of the library do
@@ -756,7 +756,7 @@ function	SECWorkbook::virtual_95	include/campaign_editor/objective_toolkit.h	-	u
 function	SECWorkbook::virtual_98	include/campaign_editor/objective_toolkit.h	-	unresolved	(SECWorksheet*): BOOL, whether the whole label fits on the tab; for the tool tip of a cut label (0x686067). Settled by: the vendor's header, or a page of the reference that names it
 function	SECWorkbook::virtual_99	include/campaign_editor/objective_toolkit.h	-	unresolved	(SECWorksheet*, POINT*&, int&): makes the seven points of the tab's outline, which the caller deletes (0x68613a). Settled by: the vendor's header, or a page of the reference that names it
 function	sec_reposition_window	include/campaign_editor/objective_toolkit.h	-	keep	AfxRepositionWindow with a fourth parameter for flags: the same steps; no published page names it
-function	t_obstacle_brush_customize_page::is_changed	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the user has changed the list, so the options of the tool read it again
+function	t_obstacle_brush_customize_page::is_modified	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the user has changed the list, so the options of the tool read it again; the word of all other pages
 function	t_obstacle_brush_customize_page::update_buttons	include/campaign_editor/obstacle_brush_customize_page.h	as t_adventure_frame::update_buttons	keep	the buttons that need a brush; their labels are %change_button, %copy_button, %delete_button and %export_brush
 function	t_obstacle_paint_brush::begin	include/campaign_editor/obstacle_paint_brush.h	-	keep	those of the list of the layers
 function	t_obstacle_paint_brush::end	include/campaign_editor/obstacle_paint_brush.h	-	keep	those of the list of the layers
@@ -2713,7 +2713,7 @@ function	t_editor_named_event::write	src/campaign_editor/editor_named_event.cpp	
 function	t_editor_obelisk::clone	src/campaign_editor/editor_obelisk.cpp	-	keep	makes a copy; the override of the proven t_abstract_adv_object::clone() in the objects, the same table entry in the others
 function	t_editor_obelisk::get_color	src/campaign_editor/editor_obelisk.cpp	-	keep	the color
 function	t_editor_obelisk_data::read	src/campaign_editor/editor_obelisk_data.cpp	-	keep	reads what write() of the class writes; the game's classes have the proven read()
-function	t_editor_obelisk_data::set_default_rewards	src/campaign_editor/editor_obelisk_data.cpp	-	rename set_reward_list_to_defaults	the proven name in the game's t_obelisk_data; used by edit_adventure_map.cpp, so the last lane renames it (renames/E3.tsv)
+function	t_editor_obelisk_data::set_reward_list_to_defaults	src/campaign_editor/editor_obelisk_data.cpp	as t_obelisk_data::set_reward_list_to_defaults	keep	the proven name in the game's t_obelisk_data
 function	t_editor_obelisk_data::write	src/campaign_editor/editor_obelisk_data.cpp	-	keep	writes what read() of the class reads; the game's classes have the proven write()
 function	t_editor_obelisk_marker::clone	src/campaign_editor/editor_obelisk_marker.cpp	-	keep	makes a copy; the override of the proven t_abstract_adv_object::clone() in the objects, the same table entry in the others
 function	t_editor_obelisk_marker::read	src/campaign_editor/editor_obelisk_marker.cpp	-	keep	reads what write() of the class writes; the game's classes have the proven read()
@@ -3283,7 +3283,6 @@ function	-::t_minimum_functor::set_index	src/campaign_editor/map_window.cpp	-	ke
 function	-::write	src/campaign_editor/map_window.cpp	-	keep	reads and writes the t_drag_data that goes through the clipboard and drag and drop
 function	map_window_details::t_internal_map_data::add_window	src/campaign_editor/map_window.cpp	-	keep	the windows that show the map; the two say how many there are
 function	map_window_details::t_internal_map_data::deselect_object	src/campaign_editor/map_window.cpp	-	keep	takes the selection from an object that goes away
-function	map_window_details::t_internal_map_data::get_drop_pos	src/campaign_editor/map_window.cpp	-	unresolved	nobody calls it, and no witness has it. Without it all functions of the unit stay as they are, but the unit has a function that turns with the number of names, so it is left for the merge
 function	map_window_details::t_internal_map_data::on_multiple_adv_objects_placed	src/campaign_editor/map_window.cpp	-	keep	the function of the viewer's base class, or what two of them share
 function	map_window_details::t_internal_map_data::on_num_levels_changed	src/campaign_editor/map_window.cpp	-	keep	the function of the viewer's base class, or what two of them share
 function	map_window_details::t_internal_map_data::on_obstacle_area_changed	src/campaign_editor/map_window.cpp	-	keep	the function of the viewer's base class, or what two of them share
@@ -4028,7 +4027,6 @@ constant	-::k_error_message_size	src/campaign_editor/campaign_editor.cpp	-	keep	
 constant	-::k_green_mask	src/campaign_editor/campaign_editor.cpp	-	keep	the arguments of the proven set_pixel_masks()
 constant	-::k_no_dialog_texts_message	src/campaign_editor/campaign_editor.cpp	-	keep	the empty text of the exception when the table is missing; it is an array of its own
 constant	-::k_red_mask	src/campaign_editor/campaign_editor.cpp	-	keep	the arguments of the proven set_pixel_masks()
-constant	k_advanced_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: advanced.edit_hero	rename k_edit_hero_mastery_menu_advanced_str	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu(). In the list for the last lane, because edit_hero.cpp uses them
 constant	k_adventure_map_epilogue_page_title_str	src/campaign_editor/campaign_editor_strings.cpp	key: adventure_map_epilogue_page_title_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_adventure_map_prologue_page_title_str	src/campaign_editor/campaign_editor_strings.cpp	key: adventure_map_prologue_page_title_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_ai_importance_high_str	src/campaign_editor/campaign_editor_strings.cpp	key: ai_importance_high	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4059,7 +4057,6 @@ constant	k_bad_type_load_from_brush_import_message_str	src/campaign_editor/campa
 constant	k_bad_type_load_from_brush_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_load_from_brush_message	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_bad_type_load_from_file_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_load_from_file_message	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_bad_type_paste_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_paste_message	keep	by its text key and by its place in .bss, where the names of the file stand in order
-constant	k_basic_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: basic.edit_hero	rename k_edit_hero_mastery_menu_basic_str	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu(). In the list for the last lane, because edit_hero.cpp uses them
 constant	k_brush_layer_depth_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_depth_range_error	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_brush_layer_extend_amount_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_extend_amount_range_error	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_brush_layer_fill_factor_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_fill_factor_range_error	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4089,6 +4086,11 @@ constant	k_default_triggerable_event_name_str	src/campaign_editor/campaign_edito
 constant	k_delete_obstacle_brush_confirm	src/campaign_editor/campaign_editor_strings.cpp	key: delete_obstacle_brush_confirm	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_edit_carryin_caption	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.edit_carryin_caption	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_edit_carryin_title	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.edit_carryin_title	keep	by its text key and by its place in .bss, where the names of the file stand in order
+constant	k_edit_hero_mastery_menu_advanced_str	src/campaign_editor/campaign_editor_strings.cpp	key: advanced.edit_hero	keep	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu()
+constant	k_edit_hero_mastery_menu_basic_str	src/campaign_editor/campaign_editor_strings.cpp	key: basic.edit_hero	keep	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu()
+constant	k_edit_hero_mastery_menu_expert_str	src/campaign_editor/campaign_editor_strings.cpp	key: expert.edit_hero	keep	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu()
+constant	k_edit_hero_mastery_menu_grandmaster_str	src/campaign_editor/campaign_editor_strings.cpp	key: grandmaster.edit_hero	keep	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu()
+constant	k_edit_hero_mastery_menu_master_str	src/campaign_editor/campaign_editor_strings.cpp	key: master.edit_hero	keep	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu()
 constant	k_empty_slot_str	src/campaign_editor/campaign_editor_strings.cpp	key: empty_slot	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_enter_string_min_max_error	src/campaign_editor/campaign_editor_strings.cpp	key: enter_string_min_max_error	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_enter_weight_text	src/campaign_editor/campaign_editor_strings.cpp	key: obstacle_brush.enter_weight_text	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4114,7 +4116,6 @@ constant	k_event_category_continuous_str	src/campaign_editor/campaign_editor_str
 constant	k_event_category_placed_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_placed_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_event_category_timed_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_timed_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_event_category_triggerable_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_triggerable_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
-constant	k_expert_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: expert.edit_hero	rename k_edit_hero_mastery_menu_expert_str	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu(). In the list for the last lane, because edit_hero.cpp uses them
 constant	k_export_brush_filter_name	src/campaign_editor/campaign_editor_strings.cpp	key: export_brush_filter_name	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_failed_to_import_text_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_import_text_fmt	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_failed_to_import_text_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_import_text	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4129,7 +4130,6 @@ constant	k_garrison_event_begin_combat_str	src/campaign_editor/campaign_editor_s
 constant	k_garrison_event_entered_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.entered	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_garrison_event_lose_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.lose_combat	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_garrison_event_win_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.win_combat	keep	by its text key and by its place in .bss, where the names of the file stand in order
-constant	k_grandmaster_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: grandmaster.edit_hero	rename k_edit_hero_mastery_menu_grandmaster_str	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu(). In the list for the last lane, because edit_hero.cpp uses them
 constant	k_gray_player_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: gray_player_name	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_hero_attribute_damage_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_attribute_damage_name_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_hero_attribute_max_hit_points_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_attribute_max_hit_points_name_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4150,7 +4150,6 @@ constant	k_leveled_hero_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	
 constant	k_luck_str	src/campaign_editor/campaign_editor_strings.cpp	key: luck_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_male_str	src/campaign_editor/campaign_editor_strings.cpp	key: male	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_map_properties_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_str	keep	by its text key and by its place in .bss, where the names of the file stand in order
-constant	k_master_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: master.edit_hero	rename k_edit_hero_mastery_menu_master_str	the five names of this form, and of all forms that were tried no other, fall into the five gaps in .bss (2 to 9 numbers wide of 1,024); they are the menu of t_skills_page::show_mastery_menu(). In the list for the last lane, because edit_hero.cpp uses them
 constant	k_material_reward_create_title_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_material_reward_edit_title_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its text key and by its place in .bss, where the names of the file stand in order
 constant	k_menu_group_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: menu_group_name	keep	by its text key and by its place in .bss, where the names of the file stand in order
@@ -4777,12 +4776,12 @@ member	t_adv_object_palette_group_window::m_windows	include/campaign_editor/adv_
 member	t_adv_object_palette_metagroup::m_expansion	include/campaign_editor/adv_object_palette_metagroup.h	-	keep	the last expansion whose groups were added from storm.aop or winds.aop
 member	t_adv_object_palette_metagroup::m_groups	include/campaign_editor/adv_object_palette_metagroup.h	-	keep	the groups of palettes
 member	t_adv_object_palette_metagroup::m_viewers	include/campaign_editor/adv_object_palette_metagroup.h	-	keep	the viewers, of the proven class t_adv_object_palette_metagroup_viewer
+member	t_adv_object_palette_metagroup_page::m_dialog_template	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_adv_object_palette_metagroup_page::m_group_listbox	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the object of the proven class t_adv_object_palette_group_listbox or t_adv_object_palette_listbox
 member	t_adv_object_palette_metagroup_page::m_metagroup	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the groups that the page changes
 member	t_adv_object_palette_metagroup_page::m_palette_listbox	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the object of the proven class t_adv_object_palette_group_listbox or t_adv_object_palette_listbox
 member	t_adv_object_palette_metagroup_page::m_reset_handler	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the button %reset_button, IDC_RESET_PALETTES
 member	t_adv_object_palette_metagroup_page::m_selected_group	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	the line of the list of the groups that is chosen
-member	t_adv_object_palette_metagroup_page::m_template	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	what create_dialog_template() fills
 member	t_adv_object_palette_metagroup_window::m_metagroup	include/campaign_editor/adv_object_palette_metagroup_window.h	-	keep	the groups that the window shows
 member	t_adv_object_palette_metagroup_window::m_tab_ctrl	include/campaign_editor/adv_object_palette_metagroup_window.h	-	keep	the object of the proven class t_tab_ctrl
 member	t_adv_object_palette_window::m_impl	include/campaign_editor/adv_object_palette_window.h	-	keep	the t_impl of the class, which is proven
@@ -4930,12 +4929,12 @@ member	t_editor_ownable_event_base::m_players	include/campaign_editor/editor_own
 member	t_editor_ownable_garrisoned_adv_object::m_can_remove_garrison	include/campaign_editor/editor_ownable_garrisoned_adv_object.h	-	keep	set in the constructor and others, read in can_remove_garrison, is_playable and others
 member	t_editor_ownable_scriptable_stationary_adv_object::m_triggerable_events	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object.h	-	keep	set in set_triggerable_events and others, read in get_triggerable_events, swap and others
 member	t_editor_ownable_scriptable_stationary_adv_object::t_state::m_triggerable_events	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object.h	-	keep	set in the constructor, read in the constructor
-member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_changed	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	set in the constructor and others, read in is_changed
 member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_context	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	set in the constructor, read in OnInitDialog
+member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_dialog_template	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_event_list	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	set in OnInitDialog, read in DoDataExchange
 member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_events	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	set in OnInitDialog, read in OnOK
+member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_modified	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	whether the list was changed, for is_modified; m_changed never fits between sorted neighbours, m_modified does
 member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_object	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	set in the constructor, read in OnInitDialog, OnOK
-member	t_editor_ownable_scriptable_stationary_adv_object_events_page::m_template	include/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.h	-	keep	read in the constructor
 member	t_editor_patrol_info::m_radius	include/campaign_editor/editor_patroller.h	-	keep	set in the constructor, read in get_radius
 member	t_editor_patrol_info::m_type	include/campaign_editor/editor_patroller.h	-	keep	set in the constructor, read in get_type
 member	t_editor_placed_event_trigger::m_event_name	include/campaign_editor/editor_placed_event_trigger.h	-	keep	set in set_event_name and others, read in get_event_name, write
@@ -5042,14 +5041,14 @@ member	t_editor_town_base::m_data	include/campaign_editor/editor_town.h	-	keep	s
 member	t_elevation_tool_options_dialog::m_brush_size	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	the slider with the label %brush_size
 member	t_elevation_tool_options_dialog::m_brush_size_slider	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	the slider with the label %brush_size
 member	t_elevation_tool_options_dialog::m_client	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
+member	t_elevation_tool_options_dialog::m_dialog_template	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_elevation_tool_options_dialog::m_distance_slider	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	the slider with the label %max_distance
 member	t_elevation_tool_options_dialog::m_initialized	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
 member	t_elevation_tool_options_dialog::m_max_distance	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	the slider with the label %max_distance
-member	t_elevation_tool_options_dialog::m_template	include/campaign_editor/elevation_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
 member	t_eraser_tool_options_dialog::m_brush_size	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	the four buttons of the brush
 member	t_eraser_tool_options_dialog::m_client	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
+member	t_eraser_tool_options_dialog::m_dialog_template	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_eraser_tool_options_dialog::m_initialized	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
-member	t_eraser_tool_options_dialog::m_template	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	as in the other dialogs with options of a tool
 member	t_eraser_tool_options_dialog::m_terrain_type_box	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	the box and its label %terrain_type_label, which this tool switches off
 member	t_eraser_tool_options_dialog::m_terrain_type_label	include/campaign_editor/eraser_tool_options_dialog.h	-	keep	the box and its label %terrain_type_label, which this tool switches off
 member	t_expansion_version_visitor::m_is_supported	include/campaign_editor/expansion_version_visitor.h	-	keep	the answer of is_supported
@@ -5127,9 +5126,9 @@ member	t_named_event_properties_general_page::m_sheet	include/campaign_editor/na
 member	t_new_campaign_dialog::m_multi_scenario	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
 member	t_new_campaign_dialog::m_options	include/campaign_editor/new_campaign_dialog.h	-	keep	the argument of the constructor, and what create_dialog_template() fills
 member	t_new_campaign_options::m_multi_scenario	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
+member	t_new_map_dialog_base::m_dialog_template	include/campaign_editor/new_campaign_dialog.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_new_map_dialog_base::m_options	include/campaign_editor/new_campaign_dialog.h	-	keep	the argument of the constructor, and what create_dialog_template() fills
 member	t_new_map_dialog_base::m_size	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
-member	t_new_map_dialog_base::m_template	include/campaign_editor/new_campaign_dialog.h	-	keep	the argument of the constructor, and what create_dialog_template() fills
 member	t_new_map_dialog_base::m_two_level_button	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
 member	t_new_map_options::m_size	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
 member	t_new_map_options::m_two_level	include/campaign_editor/new_campaign_dialog.h	-	keep	the buttons with the labels %map_size, %two_level and %multi_scenario
@@ -5314,14 +5313,15 @@ member	t_obstacle_brush_customize_page::m_brushes	include/campaign_editor/obstac
 member	t_obstacle_brush_customize_page::m_change_button	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the buttons that need a brush; their labels are %change_button, %copy_button, %delete_button and %export_brush
 member	t_obstacle_brush_customize_page::m_copy_button	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the buttons that need a brush; their labels are %change_button, %copy_button, %delete_button and %export_brush
 member	t_obstacle_brush_customize_page::m_delete_button	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the buttons that need a brush; their labels are %change_button, %copy_button, %delete_button and %export_brush
+member	t_obstacle_brush_customize_page::m_dialog_template	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_obstacle_brush_customize_page::m_export_button	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the buttons that need a brush; their labels are %change_button, %copy_button, %delete_button and %export_brush
-member	t_obstacle_brush_customize_page::m_is_changed	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	the user has changed the list, so the options of the tool read it again
-member	t_obstacle_brush_customize_page::m_template	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	what create_dialog_template() fills
+member	t_obstacle_brush_customize_page::m_modified	include/campaign_editor/obstacle_brush_customize_page.h	-	keep	whether the list was changed, for is_modified; the word of all other pages
 member	t_obstacle_brush_layer_window::m_impl	include/campaign_editor/obstacle_brush_layer_window.h	-	keep	the t_impl of the class
 member	t_obstacle_brush_properties_dialog::m_brush	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the brush, and the copy that the dialog changes until OK
 member	t_obstacle_brush_properties_dialog::m_copy	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the brush, and the copy that the dialog changes until OK
 member	t_obstacle_brush_properties_dialog::m_delete_button	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
 member	t_obstacle_brush_properties_dialog::m_description	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
+member	t_obstacle_brush_properties_dialog::m_dialog_template	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_obstacle_brush_properties_dialog::m_extend_past_outer_button	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
 member	t_obstacle_brush_properties_dialog::m_fill_factor	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
 member	t_obstacle_brush_properties_dialog::m_fill_factor_spin	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
@@ -5334,7 +5334,6 @@ member	t_obstacle_brush_properties_dialog::m_name	include/campaign_editor/obstac
 member	t_obstacle_brush_properties_dialog::m_outer_extension_edit	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the number beside %extend_past_outer; the label behind it is %extend_outer_amount
 member	t_obstacle_brush_properties_dialog::m_outer_extension_spin	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the number beside %extend_past_outer; the label behind it is %extend_outer_amount
 member	t_obstacle_brush_properties_dialog::m_palettes_window	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the object of the proven class t_obstacle_brush_layer_window or t_adv_object_palette_metagroup_window
-member	t_obstacle_brush_properties_dialog::m_template	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	what create_dialog_template() fills
 member	t_obstacle_brush_properties_dialog::m_width	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
 member	t_obstacle_brush_properties_dialog::m_width_edit	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
 member	t_obstacle_brush_properties_dialog::m_width_spin	include/campaign_editor/obstacle_brush_properties_dialog.h	-	keep	the control with the label %fill_factor, %layer_width, %extend_past_outer, %delete_layer, %move_layer, %name or %description, or its text
@@ -5350,12 +5349,12 @@ member	t_obstacle_paint_brush_layer_entry::m_weight	include/campaign_editor/obst
 member	t_obstacle_paint_brush_list::m_brushes	include/campaign_editor/obstacle_paint_brush_list.h	-	keep	what std::list, which it holds, calls the same
 member	t_obstacle_tool_options_dialog::m_brush_box	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the boxes IDC_OBSTACLE_BRUSH and IDC_OBSTACLE_BRUSH_SIZE, with the labels %obstacle_brush_label and %brush_size_label
 member	t_obstacle_tool_options_dialog::m_brush_size_box	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the boxes IDC_OBSTACLE_BRUSH and IDC_OBSTACLE_BRUSH_SIZE, with the labels %obstacle_brush_label and %brush_size_label
+member	t_obstacle_tool_options_dialog::m_dialog_template	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	t_obstacle_tool_options_dialog::m_document	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the document whose map is shown
 member	t_obstacle_tool_options_dialog::m_erase_button	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the buttons with a picture: the first and the last choose set_obstacle_brush_erases(), the second paints the obstacles, the third shows the description
 member	t_obstacle_tool_options_dialog::m_fill_button	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the buttons with a picture: the first and the last choose set_obstacle_brush_erases(), the second paints the obstacles, the third shows the description
 member	t_obstacle_tool_options_dialog::m_info_button	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the buttons with a picture: the first and the last choose set_obstacle_brush_erases(), the second paints the obstacles, the third shows the description
 member	t_obstacle_tool_options_dialog::m_paint_button	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	the buttons with a picture: the first and the last choose set_obstacle_brush_erases(), the second paints the obstacles, the third shows the description
-member	t_obstacle_tool_options_dialog::m_template	include/campaign_editor/obstacle_tool_options_dialog.h	-	keep	what create_dialog_template() fills
 member	t_ownable_event_properties_general_page::m_event	include/campaign_editor/ownable_event_properties_general_page.h	-	keep	the event that the page shows and OK writes back
 member	t_ownable_event_properties_general_page::m_modified	include/campaign_editor/ownable_event_properties_general_page.h	-	keep	whether OK changed something, for is_modified; the word by its place: in the sorted classes it stands behind m_map and m_indices and in front of m_object and m_parchments, where m_changed (the name before) never fits
 member	t_ownable_event_properties_general_page::m_player_buttons	include/campaign_editor/ownable_event_properties_general_page.h	-	keep	DDX_Control binds them to the controls of k_player_button_ids
@@ -5593,7 +5592,7 @@ member	t_single_scenario_campaign_doc_body::t_impl::m_campaign	src/campaign_edit
 member	t_single_scenario_campaign_doc_body::t_impl::m_history	src/campaign_editor/campaign_doc.cpp	-	keep	the maps or actions that undo() and redo() go through
 member	t_single_scenario_campaign_doc_body::t_impl::m_position	src/campaign_editor/campaign_doc.cpp	-	keep	the place in the history: what stands before it can be undone, what stands from it on can be done again
 member	t_single_scenario_campaign_doc_body::t_impl::m_saved_position	src/campaign_editor/campaign_doc.cpp	-	keep	the place in the history at which the document is as the file is; there undo() and redo() clear the modified flag
-member	-::t_about_box::m_template	src/campaign_editor/campaign_editor.cpp	-	keep	what create_dialog_template() fills
+member	-::t_about_box::m_dialog_template	src/campaign_editor/campaign_editor.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_campaign_doc_template::m_main_frame	src/campaign_editor/campaign_editor.cpp	-	keep	the proven t_main_frame
 member	-::t_new_handler::m_old_handler	src/campaign_editor/campaign_editor.cpp	-	keep	the handler for new, which throws what the game's code expects
 member	-::t_campaign_window::m_client	src/campaign_editor/campaign_view.cpp	-	keep	the client that the constructor got
@@ -5634,13 +5633,13 @@ member	-::t_artifact_get_spell_type_func::m_spell	src/campaign_editor/create_edi
 member	-::t_artifact_set_spell_type_func::m_spell	src/campaign_editor/create_editor_artifact.cpp	-	keep	the t_spell that the visitor carries from one artifact to the other; the classes are proven as t_artifact_get_spell_type_func and t_artifact_set_spell_type_func
 member	-::t_artifact_setup_func::m_parent	src/campaign_editor/create_editor_artifact.cpp	-	keep	the window over which visit opens the next dialog
 member	-::t_artifact_setup_func::m_result	src/campaign_editor/create_editor_artifact.cpp	-	keep	false if the user cancels the dialog of the spell
-member	-::t_action_dialog::m_template	src/campaign_editor/create_script_action.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
+member	-::t_action_dialog::m_dialog_template	src/campaign_editor/create_script_action.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_action_pane::m_action	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
 member	-::t_action_pane::m_allowed	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
 member	-::t_action_pane::m_context	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog, on_type_changed
 member	-::t_action_pane::m_dialog	src/campaign_editor/create_script_action.cpp	-	keep	set in replace_dialog, read in get_action, DoDataExchange and others
+member	-::t_action_pane::m_dialog_template	src/campaign_editor/create_script_action.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_action_pane::m_script_context	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog, on_type_changed
-member	-::t_action_pane::m_template	src/campaign_editor/create_script_action.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
 member	-::t_action_pane::m_type	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor and others, read in OnInitDialog, on_type_changed
 member	-::t_action_pane::m_type_box	src/campaign_editor/create_script_action.cpp	-	keep	the control IDC_ACTION_TYPE, with the label %action_type
 member	-::t_adjust_hero_attribute_dialog_base::m_is_permanent	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor and others, read in is_permanent, OnInitDialog
@@ -5682,8 +5681,8 @@ member	-::t_combat_dialog::m_victory	src/campaign_editor/create_script_action.cp
 member	-::t_combat_subaction_dialog::m_context	src/campaign_editor/create_script_action.cpp	-	keep	read in edit, init_actions
 member	-::t_combat_subaction_dialog::m_defeat	src/campaign_editor/create_script_action.cpp	-	keep	read in on_edit_defeat, init_actions
 member	-::t_combat_subaction_dialog::m_defeat_text	src/campaign_editor/create_script_action.cpp	-	keep	the control IDC_FALSE_SUBACTION
+member	-::t_combat_subaction_dialog::m_dialog_template	src/campaign_editor/create_script_action.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_combat_subaction_dialog::m_script_context	src/campaign_editor/create_script_action.cpp	-	keep	read in edit
-member	-::t_combat_subaction_dialog::m_template	src/campaign_editor/create_script_action.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
 member	-::t_combat_subaction_dialog::m_victory	src/campaign_editor/create_script_action.cpp	-	keep	read in on_edit_victory, init_actions
 member	-::t_combat_subaction_dialog::m_victory_text	src/campaign_editor/create_script_action.cpp	-	keep	the control IDC_TRUE_SUBACTION
 member	-::t_combat_target_dialog::m_script_context	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in init_target_box
@@ -5699,9 +5698,9 @@ member	-::t_conditional_dialog::m_script_context	src/campaign_editor/create_scri
 member	-::t_create_action_dialog::m_action	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor and others, read in OnInitDialog
 member	-::t_create_action_dialog::m_allowed	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
 member	-::t_create_action_dialog::m_context	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
+member	-::t_create_action_dialog::m_dialog_template	src/campaign_editor/create_script_action.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_create_action_dialog::m_pane	src/campaign_editor/create_script_action.cpp	-	keep	set in OnInitDialog, read in DoDataExchange, OnOK
 member	-::t_create_action_dialog::m_script_context	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
-member	-::t_create_action_dialog::m_template	src/campaign_editor/create_script_action.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
 member	-::t_create_action_dialog::m_type	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor, read in OnInitDialog
 member	-::t_creature_action_dialog_base::m_creature_box	src/campaign_editor/create_script_action.cpp	-	keep	the control IDC_CREATURE_TYPE, with the label %type
 member	-::t_creature_action_dialog_base::m_creature_type	src/campaign_editor/create_script_action.cpp	-	keep	set in the constructor and others, read in get_creature_type, init_creature_box
@@ -5765,18 +5764,18 @@ member	-::t_can_give_skill_dialog::m_mastery_buttons	src/campaign_editor/create_
 member	-::t_can_give_skill_dialog::m_skill_box	src/campaign_editor/create_script_expression.cpp	-	keep	the control IDC_SCRIPT_SKILL
 member	-::t_can_give_skill_dialog::m_skill_type	src/campaign_editor/create_script_expression.cpp	-	keep	set in the constructor and others, read in get_expression, init_skill_box
 member	-::t_create_expression_dialog::m_context	src/campaign_editor/create_script_expression.cpp	-	keep	read in the constructor, OnInitDialog
+member	-::t_create_expression_dialog::m_dialog_template	src/campaign_editor/create_script_expression.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_create_expression_dialog::m_expression	src/campaign_editor/create_script_expression.cpp	-	keep	set in OnOK, read in the constructor, OnInitDialog
 member	-::t_create_expression_dialog::m_pane	src/campaign_editor/create_script_expression.cpp	-	keep	set in OnInitDialog, read in DoDataExchange, OnOK
 member	-::t_create_expression_dialog::m_script_context	src/campaign_editor/create_script_expression.cpp	-	keep	read in the constructor, OnInitDialog
-member	-::t_create_expression_dialog::m_template	src/campaign_editor/create_script_expression.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
 member	-::t_creatures_in_army_dialog::m_creature_box	src/campaign_editor/create_script_expression.cpp	-	keep	the control IDC_CREATURE_TYPE, with the label %type
 member	-::t_creatures_in_army_dialog::m_creature_type	src/campaign_editor/create_script_expression.cpp	-	keep	set in the constructor and others, read in get_expression, init_creature_box
-member	-::t_expression_dialog_base::m_template	src/campaign_editor/create_script_expression.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
+member	-::t_expression_dialog_base::m_dialog_template	src/campaign_editor/create_script_expression.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_expression_pane::m_context	src/campaign_editor/create_script_expression.cpp	-	keep	read in the constructor, OnInitDialog and others
 member	-::t_expression_pane::m_dialog	src/campaign_editor/create_script_expression.cpp	-	keep	set in replace_dialog, read in get_expression, DoDataExchange and others
+member	-::t_expression_pane::m_dialog_template	src/campaign_editor/create_script_expression.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_expression_pane::m_expression	src/campaign_editor/create_script_expression.cpp	-	keep	read in the constructor, OnInitDialog
 member	-::t_expression_pane::m_script_context	src/campaign_editor/create_script_expression.cpp	-	keep	read in the constructor, OnInitDialog and others
-member	-::t_expression_pane::m_template	src/campaign_editor/create_script_expression.cpp	-	keep	the template of the dialog, which create_dialog_template() makes out of the resource and the texts
 member	-::t_expression_pane::m_type	src/campaign_editor/create_script_expression.cpp	-	keep	set in on_type_changed, read in the constructor, OnInitDialog
 member	-::t_expression_pane::m_type_box	src/campaign_editor/create_script_expression.cpp	-	keep	the control IDC_EXPRESSION_TYPE, with the label %expression_type_label
 member	-::t_has_artifact_dialog::m_artifact	src/campaign_editor/create_script_expression.cpp	-	keep	set in the constructor and others, read in get_expression, on_change_clicked and others
@@ -6581,12 +6580,12 @@ member	t_editor_town_base::t_data::m_triggerable_events	src/campaign_editor/edit
 member	t_editor_town_base::t_state::m_data	src/campaign_editor/editor_town.cpp	-	keep	set in the constructor, read in read
 member	t_editor_town_base::t_state::m_owner	src/campaign_editor/editor_town.cpp	-	keep	set in read, read in read
 member	-::t_enter_string_dialog::m_can_be_empty	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
+member	-::t_enter_string_dialog::m_dialog_template	src/campaign_editor/enter_string.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_enter_string_dialog::m_is_number	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
 member	-::t_enter_string_dialog::m_maximum	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
 member	-::t_enter_string_dialog::m_minimum	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
 member	-::t_enter_string_dialog::m_ok_button	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
 member	-::t_enter_string_dialog::m_prompt	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
-member	-::t_enter_string_dialog::m_template	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
 member	-::t_enter_string_dialog::m_text	src/campaign_editor/enter_string.cpp	-	keep	the field IDC_ENTER_STRING_TEXT
 member	-::t_enter_string_dialog::m_text_edit	src/campaign_editor/enter_string.cpp	-	keep	the field IDC_ENTER_STRING_TEXT
 member	-::t_enter_string_dialog::m_title	src/campaign_editor/enter_string.cpp	-	keep	the argument of the constructor with this name, or the control that its name says
@@ -6723,8 +6722,8 @@ member	-::t_select_spell_dialog::m_spell	src/campaign_editor/select_spell.cpp	-	
 member	-::t_select_spell_dialog::m_spell_list	src/campaign_editor/select_spell.cpp	-	keep	DDX_Control binds it: dialog 260 has it behind "%spells_label"
 member	-::t_impl_base::m_type	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the kind of ground that the box IDC_TERRAIN_TYPE offers
 member	-::t_impl_base_base::m_brush_size	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the button of the brush that is down
+member	-::t_impl_base_base::m_dialog_template	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the translated template, a t_dialog_template; the word by its place: where the neighbours are sorted it fits in 20 of 25 classes, m_template (the name before) in 2
 member	-::t_impl_base_base::m_initialized	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	between OnInitDialog() and OnDestroy()
-member	-::t_impl_base_base::m_template	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	what create_dialog_template() fills
 member	-::t_impl_base_base::m_type_box	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the kind of ground that the box IDC_TERRAIN_TYPE offers
 member	t_road_tool_options_dialog::t_impl::m_client	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the client and the dialog that this belongs to
 member	t_road_tool_options_dialog::t_impl::m_dialog	src/campaign_editor/terrain_tool_options_dialog.cpp	-	keep	the client and the dialog that this belongs to

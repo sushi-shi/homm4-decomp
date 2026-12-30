@@ -657,9 +657,9 @@ t_blacksmith_button::t_blacksmith_button(t_button* item_button, t_cached_ptr<t_b
 VA(0x0059e610, 0x34)
 void t_blacksmith_button::left_button_down(t_mouse_event const& event)
 {
-	if (m_is_pressed || m_is_disabled)
+	if (m_pressed || m_disabled)
 		return;
-	m_is_pressed = true;
+	m_pressed = true;
 	set_image();
 	m_item_button->set_pressed(true);
 }
@@ -667,9 +667,9 @@ void t_blacksmith_button::left_button_down(t_mouse_event const& event)
 VA(0x0059e650, 0x3d)
 void t_blacksmith_button::left_button_up(t_mouse_event const& event)
 {
-	if (!m_is_pressed)
+	if (!m_pressed)
 		return;
-	m_is_pressed = false;
+	m_pressed = false;
 	set_image();
 	m_click_handler(this);
 	m_item_button->set_pressed(false);
@@ -680,10 +680,10 @@ void t_blacksmith_button::mouse_leaving(t_window* old_window, t_window* new_wind
 {
 	if (is_child(new_window))
 		return;
-	if (m_is_pressed || m_is_highlighted)
+	if (m_pressed || m_highlighted)
 	{
-		m_is_pressed = false;
-		m_is_highlighted = false;
+		m_pressed = false;
+		m_highlighted = false;
 		set_image();
 		m_item_button->set_pressed(false);
 	}

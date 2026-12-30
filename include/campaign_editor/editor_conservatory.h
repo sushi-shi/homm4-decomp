@@ -28,7 +28,7 @@ public:
 		m_potential_spells.set();
 	}
 
-	t_spell_set const& get_allowed_spells() const
+	t_spell_set const& get_potential_spells() const
 	{
 		return m_potential_spells;
 	}
@@ -36,7 +36,7 @@ public:
 	{
 		return m_required_spells;
 	}
-	void set_allowed_spells(t_spell_set const& spells)
+	void set_potential_spells(t_spell_set const& spells)
 	{
 		m_potential_spells = spells;
 	}

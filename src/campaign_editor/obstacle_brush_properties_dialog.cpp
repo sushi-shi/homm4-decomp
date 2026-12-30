@@ -40,8 +40,8 @@ t_obstacle_brush_properties_dialog::t_obstacle_brush_properties_dialog(CWnd* par
 {
 	m_name = m_copy.get_name().c_str();
 	m_description = m_copy.get_description().c_str();
-	create_dialog_template(IDD_OBSTACLE_BRUSH_PROPERTIES, "obstacle_brush_properties_dialog", m_template);
-	if (!InitModalIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_OBSTACLE_BRUSH_PROPERTIES, "obstacle_brush_properties_dialog", m_dialog_template);
+	if (!InitModalIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_obstacle_brush_properties_dialog>();
 }
 

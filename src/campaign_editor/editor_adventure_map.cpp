@@ -1705,7 +1705,7 @@ void t_editor_adventure_map_impl::read_teams(std::streambuf& stream, int version
 	{
 		t_editor_team_list new_teams; // each player alone
 
-		for (t_player_color color = t_player_color(0); color < k_max_players; enum_incr(color))
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			if (has_player(color))
 				new_teams.push_back(t_editor_team(color));
 		teams.swap(new_teams);
@@ -1778,14 +1778,14 @@ bool t_editor_adventure_map_impl::teams_are_valid() const
 
 	memset(has_team, 0, sizeof(has_team));
 	for (team = teams.begin(); team != teams.end(); ++team)
-		for (color = t_player_color(0); color < k_max_players; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			if (team->test(color))
 			{
 				if (has_team[color] || !has_player(color))
 					return false;
 				has_team[color] = true;
 			}
-	for (color = t_player_color(0); color < k_max_players; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		if (has_player(color) && !has_team[color])
 			return false;
 	return true;

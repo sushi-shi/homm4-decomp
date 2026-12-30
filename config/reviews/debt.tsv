@@ -704,3 +704,38 @@ enum kept as int:local	src/game/ai_combat_data_cache.cpp	*new_action/shape:*	The
 enum kept as int:local	src/game/combat_window.cpp	*get_terrain/terrain_count:*	A count. The debug build has an int constant there, seven bytes of code.
 enum kept as int:local	src/game/combat_window.cpp	*set_cursor_mode/i:*	The index of the buttons. The debug build has the same length and the same calls, and enum_incr would be one more.
 enum kept as int:local	src/game/network_combat.cpp	*receive_combat_start/place:*	The code: with the enumeration the function is 98.30.
+enum kept as int:parameter	include/game/abstract_combat_ai_action.h	*(id_1): *	Two numbers that make the random weight of an action the same on every computer: a spell here, a creature there.
+enum kept as int:parameter	include/game/network_setup.h	*::add_alignment(alignment): *	An element of the panel's vector<int>, which operator>>(streambuf&, int&) reads.
+enum kept as int:member	include/game/network_setup.h	*::m_alignments: *	A vector<int>: operator>>(streambuf&, int&) reads its elements, while the color of the panel comes with get<t_player_color>.
+enum kept as int:local	src/game/dialog_network_setup_player_panel.cpp	*::select_alignment/alignment: *	An element of the panel's vector<int>.
+enum kept as int:bit field	include/game/abstract_tile.h	*	Read without a sign, and Visual C++ 6 reads the bits of an enumeration with one: 18 terrains in 5 bits, 4 roads and 3 rocks in 2 bits would come back negative.
+enum kept as int:bit field	include/game/battlefield_cell.h	*::m_terrain_type: *	Read without a sign, and Visual C++ 6 reads the bits of an enumeration with one: 18 terrains in 5 bits would come back negative. An enumeration would also take four bytes.
+enum kept as int:local	src/game/abstract_tile.cpp	*state: *	A t_tile_visibility or, above it, the mastery of the best scout: three bits for both.
+enum kept as int:member	include/game/adv_tree_of_knowledge.h	*::m_cost_type: *	t_dialog_tree_of_knowledge::init_dialog takes it as an int, by its name in the debug build.
+enum kept as int:member	include/game/dialog_tree_of_knowledge.h	*::m_price_type: *	init_dialog takes it as an int, by its name in the debug build.
+enum kept as int:result	include/game/artifact_properties.h	*get_expansion_version(): *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:result	include/game/installed_expansion.h	*get_installed_expansion(): *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:member	include/game/*	*::expansion: t_expansion_version *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:local	src/game/*	*expansion: t_expansion_version *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:member	include/game/dialog_kingdom_trade.h	*::m_material: *	material_clicked gets it as an int, by its name in the debug build, and -1 is none.
+enum kept as int:member	include/game/dialog_marketplace.h	*_material: *	player_material_clicked and market_material_clicked get it as an int, by their names in the debug build, and -1 is none.
+enum kept as int:local	src/game/dialog_marketplace.cpp	*show_exchange_rates/i: *	The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:member	include/game/image_sequence.h	*::m_sequence_type: *	get_sequence_type gives it back as an unsigned short, as its name in the debug build says.
+enum kept as int:local	src/game/adv_fountain.cpp	*/type: *	get_major_subtype gives an int, as its name in the debug build says.
+enum kept as int:local	src/game/*	*/result: *::t_result *	run_modal gives an int, as its name in the debug build says.
+enum kept as int:local	src/game/battlefield.cpp	*get_impeded_angles/direction: *	A quarter turn: masked with 3 and used as an index. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:local	src/game/combat_obstacle_placer.cpp	*read_weights/section: *	Takes the index of k_section_keywords from its loop. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:local	src/game/creature_bank.cpp	*create_artifacts/i: *	One counter for two loops: the place of an artifact in the first, a kind of reward and the index of both arrays in the second.
+enum kept as int:local	src/game/hero.cpp	*ai_choose_skill/*: *	A level computed from that of the hero, not the mastery of a skill.
+enum kept as int:local	src/game/new_map_options_dialog.cpp	*change_color/color: *	Computed: (color + change + 6) % 6. The debug build has the same length and the same calls, and enum_add would be one more.
+enum kept as int:local	src/game/spellbook_window.cpp	*create_buttons/i: *	The index of the buttons. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:local	src/game/town_window.cpp	*create_building_windows/i: *	The index of the buildings. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:local	src/game/town_window.cpp	*check_for_grail/slot: *	A slot of the hero or, behind these, a place in the backpack.
+enum kept as int:parameter	src/game/transition_calculator.cpp	*::add_transition(edge): *	An int by its name in the debug build: ?add_transition@?$t_calculator_base@...@@AAEXVt_full_terrain_type@@H@Z.
+same constant twice	src/game/dialog_*.cpp	*k_cost *	The prices of a lesson in two buildings.
+device for the inliner:only set, with a heading that nothing proves	src/game/chat_window.cpp	*std::string line; *	Complete's own: the game constructs an empty string there and destroys it at 0x005cbb99.
+device for the inliner:only set, with a heading that nothing proves	src/game/default_artifacts.cpp	*t_artifact_effect_list * effects; *	Complete's own: the game constructs an empty vector there and destroys it with the others at 0x006621af.
+device for the inliner:only set, with a heading that nothing proves	src/game/dialog_network_direct_connect.cpp	*t_counted_ptr<t_window> window; *	Complete's own: 0x006c9b70 sets four bytes of the frame to zero behind the help, and from there on its table of exceptions releases them.
+device for the inliner:only set, with a heading that nothing proves	src/game/dialog_network_join.cpp	*t_counted_ptr<t_window> unused_window; *	Complete's own: 0x006d3cb0 sets four bytes of the frame to zero behind the help, and from there on its table of exceptions releases them.
+device for the inliner:only set, with a heading that nothing proves	src/game/dialog_network_setup.cpp	*t_counted_ptr<t_window> unused_window; *	Complete's own: the game sets it to zero, and releases it at 0x006e489f.
+said to be unused	include/game/abstract_script_action.h	*without it no factory exists*	The line does something: it makes the compiler construct the factory.

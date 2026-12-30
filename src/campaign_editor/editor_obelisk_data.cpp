@@ -33,12 +33,12 @@ bool t_editor_obelisk_data::read(t_obelisk_color color, std::streambuf& stream)
 		}
 	}
 	else
-		set_default_rewards(color);
+		set_reward_list_to_defaults(color);
 	return true;
 }
 
 VA(0x0057ea90, 0x15a)
-void t_editor_obelisk_data::set_default_rewards(t_obelisk_color color)
+void t_editor_obelisk_data::set_reward_list_to_defaults(t_obelisk_color color)
 {
 	m_reward_list.clear();
 

@@ -7,8 +7,8 @@
 t_new_map_dialog_base::t_new_map_dialog_base(UINT id, std::string const& table, CWnd* parent, t_new_map_options& options)
 	: m_options(options)
 {
-	create_dialog_template(id, table, m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(id, table, m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00600060, 0x2e)

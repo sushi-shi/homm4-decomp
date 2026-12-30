@@ -15,9 +15,9 @@ public:
 	t_obstacle_brush_customize_page();
 	virtual ~t_obstacle_brush_customize_page();
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_is_changed;
+		return m_modified;
 	}
 
 protected:
@@ -63,9 +63,9 @@ private:
 	CButton                     m_change_button;
 	CButton                     m_export_button;
 	CButton                     m_copy_button;
-	t_dialog_template           m_template;
+	t_dialog_template           m_dialog_template;
 	t_obstacle_paint_brush_list m_brushes;
-	bool                        m_is_changed;
+	bool                        m_modified;
 }; // SIZE(t_obstacle_brush_customize_page, 0x1cc)
 
 #endif

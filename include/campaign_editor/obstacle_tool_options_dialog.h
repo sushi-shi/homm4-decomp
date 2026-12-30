@@ -51,7 +51,7 @@ private:
 	CButton           m_paint_button;
 	CComboBox         m_brush_box;
 	CButton           m_fill_button;
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 	t_campaign_doc*   m_document;
 }; // SIZE(t_obstacle_tool_options_dialog, 0x1d0)
 

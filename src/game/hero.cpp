@@ -1955,7 +1955,7 @@ bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 		return false;
 	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
 	{
-		ok_dialog(k_map_needs_addition);
+		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	return true;

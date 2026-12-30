@@ -42,7 +42,7 @@ namespace
 		void create(UINT id, char const* table, CWnd* parent);
 
 	private:
-		t_dialog_template m_template;
+		t_dialog_template m_dialog_template;
 	}; // SIZE(t_expression_dialog_base, 0x60)
 
 	char const* t_expression_dialog_base::t_create_failure::what() const
@@ -53,8 +53,8 @@ namespace
 	VA(0x004b5740, 0x104)
 	void t_expression_dialog_base::create(UINT id, char const* table, CWnd* parent)
 	{
-		create_dialog_template(id, table, m_template);
-		if (!CreateIndirect(m_template.get(), parent))
+		create_dialog_template(id, table, m_dialog_template);
+		if (!CreateIndirect(m_dialog_template.get(), parent))
 			throw t_create_failure();
 	}
 
@@ -2536,7 +2536,7 @@ namespace
 		t_type                            m_type;
 		t_owned_ptr<t_dialog>             m_dialog;
 		CComboBox                         m_type_box;
-		t_dialog_template                 m_template;
+		t_dialog_template                 m_dialog_template;
 	}; // SIZE(t_expression_pane, 0xb0)
 
 	template <class t_expression>
@@ -2607,8 +2607,8 @@ namespace
 	template <class t_expression>
 	void t_expression_pane<t_expression>::create(CWnd* parent)
 	{
-		create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_template);
-		if (!CreateIndirect(m_template.get(), parent))
+		create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_dialog_template);
+		if (!CreateIndirect(m_dialog_template.get(), parent))
 			throw t_expression_pane_create_failure();
 	}
 
@@ -2654,7 +2654,7 @@ namespace
 		t_edit_script_context_info const& m_context;
 		t_owned_ptr<t_expression>&        m_expression;
 		t_owned_ptr<t_pane>               m_pane;
-		t_dialog_template                 m_template;
+		t_dialog_template                 m_dialog_template;
 	}; // SIZE(t_create_expression_dialog, 0x70)
 
 	template <class t_expression>
@@ -2663,8 +2663,8 @@ namespace
 	                                                                     t_owned_ptr<t_expression>& expression)
 		: m_script_context(script_context), m_context(context), m_expression(expression)
 	{
-		create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_template);
-		InitModalIndirect(m_template.get(), parent);
+		create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_dialog_template);
+		InitModalIndirect(m_dialog_template.get(), parent);
 	}
 
 	template <class t_expression>

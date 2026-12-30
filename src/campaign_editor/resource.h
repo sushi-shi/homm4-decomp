@@ -218,7 +218,7 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_OWNER                                    1027
 #define IDC_NAME                                     1028
-#define IDC_BOAT_TYPE                                1028
+#define IDC_SHIP_ALIGNMENT                           1028
 #define IDC_CUSTOM_TOWN_NAME                         1029
 #define IDC_CUSTOM_HERO_NAME                         1029
 #define IDC_ALIGNMENT                                1030
@@ -494,8 +494,8 @@
 #define IDC_CAN_REMOVE_GARRISON                      1357
 #define IDC_LOSS_CONDITION                           1358
 #define IDC_VICTORY_CONDITION                        1359
-#define IDC_CUSTOM_VICTORY                           1360
-#define IDC_CUSTOM_LOSS                              1362
+#define IDC_VICTORY_CUSTOMIZE                        1360
+#define IDC_LOSS_CUSTOMIZE                           1362
 #define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
 #define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
 #define IDC_MINIMUM_STRENGTH                         1366
@@ -514,8 +514,8 @@
 #define IDC_CARRYOVER_OUT_ARTIFACTS                  1380
 #define IDC_ADD_AI_IMPORTANCE                        1382
 #define IDC_AI_IMPORTANCE_LIST                       1383
-#define IDC_ADD_START_CREATURES                      1387
-#define IDC_STANDARD_VICTORY                         1388
+#define IDC_GIVE_STARTING_TROOPS                     1387
+#define IDC_ENABLE_STANDARD_VICTORY                  1388
 #define IDC_CARRYOUT                                 1389
 #define IDC_CARRYIN                                  1391
 #define IDC_CARRYIN_LABEL                            1393
@@ -559,14 +559,14 @@
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435
 #define IDC_CHOICE_TEXT                              1438
-#define IDC_MAXIMUM_CHOICE_COUNT                     1443
-#define IDC_MAXIMUM_CHOICE_COUNT_SPIN                1445
+#define IDC_MAX_HUMAN_POSITIONS                      1443
+#define IDC_MAX_HUMAN_POSITIONS_SPIN                 1445
 #define IDC_CHOICE_TEXT_LABEL                        1447
-#define IDC_MAXIMUM_CHOICE_COUNT_LABEL               1448
+#define IDC_MAX_HUMAN_POSITIONS_LABEL                1448
 #define IDC_CHOICE_PORTRAIT_LABEL                    1449
-#define IDC_CUSTOM_POSITION_TEXT                     1452
-#define IDC_POSITION_NAME                            1453
-#define IDC_POSITION_BIOGRAPHY                       1454
+#define IDC_CUSTOMIZE_HELP_STRINGS                   1452
+#define IDC_BALLOON_HELP                             1453
+#define IDC_RIGHT_CLICK_TEXT                         1454
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_VIEW_CUSTOMIZE                            200

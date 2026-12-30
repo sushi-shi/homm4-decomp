@@ -78,7 +78,7 @@ private:
 
 	t_adv_object_palette_metagroup&                 m_metagroup;
 	t_handler                                       m_reset_handler;
-	t_dialog_template                               m_template;
+	t_dialog_template                               m_dialog_template;
 	t_owned_ptr<t_adv_object_palette_listbox>       m_palette_listbox;
 	t_owned_ptr<t_adv_object_palette_group_listbox> m_group_listbox;
 	int                                             m_selected_group; // -1 for none

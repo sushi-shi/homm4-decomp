@@ -294,7 +294,7 @@ bool t_rebirth_spell::begin_casting()
 		ok_dialog(reason);
 		return false;
 	}
-	if (m_battlefield.get_state() == k_combat_state_player_turn && m_battlefield.get_combat_window()->is_network_game())
+	if (m_battlefield.get_state() == k_combat_state_player_turn && m_battlefield.get_combat_window()->is_networked_combat())
 		initiate_remote_casting();
 	m_battlefield.begin_action(false);
 	execute(*get_caster());

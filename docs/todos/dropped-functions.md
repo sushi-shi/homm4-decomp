@@ -9,12 +9,12 @@ right to the last function. Until then nothing gets visibly better on the way.
 
 | Functions of our source | |
 | --- | ---: |
-| in the program, or merged with an equal one there | 21,935 |
-| dropped | 1,469 |
-| - 2002 has them, with the same size and calls | 1,320 |
+| in the program, or merged with an equal one there | 22,079 |
+| dropped | 1,479 |
+| - 2002 has them, with the same size and calls | 1,324 |
 | - 2002 does not confirm them, but another program has the code of our text | 23 |
-| - [2002 has them in another form](#other-in-2002) | 48 |
-| - [2002 does not have them](#not-in-2002) | 78 |
+| - [2002 has them in another form](#other-in-2002) | 44 |
+| - [2002 does not have them](#not-in-2002) | 88 |
 | [2002 has them, and we do not](#in-2002-and-not-with-us), with a body that is not known | 11 |
 | placeholders for dropped functions of GameSpy | 47 |
 
@@ -23,8 +23,8 @@ right to the last function. Until then nothing gets visibly better on the way.
 
 ## Other in 2002
 
-Each is a form that the developers did not write, or a change of Complete. For 42 of the 48 the change is known
-("changed"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.
+Each is a form that the developers did not write, or a change of Complete. For 39 of the 44 the reason is known
+("changed" or "explained"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.
 
 **adventure_frame**, 6
 
@@ -33,7 +33,7 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 - `t_adventure_frame::net_async_disconnected(long)` 16/1: changed: 2002 sends a message to the developers first and gives net_drop a text (push of 5 bytes), Complete 0; the words of the message are ours
 - `t_adventure_frame::net_async_drop_player(unsigned long)` 112/3: changed: another network layer, not compiled. Proof: the map of 2002 has neither t_network_manager nor net_connection_lost nor net_drop_player, the three that Complete calls here, and its own function is reached from net_callback of the frame, which absent.tsv has as dropped with CommSession; of its 34 calls the first three are the message for the developers, as in its sisters of combat_window and main_menu, the others belong to t_network_session and CommMsgBuffer (GetLocalID and GetPayloadPtr are inline in the object of 2002). A trial would be about 30 stand-ins with invented content, which proves nothing
 - `t_adventure_frame::net_handoff_turn(unsigned long, bool)` 64/3: changed: compiled as clear_path, clear_selection and net_send_full_update with the player and a constant: equal; 2002 has one argument and no choice between full and partial update
-- `t_adventure_frame::sleep_selected_army(bool)` 448/24: changed: compared with 2002: +2 at each of the two messages is the fourth argument of ok_dialog, which 2002 does not have; compiled so: equal
+- `t_adventure_frame::sleep_selected_army(bool)` 448/24: changed: read again: since the note only comments and the layout changed
 
 **mini_map_renderer**, 5
 
@@ -45,9 +45,9 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 
 **adventure_map**, 4
 
+- `t_adventure_map::rebuild_shroud_transitions()` 48/2: the Mac program has a pair; changed: 2002 has the text of rebuild_shroud_transitions(int team) in the loop: compiled so, size 0x155 and all 12 calls equal. Complete split it off
 - `?adventure_map::add_artifacts_to_carryover_data(t_creature const &, t_artifact_set const &, t_player const &, t_carryover_data &)` 128/2: changed: the player and the color are Complete's, 2002 adds the artifact alone; compiled so: equal
 - `?adventure_map::give_artifacts(t_creature_stack &, vector<t_carryover_artifact> const &, bool, t_player_color)` 80/1: changed: 2002 has std::vector&lt;t_artifact>; by_color and the color are Complete's; compiled so: equal
-- `t_adventure_map::rebuild_shroud_transitions()` 48/2: the Mac program has a pair; changed: 2002 has the text of rebuild_shroud_transitions(int team) in the loop: compiled so, size 0x155 and all 12 calls equal. Complete split it off
 - `t_adventure_map::get_next_player() const` 96/1: changed: exact with both; compiled with the loop in it: equal in all 5 calls. That the loop stands one level deeper in Complete is inferred from process_day_end
 
 **adventure_ai**, 2
@@ -80,17 +80,9 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 - `?sound::t_sound_player::fill_first_half()` 224/15: changed: compiled with if (!verify_fill_first_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
 - `?sound::t_sound_player::fill_second_half()` 240/15: changed: compiled with if (!verify_fill_second_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
 
-**adv_object_model**, 1
-
-- `t_adv_object_model_base_base::write_footprint(streambuf &) const` 384/23: tried: tried 2026-12-26: equal to 2002 with int i = 0; behind the third put, as if left over from the loops that write_bool_array has now; nothing reads it and nothing tells the name, so it is only noted (the function is not in Complete)
-
-**adventure_events_mover**, 1
-
-- `t_adventure_event_mover::preprocess_path(t_adventure_path const &, t_level_map_point_2d)` 624/12: the Mac program has a pair; tried: tried 2026-12-26 again, decoded first: the same answer, 3 bytes for the local and 5 + 3 for a load into EAX from a variable outside and the store; the headers of the unit declare no such int but k_tile_size, which has no sense here; untried: none
-
 **adventure_events_set_owner**, 1
 
-- `t_adventure_event_set_owner::t_adventure_event_set_owner(t_army *, int)` 128/7: tried: tried 2026-12-25: m_is_valid = true; in front of m_object_id makes it equal (0xca, 4 calls), as would any one bool member; not equal are an int const, an int local and m_unknown_34 = 0. Nobody calls the constructor in Complete, and neither 1.0 nor the Mac has it, so which member it was cannot be told and it is not in the source; untried: none
+- `t_adventure_event_set_owner::t_adventure_event_set_owner(t_army *, int)` 128/7: explained: compiled with one bool member set in front of m_object_id: equal to 2002 (0xca, 4 calls). Nobody calls the constructor in Complete, so which member it was has no witness and it is not in the source
 
 **ai_combat_data_cache**, 1
 
@@ -107,10 +99,6 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 **bink_wrapper**, 1
 
 - `t_bink_wrapper::write(streambuf &) const` 144/10: ideas: tried 2026-12-26: read by the lengths, nothing compiled: the calls at 90 and 96 are c_str() and fopen(c_str(), "rb") (6 bytes apart), those at e3 and f2 fseek(file, 0, SEEK_END) and ftell(file), and file lies beyond 0x80 (15 bytes from one to the other, 12 if near), so a buffer lies on the stack. The call at c2 has 14 bytes of arguments, as a function that gets the stream and m_resource_name. Not known: the first call with 45 bytes in front of it and 52 behind, and what stands from 133 on; untried: a head with memset or a put of a version, and a loop with fread and sputn over the buffer
-
-**bitmap_group_window**, 1
-
-- `t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const &, int)` 288/8: tried: tried 2026-12-26: equal to 2002 with 12 bytes between point = ... and m_origin = ...; four forms have them, and nothing says which it was: a copy t_screen_point position = point, read by rect + position or by nothing; point.x = rect.left and point.y = rect.top; two ints of the point. No release has the function; untried: none
 
 **carryover_data**, 1
 
@@ -146,19 +134,15 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 
 **school_of_magic**, 1
 
-- `t_school_of_magic::select_heroes_dialog(vector<t_hero *> const &, t_adventure_frame *, t_army *)` 192/8: changed: compiled with a window as second argument of init_dialog, as its name in 2002 says: equal, 10 calls
+- `t_school_of_magic::select_heroes_dialog(vector<t_hero *> const &, t_adventure_frame *, t_army *)` 192/8: changed: read again: the text is as it was read, only a declaration that it uses has changed
 
 **sorted_clip_list**, 1
 
-- `quadnode_intersect_with_rect(t_quadtree_node &, t_screen_rect &)` 64/0: ideas: tried 2026-12-26: read by the lengths, nothing compiled: with five or more dwords of locals the prologue is 0x16, and each of the two calls has 13 bytes in front of it, as a member function of a local that gets eight bytes by value through a pointer (3 + 3 + 1 + 2 + 1 + 3), so the two may make a local from node.area and from rect; no std::max and no contains has that length. Behind them stand 98 bytes, 32 for four comparisons of locals or 54 for our four; untried: a class of its own for the two sides of a rectangle
+- `quadnode_intersect_with_rect(t_quadtree_node &, t_screen_rect &)` 64/0: ideas: read 2026-12-26: the notes before take a wrong prologue. rep stosd stands from 10 dwords on; with 3 to 9 it is mov eax, 0xcccccccc and 3 bytes for each dword, 11 + 3 n bytes in all (t_town_window::trigger_temporary_army_events has 5 that way). So the 35 bytes in front of the first call are 11 + 3 n and the arguments: 7 dwords and 3 bytes (lea or mov ecx, a function without arguments), 6 and 6, 5 and 8 with a saved esi, 4 and 12. The last fits left + width() of node.area and of rect, the left kept in esi (3 + 2 + 3 bytes in front of the first call, 2 + 3 + 3 + 2 + 3 = 13 in front of the second, both left at offset 0), but then 39 bytes and three numbers more behind it are not known. Read from the lengths, nothing compiled; untried: that reading
 
 **town**, 1
 
 - `t_town::t_town()` 656/25: changed: tried 2026-12-26: behind init() a member without arguments, then 15 bytes and a member: a type stored in m_type (13) and a member with one small constant (5) fit: set_start_population(), m_type = k_town_life, create_building(k_building_fort): equal, and update_model(), the same, set_owner(-1): equal as well. The model is the fort of the order town, so the second is most likely the type; which functions these are cannot be told, no release has the constructor
-
-**transition_mask**, 1
-
-- `t_transition_mask::create(int)` 80/3: changed: tried 2026-12-26: equal to 2002 with one local of four bytes that is declared and never read (int size; as in read() below it). The function is not in Complete, and nothing but read() tells the name, so it is only noted
 
 **windows_game**, 1
 
@@ -197,6 +181,16 @@ Of those without a call the comment in the source says what shows them: the camp
 - `t_network_setup::find_panel(unsigned long)` 80/1: 1 call
 - `t_network_setup::receive_difficulty(t_counted_ptr<t_network_message> const &)` 96/4: 1 call
 
+**heap**, 7
+
+- `_MemAllocFS@4` 160/6: no call
+- `@_shi_allocFS@4` 192/4: no call
+- `_MemFreeFS@4` 224/6: no call
+- `@shi_allocSmall@12` 400/3: no call
+- `@shi_freeSmall@8` 48/0: no call
+- `_MemPoolSetSmallBlockAllocator@8` 80/3: no call
+- `_MemPoolSetHighThreads@8` 16/1: no call
+
 **carryover_data**, 5
 
 - `t_carryover_artifact::t_carryover_artifact()` 32/1: 1 call
@@ -223,7 +217,7 @@ Of those without a call the comment in the source says what shows them: the camp
 **campaign_position_choice**, 4
 
 - `t_campaign_position_choice::set_enabled(bool)` 16/0: no call
-- `t_campaign_position_choice::set_maximum_count(unsigned char)` 16/0: no call
+- `t_campaign_position_choice::set_max_human_positions(unsigned char)` 16/0: no call
 - `t_campaign_position_choice::set_enabled(t_player_color, bool)` 32/0: no call
 - `t_campaign_position_choice::set_portrait(t_player_color, int)` 32/0: no call
 
@@ -275,6 +269,11 @@ Of those without a call the comment in the source says what shows them: the camp
 
 - `?network_combat::t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map *, int)` 176/10: 1 call
 - `?network_combat::t_combat_context_remote::t_combat_context_remote()` 208/14: 1 call
+
+**syswin32**, 2
+
+- `@shi_sysReallocNear@8` 48/4: no call
+- `@_shi_getCurrentProcessID@0` 16/1: no call
 
 **abstract_adventure_map**, 1
 
@@ -347,6 +346,10 @@ Of those without a call the comment in the source says what shows them: the camp
 **password_entry_listener**, 1
 
 - `t_password_entry_listener::is_finished()` 96/1: 3 calls
+
+**pool**, 1
+
+- `_MemPoolSetSmallBlockSize@8` 176/6: no call
 
 **run_combat**, 1
 

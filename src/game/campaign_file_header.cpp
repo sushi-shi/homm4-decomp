@@ -444,10 +444,10 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 VA(0x005a9c30, 0x5ee)
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_current_version = k_campaign_version_with_position_choice;
+	int const k_version = k_campaign_version_with_position_choice;
 	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > k_current_version)
+	if (version < 0 || version > k_version)
 		return false;
 
 	std::string name;

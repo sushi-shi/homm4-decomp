@@ -2557,7 +2557,7 @@ void t_combat_window::surrender_click(t_button*)
 	}
 	if (yes_no_dialog(text, true))
 	{
-		if (is_network_game() && !net_request_surrender())
+		if (is_networked_combat() && !net_request_surrender())
 			return;
 		m_battlefield->surrender();
 	}
@@ -3030,7 +3030,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 		close();
 		return;
 	}
-	if (is_network_game())
+	if (is_networked_combat())
 	{
 		bool is_defending = !is_remote_combat();
 

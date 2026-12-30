@@ -537,6 +537,18 @@ bool t_adventure_object::uses_bridge_heights() const
 //
 // Distances are doubled, so that the middle of each object is a whole number: that of cell 3 is
 // 3 * 2 + 1 = 7, that of the cells 3 and 4 is 3 * 2 + 2 = 8.
+//
+// An army (@) with a scouting range of 4 sees the cells o and #, and those of # it can attack:
+//
+//     . . . . . o . . . . .
+//     . . . o o o o o . . .
+//     . . o # # # # # o . .
+//     . . o # # # # # o . .
+//     . o o # # @ # # o o .
+//     . . o # # # # # o . .
+//     . . o # # # # # o . .
+//     . . . o o o o o . . .
+//     . . . . . o . . . . .
 VA(0x004fa7b0, 0x3b4)
 void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {

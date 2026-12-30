@@ -223,6 +223,14 @@ DATA_AT(0x00a981b8)
 t_external_string const k_next_player("next_player.misc");
 
 // The direction from a cell to another one, and its angle.
+//
+// The numbers of the directions as they lie on the screen, each with its angle in parts of pi:
+//
+//                  7 north -3/4
+//      6 northwest -1/2        0 northeast 1
+//     5 west -1/4                   1 east 3/4
+//      4 southwest 0           2 southeast 1/2
+//                  3 south 1/4
 int offset_to_direction(int row_offset, int column_offset, double& angle)
 {
 	double whole;
@@ -431,6 +439,13 @@ t_progress_handler* t_ai_progress_bar::get_handler()
 	return m_bar;
 }
 
+// The cells of a map with n rows and columns, each part row by row, if the map has two levels:
+//
+//      0            n * n        2 * n * n     3 * n * n     4 * n * n
+//     +-------------+-------------+-------------+-------------+
+//     |   level 0   |   level 1   |   level 0   |   level 1   |
+//     +-------------+-------------+-------------+-------------+
+//              the ground                  on bridges
 VA(0x0047a2d0, 0x42)
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point)
 {
@@ -1427,6 +1442,17 @@ void t_adventure_ai::mark_object_on_value_map(t_adventure_object const& object, 
 
 // The objects that the army can reach. If there is danger, cells without it are destinations too,
 // and so are cells that the player has not seen yet.
+//
+// The danger is the part of its value that the army would lose, added up for all enemies:
+//
+//      0           0.2                  0.95   1
+//     +-------------+---------------------+----+---->
+//                   |                     |    |
+//                   |                     |    +- a way that costs so much is not taken, unless
+//                   |                     |       the army or the player is lost anyway
+//                   |                     +- a place is too dangerous, together with the way to it;
+//                   |                        an army that stands there counts as lost
+//                   +- an army that stands there looks for safe cells, too
 VA(0x0047e3e0, 0xca4)
 void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values)
 {

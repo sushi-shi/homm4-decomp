@@ -25,9 +25,9 @@ bool write_vector(std::streambuf& stream, std::vector<t_event> const& events)
 {
 	put<u16>(stream, events.size());
 
-	std::vector<t_event>::const_iterator const end = events.end();
+	typename std::vector<t_event>::const_iterator const end = events.end();
 
-	for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+	for (typename std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
 		if (!event->write(stream))
 			return false;
 	return true;

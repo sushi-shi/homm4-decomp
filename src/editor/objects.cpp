@@ -49,8 +49,8 @@ namespace
 
 	void t_army_stack_alignment_getter::visit(t_editor_hero const& hero)
 	{
-		if (hero.get_hero_class() != k_hero_class_none)
-			m_alignment = ::get_alignment(hero.get_hero_class());
+		if (hero.get_class() != k_hero_class_none)
+			m_alignment = ::get_alignment(hero.get_class());
 		else
 			m_alignment = k_town_none;
 	}

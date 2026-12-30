@@ -391,7 +391,7 @@ namespace editor
 		{
 		public:
 			explicit t_guild(t_editor_town& town)
-				: Page(IDD_TOWN_SPELLS), m_town(town), m_required(town.get_required_spells()), m_allowed(town.get_allowed_spells()),
+				: Page(IDD_TOWN_SPELLS), m_town(town), m_required(town.get_required_spells()), m_allowed(town.get_potential_spells()),
 				  m_buildings(get<Combo>(IDC_MAGE_GUILD_BUILDING)), m_levels(get<Combo>(IDC_SPELL_LEVEL)),
 				  m_required_list(get<CheckList>(IDC_REQUIRED_SPELLS)), m_allowed_list(get<CheckList>(IDC_POTENTIAL_SPELLS))
 			{
@@ -406,9 +406,9 @@ namespace editor
 
 			void onInit() override
 			{
-				m_buildings.add(k_mage_guild_edit_town_str);
-				m_buildings.add(k_first_library_edit_town_str);
-				m_buildings.add(k_second_library_edit_town_str);
+				m_buildings.add(k_town_properties_spell_mage_guild_str);
+				m_buildings.add(k_town_properties_spell_first_library_str);
+				m_buildings.add(k_town_properties_spell_second_library_str);
 				m_buildings.select(0);
 				for (i32 level = 1; level <= 5; ++level)
 					m_levels.add(std::to_string(level));
@@ -418,9 +418,9 @@ namespace editor
 
 			void onOK() override
 			{
-				changed = m_required != m_town.get_required_spells() || m_allowed != m_town.get_allowed_spells();
+				changed = m_required != m_town.get_required_spells() || m_allowed != m_town.get_potential_spells();
 				m_town.set_required_spells(m_required);
-				m_town.set_allowed_spells(m_allowed);
+				m_town.set_potential_spells(m_allowed);
 			}
 
 		private:

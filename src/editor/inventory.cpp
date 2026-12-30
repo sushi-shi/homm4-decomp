@@ -247,7 +247,7 @@ namespace editor
 				creatures.select(std::max(0, creatures.itemWith(m_stack.get_creature_type())));
 				get<Edit>(IDC_CREATURE_QUANTITY).setLimit(5);
 				get<Spin>(IDC_CREATURE_QUANTITY_SPIN).setRange(1, k_maximum_quantity);
-				get<Button>(IDC_CREATURE_CUSTOM_QUANTITY).setCheck(m_stack.get_count() != 0);
+				get<Button>(IDC_CREATURE_CUSTOM_QUANTITY).setCheck(m_stack.get_quantity() != 0);
 				update();
 				place_panel(*this, IDC_PANE, m_bag);
 			}
@@ -265,7 +265,7 @@ namespace editor
 					count = std::clamp(count, 1, k_maximum_quantity);
 				}
 				m_stack.set_creature_type(t_creature_type(creatures.itemData(creatures.selected())));
-				m_stack.set_count(count);
+				m_stack.set_quantity(count);
 				m_bag.apply(m_stack);
 				Dialog::onOK();
 			}
@@ -281,7 +281,7 @@ namespace editor
 
 				control(IDC_CREATURE_QUANTITY).enable(custom);
 				control(IDC_CREATURE_QUANTITY_SPIN).enable(custom);
-				control(IDC_CREATURE_QUANTITY).setText(custom ? std::to_string(std::max(1, m_stack.get_count())) : "");
+				control(IDC_CREATURE_QUANTITY).setText(custom ? std::to_string(std::max(1, m_stack.get_quantity())) : "");
 			}
 		};
 	}

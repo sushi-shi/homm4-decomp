@@ -63,7 +63,7 @@ namespace editor
 				types.setItemData(types.add(k_random_str), k_random_hero_class);
 				for (i32 i = k_hero_class_knight; i < k_hero_class_basic_count; ++i)
 					types.setItemData(types.add(get_class_name(t_hero_class(i))), i);
-				types.select(types.itemWith(m_hero.get_hero_class()));
+				types.select(types.itemWith(m_hero.get_class()));
 				gender.setItemData(gender.add(k_random_str), k_gender_unknown);
 				gender.setItemData(gender.add(k_male_str), k_gender_male);
 				gender.setItemData(gender.add(k_female_str), k_gender_female);
@@ -79,7 +79,7 @@ namespace editor
 
 			void update_class()
 			{
-				auto type = ::get_hero_class(m_hero.get_hero_class(), m_hero.get_skills());
+				auto type = ::get_hero_class(m_hero.get_class(), m_hero.get_skills());
 
 				control(IDC_ACTUAL_CLASS).setText(type == k_random_hero_class ? k_unknown_str.get() : get_class_name(type));
 			}
@@ -120,9 +120,9 @@ namespace editor
 			{
 				auto type = t_hero_class(get<Combo>(IDC_HERO_CLASS).selectedData(k_random_hero_class));
 
-				if (type == m_hero.get_hero_class())
+				if (type == m_hero.get_class())
 					return;
-				m_hero.set_hero_class(type);
+				m_hero.set_class(type);
 				changed_class();
 				update_portraits(-1);
 				update_class();
@@ -137,8 +137,8 @@ namespace editor
 			void update_portraits(i32 current)
 			{
 				m_portraits.clear();
-				if (m_hero.get_hero_class() != k_random_hero_class && m_hero.get_gender() != k_gender_unknown)
-					m_portraits = get_portrait_ids(m_hero.get_hero_class(), m_hero.get_gender() == k_gender_male);
+				if (m_hero.get_class() != k_random_hero_class && m_hero.get_gender() != k_gender_unknown)
+					m_portraits = get_portrait_ids(m_hero.get_class(), m_hero.get_gender() == k_gender_male);
 				// A map can specify an installed portrait outside the usual class.
 				auto it = std::find(m_portraits.begin(), m_portraits.end(), current);
 				i32 index = i32(it - m_portraits.begin());
@@ -320,10 +320,10 @@ namespace editor
 
 			void changed_class()
 			{
-				if (m_hero.get_hero_class() == k_random_hero_class)
+				if (m_hero.get_class() == k_random_hero_class)
 					m_hero.set_skills(nullptr);
 				else if (m_hero.get_skills())
-					m_hero.set_skills(std::make_unique<t_skill_masteries>(starting_skills(m_hero.get_hero_class())));
+					m_hero.set_skills(std::make_unique<t_skill_masteries>(starting_skills(m_hero.get_class())));
 			}
 
 			void onInit() override
@@ -339,7 +339,7 @@ namespace editor
 			{
 				Page::onShow();
 				get<Button>(IDC_CUSTOM_HERO_SKILLS).setCheck(m_hero.get_skills() != nullptr);
-				control(IDC_CUSTOM_HERO_SKILLS).enable(m_hero.get_hero_class() != k_random_hero_class);
+				control(IDC_CUSTOM_HERO_SKILLS).enable(m_hero.get_class() != k_random_hero_class);
 				refresh(selected());
 			}
 
@@ -365,7 +365,7 @@ namespace editor
 				if (!custom)
 				{
 					auto* skills = m_hero.get_skills();
-					i32 level = skills ? compute_default_experience_level(m_hero.get_hero_class(), get_skills(*skills)) : 1;
+					i32 level = skills ? compute_default_experience_level(m_hero.get_class(), get_skills(*skills)) : 1;
 
 					control(IDC_EXP_LEVEL).setText(std::to_string(level));
 				}
@@ -391,7 +391,7 @@ namespace editor
 
 			void refresh(t_skill_type select)
 			{
-				auto type = m_hero.get_hero_class();
+				auto type = m_hero.get_class();
 				auto* custom = m_hero.get_skills();
 				auto skills = custom ? *custom : starting_skills(type);
 
@@ -431,7 +431,7 @@ namespace editor
 			void buttons()
 			{
 				auto* skills = m_hero.get_skills();
-				auto start = starting_skills(m_hero.get_hero_class());
+				auto start = starting_skills(m_hero.get_class());
 				bool can_add = false;
 
 				for (i32 i = k_skill_tactics; i < k_skill_type_count && !can_add; ++i)
@@ -454,7 +454,7 @@ namespace editor
 				{
 					dialog.list.select(0);
 					dialog.setRadio(IDC_SELECT_SKILL_BASIC, (*skills)[type]);
-					auto first = starting_skills(m_hero.get_hero_class())[type];
+					auto first = starting_skills(m_hero.get_class())[type];
 
 					for (i32 i = k_mastery_basic; i < first; ++i)
 						dialog.control(IDC_SELECT_SKILL_BASIC + i).enable(false);
@@ -513,7 +513,7 @@ namespace editor
 
 			void reset()
 			{
-				m_hero.set_skills(std::make_unique<t_skill_masteries>(starting_skills(m_hero.get_hero_class())));
+				m_hero.set_skills(std::make_unique<t_skill_masteries>(starting_skills(m_hero.get_class())));
 				refresh(selected());
 			}
 		};

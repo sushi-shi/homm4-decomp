@@ -12,6 +12,7 @@
 #include "dialogs/Dialog.h"
 #include "document.h"
 #include "editor_layout.h"
+#include "editor_team_list.h"
 #include "map_page.h"
 #include "map_sizes.h"
 #include "replace_keywords.h"
@@ -63,9 +64,9 @@ namespace
 		bool onApply() override
 		{
 			if (checked(IDC_CUSTOM_LOSS) && empty(IDC_LOSS_CONDITION))
-				return reject(IDC_LOSS_CONDITION, k_map_properties_winloss_error_no_loss_condition_str);
+				return reject(IDC_LOSS_CONDITION, k_error_map_no_loss_condition_str);
 			if (checked(IDC_CUSTOM_VICTORY) && empty(IDC_VICTORY_CONDITION))
-				return reject(IDC_VICTORY_CONDITION, k_map_properties_winloss_error_no_victory_condition_str);
+				return reject(IDC_VICTORY_CONDITION, k_error_map_no_victory_condition_str);
 			return true;
 		}
 
@@ -167,7 +168,7 @@ namespace
 			}
 			if (m_players.empty())
 			{
-				choices.add(k_player_properties_no_players_message_str);
+				choices.add(k_no_players_str);
 				choices.select(0);
 				for (auto* child : children())
 					child->enable(false);
@@ -194,11 +195,11 @@ namespace
 				{
 					choices.select(choices.itemWith(i));
 					change_player();
-					return reject(IDC_MAX_LEVEL, k_player_properties_error_max_level_too_low_str);
+					return reject(IDC_MAX_LEVEL, k_error_player_max_level_too_low_str);
 				}
 			}
 			if (!m_players.empty() && !human)
-				return reject(IDC_HUMAN_CHECKBOX, k_player_properties_error_no_humans_str);
+				return reject(IDC_HUMAN_CHECKBOX, k_error_player_no_humans_str);
 			return true;
 		}
 

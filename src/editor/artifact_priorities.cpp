@@ -11,6 +11,7 @@
 #include "editor_artifact.h"
 #include "inventory.h"
 #include "replace_keywords.h"
+#include "spell_ai_importance_map.h"
 #include "spell_properties.h"
 
 namespace editor

@@ -25,12 +25,14 @@
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
 #include "editor_resources.h"
+#include "editor_team_list.h"
 #include "editor_town.h"
 #include "editor_window.h"
 #include "map_size.h"
 #include "platform/file.h"
 #include "platform/window.h"
 #include "resource_directory.h"
+#include "spell_ai_importance_map.h"
 
 namespace
 {
@@ -244,7 +246,7 @@ namespace
 	{
 		auto* hero = dynamic_cast<t_editor_hero const*>(troops.get_stack(3));
 
-		check(hero && hero->get_name() == "Warden" && hero->get_hero_class() == k_hero_class_knight &&
+		check(hero && hero->get_name() == "Warden" && hero->get_class() == k_hero_class_knight &&
         hero->get_portrait_id() != -1 && hero->get_gender() == k_gender_female, "Wrong hero or portrait.");
 		check(hero->get_biography() == "At the castle gate." && hero->get_level() == 18 && hero->get_skills() &&
         (*hero->get_skills())[k_skill_estates] == k_mastery_advanced, "Wrong hero details.");
@@ -482,7 +484,7 @@ namespace
 		auto const& fixed = dynamic_cast<t_editor_town const&>(town);
 
 		check(fixed.get_required_spells().count() == 4 &&
-        (fixed.get_allowed_spells() & fixed.get_required_spells()) == fixed.get_required_spells(), "Wrong guild spells.");
+        (fixed.get_potential_spells() & fixed.get_required_spells()) == fixed.get_required_spells(), "Wrong guild spells.");
 	}
 
 	void exercise_town(editor::t_editor_window& window, Script& player, i32 id)
@@ -566,7 +568,7 @@ namespace
 		check_town_upgrades(restored);
 		auto stack = dynamic_cast<t_editor_creature_stack const*>(town.get_garrison()->get_stack(2));
 
-		check(stack && stack->get_count() == 38 && stack->get_artifact_count() == 1, "The garrison changed.");
+		check(stack && stack->get_quantity() == 38 && stack->get_artifact_count() == 1, "The garrison changed.");
 		check(doc.map().is_player_present(k_player_red), "A player was not added for the town.");
 		player.then([](Dialog& dialog) {
 			auto& page = tab(dialog, IDD_TOWN_PROPERTIES);

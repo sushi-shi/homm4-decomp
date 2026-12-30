@@ -49,11 +49,11 @@ namespace
 			write_text_tag(out, checkpoint);
 			export_text(out, choice.get_text());
 			for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
-				if (choice.has_custom_text(color))
+				if (choice.has_custom_help(color))
 				{
 					write_text_tag(out, checkpoint + color);
-					export_text(out, choice.get_name(color));
-					export_text(out, choice.get_biography(color));
+					export_text(out, choice.get_help_balloon_text(color));
+					export_text(out, choice.get_right_click_text(color));
 				}
 		}
 		for (i32 i = 0; i < campaign.get_map_count(); ++i)
@@ -93,13 +93,13 @@ namespace
 			read_text_tag(in, checkpoint);
 			choice.set_text(import_text(in));
 			for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
-				if (choice.has_custom_text(color))
+				if (choice.has_custom_help(color))
 				{
 					read_text_tag(in, checkpoint + color);
 					auto name = import_text(in);
 					auto biography = import_text(in);
 
-					choice.set_custom_text(color, name, biography);
+					choice.set_custom_help(color, name, biography);
 				}
 			campaign.set_choice(choice);
 		}

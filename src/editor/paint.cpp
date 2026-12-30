@@ -13,6 +13,7 @@
 #include "handler.h"
 #include "objects.h"
 #include "obstacle_paint_brush_list.h"
+#include "place_object_callback_params.h"
 #include "platform/file.h"
 #include "installed_expansion.h"
 #include "expansion_version.h"

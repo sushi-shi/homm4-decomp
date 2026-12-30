@@ -62,6 +62,9 @@ DATA_AT(0x00ab8a70)
 t_external_string const k_location_other("caravan_view.location_other");
 DATA_AT(0x00ab8a68)
 t_bitmap_group_cache const k_view_bitmaps("dialog.caravan_view");
+
+// For add_caravans_for_town: the caravans of all players. The name is ours.
+int const k_no_excluded_player = -1000;
 }
 
 VA(0x00695fa0, 0xc8)
@@ -84,7 +87,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	if (town != NULL)
 	{
-		add_caravans_for_town(town, -1000);
+		add_caravans_for_town(town, k_no_excluded_player);
 		replacer.add_keyword("%town", town->get_name());
 	}
 	else

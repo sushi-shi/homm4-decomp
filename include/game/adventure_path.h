@@ -86,6 +86,10 @@ struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_p
 	virtual bool write(std::streambuf& stream) const;
 }; // SIZE(t_adventure_path_point, 0x50)
 
+// The version of a path that a saved game keeps without one, in the old order of its members. The
+// name is ours.
+int const k_unversioned_path = -1;
+
 // The cells from the destination back to the next step.
 class t_adventure_path : public std::vector<t_adventure_path_point>
 {

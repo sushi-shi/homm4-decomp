@@ -958,7 +958,7 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 {
 	int count = get<int>(stream);
 
-	if (version == -1)
+	if (version == k_unversioned_path)
 	{
 		clear();
 		for (int i = 0; i < count; i++)

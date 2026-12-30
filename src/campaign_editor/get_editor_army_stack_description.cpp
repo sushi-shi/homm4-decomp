@@ -13,6 +13,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "replace_keywords.h"
 
 // Evidence: the class t_description_getter is in the type information. All other names are ours.
@@ -121,7 +122,7 @@ namespace
 
 		std::string name = hero.get_name();
 
-		if (name.empty() && hero.get_portrait_id() != -1)
+		if (name.empty() && hero.get_portrait_id() != k_random_portrait)
 			get_default_name(get_default_biography_id_from_portrait_id(hero.get_portrait_id())).swap(name);
 		if (!name.empty())
 			replace_keywords(k_named_hero_fmt_str, "%name", name, "%hero_class", description).swap(description);

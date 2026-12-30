@@ -10,6 +10,7 @@
 #include "editor_army_stack_visitor.h"
 #include "enum_operators.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "hero_portrait.h"
 #include "map_version.h"
 #include "spell_set.h"
@@ -55,8 +56,8 @@ bool is_valid_hero_name(std::string const& name)
 
 VA(0x0057ada0, 0xe9)
 t_editor_hero::t_editor_hero(t_hero_class hero_class, t_gender gender)
-	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender), m_portrait_id(-1),
-	  m_level(k_hero_level_from_skills), m_bonuses(0)
+	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender),
+	  m_portrait_id(k_random_portrait), m_level(k_hero_level_from_skills), m_bonuses(0)
 {
 }
 
@@ -79,7 +80,7 @@ t_editor_hero::t_editor_hero(t_editor_hero const& other)
 
 static bool is_valid_portrait_id(int portrait_id)
 {
-	return portrait_id == -1 || (portrait_id >= 0 && portrait_id < get_hero_portrait_count());
+	return portrait_id == k_random_portrait || (portrait_id >= 0 && portrait_id < get_hero_portrait_count());
 }
 
 static int read_portrait_id(std::streambuf& stream)
@@ -158,7 +159,7 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		m_gender = read_gender(stream);
 		if (version < 1)
 		{
-			m_portrait_id = -1;
+			m_portrait_id = k_random_portrait;
 			if (m_class == k_hero_class_none)
 				m_class = get_default_hero_class(biography_id);
 			if (m_gender == k_gender_unknown)

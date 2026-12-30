@@ -35,6 +35,7 @@
 #include "carryover_data.h"
 #include "hero_class_properties.h"
 #include "hero_events.h"
+#include "hero_ids.h"
 #include "hero_messages.h"
 #include "hero_portrait.h"
 #include "map_version.h"
@@ -331,10 +332,10 @@ void t_hero::initialize()
 	m_ai_player_number = -1;
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
-	m_biography_id = -1;
+	m_biography_id = k_no_biography;
 	m_hero_class = k_hero_class_none;
 	m_dead = false;
-	m_portrait_id = -1;
+	m_portrait_id = k_random_portrait;
 	m_gender = k_gender_unknown;
 	m_last_toughness_offer = 0;
 	m_level = 1;
@@ -1734,7 +1735,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version >= k_version_with_biography_id)
 		m_biography_id = get<short>(stream);
 	else
-		m_biography_id = -1;
+		m_biography_id = k_no_biography;
 	set_class(get<t_hero_class>(stream));
 	if (version >= k_version_with_spellcaster_model)
 		m_uses_spellcaster_model = get<bool>(stream);
@@ -1842,7 +1843,7 @@ bool t_hero::read(std::streambuf& stream)
 		m_max_experience_flag = get<unsigned char>(stream) != 0;
 	if (version < k_version_with_model_names)
 	{
-		if (m_biography_id > -1)
+		if (m_biography_id > k_no_biography)
 		{
 			t_default_hero const& hero = get_default_hero(m_biography_id);
 
@@ -2002,9 +2003,9 @@ bool t_hero::read_level_from_map(std::streambuf& stream, int version)
 bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 {
 	m_portrait_id = get<short>(stream);
-	if (m_portrait_id < -1 || m_portrait_id >= get_hero_portrait_count())
+	if (m_portrait_id < k_random_portrait || m_portrait_id >= get_hero_portrait_count())
 		return false;
-	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
+	if (m_portrait_id != k_random_portrait && !is_hero_portrait_available(m_portrait_id))
 	{
 		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();

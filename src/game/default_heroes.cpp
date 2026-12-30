@@ -10,6 +10,7 @@
 
 #include "cached_ptr.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "hero_portrait.h"
 #include "pointer_cache.h"
 #include "streambuf_operators.h"
@@ -33,7 +34,7 @@ namespace
 	struct t_hero_biography
 	{
 		std::string  keyword;
-		int          portrait_id; // -1 without one
+		int          portrait_id; // less than 0 without one
 		std::string  name;
 		bool         is_male;
 		bool         is_generic; // can stand for a hero of every class
@@ -70,7 +71,7 @@ namespace
 	DATA_AT(0x00ab7f58)
 	t_pointer_cache<t_table>      g_hero_table("heroes");
 	DATA_AT(0x00ab7f48)
-	std::vector<int>              g_portrait_to_biography_id_table; // the place in the table for each portrait, or -1
+	std::vector<int>              g_portrait_to_biography_id_table; // the place in the table for each portrait
 
 	// The table has a line of titles and then one for each hero: keyword, name, sex, class or
 	// "generic", biography, a mark if maps allow the hero by default, and the names of two models.
@@ -83,7 +84,7 @@ namespace
 		t_hero_biography              biography;
 		int                           i;
 		std::vector<t_hero_biography> biographies;
-		std::vector<int>              portrait_biographies(get_hero_portrait_count(), -1);
+		std::vector<int>              portrait_biographies(get_hero_portrait_count(), k_no_biography);
 		std::string                   prefix = "hero.";
 
 		for (++row; row != table->end(); ++row)
@@ -111,7 +112,7 @@ namespace
 			if (biography.portrait_id >= 0)
 			{
 				assert(biography.portrait_id < portrait_biographies.size());
-				assert(portrait_biographies[biography.portrait_id] == -1);
+				assert(portrait_biographies[biography.portrait_id] == k_no_biography);
 				portrait_biographies[biography.portrait_id] = biographies.size();
 				biography.is_available = is_hero_portrait_available(biography.portrait_id);
 			}
@@ -160,7 +161,7 @@ t_default_hero_list::t_default_hero_list()
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
-	assert(g_portrait_to_biography_id_table[portrait_id] != -1);
+	assert(g_portrait_to_biography_id_table[portrait_id] != k_no_biography);
 
 	int                     original_id = g_portrait_to_biography_id_table[portrait_id];
 	t_hero_biography const& original = g_default_heroes[original_id];

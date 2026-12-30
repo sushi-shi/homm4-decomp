@@ -119,7 +119,7 @@ public:
 	{
 		return m_name;
 	}
-	int get_portrait_id() const // -1: any
+	int get_portrait_id() const // or k_random_portrait
 	{
 		return m_portrait_id;
 	}

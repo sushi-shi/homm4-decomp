@@ -2470,7 +2470,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	int greatest_count = 0;
 	int i = 0;
 
-	new_direction = 0;
+	new_direction = k_direction_northeast;
 	for (i = 1; i < k_direction_count; i++)
 	{
 		if (counts[new_direction] <= counts[i])
@@ -2497,7 +2497,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	if (direction_choices != 0)
 		new_direction = best_directions[direction_choices > 1 ? random(0, direction_choices - 1) : 0];
 	else
-		new_direction = 0;
+		new_direction = k_direction_northeast;
 	if (enemy_cost != -1)
 	{
 		if (enemy_player != NULL)

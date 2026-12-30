@@ -1072,6 +1072,13 @@ void t_new_map_dialog::file_clicked(int line)
 	m_description_window->set_text(text);
 }
 
+// What run_modal() returns; the names are ours.
+enum
+{
+	k_result_cancel,
+	k_result_begin
+};
+
 VA(0x007b6a30, 0x345)
 void t_new_map_dialog::file_double_clicked(int line)
 {
@@ -1108,7 +1115,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 			return;
 		}
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
@@ -1134,14 +1141,14 @@ void t_new_map_dialog::begin(t_button* button)
 			return;
 		}
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
 VA(0x007b7030, 0x11)
 void t_new_map_dialog::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

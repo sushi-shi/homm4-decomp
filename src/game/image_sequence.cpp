@@ -429,8 +429,8 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	t_screen_rect                     base_frame_rect;
 
 	m_sequence_type = k_sequence_simple;
-	m_base_frame = -1;
-	m_base_shadow = -1;
+	m_base_frame = k_no_base_layer;
+	m_base_shadow = k_no_base_layer;
 	m_draw_base_frame = true;
 	for (layer = frames.begin(); layer != frames.end(); layer++)
 	{
@@ -502,9 +502,9 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	compute_extents(new_frames, frame_info, m_frame_extent, m_shadow_extent);
 	m_frames.swap(new_frames);
 	m_frame_info_vector.swap(frame_info);
-	if (m_base_shadow != -1)
+	if (m_base_shadow != k_no_base_layer)
 		m_shadow_extent = get_extent(m_shadow_extent, base_shadow_rect);
-	if (m_base_frame != -1)
+	if (m_base_frame != k_no_base_layer)
 		m_frame_extent = get_extent(m_frame_extent, base_frame_rect);
 	if (m_frame_info_vector.size() == 0)
 		return false;

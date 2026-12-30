@@ -92,7 +92,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
 extern t_external_string const k_text_storm_intro_movie;
 extern t_external_string const k_text_wow_intro_movie;
 
-// The results of the dialog that waits for the connection, 0 after a cancel.
+// The results of the dialog that waits for the connection, besides k_result_cancel of its button.
 enum
 {
 	k_result_connected = 1,
@@ -1497,7 +1497,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 
 	switch (result)
 	{
-	case 0:
+	case t_basic_dialog::k_result_cancel:
 		terminate_network();
 		return;
 	case k_result_invalid_password:
@@ -1890,7 +1890,7 @@ bool t_main_menu::net_async_disconnected(long reason)
 {
 	DEBUG_MESSAGE("net_async_disconnected\n");
 	if (m_message_dialog)
-		m_message_dialog->close_click_result(NULL, 0);
+		m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	return true;
 }
 
@@ -2002,7 +2002,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 		put(*answer, static_cast<unsigned char>(color));
 		get_network_manager()->send(k_all_network_players, answer);
 		if (m_message_dialog)
-			m_message_dialog->close_click_result(NULL, 0);
+			m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	}
 	else if (result != -1)
 	{
@@ -2021,7 +2021,7 @@ VA(0x007752c0, 0x25a)
 void t_main_menu::net_password_cancelled(t_network_message* message)
 {
 	if (m_message_dialog)
-		m_message_dialog->close_click_result(NULL, 0);
+		m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	if (m_password_dialog != NULL)
 		m_password_dialog->close_with_result(-1);
 

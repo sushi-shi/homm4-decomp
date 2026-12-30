@@ -76,7 +76,7 @@ void t_dialog_necromancy::open()
 	t_button* button = new t_button(g_ok_button.get(), button_rect.top_left(), this, "");
 
 	set_help(button, help, "ok");
-	add_close_button(button, 0);
+	add_close_button(button, k_result_cancel); // the only button: Escape presses it, too
 	button->add_hotkey(t_key_event(k_key_enter));
 	rect -= rect.top_left();
 	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;

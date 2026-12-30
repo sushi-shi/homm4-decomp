@@ -1159,7 +1159,7 @@ void t_new_map_dialog::scenario_details(t_button* button)
 		= new t_new_game_details_dialog(m_show_size, m_show_difficulty, m_show_players, m_show_humans, m_show_allies,
 	                                    m_show_map_type, get_parent());
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_new_game_details_dialog::k_result_cancel)
 		return;
 	m_show_size = dialog->size_checked();
 	m_show_difficulty = dialog->difficulty_checked();

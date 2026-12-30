@@ -1740,7 +1740,7 @@ void t_town_window::hire_hero(t_button* button)
 		gold = 0;
 	dialog = new t_hire_hero_dialog(costs, gold, *map, this, m_frame);
 	dialog->set_cursor(get_cursor(false));
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_hire_hero_dialog::k_result_cancel)
 		return;
 
 	t_default_hero hero = dialog->get_data();
@@ -2253,7 +2253,7 @@ void t_town_window::build_ship(t_button* button)
 		{
 			text = k_text_buy_boat;
 			dialog->add_cancel_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			can_buy = true;
 		}
 		text = replace_keywords(text, cost);
@@ -2261,7 +2261,7 @@ void t_town_window::build_ship(t_button* button)
 	dialog->add_ok_button();
 	dialog->set_text(text);
 	dialog->open();
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 		return;
 	if (!can_buy)
 		return;
@@ -2287,7 +2287,7 @@ void t_town_window::describe_building(t_button* button, t_town_building building
 
 	dialog->set_text(traits.help_text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->set_title(traits.name);
 	dialog->open();
 	dialog->run_modal();
@@ -2305,7 +2305,7 @@ void t_town_window::describe_treasury(t_button* button)
 
 	dialog->set_text(text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->add_material(k_gold, m_town->get_last_treasury_bonus(), true, false);
 	dialog->set_title(traits.name);
 	dialog->open();
@@ -2546,9 +2546,9 @@ void t_town_window::check_for_grail()
 			dialog->set_text(replacer(k_grail_offer_text));
 			dialog->add_ok_button();
 			dialog->add_cancel_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->open();
-			if (dialog->run_modal() != 0)
+			if (dialog->run_modal() != t_basic_dialog::k_result_cancel)
 			{
 				m_town->create_building(k_building_grail);
 				fade_in(k_building_grail, false);

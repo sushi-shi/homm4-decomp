@@ -110,11 +110,11 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	rect = m_bitmaps->find("ok_button")->get_rect();
 	dialog_button = new t_button(g_ok_button.get(), display_origin + rect.top_left(), this, "");
 	set_help(dialog_button, help, "ok");
-	add_close_button(dialog_button, 1);
+	add_close_button(dialog_button, k_result_ok);
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	dialog_button = new t_button(g_cancel_button.get(), display_origin + rect.top_left(), this, "");
 	set_help(dialog_button, help, "cancel");
-	add_close_button(dialog_button, 0);
+	add_close_button(dialog_button, k_result_cancel);
 
 	t_window_list::iterator child = get_children_begin();
 
@@ -159,7 +159,7 @@ void t_dialog_adv_spell_target::close_dialog()
 {
 	if (!is_open())
 		return;
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

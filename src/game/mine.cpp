@@ -153,7 +153,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 				dialog->add_ok_button();
 				dialog->set_title(get_name());
 				dialog->open(get_dialog_bottom(point));
-				if (dialog->run_modal() == 0)
+				if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 					return;
 			}
 			execute_script(k_garrison_event_begin_combat, army);
@@ -434,7 +434,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
 		dialog->open(get_dialog_bottom(point));
-		if (dialog->run_modal() == 0)
+		if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 			return;
 	}
 	else

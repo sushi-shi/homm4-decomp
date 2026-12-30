@@ -3046,7 +3046,7 @@ void t_adventure_frame::quit()
 
 	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel_quit);
 
-	g_quit_dialog->add_close_button(cancel_button, 0);
+	g_quit_dialog->add_close_button(cancel_button, t_basic_dialog::k_result_cancel);
 	set_help(cancel_button, help, "cancel_quit");
 	g_quit_dialog->set_title(k_text_quit);
 	g_quit_dialog->open();

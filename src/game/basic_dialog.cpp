@@ -78,14 +78,14 @@ void t_basic_dialog::close_click_result(t_button* button, int result)
 	close();
 }
 
-// Escape stands for the button with the result 0, Enter for the one with 1.
+// Escape stands for the button with k_result_cancel, Enter for the one with k_result_ok.
 VA(0x005582f0, 0x1b1)
 void t_basic_dialog::add_close_button(t_button* button, int result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_basic_dialog::close_click_result), result));
-	if (result == 0)
+	if (result == k_result_cancel)
 		button->add_hotkey(t_key_event(k_key_escape));
-	else if (result == 1)
+	else if (result == k_result_ok)
 		button->add_hotkey(t_key_event(k_key_enter));
 	m_buttons.push_back(button);
 }
@@ -553,7 +553,7 @@ void t_basic_dialog::add_ok_button()
 	t_button*           button = new t_button(g_ok_button.get(), t_screen_point(0, 0), this, "");
 
 	set_help(button, help, "ok");
-	add_close_button(button, 1);
+	add_close_button(button, k_result_ok);
 }
 
 VA(0x00559da0, 0x298)
@@ -563,7 +563,7 @@ void t_basic_dialog::add_cancel_button()
 	t_button*           button = new t_button(g_cancel_button.get(), t_screen_point(0, 0), this, "");
 
 	set_help(button, help, "cancel");
-	add_close_button(button, 0);
+	add_close_button(button, k_result_cancel);
 }
 
 VA(0x0055a040, 0x39f)

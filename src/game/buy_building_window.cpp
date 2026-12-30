@@ -457,7 +457,7 @@ void t_buy_building_window::disabled_building_click(t_button* button, int buildi
 
 	dialog->set_text(k_text_disabled_building);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->open();
 	dialog->run_modal();
 }
@@ -470,7 +470,7 @@ void t_buy_building_window::describe_building(t_button* button, int building)
 
 	dialog->set_text(traits.help_text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->set_title(traits.name);
 	dialog->open();
 	dialog->run_modal();

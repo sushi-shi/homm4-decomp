@@ -169,7 +169,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 	dialog->add_button(dialog_button);
 
 	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_cancel_quit);
-	dialog->add_close_button(dialog_button, 0);
+	dialog->add_close_button(dialog_button, t_basic_dialog::k_result_cancel);
 	set_help(dialog_button, help, "quit_dialog_cancel");
 
 	dialog->set_title(k_text_quit);

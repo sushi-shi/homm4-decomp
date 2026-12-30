@@ -79,7 +79,7 @@ void t_adv_shipyard::build_ship(t_town_type type)
 			{
 				text = get_text("initial");
 				dialog->add_cancel_button();
-				dialog->set_default_result(0);
+				dialog->set_default_result(t_basic_dialog::k_result_cancel);
 				can_build = true;
 			}
 			text = replace_keywords(text, cost);

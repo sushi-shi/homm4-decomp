@@ -45,7 +45,7 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	m_was_read[army->get_owner_number()] = true;
 	dialog->set_text(m_text, k_justify_left);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->open();
 
 	t_sound_cache music = get_music_playing();

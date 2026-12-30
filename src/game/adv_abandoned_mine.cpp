@@ -92,14 +92,14 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
 			dialog->set_title(get_name());
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume());
-			if (dialog->run_modal() == 0)
+			if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 				return;
 			play_music(music);
 		}

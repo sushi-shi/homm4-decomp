@@ -304,10 +304,10 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 		dialog->add_creatures(*this, level < k_mastery_advanced);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
-		dialog->set_default_result(0);
+		dialog->set_default_result(t_basic_dialog::k_result_cancel);
 		dialog->set_title(get_name());
 		dialog->open(get_dialog_bottom(point));
-		if (dialog->run_modal() == 0)
+		if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 		{
 			if (!army->get_owner()->is_computer())
 				play_music(music);

@@ -400,7 +400,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 			dialog->add_creatures(*this, approximate);
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->set_title(get_name());
 			dialog->open(get_dialog_bottom(point));
 
@@ -408,7 +408,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
-			if (dialog->run_modal() == 0)
+			if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 				return;
 			play_music(music);
 		}

@@ -2132,7 +2132,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->add_creature_icon(creature, label, "");
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->open();
 	dialog->run_modal();
 }

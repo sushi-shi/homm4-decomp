@@ -68,7 +68,9 @@ void type(Dialog& dialog, i32 id, const std::string& text)
     };
     if (dynamic_cast<Combo*>(&dialog.control(id))) {
         Combo& combo = usable<Combo>(dialog, id);
-        typeInto(combo, combo.has(kTyped), combo.isDigitsOnly());
+        const bool allowed = std::all_of(text.begin(), text.end(),
+                                         [&combo](char character) { return combo.allows(static_cast<u8>(character)); });
+        typeInto(combo, combo.has(kTyped) && allowed, combo.isDigitsOnly());
     } else {
         Edit& edit = usable<Edit>(dialog, id);
         typeInto(edit, !edit.isReadOnly(), edit.has(kDigits));

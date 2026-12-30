@@ -78,6 +78,7 @@ struct Typing {
     std::string* text;
     i32 limit;
     bool digits;
+    const Combo* combo; // or nullptr for an edit
 };
 
 int onTyping(ImGuiInputTextCallbackData* data)
@@ -93,7 +94,7 @@ int onTyping(ImGuiInputTextCallbackData* data)
         const i32 codePage = Desktop::current().codePage();
         const bool allowed = typing.digits ? character >= '0' && character <= '9'
                                            : character == '\n' || platform::byteOfCharacter(codePage, character) != 0;
-        return allowed ? 0 : 1;
+        return allowed && (!typing.combo || typing.combo->allows(character)) ? 0 : 1;
     }
     // What was typed or pasted beyond the limit goes again, before the
     // cursor, as if it had been refused.
@@ -424,7 +425,7 @@ void ControlPainter::paintSymbol(const Control& symbol, const Area& area)
 // --- Edits ------------------------------------------------------------------------------
 
 void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, bool digits,
-                                std::function<void(std::string)> type)
+                                std::function<void(std::string)> type, const Combo* combo)
 {
     Memory& memory = remember(control);
     const bool usable = control.isUsable();
@@ -461,7 +462,7 @@ void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, b
 
     // A text can be longer than the limit when it is shown. It may get shorter
     // then, but no longer.
-    Typing typing{ &memory.typed, std::max(limit, static_cast<i32>(bytes.size())), digits };
+    Typing typing{ &memory.typed, std::max(limit, static_cast<i32>(bytes.size())), digits, combo };
     ImGuiInputTextFlags flags = ImGuiInputTextFlags_CallbackResize | ImGuiInputTextFlags_CallbackCharFilter
                                 | ImGuiInputTextFlags_CallbackEdit;
     if (readOnly)
@@ -548,7 +549,7 @@ void ControlPainter::paintCombo(Combo& combo, const Area& area)
     const Area button = combo.has(kTyped) ? Area{ { area.to.x - scaled(18), area.from.y }, area.to } : area;
     if (combo.has(kTyped))
         paintTyped(combo, { area.from, { button.from.x, area.to.y } }, combo.limit(), combo.isDigitsOnly(),
-                   [&combo](const std::string& text) { combo.type(text); });
+                   [&combo](const std::string& text) { combo.type(text); }, &combo);
     const Touch touch = this->touch(combo, button);
     // A click on the open combo has closed the list already.
     if (touch.pressed && !memory.wasOpen)

@@ -25,6 +25,7 @@
 #include "editor_hero.h"
 #include "editor_team_list.h"
 #include "editor_town.h"
+#include "inventory.h"
 #include "map_size.h"
 #include "platform/file.h"
 #include "spell_ai_importance_map.h"
@@ -166,7 +167,7 @@ namespace
 			choose(general, IDC_HERO_CLASS, general.get<Combo>(IDC_HERO_CLASS).itemWith(k_hero_class_knight));
 			choose(general, IDC_GENDER, general.get<Combo>(IDC_GENDER).itemWith(k_gender_female));
 			press(general, IDC_CUSTOM_PORTRAIT);
-			check(general.get<Picture>(IDC_PORTRAIT).image().width == 52, "No portrait.");
+			check(general.get<Picture>(IDC_PORTRAIT).image().pixels != editor::portrait_picture(-1).pixels, "No portrait.");
 			step(general, IDC_PORTRAIT_SPIN, 1);
 			press(general, IDC_CUSTOM_HERO_NAME);
 			type(general, IDC_NAME, "Warden");

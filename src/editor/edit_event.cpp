@@ -2,14 +2,18 @@
 
 #include "edit_event.h"
 
+#include <algorithm>
 #include <bitset>
 #include <climits>
+#include <cstdlib>
 #include <memory>
 #include <optional>
 #include <string>
 #include <type_traits>
 
 #include "campaign_editor_strings.h"
+#include "control_items.h"
+#include "convert_newlines.h"
 #include "dialogs/Dialog.h"
 #include "editor_layout.h"
 #include "inventory.h"
@@ -127,8 +131,8 @@ namespace editor
 					m_name->set_name(control(IDC_NAME).text());
 				if (m_days)
 				{
-					m_days->set_first_occurrence(number_in(*this, IDC_FIRST_OCCURRENCE, 1, SHRT_MAX));
-					m_days->set_recurrence_interval(m_recurs ? number_in(*this, IDC_RECURRENCE_INTERVAL, 1, SHRT_MAX) : 0);
+					m_days->set_first_occurrence(std::clamp(get_window_int(control(IDC_FIRST_OCCURRENCE)), 1, SHRT_MAX));
+					m_days->set_recurrence_interval(m_recurs ? std::clamp(get_window_int(control(IDC_RECURRENCE_INTERVAL)), 1, SHRT_MAX) : 0);
 				}
 				if (m_players)
 					read_filter(*m_players);
@@ -172,8 +176,8 @@ namespace editor
 				show_interval(1);
 			}
 
-			void limit_day() { limit_number(*this, IDC_FIRST_OCCURRENCE, 1, SHRT_MAX); }
-			void limit_interval() { limit_number(*this, IDC_RECURRENCE_INTERVAL, 1, SHRT_MAX); }
+			void limit_day() { limit_window_int(control(IDC_FIRST_OCCURRENCE), 1, SHRT_MAX); }
+			void limit_interval() { limit_window_int(control(IDC_RECURRENCE_INTERVAL), 1, SHRT_MAX); }
 
 			// The last box of a set that is on cannot be switched off.
 			template <size_t t_count>
@@ -227,7 +231,7 @@ namespace editor
 				translate_dialog(*this);
 				for (i32 i = 0; i < k_material_count; ++i)
 					on(Event::FocusLost, material_rows[i].amount, [this, i](i32, i32) {
-						limit_number(*this, material_rows[i].amount, 0, get_material_range(t_material(i)).maximum);
+						limit_window_int(control(material_rows[i].amount), 0, get_material_range(t_material(i)).maximum);
 						return true;
 					});
 			}
@@ -237,7 +241,7 @@ namespace editor
 
 			void onInit() override
 			{
-				control(IDC_EVENT_MESSAGE).setText(m_event.get_message());
+				control(IDC_EVENT_MESSAGE).setText(add_carriage_returns(m_event.get_message()));
 				for (i32 i = 0; i < k_material_count; ++i)
 				{
 					auto const& row = material_rows[i];
@@ -253,11 +257,11 @@ namespace editor
 
 			void onOK() override
 			{
-				m_event.set_message(control(IDC_EVENT_MESSAGE).text());
+				m_event.set_message(remove_carriage_returns(control(IDC_EVENT_MESSAGE).text()));
 				for (i32 i = 0; i < k_material_count; ++i)
 				{
 					auto const& row = material_rows[i];
-					i32 const amount = number_in(*this, row.amount, 0, get_material_range(t_material(i)).maximum);
+					i32 const amount = std::clamp(get_window_int(control(row.amount)), 0, get_material_range(t_material(i)).maximum);
 
 					m_event.get_materials()[i] = radio(row.give) == 0 ? amount : -amount;
 				}

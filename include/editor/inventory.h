@@ -3,6 +3,7 @@
 #define EDITOR_INVENTORY_H
 
 #include <bitset>
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -15,6 +16,7 @@
 
 class t_edit_adv_object_context;
 class t_edit_script_context_info;
+class t_editor_creature_stack;
 class t_editor_hero;
 class t_editor_ownable_adv_object;
 
@@ -24,10 +26,6 @@ namespace editor
 	t_player_color selected_owner(dialogs::Dialog& dialog);
 	// Puts a panel with its texts in place of a frame, which goes.
 	void place_panel(dialogs::Dialog& owner, i32 frame, dialogs::Dialog& panel);
-	// The number in an edit, brought into the range. One without a number has 0.
-	i32 number_in(dialogs::Dialog const& dialog, i32 edit, i32 minimum, i32 maximum);
-	// Writes the nearest number of the range into the edit if its number lies outside.
-	void limit_number(dialogs::Dialog& dialog, i32 edit, i32 minimum, i32 maximum);
 	bool choose_spell(t_spell& spell, std::bitset<k_spell_count> const& allowed = ~std::bitset<k_spell_count>());
 	bool choose_artifact_priority(t_artifact_set const& available, t_artifact_type& type, t_ai_importance& priority);
 	// An artifact, with the spell of a scroll. nullptr if the player cancelled.
@@ -37,10 +35,13 @@ namespace editor
 	std::unique_ptr<t_editor_artifact> choose_artifacts(i32& amount);
 	bool change_artifacts(std::unique_ptr<t_editor_artifact>& artifact, i32& amount);
 
-	// A new hero for an army. nullptr if the player cancelled. hero_properties.cpp
+	// New stacks for an army: nullptr if the player cancelled. edit_creature_stack.cpp and edit_hero.cpp
+	std::unique_ptr<t_editor_creature_stack> create_creature_stack();
 	std::unique_ptr<t_editor_hero> create_hero(t_edit_script_context_info const& context, std::string const& title = {});
+	// Whether the player changed the stack. edit_hero is in edit_object.h.
+	bool edit_creature_stack(t_editor_creature_stack& stack);
 
-	// A hero's portrait for the control IDC_PORTRAIT, empty for -1.
+	// A hero's portrait in its round frame, for the control IDC_PORTRAIT. Only the frame for -1.
 	dialogs::Image portrait_picture(i32 portrait_id);
 
 	// The radio buttons for the owner of a mine, a dwelling or an outpost.
@@ -73,15 +74,17 @@ namespace editor
 
 		t_backpack(t_artifacts const& artifacts, i32 resource);
 		t_artifacts const& artifacts() const { return m_artifacts; }
+		bool is_modified() const;
 
 	private:
+		t_artifacts m_original;
 		t_artifacts m_artifacts;
 		void onInit() override;
-		bool press_key(dialogs::KeyPress press);
-		void add();
-		void remove_one();
-		void clear_all();
-		void update();
+		void on_new_clicked();
+		void on_remove_clicked();
+		void on_remove_all_clicked();
+		void on_selection_changed();
+		bool on_key(dialogs::KeyPress press);
 	};
 
 	class t_troops : public dialogs::Dialog
@@ -92,22 +95,38 @@ namespace editor
 		         bool only_creatures = false);
 		// None while the panel is disabled. Enabled again, it has the troops from the beginning.
 		t_editor_army_troops troops;
+		// Hears of every change if it is set.
+		std::function<void(t_editor_army_troops const& troops)> on_troops_changed;
+		// From now on these are the troops that the panel has when it is enabled again. A page keeps them when it goes.
+		void keep() { m_original = troops; }
 
 	private:
 		t_editor_army_troops m_original;
 		t_edit_script_context_info const& m_context;
 		bool m_only_creatures;
-		std::string m_new;
-		std::string m_edit;
+		std::string m_new_text; // the two texts of the one button
+		std::string m_edit_text;
+		dialogs::List& m_listbox;
+		dialogs::Button& m_new_edit_button;
+		dialogs::Button& m_remove_button;
+		dialogs::Button& m_remove_all_button;
 		void onInit() override;
+		void split_button_text();
+		void on_double_clicked();
+		void edit_stack();
+		void on_dropped(i32 source, i32 destination);
+		void create_stack();
+		void on_new_creature_stack();
+		void on_new_edit_clicked();
+		void on_new_hero();
+		void on_remove_clicked();
+		void on_remove_all_clicked();
+		void on_selection_changed();
 		void onEnable(bool enabled) override;
-		bool press_key(dialogs::KeyPress press);
-		void move(i32 from, i32 to);
-		void edit();
-		void remove_one();
-		void clear_all();
-		void update();
-		void refresh(i32 selected);
+		bool on_key(dialogs::KeyPress press);
+		void set_selected_stack(std::unique_ptr<t_editor_army_stack> stack);
+		void fill_list();
+		void notify_client();
 	};
 
 	class t_patrol : public dialogs::Dialog

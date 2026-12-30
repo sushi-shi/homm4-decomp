@@ -17,6 +17,19 @@
 
 namespace
 {
+	// The columns of the table of the heroes.
+	enum t_hero_column
+	{
+		k_column_keyword,
+		k_column_name,
+		k_column_sex,
+		k_column_class,
+		k_column_biography,
+		k_column_allowed_by_default,
+		k_column_fighter_model,
+		k_column_archer_model
+	};
+
 	struct t_hero_biography
 	{
 		std::string  keyword;
@@ -75,25 +88,25 @@ namespace
 
 		for (++row; row != table->end(); ++row)
 		{
-			if ((*row)[0].empty())
+			if ((*row)[k_column_keyword].empty())
 				continue;
-			biography.keyword = (*row)[0];
+			biography.keyword = (*row)[k_column_keyword];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
-			biography.name = (*row)[1];
-			biography.is_male = stricmp((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = stricmp((*row)[3].c_str(), "generic") == 0;
-			biography.hero_class = get_hero_class((*row)[3]);
-			biography.text = (*row)[4];
+			biography.name = (*row)[k_column_name];
+			biography.is_male = stricmp((*row)[k_column_sex].c_str(), "male") == 0;
+			biography.is_generic = stricmp((*row)[k_column_class].c_str(), "generic") == 0;
+			biography.hero_class = get_hero_class((*row)[k_column_class]);
+			biography.text = (*row)[k_column_biography];
 
-			std::string allowed = (*row)[5];
+			std::string allowed = (*row)[k_column_allowed_by_default];
 
 			for (i = 0; i < allowed.size() && isspace(allowed[i]); i++)
 				;
 			biography.is_allowed = i < allowed.size();
-			if (row->size() > 7)
+			if (row->size() > k_column_archer_model)
 			{
-				biography.model_name = prefix + (*row)[6];
-				biography.ranged_model_name = prefix + (*row)[7];
+				biography.model_name = prefix + (*row)[k_column_fighter_model];
+				biography.ranged_model_name = prefix + (*row)[k_column_archer_model];
 			}
 			if (biography.portrait_id >= 0)
 			{

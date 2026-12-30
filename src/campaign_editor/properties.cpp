@@ -450,6 +450,7 @@ void editor::edit_map_properties(t_document& document)
 	sheet.addPage(players);
 	sheet.addPage(teams);
 	add_map_choices(pages, map, document.multiple() != nullptr);
+	pages.emplace_back(artifact_priorities(map));
 	for (auto& page : pages)
 		sheet.addPage(*page);
 	if (sheet.run() != IDOK)

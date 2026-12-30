@@ -435,6 +435,23 @@ namespace
 		{ Kind::Combo, IDC_AI_IMPORTANCE, { 15, 15, 135, 60 }, 0, "" },
 	};
 
+	ControlTemplate const map_properties_artifact_ai_importance[] = {
+		{ Kind::Text, IDC_STATIC, { 5, 5, 220, 8 }, kGroupStart, "%label" },
+		{ Kind::List, IDC_AI_IMPORTANCE_LIST, { 10, 15, 220, 150 }, kSorted, "" },
+		{ Kind::PushButton, IDC_ADD_AI_IMPORTANCE, { 15, 170, 50, 15 }, 0, "%add_button" },
+		{ Kind::PushButton, IDC_EDIT_BUTTON, { 95, 170, 50, 15 }, 0, "%edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 175, 170, 50, 15 }, 0, "%remove_button" },
+	};
+
+	ControlTemplate const artifact_ai_importance[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 115, 8 }, kGroupStart, "%artifacts_label" },
+		{ Kind::List, IDC_ARTIFACT_LIST, { 7, 17, 115, 101 }, kSorted, "" },
+		{ Kind::Text, IDC_STATIC, { 10, 125, 125, 10 }, kGroupStart, "%importance_label" },
+		{ Kind::Combo, IDC_AI_IMPORTANCE, { 15, 135, 120, 35 }, 0, "" },
+		{ Kind::PushButton, IDOK, { 129, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 129, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
 	ControlTemplate const campaign_properties_name[] = {
 		{ Kind::Text, IDC_STATIC, { 7, 7, 216, 8 }, kGroupStart, "%name" },
 		{ Kind::Edit, IDC_NAME, { 7, 17, 283, 14 }, 0, "" },
@@ -493,6 +510,8 @@ namespace
 		{ IDD_NEW_MAP, "new_map", 214, 68, 0, "%title", new_map },
 		{ IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS, "carryover_artifacts_page", 239, 197, 0, "%title", map_properties_carryover_artifacts },
 		{ IDD_AI_DATA_PROPERTY_PAGE, "properties_ai_importance", 169, 52, 0, "%title", ai_data_property_page },
+		{ IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE, "map_properties_artifact_ai_importance", 234, 197, 0, "%title", map_properties_artifact_ai_importance },
+		{ IDD_ARTIFACT_AI_IMPORTANCE, "artifact_ai_importance", 186, 157, 0, "%title", artifact_ai_importance },
 		{ IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", 307, 201, 0, "%title", campaign_properties_name },
 		{ IDD_OBSTACLE_TOOL, "obstacle_tool", 100, 71, kInside, "", obstacle_tool },
 	};

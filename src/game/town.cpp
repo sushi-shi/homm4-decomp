@@ -2587,7 +2587,7 @@ bool t_town::preplacement(t_adventure_map& map, int pass)
 {
 	int i;
 
-	if (pass == 0)
+	if (pass == k_first_preplacement_pass)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);

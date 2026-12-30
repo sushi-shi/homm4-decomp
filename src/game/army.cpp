@@ -1248,7 +1248,7 @@ bool t_army::preplacement(t_adventure_map& map, int pass)
 
 	t_player* player = map.get_player(m_initial_color);
 
-	if (m_add_start_creatures && pass == 0)
+	if (m_add_start_creatures && pass == k_first_preplacement_pass)
 	{
 		t_town_type alignment = k_town_none;
 

@@ -2384,13 +2384,13 @@ bool t_hero::has_ability(t_creature_ability ability) const
 VA(0x00730f00, 0x329)
 bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
-	if (m_named_by_map && pass == 0)
+	if (m_named_by_map && pass == k_first_preplacement_pass)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
 		// Evidence: the debug build has an assertion here, with two calls in it. What it asks is
 		// not known.
-		if (pass == 0)
+		if (pass == k_first_preplacement_pass)
 		{
 			t_default_hero hero;
 
@@ -2402,9 +2402,9 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		}
 		return false;
 	}
-	if (pass < 1)
+	if (pass < k_second_preplacement_pass)
 		return true;
-	if (pass == 1)
+	if (pass == k_second_preplacement_pass)
 		derandomize(map, player);
 	return false;
 }

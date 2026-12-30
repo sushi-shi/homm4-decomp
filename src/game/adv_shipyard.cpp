@@ -228,7 +228,7 @@ void t_adv_shipyard::read_postplacement(t_adventure_map& map)
 VA(0x0046a970, 0x28)
 bool t_adv_shipyard::preplacement(t_adventure_map& map, int pass)
 {
-	if (pass == 0)
+	if (pass == k_first_preplacement_pass)
 		map.add_shipyard(*this);
 	return t_owned_scriptable_adv_object::preplacement(map, pass);
 }

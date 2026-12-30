@@ -52,7 +52,7 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 VA(0x007f53a0, 0x2ad)
 bool t_random_town::preplacement(t_adventure_map& map, int pass)
 {
-	if (pass == 0)
+	if (pass == k_first_preplacement_pass)
 	{
 		t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, pass);
 

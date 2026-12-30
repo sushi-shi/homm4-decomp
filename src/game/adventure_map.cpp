@@ -1418,11 +1418,11 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 		for (object = objects.begin(); object != end; ++object)
 		{
-			if (object->object->preplacement(*this, 0))
+			if (object->object->preplacement(*this, k_first_preplacement_pass))
 				waiting.push_back(object->object.get());
 		}
 
-		int pass = 1;
+		int pass = k_second_preplacement_pass;
 
 		while (!waiting.empty())
 		{

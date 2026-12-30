@@ -80,6 +80,7 @@
 #include "standard_fonts.h"
 #include "streambuf_map_point_2d.h"
 #include "streambuf_operators.h"
+#include "terrain_subtype.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
@@ -142,8 +143,14 @@ namespace
 
 DATA_AT(0x009842e0)
 static t_terrain_texture const k_terrain_textures[] = {
-	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
-	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
+	{k_terrain_grass, k_grass_lush, k_grass_dry},
+	{k_terrain_rough, k_rough_rocky, k_rough_rocky},
+	{k_terrain_swamp, k_swamp_shallow, k_swamp_deep},
+	{k_terrain_volcanic, k_volcanic_hot, k_volcanic_hot},
+	{k_terrain_snow, k_snow_plain, k_snow_ice},
+	{k_terrain_sand, k_sand_beach, k_sand_beach},
+	{k_terrain_dirt, k_dirt_plain, k_dirt_mossy},
+	{k_terrain_subterranean, k_subterranean_dirt, k_subterranean_rock}};
 
 unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
 

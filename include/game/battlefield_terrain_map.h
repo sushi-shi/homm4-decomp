@@ -11,6 +11,7 @@
 #include "owned_ptr.h"
 #include "quad.h"
 #include "screen_point.h"
+#include "terrain_subtype.h"
 
 class t_metatile_map;
 
@@ -20,7 +21,7 @@ public:
 	t_battlefield_terrain_tile()
 	{
 		set_terrain(k_terrain_grass);
-		set_terrain_subtype(0);
+		set_terrain_subtype(k_grass_dry);
 	}
 };
 

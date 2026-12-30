@@ -41,6 +41,7 @@
 #include "resource.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
+#include "terrain_subtype.h"
 #include "tile_height.h"
 #include "vector_set.h"
 
@@ -576,7 +577,7 @@ namespace
 	t_player_color                s_player = k_player_gray;
 	int                           s_brush_size;
 	UINT                          s_adv_object_clipboard_format = 0;
-	int                           s_terrain_subtype = 0;
+	int                           s_terrain_subtype = k_grass_dry;
 	t_road_type                   s_road_type = k_road_none;
 	t_rock_terrain_type           s_rock_terrain_type = k_rock_none;
 	t_obstacle_paint_brush const* s_obstacle_brush = NULL;

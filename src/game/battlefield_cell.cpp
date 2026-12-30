@@ -7,12 +7,13 @@
 #include "combat_creature.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
+#include "terrain_subtype.h"
 
 #include <assert.h>
 
 VA(0x00583880, 0x85)
 t_battlefield_cell::t_battlefield_cell()
-	: m_terrain_type(k_terrain_grass), m_terrain_subtype(0)
+	: m_terrain_type(k_terrain_grass), m_terrain_subtype(k_grass_dry)
 {
 	m_has_brush = false;
 	m_is_quicksand = false;

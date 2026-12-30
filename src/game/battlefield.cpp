@@ -111,6 +111,7 @@
 #include "streambuf_operators.h"
 #include "teleport_ability.h"
 #include "terrain.h"
+#include "terrain_subtype.h"
 #include "text_window.h"
 #include "threat_footprint.h"
 #include "timed_window.h"
@@ -720,7 +721,7 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 		{
 			if (!battlefield.is_valid(point))
 				continue;
-			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, 0);
+			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, k_grass_dry);
 		}
 	}
 }
@@ -828,13 +829,13 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 					cell->set_obstacle_allowed(false);
 					break;
 				case k_preset_cell_open:
-					cell->set_terrain_type(k_terrain_grass, 0);
+					cell->set_terrain_type(k_terrain_grass, k_grass_dry);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(!on_bridge);
 					break;
 				case k_preset_cell_no_obstacle:
-					cell->set_terrain_type(k_terrain_grass, 0);
+					cell->set_terrain_type(k_terrain_grass, k_grass_dry);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(false);

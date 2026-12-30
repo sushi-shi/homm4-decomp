@@ -658,6 +658,10 @@ static t_external_string const k_army_size_names[][k_article_type_count] = {
 	{ t_external_string("thousands.creatures"), t_external_string("thousands.a.creatures"), t_external_string("thousands.the.creatures") },
 };
 
+//     1     5         10     20       50       100      250        500    1000     2500
+//     | few | several | band | dozens | scores | company | hundreds | host | legion | thousands
+//
+// The number under which each name begins; the last one has no end.
 VA(0x00657d00, 0x1a9)
 std::string get_army_size_name(int count, t_article_type article)
 {

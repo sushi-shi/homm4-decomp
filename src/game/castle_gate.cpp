@@ -130,6 +130,12 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		return;
 
 	std::string text = format_string("-%i", m_new_damage);
+	// The state by the part of the hit points that is left. An edge belongs to the state on its
+	// left, so the gate is destroyed only at 0:
+	//
+	//     0          1/3         2/3          1
+	//     +-----------+-----------+-----------+
+	//     0     1           2           3           k_damage_keyword
 	int         old_state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
 	int         state;
 

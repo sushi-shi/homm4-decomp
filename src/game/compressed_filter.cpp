@@ -310,6 +310,16 @@ void t_inflate_filter::put_back_char(char c)
 }
 
 // A stream without the two bytes of a .gz file is read as it is.
+//
+//     0       2         3       4              10
+//     +-------+---------+-------+--------------+-------------+------+----------+--------+
+//     | 1f 8b | deflate | flags | time, system | extra parts | data | checksum | length |
+//     +-------+---------+-------+--------------+-------------+------+----------+--------+
+//                                                                     4          4
+//
+// The extra parts come in this order, each only with its flag, and are passed over: two bytes and
+// as many as they say (k_extra_field), a name and a comment, each up to a 0, and a checksum of two
+// bytes. The files that the game writes have none of them.
 VA(0x0063a970, 0x622)
 t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_compression(compression),

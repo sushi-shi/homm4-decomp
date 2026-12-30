@@ -14,9 +14,10 @@ set(standard
   # C
   assert.h ctype.h errno.h float.h limits.h math.h memory.h stdarg.h stddef.h stdint.h stdio.h stdlib.h string.h time.h
   # C++
-  algorithm array bitset cassert cctype cerrno cfloat charconv chrono cmath cstdarg cstddef cstdint cstdio cstdlib cstring ctime deque
+  algorithm array bitset cassert cctype cerrno cfloat charconv chrono climits cmath cstdarg cstddef cstdint cstdio cstdlib cstring ctime deque
   exception filesystem fstream functional ios iosfwd iostream iterator limits list map memory mutex new numeric optional
-  ostream queue set sstream stdexcept streambuf string string_view strstream system_error typeinfo utility variant vector)
+  ostream queue set span sstream stdexcept streambuf string string_view strstream system_error tuple type_traits typeinfo utility
+  variant vector)
 set(hosted_too imgui_internal.h imgui_impl_sdl3.h imgui_impl_sdlrenderer3.h imgui.h dirent.h fcntl.h strings.h sys/stat.h unistd.h zlib.h)
 set(hosted_folders SDL3 libavcodec libavformat libavutil)
 set(system_names "_WIN32|WIN32|_MSC_VER|__linux__|__unix__|__APPLE__|__ANDROID__|__EMSCRIPTEN__|__GNUC__|__clang__")

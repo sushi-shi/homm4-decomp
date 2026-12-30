@@ -1976,7 +1976,7 @@ void t_main_menu::net_choose_password(t_network_message* message)
 
 	m_password_dialog = new t_dialog_password(true, color, NULL);
 
-	bool                             has_password = m_password_dialog->run_modal() != 0;
+	bool                             has_password = m_password_dialog->run_modal() != t_dialog_password::k_result_cancel;
 	t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_chosen);
 
 	put(*answer, static_cast<unsigned char>(color));
@@ -1995,7 +1995,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	int result = m_password_dialog->run_modal();
 
-	if (result == 0)
+	if (result == t_dialog_password::k_result_cancel)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
@@ -2004,7 +2004,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 		if (m_message_dialog)
 			m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	}
-	else if (result != -1)
+	else if (result != t_dialog_password::k_result_given_up)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_entered);
 
@@ -2023,7 +2023,7 @@ void t_main_menu::net_password_cancelled(t_network_message* message)
 	if (m_message_dialog)
 		m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	if (m_password_dialog != NULL)
-		m_password_dialog->close_with_result(-1);
+		m_password_dialog->close_with_result(t_dialog_password::k_result_given_up);
 
 	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
 

@@ -79,7 +79,7 @@ VA(0x006ee140, 0x175)
 void t_dialog_password::ok_clicked()
 {
 	m_password = m_password_edit->get_text();
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
@@ -87,7 +87,7 @@ void t_dialog_password::ok_clicked()
 // inline function. The Mac version has it at this place (0x62f580).
 void t_dialog_password::cancel_clicked()
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

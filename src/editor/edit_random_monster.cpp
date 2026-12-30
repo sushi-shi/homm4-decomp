@@ -346,7 +346,7 @@ namespace
 
 		bool is_modified() const
 		{
-			return m_general_page.changed() || m_strength_page->changed() || (m_events_page && m_events_page->changed());
+			return m_general_page.changed() || m_strength_page->changed() || m_events_page->changed();
 		}
 
 	private:
@@ -363,8 +363,7 @@ namespace
 	{
 		addPage(m_general_page);
 		addPage(*m_strength_page);
-		if (m_events_page)
-			addPage(*m_events_page);
+		addPage(*m_events_page);
 	}
 
 	template <class t_object, class t_strength_page>

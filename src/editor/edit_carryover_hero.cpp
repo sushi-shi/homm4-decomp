@@ -185,7 +185,7 @@ namespace
 	public:
 		t_properties_sheet(t_editor_carryover_hero& object, t_edit_adv_object_context const& context);
 
-		bool is_modified() const { return m_general_page.changed() || (m_events_page && m_events_page->changed()); }
+		bool is_modified() const { return m_general_page.changed() || m_events_page->changed(); }
 
 		void disable_ok_button() override;
 		void enable_ok_button() override;
@@ -202,8 +202,7 @@ namespace
 		  m_events_page(editor::events_page(object, context)), m_ok_button(get<Button>(IDOK))
 	{
 		addPage(m_general_page);
-		if (m_events_page)
-			addPage(*m_events_page);
+		addPage(*m_events_page);
 	}
 
 	void t_properties_sheet::disable_ok_button()

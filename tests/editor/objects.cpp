@@ -5,7 +5,6 @@
 #include "editor_test.h"
 
 #include <algorithm>
-#include <iostream>
 #include <sstream>
 
 #include "adv_object_model.h"
@@ -14,6 +13,7 @@
 #include "adv_object_palette_group.h"
 #include "adv_object_palette_metagroup.h"
 #include "campaign_editor_strings.h"
+#include "complex_scriptable_event_category.h"
 #include "creature_traits.h"
 #include "editor_adv_object_io.h"
 #include "editor_adv_object_type_factory.h"
@@ -105,14 +105,6 @@ namespace
 		return std::unique_ptr<t_object>(dynamic_cast<t_object*>(copy.release()));
 	}
 
-	i32 row_of(ItemControl const& list, std::string const& text)
-	{
-		for (i32 row = 0; row < list.count(); ++row)
-			if (list.itemText(row) == text)
-				return row;
-		throw std::runtime_error("The list has no " + text + ".");
-	}
-
 	i32 count_names(t_editor_name_set const& names)
 	{
 		i32 count = 0;
@@ -155,6 +147,41 @@ namespace
 		throw std::runtime_error("No palette has such an object.");
 	}
 
+	// Adds an event on the Events page, which has tests of its own, through the command, the file and Undo.
+	template <class t_object>
+	void add_event(t_session& session, i32 id, i32 page_id)
+	{
+		auto& window = session.window;
+		auto const count = [id](editor::t_document const& document) {
+			auto const& events = object_of<t_object>(document, id).get_triggerable_events();
+
+			return std::count_if(events.begin(), events.end(), [](auto const& event) { return event.get_name() == "Winter"; });
+		};
+
+		window.view().select(id);
+		session.player.then([page_id](Dialog& sheet) {
+			auto& page = editor_test::tab(sheet, page_id);
+
+			check_words(page);
+			if (page.find(IDC_EVENT_CATEGORY))
+				choose(page, IDC_EVENT_CATEGORY, k_event_category_triggerable);
+			for (auto* control : page.children())
+				if (control->kind() == Kind::Panel && control->isVisible())
+				{
+					press(static_cast<Dialog&>(*control), IDC_NEW_BUTTON);
+					break;
+				}
+			press(sheet, IDOK);
+		});
+		session.player.then([](Dialog& sheet) {
+			type(editor_test::tab(sheet, IDD_OWNABLE_TRIGGERABLE_EVENT), IDC_NAME, "Winter");
+			press(sheet, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && session.player.isDone(), "The dialog did not open for an event.");
+		check(count(*window.current()) == 1 && count(*editor_test::reread(*window.current())) == 1, "The object has no new event.");
+		check(window.command(ID_EDIT_UNDO) && count(*window.current()) == 0, "Undo left the event.");
+	}
+
 	Dialog& link_pane(Dialog& dialog)
 	{
 		return dialog.get<Dialog>(IDD_LINKED_OBJECT_LINK);
@@ -174,14 +201,14 @@ namespace
 		choose(pane, IDC_LINK_PLAYER_COLOR, pane.get<Combo>(IDC_LINK_PLAYER_COLOR).itemWith(player));
 	}
 
-	// To the last of the map's towns, whose name comes back.
+	// To another of the map's towns, whose name comes back.
 	std::string link_to_town(Dialog& pane)
 	{
 		auto& towns = pane.get<Combo>(IDC_LINK_TOWN_NAME);
 
 		press(pane, IDC_LINK_TOWN);
 		check_link(pane, true, false);
-		choose(pane, IDC_LINK_TOWN_NAME, towns.count() - 1);
+		choose(pane, IDC_LINK_TOWN_NAME, towns.selected() == 0 ? towns.count() - 1 : 0);
 		return towns.text();
 	}
 
@@ -434,31 +461,34 @@ namespace
 
 		check_linked(*temple, k_player_purple);
 
-		// The list of the towns, on the first map that has one with a name.
+		// To another town, on the first map that has a shrine tied to one.
 		id = editor_test::open_with(session.window, [](t_editor_adv_object const& object) {
-			auto const* linked = dynamic_cast<t_editor_linked_object const*>(&object);
+			auto const* shrine = dynamic_cast<t_editor_random_shrine const*>(&object);
 
-			return linked && linked->get_link_type() == k_link_town;
+			return shrine && shrine->get_link_type() == k_link_town;
 		});
-		auto const& map = std::as_const(session.window.current()->map());
-		auto const before = written(map.get_editor_object(id));
+		auto& map = session.window.current()->map();
+		auto const& names = std::as_const(map).get_town_names();
+		auto const old = object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name();
+		auto shrine = change<t_editor_random_shrine>(session, id, [&](Dialog& dialog) {
+			auto& towns = link_pane(dialog).get<Combo>(IDC_LINK_TOWN_NAME);
 
-		i32 towns = 0;
-
-		session.player.then([&](Dialog& dialog) {
-			Dialog* pane = nullptr;
-
-			for (auto* page : dynamic_cast<Sheet*>(&dialog) ? dynamic_cast<Sheet&>(dialog).pages() : std::vector<Page*>())
-				if (page->id() == IDD_RANDOM_DWELLING_LINKAGE || page->id() == IDD_RANDOM_MONSTER_PROPERTIES)
-					pane = &link_pane(editor_test::tab(dialog, page->id()));
-			if (!pane)
-				pane = &link_pane(dialog);
-			towns = pane->get<Combo>(IDC_LINK_TOWN_NAME).count();
-			town = link_to_town(*pane);
-			press(dialog, IDCANCEL);
+			check(towns.count() == count_names(names) && towns.text() == old, "The dialog does not show the town.");
+			town = link_to_town(link_pane(dialog));
 		});
-		check(session.window.command(ID_EDIT_PROPERTIES) && !town.empty() && count_names(map.get_town_names()) == towns
-		      && written(map.get_editor_object(id)) == before, "The towns of the map are not offered.");
+
+		check(shrine->get_link_type() == k_link_town && shrine->get_linked_town_name() == town && town != old,
+		      "The shrine is not tied to the other town.");
+
+		// Retail bug: the first letters of a town's name are enough for the list.
+		dynamic_cast<t_editor_random_shrine&>(map.get_editor_object(id)).set_linked_town_name(old.substr(0, old.size() - 1));
+		session.window.view().select(id);
+		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
+		check(session.window.command(ID_EDIT_PROPERTIES)
+		      && object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name().starts_with(old.substr(0, old.size() - 1)),
+		      "The shrine lost its town.");
+		check(object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name() != old.substr(0, old.size() - 1),
+		      "The shrine is still tied to a town that the map does not have.");
 	}
 
 	void edit_names()
@@ -540,6 +570,7 @@ namespace
 
 		check(dwelling->get_owner() == k_player_purple, "The dwelling has another owner.");
 		check_linked(*dwelling, k_player_teal);
+		add_event<t_editor_random_creature_dwelling>(session, id, IDD_OWNABLE_SCRIPTABLE_EVENTS);
 	}
 
 	i32 count_lines(std::string const& text)
@@ -615,11 +646,14 @@ namespace
 		check(monster->get_patrol_info() && monster->get_patrol_info()->get_type() == t_editor_patrol_info::k_type_wander
 		      && monster->get_patrol_info()->get_radius() == 4, "The monster wanders otherwise.");
 		check_linked(*monster, k_player_blue);
+		add_event<t_editor_random_monster>(session, id, IDD_ARMY_EVENTS);
 
 		id = editor_test::open_with<t_editor_random_random_monster>(session.window);
 		auto random = change<t_editor_random_random_monster>(session, id, [](Dialog& dialog) { set_strength(dialog); });
 
 		check(random->get_minimum_strength() == 100 && random->get_maximum_strength() == 250, "The random monster has another strength.");
+
+		add_event<t_editor_random_random_monster>(session, id, IDD_ARMY_EVENTS);
 
 		// The usual strength is that of the third level.
 		session.window.view().select(id);
@@ -640,7 +674,12 @@ namespace
 			press(page, IDC_CUSTOM_STRENGTH);
 			type(page, IDC_MAXIMUM_STRENGTH, "999999999");
 			page.control(IDC_MINIMUM_STRENGTH).focus();
-			std::cout << "999999999 PEONs: " << page.control(IDC_STRENGTH_CONFIGURATIONS).text().substr(0, 60) << '\n';
+			i32 const worth = i32(999999999u * u32(each));
+			auto const peasants = std::max(1, worth / each);
+
+			check(peasants < 999999999 && page.control(IDC_STRENGTH_CONFIGURATIONS).text().find((peasants > 1 ? "1-" : "")
+			      + std::to_string(peasants) + " " + get_creature_name(k_creature_peasant, peasants, false, false)) != std::string::npos,
+			      "The page lists other peasants.");
 			press(dialog, IDCANCEL);
 		});
 		check(session.window.command(ID_EDIT_PROPERTIES), "The random monster's dialog did not open.");
@@ -693,20 +732,23 @@ namespace
 		check(hero->get_hero_name() == "Tawni" && hero->get_player_color() == k_player_red, "Another hero comes over.");
 		check(hero->get_patrol_info() && hero->get_patrol_info()->get_type() == t_editor_patrol_info::k_type_guard,
 		      "The hero does not keep guard.");
+		add_event<t_editor_carryover_hero>(session, id, IDD_HERO_EVENTS);
 	}
 
-	// The pages for the texts and the scripts are told apart by their titles.
+	// Turns to a page as the player does, so that the page before takes its fields. The pages for the texts and the scripts are
+	// told apart by their titles.
 	Dialog& page_of(Dialog& dialog, std::string const& title)
 	{
 		auto& sheet = dynamic_cast<Sheet&>(dialog);
+		auto const& pages = sheet.pages();
+		auto page = std::find_if(pages.begin(), pages.end(), [&title](Page* other) { return other->text() == title; });
 
-		for (auto* page : sheet.pages())
-			if (page->text() == title)
-			{
-				sheet.setActivePage(*page);
-				return *page;
-			}
-		throw std::runtime_error("The quest has no page " + title);
+		check(page != pages.end(), "The quest has no page " + title);
+		for (auto* control : sheet.children())
+			if (auto* tabs = dynamic_cast<TabStrip*>(control))
+				tabs->choose(i32(page - pages.begin()));
+		check(sheet.activePage() == *page, "The sheet stays on another page than " + title);
+		return **page;
 	}
 
 	void write_message(Dialog& dialog, std::string const& title, std::string const& message)
@@ -716,7 +758,10 @@ namespace
 
 	void choose_kind(Dialog& pane, i32 id, i32 kind)
 	{
-		choose(pane, id, pane.get<Combo>(id).itemWith(kind));
+		i32 index = pane.get<Combo>(id).itemWith(kind);
+
+		check(index != -1, "The kind " + std::to_string(kind) + " is not offered.");
+		choose(pane, id, index);
 	}
 
 	// A script that takes nothing but its kind.
@@ -749,8 +794,8 @@ namespace
 		type(general, IDC_QUEST_LOG_ENTRY, "Bring water.\r\nTwice.");
 		write_message(dialog, k_quest_proposal_message_str, "Water, please.");
 		write_message(dialog, k_quest_progress_message_str, "Still thirsty.");
-		write_script(dialog, k_triggered_script_str, k_script_remove_this_adv_object);
-		type(ask_for_variable(editor_test::tab(dialog, IDD_QUEST_SITE_CONDITION)), IDC_VARIABLE_NAME, "has_water");
+		write_script(dialog, k_triggered_script_str, k_script_disable_std_victory_condition);
+		type(ask_for_variable(turnToPage(dialog, IDD_QUEST_SITE_CONDITION)), IDC_VARIABLE_NAME, "has_water");
 	}
 
 	void check_quest(t_editor_quest_origin_site const& after)
@@ -758,7 +803,7 @@ namespace
 		check(after.get_custom_name() == "The Old Well" && after.get_quest_log_entry() == "Bring water.\nTwice."
 		      && after.get_proposal_message() == "Water, please." && after.get_progress_message() == "Still thirsty.",
 		      "The quest has other texts.");
-		check(after.get_triggered_script().get_type() == k_script_remove_this_adv_object, "Every visit does something else.");
+		check(after.get_triggered_script().get_type() == k_script_disable_std_victory_condition, "Every visit does something else.");
 		check(after.get_completion_condition() == t_editor_script_boolean_variable("has_water"), "The quest has another condition.");
 	}
 
@@ -814,7 +859,10 @@ namespace
 		});
 		for (i32 i = 0; i < 2; ++i)
 			session.player.then([](Dialog& message) {
-				check(message.text() == k_invalid_script_variable_name_str.get(), "Another message: " + message.text());
+				auto const& parts = message.children();
+
+				check(std::any_of(parts.begin(), parts.end(), [](Control const* part) { return part->text() == k_invalid_script_variable_name_str.get(); }),
+				      "The message is another one.");
 				press(message, IDOK);
 			});
 		check(session.window.command(ID_EDIT_PROPERTIES) && session.player.isDone() && !session.window.hasChanges(),
@@ -827,8 +875,7 @@ namespace
 		t_session session;
 		auto model = get_adv_object_model_cache("castle.Outpost");
 
-		check(model.get().get() != nullptr, "The game has no outpost.");
-		std::cout << "The outpost's picture is of type " << model.get()->get_qualified_type().get() << '\n';
+		check(model.get().get() && model.get()->get_qualified_type().get() == k_adv_object_outpost, "The game has no outpost.");
 		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
 		check(session.window.command(ID_FILE_NEW), "There is no new map.");
 		i32 id = place(session, std::make_unique<t_editor_outpost>(model));

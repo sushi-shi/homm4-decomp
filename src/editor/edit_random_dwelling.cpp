@@ -50,7 +50,7 @@ namespace
 
 		bool is_modified() const
 		{
-			return m_owner_page.changed() || m_linkage_page.changed() || (m_events_page && m_events_page->changed());
+			return m_owner_page.changed() || m_linkage_page.changed() || m_events_page->changed();
 		}
 
 	private:
@@ -105,8 +105,7 @@ t_properties_sheet::t_properties_sheet(t_editor_random_creature_dwelling& object
 {
 	addPage(m_owner_page);
 	addPage(m_linkage_page);
-	if (m_events_page)
-		addPage(*m_events_page);
+	addPage(*m_events_page);
 }
 
 bool editor::edit(t_editor_random_creature_dwelling& object, t_edit_adv_object_context const& context)

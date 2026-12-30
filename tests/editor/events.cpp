@@ -141,14 +141,6 @@ namespace
 		      && event.get_materials()[k_ore] == 5 && event.get_materials()[k_gems] == 0, "Wrong materials.");
 	}
 
-	// The panel for the action may still be the one that only shows the script.
-	void visit_script(Dialog& sheet)
-	{
-		auto& page = tab(sheet, IDD_EVENT_SCRIPT);
-
-		check(!page.find(IDC_PANE), "The panel of the script is not in its place.");
-	}
-
 	// What the player does in the dialog of one event.
 	using t_fill = std::function<void(Dialog& sheet)>;
 
@@ -310,7 +302,7 @@ namespace
 				press(general, IDC_RUN_ONLY_DURING_OWNERS_TURN);
 			if (has_effects)
 				fill_effects(sheet);
-			visit_script(sheet);
+			check(!tab(sheet, IDD_EVENT_SCRIPT).find(IDC_PANE), "The panel of the script is not in its place.");
 			press(sheet, IDOK);
 		});
 	}
@@ -541,6 +533,53 @@ namespace
 		      "Undo left the map's events.");
 	}
 
+	// The script of an event. A script that lacks something keeps the player on its page.
+	void edit_script()
+	{
+		editor_test::t_session session;
+		auto& player = session.player;
+		editor::t_document document(std::make_unique<t_editor_single_scenario_campaign>(k_small_map_size, 1));
+		editor::t_edit_context const context(document);
+		t_editor_global_triggerable_event event;
+
+		event.set_message("The first line.\nThe second line.");
+		player.then([](Dialog& dialog) {
+			auto& sheet = dynamic_cast<Sheet&>(dialog);
+			auto& script = turnToPage(sheet, IDD_EVENT_SCRIPT);
+			auto& pane = script.get<Dialog>(IDD_SCRIPT_ACTION_PANE);
+			auto& kinds = pane.get<Combo>(IDC_ACTION_TYPE);
+
+			choose(pane, IDC_ACTION_TYPE, kinds.itemWith(k_script_give_materials));
+			turnToPage(sheet, IDD_EVENT_EFFECTS);
+			check(sheet.activePage() == &script, "The player left a script that is not complete.");
+			press(sheet, IDOK);
+			check(sheet.activePage() == &script, "OK took a script that is not complete.");
+			choose(pane, IDC_ACTION_TYPE, kinds.itemWith(k_script_lose));
+			auto& effects = turnToPage(sheet, IDD_EVENT_EFFECTS);
+
+			check(sheet.activePage() == &effects, "A complete script keeps the player.");
+			check(effects.control(IDC_EVENT_MESSAGE).text() == "The first line.\r\nThe second line.", "Wrong ends of the lines.");
+			// This is how the window gives the text back.
+			type(effects, IDC_EVENT_MESSAGE, "The first line.\r\n\r\nThe last line.");
+			press(sheet, IDOK);
+		});
+		for (i32 i = 0; i < 2; ++i)
+			player.then([](Dialog& message) {
+				check(message.text() != title(k_triggerable_event_type_name_str), "The incomplete script was not refused.");
+				press(message, IDOK);
+			});
+		check(editor::edit_event(event, k_script_context_global, context) && player.isDone(), "The event did not change.");
+		check(event.get_script().get_type() == k_script_lose && event.get_message() == "The first line.\n\nThe last line.",
+		      "The event has another script or message.");
+		player.then([](Dialog& sheet) {
+			auto& kinds = turnToPage(sheet, IDD_EVENT_SCRIPT).get<Dialog>(IDD_SCRIPT_ACTION_PANE).get<Combo>(IDC_ACTION_TYPE);
+
+			check(kinds.selectedData(-1) == k_script_lose, "The dialog shows another script.");
+			press(sheet, IDOK);
+		});
+		check(!editor::edit_event(event, k_script_context_global, context), "OK changed the event.");
+	}
+
 	// Every event of the installed maps shows in its dialog, and OK on all pages leaves it as it is.
 	class t_opener
 	{
@@ -636,5 +675,6 @@ static editor_test::t_test const test("events", [] {
 	edit_object_events();
 	edit_building_events();
 	edit_map_events();
+	edit_script();
 	open_installed_events();
 });

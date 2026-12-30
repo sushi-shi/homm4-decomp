@@ -2120,7 +2120,7 @@ local t_dialog_coliseum::t_dialog_coliseum::i	-1	-	2	index	-1: none found yet
 local t_dialog_combat_creature::create_stats_text::bonus	0	-	4	amount	bonus to a statistic, luck or morale
 local t_dialog_combat_creature::create_stats_text::percentage	0	-	1	amount	
 local t_dialog_file::file_scroll::i	0	-	1	index	
-local t_dialog_file::read_directory::handle	-1	-	1	no name	-1: _findfirst found nothing
+local t_dialog_file::read_directory::handle	-1	-	1	library	-1: _findfirst found nothing; io.h has no name for it
 local t_dialog_kingdom_trade::init_dialog::allied_count	0	-	1	number	
 local t_dialog_mana_vortex::hero_selection_change::gain	0	-	1	amount	spell points to gain
 local t_dialog_marketplace::show_exchange_rates::player_rate	1	-	1	number	
@@ -2222,7 +2222,7 @@ local t_memory_buffer::flush_buffer::length	0	-	1	amount
 local t_memory_buffer::size::result	0	-	1	number	
 local t_move_missile::on_idle::frame	0	-	1	number	
 local t_move_missile::on_idle::steps	1	-	1	number	
-local t_mp3_stream::get_mp3_stream::asi_stream	0	-	1	no name	0: no stream of Miles
+local t_mp3_stream::get_mp3_stream::asi_stream	0	-	1	library	0: no stream of the decoder; Mss.h makes HASISTREAM a number and has no name for none
 local t_mp3_stream::get_mp3_stream::layer	3	-	1	number	layer 3 of MPEG
 local t_multi_scenario_campaign_file_header::read::i	0	-	1	index	
 local t_multi_scenario_campaign_file_header::read::version	3	k_campaign_version_with_position_choice k_version	0	named	no bare number
@@ -2241,7 +2241,7 @@ local t_network_setup::set_saved_game_header::i	6	k_last_panel k_max_players	0	n
 local t_network_setup::update_player_list::i	0	-	1	index	
 local t_new_map_dialog::create_controls::column	7	-	1	geometry	
 local t_new_map_dialog::create_controls::i	0	-	1	index	
-local t_new_map_dialog::read_directory::handle	-1	-	1	no name	-1: _findfirst found nothing
+local t_new_map_dialog::read_directory::handle	-1	-	1	library	-1: _findfirst found nothing; io.h has no name for it
 local t_new_map_dialog::set_columns::allies_x	-100	-	1	geometry	x of a column that is off
 local t_new_map_dialog::set_columns::difficulty_x	-100	-	1	geometry	x of a column that is off
 local t_new_map_dialog::set_columns::humans_x	-100	-	1	geometry	x of a column that is off
@@ -2255,7 +2255,7 @@ local t_new_map_options_dialog::set_human::count	0	-	1	number
 local t_obelisk_data::read::count	0	-	1	number	
 local t_obelisk_data::read_from_map::count	0	-	1	number	
 local t_os_file::read::bytes_read	0	-	1	amount	bytes
-local t_os_file::seek::result	4294967295	-	1	no name	what SetFilePointer gives after an error; the headers of VC6 have no name for it
+local t_os_file::seek::result	4294967295	-	1	library	what SetFilePointer gives after an error; winbase.h of VC6 has no INVALID_SET_FILE_POINTER yet
 local t_os_file::write::bytes_written	0	-	1	amount	bytes
 local t_outpost::read_from_map::version	1	k_outpost_map_version	1	version	with the owner; k_outpost_map_version is only the newest
 local t_override_input::t_override_input::size	1	-	1	amount	
@@ -2607,9 +2607,9 @@ member ::_DDSURFACEDESC2::dwHeight	1024	-	1	geometry	resolution
 member ::_DDSURFACEDESC2::dwWidth	800	-	1	geometry	resolution
 member ::_DDSURFACEDESC2::dwWidth	1024	-	1	geometry	resolution
 member ::_DDSURFACEDESC2::dwWidth	1280	-	1	geometry	resolution
-member ::_DPN_APPLICATION_DESC::dwFlags	0	-	1	no name	no flags
+member ::_DPN_APPLICATION_DESC::dwFlags	0	-	1	library	no flags; dplay8.h has names for the bits only
 member ::_DPN_PLAYER_INFO::dwPlayerFlags	0	-	2	arithmetic	mask
-member ::in_addr::S_addr	0	-	2	no name	no address found yet; INADDR_ANY means another thing
+member ::in_addr::S_addr	0	-	2	library	0.0.0.0: no address found yet; winsock.h has INADDR_ANY for this value, which is any address in bind()
 member ::tWAVEFORMATEX::nChannels	2	-	1	original	tried: the names in sound.cpp are variables, the constructor falls to 85
 member ::tWAVEFORMATEX::nSamplesPerSec	44100	-	1	original	tried: the names in sound.cpp are variables, the constructor falls to 85
 member ::tWAVEFORMATEX::wBitsPerSample	16	-	1	original	tried: the names in sound.cpp are variables, the constructor falls to 85
@@ -3619,7 +3619,7 @@ member t_metatile_map::t_tile_info::m_metatile_point_count	0	-	1	number
 member t_metatile_map::t_tile_info::m_metatile_point_count	1	-	2	number	
 member t_mini_map_renderer::t_impl::m_view_level	0	-	1	no name	0: the surface; levels of a map have no names
 member t_move_missile::m_rise	0	-	1	number	
-member t_mp3_stream::m_stream	0	-	3	no name	0: no stream of Miles
+member t_mp3_stream::m_stream	0	-	3	library	0: no stream of the decoder; Mss.h makes HASISTREAM a number and has no name for none
 member t_network_application_description::m_password	0	-	1	number	end of a text
 member t_network_application_description::m_session_name	0	-	1	number	end of a text
 member t_network_game_info::m_password	0	-	1	number	end of a text
@@ -4121,61 +4121,61 @@ parameter -::wrap_draw_top_left_helper(shift)	0	-	1	arithmetic	shift, start of a
 parameter -::wrap_draw_top_right_helper(shift)	0	-	1	arithmetic	shift, start of a recursion
 parameter ::::BinkCopyToBuffer(destx)	0	-	1	geometry	
 parameter ::::BinkCopyToBuffer(desty)	0	-	1	geometry	
-parameter ::::BinkGetRects(flags)	0	-	1	no name	no flags of Bink
-parameter ::::BinkPause(pause)	0	-	1	no name	Bink: 1 stops, 0 goes on
-parameter ::::BinkPause(pause)	1	-	1	no name	Bink: 1 stops, 0 goes on
-parameter ::AdjustWindowRectEx(dwExStyle)	0	-	2	no name	no flags
+parameter ::::BinkGetRects(flags)	0	-	1	named	BINKSURFACEFAST: the function asks for the bits of the other two kinds of a surface
+parameter ::::BinkPause(pause)	0	-	1	library	1 stops and 0 goes on; bink.h has no names, and the parameter is a number
+parameter ::::BinkPause(pause)	1	-	1	library	1 stops and 0 goes on; bink.h has no names, and the parameter is a number
+parameter ::AdjustWindowRectEx(dwExStyle)	0	-	2	library	no extended style; winuser.h has three names for a 0 (WS_EX_LEFT and two more), each of one bit that is not set
 parameter ::BitBlt(#6)	0	-	1	geometry	
 parameter ::BitBlt(#7)	0	-	1	geometry	
-parameter ::CreateDIBSection(#5)	0	-	2	no name	no flags
-parameter ::CreateProcessA(dwCreationFlags)	0	-	1	no name	no flags
-parameter ::CreateThread(dwCreationFlags)	0	-	1	no name	no flags
+parameter ::CreateDIBSection(#5)	0	-	2	library	the place in a mapped file, of which there is none
+parameter ::CreateProcessA(dwCreationFlags)	0	-	1	library	no flags; winbase.h has names for the bits only
+parameter ::CreateThread(dwCreationFlags)	0	-	1	library	no flags; winbase.h has names for the bits only
 parameter ::CreateThread(dwStackSize)	0	-	1	length	default size of the stack
 parameter ::CreateWindowExA(nHeight)	600	-	1	geometry	
 parameter ::CreateWindowExA(nWidth)	800	-	1	geometry	
-parameter ::GetFileVersionInfoA(dwHandle)	0	-	1	no name	no flags
-parameter ::IDirectDraw7::CreateClipper(#0)	0	-	1	no name	no flags
-parameter ::IDirectDraw7::EnumDisplayModes(#0)	0	-	1	no name	no flags
+parameter ::GetFileVersionInfoA(dwHandle)	0	-	1	library	Windows ignores it
+parameter ::IDirectDraw7::CreateClipper(#0)	0	-	1	library	no flags; ddraw.h has none for this function
+parameter ::IDirectDraw7::EnumDisplayModes(#0)	0	-	1	library	no flags; ddraw.h has names for the bits only
 parameter ::IDirectDraw7::SetDisplayMode(#2)	15	-	1	amount	bits of a pixel
 parameter ::IDirectDraw7::SetDisplayMode(#2)	16	-	1	amount	bits of a pixel
 parameter ::IDirectDraw7::SetDisplayMode(#3)	0	-	2	number	refresh rate and flags, 0 for the default
-parameter ::IDirectDraw7::SetDisplayMode(#4)	0	-	2	no name	no flags
-parameter ::IDirectDrawClipper::SetHWnd(#0)	0	-	1	no name	no flags
-parameter ::IDirectPlay8Peer::Close(dwFlags)	0	-	1	no name	no flags
+parameter ::IDirectDraw7::SetDisplayMode(#4)	0	-	2	library	no flags; ddraw.h has names for the bits only
+parameter ::IDirectDrawClipper::SetHWnd(#0)	0	-	1	library	no flags; ddraw.h has none for this function
+parameter ::IDirectPlay8Peer::Close(dwFlags)	0	-	1	library	no flags; dplay8.h has none for this function
 parameter ::IDirectPlay8Peer::Connect(dwUserConnectDataSize)	0	-	1	length	nothing there
 parameter ::IDirectPlay8Peer::DestroyPeer(dwDestroyDataSize)	0	-	1	length	nothing there
-parameter ::IDirectPlay8Peer::DestroyPeer(dwFlags)	0	-	1	no name	no flags
+parameter ::IDirectPlay8Peer::DestroyPeer(dwFlags)	0	-	1	library	no flags; dplay8.h has none for this function
 parameter ::IDirectPlay8Peer::EnumHosts(dwEnumCount)	0	-	1	amount	time or tries
 parameter ::IDirectPlay8Peer::EnumHosts(dwRetryInterval)	0	-	1	amount	time or tries
 parameter ::IDirectPlay8Peer::EnumHosts(dwTimeOut)	0	-	1	amount	time or tries
 parameter ::IDirectPlay8Peer::EnumHosts(dwUserEnumDataSize)	0	-	1	length	nothing there
-parameter ::IDirectPlay8Peer::GetApplicationDesc(dwFlags)	0	-	2	no name	no flags
-parameter ::IDirectPlay8Peer::GetPeerInfo(dwFlags)	0	-	2	no name	no flags
+parameter ::IDirectPlay8Peer::GetApplicationDesc(dwFlags)	0	-	2	library	no flags; dplay8.h has none for this function
+parameter ::IDirectPlay8Peer::GetPeerInfo(dwFlags)	0	-	2	library	no flags; dplay8.h has none for this function
 parameter ::IDirectPlay8Peer::Host(cDeviceInfo)	1	-	1	length	number of items
-parameter ::IDirectPlay8Peer::Initialize(dwFlags)	0	-	1	no name	no flags
+parameter ::IDirectPlay8Peer::Initialize(dwFlags)	0	-	1	library	no flags; dplay8.h has names for the bits only
 parameter ::IDirectPlay8Peer::SendTo(cBufferDesc)	1	-	3	length	number of items
 parameter ::IDirectPlay8Peer::SendTo(dwTimeOut)	0	-	3	amount	time or tries
-parameter ::IDirectPlay8Peer::SetApplicationDesc(dwFlags)	0	-	1	no name	no flags
-parameter ::IDirectSoundBuffer::Lock(dwFlags)	0	-	1	no name	no flags
+parameter ::IDirectPlay8Peer::SetApplicationDesc(dwFlags)	0	-	1	library	no flags; dplay8.h has none for this function
+parameter ::IDirectSoundBuffer::Lock(dwFlags)	0	-	1	library	no flags; dsound.h has names for the bits only
 parameter ::IDirectSoundBuffer::Play(dwReserved1)	0	-	1	number	reserved
 parameter ::LoadImageA(#3)	32	-	1	geometry	
 parameter ::LoadImageA(#4)	32	-	1	geometry	
 parameter ::MsgWaitForMultipleObjects(nCount)	0	-	1	length	number of items
 parameter ::MsgWaitForMultipleObjects(nCount)	1	-	1	length	number of items
 parameter ::MultiByteToWideChar(cchMultiByte)	-1	-	1	length	text ends with a zero
-parameter ::MultiByteToWideChar(dwFlags)	0	-	1	no name	no flags
+parameter ::MultiByteToWideChar(dwFlags)	0	-	1	library	no flags; winnls.h has names for the bits only
 parameter ::PeekMessageA(wMsgFilterMax)	0	-	2	number	no filter
 parameter ::PeekMessageA(wMsgFilterMin)	0	-	2	number	no filter
-parameter ::PostQuitMessage(nExitCode)	0	-	2	number	exit code
+parameter ::PostQuitMessage(nExitCode)	0	-	2	named	EXIT_SUCCESS: WM_QUIT hands it to t_game_application::exit
 parameter ::RegCreateKeyExA(Reserved)	0	-	1	number	reserved
-parameter ::RegOpenKeyExA(ulOptions)	0	-	1	number	reserved
+parameter ::RegOpenKeyExA(ulOptions)	0	-	1	named	REG_OPTION_RESERVED
 parameter ::RegSetValueExA(Reserved)	0	-	2	number	reserved
-parameter ::SetWindowLongA(dwNewLong)	0	-	1	no name	no extended style
+parameter ::SetWindowLongA(dwNewLong)	0	-	1	library	no extended style; winuser.h has three names for a 0 (WS_EX_LEFT and two more), each of one bit that is not set
 parameter ::Sleep(dwMilliseconds)	250	-	1	amount	time or tries
 parameter ::WaitForSingleObject(dwMilliseconds)	0	-	2	amount	time or tries
 parameter ::crc32(crc)	0	-	2	number	start of a checksum
 parameter ::crc32(len)	0	-	2	length	nothing there
-parameter ::exit(#0)	0	-	1	number	exit code
+parameter ::exit(#0)	0	-	1	named	EXIT_SUCCESS, also after a fatal error
 parameter ::fread(#1)	1	-	1	length	items of one byte
 parameter ::fseek(#1)	0	-	3	geometry	
 parameter ::memcpy(#2)	2	-	1	length	of "BM"
@@ -4186,7 +4186,7 @@ parameter ::memicmp(#2)	11	-	1	length	of the text in quotes
 parameter ::memset(#1)	0	-	85	number	clear
 parameter ::memset(#1)	255	-	1	number	all bits
 parameter ::memset(#2)	36	size	0	length	no bare number
-parameter ::socket(protocol)	0	-	1	no name	default protocol
+parameter ::socket(protocol)	0	-	1	library	the protocol that belongs to SOCK_DGRAM; winsock.h has no name for the choice, IPPROTO_IP is a dummy for IP
 parameter ::strnicmp(#2)	4	-	1	length	of the text in quotes
 parameter ::strnicmp(#2)	5	-	3	length	of the text in quotes
 parameter ::strnicmp(#2)	8	-	1	length	of the text in quotes
@@ -4504,7 +4504,7 @@ parameter std::deque::insert(_X)	0	-	2	number
 parameter std::deque::resize(_X)	0	-	2	number	
 parameter std::fill(_X)	0	-	10	number	
 parameter std::fill_n(_X)	4294967295	-	1	number	
-parameter std::fpos::fpos<_St>(_O)	-1	-	3	no name	-1: no such place in the stream (_BADOFF of the library)
+parameter std::fpos::fpos<_St>(_O)	-1	-	3	named	std::_BADOFF, as the seekoff gives it that this one overrides
 parameter std::fpos::fpos<_St>(_O)	0	-	7	number	
 parameter std::fpos::operator-(_O)	4	-	1	number	
 parameter std::list::list<_Ty, _A>(_N)	0	-	1	number	
@@ -4814,8 +4814,8 @@ parameter t_font::wrap_text(width)	0	-	1	geometry
 parameter t_font::wrap_text(width)	40	-	1	geometry	
 parameter t_font::wrap_text(width)	50	-	1	geometry	
 parameter t_font_bitmap::read(version)	0	-	1	version	the oldest, without a name
-parameter t_game_application::exit(code)	0	-	7	no name	exit code of the program, 0 without an error
-parameter t_game_application::exit(code)	1	-	4	no name	exit code of the program, 1 after an error at the start
+parameter t_game_application::exit(code)	0	-	7	named	EXIT_SUCCESS
+parameter t_game_application::exit(code)	1	-	4	named	EXIT_FAILURE
 parameter t_hero::add_experience(experience)	1000	k_academy_experience k_experience	0	named	no bare number; two prices of experience, each its own
 parameter t_hero::get_damage_high(level)	0	-	1	number	Retail bug: stands for shooter and not, the function takes a level
 parameter t_hero::get_damage_high(level)	1	-	1	number	Retail bug: stands for shooter and not, the function takes a level
@@ -4938,7 +4938,7 @@ parameter t_player::ai_calculate_reserved_funds(day)	-1	-	2	no name	-1: no day, 
 parameter t_player::gain(amount)	300	-	1	number	
 parameter t_player::gain(amount)	200000	-	1	number	
 parameter t_player::spend(amount)	2000	price	0	named	no bare number; two prices, each its own
-parameter t_playing_sound::play(volume)	0	-	1	no name	0: full volume in hundredths of a decibel; DSBVOLUME_MAX of dsound.h, which this file does not see
+parameter t_playing_sound::play(volume)	0	-	1	named	k_loudest
 parameter t_progress_handler::increment(amount)	0	-	1	number	
 parameter t_progress_handler::increment(amount)	1	-	2	number	
 parameter t_progress_handler::increment(amount)	2	-	1	number	
@@ -5044,7 +5044,7 @@ parameter t_simulated_combat_creature::set_enchantment(divisor)	100	-	1	number
 parameter t_simulated_combat_creature::set_enchantment(multiplier)	100	-	1	number	
 parameter t_simulated_combat_creature::set_spell(power)	0	-	1	amount	power of the spell
 parameter t_simulated_combat_creature::t_simulated_combat_creature(place)	-1	-	1	no name	in no place of the army
-parameter t_sound::play(volume)	0	-	1	amount	volume in hundredths of a decibel, 0 is the full one
+parameter t_sound::play(volume)	0	-	1	named	k_loudest
 parameter t_spellbook_window::add_artifact(backpack_index)	-1	-	1	index	not from the backpack
 parameter t_stationary_adventure_object::read(version)	0	k_version	3	version	oldest; the base class of a school has no version of its own yet
 parameter t_stationary_adventure_object::read(version)	1	k_version k_version_with_creature_portal	24	version	each class counts its own; what came with it has no name in these
@@ -5079,8 +5079,8 @@ parameter t_underlay_adv_object_image_24::read_version(version)	1	-	1	version	fi
 parameter t_underlay_adv_object_image_base::get_subimage(subimage_num)	0	-	1	index	an underlay has one part; text of an assert
 parameter t_window_background::add_close_button(result)	0	-	6	no name	the result of cancel or close, which gets the escape key
 parameter t_window_background::add_close_button(result)	1	-	5	no name	the result of OK, which gets the enter key
-parameter translate_key_code(windows_key)	32	-	1	no name	first code taken for a character, a blank
-parameter translate_key_code(windows_key)	127	-	1	no name	last code taken for a character
+parameter translate_key_code(windows_key)	32	-	1	named	k_first_character_key
+parameter translate_key_code(windows_key)	127	-	1	named	k_last_character_key
 parameter write_adventure_global_id(id)	0	-	2	no name	no object, for the numbers of a map start with 1
 result -::compare_sequence_cache_key()	0	-	1	amount	
 result -::compute_power()	0	-	1	number	no strength
@@ -5160,7 +5160,7 @@ result ::strcmp()	0	-	5	number	equal texts
 result ::stricmp()	0	-	23	number	equal texts
 result ::strncmp()	0	-	2	number	equal texts
 result ::strnicmp()	0	-	6	number	equal texts
-result WinMain()	0	-	4	no name	exit code of the program
+result WinMain()	0	-	4	named	EXIT_SUCCESS: the start of the C library calls exit() with it
 result arrange()	0	-	1	geometry	width of a line
 result arrange_with_size()	0	-	1	geometry	width of a line
 result count_mask_bits16()	4	-	1	amount	bits of a color
@@ -5191,7 +5191,7 @@ result return_zero()	0	-	1	number	the function returns nothing else
 result sign_of()	-1	-	1	arithmetic	a sign
 result sign_of()	0	-	1	arithmetic	a sign
 result sign_of()	1	-	1	arithmetic	a sign
-result std::basic_streambuf::pubsync()	-1	-	2	no name	-1: the stream failed
+result std::basic_streambuf::pubsync()	-1	-	2	library	-1: failed. The library asks for the bare number itself, ostream::flush with pubsync() == -1
 result std::basic_streambuf::sgetn()	0	-	1	amount	bytes
 result std::basic_streambuf::sputn()	0	-	1	amount	bytes
 result std::basic_string::compare()	0	-	1	amount	
@@ -5247,7 +5247,7 @@ result t_abstract_creature::get_spell_cost()	1	-	1	amount
 result t_abstract_creature::get_spell_points()	0	-	4	number	
 result t_abstract_creature::get_spell_points()	1	-	1	number	
 result t_abstract_creature::get_spell_power()	1	-	2	number	
-result t_abstract_file::filesize()	-1	-	1	no name	-1: the size is not known
+result t_abstract_file::filesize()	-1	-	1	library	-1: the size is not known, as ftell gives it; nobody asks
 result t_abstract_file::filesize()	0	-	3	amount	bytes
 result t_abstract_script_expression_base::evaluate()	0	-	8	number	what a script gets
 result t_adv_dwelling::get_population()	1	-	3	amount	
@@ -5316,25 +5316,25 @@ result t_creature_stack::get_magic_resistance()	75	-	1	number	percent
 result t_creature_stack::get_magic_resistance()	100	-	2	number	percent
 result t_creature_stack::get_morale()	0	-	2	amount	morale
 result t_creature_stack::get_raw_adventure_movement()	0	-	1	amount	movement
-result t_deflate_filter::close()	-1	-	5	no name	-1: the stream failed, as streambuf::sync gives it
-result t_deflate_filter::close()	0	-	2	no name	0: done, as streambuf::sync gives it
-result t_deflate_filter::put()	-1	-	6	no name	-1: the stream failed, as streambuf::sync gives it
-result t_deflate_filter::put()	0	-	1	no name	0: done, as streambuf::sync gives it
-result t_deflate_filter::sync_compressed()	-1	-	3	no name	-1: the stream failed, as streambuf::sync gives it
-result t_deflate_filter::sync_compressed()	0	-	1	no name	0: done, as streambuf::sync gives it
-result t_deflate_filter::sync_raw()	-1	-	2	no name	-1: the stream failed, as streambuf::sync gives it
-result t_deflate_filter::sync_raw()	0	-	1	no name	0: done, as streambuf::sync gives it
+result t_deflate_filter::close()	-1	-	5	named	EOF, for which the editor asks
+result t_deflate_filter::close()	0	-	2	library	0: done, beside the EOF of an error; fclose gives both, and C has no name for the 0
+result t_deflate_filter::put()	-1	-	6	named	EOF
+result t_deflate_filter::put()	0	-	1	library	0: done, beside the EOF of an error; fclose gives both, and C has no name for the 0
+result t_deflate_filter::sync_compressed()	-1	-	3	library	-1: failed. The library asks for the bare number itself, ostream::flush with pubsync() == -1
+result t_deflate_filter::sync_compressed()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
+result t_deflate_filter::sync_raw()	-1	-	2	library	-1: failed. The library asks for the bare number itself, ostream::flush with pubsync() == -1
+result t_deflate_filter::sync_raw()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
 result t_dialog_teleporter_entrance::get_selected_exit()	-1	-	4	index	-1: no exit chosen
 result t_dialog_teleporter_entrance::get_selected_exit()	0	-	1	index	first of a list
 result t_font::wrap_text()	0	-	1	geometry	
-result t_game_application::run()	0	-	1	no name	exit code of the program, 0 without an error
+result t_game_application::run()	0	-	1	named	EXIT_SUCCESS
 result t_hero::ai_get_total_offense()	0	-	1	number	
 result t_hero::get_experience_needed_for_next_level()	0	-	3	amount	
 result t_hero::get_primary_skill_count()	0	-	1	amount	
 result t_hero::get_skill_power()	0	-	6	number	
 result t_idle_processor::run()	0	-	1	amount	milliseconds to wait
-result t_inflate_filter::close()	-1	-	1	no name	-1: the stream failed, as streambuf::sync gives it
-result t_inflate_filter::close()	0	-	2	no name	0: done, as streambuf::sync gives it
+result t_inflate_filter::close()	-1	-	1	named	EOF
+result t_inflate_filter::close()	0	-	2	library	0: done, beside the EOF of an error; fclose gives both, and C has no name for the 0
 result t_inflate_filter::get_char()	0	-	7	arithmetic	bits of a byte and end of a text
 result t_inflate_filter::get_char()	8	Z_DEFLATED k_original_name	0	coincidence	no bare number; method byte and flag bits of a gzip head
 result t_int_array::get_count()	3	-	1	number	words of an assert, whose length the debug build has
@@ -5343,14 +5343,14 @@ result t_map_rect_2d::width()	1	-	4	geometry
 result t_material_array::operator/()	0	-	1	amount	
 result t_material_array::operator/()	1	-	1	amount	
 result t_memory_buffer::size()	0	-	2	amount	
-result t_memory_buffer::sync()	0	-	1	no name	0: done, as streambuf::sync gives it
+result t_memory_buffer::sync()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
 result t_mp3_data::read()	0	-	2	amount	bytes
 result t_player::get_building_delay()	1	-	1	amount	
 result t_player::get_magic_dampener_bonus()	0	-	3	amount	
 result t_player::get_magic_dampener_bonus()	10	-	1	amount	percent of a magic dampener
 result t_player::get_magic_dampener_bonus()	100	-	2	amount	limit in percent
 result t_player::get_total_army_experience()	6000	-	1	amount	
-result t_playing_sound::get_balance()	0	-	1	amount	middle
+result t_playing_sound::get_balance()	0	-	1	named	DSBPAN_CENTER
 result t_random_number_generator::operator()() in adv_abandoned_mine.cpp	0	-	5	transport	roll, amount or place
 result t_random_number_generator::operator()() in adv_abandoned_mine.cpp	1	-	6	transport	roll, amount or place
 result t_random_number_generator::operator()() in adv_abandoned_mine.cpp	2	-	6	transport	roll, amount or place
@@ -5396,7 +5396,7 @@ variable -::g_guard_experience	0	-	1	amount	table
 variable -::g_guard_experience	166	-	1	amount	table
 variable -::g_guard_experience	750	-	1	amount	table
 variable -::g_guard_experience	2000	-	1	amount	table
-variable -::g_old_music_volume	0	-	1	amount	volume
+variable -::g_old_music_volume	0	-	1	named	k_loudest
 variable -::g_portrait_to_biography_id_table	-1	-	1	no name	the portrait has no biography
 variable -::get_diagonal_priority::k_diagonal_priority	1	-	1	number	order of priority
 variable -::get_diagonal_priority::k_diagonal_priority	2	-	1	number	order of priority
@@ -5551,7 +5551,7 @@ variable -::k_skill_count_penalty	1	-	1	number	table
 variable -::k_skill_count_penalty	3	-	3	number	table
 variable -::k_sound_vol_count	11	-	1	amount	
 variable -::k_version	1	-	1	version	definition
-variable -::mp3_decoder	0	-	2	number	handle of Miles, 0 is none
+variable -::mp3_decoder	0	-	2	library	0: no provider; Mss.h makes HPROVIDER a number and has no name for none
 variable draw::alpha	0	-	1	amount	
 variable draw::alpha	15	-	1	arithmetic	mask
 variable draw::background	65535	-	4	arithmetic	mask
@@ -5559,17 +5559,17 @@ variable draw::pixels	0	-	1	number	nothing drawn yet
 variable draw::source_high	255	-	1	arithmetic	mask
 variable draw::source_low	0	-	1	number	nothing drawn yet
 variable draw::source_low	255	-	1	arithmetic	mask
-variable g_bink_volume	0	-	2	amount	volume, 0 is the loudest
+variable g_bink_volume	0	-	2	named	k_loudest
 variable g_desktop_color_bits	8	-	1	amount	bits of a pixel
 variable g_desktop_color_bits	16	-	1	amount	bits of a pixel
 variable g_help_balloon_time	0	-	1	amount	
-variable g_music_volume	0	-	2	amount	volume, 0 is the loudest
+variable g_music_volume	0	-	2	named	k_loudest
 variable g_node_searched	0	-	1	number	counter
 variable g_parchment_costs	0	-	1	amount	table of costs, empty
 variable g_rects_seached	0	-	1	number	
 variable g_scroll_costs	0	-	1	amount	table of costs, empty
 variable g_show_command	0	-	1	number	before WinMain sets it
-variable g_sound_volume	0	-	2	amount	volume, 0 is the loudest
+variable g_sound_volume	0	-	2	named	k_loudest
 variable g_unused_two	2	-	1	number	nothing uses it
 variable g_version	1	-	1	version	
 variable get_dead_portrait::portrait_id	0	-	1	number	not looked up yet

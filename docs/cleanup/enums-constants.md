@@ -141,6 +141,7 @@ edited. Where two functions have the same name, the file stands behind the place
 | `named` | there are none; names of several domains meet here, and that is right |
 | `partly` | some have their name now, and `why` says what keeps the others |
 | `no name` | they are a kind of thing for which there is no name. `why` says what the value means, from the code |
+| `library` | a value of Windows, DirectX, Miles, Bink or the libraries of VC6, whose headers have no name for it |
 | `type` | the place is an `int` and should be an enumeration |
 | `original` | a name fits, but with it a function is not the original's |
 | `version` | a version of a file or of a part of it, and what came with it has no name |

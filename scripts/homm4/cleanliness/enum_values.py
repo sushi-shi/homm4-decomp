@@ -34,6 +34,7 @@ VERDICTS = {
     "named": "each has its name now, or there was none without one",
     "partly": "some have it; why says what keeps the others",
     "no name": "a kind of thing for which there is no name; why says what the value means",
+    "library": "a value of Windows, DirectX, Miles, Bink or the libraries of VC6, whose headers have no name for it",
     "type": "an int that should be an enumeration; why has the witness",
     "original": "a name fits, but with it a function is not the original's",
     "number": "a counter, an id, a flag, a start value",

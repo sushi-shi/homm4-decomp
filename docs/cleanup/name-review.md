@@ -15,7 +15,7 @@ The game:
 | classes | 1,713 | 1,650 | 2 | 61 | 63 |
 | enumerations | 214 | 116 | 30 | 68 | 98 |
 | values of enumerations | 2,851 | 6 | 1,613 | 1,232 | 2,845 |
-| constants and tables | 2,827 | 277 | 1,052 | 1,498 | 2,550 |
+| constants and tables | 2,827 | 277 | 1,052 | 1,498 | 2,549 |
 | global variables | 326 | 191 | 2 | 133 | 135 |
 | members | 5,041 | 33 | 837 | 4,171 | 5,008 |
 <!-- names:end -->

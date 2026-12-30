@@ -1752,7 +1752,7 @@ adv_dwelling	_$E44	100.0000	100.0000	0x3bf10	-
 adv_dwelling	_$E87	100.0000	100.0000	0x3bf30	-
 adv_dwelling	_$E90	100.0000	100.0000	0x3bf50	-
 adv_dwelling	?create_model_name@?%c:\work\game\adv_dwelling.cpp@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_creature_type@@@Z	100.0000	100.0000	0x3bf70	tokens1:ef1ed99e5562
-adv_dwelling	?pick_creature_type@?%c:\work\game\adv_dwelling.cpp@@YA?AW4t_creature_type@@H@Z	100.0000	100.0000	0x3c080	tokens1:f3b82526833a
+adv_dwelling	?pick_creature_type@?%c:\work\game\adv_dwelling.cpp@@YA?AW4t_creature_type@@H@Z	100.0000	100.0000	0x3c080	tokens1:4ff458405fa6
 adv_dwelling	fn_43c1d0	100.0000	100.0000	0x3c1d0	-
 adv_dwelling	??0t_adv_dwelling@@QAE@W4t_creature_type@@W4t_player_color@@@Z	100.0000	100.0000	0x3c1f0	tokens1:007e4cce0bc6
 adv_dwelling	??0t_owned_adv_object@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x3c3f0	tokens1:2795b70007fd
@@ -7778,7 +7778,7 @@ battlefield_terrain_map	_$E24	100.0000	100.0000	0x1855d0	-
 battlefield_terrain_map	_$E27	100.0000	100.0000	0x1855f0	-
 battlefield_terrain_map	_$E30	100.0000	100.0000	0x185600	-
 battlefield_terrain_map	??0t_impl@t_battlefield_terrain_map@@QAE@XZ	100.0000	100.0000	0x185620	tokens1:3cc207363ddc
-battlefield_terrain_map	??0t_battlefield_terrain_tile@@QAE@XZ	100.0000	100.0000	0x1857e0	tokens1:c5d41f073ec7
+battlefield_terrain_map	??0t_battlefield_terrain_tile@@QAE@XZ	100.0000	100.0000	0x1857e0	tokens1:f41e18e8b3c7
 battlefield_terrain_map	??0t_isometric_tile_map_base@@IAE@XZ	100.0000	100.0000	0x185860	-
 battlefield_terrain_map	??1t_battlefield_terrain_tile@@QAE@XZ	100.0000	100.0000	0x185870	-
 battlefield_terrain_map	??1?$t_isometric_map@Vt_battlefield_terrain_tile@@@@QAE@XZ	100.0000	100.0000	0x185940	-

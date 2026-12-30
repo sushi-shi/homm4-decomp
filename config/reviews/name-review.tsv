@@ -4383,7 +4383,7 @@ constant	-::k_value_with_key	src/game/adv_border_guard.cpp	-	keep	what the guard
 constant	-::k_registration	src/game/adv_chain_link.cpp	as in adv_altar	keep	registers t_adv_chain_link for k_adv_object_chain; the debug map has this name in adv_altar and seventeen other units
 constant	-::k_registration	src/game/adv_coliseum.cpp	as in adv_altar	keep	registers t_adv_coliseum for k_adv_object_coliseum; the debug map has this name in adv_altar and seventeen other units
 constant	k_text_gathering_storm_required_error	src/game/adv_coliseum.cpp	key: gathering_storm_required_error	keep	by its whole text key; the new name keeps the place in .bss
-constant	-::k_creature_level_count	src/game/adv_dwelling.cpp	-	rename k_creature_level_limit	the 5 is one more than the levels that there are: pick_creature_type() has a list for each of 1 to 5 and the last stays empty, and g_guard_experience has one number less. The number of the levels is the 4 of player.h; k_level_limit of random_monster.cpp is the same 5
+constant	-::k_creature_level_limit	src/game/adv_dwelling.cpp	-	keep	one more than the levels that there are: pick_creature_type() has a list for each of 1 to 5 and the last stays empty, and g_guard_experience has one number less. The number of the levels is the 4 of player.h
 constant	-::k_map_version	src/game/adv_dwelling.cpp	-	keep	the newest version of the object in a map: read_from_map refuses a later one
 constant	-::k_model_names	src/game/adv_dwelling.cpp	-	keep	the model of the dwelling for each creature; the debug map has k_model_name in adv_temple for the same
 constant	-::k_old_population_unit	src/game/adv_dwelling.cpp	-	keep	one creature in the population of the saved games before version 5

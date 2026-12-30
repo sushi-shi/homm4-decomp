@@ -17,7 +17,7 @@ shows these too. The [source cleanup](../cleanup/README.md) says how a place is 
 | [x] | 0 or 1 as bool | 0 | 0 | 0 | a number where a bool is wanted |
 | [x] | true or false as number | 0 | 92 | 0 | a bool where a number is wanted |
 | [x] | number for an enum | 0 | 0 | 0 | a case or a comparison with a bare number although the other side is an enum |
-| [x] | enum kept as int | 0 | 110 | 0 | a member, parameter, result or variable of a whole type that meets the values of one enum and of no other |
+| [x] | enum kept as int | 0 | 111 | 0 | a member, parameter, result or variable of a whole type that meets the values of one enum and of no other |
 | [x] | bare number | 0 | 1,747 | 0 | 3 or more, outside of constants, tables and enums |
 | [x] | needless cast | 0 | 16 | 0 | to the type that the value has already, or a step of an enum without enum_add or enum_incr |
 | [x] | reinterpret_cast | 0 | 21 | 0 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |

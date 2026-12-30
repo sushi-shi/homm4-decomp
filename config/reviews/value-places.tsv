@@ -2496,7 +2496,7 @@ member t_abstract_combat_object::m_shadow_displacement	0	-	3	number
 member t_abstract_resource_cache_base::m_data_size	0	-	2	number	
 member t_abstract_target::m_wounds	0	-	15	number	
 member t_abstract_tile::m_has_rock_terrain_transition	0	-	1	number	a flag of one bit
-member t_abstract_tile::m_terrain_subtype	0	k_grass_dry	2	partly	k_grass_dry for a battlefield, and a river has one look, the 0. The constructor of t_abstract_tile gives it to water: that is k_water_shallow, which nothing keeps out since the compiler is told the names in front; still to be put in
+member t_abstract_tile::m_terrain_subtype	0	k_grass_dry k_water_shallow	1	partly	k_grass_dry for a battlefield and k_water_shallow for a new tile; the 0 that is left is that of a river, which has one look
 member t_abstract_tile_vertex::m_height	0	-	1	geometry	
 member t_actor::m_frame	0	-	2	index	the first frame
 member t_actor::m_frame_count	1	-	1	number	
@@ -3193,7 +3193,7 @@ member t_creature_traits::level	1	k_lowest_creature_level	2	partly	k_lowest_crea
 member t_creature_traits::level	2	k_early_level_limit	1	partly	k_early_level_limit for the creatures of the first month; bare in the switch of the skeleton transformer over all four levels
 member t_creature_traits::level	3	-	1	number	the code beside it says that it is a level; the game counts them by number, 1 to 4, and has no words for them
 member t_creature_traits::level	4	k_highest_creature_level	2	partly	k_highest_creature_level where the end of the scale is meant; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
-member t_creature_traits::level	5	k_creature_level_count k_level_limit	0	named	no bare number; two constants for one more than the highest level, 4, of which that of adv_dwelling.cpp calls itself a count
+member t_creature_traits::level	5	k_creature_level_limit k_level_limit	0	named	no bare number; two constants for one more than the highest level, 4, each in the file that uses it
 member t_default_hero_list::m_portrait_count	0	-	1	number	
 member t_deflate_filter::m_compression	3	k_carryover_compression k_compression k_default_compression	0	named	no bare number; the constants are k_default_compression
 member t_dialog_altar::m_hero_index	0	-	1	index	first of a list

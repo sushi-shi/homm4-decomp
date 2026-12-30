@@ -363,21 +363,21 @@ namespace
 		flags("impassable cells", model.m_cells_impassable);
 		flags("left edge triggers", model.m_left_edge_triggers);
 		flags("right edge triggers", model.m_right_edge_triggers);
-		flags("blocked left edges", model.m_left_edges_blocked);
-		flags("blocked right edges", model.m_right_edges_blocked);
+		flags("blocked left edges", model.m_left_edge_blocked);
+		flags("blocked right edges", model.m_right_edge_blocked);
 		block("vertex heights", model.m_vertex_heights.begin(), model.m_vertex_heights.size());
 
 		// The files have numbers and names, and the game goes by the names that it knows. So the names are shown.
-		t_adv_object_type_properties const& type = get_adv_object_type_properties(model.m_type.get());
+		t_adv_object_type_properties const& type = get_adv_object_type_properties(model.m_qualified_type.get());
 
 		text("type", type.get_keyword());
 		if (type.has_subtypes())
 		{
-			t_adv_object_major_subtype_properties const& major = type.get_subtype_properties(model.m_type.major_subtype());
+			t_adv_object_major_subtype_properties const& major = type.get_subtype_properties(model.m_qualified_type.major_subtype());
 
 			text("major subtype", major.get_keyword());
 			if (major.has_subtypes())
-				text("minor subtype", major.get_subtype_properties(model.m_type.minor_subtype()).get_keyword());
+				text("minor subtype", major.get_subtype_properties(model.m_qualified_type.minor_subtype()).get_keyword());
 		}
 		number("flatness", model.m_flatness);
 		flag("has flag", model.m_has_flag);
@@ -792,7 +792,7 @@ namespace
 		if (!choice.is_enabled())
 			return;
 		text("question", choice.get_text());
-		number("positions to choose", choice.get_maximum_count());
+		number("positions to choose", choice.get_max_human_positions());
 		for (int i = 0; i < k_max_players; i++)
 		{
 			t_player_color color = t_player_color(i);
@@ -801,9 +801,9 @@ namespace
 			if (!choice.is_enabled(color))
 				continue;
 			number("portrait", choice.get_portrait(color));
-			flag("own text", choice.has_custom_text(color));
-			text("biography", choice.get_biography(color));
-			text("hero name", choice.get_name(color));
+			flag("own text", choice.has_custom_help(color));
+			text("biography", choice.get_right_click_text(color));
+			text("hero name", choice.get_help_balloon_text(color));
 		}
 	}
 

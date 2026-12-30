@@ -51,7 +51,7 @@ namespace
 	int const          k_version_with_finer_population = 5;
 	int const          k_version_with_creature_array_version = 6;
 	int const          k_version = k_version_with_creature_array_version;
-	int const          k_creature_level_count = 5;
+	int const          k_creature_level_limit = 5;
 	unsigned int const k_old_population_unit = 256; // of a creature
 
 	// The names of the models, by the creatures that live there.
@@ -134,7 +134,7 @@ namespace
 	};
 
 	DATA_AT(0x00a4cc28)
-	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static int g_guard_experience[k_creature_level_limit - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	DATA_AT(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
@@ -163,10 +163,10 @@ namespace
 	VA(0x0043c080, 0x141)
 	t_creature_type pick_creature_type(int level)
 	{
-		assert(level > 0 && level <= k_creature_level_count);
+		assert(level > 0 && level <= k_creature_level_limit);
 
 		DATA_AT(0x00a8ef98)
-		static std::vector<t_creature_type> creatures[k_creature_level_count];
+		static std::vector<t_creature_type> creatures[k_creature_level_limit];
 		DATA_AT(0x00a8f000)
 		static bool is_initialized = false;
 
@@ -184,7 +184,7 @@ namespace
 
 				int creature_level = get_traits(type).level;
 
-				assert(creature_level > 0 && creature_level <= k_creature_level_count);
+				assert(creature_level > 0 && creature_level <= k_creature_level_limit);
 				creatures[creature_level - 1].push_back(type);
 			}
 			is_initialized = true;

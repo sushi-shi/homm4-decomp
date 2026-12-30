@@ -3,5 +3,5 @@
 # fits: all numbers with which every function of the unit is the original's; 64 more are the same again.
 # turns: the functions that are not the original's without it.
 unit	names	fits	turns
-editor_adventure_map	60	55, 60 to 61, 63	?read@t_editor_adventure_map@@AAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z
-map_renderer	40	4 to 12, 21 to 59	?dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z
+editor_adventure_map	40	35, 40 to 41, 43	?import_text@t_editor_adventure_map@@QAEXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@K@Z ?read@t_editor_adventure_map@@AAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z
+map_renderer	20	1 to 39, 48 to 56	?dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z

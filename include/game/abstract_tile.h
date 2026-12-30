@@ -13,6 +13,7 @@
 
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
+#include "terrain_subtype.h"
 
 enum t_skill_mastery;
 
@@ -110,7 +111,7 @@ class t_abstract_tile
 {
 public:
 	t_abstract_tile()
-		: m_terrain(k_terrain_water), m_terrain_subtype(0), m_road_type(k_road_none), m_rock_terrain_type(k_rock_none),
+		: m_terrain(k_terrain_water), m_terrain_subtype(k_water_shallow), m_road_type(k_road_none), m_rock_terrain_type(k_rock_none),
 		  m_has_rock_terrain_transition(false), m_visibility_data(compute_default_visibility_data())
 	{
 	}

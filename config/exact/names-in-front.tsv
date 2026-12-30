@@ -3,6 +3,6 @@
 # fits: all numbers with which every function of the unit is the original's; 64 more are the same again.
 # turns: the functions that are not the original's without it.
 unit	names	fits	turns
-adventure_frame	17	1 to 33, 36 to 55, 62	?dig@t_adventure_frame@@IAEXXZ
-map_renderer	39	3 to 11, 20 to 58	?dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z
-new_map_dialog	38	3 to 10, 23, 32 to 44	?set@t_new_map_item@@QAEXABVt_new_map_file_info@@@Z
+adventure_frame	25	15 to 17, 19 to 32, 34 to 35, 40 to 43	?dig@t_adventure_frame@@IAEXXZ
+dialog_caravan_view	35	3 to 5, 7 to 10, 13 to 58, 60, 62 to 63	?init_dialog@t_dialog_caravan_view@@QAE_NPAVt_town@@@Z
+new_map_dialog	49	4 to 10, 21 to 31, 35 to 63	?set@t_new_map_item@@QAEXABVt_new_map_file_info@@@Z

@@ -473,6 +473,19 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
+// How the arrays of a layer lie to each other. All are asked with the number of a pixel among those
+// that the layer stores; the rows follow each other, each from its `left` to its `right`:
+//
+//     data          p0 p1 p2 p3 ...     a color for each pixel
+//
+//                    7     4 3     0
+//     alpha_mask    +-------+-------+
+//      byte n / 2   |  odd  | even  |   how opaque the pixel is, 0 to 15
+//                   +-------+-------+
+//                    7  6 5  4 3  2 1  0
+//     block_alpha   +----+----+----+----+
+//      byte n / 128 | 96 | 64 | 32 | 0  |   the 32 pixels from there on: 0 all transparent,
+//                   +----+----+----+----+   1 all opaque, 2 only these two, 3 shades too
 VA(0x00591ba0, 0x52c)
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, unsigned char const* alpha_mask,
@@ -1655,6 +1668,20 @@ int read(std::streambuf& stream, void* data, unsigned long size, t_progress_hand
 	return result;
 }
 
+// A layer in a file, with the bytes of each part:
+//
+//     2        2         3 a color  string  1       16     8 a row
+//     +--------+---------+---------+------+-------+------+------+
+//     | colors | version | palette | name | depth | rect | rows |  ...
+//     +--------+---------+---------+------+-------+------+------+
+//
+//          1 a pixel   half a byte   2 bits for 32 pixels
+//          +--------+--------------+----------------------+
+//     ...  |  data  |  alpha_mask  |     block_alpha      |
+//          +--------+--------------+----------------------+
+//
+// The two masks are there only for a depth of 4, and the second one from version 1 on. A layer
+// without height ends behind `rect`.
 VA(0x00595880, 0x468)
 bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler)
 {

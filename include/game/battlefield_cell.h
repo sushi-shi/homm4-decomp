@@ -110,6 +110,18 @@ public:
 private:
 	void update_obstacles();
 
+	// The first two bytes of a cell. A saved combat has a byte each for the terrain, the subtype,
+	// fo and ng (write). The other five flags are not in the file; br, qu and ob come back when
+	// the objects are placed again.
+	//
+	//      7      5 4            0       7  6  5  4  3  2  1  0
+	//     +--------+--------------+     +--+--+--+--+--+--+--+--+
+	//     |subtype |   terrain    |     |--|ga|ob|al|ng|fo|qu|br|
+	//     +--------+--------------+     +--+--+--+--+--+--+--+--+
+	//              byte 0                        byte 1
+	//
+	// br has_brush, qu quicksand, fo forbidden, ng no grid, al an obstacle is allowed, ob obscured,
+	// ga has_gate, -- unused.
 	unsigned char          m_terrain_type        : 5;
 	unsigned char          m_terrain_subtype     : 3;
 	unsigned char          m_has_brush           : 1;

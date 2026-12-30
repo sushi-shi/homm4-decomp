@@ -111,6 +111,11 @@ namespace
 
 // The places in which an army of the computer puts its stacks, best first: those that fight at the
 // front, and those that shoot or cast spells.
+//
+//     the places     fighters: 1 is      shooters
+//                    the best place
+//      0 2 4 6           3 1 2 4         6 4 5 7     the front row
+//       1 3 5             6 5 7           2 1 3      the back row
 DATA_AT(0x009842a8)
 static int const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3, 1, 5}, {3, 1, 5, 2, 4, 0, 6}};
 
@@ -1003,6 +1008,14 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 // Weighs the terrains under a square as large as a cell of the adventure map, whose corner
 // lies anywhere in the cell.
+//
+//     +-------+-------+
+//     |   +---|---+   |     Four cells of the adventure map, of 16 x 16 parts each. The square has
+//     |   | a | b |   |     as many. Its areas a to d, together 256, are the weights that the
+//     +---|---+---|---+     terrains of the four cells get. first_width and first_height are the
+//     |   | c | d |   |     sides of a.
+//     |   +---|---+   |
+//     +-------+-------+
 VA(0x0062c900, 0x2f3)
 static void get_terrain_weights(t_adventure_map const& map, int* weights, t_level_map_point_2d const& location,
                                 t_map_point_2d const& offset)
@@ -1202,6 +1215,15 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 
 // Gives the battlefield its hills: divides it into ever smaller rectangles and moves the
 // middle of each up or down.
+//
+//     o----e----o     o  the corners
+//     |    |    |     e  the mean of the two corners beside it (set_height)
+//     e----m----e     m  the mean of the four corners, and by chance up to half of the range higher
+//     |    |    |        or lower (choose_height)
+//     o----e----o
+//
+// The four parts are divided in the same way, each time with half of the range: 800, 400, 200 and
+// so on. From each of the four corners m differs by at most 16 for each cell of the distance.
 VA(0x0062ce80, 0x58d)
 static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_number_generator& random)
 {
@@ -1404,6 +1426,14 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 
 // Covers the battlefield with the terrain of the adventure map around the combat. Two cells of the
 // adventure map meet halfway between their middles, where their terrains mix over 10 cells.
+//
+// Of the 128 parts from the middle of one cell to that of the next, 16 lie in the mixed part:
+//
+//     0                    56        72                  127
+//     +--------------------+---------+--------------------+
+//     |     this cell      |  mixed  |   the next cell    |
+//     +--------------------+---------+--------------------+
+//     offset     0           0 .. 15           0
 static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_terrain_map& map,
                            t_level_map_point_2d const& location, t_combat_random_number_generator& random)
 {

@@ -761,6 +761,14 @@ static void recharge_wands(t_combat_creature& creature)
 }
 
 // A turn, for the time stamps of retaliation: more than the difference between any two of them.
+// The stamp is the adjusted speed of the creature that acts, which falls from the first creature of
+// a turn to the last. Who has struck back can do so again when it comes down to the same stamp:
+//
+//          one turn             the next turn
+//     high ....... low       high ....... low
+//           ^                      ^
+//           strikes back           can strike back again
+//           stamp - k_turn_time    stamp
 int const k_turn_time = 3000000;
 
 VA(0x005ed400, 0x116)
@@ -1782,6 +1790,16 @@ int t_combat_creature::get_morale() const
 	return morale;
 }
 
+// How wide a blow at several enemies spreads, half of the arc to each side. The cells of a creature
+// C of 3 x 3 cells with three heads, which strikes to the northeast with an arc of 135 degrees:
+//
+//     . . . x x x x x . . .     row - 1 is above
+//     . . x x x x x x x . .
+//     . x x x x x x x x x .     4 cells far: 2 more than the
+//     . x x x x x x x x x .     range of its attack
+//     . . . x C C C x . . .
+//     . . . . C C C . . . .
+//     . . . . C C C . . . .
 VA(0x005f0120, 0x47)
 int t_combat_creature::get_arc_attack() const
 {
@@ -1806,6 +1824,17 @@ int t_combat_creature::get_arc_threat() const
 	return arc;
 }
 
+// The cells in which the creature hinders others, by the direction in which it looks. For one of
+// 3 x 3 cells with a range of 2 and an arc of 200 degrees:
+//
+//     northeast            east
+//     . . x x x . .        . . x x x . .     row - 1 is above, column + 1 to the right
+//     . x x x x x .        . x x x x x .
+//     x x C C C x x        . . C C C x x
+//     x x C C C x x        . . C C C x x
+//     . . C C C . .        . . C C C x x
+//     . . . . . . .        . . . . . x .
+//     . . . . . . .        . . . . . . .
 VA(0x005f01b0, 0x68)
 t_threat_footprint const& t_combat_creature::get_threat_footprint() const
 {
@@ -2726,6 +2755,13 @@ static int const k_morale_speed = 1000; // more than any speed
 
 // The order of the creatures in a round: all with bad morale come after the others, those with good
 // morale before, and creatures that wait act in the reverse order at the end.
+//
+//     2000 + s   1000 + s      s    |    -s     -1000 - s  -2000 - s
+//     ---+-----------+---------+----|-----+---------+----------+---->  the last
+//       good       normal     bad   |    bad      normal     good
+//           have not acted yet      |        wait
+//
+// s is the speed. Among those that wait the slow ones come before the fast ones.
 VA(0x005f3110, 0x62)
 int t_combat_creature::get_adjusted_speed() const
 {

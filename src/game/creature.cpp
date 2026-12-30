@@ -394,6 +394,7 @@ t_town_type t_creature::get_alignment() const
 VA(0x0063de70, 0x4d)
 bool t_creature::is_native_terrain(t_terrain_type terrain) const
 {
+	// That of life, order, death, chaos, nature and might.
 	DATA_AT(0x009845e8)
 	static t_terrain_type const k_native_terrains[] = { k_terrain_grass,    k_terrain_snow,  k_terrain_volcanic,
 		                                                k_terrain_swamp, k_terrain_grass, k_terrain_rough };

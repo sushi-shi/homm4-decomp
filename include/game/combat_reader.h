@@ -1,5 +1,15 @@
 // Read and write the objects of a saved combat. An object that several others
 // point to is stored once.
+// The first time it comes with its data, later only with its number:
+//
+//     4            2        its data
+//     +------------+--------+----------+
+//     |     n      |  type  |  ......  |     n one more than there have been objects: a new one
+//     +------------+--------+----------+
+//     |     n      |                         n less than that: the object with this number again
+//     +------------+
+//     |     0      |                         no object
+//     +------------+
 //
 // Evidence: t_combat_creature::read (0x005f97a0) and write (0x005fa430) show the battlefield and
 // the stream, the debug map names get_battlefield and get_stream.

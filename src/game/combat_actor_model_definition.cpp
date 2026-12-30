@@ -167,6 +167,18 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 	return true;
 }
 
+// The file in its version 6, with the bytes of each part:
+//
+//     2         1           1        2         2      2          12 for each of 8 directions
+//     +---------+-----------+--------+---------+------+----------+-----------------+
+//     | version | footprint | height | prewalk | walk | postwalk | missile origins |  ...
+//     +---------+-----------+--------+---------+------+----------+-----------------+
+//
+//          2         for each action: string, 1, 1, 8 strings             8
+//          +---------+------+--------------+-----------+----------------+--------+
+//     ...  | actions | name | frames / sec | key frame | sequence names | offset |
+//          +---------+------+--------------+-----------+----------------+--------+
+//
 // Dead in retail (never called): the editor that made the files.
 bool write(std::streambuf& stream, t_combat_actor_model_definition const& definition)
 {

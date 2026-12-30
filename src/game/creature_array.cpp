@@ -512,6 +512,8 @@ void t_creature_array::learn_spells(t_town const* town)
 VA(0x00640310, 0x9f)
 int t_creature_array::get_morale(t_town_type alignment) const
 {
+	// For each alignment in the army beside its own: 0 for the same one, -1 for a neighbor in the
+	// circle of magic, -2 between might and magic, -5 for the two that lie opposite.
 	DATA_AT(0x00a643f8)
 	static int k_adjustments[] = { 0, -1, -2, -5 };
 
@@ -539,6 +541,20 @@ int t_creature_array::get_morale(t_town_type alignment) const
 	return result;
 }
 
+// The army in a saved game, with the bytes of each part:
+//
+//     2         for each of the 7 stacks:     4     4        1       1
+//     +---------+------+--------------+-----+--------+-------+-----------+
+//     | version | kind |  its data    | row | column | level | on bridge |  ...
+//     +---------+------+--------------+-----+--------+-------+-----------+
+//
+//          1        1        1           4
+//          +--------+--------+-----------+------------+
+//     ...  | patrol | radius | formation | importance |
+//          +--------+--------+-----------+------------+
+//
+// The kind is 0 for an empty place, which has no data, 1 for creatures and 2 for a hero. The four
+// numbers in the middle are the place where the army began.
 VA(0x006403b0, 0x2c5)
 bool t_creature_array::write(std::streambuf& stream) const
 {

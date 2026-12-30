@@ -21,6 +21,13 @@ struct t_combat_path_data
 	unsigned short blocked_cost; // since the last cell on which the creature could stop
 	unsigned int   cost;         // since the start; in the debug build a number of 16 bits
 
+	//     31          18 17     13 12      8  7  6  5  4  3  2  1  0
+	//    +--------------+---------+---------+--+--+--+--+--+--+--+--+
+	//    |    unused    |direction|distance |at|wa|to|of|bl|ob|la|re|
+	//    +--------------+---------+---------+--+--+--+--+--+--+--+--+
+	//
+	// re is_reached, la can_land, ob is_obstacle, bl is_blocked, of is_off_map, to is_tower,
+	// wa is_wall, at is_in_attack_reach.
 	unsigned int is_reached      : 1;
 	unsigned int can_land        : 1; // the creature covers the cell if it stops at landing_point
 	unsigned int is_obstacle     : 1; // others stand there, so that the creature cannot stop

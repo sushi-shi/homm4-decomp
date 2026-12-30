@@ -210,6 +210,13 @@ void t_combat_terrain_map::refresh(t_map_rect_2d const& rect, t_combat_creature 
 }
 
 // Of a step, by the type of the terrain.
+//
+//             water grass rough swamp volcanic snow sand dirt subterranean
+//     bare     100   100   125   150    125    150  150  100      100
+//     brush     -    150   175   200    175    200  200  150      150
+//
+// Both rows are 25 lower for a creature on its native ground, and 25 lower for a hero with basic or
+// advanced pathfinding. What is above 100 then goes into the list; an expert has none of it.
 DATA_AT(0x009841e0)
 static int const k_terrain_costs[] = {100, 100, 125, 150, 125, 150, 150, 100, 100};
 

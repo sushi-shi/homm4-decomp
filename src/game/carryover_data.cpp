@@ -627,6 +627,13 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 	return hero;
 }
 
+// With the bytes of each part:
+//
+//     2         2       their data    for each of the 6 colors, and then for the people
+//     +---------+-------+-----------+-------+--------+-----
+//     | version | count | artifacts | count | heroes | ...   and at the end: count, scores
+//     +---------+-------+-----------+-------+--------+-----
+//                                     2       their data                      2      8 each
 VA(0x005bcf60, 0x303)
 bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 {

@@ -129,6 +129,13 @@ inline int alpha_2(int color)
 }
 
 // A color with a quarter of its brightness, 4 of 16 parts.
+//
+// The masks leave out the lowest bits of each part, so that none of them gets into the next part
+// when the color is shifted. On a screen with 5, 6 and 5 bits:
+//
+//     the color             r r r r r g g g g g g b b b b b
+//     g_alpha_half_mask     r r r r . g g g g g . b b b b .     then one bit to the right
+//     g_alpha_4th_mask      r r r . . g g g g . . b b b . .     then two
 inline int alpha_4(int color)
 {
 	return (color & g_alpha_4th_mask) >> 2;
@@ -141,6 +148,13 @@ inline int alpha_8(int color)
 }
 
 // Mixes a color into another one; an opacity of 15 covers it.
+//
+// It counts in sixteenths, so 8 to 15 become 9 to 16. Red and blue are mixed in one number: between
+// them is the place of green, which is mixed for itself, and there the product finds room.
+//
+//     red and blue             rrrrr......bbbbb
+//     16 times as much     rrrrrrrrr..bbbbbbbbb
+//     what is kept         rrrrr......bbbbb....     then four bits to the right
 inline int alpha_blend16(int background, int color, int opacity)
 {
 	if (opacity == 0)

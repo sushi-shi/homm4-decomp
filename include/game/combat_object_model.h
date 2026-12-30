@@ -131,6 +131,15 @@ public:
 	{
 	}
 
+	// Version 2 of the properties in a file, with the bytes of each part:
+	//
+	//     2         1      1         1        1        1          5       2      string
+	//     +---------+------+---------+--------+--------+----------+-------+------+---------+
+	//     | version | rows | columns | height | frames | underlay | flags | type | keyword |
+	//     +---------+------+---------+--------+--------+----------+-------+------+---------+
+	//
+	// The frames are those of a second. The flags, a byte each: blocks movement, can be destroyed,
+	// can be summoned, hinders movement, obscures vision.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

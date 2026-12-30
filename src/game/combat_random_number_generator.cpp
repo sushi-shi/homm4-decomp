@@ -37,6 +37,15 @@ t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_
 // not matter. To come to a place the generator runs from the start; the seed after every 128
 // numbers is kept, so that the next time it has at most 127 to go.
 //
+//               +-------+---------+----------+----------+
+//     place     | count | purpose |   id_2   |   id_1   |
+//               +-------+---------+----------+----------+
+//     each of           |   44    | id_count | id_count |  200 where the ids are a row and a column
+//
+//     place     0          128          256          384
+//               +-----------+------------+------------+----
+//     seed      m_seed      m_seeds[0]   m_seeds[1]   m_seeds[2]
+//
 // Evidence: the result is declared first and then assigned. As an initialisation it has the same
 // code with SP5, but with the compiler of the Chinese edition (VC6 without a service pack) a frame
 // that is 8 bytes larger than in that edition.

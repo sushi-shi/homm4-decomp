@@ -90,6 +90,16 @@ namespace
 		int                 size;
 	};
 
+	// The buttons lie in five rows of four. In a row with fewer of them they move to its middle.
+	//
+	//      0 hall          1 fort          2 tavern        3 blacksmith
+	//      4 dwelling 1    5 dwelling 3    6 dwelling 5    7 dwelling 7
+	//      8 dwelling 2    9 dwelling 4   10 dwelling 6   11 dwelling 8
+	//     12 mage guild   13 library 1    14 library 2    15 *
+	//     16 caravan      17 shipyard     18 *            19 *
+	//
+	// * stands for a building that the other towns do not have there. A town of might has no guild
+	// and no library: 12 to 15 are its training grounds, arena, magic dampener and breeding pit.
 	DATA_AT(0x0097e210)
 	t_button_map const k_common_buttons[] =
 	{

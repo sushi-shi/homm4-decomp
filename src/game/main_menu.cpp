@@ -280,6 +280,9 @@ t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_pl
 
 // The setups say who sits at which computer. A computer player is moved by the machine of the last
 // human player before it, or by that of the first human if there is none before it.
+//
+//     player     computer  human 1  computer  computer  human 2  computer
+//     machine    1         1        1         1         2        2
 VA(0x0076b630, 0x1ce)
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {

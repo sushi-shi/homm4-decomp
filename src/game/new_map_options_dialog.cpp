@@ -519,13 +519,13 @@ void t_new_map_options_dialog::begin(t_button* button)
 	for (int i = 0; i < k_max_players; i++)
 		m_player_setup[i].name = m_controls[i].name_window->get_text();
 	set_guard_move_preference(m_guards_move);
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
 void t_new_map_options_dialog::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

@@ -366,7 +366,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_new_map_options_dialog> options_dialog;
 
 		options_dialog = new t_new_map_options_dialog(t_window::get_main_window(), header.get_map_header(0));
-		if (options_dialog->run_modal() == 0)
+		if (options_dialog->run_modal() == t_new_map_options_dialog::k_result_cancel)
 			return NULL;
 		dialog->close();
 		paint_windows();

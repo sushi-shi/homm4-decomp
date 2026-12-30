@@ -439,7 +439,7 @@ void t_buy_building_window::building_click(t_button* button, int building)
 	t_counted_ptr<t_buy_building_detail> dialog =
 		new t_buy_building_detail(m_town, t_town_building(building), this, m_frame);
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_buy_building_detail::k_result_cancel)
 		return;
 	if (!m_frame->can_act())
 	{

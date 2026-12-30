@@ -129,13 +129,13 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 void t_buy_building_detail::buy(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_buy;
 	close();
 }
 
 void t_buy_building_detail::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

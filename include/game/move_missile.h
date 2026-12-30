@@ -33,6 +33,14 @@ protected:
 	t_combat_actor&                                               m_missile;
 	int                                                           m_speed;
 	t_map_point_3d                                                m_remainder; // of the last step, times the distance
+	// Of an arcing missile: after k of its n steps it is 2 * k * (n - k) above the straight way,
+	// and each step adds 4 less than the one before. With four steps:
+	//
+	//     above      0     6     8     6     0
+	//                            o
+	//                      o           o
+	//                o                       o
+	//     step           +6    +2    -2    -6
 	int                                                           m_rise;      // of an arcing missile with the next step
 	t_map_point_3d                                                m_end;
 }; // SIZE(t_move_missile, 0x9c)

@@ -58,7 +58,7 @@ private:
 template <class t_subexpression>
 t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
 	std::unique_ptr<t_subexpression> left_subexpression, std::unique_ptr<t_subexpression> right_subexpression)
-	: m_left_subexpression_ptr(left_subexpression), m_right_subexpression_ptr(right_subexpression)
+	: m_left_subexpression_ptr(std::move(left_subexpression)), m_right_subexpression_ptr(std::move(right_subexpression))
 {
 }
 
@@ -140,7 +140,7 @@ private:
 template <class t_subexpression>
 t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
 	std::unique_ptr<t_subexpression> subexpression)
-	: m_subexpression_ptr(subexpression)
+	: m_subexpression_ptr(std::move(subexpression))
 {
 }
 
@@ -182,6 +182,18 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 };
+
+// These compare the operands, for a kind that is made of others. Without them a standard compiler prefers the operator
+// for any two expressions of editor_script_expression.h to the template for t_editor_script_binary_expression, and that
+// operator calls equals, which is where the question comes from: it never ends. Visual C++ 6 takes the template.
+template <t_script_numeric_expression_type t_type>
+inline bool operator==(t_editor_script_binary_arithmetic_expression<t_type> const& left,
+                       t_editor_script_binary_arithmetic_expression<t_type> const& right)
+{
+	typedef t_editor_script_binary_expression<t_editor_script_numeric_expression> t_operands;
+
+	return static_cast<t_operands const&>(left) == static_cast<t_operands const&>(right);
+}
 
 template <t_script_numeric_expression_type t_type>
 t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
@@ -250,7 +262,7 @@ public:
 template <t_script_numeric_expression_type t_type>
 t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(
 	std::unique_ptr<t_editor_script_numeric_expression> left, std::unique_ptr<t_editor_script_numeric_expression> right)
-	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
+	: t_editor_script_binary_arithmetic_expression<t_type>(std::move(left), std::move(right))
 {
 }
 
@@ -292,7 +304,7 @@ public:
 template <t_script_numeric_expression_type t_type>
 t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicative_expression(
 	std::unique_ptr<t_editor_script_numeric_expression> left, std::unique_ptr<t_editor_script_numeric_expression> right)
-	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
+	: t_editor_script_binary_arithmetic_expression<t_type>(std::move(left), std::move(right))
 {
 }
 
@@ -340,6 +352,15 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 };
+
+template <t_script_numeric_expression_type t_type>
+inline bool operator==(t_editor_script_unary_arithmetic_expression<t_type> const& left,
+                       t_editor_script_unary_arithmetic_expression<t_type> const& right)
+{
+	typedef t_editor_script_unary_expression<t_editor_script_numeric_expression> t_operands;
+
+	return static_cast<t_operands const&>(left) == static_cast<t_operands const&>(right);
+}
 
 template <t_script_numeric_expression_type t_type>
 t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(
@@ -452,6 +473,15 @@ protected:
 };
 
 template <t_script_boolean_expression_type t_type>
+inline bool operator==(t_editor_script_binary_logical_expression<t_type> const& left,
+                       t_editor_script_binary_logical_expression<t_type> const& right)
+{
+	typedef t_editor_script_binary_expression<t_editor_script_boolean_expression> t_operands;
+
+	return static_cast<t_operands const&>(left) == static_cast<t_operands const&>(right);
+}
+
+template <t_script_boolean_expression_type t_type>
 t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
 	std::unique_ptr<t_editor_script_boolean_expression> left, std::unique_ptr<t_editor_script_boolean_expression> right)
 	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(std::move(left), std::move(right))
@@ -532,6 +562,15 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 };
+
+template <t_script_boolean_expression_type t_type>
+inline bool operator==(t_editor_script_relational_expression<t_type> const& left,
+                       t_editor_script_relational_expression<t_type> const& right)
+{
+	typedef t_editor_script_binary_expression<t_editor_script_numeric_expression> t_operands;
+
+	return static_cast<t_operands const&>(left) == static_cast<t_operands const&>(right);
+}
 
 template <t_script_boolean_expression_type t_type>
 t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
@@ -634,6 +673,15 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 };
+
+template <t_script_boolean_expression_type t_type>
+inline bool operator==(t_editor_script_unary_logical_expression<t_type> const& left,
+                       t_editor_script_unary_logical_expression<t_type> const& right)
+{
+	typedef t_editor_script_unary_expression<t_editor_script_boolean_expression> t_operands;
+
+	return static_cast<t_operands const&>(left) == static_cast<t_operands const&>(right);
+}
 
 template <t_script_boolean_expression_type t_type>
 t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(

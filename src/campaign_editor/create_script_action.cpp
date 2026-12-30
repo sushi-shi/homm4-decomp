@@ -877,7 +877,7 @@ namespace
 	VA(0x0049be40, 0x44)
 	void t_sequence_subaction_listbox::Dropped(int nSrcIndex, CPoint pt)
 	{
-		DrawInsert(-1);
+		DrawInsert(LB_ERR);
 		if (nSrcIndex == LB_ERR)
 			return;
 

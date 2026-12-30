@@ -41,7 +41,7 @@ int find_item(CComboBox const& box, DWORD data)
 		if (box.GetItemData(i) == data)
 			return i;
 	}
-	return -1;
+	return CB_ERR;
 }
 
 VA(0x005fa060, 0xd4)
@@ -101,7 +101,7 @@ int find_item(CListBox const& box, DWORD data)
 		if (box.GetItemData(i) == data)
 			return i;
 	}
-	return -1;
+	return LB_ERR;
 }
 
 VA(0x005fa5f0, 0x5a)

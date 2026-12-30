@@ -4879,7 +4879,7 @@ void t_battlefield::choose_berserk_melee_action()
 	count = targets.size();
 
 	t_combat_creature_list::iterator position;
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_battlefield_id(),
+	int                              index = (*m_random)(count, k_no_battlefield_id, m_acting_creature->get_battlefield_id(),
 	                                                     k_combat_random_berserk_melee);
 
 	for (position = targets.begin(); position != targets.end(); position++)
@@ -4939,7 +4939,8 @@ void t_battlefield::choose_berserk_ranged_action()
 		return;
 	}
 
-	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_battlefield_id(), k_combat_random_berserk_ranged);
+	int index = (*m_random)(targets.size(), k_no_battlefield_id, m_acting_creature->get_battlefield_id(),
+	                        k_combat_random_berserk_ranged);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{

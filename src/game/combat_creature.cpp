@@ -186,7 +186,7 @@ void t_combat_creature::initialize()
 	m_artifact_spell_cost = 0;
 	m_blocking = false;
 	m_block_chance = 0;
-	m_battlefield_id = 0;
+	m_battlefield_id = k_no_battlefield_id;
 	m_defending = false;
 	m_got_bad_luck = false;
 	m_got_bad_morale = false;
@@ -1206,7 +1206,7 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	int                      high = get_damage_high();
 	int                      damage = 0;
 	int                      i;
-	int                      target_id = 0;
+	int                      target_id = k_no_battlefield_id;
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
 	if (creature != NULL)
@@ -2732,7 +2732,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 VA(0x005f3080, 0x44)
 void t_combat_creature::check_morale()
 {
-	m_morale_roll = get_battlefield().get_random()(10, 0, get_battlefield_id(), k_combat_random_morale);
+	m_morale_roll = get_battlefield().get_random()(10, k_no_battlefield_id, get_battlefield_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
@@ -2971,7 +2971,7 @@ void t_combat_creature::check_blocking()
 		return;
 	if (m_block_chance <= 0)
 		return;
-	if (get_battlefield().get_random()(100, get_battlefield_id(), 0, k_combat_random_block) >= m_block_chance)
+	if (get_battlefield().get_random()(100, get_battlefield_id(), k_no_battlefield_id, k_combat_random_block) >= m_block_chance)
 		return;
 	m_blocking = true;
 }

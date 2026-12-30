@@ -2636,7 +2636,7 @@ member copy_on_write_ptr_details::t_body::count	1	-	2	amount
 member std::pair::second in actor_sequence.cpp	-1	-	4	named	k_no_subtype: the type has none of that keyword
 member std::pair::second in actor_sequence.cpp	0	-	1	number	
 member std::pair::second in adventure_map.cpp	-1	-	3	no name	-1: the ferry has no group yet
-member std::pair::second in network_player_map.cpp	-1	-	1	no name	a network id, -1: no such player
+member std::pair::second in network_player_map.cpp	-1	-	1	named	k_no_network_id
 member t_abstract_adventure_map::t_impl::m_next_placement_num	0	-	1	number	
 member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	1	-	5	number	
 member t_abstract_adventure_tile::m_intersecting_object_ids	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone

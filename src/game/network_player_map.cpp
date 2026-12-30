@@ -5,6 +5,9 @@
 #include "network_manager.h"
 #include "player_setup.h"
 
+// Never read: who asks for the computer of a player asks contains() first. The name is ours.
+static unsigned long const k_no_network_id = -1;
+
 VA(0x007db460, 0xa8)
 t_network_player_map::t_network_player_map()
 {
@@ -29,7 +32,7 @@ unsigned long t_network_player_map::get_network_id(t_player_color color) const
 	const_iterator id = find(color);
 
 	if (id == end())
-		return -1;
+		return k_no_network_id;
 	return id->second;
 }
 

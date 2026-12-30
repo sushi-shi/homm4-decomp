@@ -2,6 +2,7 @@
 
 #include "editor_test.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <map>
@@ -43,6 +44,17 @@ namespace editor_test
 			throw std::runtime_error(description);
 	}
 
+	void turn_to(dialogs::Dialog& dialog, dialogs::Page& page)
+	{
+		auto& sheet = dynamic_cast<dialogs::Sheet&>(dialog);
+		auto const& pages = sheet.pages();
+
+		for (auto* control : dialog.children())
+			if (auto* tabs = dynamic_cast<dialogs::TabStrip*>(control))
+				tabs->choose(std::find(pages.begin(), pages.end(), &page) - pages.begin());
+		check(sheet.activePage() == &page, "The sheet did not turn to \"" + page.text() + "\".");
+	}
+
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id)
 	{
 		auto& sheet = dynamic_cast<dialogs::Sheet&>(dialog);
@@ -50,7 +62,7 @@ namespace editor_test
 		for (auto* page : sheet.pages())
 			if (page->id() == id)
 			{
-				sheet.setActivePage(*page);
+				turn_to(dialog, *page);
 				check(!page->text().starts_with('%'), "Untranslated tab title " + std::to_string(id));
 				return *page;
 			}

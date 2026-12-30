@@ -35,6 +35,8 @@ namespace editor_test
 
 	// Throws std::runtime_error with the description.
 	void check(bool ok, std::string const& description);
+	// Turns the sheet to this page by its tab, as the player does. It is an error if the page in front refuses to go.
+	void turn_to(dialogs::Dialog& dialog, dialogs::Page& page);
 	// Turns the sheet to its page with this number, whose title has to be translated.
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id);
 

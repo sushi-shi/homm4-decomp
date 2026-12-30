@@ -322,7 +322,7 @@ namespace
 			{
 				if (page->id() != IDD_MAP_PROPERTIES_ALLOWED)
 					continue;
-				sheet.setActivePage(*page);
+				editor_test::turn_to(dialog, *page);
 				check(!page->text().starts_with('%'), "Untranslated restriction title.");
 				auto& list = page->get<CheckList>(IDC_ALLOWED_LIST);
 

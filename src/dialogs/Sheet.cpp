@@ -136,7 +136,12 @@ void Sheet::setActivePage(Page& page)
 
 void Sheet::onTab()
 {
-    setActivePage(*m_pages[static_cast<size_t>(m_tabs.selected())]);
+    Page& chosen = *m_pages[static_cast<size_t>(m_tabs.selected())];
+    if (m_active && m_active != &chosen && !m_active->onLeave()) {
+        m_tabs.select(static_cast<i32>(std::find(m_pages.begin(), m_pages.end(), m_active) - m_pages.begin()));
+        return;
+    }
+    setActivePage(chosen);
 }
 
 void Sheet::pressKey(KeyPress press)
@@ -152,8 +157,11 @@ void Sheet::pressKey(KeyPress press)
 
 void Sheet::onOK()
 {
-    if (m_active)
+    if (m_active) {
         m_active->onHide();
+        if (!m_active->onLeave())
+            return;
+    }
     for (Page* page : m_pages)
         if (page->m_initialized && !page->onApply())
             return;

@@ -159,6 +159,19 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
+// The cells to which a creature climbs down lie along the four sides, not at the corners. They are
+// the upper left cells of its footprint, here for a creature of 2 x 2 cells and a tower of 5 x 5:
+//
+//     . . o o o o . . .
+//     . . . . . . . . .
+//     o . # # # # # o .     #  the tower
+//     o . # # # # # o .     o  where the creature can stand
+//     o . # # # # # o .
+//     o . # # # # # o .
+//     . . # # # # # . .
+//     . . o o o o . . .
+//     . . . . . . . . .
+//
 // Evidence: the places of the two asserts and the lengths of their conditions are those of the
 // debug build, the words are ours.
 VA(0x0060cae0, 0x120)
@@ -386,6 +399,14 @@ void t_combat_path_finder::initialize()
 //
 // Where an obstacle ends the way on foot, the attack reaches farther: these cells are not
 // `is_reached` but `is_in_attack_reach`, up to the range of the attack.
+//
+// The eight steps on the map, and the halves of a cell that each adds to `attack_distance`. Those
+// with 3 are the odd directions, which cost half more; those of the upper row lead into the castle:
+//
+//               column - 1    column    column + 1
+//     row - 1    north 3    northeast 2    east 3
+//     row        northwest 2     .         southeast 2
+//     row + 1    west 3     southwest 2    south 3
 VA(0x0060d610, 0x871)
 void t_combat_path_finder::generate_paths()
 {

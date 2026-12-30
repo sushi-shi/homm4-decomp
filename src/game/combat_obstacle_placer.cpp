@@ -303,6 +303,21 @@ void t_combat_obstacle_placer::clear_rect(t_map_rect_2d const& rect)
 // back row of the loose formation, step by step what lies between the two, and the last place of
 // the square formation, which is farther behind. In a siege the defender stands in the castle, but
 // the ground in front of the gate has to be free.
+//
+// The side of the attacker, with the map turned so that the rows run across and the enemy is above.
+// The numbers are the first and the last row and column that are cleared:
+//
+//     column  48  52       61    67       76   81
+//     row 73  +--------------------------------+
+//             |         places 0 2 4 6         |
+//         79  +--------------------------------+
+//              \                              /     one column less on each side
+//               \                            /      with every row
+//         82     +--------------------------+
+//                 |      places 1 3 5     |
+//         88      +-----------------------+
+//                          |  6  |                  the last place of the square formation
+//         94               +-----+
 VA(0x006095a0, 0x25c)
 void t_combat_obstacle_placer::clear_start_positions()
 {
@@ -368,6 +383,13 @@ void t_combat_obstacle_placer::clear_start_positions()
 }
 
 // The way bends at random.
+// The middle of the line from the point to the next goes to one side, by up to a quarter of the
+// length of the line. Then each half does the same, until its ends lie beside each other:
+//
+//                  m
+//                / : \              m  the middle after the move
+//              /   :   \            :  at most a quarter of the line
+//     point  - - - - - - -  next
 VA(0x00609800, 0x25f)
 void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point_2d const& end, int width)
 {
@@ -540,6 +562,18 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 	return result * terrain_weight;
 }
 
+// What changes around a new obstacle, here one of 4 x 4 cells:
+//
+//     a a a a a a a a a a     #  its cells: the overlap weights are added
+//     a c c c c c c c c a     a  and everything inside: the adjacent weights are added
+//     a c c c c c c c c a     c  and #: the chance of another obstacle rises from 20 to 200 in a
+//     a c c # # # # c c a        thousand
+//     a c c # # # # c c a
+//     a c c # # # # c c a     a goes 3 cells beyond the obstacle, c (rows + columns - 2) / 3 cells,
+//     a c c # # # # c c a     here 2. The cells that are examined next always go 2 beyond it.
+//     a c c c c c c c c a
+//     a c c c c c c c c a
+//     a a a a a a a a a a
 VA(0x00609f50, 0x456)
 void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_point_2d const& position)
 {

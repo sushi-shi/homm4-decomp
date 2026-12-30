@@ -15,6 +15,7 @@
 
 class t_edit_adv_object_context;
 class t_edit_script_context_info;
+class t_editor_hero;
 class t_editor_ownable_adv_object;
 
 namespace editor
@@ -23,6 +24,10 @@ namespace editor
 	t_player_color selected_owner(dialogs::Dialog& dialog);
 	// Puts a panel with its texts in place of a frame, which goes.
 	void place_panel(dialogs::Dialog& owner, i32 frame, dialogs::Dialog& panel);
+	// The number in an edit, brought into the range. One without a number has 0.
+	i32 number_in(dialogs::Dialog const& dialog, i32 edit, i32 minimum, i32 maximum);
+	// Writes the nearest number of the range into the edit if its number lies outside.
+	void limit_number(dialogs::Dialog& dialog, i32 edit, i32 minimum, i32 maximum);
 	bool choose_spell(t_spell& spell, std::bitset<k_spell_count> const& allowed = ~std::bitset<k_spell_count>());
 	bool choose_artifact_priority(t_artifact_set const& available, t_artifact_type& type, t_ai_importance& priority);
 	// An artifact, with the spell of a scroll. nullptr if the player cancelled.
@@ -31,6 +36,9 @@ namespace editor
 	// The same with a number of them. The second begins with what there is, and says whether the player accepted.
 	std::unique_ptr<t_editor_artifact> choose_artifacts(i32& amount);
 	bool change_artifacts(std::unique_ptr<t_editor_artifact>& artifact, i32& amount);
+
+	// A new hero for an army. nullptr if the player cancelled. hero_properties.cpp
+	std::unique_ptr<t_editor_hero> create_hero(t_edit_script_context_info const& context, std::string const& title = {});
 
 	// A hero's portrait for the control IDC_PORTRAIT, empty for -1.
 	dialogs::Image portrait_picture(i32 portrait_id);

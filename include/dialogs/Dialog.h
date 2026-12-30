@@ -215,6 +215,9 @@ public:
     // The page comes to the front, after onInit the first time, and goes.
     virtual void onShow();
     virtual void onHide() { takeValues(); }
+    // Whether the player may turn from this page, which is in front, to another one or accept the sheet. A page that
+    // says no tells the player why.
+    virtual bool onLeave() { return true; }
     // Whether OK may go on. The sheet asks each page that was made before it
     // calls onOK on any, and stays open if one says no.
     virtual bool onApply() { return true; }

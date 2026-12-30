@@ -84,6 +84,8 @@ struct MenuItem {
     i32 command = 0;
     // As in the text files: "&Save\tCtrl+S".
     std::string text;
+    // The mark in the context menu of a dialog, which has no CommandState.
+    bool checked = false;
     std::unique_ptr<Menu> submenu;
 };
 

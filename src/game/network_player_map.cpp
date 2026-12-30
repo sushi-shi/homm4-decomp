@@ -5,7 +5,7 @@
 #include "network_manager.h"
 #include "player_setup.h"
 
-// Never read: who asks for the computer of a player asks contains() first. The name is ours.
+// Dead in retail (never reached): check_player_passwords asks contains() first. The name is ours.
 static unsigned long const k_no_network_id = -1;
 
 VA(0x007db460, 0xa8)

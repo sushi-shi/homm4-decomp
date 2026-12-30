@@ -37,7 +37,7 @@ public:
 protected:
 	void close_click(t_button* button);
 	void display_artifact_location();
-	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is NULL for the first color
+	void obelisk_clicked(t_button* button, t_obelisk_color color); // NULL from the constructor, for its color
 	void reveal_picture(int count, int* order);                    // the order is not used
 
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;

@@ -11,7 +11,7 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | 0 or 1 as bool | 0 | 0 | 0 | a number where a bool is wanted |
 | [x] | true or false as number | 0 | 0 | 0 | a bool where a number is wanted |
 | [x] | number for an enum | 0 | 0 | 0 | a case or a comparison with a bare number although the other side is an enum |
-| [ ] | enum kept as int | 6 | 26 | 0 | a member, parameter, result or variable of a whole type that meets the values of one enum and of no other |
+| [x] | enum kept as int | 0 | 32 | 0 | a member, parameter, result or variable of a whole type that meets the values of one enum and of no other |
 | [x] | bare number | 0 | 49 | 0 | 3 or more, outside of constants, tables and enums |
 | [x] | needless cast | 0 | 9 | 0 | to the type that the value has already, or a step of an enum without enum_add or enum_incr |
 | [x] | reinterpret_cast | 0 | 7 | 0 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |
@@ -35,6 +35,6 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | evidence | 0 | 0 | 0 | an Evidence paragraph longer than six lines |
 | [x] | address in a comment | 0 | 0 | 0 | outside of an Evidence paragraph |
 | [x] | score in a comment | 0 | 0 | 0 | a percentage, or what makes a function exact |
-| [ ] | warning of clang | 1 | 12 | 0 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
-| [ ] | said to be unused | 1 | 0 | 0 | a comment that calls something unused, without the heading Dead in retail |
+| [x] | warning of clang | 0 | 13 | 0 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
+| [x] | said to be unused | 0 | 1 | 0 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

@@ -124,7 +124,6 @@ enum kept as int	include/game/string_pair.h	*t_char_ptr_pair::value: *	The numbe
 enum kept as int	src/game/combat_window.cpp	*choose_center_point/i: *	The debug build has the function with an i++: enum_incr would be one call more.
 enum kept as int	include/game/key_event.h	*t_key_event::code: *	The code of an event is that of a key or a character.
 enum kept as int	include/game/puzzle_window.h	*t_puzzle_window::m_selected_color: *	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
-number for an enum	src/game/adventure_ai.cpp	army->get_patrol_type() == -1*	A mistake of the game: the author meant the radius of the patrol, which is -1 without one.
 needless cast:step of an enum	src/game/adv_shrine.cpp	*get_alignment() + k_skill_life*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/ai_value.cpp	*k_skill_life + alignment*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/get_artifact_damage_modifier.cpp	*alignment + k_skill_life*	The debug build has no call of enum_add there.
@@ -171,7 +170,7 @@ bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a pa
 bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
 bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.
 bare number:loop bound	src/game/ai_value.cpp	for (i = 0; i < 4; i++)	The places from k_artifact_slot_misc_1 to k_artifact_slot_misc_4.
-bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position??????7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.
+bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position*7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.
 bare number:array size	src/game/mage_guild_window.cpp	static int const k_spell_positions*?3? =	At most three spells of a level and an alignment, listed right there.
 bare number:array size	src/game/player.cpp	static int const k_victory_points*?5? =	The five steps that the function behind the table tells apart.
 bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
@@ -193,8 +192,6 @@ bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into t
 bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
 bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
 bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name.
-bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
-bare number:in code	*	*resolution*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
 bare number:bit field	*	* : [0-9]*;*	The width of the field in bits; its name stands in front.
 bare number:in code	include/game/*	*const k_*[[]][[]*	The size of a row of the table, which its source gives as well.
 bare number:in code	src/game/default_artifacts.cpp	*	What one artifact gives; the function around it says which one.
@@ -270,7 +267,7 @@ warning of clang:conditional-uninitialized	src/game/dialog_file.cpp	*color < cou
 warning of clang:conditional-uninitialized	src/game/dialog_teleporter_entrance.cpp	*mini_map->*	Not read before it has a value: the loop always runs at least once.
 warning of clang:conditional-uninitialized	src/game/hue_pixel.cpp	return *(red, green, blue);	Never happens: a hue goes from 0 to 767. adjust_hue() lets 768 pass, but nothing asks for such a hue.
 warning of clang:sometimes-uninitialized	src/game/draw_adventure_tile.cpp	default:	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
-warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == 1280)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
+warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == k_high_resolution_width)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
 warning of clang:conditional-uninitialized	src/game/mana_leech.cpp	*result_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:sometimes-uninitialized	src/game/material_pile.cpp	default:	Never happens: there are only these seven materials, and an assert stands there.
 warning of clang:conditional-uninitialized	src/game/os_file.cpp	*CreateFile(*access,*	Retail bug, with a remark there.
@@ -301,10 +298,10 @@ warning of clang:shadow	src/game/combat_window.cpp	*t_combat_random_number_gener
 warning of clang:shadow	src/game/dialog_mana_vortex.cpp	t_hero? hero = *	The hero at the same place of the second army; the outer one is not read behind it.
 warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loop for the computer player with its own variable. The outer one gets its value in the loop below.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
-warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
+warning of clang:shadow	src/game/run_combat.cpp	*armies[[]k_combat_side_count] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
 warning of clang:parentheses	src/game/ai_combat_data_cache.cpp	= enemy.get_attack_range() + *	Retail bug, with a remark at the function.
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
-warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
+warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == k_unlimited_patrol_radius*	Retail bug, with a remark there: the author asks for the kind of the patrol and means its radius, which is -1 without a limit.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
 warning of clang:implicit-fallthrough	src/game/adventure_ai.cpp	case k_building_fort:	May be meant: the next case adds to the result, so the computer counts for a City Hall what a fort is worth, too.
 warning of clang:implicit-fallthrough	src/game/windows_game.cpp	case WM_LBUTTONDBLCLK:	Retail bug, with a remark there.
@@ -385,7 +382,6 @@ bare number:in code	*	*get_basic_spell_power(k_spell_mana, 0, 100)*	The power wi
 bare number:in code	*	*get_attacks(*) + 1) */ 4;	The mean of the two damages, and of one attack and all of them: two times a half.
 bare number:in code	*	** target.get_number() / 4;	The mean of the two damages, and of one attack and all of them: two times a half.
 bare number:in code	*	*get_random_parchment([0-9]);	The level of the spell.
-bare number:in code	*	if (row->size() > [0-9])	The column that the next line reads may be missing.
 bare number:in code	*	if (item->m_count < 9999)	So many can be bought at once.
 bare number:in code	include/game/adventure_map.h	m_victory_timer = 3;	Nobody counts it down; the saved game keeps it.
 bare number:in code	include/game/circle_calculator.h	m_point_count = [48];	The points that the lines above have set.
@@ -475,7 +471,6 @@ bare number:in code	src/game/sound.cpp	if (volume >= 100)	A percentage.
 bare number:in code	src/game/adv_blacksmith.cpp	result.reserve(22);	About so many artifacts are found.
 bare number:in code	src/game/adv_fountain.cpp	*amount*12*	The least that a hero gets.
 bare number:in code	src/game/adv_fountain.cpp	dialog->add_*(20*true);	The percentage that the icon shows.
-bare number:in code	src/game/adv_mana_vortex.cpp	*k_registration(k_adv_object_mana_recharger, 5);	The subtype that the object is registered for.
 bare number:in code	src/game/adv_move_booster.cpp	*amount = *	What the object of the case gives.
 bare number:in code	src/game/adv_move_booster.cpp	show_dialog(army, 200, *	The dialog shows the movement that the creatures get.
 bare number:in code	src/game/adv_object_list_image.cpp	*k_*_buildings*	At how many buildings the bar is full.
@@ -484,7 +479,7 @@ bare number:in code	src/game/*	int k_* = [0-9]*;	A variable of the game with a n
 bare number:in code	src/game/adventure_treasure_map.cpp	int gray = (red + green + blue) / 3;	The mean of the three colors.
 bare number:in code	src/game/adventure_ai.cpp	if (m_map.get_day() % 3 == 0*	Every third day the army looks at the whole map.
 bare number:in code	src/game/adventure_ai.cpp	int day = m_map.get_day() % 5;	Every fifth day the caravans are looked at.
-bare number:in code	src/game/adventure_ai.cpp	int chance = army.get_patrol_radius() == -1 ? 3 : 2;	One of so many times and one more, as the comment below says.
+bare number:in code	src/game/adventure_ai.cpp	int chance = army.get_patrol_radius() == k_unlimited_patrol_radius ? 3 : 2;	One of so many times and one more, as the comment below says.
 bare number:in code	src/game/adventure_ai.cpp	*best_step_count > 3*	No farther away than three steps.
 bare number:in code	src/game/adventure_ai.cpp	if (count >= [34])	For the size of the map in the case above.
 bare number:in code	src/game/adventure_ai.cpp	*seed_position(points, army->get_max_movement() + 400);	So much farther than the army comes in a day, for what stands beside its way.
@@ -510,7 +505,6 @@ bare number:in code	src/game/ai_value.cpp	float *factor = effect.get_amount() / 
 bare number:in code	src/game/ai_value.cpp	while (!artifacts.empty() && count < 4)	So many exchanges are tried at most.
 bare number:in code	src/game/army.cpp	*experience * (hero.get_level() - 1) / 10;	A tenth more for each level.
 bare number:in code	src/game/army.cpp	if (experience < own_experience * 3)	Three times as strong as the other army.
-bare number:in code	src/game/artifact_effect.cpp	m_set = [34];	The number of the set, as in the cases before it.
 bare number:in code	src/game/bink_wrapper.cpp	*_bits == [456])	The bits of a color in a pixel; the constant of Bink has the same numbers in its name.
 bare number:in code	src/game/cache_base.cpp	*get_total_physical_memory() / 8*	An eighth of the memory.
 bare number:in code	src/game/campaign_file.cpp	int *size = 4096;	The bytes that are read at a time.
@@ -523,13 +517,11 @@ bare number:in code	src/game/creature_array.cpp	result += 1000;	What a lighthous
 bare number:in code	src/game/creature_detail_display.cpp	*create_text(*, 12);	The height of the font.
 bare number:in code	src/game/creature_stack.cpp	int result = get_combat_movement() * 11 / 25 + 1200;	The formula of what the function is named after.
 bare number:in code	src/game/creature_stack.cpp	*result* 3000*	The most that a creature can move in a day without a bonus.
-bare number:in code	src/game/dialog_campaign.cpp	size = 3;	The number of the picture, by the size of the map.
 bare number:in code	src/game/dialog_campaign.cpp	time = m_voice_over_time * 1000;	From seconds to milliseconds.
 bare number:in code	src/game/dialog_campaign.cpp	m_voice_text->set_scroll_position(20);	In pixels.
 bare number:in code	src/game/dialog_campaign.cpp	int volume = get_sound_volume() - 700;	In hundredths of a decibel: the music stays below the voice.
 bare number:in code	src/game/dialog_campaign.cpp	/ (abstract_sound->get_bits_per_sample() * *	The bits of a byte.
 bare number:in code	src/game/sound.cpp	*wBitsPerSample / 8 * *	The bits of a byte.
-bare number:in code	src/game/dialog_caravan_view.cpp	add_caravans_for_town(town, -1000);	A number that no player has: nobody is left out.
 bare number:in code	src/game/dialog_combat_creature.cpp	create_text_window(*, 16, *	The height of the font.
 bare number:in code	src/game/dialog_combat_creature.cpp	*get_combat_movement() / 300*	The dialog shows the movement in steps of this size.
 bare number:in code	src/game/dialog_combat_results.cpp	add_text(text, "combat_results_text", 20, true, true);	The height of the font.
@@ -574,8 +566,8 @@ bare number:in code	src/game/skill_properties.cpp	if (size < [58]2)	The size in 
 bare number:in code	src/game/mage_guild_window.cpp	*if (level == [34])	The third and the fourth level have the pictures of the first and the second.
 bare number:in code	src/game/main_menu.cpp	window->init_text_only(*, 90000, *	A time in milliseconds.
 bare number:in code	src/game/main_menu.cpp	t_item_locker *locker(m_items, *	The comment above says what is wrong with the number.
-bare number:in code	src/game/map_renderer.cpp	object.draw_subimage_to(*, pos, 8);	About half of k_opaque_alpha: the object shines through what covers it. A name for it in front would turn t_map_renderer::t_impl::dirty (0x0077ed10).
-bare number:in code	src/game/mini_map_renderer.cpp	color = alpha_blend16(color, 0, 5);	The opacity of the shadow at the border of the unknown.
+bare number:in code	src/game/map_renderer.cpp	object.draw_subimage_to(*, pos, 8);	An opacity, 8 of the 15 of k_opaque_alpha: the part of an object that something covers is drawn over it and shines through. An amount and no kind of thing, at one place; k_covering_alpha of battlefield.cpp is the same 8 for what stands in front, so it is no name for this.
+bare number:in code	src/game/mini_map_renderer.cpp	color = alpha_blend16(color, k_black, 5);	The opacity of the shadow at the border of the unknown.
 bare number:in code	src/game/mine.cpp	m_cost[[]*	What a mine on the vein costs.
 bare number:in code	src/game/mp3_stream.cpp	int layer = 3;	The layer of an mp3.
 bare number:in code	src/game/network_peer.cpp	int *buffer_size = size + 100;	Room for what compress needs beyond the message.
@@ -584,7 +576,6 @@ bare number:in code	src/game/player.cpp	result += 10;	What each building gives, 
 bare number:in code	src/game/player.cpp	while (best_option != last && ++count <= 3)	The three best.
 bare number:in code	src/game/player.cpp	index = [34];	The column of the table above, by the ratio.
 bare number:in code	src/game/random_monster.cpp	count = (2 * experience + 3 * creature_experience - 1) / (3 * creature_experience);	Two thirds, rounded up.
-bare number:in code	src/game/random_monster.cpp	get_random_monster_experience_range(3, minimum, maximum);	A monster of any level gets the range of this one.
 bare number:in code	src/game/recruit_dialog.cpp	*m_traits->*ense * 10)*	The dialog shows ten times the factor.
 bare number:in code	src/game/*	m_scrollbar->set_page_size((* + 4) / 5);	A fifth of the range, rounded up.
 bare number:in code	src/game/scrollbar.cpp	m_page_size = (m_max_value - m_min_value) / 5;	A fifth of the range.
@@ -619,7 +610,6 @@ bare number:in code	src/game/turn_duration_timer.cpp	*seconds* / 1000;	From mill
 bare number:in code	src/game/turn_duration_timer.cpp	*seconds * 60*	The seconds of a minute.
 bare number:in code	src/game/windows_game.cpp	static int g_desktop_color_bits = 16;	The bits of a pixel.
 bare number:in code	src/game/windows_game.cpp	*MAKEINTRESOURCE(k_game_cursor)*	The size of the cursor, in pixels.
-bare number:in code	src/game/windows_game.cpp	if (windows_key >= 32 && windows_key <= 127)	The printable characters.
 bare number:in code	src/game/windows_game.cpp	int *size = 127;	Doubles until the name fits.
 bare number:in code	src/game/windows_game.cpp	*dwRGBBitCount == 16*	The bits of a pixel.
 bare number:in code	src/game/windows_game.cpp	*g_desktop_color_bits <= 8)	The bits of a pixel.
@@ -652,7 +642,6 @@ bare number:array size	src/game/dialog_teleporter_entrance.cpp	char *name[[]128]
 bare number:in code	src/game/dib_section.cpp	header.biBitCount = pixel_size [*] 8;	The bits of a byte.
 bare number:in code	src/game/skill_choice_dialog.cpp	int font_size = 20;	The height of the letters.
 bare number:in code	src/game/skill_choice_dialog.cpp	if (high > 99)	More than two digits. The remark there says what is known.
-bare number:in code	src/game/windows_game.cpp	*mode->dwWidth != *	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
 bare number:in code	src/game/windows_game.cpp	if (format.dwRGBBitCount != 16)	The bits of a pixel; the game draws with 16.
 needless cast:same type	src/game/abstract_adventure_map.cpp	*static_cast<int>(get_size()));	The original costs one to five units of the inliner more than the plain line. The remark there says what was tried.
 placeholder	include/game/combat_random_number_generator.h	*k_combat_random_unknown_*	Nobody asks for it: only the number of the purposes says that it was there.
@@ -735,3 +724,50 @@ device for the inliner:only set, with a heading that nothing proves	src/game/dia
 device for the inliner:only set, with a heading that nothing proves	src/game/dialog_network_join.cpp	*t_counted_ptr<t_window> unused_window; *	Complete's own: 0x006d3cb0 sets four bytes of the frame to zero behind the help, and from there on its table of exceptions releases them.
 device for the inliner:only set, with a heading that nothing proves	src/game/dialog_network_setup.cpp	*t_counted_ptr<t_window> unused_window; *	Complete's own: the game sets it to zero, and releases it at 0x006e489f.
 said to be unused	include/game/abstract_script_action.h	*without it no factory exists*	The line does something: it makes the compiler construct the factory.
+same enum twice	include/game/dialog_caravan_creation.h	t_dialog_caravan_creation::t_result *	The answers of this dialog alone: cancel() and ok_clicked() make them, and nobody reads them. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_choose_lord.h	t_dialog_choose_lord::t_result *	The answers of this dialog alone: cancel_clicked() and ok_clicked() make them, t_town_window::choose_lord reads them. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_coliseum.h	t_dialog_coliseum::t_result *	The answers of this dialog alone: cancel_clicked() and ok_clicked() make them, t_adv_coliseum reads whether a hero fights. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_file.h	t_dialog_file::t_result *	The answers of the dialogs for loading and saving, which derive from it: cancel_click() and their finish() make them, who loads or saves reads them. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_magic_gem.h	t_dialog_magic_gem::t_result *	The answers of this dialog alone: close_click() and cancel_click() make them, t_adv_magic_gem reads whether the gem is gone. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_mana_vortex.h	t_dialog_mana_vortex::t_result *	The answers of this dialog alone: close_click() and cancel_click() make them, t_adv_mana_vortex and t_town_window read whether the vortex is used up. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_options_base.h	t_dialog_options_base::t_result *	The answers of the options, for a combat and for the map: cancel() and ok_clicked() make them, t_adventure_frame::options and the menu read them. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_password.h	t_dialog_password::t_result *	The answers of this dialog alone, a third one among them: ok_clicked(), cancel_clicked() and close_with_result() make them, t_main_menu::net_enter_password reads all three. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_tree_of_knowledge.h	t_dialog_tree_of_knowledge::t_result *	The answers of this dialog alone: close_clicked() and buy_clicked() make them, and nobody reads them. A buy at the tree is a level, that of t_dialog_charm an army. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/dialog_war_institute.h	t_dialog_war_institute::t_result *	The answers of this dialog alone: close_clicked() and buy_clicked() make them, and nobody reads them. A buy at the institute is a skill, that at the tree a level, that of t_dialog_charm an army. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/new_map_options_dialog.h	t_new_map_options_dialog::t_result *	The answers of this dialog alone: begin() and cancel() make them, do_adventure_map_dialogs() and start_tutorial() read them; t_scenario_dialog has the text of a scenario and begins it. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/recruit_dialog.h	t_recruit_dialog::t_result *	What is bought are creatures here and a building in t_buy_building_detail: purchase_clicked() and cancel_clicked() make the answers, the dwelling, the castle and the town read them. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	include/game/window_background.h	t_window_background::t_result *	The answers that belong to the keys Escape and Enter, by add_close_button() here and in t_basic_dialog. The dialogs with the same words derive from t_window, not from this class, and have handlers and keys of their own.
+same enum twice	src/game/dialog_teleporter_entrance.cpp	-  *	The answers of t_dialog_teleporter_entrance alone: ok_click(), close_click() and init_dialog() make them, and nobody reads them, for the callers take get_selected_exit(). Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	src/game/new_map_dialog.cpp	-  *	The answers of t_new_map_dialog alone: begin(), file_double_clicked() and cancel() make them, read_new_game() and net_host() read them. The two dialogs that it opens have their own. Each dialog is a class of its own under t_window, and a dialog of 2002, dialog_caravan_initial, has its t_result in its own class, too: W4t_result@t_dialog_caravan_initial.
+same enum twice	src/game/creature_ability_properties.cpp	*t_ability_column *	The columns of two tables, creature_abilities and Artifacts; some have the same title, the help text at another place.
+same enum twice	src/game/creature_traits.cpp	*t_creature_column *	The columns of two tables; that of the creatures and those of the artifacts and abilities have some titles in common, at other places.
+same enum twice	src/game/default_heroes.cpp	*t_hero_column *	The columns of two tables; that of the heroes and those of the artifacts, abilities and creatures begin with a keyword and a name.
+same enum twice	src/game/skill_properties.cpp	*t_skill_column *	The columns of two tables: skills has the titles of creature_abilities, and some of those of the others. Each unit reads its own table.
+enum kept as int:member	include/game/abstract_town.h	*::m_ai_importance: *	Unresolved: nothing proves the int. The campaign editor has t_ai_importance for the same byte of a map, and with it and a cast in the two readers all 187 functions of abstract_town stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:member	include/game/hero.h	*::m_ai_importance: *	Unresolved: nothing proves the int. The campaign editor has t_ai_importance for the same byte of a map, and with it and a cast in the two readers all 243 functions of hero stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:member	include/game/adv_map_point.h	*t_level_map_point_2d::level: *	The constructor fills it from an int without a cast: ??0t_level_map_point_2d@@QAE@HHH@Z. A place that does not exist has the level -1.
+enum kept as int:member	include/game/artifact_props.h	*::m_set: *	Unresolved: nothing proves the int. The class is newer than the debug build. With t_artifact_combination here, in init(), get_set() and get_combined_effect() all functions of artifact_effect, default_artifacts and hero stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:parameter	src/game/default_artifacts.cpp	* get_combined_effect(set): *	Unresolved: nothing proves the int. It goes into t_combined_effect::m_set, for which the same holds. So the type should go in, unless another program shows an int.
+enum kept as int:parameter	include/game/basic_dialog.h	*::set_default_result(result): *	It becomes m_modal_result, which run_modal gives back as an int: ?run_modal@t_window@@QAEH_N@Z. Each dialog has answers of its own, and yes_no_dialog() hands a bool over, which no enumeration takes without a cast.
+enum kept as int:parameter	include/game/dialog_password.h	*::close_with_result(result): *	It becomes m_modal_result, which run_modal gives back as an int: ?run_modal@t_window@@QAEH_N@Z. Its sister has an int, too: ?close_click_result@t_basic_dialog@@QAEXPAVt_button@@H@Z.
+enum kept as int:bit field	include/game/battlefield_cell.h	*::m_terrain_subtype: *	?set_terrain_type@t_battlefield_cell@@QAEXW4t_terrain_type@@H@Z fills it with an int, and each terrain numbers its own looks.
+enum kept as int:local	src/game/bitmap_layer.cpp	*::set_block_alpha/state: *	Unresolved: nothing proves the int. It is shifted into the bits of a block, which an enumeration can be as well: with t_block_opacity all 54 functions of the unit stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:local	src/game/building_traits.cpp	*read_traits/town: *	A loop over the rows of the table counts it up with town++. enum_incr is a call in the debug build, which has the length and the calls of ours in this function.
+enum kept as int:local	src/game/castle_gate.cpp	*::apply_damage/state: *	Computed from the hit points, and get_gate_cache takes it as an int: ?get_gate_cache@@YA?AVt_combat_object_model_cache@@W4t_town_type@@W4t_town_image_level@@HN@Z.
+enum kept as int:local	src/game/combat_creature.cpp	*t_combat_creature::write/i: *	One of the two armies. The debug build has the first 36 calls of the function at the same places, and enum_incr would be one more among them.
+enum kept as int:local	src/game/combat_escape_data.cpp	*::find_towns/i: *	The index of the arrays of both sides, and the code: with t_combat_side and enum_incr the function is 94.19.
+enum kept as int:local	src/game/combat_grid_colors.cpp	*read_combat_grid_colors/i: *	The index of t_combat_grid_colors::colors, compared without a sign, as only an unsigned int is.
+enum kept as int:local	src/game/combat_grid_colors.cpp	*read_combat_grid_colors/column: *	Where a group of four cells begins: the number of a cell in the group is added to it.
+enum kept as int:local	src/game/combat_obstacle_placer.cpp	*::clear_start_positions/side: *	The index of k_combat_start_position. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:result	src/game/dialog_network_setup.cpp	*find_next_color(): *	Unresolved: nothing proves the int. Both callers expand it, so no name of it is left. With t_player_color for the result, the parameter and the variables of the two callers all 188 functions of the unit stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:local	src/game/dialog_network_setup.cpp	*color: t_player_color in *	Unresolved: nothing proves the int. The result of find_next_color() or its parameter, for which the same holds. So the type should go in, unless another program shows an int.
+enum kept as int:local	src/game/hero_class_properties.cpp	*t_skill_weight_table/i: *	The index of the cells of a row, all from the first skill on, compared with a size() without a sign.
+enum kept as int:local	src/game/mage_guild_window.cpp	*::create_spell_icons/column: *	Unresolved: nothing proves the int. It is an index of two arrays only, and with t_guild_column all 91 functions of the unit stay the original's. So the type should go in, unless another program shows an int.
+enum kept as int:member	src/game/m*_renderer.cpp	*::t_impl::m_view_level: *	The renderer gives it back and takes it as an int: ?get_view_level@t_map_renderer@@QBEHXZ, ?set_view_level@t_map_renderer@@QAEXH@Z, and the same two of t_mini_map_renderer.
+enum kept as int:local	src/game/network_combat.cpp	*receive_combat_start/i: *	The index of the arrays of both sides, and the code: with t_combat_side and enum_incr the function is 98.30.
+enum kept as int:local	src/game/recruit_dialog.cpp	*::add_cost_icons/i: *	The index of the materials. The debug build has as many calls as this one, and enum_incr would be one more.
+enum kept as int:local	src/game/recruit_dialog.cpp	*::set_cost_windows/i: *	The index of the materials. The debug build has the same length and the same calls, and enum_incr would be one more.
+said to be unused	include/game/battlefield_cell.h	*ga has_gate, -- unused.	The legend of a drawing: the bit that no field of the cell takes.
+said to be unused	include/game/combat_path.h	*|    unused    |*	A drawing of the bits: the 14 that no field of the path takes.
+address in a comment	include/game/precompiled.h	*get_town_type_name (0x647570)*	The flag of a lever that says which two functions of the campaign editor it is for. Its row in docs/cleanup/levers.md has the same two.
+score in a comment	src/game/score_computer.cpp	*points  | +250 *	The share of the points for the time that the player gets, not how much is equal.

@@ -31,7 +31,14 @@
 
 #include <algorithm>
 
-int const k_guild_column_count = 3; // the town's own alignment, then the two of the library
+// Whose alignment the spells of a column have: the town's own, or that of one of the libraries.
+enum t_guild_column
+{
+	k_guild_column_town,
+	k_guild_column_first_library,
+	k_guild_column_second_library,
+	k_guild_column_count
+};
 
 namespace
 {
@@ -362,11 +369,11 @@ void t_mage_guild_window::create_spell_icons()
 		level = get_spell_level(spell);
 		alignment = get_spell_alignment(spell);
 		if (alignment == m_town->get_type())
-			column = 0;
+			column = k_guild_column_town;
 		else if (alignment == m_town->get_library_type(k_building_library_1))
-			column = 1;
+			column = k_guild_column_first_library;
 		else
-			column = 2;
+			column = k_guild_column_second_library;
 		index = column_counts[level - 1][column]++;
 		position = k_spell_positions[level - 1][column][index];
 

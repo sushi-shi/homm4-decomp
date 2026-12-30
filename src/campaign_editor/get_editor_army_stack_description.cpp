@@ -36,7 +36,7 @@ namespace
 	VA(0x005c3070, 0x7d)
 	int get_level(t_editor_hero const& hero)
 	{
-		if (hero.get_level() != 0)
+		if (hero.get_level() != k_hero_level_from_skills)
 			return hero.get_level();
 		if (hero.get_skills() != NULL)
 			return compute_default_experience_level(hero.get_class(), get_skills(*hero.get_skills()));

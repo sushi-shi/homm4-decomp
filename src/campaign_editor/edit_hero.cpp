@@ -1153,7 +1153,7 @@ namespace
 	BOOL t_skills_page::OnInitDialog()
 	{
 		m_modified = false;
-		m_has_custom_level = m_hero.get_level() != 0;
+		m_has_custom_level = m_hero.get_level() != k_hero_level_from_skills;
 		CPropertyPage::OnInitDialog();
 		m_level_edit.SetLimitText(2);
 		m_level_spin.SetRange(1, k_maximum_hero_level);
@@ -1212,7 +1212,7 @@ namespace
 		CPropertyPage::OnOK();
 
 		bool skills_changed = have_skills_changed();
-		int  level = m_has_custom_level ? limit(get_window_int(m_level_edit), 1, k_maximum_hero_level) : 0;
+		int  level = m_has_custom_level ? limit(get_window_int(m_level_edit), 1, k_maximum_hero_level) : k_hero_level_from_skills;
 
 		m_modified = m_modified || skills_changed || level != m_hero.get_level();
 		if (skills_changed)

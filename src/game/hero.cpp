@@ -2487,7 +2487,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 
 	int level = compute_default_experience_level(get_class(), get_skills());
 
-	if (m_level == 0)
+	if (m_level == k_hero_level_from_skills)
 	{
 		m_level = level;
 		m_experience = get_experience(m_level);

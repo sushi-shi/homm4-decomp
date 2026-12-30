@@ -55,8 +55,8 @@ bool is_valid_hero_name(std::string const& name)
 
 VA(0x0057ada0, 0xe9)
 t_editor_hero::t_editor_hero(t_hero_class hero_class, t_gender gender)
-	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender), m_portrait_id(-1), m_level(0),
-	  m_bonuses(0)
+	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender), m_portrait_id(-1),
+	  m_level(k_hero_level_from_skills), m_bonuses(0)
 {
 }
 
@@ -119,12 +119,10 @@ static t_gender read_gender(std::streambuf& stream)
 	return t_gender(result);
 }
 
-// Zero leaves the level to the game.
-//
 // Evidence: the reader at 0x57b070 accepts zero first, then rejects a negative level.
 static bool is_valid_level(int level)
 {
-	return level == 0 || (level >= 0 && level <= k_maximum_hero_level);
+	return level == k_hero_level_from_skills || (level >= 0 && level <= k_maximum_hero_level);
 }
 
 static int read_level(std::streambuf& stream)
@@ -169,7 +167,7 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		if (version >= k_hero_map_version_with_level)
 			m_level = read_level(stream);
 		else
-			m_level = 0;
+			m_level = k_hero_level_from_skills;
 		read_bonuses(stream, version);
 		read_biography(stream);
 		read_name(stream);

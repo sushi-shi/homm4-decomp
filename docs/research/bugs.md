@@ -116,6 +116,11 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   (read, `0x005F0020`, `0x005EFF50`)
 - **Mirth only covers Despair.** Despair ends Mirth, but Mirth ends nothing except Sorrow. If somebody takes the Mirth away, the 10
   points less are back, and until then another Cloud of Despair does nothing. (read, `0x005F0220`)
+- **No log and no tree trunk ever lies in the snow.** The game has 25 of them for battlefields on snow, beside the 50 rocks,
+  bushes and trees that one sees there. The table that says what suits which ground calls them "snow logs", the program looks for
+  "snow_log", and what it does not find there it never places. Three more names in this table are wrong, those of the lines that
+  keep burnt logs, swamp logs and swamp bushes out of other obstacles. So these can grow into trees, rocks and each other. Look at
+  a few battlefields in snow and in swamps. (measured in the table of the obstacles, `0x00608DB0`)
 - **Rock Growth likes the first rock of its list.** On grass each of the three should come 5 times in 15; it is 6, 5 and 4. The
   obstacles of a new battlefield are drawn in the same way. (read, `0x0087A770`)
 - **Cracks and bushes on the ground show only their far corner.** What lies flat on the ground and is longer than wide is drawn in part

@@ -104,8 +104,10 @@ campaign. Save on an installed map asks where to write a copy. Writes finish
 in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.
 
-Commands whose handlers still need porting are disabled. Additional
-object property pages and script and event editing are still in progress.
+Commands whose handlers still need porting are disabled, and an object whose
+dialog is still missing says so. Additional object property pages and script
+and event editing are still in progress. Events and scripts that a map has
+stay as they are.
 
 ## Check a build
 
@@ -114,5 +116,7 @@ files. The Linux tests use the dummy display and audio drivers. The
 `campaign_files` test saves and reads the installed maps in memory, then
 compares the next save and checks the text round trip. The `editor_window` test drives the dialogs, round
 trips a campaign, exercises undo and redo, and draws a map and its overview.
+`editor_layouts` makes every dialog of the original with its installed texts,
+and `editor_shared` tries what several dialogs have in common.
 The WebAssembly test `browser_editor` uses Chromium, an isolated profile
 and a local server. None of these tests writes to the installation.

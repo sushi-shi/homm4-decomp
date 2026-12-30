@@ -169,6 +169,39 @@ for obstacles wants from the original's map window, `class_name.h` the names of
 Visual C++ for the classes in an exported text, and `describe.h` the call by
 which the script classes find their descriptions.
 
+The dialogs, the menu, the toolbar and the shortcuts are those of the original.
+[tools/editor_layouts.py](../tools/editor_layouts.py) writes them, with their
+numbers, from the resources of the engine branch:
+
+```sh
+git worktree add ../engine engine-complete-3.0
+python3 tools/editor_layouts.py ../engine/src/campaign_editor/campaign_editor.rc \
+  ../engine/src/campaign_editor/resource.h
+```
+
+Nobody edits `editor_tables.cpp` and `editor_ids.h` by hand: where the port
+differs on purpose, the script has the difference and its reason. Run it again
+when a merge of the engine branch says that one of the two files has changed;
+`--check` only compares. The texts come
+from the table `campaign_editor.dialogs` of the installed game, by the keys in
+the captions (`translate_dialog`).
+
+A dialog of the port is a class over `dialogs::Dialog`, `Page` or `Sheet` in a
+file of its own in `src/editor`, which the build finds by itself. These headers
+join them:
+
+| Header in `include/editor` | What it has |
+| --- | --- |
+| `edit_object.h` | the dialog for each class of map objects, one function each |
+| `inventory.h` | troops, artifacts, spells, owners, patrols and AI priorities, for several dialogs |
+| `events.h` | the Events pages of objects and of the map |
+| `scripts.h` | the panels for an action and for a condition |
+| `edit_context.h` | the names on the map that events and scripts can choose from |
+| `prompt.h` | a question for a line of text or a number |
+
+Each file of `tests/editor` is a test of its own
+([editor_test.h](../tests/editor_test.h)).
+
 ### Merging the engine branch
 
 `engine-complete-3.0` is still compiled by Visual C++ 6.0, and its fixes

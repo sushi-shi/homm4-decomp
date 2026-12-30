@@ -45,8 +45,10 @@ function(check_files kind)
   set(problems "${problems}" PARENT_SCOPE)
 endfunction()
 
-set(tests_of_the_door "${SOURCE}/tests/editor_window.cpp" "${SOURCE}/tests/campaign_files.cpp"
-    "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp" "${SOURCE}/tests/window.cpp")
+file(GLOB tests_of_the_door "${SOURCE}/tests/editor/*.cpp")
+list(APPEND tests_of_the_door "${SOURCE}/tests/editor_test.cpp" "${SOURCE}/tests/editor_test.h"
+     "${SOURCE}/tests/campaign_files.cpp" "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp"
+     "${SOURCE}/tests/window.cpp")
 file(GLOB_RECURSE game "${SOURCE}/src/game/*.cpp" "${SOURCE}/src/game/*.h" "${SOURCE}/include/game/*.h"
      "${SOURCE}/include/platform/*.h")
 foreach(folder campaign_editor editor dialogs editor_resources)

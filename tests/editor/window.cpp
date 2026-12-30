@@ -2,6 +2,8 @@
 // the same renderer and window as the editor. All writes go under the test root.
 #include "precompiled.h"
 
+#include "editor_test.h"
+
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -16,34 +18,23 @@
 #include "campaign_io.h"
 #include "objects.h"
 #include "default_heroes.h"
-#include "dialogs/Layout.h"
-#include "dialogs/Script.h"
 #include "dialogs/WindowPainter.h"
-#include "editor_layout.h"
 #include "editor_army.h"
 #include "editor_army_troops.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
-#include "editor_resources.h"
 #include "editor_team_list.h"
 #include "editor_town.h"
-#include "editor_window.h"
 #include "map_size.h"
 #include "platform/file.h"
-#include "platform/window.h"
-#include "resource_directory.h"
 #include "spell_ai_importance_map.h"
 
 namespace
 {
 	namespace fs = std::filesystem;
 	using namespace dialogs;
-
-	void check(bool ok, std::string const& description)
-	{
-		if (!ok)
-			throw std::runtime_error(description);
-	}
+	using editor_test::check;
+	using editor_test::tab;
 
 	t_level_map_point_2d exercise_brush(editor::t_editor_window& window)
 	{
@@ -112,20 +103,6 @@ namespace
 		check(window.command(ID_TOOLS_SELECTION_TOOL) && !options.isVisible() && !view.brush_position(),
         "Selection left a brush active.");
 		return road;
-	}
-
-	Page& tab(Dialog& dialog, i32 id)
-	{
-		auto& sheet = dynamic_cast<Sheet&>(dialog);
-
-		for (auto* page : sheet.pages())
-			if (page->id() == id)
-			{
-				sheet.setActivePage(*page);
-				check(!page->text().starts_with('%'), "Untranslated tab title " + std::to_string(id));
-				return *page;
-			}
-		throw std::runtime_error("Missing property page " + std::to_string(id));
 	}
 
 	void exercise_players(editor::t_editor_window& window, Script& player, t_editor_adv_object const& town,
@@ -910,21 +887,7 @@ namespace
 	}
 }
 
-i32 game_main(char const*)
-{
-	std::cout << std::unitbuf;
-	try
-	{
-		editor::load_resources();
-		exercise_commands();
-		exercise_painter();
-		close_resource_directory();
-		return 0;
-	}
-	catch (std::exception const& error)
-	{
-		std::cerr << "editor_window: " << error.what() << '\n';
-		close_resource_directory();
-		return 1;
-	}
-}
+static editor_test::t_test const test("window", [] {
+	exercise_commands();
+	exercise_painter();
+});

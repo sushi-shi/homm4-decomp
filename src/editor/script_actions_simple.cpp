@@ -4,11 +4,11 @@
 #include "script_actions.h"
 
 #include <algorithm>
-#include <charconv>
 #include <limits>
 
 #include "building_traits.h"
 #include "campaign_editor_strings.h"
+#include "control_items.h"
 #include "convert_newlines.h"
 #include "creature_traits.h"
 #include "edit_script_context_info.h"
@@ -49,25 +49,14 @@ namespace
 			field.setLimit(i32(std::to_string(maximum).size()));
 			// Windows' arrows go no further. More can be typed.
 			dialog.get<Spin>(arrows).setRange(minimum, std::min<i32>(maximum, std::numeric_limits<i16>::max()));
-			field.setText(std::to_string(number));
-			dialog.on(Event::FocusLost, edit, [box = *this, &dialog, &field](i32, i32) {
-				if (box.typed(dialog) != box.number(dialog))
-					field.setText(std::to_string(box.number(dialog)));
+			editor::set_window_int(field, number);
+			dialog.on(Event::FocusLost, edit, [box = *this, &field](i32, i32) {
+				editor::limit_window_int(field, box.minimum, box.maximum);
 				return true;
 			});
 		}
 
-		i32 number(Dialog const& dialog) const { return std::clamp(typed(dialog), minimum, maximum); }
-
-	private:
-		i32 typed(Dialog const& dialog) const
-		{
-			auto text = dialog.control(edit).text();
-			i32 number = 0;
-
-			std::from_chars(text.data(), text.data() + text.size(), number);
-			return number;
-		}
+		i32 number(Dialog const& dialog) const { return editor::get_window_int(dialog.control(edit), minimum, maximum); }
 	};
 
 	template <t_script_action_type t_type>

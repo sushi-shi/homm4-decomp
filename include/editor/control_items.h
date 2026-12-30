@@ -3,6 +3,7 @@
 #ifndef EDITOR_CONTROL_ITEMS_H
 #define EDITOR_CONTROL_ITEMS_H
 
+#include <algorithm>
 #include <string>
 
 #include "dialogs/Control.h"
@@ -49,6 +50,12 @@ namespace editor
 	inline i32 get_window_int(dialogs::Control const& control)
 	{
 		return get_number(control.text());
+	}
+
+	// The number of the range that is nearest to the one in the control.
+	inline i32 get_window_int(dialogs::Control const& control, i32 minimum, i32 maximum)
+	{
+		return std::clamp(get_window_int(control), minimum, maximum);
 	}
 
 	inline void set_window_int(dialogs::Control& control, i32 value)

@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "campaign_editor_strings.h"
+#include "control_items.h"
 #include "creature_traits.h"
 #include "dialogs/Dialog.h"
 #include "edit_script_context_info.h"
@@ -219,14 +220,10 @@ namespace
 			dialog.get<Spin>(spin).setRange(0, SHRT_MAX);
 		}
 
-		i32 value() const { return std::clamp(std::atoi(m_edit.text().c_str()), 0, SHRT_MAX); }
+		i32 value() const { return editor::get_window_int(m_edit, 0, SHRT_MAX); }
 
 		// When the focus leaves the edit.
-		void limit()
-		{
-			if (std::atoi(m_edit.text().c_str()) != value())
-				m_edit.setText(std::to_string(value()));
-		}
+		void limit() { editor::limit_window_int(m_edit, 0, SHRT_MAX); }
 
 	private:
 		Edit& m_edit;
@@ -629,7 +626,8 @@ namespace
 		}
 	};
 
-	// The other dialogs offer a new name as soon as the focus leaves the box, even if this expression is given up later.
+	// Retail bug: the lists for variables offer a new name as soon as the focus leaves the box, even if this dialog is
+	// cancelled. It goes again when the properties of the object or the map close, unless a script uses it.
 	template <auto k_type>
 	class t_variable_dialog : public t_expression_dialog<t_expression_of<k_type>>
 	{

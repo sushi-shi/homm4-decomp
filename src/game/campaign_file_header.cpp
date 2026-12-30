@@ -699,7 +699,7 @@ bool t_multi_scenario_campaign_file_header::can_choose_position() const
 	return m_position_choice.is_enabled();
 }
 
-// A file with a single map or a campaign, with the bytes of each part:
+// A file with a single map or a campaign, in its newest version, with the bytes of each part:
 //
 //     10             4         1
 //     +--------------+---------+-------------+-----

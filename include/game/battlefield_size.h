@@ -13,6 +13,17 @@
 #include "screen_point.h"
 #include "tile_size.h"
 
+// A tile of the ground with its four cells. The rows go on to the lower left, the columns to the
+// lower right, and a cell has 16 x 16 parts:
+//
+//            /\             a tile    64 x 32 pixels
+//           /  \            a cell    32 x 16
+//          /\  /\           a part     2 x 1
+//         /  \/  \          in the largest view
+//         \  /\  /
+//          \/  \/
+//           \  /
+//            \/
 int const k_battlefield_width = 1180; // of the part that one sees, in pixels of the largest view
 int const k_battlefield_height = 1024;
 int const k_combat_tile_height = 16; // of a cell, which is twice as wide

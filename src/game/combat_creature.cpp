@@ -1790,6 +1790,16 @@ int t_combat_creature::get_morale() const
 	return morale;
 }
 
+// How wide a blow at several enemies spreads, half of the arc to each side. The cells of a creature
+// C of 3 x 3 cells with three heads, which strikes to the northeast with an arc of 135 degrees:
+//
+//     . . . x x x x x . . .     row - 1 is above
+//     . . x x x x x x x . .
+//     . x x x x x x x x x .     4 cells far: 2 more than the
+//     . x x x x x x x x x .     range of its attack
+//     . . . x C C C x . . .
+//     . . . . C C C . . . .
+//     . . . . C C C . . . .
 VA(0x005f0120, 0x47)
 int t_combat_creature::get_arc_attack() const
 {
@@ -1814,6 +1824,17 @@ int t_combat_creature::get_arc_threat() const
 	return arc;
 }
 
+// The cells in which the creature hinders others, by the direction in which it looks. For one of
+// 3 x 3 cells with a range of 2 and an arc of 200 degrees:
+//
+//     northeast            east
+//     . . x x x . .        . . x x x . .     row - 1 is above, column + 1 to the right
+//     . x x x x x .        . x x x x x .
+//     x x C C C x x        . . C C C x x
+//     x x C C C x x        . . C C C x x
+//     . . C C C . .        . . C C C x x
+//     . . . . . . .        . . . . . x .
+//     . . . . . . .        . . . . . . .
 VA(0x005f01b0, 0x68)
 t_threat_footprint const& t_combat_creature::get_threat_footprint() const
 {

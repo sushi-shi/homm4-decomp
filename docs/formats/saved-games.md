@@ -163,7 +163,7 @@ The header of the game above. The red and the blue player are there; for the oth
 
 ```text
  whose turn(1)   player at this computer(1)   turn of the armies without a player(1)   next number for a place(4)   day(2)
- a position was chosen(1)
+ the campaign lets one choose the position(1)
 
  cells x cell                                        as in a map from version 26 on, see Maps
  corners x height(1)
@@ -327,7 +327,8 @@ An army has the version 9:
 Creatures without bonuses and without a backpack have 1 + 2 + 99 + 10 = 112 bytes: 64 of the bonuses, 4 of the movement, three times
 `00 00`, 25 of the spells, then for example `16 00 00 00  19 00 00 00  03 00`: 25 fire elementals and 3 parts in 256 of one more.
 
-A set of spells has one byte for its version, 2, and 188 bits in 24 bytes, as [in a map](maps.md#the-map-itself). `ship` is the
+Directions and movements have the numbers of [direction.h](../../include/game/direction.h) and
+[adv_actor_action.h](../../include/game/adv_actor_action.h). A set of spells has one byte for its version, 2, and 188 bits in 24 bytes, as [in a map](maps.md#the-map-itself). `ship` is the
 kind of town whose ship it is, -1 on land. `patrol` is 0 for none, 1 for a guard and 2 for one that wanders.
 
 ## Heroes
@@ -598,9 +599,6 @@ cross_campaign_carryover.internal.<name of the campaign>.h4d
 
 The pool with its heroes and artifacts is drawn in [From one scenario to the next](campaigns.md#datacarryoverdat).
 
-    homm4-oracle list Data/carryover.dat
-    homm4-oracle show Data/carryover.dat "cross_campaign_carryover.internal.<name>.h4d"
-
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and
@@ -755,3 +753,6 @@ played. These parts, and every version before 58, follow the game's code alone.
 What a campaign keeps was tried on a `carryover.dat` that a game of version 2 wrote: six campaigns, five with their heroes, up to
 73, and one that is only won. All six come back byte for byte. Its lists have version 4 and its heroes version 2, where Complete
 writes 5 and 3.
+
+    homm4-oracle list Data/carryover.dat
+    homm4-oracle show Data/carryover.dat "cross_campaign_carryover.internal.<name>.h4d"

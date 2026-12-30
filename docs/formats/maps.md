@@ -2,9 +2,10 @@
 
 [File formats](README.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
 
-What the matched readers of the game show. All numbers are little-endian. A text is an `int16` length and its bytes.
-"From 13" means: only if the version is at least 13, that of the map where nothing else is said. "Bits" are packed, the
-first one in the lowest bit.
+What the matched readers of the game show.
+
+All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the version is at least
+13, that of the map where nothing else is said. "Bits" are packed, the first one in the lowest bit.
 
 In the drawings a number in brackets is the size of a field in bytes: `version(2)`. `name(text)` is a text, `n(2)` a number of
 things that follow, `n x (...)` these things, and `[...]` stands only under the condition beside it. A flag has one byte, 0 or 1.
@@ -76,7 +77,7 @@ The member of "The Gathering Storm" has 166,097 bytes: 16 for its one block, and
 ```
 
 A map begins where the lengths before it end: 519 + 50,949 = 51,468. Each packed map is a file of gzip, as in
-[an archive](archives.md#packing).
+[an archive](archives.md#how-a-member-is-read).
 
 What becomes of the heroes and artifacts is in [From one scenario to the next](campaigns.md).
 
@@ -288,7 +289,7 @@ An object, `read_objects` in the same unit:
 | 3 x `int32` | row, column, level |
 | `bool` | whether it is an army |
 | text | not for an army: name of its model, which says what the object is |
-| kind | not for an army: `int16` version 0, then three times an `int16` and its keyword: type, first and second number of the kind; the keyword decides. It must be that of the model |
+| kind | not for an army: `int16` version 0, then three times an `int16` and its keyword: type, first and second number of the kind; the keyword decides, for the numbers have moved when new kinds came. It must be that of the model |
 | | what `read_from_map` of the object's class reads |
 
 The first object of "Harpy Horde" is a decoration of 75 bytes:
@@ -398,15 +399,15 @@ A cell, [`t_abstract_tile::read`](../../src/game/abstract_tile.cpp):
  seen, before:   bit  15 ... 12             11-10    9-8      7-6      5-4      3-2      1-0
 ```
 
-A cell has 11 + 5n + 4m bytes. Pictures and masks are explained in [Terrain](terrain.md). A road of the kind 0 among the neighbors'
-cuts a piece out of the road below. Three bits say how much a team knows: 0 nothing, 1 the ground as it was, 2 what is there now, 3 to
-7 also creatures that hide, the more the better the team finds them. The highest three are for those without a team; in all maps of the
-folder `maps` they are 2, and all others 0. A cell from "Harpy Horde":
+A cell has 11 + 5n + 4m bytes. `masks` is the [number of a set](terrain.md#3-the-set), and `picture` the mask in it that gives the
+shape. A road of the kind 0 among those of the neighbors cuts a piece out of the road below. Three bits say how much a team knows: 0
+nothing, 1 the ground as it was, 2 what is there now, 3 to 7 also creatures that hide, the more the better the team finds them. The
+highest three are for those without a team; in all maps of the folder `maps` they are 2, and all others 0. A cell from "Harpy Horde":
 
 ```text
- 01 00   01   00   00   00 00 08 00      grass, a road, no rock, seen by nobody but the rest
- 01      08 00   44 00   0F              one neighbor: subterranean ground, picture 68 of the masks 15
- 01      00      21 00   0E              a cut: picture 33 of the masks 14                         11 + 5 + 4 = 20 bytes
+ 01 00   01   00   00   00 00 08 00      grass, a road, no rock, no team has seen it
+ 01      08 00   44 00   0F              one neighbor: subterranean ground, mask 68 of set 15, `land 1`
+ 01      00      21 00   0E              a cut in the road: mask 33 of set 14, `road 2`            11 + 5 + 4 = 20 bytes
 ```
 
 The heights are one byte for each corner, in the same order: level by level, row by row, the columns from left to right.

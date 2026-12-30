@@ -1447,7 +1447,7 @@ void t_battlefield::set_current_frame_num(t_combat_actor& actor, int frame)
 // cell shows one of its halves, by turns the left and the right one:
 //
 //     |     / |
-//     |   / 1 |     1  the first cell, its left half
+//     |   / 1 |     1  the first cell, here its left half
 //     | /     |
 //     | \     |
 //     |   \   |     2  one row on, its right half
@@ -4465,7 +4465,7 @@ bool t_battlefield::enemy_adjacent(t_combat_creature const& creature) const
 	return !creatures.empty();
 }
 
-// Beside an enemy T a creature C goes freely only straight towards it and straight away from it.
+// In the reach of an enemy T a creature C goes freely only straight towards it or away from it.
 // Each of the other six steps (x) costs at least a quarter of a turn more. With several enemies a
 // step is free if one of them leaves it free.
 //

@@ -3840,6 +3840,8 @@ void t_adventure_map::calculate_ferry_groups_push(t_level_map_point_2d const& po
 	}
 }
 
+static int const k_no_ferry_group = -1; // not looked at yet; the name is ours
+
 // Gives the ferry its group. The points of the water around it come into the list.
 VA(0x004dadd0, 0x21e)
 void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points,
@@ -3849,7 +3851,7 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 	t_ferry_group_map::iterator number = m_ferry_group_numbers.find(ferry);
 
 	assert(number != m_ferry_group_numbers.end());
-	if (number->second == -1)
+	if (number->second == k_no_ferry_group)
 	{
 		number->second = group_number;
 		group.push_back(ferry);
@@ -3884,7 +3886,7 @@ void t_adventure_map::calculate_ferry_groups() const
 
 	for (ferry = m_ferry_group_numbers.begin(); ferry != m_ferry_group_numbers.end(); ferry++)
 	{
-		ferry->second = -1;
+		ferry->second = k_no_ferry_group;
 
 		t_level_map_point_2d      position = ferry->first->get_position();
 		t_footprint const&        footprint = ferry->first->get_footprint();
@@ -3927,7 +3929,7 @@ void t_adventure_map::calculate_ferry_groups() const
 
 	for (ferry = m_ferry_group_numbers.begin(); ferry != m_ferry_group_numbers.end(); ferry++)
 	{
-		if (ferry->second != -1)
+		if (ferry->second != k_no_ferry_group)
 			continue;
 
 		t_ferry_group group;

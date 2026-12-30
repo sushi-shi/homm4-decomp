@@ -271,14 +271,17 @@ class InOrder:
         inside: dict[str, list[tuple[int, Part]]] = defaultdict(list)
         for there, part in self.rows:
             inside[self.theirs.section_at(there).name].append((there, part))
+        compared = []
         for name, laid in inside.items():               # .bss begins on the last page of .data
             theirs, ours = self.theirs.section(name), self.ours.section(name)
             laid = [(theirs.rva, Part(ours.rva, 0, 1, "the start")), *laid, (theirs.end, Part(ours.end, 0, 1, "the end"))]
             for (there, part), (after, next_) in zip(laid, laid[1:]):
                 if part.here >= 0 and self.where(self.theirs, there) != ".bss":
-                    self.compare(there, part)
+                    compared.append((there, part))
                 end = there + part.size
                 self.between(self.where(self.theirs, end) or self.where(self.theirs, there), end, after, part, next_)
+        for there, part in compared:                    # an address can lead to what stands between two others
+            self.compare(there, part)
 
     def check_imports(self) -> set[str]:
         """The DLLs whose functions stand in another order."""

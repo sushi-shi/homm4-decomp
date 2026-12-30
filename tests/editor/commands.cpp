@@ -606,6 +606,73 @@ namespace
 		check(window.command(ID_FILE_CLOSE), "The map did not close.");
 	}
 
+	// What is left of the menus, and the overview.
+	void test_rest(t_session& session)
+	{
+		auto& window = session.window;
+		auto& view = window.view();
+		auto& area = dynamic_cast<editor::t_work_area&>(*window.contents());
+
+		session.player.then([](Dialog& dialog) {
+			check(dialog.find(IDR_MAINFRAME) && !words(dialog).empty(), "The about box is empty.");
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_APP_ABOUT), "There is no about box.");
+		session.player.then(expect("campaign_editor_help.chm", IDOK));
+		check(window.command(ID_HELP_USING), "There is no help.");
+		// The palettes come with a map.
+		new_map(session, true);
+		check(area.palettes.isVisible() && window.command(ID_VIEW_OBJECT_PALETTES) && !area.palettes.isVisible()
+		      && !window.state(ID_VIEW_OBJECT_PALETTES).checked, "The palettes do not go.");
+		check(window.command(ID_VIEW_OBJECT_PALETTES) && area.palettes.isVisible(), "The palettes do not come back.");
+
+		// The overview brings what is under the pointer to the middle, also while it is dragged.
+		auto& overview = area.overview;
+		auto const size = overview.client();
+		auto middle_of = [&] {
+			auto const state = view.state();
+			return t_screen_point(state.position.x + view.client().width / 2, state.position.y + view.client().height / 2);
+		};
+
+		overview.movePointer({ size.width / 2, size.height / 2 }, true);
+		overview.pressButton(MouseButton::Left);
+		auto const center = middle_of();
+
+		overview.movePointer({ size.width / 2 + size.width / 8, size.height / 2 }, true);
+		auto const right = middle_of();
+
+		overview.releaseButton(MouseButton::Left);
+		overview.movePointer({ size.width / 2, size.height / 2 + size.height / 8 }, true);
+		check(right.x > center.x && std::abs(right.y - center.y) <= 1 && middle_of().x == right.x, "The overview does not move the map.");
+
+		// The order of the scenarios.
+		auto& document = *window.current();
+
+		document.map().set_map_name("First");
+		session.player.then(k_accept);
+		check(window.command(ID_CAMPAIGN_NEW_SCENARIO), "No second scenario.");
+		window.show_scenario(0);
+		check(!window.state(ID_CAMPAIGN_MOVE_SCENARIO_FORWARD).enabled && window.command(ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD)
+		      && document.position() == 1 && document.map().get_map_name() == "First"
+		      && !window.state(ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD).enabled, "The scenario did not move back.");
+		check(window.command(ID_CAMPAIGN_MOVE_SCENARIO_FORWARD) && document.position() == 0
+		      && document.map().get_map_name() == "First", "The scenario did not move forward.");
+
+		// The files, one after the other in both directions.
+		new_map(session, false);
+		auto* second = window.current();
+
+		check(second != &document && window.command(ID_PREV_PANE) && window.current() == &document
+		      && window.command(ID_PREV_PANE) && window.current() == second && window.command(ID_NEXT_PANE)
+		      && window.current() == &document, "The files do not take turns.");
+		while (window.current())
+		{
+			if (window.current()->modified())
+				session.player.then(expect("Save changes to", IDNO));
+			check(window.command(ID_FILE_CLOSE), "The file did not close.");
+		}
+	}
+
 	void test_layout()
 	{
 		{
@@ -645,6 +712,7 @@ static editor_test::t_test const test("commands", [] {
 		test_search(session);
 		test_players(session);
 		test_area(session);
+		test_rest(session);
 		check(session.player.isDone(), "The editor did not show an expected dialog.");
 	}
 	test_layout();

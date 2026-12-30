@@ -130,6 +130,9 @@ std::string const& get_keyword(t_script_action_type type)
 	return k_keyword_table[type];
 }
 
+// No such keyword. The name is ours.
+static t_script_action_type const k_script_action_none = static_cast<t_script_action_type>(-1);
+
 VA(0x0081c660, 0x7c)
 t_script_action_type get_script_action_type(std::string const& keyword)
 {
@@ -138,7 +141,7 @@ t_script_action_type get_script_action_type(std::string const& keyword)
 	t_type_map::const_iterator type = k_type_map.find(keyword);
 
 	if (type == k_type_map.end())
-		return static_cast<t_script_action_type>(-1);
+		return k_script_action_none;
 	return type->second;
 }
 

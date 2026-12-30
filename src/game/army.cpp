@@ -1371,7 +1371,7 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 	int team;
 
 	if (army.get_owner_number() < 0)
-		team = -1;
+		team = k_no_team;
 	else
 	{
 		t_player* army_owner = army.get_owner();
@@ -1907,7 +1907,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		int                     team;
 
 		if (army.get_owner() == NULL)
-			team = -1;
+			team = k_no_team;
 		else
 			team = army.get_owner()->get_team();
 		if (get_stealth_level() > tile.get_anti_stealth(team))

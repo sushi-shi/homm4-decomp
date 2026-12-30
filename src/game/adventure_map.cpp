@@ -588,7 +588,7 @@ void t_adventure_map::initialize()
 {
 	m_replay_object_caches = new t_adventure_object_cache_manager;
 	m_replay_caravan_caches = new t_caravan_cache_manager;
-	m_winning_team = -1;
+	m_winning_team = k_no_team;
 	m_victory_timer = -1;
 	m_cheater = false;
 	m_is_replay_map = false;
@@ -1457,7 +1457,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	m_standard_victory_condition = header.standard_victory_condition;
 	if (m_standard_victory_condition)
 	{
-		if (which_team_owns_all_towns() == -1)
+		if (which_team_owns_all_towns() == k_no_team)
 		{
 			bool has_opponent = false;
 
@@ -2125,9 +2125,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		// No released game that we have writes a version so old.
 		//
 		// Evidence: the Russian 1.0 writes 47, 2.2 writes 57.
-		m_standard_victory_condition = which_team_owns_all_towns() != -1;
+		m_standard_victory_condition = which_team_owns_all_towns() != k_no_team;
 		m_victory_timer = -1;
-		m_winning_team = -1;
+		m_winning_team = k_no_team;
 	}
 	else
 	{
@@ -3045,7 +3045,7 @@ bool t_adventure_map::has_human_players(int team) const
 VA(0x004d87d0, 0xb0)
 int t_adventure_map::which_team_owns_all_towns() const
 {
-	int  team = -1;
+	int  team = k_no_team;
 	bool only_computers = true;
 
 	for (int i = 0; i < m_players.size(); i++)
@@ -3054,15 +3054,15 @@ int t_adventure_map::which_team_owns_all_towns() const
 		{
 			int owner_team = m_players[i]->get_team();
 
-			if (team != -1 && team != owner_team)
-				return -1;
+			if (team != k_no_team && team != owner_team)
+				return k_no_team;
 			if (!m_players[i]->is_computer())
 				only_computers = false;
 			team = owner_team;
 		}
 	}
 	if (only_computers)
-		team = -1;
+		team = k_no_team;
 	return team;
 }
 
@@ -6695,7 +6695,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	process_new_day();
 	frame->net_send_hold_updates(false);
 	frame->set_day(get_day());
-	if (get_winning_team() != -1)
+	if (get_winning_team() != k_no_team)
 		decrement_victory_timer();
 }
 

@@ -417,7 +417,7 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
 	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
-	int                                         team = owner != NULL ? owner->get_team() : -1;
+	int                                         team = owner != NULL ? owner->get_team() : k_no_team;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
 	int                                         level = point.level;
 	int                                         end_column = point.column + column_count;

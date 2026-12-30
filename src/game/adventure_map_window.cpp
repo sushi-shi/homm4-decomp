@@ -810,7 +810,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		int team;
 
 		if (army->get_owner_number() < 0)
-			team = -1;
+			team = k_no_team;
 		else
 			team = army->get_owner()->get_team();
 		if (!enemy->is_visible_to(team))

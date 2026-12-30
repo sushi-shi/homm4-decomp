@@ -45,7 +45,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	m_scrollbar = NULL;
 	m_first_visible = 0;
 	m_selected = k_no_town;
-	m_team = -1;
+	m_team = k_no_team;
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");
 	int                   distance = frame->get_height();

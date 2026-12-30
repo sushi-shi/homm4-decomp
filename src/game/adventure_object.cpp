@@ -669,11 +669,11 @@ void t_adventure_object::on_owner_changed(int new_player_number, int old_player_
 		int new_team;
 
 		if (old_player_number < 0)
-			old_team = -1;
+			old_team = k_no_team;
 		else
 			old_team = map->get_player(old_player_number).get_team();
 		if (new_player_number < 0)
-			new_team = -1;
+			new_team = k_no_team;
 		else
 			new_team = map->get_player(new_player_number).get_team();
 		if (new_team != old_team)

@@ -2398,7 +2398,7 @@ void t_adventure_frame::start_human_turn()
 			return;
 		}
 	}
-	else if (victory_team != -1)
+	else if (victory_team != k_no_team)
 	{
 		int days = m_map->get_victory_timer();
 
@@ -5439,7 +5439,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		return;
 	if (get_enable_auto_play())
 	{
-		int team = -1;
+		int team = k_no_team;
 		int winner = 0;
 		int count = m_map->get_player_count();
 
@@ -5457,7 +5457,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				{
 					live_count++;
 					winner = i;
-					if (team == -1)
+					if (team == k_no_team)
 						team = player.get_team();
 					else if (team != player.get_team())
 						return;
@@ -5465,7 +5465,7 @@ void t_adventure_frame::evaluate_victory_condition()
 			}
 		}
 		if (live_count == 0)
-			game_over(k_game_over_lost, -1, true);
+			game_over(k_game_over_lost, k_no_team, true);
 		else
 		{
 			team = m_map->get_player(winner).get_team();
@@ -5477,7 +5477,7 @@ void t_adventure_frame::evaluate_victory_condition()
 	{
 		int  count = m_map->get_player_count();
 		int  text_count = 0;
-		int  team = -1; // of the last player that still plays
+		int  team = k_no_team; // of the last player that still plays
 		bool turn_ends = false;
 
 		for (i = 0; i < count; i++)
@@ -5603,7 +5603,7 @@ void t_adventure_frame::evaluate_victory_condition()
 			dialog->run_modal();
 		}
 		if (only_computers)
-			game_over(k_game_over_lost, -1, true);
+			game_over(k_game_over_lost, k_no_team, true);
 		else if (!m_map->get_standard_victory_condition())
 		{
 			if (turn_ends && !m_map->is_game_over())
@@ -5630,34 +5630,34 @@ void t_adventure_frame::evaluate_victory_condition()
 					// Who has all towns wins some days later.
 					int owner = m_map->which_team_owns_all_towns();
 
-					if (owner != -1)
+					if (owner != k_no_team)
 					{
-						if (m_map->get_winning_team() == -1)
+						if (m_map->get_winning_team() == k_no_team)
 						{
 							ok_dialog(k_victory_initiated, false);
 							m_map->set_winning_team(owner);
 						}
 					}
-					else if (m_map->get_winning_team() != -1)
+					else if (m_map->get_winning_team() != k_no_team)
 					{
 						// Retail bug: the text is for the team that had all towns ("Your opponent
 						// has taken steps to undermine your victory"). Here the one who took a town
 						// back reads it, and the other is told nothing. Below, for a computer
 						// player, the team is asked.
 						ok_dialog(k_victory_terminated, false);
-						m_map->set_winning_team(-1);
+						m_map->set_winning_team(k_no_team);
 					}
 				}
 			}
-			else if (m_map->get_winning_team() != -1)
+			else if (m_map->get_winning_team() != k_no_team)
 			{
 				int owner = m_map->which_team_owns_all_towns();
 
-				if (owner == -1)
+				if (owner == k_no_team)
 				{
 					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_victory_terminated, false);
-					m_map->set_winning_team(-1);
+					m_map->set_winning_team(k_no_team);
 				}
 			}
 			if (turn_ends && !m_map->is_game_over())

@@ -529,7 +529,7 @@ struct t_creation_comparison
 VA(0x0047a640, 0x35e)
 t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_bounties_are_counted(false), m_current_army(NULL), m_current_army_data(NULL),
-	  m_current_danger(0), m_ignore_pathing_danger(false), m_current_position_index(-1), m_current_army_value(0), m_current_team(-1), m_current_player(NULL),
+	  m_current_danger(0), m_ignore_pathing_danger(false), m_current_position_index(-1), m_current_army_value(0), m_current_team(k_no_team), m_current_player(NULL),
 	  m_has_explored(false), m_has_alternate_destination(false), m_mover(NULL), m_hero_count(0), m_land_coverage(0),
 	  m_unknown_168(-1), m_last_army(NULL), m_logging(false), m_map(map), m_move_number(0), m_path_finder(map),
 	  m_progress_handler(NULL), m_rough_coverage(0), m_spell_immunity_levels(0)
@@ -3188,7 +3188,7 @@ bool t_adventure_ai::impending_defeat() const
 				return true;
 		}
 	}
-	return m_map.get_winning_team() != -1;
+	return m_map.get_winning_team() != k_no_team;
 }
 
 VA(0x00484890, 0x4)

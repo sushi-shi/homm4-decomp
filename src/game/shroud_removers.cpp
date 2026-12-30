@@ -172,7 +172,7 @@ t_magi_hut::t_magi_hut(t_stationary_adventure_object const& other)
 {
 	m_is_eye_visible = false;
 	m_old_level = -1;
-	m_team = -1;
+	m_team = k_no_team;
 }
 
 VA(0x00842b60, 0x274)
@@ -189,7 +189,7 @@ void t_magi_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	if (army->get_owner() != NULL)
 		m_team = army->get_owner()->get_team();
 	else
-		m_team = -1;
+		m_team = k_no_team;
 	if (army->get_owner() == NULL || army->get_owner()->is_computer())
 	{
 		do_logic(army, point, direction, frame);

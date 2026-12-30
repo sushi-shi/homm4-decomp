@@ -2701,7 +2701,7 @@ member t_adventure_ai::m_army_count	0	-	2	number
 member t_adventure_ai::m_buildable_mage_guild_level	-1	-	1	number	-1: not looked at yet
 member t_adventure_ai::m_buildable_mage_guild_level	0	-	1	number	a level; 0: none
 member t_adventure_ai::m_current_position_index	-1	-	1	index	-1: none yet
-member t_adventure_ai::m_current_team	-1	-	1	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_adventure_ai::m_current_team	-1	-	1	named	k_no_team
 member t_adventure_ai::m_hero_count	0	-	2	number	
 member t_adventure_ai::m_move_number	0	-	1	number	
 member t_adventure_ai::m_spell_immunity_levels	0	-	1	number	
@@ -2719,7 +2719,7 @@ member t_adventure_frame::m_border_distance	0	-	1	amount
 member t_adventure_frame::m_border_distance	5	-	1	amount	
 member t_adventure_frame::m_scroll_step	25	-	1	amount	
 member t_adventure_frame::m_team_view	-1	-	2	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
-member t_adventure_frame::m_winning_team	-1	-	2	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_adventure_frame::m_winning_team	-1	-	2	named	k_no_team
 member t_adventure_global_id_factory::m_counter	1	k_first_global_id	1	number	k_first_global_id is the same, but stands in adventure_map.cpp
 member t_adventure_global_id_factory::m_counter	2147483648	-	1	number	the first id of a game without a counter
 member t_adventure_map::m_current_player_number	0	-	3	index	the first player
@@ -2740,7 +2740,7 @@ member t_adventure_map::m_turn_time	0	-	3	number
 member t_adventure_map::m_victory_timer	-1	-	2	no name	-1: no timer runs
 member t_adventure_map::m_victory_timer	1	-	2	number	
 member t_adventure_map::m_victory_timer	3	-	1	number	days
-member t_adventure_map::m_winning_team	-1	-	10	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_adventure_map::m_winning_team	-1	-	10	named	k_no_team
 member t_adventure_map::t_object_node::next	-1	-	4	no name	-1: no object; k_no_object stands in the editor alone
 member t_adventure_map::t_object_node::previous	-1	-	3	no name	-1: no object; k_no_object stands in the editor alone
 member t_adventure_map_view_cell::t_object_subimage_info::object_id	-1	-	5	no name	-1: no object; k_no_object stands in the editor alone
@@ -3535,7 +3535,7 @@ member t_mage_guild_window::m_current_page	0	-	5	index	page of a list
 member t_mage_guild_window::m_current_page	1	-	1	index	page of a list
 member t_mage_guild_window::m_first_hero	0	-	1	index	first of a list
 member t_magi_hut::m_old_level	-1	-	1	number	a start value: activate_trigger sets the level before anybody reads it
-member t_magi_hut::m_team	-1	-	2	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_magi_hut::m_team	-1	-	2	named	k_no_team
 member t_map_header::human_player_count	0	-	2	number	
 member t_map_header::human_player_count	1	-	4	number	
 member t_map_header::human_team_count	0	-	1	number	
@@ -3791,7 +3791,7 @@ member t_player::m_lighthouse_count	0	-	1	number
 member t_player::m_network_id	0	-	2	partly	k_no_network_player; set_to_local_computer stands in player.h, which does not read network_manager.h
 member t_player::m_obelisk_counts	0	-	3	number	
 member t_player::m_quests_completed	0	-	1	number	
-member t_player::m_team	-1	-	17	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_player::m_team	-1	-	17	named	k_no_team
 member t_player::m_team	0	-	2	number	start value; teams of new players count on from it
 member t_player_setup::network_id	0	-	2	named	k_no_network_player
 member t_playing_sound::m_priority	0	-	1	number	lowest priority
@@ -4012,7 +4012,7 @@ member t_town::m_tavern_delay	1	-	1	number
 member t_town::m_training_grounds_id	-1	-	3	named	k_no_single_use_id
 member t_town_list_window::m_first_visible	0	-	2	number	
 member t_town_list_window::m_selected	-1	-	3	named	t_town_list_window::k_no_town
-member t_town_list_window::m_team	-1	-	1	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_town_list_window::m_team	-1	-	1	named	k_no_team
 member t_town_prison_window::m_first_prisoner	0	-	1	number	
 member t_town_prison_window::m_highlighted_frame	0	-	1	number	
 member t_town_prison_window::m_selected_prisoner	0	-	1	index	first prisoner

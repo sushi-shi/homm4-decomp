@@ -99,6 +99,10 @@ extern t_external_string const k_text_password_incorrect;
 // owns, or the next human player if there is no other. The name is ours. k_player_none is a color.
 int const k_no_player_number = -1;
 
+// The team of what no player owns, and that which wins or has all towns while none does. The name
+// is ours.
+int const k_no_team = -1;
+
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
@@ -341,7 +345,7 @@ public:
 	{
 		return m_winning_team;
 	}
-	void set_winning_team(int team) // -1 for none
+	void set_winning_team(int team) // or k_no_team
 	{
 		m_winning_team = team;
 		m_victory_timer = 3;
@@ -947,7 +951,7 @@ private:
 	std::string                                     m_victory_condition_strings[k_max_players];
 	int m_victory_timer; // days until the team that has all towns wins
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
-	int                                          m_winning_team; // -1 for none
+	int                                          m_winning_team; // or k_no_team
 }; // SIZE(t_adventure_map, 0xb0c)
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const

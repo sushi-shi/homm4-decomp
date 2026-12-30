@@ -108,6 +108,7 @@
 #include "saved_game_header.h"
 #include "scenario_info_window.h"
 #include "score_computer.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "scrollbar.h"
 // Nothing here names a shroud remover.
@@ -432,11 +433,11 @@ t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
 	m_input_handler->set_input_handler(cancel_handler);
 	switch (parent->get_width())
 	{
-	case 1024:
+	case k_medium_resolution_width:
 		m_bink_pos.x = 112;
 		m_bink_pos.y = 84;
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bink_pos.x = 240;
 		m_bink_pos.y = 212;
 		break;
@@ -504,10 +505,10 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	m_bink_window->set_end_handler(handler);
 	switch (parent->get_width())
 	{
-	case 1024:
+	case k_medium_resolution_width:
 		bitmaps = g_win_lose_window_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		bitmaps = g_win_lose_window_1280.get();
 		break;
 	default:
@@ -1544,13 +1545,13 @@ void t_adventure_frame::set_resolution(int resolution)
 		windows.push_back(*child);
 	switch (resolution)
 	{
-	case 800:
+	case k_low_resolution_width:
 		m_bitmaps = g_adventure_interface_800.get();
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		m_bitmaps = g_adventure_interface_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bitmaps = g_adventure_interface_1280.get();
 		break;
 	}
@@ -1562,7 +1563,7 @@ void t_adventure_frame::set_resolution(int resolution)
 	t_bitmap_layer const* layer;
 	t_window*             window;
 
-	if (resolution == 800)
+	if (resolution == k_low_resolution_width)
 	{
 		m_resources_bar = new t_button(origin, this);
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
@@ -1609,7 +1610,7 @@ void t_adventure_frame::set_resolution(int resolution)
 
 	t_help_block const& help = get_help_block("shared");
 
-	if (resolution == 1280)
+	if (resolution == k_high_resolution_width)
 	{
 		t_window* icon;
 
@@ -1626,7 +1627,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		set_help(icon, help, "spell_points");
 		m_icons.push_back(icon);
 	}
-	if (resolution == 800)
+	if (resolution == k_low_resolution_width)
 	{
 		set_visible_materials(m_materials, false);
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar);
@@ -2608,17 +2609,17 @@ void t_adventure_frame::options()
 		return;
 	switch (dialog->get_resolution())
 	{
-	case 800:
-		::set_resolution(800, 600, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 800, 600));
+	case k_low_resolution_width:
+		::set_resolution(k_low_resolution_width, k_low_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_low_resolution_width, k_low_resolution_height));
 		break;
-	case 1024:
-		::set_resolution(1024, 768, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1024, 768));
+	case k_medium_resolution_width:
+		::set_resolution(k_medium_resolution_width, k_medium_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_medium_resolution_width, k_medium_resolution_height));
 		break;
-	case 1280:
-		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1280, 1024));
+	case k_high_resolution_width:
+		::set_resolution(k_high_resolution_width, k_high_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_high_resolution_width, k_high_resolution_height));
 		break;
 	}
 	m_map_window->enable_animation(show_adventure_animations());

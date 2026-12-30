@@ -7,6 +7,7 @@
 #include "bitmap_layer_window.h"
 #include "dialog_cinematic.h"
 #include "font.h"
+#include "screen_resolution.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "tile_size.h"
@@ -72,7 +73,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 
 	switch (parent->get_width())
 	{
-	case 800:
+	case k_low_resolution_width:
 		switch (frame)
 		{
 		case k_cinematic_frame_prologue:
@@ -86,7 +87,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 			break;
 		}
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		switch (frame)
 		{
 		case k_cinematic_frame_prologue:
@@ -100,7 +101,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 			break;
 		}
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		switch (frame)
 		{
 		case k_cinematic_frame_prologue:

@@ -88,23 +88,23 @@ void t_options_dialog::create_checkboxes()
 	t_help_block const&    help = get_help_block("options_menu");
 	t_toggle_button*       button;
 
-	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), 800);
-	button = add_checkbox("800", handler, m_resolution == 800, "800 x 600");
+	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), k_low_resolution_width);
+	button = add_checkbox("800", handler, m_resolution == k_low_resolution_width, "800 x 600");
 	m_resolution_buttons.add(button);
 	set_help(button, help, "800_600");
-	button->enable(g_game_graphics_modes[0].is_available);
+	button->enable(g_game_graphics_modes[k_low_resolution].is_available);
 
-	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), 1024);
-	button = add_checkbox("1024", handler, m_resolution == 1024, "1024 x 768");
+	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), k_medium_resolution_width);
+	button = add_checkbox("1024", handler, m_resolution == k_medium_resolution_width, "1024 x 768");
 	m_resolution_buttons.add(button);
 	set_help(button, help, "1024_768");
-	button->enable(g_game_graphics_modes[1].is_available);
+	button->enable(g_game_graphics_modes[k_medium_resolution].is_available);
 
-	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), 1280);
-	button = add_checkbox("1280", handler, m_resolution == 1280, "1280 x 1024");
+	handler = add_2nd_argument(bound_handler(*this, &t_options_dialog::resolution_clicked), k_high_resolution_width);
+	button = add_checkbox("1280", handler, m_resolution == k_high_resolution_width, "1280 x 1024");
 	set_help(button, help, "1280_1024");
 	m_resolution_buttons.add(button);
-	button->enable(g_game_graphics_modes[2].is_available);
+	button->enable(g_game_graphics_modes[k_high_resolution].is_available);
 
 	m_full_screen = in_full_screen_mode();
 	handler = bound_handler(*this, &t_options_dialog::full_screen_clicked);

@@ -111,7 +111,9 @@ static int g_desktop_color_bits = 16;
 
 DATA_AT(0x00a87760)
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
-	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
+	{ k_low_resolution_width, k_low_resolution_height, false },
+	{ k_medium_resolution_width, k_medium_resolution_height, false },
+	{ k_high_resolution_width, k_high_resolution_height, false }
 };
 
 // Where the resources of the program keep its version.
@@ -1120,8 +1122,8 @@ void t_windows_game::create_window()
 {
 	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
 	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
-	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, NULL, NULL,
-	                             g_instance, NULL);
+	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT,
+	                             k_low_resolution_width, k_low_resolution_height, NULL, NULL, g_instance, NULL);
 	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
 }
 
@@ -1188,8 +1190,9 @@ static void read_product_version()
 VA(0x008d2b60, 0xb2)
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
-	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
-	    && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
+	if ((mode->dwWidth != k_low_resolution_width || mode->dwHeight != k_low_resolution_height)
+	    && (mode->dwWidth != k_medium_resolution_width || mode->dwHeight != k_medium_resolution_height)
+	    && (mode->dwWidth != k_high_resolution_width || mode->dwHeight != k_high_resolution_height))
 		return DDENUMRET_OK;
 
 	DDPIXELFORMAT format = mode->ddpfPixelFormat;

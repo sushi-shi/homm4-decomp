@@ -68,6 +68,7 @@
 #include "progress_handler.h"
 #include "replace_keywords.h"
 #include "saved_game_header.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "simple_dialog.h"
 // Chosen for the match, not proven: the header of t_sound, whose cache this file defines for its
@@ -761,15 +762,15 @@ void t_main_menu::set_resolution(int width)
 
 	switch (width)
 	{
-	case 800:
+	case k_low_resolution_width:
 		m_bitmaps = k_bitmaps_800.get();
 		m_background = k_bitmap_raw_800.get();
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		m_bitmaps = k_bitmaps_1024.get();
 		m_background = k_bitmap_raw_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bitmaps = k_bitmaps_1280.get();
 		m_background = k_bitmap_raw_1280.get();
 		break;
@@ -825,11 +826,11 @@ void t_main_menu::create_buttons(int width)
 	int           font_size;
 	t_screen_rect rect;
 
-	if (width == 800)
+	if (width == k_low_resolution_width)
 		font_size = 10;
-	else if (width == 1024)
+	else if (width == k_medium_resolution_width)
 		font_size = 12;
-	else if (width == 1280)
+	else if (width == k_high_resolution_width)
 		font_size = 14;
 
 	rect = m_bitmaps->find("copywright_text")->get_rect();
@@ -1766,17 +1767,17 @@ void t_main_menu::settings_clicked()
 		return;
 	switch (dialog->get_resolution())
 	{
-	case 800:
-		::set_resolution(800, 600, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 800, 600));
+	case k_low_resolution_width:
+		::set_resolution(k_low_resolution_width, k_low_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_low_resolution_width, k_low_resolution_height));
 		break;
-	case 1024:
-		::set_resolution(1024, 768, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1024, 768));
+	case k_medium_resolution_width:
+		::set_resolution(k_medium_resolution_width, k_medium_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_medium_resolution_width, k_medium_resolution_height));
 		break;
-	case 1280:
-		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1280, 1024));
+	case k_high_resolution_width:
+		::set_resolution(k_high_resolution_width, k_high_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_high_resolution_width, k_high_resolution_height));
 		break;
 	}
 }

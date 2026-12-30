@@ -74,6 +74,7 @@
 #include "replace_keywords.h"
 #include "scale_bitmap.h"
 #include "scaled_animation_cache.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "scrollbar.h"
 #include "seminary_window.h"
@@ -610,13 +611,13 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_game_application::set_cursor_visible(false);
 	switch (frame->get_width())
 	{
-	case 1280:
+	case k_high_resolution_width:
 		interface_cache = &g_interface_1280;
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		interface_cache = &g_interface_1024;
 		break;
-	case 800:
+	case k_low_resolution_width:
 		interface_cache = &g_interface_800;
 		break;
 	}

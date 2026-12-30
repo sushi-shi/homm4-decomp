@@ -20,6 +20,7 @@
 #include "interface_help.h"
 #include "portrait_size.h"
 #include "replace_keywords.h"
+#include "screen_resolution.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -94,11 +95,11 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_screen_point position(0, 0);
 
 	rect = get_parent()->get_client_rect();
-	if (rect.width() >= 1024)
+	if (rect.width() >= k_medium_resolution_width)
 	{
 		int index = town->get_type() * 2;
 
-		if (rect.width() > 1024)
+		if (rect.width() > k_medium_resolution_width)
 			index++;
 		assert(index < ELEMENTS_OF(k_backgrounds));
 		m_background_bitmaps = k_backgrounds[index].get();

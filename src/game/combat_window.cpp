@@ -70,6 +70,7 @@
 #include "player.h"
 #include "random.h"
 #include "saved_combat.h"
+#include "screen_resolution.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_cache.h"
@@ -726,13 +727,13 @@ void t_combat_window::initialize()
 	m_result = k_combat_result_none;
 	switch (rect.width())
 	{
-		case 800:
+		case k_low_resolution_width:
 			m_bitmaps = k_bitmaps_800.get();
 			break;
-		case 1024:
+		case k_medium_resolution_width:
 			m_bitmaps = k_bitmaps_1024.get();
 			break;
-		case 1280:
+		case k_high_resolution_width:
 			m_bitmaps = k_bitmaps_1280.get();
 			break;
 	}

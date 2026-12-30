@@ -29,6 +29,11 @@ static int const k_version_with_creature_array_version = 3;
 static int const k_version = k_version_with_creature_array_version;
 static int const k_cost = 200; // in gold, for each day
 
+// The results of the dialog, the names are ours. As values of an enumeration add_2nd_argument would
+// not take them for the int of close_click.
+static int const k_result_close = 0;
+static int const k_result_enter = 1;
+
 namespace
 {
 	t_object_registration<t_sanctuary>     k_registration(k_adv_object_sanctuary);
@@ -103,9 +108,9 @@ void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	get_dialog_sound(k_dialog_sound_sanctuary)->play(get_sound_volume());
 	switch (dialog->run_modal())
 	{
-	case 0:
+	case k_result_close:
 		return;
-	case 1:
+	case k_result_enter:
 		if (!m_paid[army->get_owner_number()])
 		{
 			player->spend(k_gold, k_cost);
@@ -349,12 +354,12 @@ t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame* frame)
 	t_handler_1<t_button*> handler;
 
 	m_enter_button = create_button(m_bitmaps, "enter", background, origin);
-	handler = add_2nd_argument(bound_handler(*this, &t_dialog_sanctuary::close_click), 1);
+	handler = add_2nd_argument(bound_handler(*this, &t_dialog_sanctuary::close_click), k_result_enter);
 	m_enter_button->set_click_handler(handler);
 
 	rect = m_bitmaps->find("close_button")->get_rect() - origin;
 	button = new t_button(k_close_button.get(), rect.top_left(), background, "");
-	handler = add_2nd_argument(bound_handler(*this, &t_dialog_sanctuary::close_click), 0);
+	handler = add_2nd_argument(bound_handler(*this, &t_dialog_sanctuary::close_click), k_result_close);
 	button->set_click_handler(handler);
 	button->add_hotkey(t_key_event(k_key_escape));
 
@@ -390,7 +395,7 @@ void t_dialog_sanctuary::close_dialog()
 {
 	if (is_open())
 	{
-		m_modal_result = 0;
+		m_modal_result = k_result_close;
 		close();
 	}
 }

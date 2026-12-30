@@ -18,6 +18,9 @@
 
 #include "player_color.h"
 
+// The author of the campaign has not chosen the portrait of the position. The name is ours.
+int const k_no_portrait = -1;
+
 class t_campaign_position_choice
 {
 public:

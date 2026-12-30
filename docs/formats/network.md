@@ -1,5 +1,7 @@
 # Messages of the network game
 
+[File formats](README.md) | [Saved games](saved-games.md) | [Scripts](scripts.md)
+
 What the computers of a network game send each other. The game leaves the connection itself to DirectPlay 8: finding
 games, joining, passwords of games, names of players, and who the host is. This page begins at the bytes that the game
 hands to it.
@@ -19,6 +21,25 @@ in one piece        0:u8   unpacked size:i32   zlib data
 in pieces, first    1:u8   packed size:u32   unpacked size:i32   zlib data, up to the payload
            others   1:u8   zlib data, up to the payload
 ```
+
+```text
+ message       number:i32   fields                                     what the game writes and reads
+                  |
+                  |  zlib, the best packing
+                  v
+ stream        78 DA ............................
+               |               |              |
+               v               v              v
+ packets       1 size size z   1 z            1 z                      first 9 bytes and the payload, then 1 and the payload
+
+ "Hello" in the setup
+ message       06 00 00 00   05 00 "Hello"                             11 bytes
+ stream        78 DA 63 63 60 60 60 65 F0 48 CD C9 C9 07 00 05 F7 02 00                19 bytes
+ in pieces     01   13 00 00 00   0B 00 00 00   stream                 28 bytes, one packet
+ in one piece  00   0B 00 00 00   stream                               24 bytes, only in the running game
+```
+
+A map that is packed to 1,000 bytes needs three packets with a payload of 450: 9 + 450, 1 + 450 and 1 + 100 bytes.
 
 Only the chat of the running game goes in one piece, with high priority. Everything else goes in pieces. The payload is
 450 bytes in a game over TCP/IP and 65,536 in one over IPX, and 5,120 until one of the two is set. It is not sent along:
@@ -167,6 +188,19 @@ saved games:
 
 A difference ends as soon as 16 bytes are equal again, searched for within 64 bytes on both sides. The end of the map
 always comes as a last piece of kind 1 with `old` = 0.
+
+```text
+ old map   | 40 bytes, the same  | A | 59 bytes, the same            |     100 bytes
+ new map   | 40 bytes, the same  | B | 59 bytes, the same            |     100 bytes
+
+ 00   28 00 00 00                          40 bytes of the old map
+ 01   01 00 00 00   01 00 00 00   B        one byte in place of one
+ 00   3B 00 00 00                          59 bytes of the old map
+ 01   00 00 00 00   00 00 00 00            the end: nothing in place of nothing
+ 02                                        5 + 10 + 5 + 9 + 1 = 30 bytes
+```
+
+If a name grows by two letters, `new` is larger than `old` by two, and the place in the old map falls behind that in the new one.
 
 ### Who plays for the computer
 

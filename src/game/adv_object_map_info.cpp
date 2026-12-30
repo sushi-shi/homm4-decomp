@@ -45,7 +45,7 @@ bool t_adv_object_map_info::is_local_human() const
 
 int t_adv_object_map_info::get_owner_number() const
 {
-	return -1;
+	return k_no_player_number;
 }
 
 VA(0x0044c9c0, 0x11)

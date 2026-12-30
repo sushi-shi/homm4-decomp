@@ -136,7 +136,7 @@ void t_army::init()
 	m_destination.level = -1;
 	m_destination.on_bridge = false;
 	m_partial_movement = 0;
-	m_owner_number = -1;
+	m_owner_number = k_no_player_number;
 	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
@@ -1139,7 +1139,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 		m_initial_color = k_player_gray;
-	m_owner_number = -1;
+	m_owner_number = k_no_player_number;
 	if (version >= k_army_map_version_with_all_stacks)
 	{
 		if (!t_creature_array::read_from_map(stream))
@@ -1285,7 +1285,7 @@ void t_army::initialize(t_adventure_map& map)
 
 		add_to_owner_lists();
 		set_flag_color(owner->get_color());
-		on_owner_changed(m_owner_number, -1);
+		on_owner_changed(m_owner_number, k_no_player_number);
 	}
 	if (random(2) == 0)
 		set_direction(k_direction_southeast);

@@ -329,7 +329,7 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 VA(0x007282b0, 0x1ba)
 void t_hero::initialize()
 {
-	m_ai_player_number = -1;
+	m_ai_player_number = k_no_player_number;
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
 	m_biography_id = k_no_biography;
@@ -386,7 +386,7 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 			learn_skill(skills[i]);
 	}
 	m_spell_points = get_maximum_spell_points();
-	m_ai_player_number = -1;
+	m_ai_player_number = k_no_player_number;
 	m_ai_spell_offense = 0;
 }
 

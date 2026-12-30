@@ -65,7 +65,7 @@ void t_owned_adv_object::initialize(t_adventure_map& map)
 		get_owner()->add_object(this);
 	setup_flag_color();
 	if (m_owner >= 0)
-		on_owner_changed(m_owner, -1);
+		on_owner_changed(m_owner, k_no_player_number);
 }
 
 VA(0x007d6d30, 0x3d)

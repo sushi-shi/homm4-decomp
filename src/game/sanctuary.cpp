@@ -150,7 +150,7 @@ void t_sanctuary::dump_visitors()
 	army = new t_army(this);
 	army->set_owner(get_owner_number());
 	army->place(*m_map, point);
-	set_owner(-1);
+	set_owner(k_no_player_number);
 	get_adventure_frame()->select_army(army);
 	get_adventure_frame()->update();
 	army->trigger_events();
@@ -425,7 +425,7 @@ void t_sea_sanctuary::dump_visitors()
 	if (!find_adjacent_space(point, *army))
 		return;
 	army->place(*m_map, point);
-	set_owner(-1);
+	set_owner(k_no_player_number);
 	get_adventure_frame()->select_army(army);
 	get_adventure_frame()->update();
 	army->trigger_events();

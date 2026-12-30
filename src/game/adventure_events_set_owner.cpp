@@ -13,7 +13,7 @@ VA(0x0049ca70, 0x22)
 t_adventure_event_set_owner::t_adventure_event_set_owner()
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
-	m_new_owner = -1;
+	m_new_owner = k_no_player_number;
 }
 
 VA(0x0049cb10, 0x79)

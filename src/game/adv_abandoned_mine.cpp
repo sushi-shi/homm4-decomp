@@ -65,7 +65,7 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 {
 	int player_number = army->get_owner_number();
 
-	if (player_number == -1)
+	if (player_number == k_no_player_number)
 		return;
 
 	bool is_computer = army->get_owner()->is_computer();
@@ -153,7 +153,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	mine->place(*map, position);
 	if (army->get_living_hero_count() == 0)
 	{
-		mine->set_owner(-1);
+		mine->set_owner(k_no_player_number);
 		ok_dialog(mine->get_text("no_heroes"));
 		return;
 	}

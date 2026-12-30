@@ -6363,7 +6363,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 
 		while (count > 0)
 		{
-			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, NULL, NULL, -1);
+			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, NULL, NULL, k_no_player_number);
 
 			if (!caravan->read(stream, caravan_version))
 				return false;

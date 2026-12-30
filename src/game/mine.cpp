@@ -218,7 +218,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (!empty())
 			place_gravestone();
 		set_owner(owner_number);
-		if (owner_number == -1 || army->get_owner()->is_computer())
+		if (owner_number == k_no_player_number || army->get_owner()->is_computer())
 		{
 			// Dead in retail (never used): nothing runs a script with it.
 			t_script_context_hero context(get_map(), NULL, army, army != NULL ? army->get_owner() : NULL, this, get_owner(), NULL);

@@ -475,7 +475,7 @@ VA(0x0047a410, 0x21)
 int t_ai_army::get_owner_number() const
 {
 	if (m_map == NULL || m_player == NULL)
-		return -1;
+		return k_no_player_number;
 	return m_map->get_player_number(m_player->get_color());
 }
 

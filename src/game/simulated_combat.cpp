@@ -1196,7 +1196,7 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 			if (m_players[i] != NULL)
 				player_numbers[i] = map->get_player_number(m_players[i]->get_color());
 			else
-				player_numbers[i] = -1;
+				player_numbers[i] = k_no_player_number;
 		}
 		send_combat_report(m_armies, player_numbers, m_losses, m_result, m_town, m_leaders, m_escape_data);
 	}

@@ -367,7 +367,7 @@ namespace
 	{
 		unsigned long player_id = get_network_manager()->get_local_player_id();
 		int           count = map->get_player_count();
-		int           result = -1;
+		int           result = k_no_player_number;
 
 		for (int i = 0; i < count; i++)
 		{
@@ -396,7 +396,7 @@ namespace
 				break;
 			if (result == player_number)
 			{
-				result = -1;
+				result = k_no_player_number;
 				break;
 			}
 		}
@@ -5097,7 +5097,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 
 		int next = get_next_human_player(m_map, i);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 		for (j = 0; j < count; j++)
 		{
@@ -5113,7 +5113,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 	{
 		int next = get_next_human_player(m_map, i);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 		for (j = 0; j < count; j++)
 		{
@@ -5130,12 +5130,12 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 	{
 		int local_player_number = get_local_player_number(m_map);
 
-		if (local_player_number == -1)
+		if (local_player_number == k_no_player_number)
 			return;
 
 		int next = get_next_human_player(m_map, local_player_number);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 
 		unsigned long local_id = get_network_manager()->get_local_player_id();
@@ -5916,7 +5916,7 @@ int t_adventure_frame::get_displayed_day() const
 	int player_number = get_displayed_player_number();
 
 	// The players behind the current one had their last turn the day before.
-	if (player_number == -1 || player_number > m_map->get_current_player_number())
+	if (player_number == k_no_player_number || player_number > m_map->get_current_player_number())
 		day--;
 	return day;
 }

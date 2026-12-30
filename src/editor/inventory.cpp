@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cctype>
 #include <charconv>
+#include <cmath>
 #include <string>
 #include <utility>
 
@@ -14,7 +15,6 @@
 #include "bitmap_layer.h"
 #include "campaign_editor_strings.h"
 #include "capitalize.h"
-#include "creature_traits.h"
 #include "dialogs/Layout.h"
 #include "dialogs/MainWindow.h"
 #include "edit_adv_object_context.h"
@@ -26,7 +26,6 @@
 #include "editor_player_name.h"
 #include "get_editor_army_stack_description.h"
 #include "hero_portrait.h"
-#include "installed_expansion.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
 
@@ -45,30 +44,6 @@ namespace editor
 	t_player_color selected_owner(dialogs::Dialog& dialog)
 	{
 		return t_player_color(dialog.get<dialogs::Combo>(IDC_OWNER).selectedData(k_player_gray));
-	}
-
-	namespace
-	{
-		i32 number_of(std::string const& text)
-		{
-			i32 number = 0;
-
-			std::from_chars(text.data(), text.data() + text.size(), number);
-			return number;
-		}
-	}
-
-	i32 number_in(Dialog const& dialog, i32 edit, i32 minimum, i32 maximum)
-	{
-		return std::clamp(number_of(dialog.control(edit).text()), minimum, maximum);
-	}
-
-	void limit_number(Dialog& dialog, i32 edit, i32 minimum, i32 maximum)
-	{
-		i32 const number = number_in(dialog, edit, minimum, maximum);
-
-		if (number != number_of(dialog.control(edit).text()))
-			dialog.control(edit).setText(std::to_string(number));
 	}
 
 	namespace
@@ -124,21 +99,65 @@ namespace editor
 		return true;
 	}
 
+	namespace
+	{
+		// The original has a picture of the frame in its program: a round hollow, dark above on the left and light below on the
+		// right. Its colors here are shades over whatever is behind. Red is the lowest byte and the opacity the highest.
+		//
+		//        .dddd.
+		//      d        d l
+		//     d  portrait  l
+		//      d          l
+		//        ` llll '
+		u32 frame_color(i32 x, i32 y, i32 side)
+		{
+			u32 const shadow = 0x60000000, deep_shadow = 0xB0000000, light = 0xFFFFFFFF;
+			double const distance = std::hypot(x - (side - 1) / 2.0, y - (side - 1) / 2.0);
+			bool const is_dark = x + y < side;
+
+			if (distance >= side / 2 || distance < side / 2 - 2)
+				return 0;
+			if (distance >= side / 2 - 1)
+				return is_dark ? shadow : light;
+			return is_dark ? deep_shadow : 0;
+		}
+	}
+
 	Image portrait_picture(i32 portrait_id)
 	{
-		i32 const side = 52;
+		i32 const portrait_side = 52;
+		i32 const side = 56;
+		u16 const transparent = 0x7C1F;
+		auto const& shape = layout.dialog(IDD_HERO_PROPERTIES);
+		auto const* control = std::find_if(shape.controls.begin(), shape.controls.end(),
+		                                   [](auto const& row) { return row.id == IDC_PORTRAIT; });
+		// In the shape of its control, so that the frame stays round.
+		Image picture{ side * control->units.width / control->units.height, side, {} };
+		i32 const left = (picture.width - side) / 2;
 
+		picture.pixels.resize(size_t(picture.width) * picture.height);
+		for (i32 y = 0; y < side; ++y)
+			for (i32 x = 0; x < side; ++x)
+				picture.pixels[y * picture.width + left + x] = frame_color(x, y, side);
 		if (portrait_id == -1)
-			return {};
-		auto portrait = get_hero_portrait(portrait_id, side);
+			return picture;
+		auto portrait = get_hero_portrait(portrait_id, portrait_side);
 
 		if (!portrait.get())
-			return {};
-		t_memory_bitmap<u16> buffer(side, side);
+			return picture;
+		t_memory_bitmap<u16> buffer(portrait_side, portrait_side);
 
-		fill(buffer, buffer.get_rect(), 0);
+		fill(buffer, buffer.get_rect(), transparent);
 		portrait->draw_to(buffer);
-		return imageFrom15Bit(buffer.get_data_ptr(), side, side, buffer.get_pitch() / sizeof(u16));
+		i32 const pitch = buffer.get_pitch() / sizeof(u16);
+		Image const drawn = imageFrom15Bit(buffer.get_data_ptr(), portrait_side, portrait_side, pitch);
+		i32 const margin = (side - portrait_side) / 2;
+
+		for (i32 y = 0; y < portrait_side; ++y)
+			for (i32 x = 0; x < portrait_side; ++x)
+				if (buffer.get_data_ptr()[y * pitch + x] != transparent)
+					picture.pixels[(margin + y) * picture.width + left + margin + x] = drawn.pixels[y * portrait_side + x];
+		return picture;
 	}
 
 	t_ai_page::t_ai_page(t_ai_importance current) : Page(IDD_AI_DATA_PROPERTY_PAGE), importance(current)
@@ -357,13 +376,19 @@ namespace editor
 	}
 
 	t_backpack::t_backpack(t_artifacts const& artifacts, i32 resource)
-		: Dialog(resource), m_artifacts(artifacts)
+		: Dialog(resource), m_original(artifacts), m_artifacts(artifacts)
 	{
-		onKey(IDC_ARTIFACT_LIST, &t_backpack::press_key);
-		onClick(IDC_NEW_BUTTON, &t_backpack::add);
-		onClick(IDC_REMOVE_BUTTON, &t_backpack::remove_one);
-		onClick(IDC_REMOVE_ALL_BUTTON, &t_backpack::clear_all);
-		onSelect(IDC_ARTIFACT_LIST, &t_backpack::update);
+		onClick(IDC_NEW_BUTTON, &t_backpack::on_new_clicked);
+		onClick(IDC_REMOVE_BUTTON, &t_backpack::on_remove_clicked);
+		onClick(IDC_REMOVE_ALL_BUTTON, &t_backpack::on_remove_all_clicked);
+		onSelect(IDC_ARTIFACT_LIST, &t_backpack::on_selection_changed);
+		onKey(IDC_ARTIFACT_LIST, &t_backpack::on_key);
+	}
+
+	bool t_backpack::is_modified() const
+	{
+		return !std::equal(m_artifacts.begin(), m_artifacts.end(), m_original.begin(), m_original.end(),
+		                   [](auto const& left, auto const& right) { return *left == *right; });
 	}
 
 	void t_backpack::onInit()
@@ -372,208 +397,159 @@ namespace editor
 
 		for (auto const& artifact : m_artifacts)
 			list.add(artifact->get_name());
-		update();
-	}
-
-	bool t_backpack::press_key(KeyPress press)
-	{
-		if (press.key != Key::Delete || get<List>(IDC_ARTIFACT_LIST).selected() < 0)
-			return false;
-		remove_one();
-		return true;
-	}
-
-	void t_backpack::update()
-	{
-		control(IDC_REMOVE_BUTTON).enable(get<List>(IDC_ARTIFACT_LIST).selected() >= 0);
+		control(IDC_REMOVE_BUTTON).enable(false);
 		control(IDC_REMOVE_ALL_BUTTON).enable(!m_artifacts.empty());
 	}
 
-	void t_backpack::add()
+	// Retail bug: adding the first artifact selects it but leaves Remove disabled. The list tells of a selection only when the
+	// player selects an item.
+	void t_backpack::on_new_clicked()
 	{
-		if (auto item = choose_artifact())
-		{
-			auto& list = get<List>(IDC_ARTIFACT_LIST);
+		auto artifact = choose_artifact();
 
-			list.select(list.add(item->get_name()));
-			m_artifacts.emplace_back(std::move(item));
-			update();
-		}
+		if (!artifact)
+			return;
+		auto& list = get<List>(IDC_ARTIFACT_LIST);
+
+		list.select(list.add(artifact->get_name()));
+		m_artifacts.emplace_back(std::move(artifact));
+		control(IDC_REMOVE_ALL_BUTTON).enable();
 	}
 
-	void t_backpack::remove_one()
+	void t_backpack::on_remove_clicked()
 	{
 		auto& list = get<List>(IDC_ARTIFACT_LIST);
 		i32 index = list.selected();
 
-		if (index < 0)
-			return;
 		list.removeItem(index);
 		m_artifacts.erase(m_artifacts.begin() + index);
-		list.select(std::min(index, list.count() - 1));
-		update();
+		if (!m_artifacts.empty())
+		{
+			if (index == list.count())
+				index--;
+			list.select(index);
+		}
+		else
+		{
+			control(IDC_REMOVE_BUTTON).enable(false);
+			control(IDC_REMOVE_ALL_BUTTON).enable(false);
+		}
 	}
 
-	void t_backpack::clear_all()
+	void t_backpack::on_remove_all_clicked()
 	{
 		get<List>(IDC_ARTIFACT_LIST).clear();
 		m_artifacts.clear();
-		update();
+		control(IDC_REMOVE_BUTTON).enable(false);
+		control(IDC_REMOVE_ALL_BUTTON).enable(false);
+	}
+
+	void t_backpack::on_selection_changed()
+	{
+		control(IDC_REMOVE_BUTTON).enable(get<List>(IDC_ARTIFACT_LIST).selected() != -1);
+	}
+
+	bool t_backpack::on_key(KeyPress press)
+	{
+		if (get<List>(IDC_ARTIFACT_LIST).selected() == -1 || press.key != Key::Delete)
+			return false;
+		on_remove_clicked();
+		return true;
 	}
 
 	namespace
 	{
-		class t_creature_properties : public Dialog
+		std::string get_description(t_editor_army_stack const* stack)
 		{
-		public:
-			explicit t_creature_properties(t_editor_creature_stack& stack)
-				: Dialog(IDD_CREATURE_STACK_PROPERTIES), m_stack(stack), m_bag(stack.get_artifacts(), IDD_ARTIFACT_BACKPACK)
-			{
-				translate_dialog(*this);
-				onClick(IDC_CREATURE_CUSTOM_QUANTITY, &t_creature_properties::update);
-			}
+			if (!stack)
+				return k_empty_slot_str;
+			return get_editor_army_stack_description(*stack);
+		}
 
-			void onInit() override
-			{
-				auto& creatures = get<Combo>(IDC_CREATURE_TYPE);
+		void set_item_text(List& box, i32 index, std::string const& text)
+		{
+			i32 selected_index = box.selected();
 
-				for (i32 i = k_creature_air_elemental; i < k_creature_count; ++i)
-				{
-					auto type = t_creature_type(i);
-
-					if (get_traits(type).expansion <= get_installed_expansion())
-						creatures.setItemData(creatures.add(get_traits(type).name), type);
-				}
-				creatures.select(std::max(0, creatures.itemWith(m_stack.get_creature_type())));
-				get<Edit>(IDC_CREATURE_QUANTITY).setLimit(5);
-				get<Spin>(IDC_CREATURE_QUANTITY_SPIN).setRange(1, k_maximum_quantity);
-				get<Button>(IDC_CREATURE_CUSTOM_QUANTITY).setCheck(m_stack.get_quantity() != 0);
-				update();
-				place_panel(*this, IDC_PANE, m_bag);
-			}
-
-			void onOK() override
-			{
-				auto& creatures = get<Combo>(IDC_CREATURE_TYPE);
-				i32 count = 0;
-
-				if (get<Button>(IDC_CREATURE_CUSTOM_QUANTITY).check())
-				{
-					auto const& value = control(IDC_CREATURE_QUANTITY).text();
-
-					std::from_chars(value.data(), value.data() + value.size(), count);
-					count = std::clamp(count, 1, k_maximum_quantity);
-				}
-				m_stack.set_creature_type(t_creature_type(creatures.itemData(creatures.selected())));
-				m_stack.set_quantity(count);
-				m_stack.set_artifacts(m_bag.artifacts());
-				Dialog::onOK();
-			}
-
-		private:
-			static constexpr i32 k_maximum_quantity = 32767;
-			t_editor_creature_stack& m_stack;
-			t_backpack m_bag;
-
-			void update()
-			{
-				bool custom = get<Button>(IDC_CREATURE_CUSTOM_QUANTITY).check() != 0;
-
-				control(IDC_CREATURE_QUANTITY).enable(custom);
-				control(IDC_CREATURE_QUANTITY_SPIN).enable(custom);
-				control(IDC_CREATURE_QUANTITY).setText(custom ? std::to_string(std::max(1, m_stack.get_quantity())) : "");
-			}
-		};
+			box.insert(index, text);
+			box.removeItem(index + 1);
+			box.select(selected_index);
+		}
 	}
 
 	t_troops::t_troops(i32 resource, t_editor_army_troops const* original, t_edit_script_context_info const& context,
 	                   bool only_creatures)
-		: Dialog(resource), m_context(context), m_only_creatures(only_creatures)
+		: Dialog(resource), m_context(context), m_only_creatures(only_creatures), m_listbox(get<List>(IDC_ARMY_TROOPS_LIST)),
+		  m_new_edit_button(get<Button>(IDC_NEW_EDIT_BUTTON)), m_remove_button(get<Button>(IDC_REMOVE_BUTTON)),
+		  m_remove_all_button(get<Button>(IDC_REMOVE_ALL_BUTTON))
 	{
 		if (original)
 			troops = m_original = *original;
-		get<List>(IDC_ARMY_TROOPS_LIST).setDrag([](i32, i32) { return true; });
-		onMove(IDC_ARMY_TROOPS_LIST, &t_troops::move);
-		onKey(IDC_ARMY_TROOPS_LIST, &t_troops::press_key);
-		onClick(IDC_NEW_EDIT_BUTTON, &t_troops::edit);
-		onDoubleClick(IDC_ARMY_TROOPS_LIST, &t_troops::edit);
-		onClick(IDC_REMOVE_BUTTON, &t_troops::remove_one);
-		onClick(IDC_REMOVE_ALL_BUTTON, &t_troops::clear_all);
-		onSelect(IDC_ARMY_TROOPS_LIST, &t_troops::update);
+		m_listbox.setDrag([](i32, i32) { return true; });
+		onDoubleClick(IDC_ARMY_TROOPS_LIST, &t_troops::on_double_clicked);
+		onClick(IDC_NEW_EDIT_BUTTON, &t_troops::on_new_edit_clicked);
+		onClick(IDC_REMOVE_BUTTON, &t_troops::on_remove_clicked);
+		onClick(IDC_REMOVE_ALL_BUTTON, &t_troops::on_remove_all_clicked);
+		onSelect(IDC_ARMY_TROOPS_LIST, &t_troops::on_selection_changed);
+		onMove(IDC_ARMY_TROOPS_LIST, &t_troops::on_dropped);
+		onKey(IDC_ARMY_TROOPS_LIST, &t_troops::on_key);
 	}
 
 	void t_troops::onInit()
 	{
-		auto const& labels = control(IDC_NEW_EDIT_BUTTON).text();
-		auto split = labels.find('\n');
-
-		m_new = labels.substr(0, split);
-		m_edit = split == std::string::npos ? m_new : labels.substr(split + 1);
-		refresh(-1);
+		fill_list();
+		split_button_text();
+		m_new_edit_button.setText(m_new_text);
+		m_new_edit_button.enable(false);
+		m_remove_button.enable(false);
+		m_remove_all_button.enable(!troops.is_empty());
 	}
 
-	void t_troops::onEnable(bool enabled)
+	// The table has both texts of the button, "new" and "edit", in one.
+	void t_troops::split_button_text()
 	{
-		troops = enabled ? m_original : t_editor_army_troops();
-		if (!m_new.empty())
-			refresh(-1);
+		std::string text = m_new_edit_button.text();
+		size_t end = text.find('\n');
+
+		m_new_text = text.substr(0, end);
+		text.erase(0, end + 1);
+		text.swap(m_edit_text);
 	}
 
-	bool t_troops::press_key(KeyPress press)
+	void t_troops::on_double_clicked()
 	{
-		i32 slot = get<List>(IDC_ARMY_TROOPS_LIST).selected();
+		i32 index = m_listbox.selected();
 
-		if (press.key != Key::Delete || slot < 0 || !troops.get_stack(slot))
-			return false;
-		remove_one();
-		return true;
-	}
-
-	void t_troops::move(i32 from, i32 to)
-	{
-		troops.move_stack(from, to);
-		update();
-	}
-
-	void t_troops::refresh(i32 selected)
-	{
-		auto& list = get<List>(IDC_ARMY_TROOPS_LIST);
-
-		list.clear();
-		for (i32 i = 0; i < t_editor_army_troops::k_stack_count; ++i)
-		{
-			auto const* stack = troops.get_stack(i);
-
-			list.add(stack ? get_editor_army_stack_description(*stack) : k_empty_slot_str.get());
-		}
-		list.select(selected);
-		update();
-	}
-
-	void t_troops::update()
-	{
-		i32 slot = get<List>(IDC_ARMY_TROOPS_LIST).selected();
-		bool present = slot >= 0 && troops.get_stack(slot);
-
-		control(IDC_NEW_EDIT_BUTTON).enable(slot >= 0);
-		control(IDC_NEW_EDIT_BUTTON).setText(present ? m_edit : m_new);
-		control(IDC_REMOVE_BUTTON).enable(present);
-		control(IDC_REMOVE_ALL_BUTTON).enable(!troops.is_empty());
-	}
-
-	void t_troops::edit()
-	{
-		i32 slot = get<List>(IDC_ARMY_TROOPS_LIST).selected();
-
-		if (slot == -1)
+		if (index == -1)
 			return;
-		auto* original = troops.get_stack(slot);
-		std::unique_ptr<t_editor_army_stack> copy;
+		if (troops.get_stack(index))
+			edit_stack();
+		else
+			create_stack();
+	}
 
-		if (original)
-			copy = original->clone();
-		else if (m_only_creatures)
-			copy = std::make_unique<t_editor_creature_stack>();
+	void t_troops::edit_stack()
+	{
+		i32 index = m_listbox.selected();
+		t_editor_army_stack* stack = troops.get_stack(index);
+		auto* hero = dynamic_cast<t_editor_hero*>(stack);
+
+		if (hero ? edit_hero(*hero, m_context) : edit_creature_stack(dynamic_cast<t_editor_creature_stack&>(*stack)))
+		{
+			set_item_text(m_listbox, index, get_description(troops.get_stack(index)));
+			notify_client();
+		}
+	}
+
+	void t_troops::on_dropped(i32 source, i32 destination)
+	{
+		troops.move_stack(source, destination);
+		notify_client();
+	}
+
+	void t_troops::create_stack()
+	{
+		if (m_only_creatures)
+			on_new_creature_stack();
 		else
 		{
 			MenuItemTemplate const rows[] = {
@@ -585,47 +561,145 @@ namespace editor
 			menu.setTexts({ k_new_stack_menu_creature_str, k_new_stack_menu_hero_str });
 			switch (runContextMenu(menu))
 			{
-			case ID_NEW_CREATURE_STACK: copy = std::make_unique<t_editor_creature_stack>(); break;
-			case ID_NEW_HERO:
-				copy = create_hero(m_context);
-				if (copy)
-				{
-					troops.set_stack(slot, std::move(copy));
-					refresh(slot);
-				}
-				return;
-			default: return;
+			case ID_NEW_CREATURE_STACK: on_new_creature_stack(); break;
+			case ID_NEW_HERO: on_new_hero(); break;
 			}
 		}
+	}
 
-		if (auto* stack = dynamic_cast<t_editor_creature_stack*>(copy.get()))
+	void t_troops::on_new_creature_stack()
+	{
+		set_selected_stack(create_creature_stack());
+	}
+
+	void t_troops::on_new_edit_clicked()
+	{
+		i32 index = m_listbox.selected();
+
+		if (troops.get_stack(index))
+			edit_stack();
+		else
+			create_stack();
+	}
+
+	void t_troops::on_new_hero()
+	{
+		set_selected_stack(create_hero(m_context));
+	}
+
+	void t_troops::on_remove_clicked()
+	{
+		i32 index = m_listbox.selected();
+
+		troops.release_stack(index);
+		set_item_text(m_listbox, index, k_empty_slot_str);
+		notify_client();
+		m_new_edit_button.setText(m_new_text);
+		m_remove_button.enable(false);
+		m_remove_all_button.enable(!troops.is_empty());
+	}
+
+	void t_troops::on_remove_all_clicked()
+	{
+		for (i32 slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
 		{
-			t_creature_properties dialog(*stack);
-
-			if (dialog.run() != IDOK)
-				return;
+			if (troops.get_stack(slot))
+			{
+				troops.release_stack(slot);
+				set_item_text(m_listbox, slot, k_empty_slot_str);
+			}
 		}
-		else if (!edit_hero(dynamic_cast<t_editor_hero&>(*copy), m_context))
+		notify_client();
+		m_new_edit_button.setText(m_new_text);
+		m_remove_button.enable(false);
+		m_remove_all_button.enable(false);
+	}
+
+	void t_troops::on_selection_changed()
+	{
+		i32 index = m_listbox.selected();
+		std::string const* text;
+
+		if (index != -1)
+		{
+			if (troops.get_stack(index))
+			{
+				text = &m_edit_text;
+				m_remove_button.enable();
+			}
+			else
+			{
+				text = &m_new_text;
+				m_remove_button.enable(false);
+			}
+			m_new_edit_button.enable();
+		}
+		else
+		{
+			text = &m_new_text;
+			m_new_edit_button.enable(false);
+			m_remove_button.enable(false);
+		}
+		m_new_edit_button.setText(*text);
+	}
+
+	// A disabled dialog shows an army without stacks.
+	void t_troops::onEnable(bool enabled)
+	{
+		m_listbox.enable(enabled);
+		m_listbox.clear();
+		if (enabled)
+			troops = m_original;
+		else
+			troops = t_editor_army_troops();
+		notify_client();
+		fill_list();
+		m_new_edit_button.setText(m_new_text);
+		m_new_edit_button.enable(false);
+		m_remove_button.enable(false);
+		m_remove_all_button.enable(!troops.is_empty());
+	}
+
+	bool t_troops::on_key(KeyPress press)
+	{
+		if (press.key == Key::Delete)
+		{
+			i32 index = m_listbox.selected();
+
+			if (index != -1 && troops.get_stack(index))
+			{
+				on_remove_clicked();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void t_troops::set_selected_stack(std::unique_ptr<t_editor_army_stack> stack)
+	{
+		if (!stack)
 			return;
-		troops.set_stack(slot, std::move(copy));
-		refresh(slot);
+
+		i32 index = m_listbox.selected();
+
+		troops.set_stack(index, std::move(stack));
+		set_item_text(m_listbox, index, get_description(troops.get_stack(index)));
+		notify_client();
+		m_new_edit_button.setText(m_edit_text);
+		m_remove_button.enable();
+		m_remove_all_button.enable();
 	}
 
-	void t_troops::remove_one()
+	void t_troops::fill_list()
 	{
-		i32 slot = get<List>(IDC_ARMY_TROOPS_LIST).selected();
-
-		if (slot >= 0)
-		{
-			troops.release_stack(slot);
-			refresh(slot);
-		}
+		for (i32 slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
+			m_listbox.add(get_description(troops.get_stack(slot)));
 	}
 
-	void t_troops::clear_all()
+	void t_troops::notify_client()
 	{
-		troops = t_editor_army_troops();
-		refresh(get<List>(IDC_ARMY_TROOPS_LIST).selected());
+		if (on_troops_changed)
+			on_troops_changed(troops);
 	}
 
 	t_patrol::t_patrol(t_editor_patroller& object) : Dialog(IDD_PATROL_INFO), m_object(object)

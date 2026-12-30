@@ -57,7 +57,7 @@ protected:
 	t_button*                       m_cancel_button;
 	std::vector<t_file_button>      m_file_buttons;
 	std::vector<t_file_dialog_data> m_files;
-	std::string                     m_directory;
+	std::string                     m_folder;
 	t_scrollbar*                    m_scrollbar;
 	i32                             m_selected_file;
 	i32                             m_first_file; // in the first line

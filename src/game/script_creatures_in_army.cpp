@@ -10,14 +10,14 @@
 
 i32 t_script_creatures_in_army::evaluate(t_expression_context_hero const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
 i32 t_script_creatures_in_army::evaluate(t_expression_context_town const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -30,7 +30,7 @@ i32 t_script_creatures_in_army::evaluate(t_expression_context_object const& cont
 
 i32 t_script_creatures_in_army::evaluate(t_expression_context_army const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -45,13 +45,13 @@ i32 t_script_creatures_in_army::do_evaluate(t_creature_array const* army) const
 {
 	i32 result = 0;
 
-	if (army != 0)
+	if (army != NULL)
 	{
 		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature const* creature = (*army)[i].get_creature();
 
-			if (creature != 0 && creature->get_creature_type() == get_creature_type())
+			if (creature != NULL && creature->get_creature_type() == get_creature_type())
 				result += creature->get_number();
 		}
 	}
@@ -84,14 +84,14 @@ bool t_script_creatures_in_army::write(std::streambuf& stream) const
 
 i32 t_script_total_creatures_in_army::evaluate(t_expression_context_hero const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
 i32 t_script_total_creatures_in_army::evaluate(t_expression_context_town const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -104,7 +104,7 @@ i32 t_script_total_creatures_in_army::evaluate(t_expression_context_object const
 
 i32 t_script_total_creatures_in_army::evaluate(t_expression_context_army const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -119,13 +119,13 @@ i32 t_script_total_creatures_in_army::do_evaluate(t_creature_array const* army) 
 {
 	i32 result = 0;
 
-	if (army != 0)
+	if (army != NULL)
 	{
 		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature const* creature = (*army)[i].get_const_creature();
 
-			if (creature != 0)
+			if (creature != NULL)
 				result += creature->get_number();
 		}
 	}
@@ -134,14 +134,14 @@ i32 t_script_total_creatures_in_army::do_evaluate(t_creature_array const* army) 
 
 i32 t_script_total_heroes_in_army::evaluate(t_expression_context_hero const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
 i32 t_script_total_heroes_in_army::evaluate(t_expression_context_town const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -154,7 +154,7 @@ i32 t_script_total_heroes_in_army::evaluate(t_expression_context_object const& c
 
 i32 t_script_total_heroes_in_army::evaluate(t_expression_context_army const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -169,13 +169,13 @@ i32 t_script_total_heroes_in_army::do_evaluate(t_creature_array const* army) con
 {
 	i32 result = 0;
 
-	if (army != 0)
+	if (army != NULL)
 	{
 		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = (*army)[i].get_const_hero();
 
-			if (hero != 0)
+			if (hero != NULL)
 				result++;
 		}
 	}

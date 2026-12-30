@@ -15,6 +15,7 @@ src/game/heroes4.rc
 tools/clang_imports.py
 tools/clang_rc.py
 tools/clang_vc6.py
+tools/editor_headers.py
 tools/heroes4
 tools/retail_inputs.py
 vendor/bink-1.0j

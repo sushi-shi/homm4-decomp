@@ -12,7 +12,7 @@ char const* t_battlefield_preset_map_cache_data::get_prefix() const
 
 t_battlefield_preset_map_in_game* t_battlefield_preset_map_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_battlefield_preset_map_in_game* result = 0;
+	t_battlefield_preset_map_in_game* result = NULL;
 	t_battlefield_preset_map          map;
 
 	if (map.read(stream))
@@ -21,7 +21,7 @@ t_battlefield_preset_map_in_game* t_battlefield_preset_map_cache_data::do_read(s
 }
 
 t_battlefield_preset_map_cache::t_battlefield_preset_map_cache(std::string const& name)
-	: t_abstract_cache<t_battlefield_preset_map_in_game>(0)
+	: t_abstract_cache<t_battlefield_preset_map_in_game>(NULL)
 {
 	set(new t_battlefield_preset_map_cache_data(name));
 }

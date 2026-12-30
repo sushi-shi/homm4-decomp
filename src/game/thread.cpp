@@ -20,21 +20,23 @@ u32 thread_function(void* argument)
 t_thread::t_thread()
 	: m_data(new t_data)
 {
-	m_data->m_handle = 0;
+	m_data->m_handle = NULL;
 	m_data->m_stop_requested = false;
 }
 
 t_thread::~t_thread()
 {
 	stop(true);
-	if (m_data->m_handle != 0)
+	if (m_data->m_handle != NULL)
 		platform::close_task(m_data->m_handle);
 }
 
-// Never called: Retail bug: returns whether the exit code could be read, not the code.
+// Never called.
+//
+// Retail bug: returns whether the exit code could be read, not the code.
 u32 t_thread::get_exit_code() const
 {
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return 0;
 	return 1;
 }
@@ -42,7 +44,7 @@ u32 t_thread::get_exit_code() const
 // Never called.
 bool t_thread::is_running() const
 {
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return false;
 	return platform::task_is_running(m_data->m_handle);
 }
@@ -56,7 +58,7 @@ void t_thread::stop(bool wait)
 
 void t_thread::wait_to_end()
 {
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return;
 	platform::wait_for_task(m_data->m_handle);
 }

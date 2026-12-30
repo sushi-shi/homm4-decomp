@@ -51,13 +51,13 @@ void t_adv_move_booster::show_dialog(t_army* army, i32 amount, i32 days, t_level
 {
 	t_counted_ptr<t_basic_dialog> dialog;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 
 	bool has_effect = army->get_creatures().add_move_bonus(amount, get_type(), days);
 
 	if (has_effect)
 	{
-		dialog->add_movement(amount / 100);
+		dialog->add_movement(amount / k_basic_terrain_cost);
 		dialog->set_text(get_text("initial"));
 	}
 	else
@@ -84,7 +84,7 @@ void t_adv_move_booster::activate_trigger(t_army* army, t_adv_map_point const& p
 
 	t_player* player = army->get_owner();
 
-	if (player != 0 && !player->is_computer())
+	if (player != NULL && !player->is_computer())
 		show_dialog(army, amount, days, point);
 	else
 		army->get_creatures().add_move_bonus(amount, get_type(), days);
@@ -97,7 +97,7 @@ std::string t_adv_move_booster::get_balloon_help() const
 	std::string        result;
 
 	result = get_name();
-	if (army != 0 && army->get_creatures().get_shortest_bonus(get_type()) > 0)
+	if (army != NULL && army->get_creatures().get_shortest_bonus(get_type()) > 0)
 	{
 		result += " ";
 		result += k_text_no_benefit;
@@ -123,7 +123,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, i32& amount, i3
 			break;
 		case k_rally_flag:
 			amount = 100;
-			days = 28;
+			days = k_days_in_month;
 			break;
 		default:
 			assert(false);
@@ -202,7 +202,7 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 
 	t_player* player = army->get_owner();
 
-	if (player != 0 && !player->is_computer())
+	if (player != NULL && !player->is_computer())
 		show_dialog(army, 200, k_days_in_week, point);
 #if HOMM4_FIX_BUGS
 	else

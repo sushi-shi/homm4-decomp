@@ -12,11 +12,11 @@ class t_combat_creature;
 
 enum t_combat_action_message_priority : i32
 {
-	k_combat_action_message_priority_0 = 0, // of a creature that defends or waits
-	k_combat_action_message_priority_1 = 1, // of an attack
-	k_combat_action_message_priority_2 = 2, // of an empty message, and of what a spell or an ability does
-	k_combat_action_message_priority_3 = 3, // of a spell that is resisted
-	k_combat_action_message_priority_4 = 4  // of a stolen enchantment
+	k_combat_action_message_priority_lowest,  // of a creature that defends or waits
+	k_combat_action_message_priority_low,     // of an attack
+	k_combat_action_message_priority_normal,  // of an empty message, and of what a spell or an ability does
+	k_combat_action_message_priority_high,    // of a spell that is resisted
+	k_combat_action_message_priority_highest  // of a stolen enchantment
 };
 
 class t_combat_action_message

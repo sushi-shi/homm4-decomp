@@ -42,22 +42,22 @@ void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* di
 	{
 	case k_opal_of_magic:
 		add_to_spell_points(hero, 6);
-		if (dialog != 0)
+		if (dialog != NULL)
 			dialog->add_spell_points(6);
 		break;
 	case k_sapphire_of_health:
 		hero->add_bonus(k_stat_defense, 6);
-		if (dialog != 0)
+		if (dialog != NULL)
 			dialog->add_defense(6);
 		break;
 	case k_ruby_of_offense:
 		hero->add_bonus(k_stat_attack, 6);
-		if (dialog != 0)
+		if (dialog != NULL)
 			dialog->add_attack(3);
 		break;
 	case k_emerald_of_speed:
 		hero->add_bonus(k_stat_speed, 2);
-		if (dialog != 0)
+		if (dialog != NULL)
 			dialog->add_speed(2);
 		break;
 	default:
@@ -106,7 +106,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 
 	m_hero_window->move(ring_rect.top_left() + t_screen_point(offset, 0));
 	m_hero_index = 0;
-	hero_selection_change(0, 0);
+	hero_selection_change(NULL, NULL);
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, this, object.get_text("name"), t_pixel_24(0, 0, 0));
@@ -186,7 +186,7 @@ void t_dialog_magic_gem::hero_selection_change(t_creature_select_window* window,
 // Only the bonus counts: neither the dialog nor the text is ever shown.
 void t_dialog_magic_gem::close_click(t_button* button)
 {
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 	std::string                   text = m_text;
 
 	give_hero_gem_bonus(m_hero, m_type, dialog);
@@ -203,5 +203,5 @@ void t_dialog_magic_gem::cancel_click(t_button* button)
 void t_dialog_magic_gem::close_dialog()
 {
 	if (is_open())
-		cancel_click(0);
+		cancel_click(NULL);
 }

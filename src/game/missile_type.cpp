@@ -31,36 +31,36 @@ namespace
 		{ k_missile_spear, "spear" },
 		{ k_missile_spittle, "spittle" },
 		{ k_missile_thorn, "thorn" },
-		{ k_missile_fireball_2, "fireball" },
+		{ k_missile_catapult_fireball, "fireball" },
 	};
 	i32 const              k_missile_keyword_count = ELEMENTS_OF(k_missile_keywords);
 }
 
 std::string get_keyword(t_missile_type type)
 {
-	static t_enum_map<t_missile_type> const missile_map(
+	static t_enum_map<t_missile_type> const k_keyword_map(
 		k_missile_keywords, k_missile_keywords + k_missile_keyword_count, k_missile_type_count, k_missile_none);
 
-	return missile_map[type];
+	return k_keyword_map[type];
 }
 
 bool is_parabolic(t_missile_type type)
 {
-	static bool s_parabolic[k_missile_type_count];
-	static bool s_initialized = false;
+	static bool parabolic[k_missile_type_count];
+	static bool initialized = false;
 
-	if (!s_initialized)
+	if (!initialized)
 	{
 		t_missile_type const k_parabolic[] = {
 			k_missile_arrow,  k_missile_axe,   k_missile_boulder, k_missile_heavy_bolt, k_missile_pebble,
-			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_fireball_2,
+			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_catapult_fireball,
 		};
 		i32 const            k_parabolic_count = ELEMENTS_OF(k_parabolic);
 
-		memset(s_parabolic, 0, sizeof(s_parabolic));
+		memset(parabolic, 0, sizeof(parabolic));
 		for (i32 i = 0; i < k_parabolic_count; i++)
-			s_parabolic[k_parabolic[i]] = true;
-		s_initialized = true;
+			parabolic[k_parabolic[i]] = true;
+		initialized = true;
 	}
-	return s_parabolic[type];
+	return parabolic[type];
 }

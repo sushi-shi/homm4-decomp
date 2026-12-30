@@ -61,7 +61,7 @@ namespace
 
 	protected:
 		t_counted_ptr<t_abstract_resource_file> m_file;
-		t_shared_array<char>                    m_data; // 0 if the sound stays on the disk
+		t_shared_array<char>                    m_data; // NULL if the sound stays on the disk
 		i32                                     m_offset;
 	};
 
@@ -78,7 +78,7 @@ namespace
 
 	t_counted_ptr<t_sound_stream> t_wave::get_stream() const
 	{
-		if (m_data != 0)
+		if (m_data != NULL)
 			return new t_wave_stream(m_data, m_size);
 
 		t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
@@ -186,14 +186,14 @@ namespace
 			t_counted_ptr<t_mp3> sound = new t_mp3(m_file, m_offset);
 
 			if (!sound->read(stream))
-				return 0;
+				return NULL;
 			return new t_sound(sound);
 		}
 
 		t_counted_ptr<t_wave> sound = new t_wave(m_file, m_offset);
 
 		if (!sound->read(stream))
-			return 0;
+			return NULL;
 		return new t_sound(sound);
 	}
 }

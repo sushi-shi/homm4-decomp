@@ -36,7 +36,7 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	t_button*             button;
 
 	m_coliseum = coliseum;
-	m_hero = 0;
+	m_hero = NULL;
 	m_bitmaps = k_coliseum_bitmaps.get();
 
 	layer = m_bitmaps->find("background");

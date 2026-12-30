@@ -7,7 +7,7 @@
 t_standard_c_file::t_standard_c_file()
 {
 	m_state = k_file_closed;
-	m_file = 0;
+	m_file = NULL;
 }
 
 t_standard_c_file::~t_standard_c_file()
@@ -21,7 +21,7 @@ bool t_standard_c_file::open(char const* name, char const* mode)
 
 	close();
 	file = platform::open_file(name, mode);
-	if (file == 0)
+	if (file == NULL)
 		return false;
 	m_state = k_file_open;
 	m_file = file;
@@ -33,7 +33,7 @@ bool t_standard_c_file::close()
 	if (m_state == k_file_open && fclose(m_file) != 0)
 		return false;
 	m_state = k_file_closed;
-	m_file = 0;
+	m_file = NULL;
 	return true;
 }
 
@@ -77,5 +77,5 @@ u32 t_standard_c_file::write(void const* data, u32 size, u32 count)
 
 FILE* t_standard_c_file::get_file_handle()
 {
-	return 0;
+	return NULL;
 }

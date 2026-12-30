@@ -44,7 +44,7 @@ struct t_script_context_army
 		: army(new_army), player(new_player), adventure_map(new_adventure_map), other_army(new_other_army),
 		  other_player(new_other_player), object(new_object)
 	{
-		if (new_location != 0)
+		if (new_location != NULL)
 			location = *new_location;
 	}
 
@@ -65,7 +65,7 @@ struct t_script_context_hero
 		: army(new_army), player(new_player), hero(new_hero), adventure_map(new_adventure_map),
 		  other_army(new_other_army), other_player(new_other_player)
 	{
-		if (new_location != 0)
+		if (new_location != NULL)
 			location = *new_location;
 	}
 
@@ -86,7 +86,7 @@ struct t_script_context_town
 		: adventure_map(new_adventure_map), object(new_object), army(new_army), other_army(new_other_army),
 		  other_player(new_other_player), town(new_town)
 	{
-		if (new_location != 0)
+		if (new_location != NULL)
 			location = *new_location;
 	}
 
@@ -132,7 +132,7 @@ struct t_expression_context_army
 		: army(new_army), player(new_player), adventure_map(new_adventure_map), other_army(new_other_army),
 		  other_player(new_other_player)
 	{
-		if (new_location != 0)
+		if (new_location != NULL)
 			location = *new_location;
 	}
 	t_expression_context_army(t_script_context_army const& context)

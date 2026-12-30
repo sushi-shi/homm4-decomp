@@ -68,12 +68,12 @@ protected:
 	t_cached_ptr<t_scrollbar_bitmaps> m_bitmaps;
 	t_screen_rect                     m_rect; // where the thumb moves
 	t_handler_2<t_scrollbar*, i32>    m_handler; // gets the new position
-	bool                              m_is_dragging;
+	bool                              m_dragging;
 	t_screen_point                    m_drag_point; // where the mouse holds the thumb
 	i32                               m_min_value;
 	i32                               m_max_value;
 	i32                               m_page_size;
-	t_counted_ptr<t_window>           m_thumb; // 0 if there is no room for it
+	t_counted_ptr<t_window>           m_thumb; // NULL if there is no room for it
 	i32                               m_position;
 	bool                              m_is_vertical;
 	t_pressed_button                  m_pressed_button;

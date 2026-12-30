@@ -29,7 +29,7 @@ void t_discrete_event::execute_effects(t_player& player, t_adventure_frame* fram
 	{
 		frame->get_map_window()->halt_movement();
 
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 		dialog->add_materials(m_materials, true);
 		dialog->set_text(m_message, k_justify_left);

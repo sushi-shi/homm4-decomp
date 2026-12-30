@@ -18,6 +18,8 @@ namespace
 	u16 k_bitmap_24_version = 1;
 	// Never read: write() has it.
 	i32 const k_version = 1;
+
+	i32 const k_solid = 255; // the alpha of a cell through which nothing shines
 }
 
 // Never called, and without its user: tells of a picture which cells of an isometric map it
@@ -72,7 +74,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 
 		t_bitmap_row const* row = layer.get_row(y - layer_rect.top);
 
-		assert(row != 0);
+		assert(row != NULL);
 
 		i32 source = row->offset;
 		i32 x = row->left + layer_rect.left;
@@ -88,7 +90,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 					if (data[source] == 0)
 						m_alpha[dest] = 0;
 					else
-						m_alpha[dest] = 255;
+						m_alpha[dest] = k_solid;
 					break;
 				case 4:
 					if (source & 1)
@@ -97,7 +99,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 						m_alpha[dest] = (alpha_mask[source / 2] & 15) * 17;
 					break;
 				default:
-					m_alpha[dest] = 255;
+					m_alpha[dest] = k_solid;
 					break;
 				}
 			}
@@ -123,7 +125,7 @@ bool t_alpha_iterator::check_iso_cell_invisible(u8 alpha)
 // Ours, not proven: the comparison.
 bool t_alpha_iterator::check_iso_cell_alpha(u8 alpha)
 {
-	if (alpha == 255)
+	if (alpha == k_solid)
 		return true;
 	return false;
 }
@@ -143,7 +145,7 @@ void t_alpha_iterator::clip_screen_point(t_screen_point& point)
 // Never called, as the two behind it.
 u8 t_alpha_iterator::get_pixel_alpha(i32 x, i32 y)
 {
-	if (m_alpha.get() == 0)
+	if (m_alpha.get() == NULL)
 		return 0;
 	if (x < 0 || x >= m_width || y < 0 || y >= m_height)
 		return 0;
@@ -241,7 +243,7 @@ t_battlefield_preset_map::~t_battlefield_preset_map()
 // Never called: makes the map of an empty battlefield of this size.
 void t_battlefield_preset_map::initialize_passability_map(i32 size, i32 tile_height, t_screen_point const& view_size)
 {
-	m_passability_map = 0;
+	m_passability_map = NULL;
 	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, 0);
 }
 
@@ -265,7 +267,7 @@ bool t_battlefield_preset_map::read(std::streambuf& stream)
 bool t_battlefield_preset_map::write(std::streambuf& stream) const
 {
 	put(stream, k_version);
-	m_passability_map->write(stream, 0);
+	m_passability_map->write(stream, NULL);
 	m_bitmap_group.write(stream);
 	return true;
 }

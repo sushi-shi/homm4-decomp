@@ -44,7 +44,7 @@ t_compound_object_model* t_combat_object_model_cache_data::do_read(std::streambu
 	t_combat_object_model_24 model;
 
 	if (!model.read(stream))
-		return 0;
+		return NULL;
 	return new t_compound_object_model(model, m_scale);
 }
 

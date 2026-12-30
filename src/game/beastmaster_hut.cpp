@@ -17,6 +17,7 @@
 #include "player.h"
 #include "popup_window.h"
 #include "replace_keywords.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -29,8 +30,6 @@
 
 namespace
 {
-	i32 const k_witch_hut_subtype = 6;
-	i32 const k_beastmaster_hut_subtype = 7;
 	i32 const k_version = 1;
 
 	t_object_registration<t_beastmaster_hut> k_registration(k_adv_object_school, k_beastmaster_hut_subtype);
@@ -46,7 +45,7 @@ void t_beastmaster_hut::show_dialog(std::string const& text, t_level_map_point_2
 {
 	t_counted_ptr<t_basic_dialog> dialog;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_text(replace_keywords(text, m_skill, k_mastery_basic));
 	dialog->add_skill(t_skill(m_skill, k_mastery_basic), false);
 	dialog->add_ok_button();
@@ -80,7 +79,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 		{
 			hero = (*creatures)[i].get_hero();
 			// Retail bug: a dead hero learns, too. The heroes of a person must be alive.
-			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic)
+			if (hero == NULL || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic)
 				continue;
 #if HOMM4_FIX_BUGS
 			if (hero->is_dead())
@@ -101,7 +100,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		hero = (*creatures)[i].get_hero();
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -285,14 +284,14 @@ float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array con
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
-			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic
+			if (hero == NULL || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic
        || !ai_wants_primary_skill(hero, m_skill, &army))
 				continue;
 			total += ai_value_of_skill_increase(hero, skill, &army, true);
 		}
 		return total;
 	}
-	return ai_summed_primary_skill_value(0.0f, true, &army, 0);
+	return ai_summed_primary_skill_value(0.0f, true, &army, NULL);
 }
 
 t_witch_hut::t_witch_hut(t_stationary_adventure_object const& object)

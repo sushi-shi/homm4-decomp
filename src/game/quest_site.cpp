@@ -31,7 +31,8 @@ namespace
 	// shared part. An object reads its base from a map with the base's version number, and
 	// to_base_map_format_version() gives the one that goes with a version of the object.
 	i32 const k_site_map_version = 1;
-	i32 const k_site_version = 3;
+	i32 const k_site_version_with_completed = 3;
+	i32 const k_site_version = k_site_version_with_completed;
 
 	namespace quest_gate_details
 	{
@@ -49,7 +50,8 @@ namespace
 	namespace quest_site_details
 	{
 		i32 const k_map_version = 2;
-		i32 const k_version = 3;
+		i32 const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		i32 const k_version = k_version_with_base_version;
 
 		inline i32 to_base_map_format_version(i32 version)
 		{
@@ -62,7 +64,8 @@ namespace
 	namespace quest_guard_details
 	{
 		i32 const k_map_version = 2;
-		i32 const k_version = 3;
+		i32 const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		i32 const k_version = k_version_with_base_version;
 
 		inline i32 to_base_map_format_version(i32 version)
 		{
@@ -76,8 +79,11 @@ namespace
 
 	namespace seers_hut_details
 	{
-		i32 const k_map_version = 2;
-		i32 const k_version = 3;
+		i32 const k_map_version_with_completion_script = 2; // before, it stands behind the text of the hut
+		i32 const k_map_version = k_map_version_with_completion_script;
+		i32 const k_version_with_completion_script = 2;
+		i32 const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		i32 const k_version = k_version_with_base_version;
 
 		inline i32 to_base_map_format_version(i32 version)
 		{
@@ -103,14 +109,14 @@ t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& ot
 
 t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_condition() const
 {
-	assert(m_completion_condition.get() != 0);
+	assert(m_completion_condition.get() != NULL);
 	return *m_completion_condition;
 }
 
 // Never called.
 t_abstract_script_action const& t_quest_origin_site::get_triggered_script() const
 {
-	assert(m_triggered_script.get() != 0);
+	assert(m_triggered_script.get() != NULL);
 	return *m_triggered_script;
 }
 
@@ -139,7 +145,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, i32 version, i32*
 		if (visited & (1 << i))
 			m_visited.set(i);
 	}
-	if (version < 3)
+	if (version < k_site_version_with_completed)
 		completed = 0;
 	else
 		completed = get<u16>(stream);
@@ -153,17 +159,17 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, i32 version, i32*
 	i32                                     new_script_version = get<u16>(stream);
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, new_script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_triggered_script = script;
 
 	t_counted_ptr<t_abstract_script_boolean_expression> condition =
 		t_abstract_script_boolean_expression::reconstruct(stream, new_script_version);
 
-	if (condition.get() == 0)
+	if (condition.get() == NULL)
 		return false;
 	m_completion_condition = condition;
-	if (script_version != 0)
+	if (script_version != NULL)
 		*script_version = new_script_version;
 	return true;
 }
@@ -186,14 +192,14 @@ bool t_quest_origin_site::read_from_map_impl(std::streambuf& stream, t_progress_
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_triggered_script = script;
 
 	t_counted_ptr<t_abstract_script_boolean_expression> condition =
 		t_abstract_script_boolean_expression::reconstruct_from_map(stream);
 
-	if (condition.get() == 0)
+	if (condition.get() == NULL)
 		return false;
 	m_completion_condition = condition;
 	return true;
@@ -208,7 +214,8 @@ void t_quest_origin_site::initialize(t_adventure_map& map)
 void t_quest_origin_site::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+     && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -252,7 +259,7 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 		t_player* player = map.get_player(i);
 
-		if (player == 0)
+		if (player == NULL)
 			continue;
 		player->add(this);
 	}
@@ -305,12 +312,12 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 {
 	t_counted_ptr<t_quest_origin_site> self = this;
 
-	assert(army != 0);
+	assert(army != NULL);
 
 	t_player* player = army->get_owner();
 
-	assert(player != 0);
-	if (player == 0)
+	assert(player != NULL);
+	if (player == NULL)
 		return;
 
 	t_player_color        color = player->get_color();
@@ -318,7 +325,7 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	bool                  is_complete = get_completed(color);
 	// Ours, not proven.
 	i32                   count;
-	t_script_context_army context(frame->get_map(), &army->get_creatures(), army->get_owner(), 0, 0, &point, 0);
+	t_script_context_army context(frame->get_map(), &army->get_creatures(), army->get_owner(), NULL, NULL, &point, NULL);
 
 	m_triggered_script->execute(context);
 	if (m_triggered_script->pending_removal())
@@ -398,17 +405,17 @@ void t_quest_origin_site::on_revisited(t_army* army, t_level_map_point_2d point,
 
 bool t_quest_origin_site::is_completed(t_creature_array const& army) const
 {
-	if (army.get_owner() == 0)
+	if (army.get_owner() == NULL)
 		return false;
 	t_adv_map_point map_position = army.get_position();
 	return m_completion_condition->evaluate(
-		t_expression_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &map_position));
+		t_expression_context_army(army.get_map(), &army, army.get_owner(), NULL, NULL, &map_position));
 }
 
 void t_quest_origin_site::update_state()
 {
 	t_stationary_adventure_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }
 
@@ -421,10 +428,10 @@ bool t_quest_gate::read(std::streambuf& stream, t_qualified_adv_object_type cons
 {
 	assert(version >= 0 && version <= quest_gate_details::k_version);
 	if (version < 1)
-		return read_version(stream, 0, 0);
+		return read_version(stream, 0, NULL);
 	if (version < 2)
-		return read_version(stream, 1, 0);
-	return read_data(stream, 0);
+		return read_version(stream, 1, NULL);
+	return read_data(stream, NULL);
 }
 
 bool t_quest_gate::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -463,12 +470,12 @@ bool t_quest_gate::trigger_event(t_army& army)
 	t_counted_ptr<t_quest_gate> self = this;
 	t_player*                   owner = army.get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return false;
 
 	t_adv_map_point map_position = army.get_position();
-	t_script_context_army context(army.get_map(), &army.get_creatures(), army.get_owner(), 0, 0,
-                               &map_position, 0);
+	t_script_context_army context(army.get_map(), &army.get_creatures(), army.get_owner(), NULL, NULL,
+                               &map_position, NULL);
 
 	m_triggered_script->execute(context);
 	if (m_triggered_script->pending_removal())
@@ -486,7 +493,7 @@ t_quest_site::t_quest_site(t_stationary_adventure_object const& other)
 
 t_abstract_script_action const& t_quest_site::get_completion_script() const
 {
-	assert(m_completion_script.get() != 0);
+	assert(m_completion_script.get() != NULL);
 	return *m_completion_script;
 }
 
@@ -494,7 +501,7 @@ bool t_quest_site::read_completion_script(std::streambuf& stream, i32 version)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_completion_script = script;
 	return true;
@@ -504,7 +511,7 @@ bool t_quest_site::read_completion_script_from_map(std::streambuf& stream)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_completion_script = script;
 	return true;
@@ -522,7 +529,7 @@ bool t_quest_site::read_version(std::streambuf& stream, i32 version, i32* script
 		if (!t_quest_origin_site::read_version(stream, 0, &new_script_version))
 			return false;
 	}
-	else if (version < 3)
+	else if (version < quest_site_details::k_version_with_base_version)
 	{
 		if (!t_quest_origin_site::read_version(stream, 1, &new_script_version))
 			return false;
@@ -531,7 +538,7 @@ bool t_quest_site::read_version(std::streambuf& stream, i32 version, i32* script
 		return false;
 	if (version < 1)
 		return true;
-	if (script_version != 0)
+	if (script_version != NULL)
 		*script_version = new_script_version;
 	return read_string16(stream, m_completion_question)
 	       && (version < 2 || read_completion_script(stream, new_script_version));
@@ -572,8 +579,8 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 	}
 	t_adv_map_point map_position = army->get_position();
 	get_completion_script().execute(
-		t_script_context_army(army->get_map(), &army->get_creatures(), army->get_owner(), 0, 0,
-                        &map_position, 0));
+		t_script_context_army(army->get_map(), &army->get_creatures(), army->get_owner(), NULL, NULL,
+                        &map_position, NULL));
 	if (get_completion_script().pending_removal())
 		get_completion_script().clear_removal();
 	if (army->get_map()->is_game_over())
@@ -589,9 +596,9 @@ i32 t_quest_guard::get_version() const
 bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	assert(version >= 0 && version <= quest_guard_details::k_version);
-	if (version < 3)
-		return read_version(stream, version, 0);
-	return read_data(stream, 0);
+	if (version < quest_guard_details::k_version_with_base_version)
+		return read_version(stream, version, NULL);
+	return read_data(stream, NULL);
 }
 
 bool t_quest_guard::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -628,7 +635,7 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 	i32 script_version;
 
 	assert(version >= 0 && version <= seers_hut_details::k_version);
-	if (version < 3)
+	if (version < seers_hut_details::k_version_with_base_version)
 	{
 		if (!read_version(stream, version, &script_version))
 			return false;
@@ -637,7 +644,8 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text) && (version >= 2 || read_completion_script(stream, script_version));
+	return read_string16(stream, m_completed_message)
+	       && (version >= seers_hut_details::k_version_with_completion_script || read_completion_script(stream, script_version));
 }
 
 bool t_seers_hut::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -650,16 +658,17 @@ bool t_seers_hut::read_from_map(std::streambuf& stream, t_progress_handler* hand
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text) && (version >= 2 || read_completion_script_from_map(stream));
+	return read_string16(stream, m_completed_message)
+	       && (version >= seers_hut_details::k_map_version_with_completion_script || read_completion_script_from_map(stream));
 }
 
 bool t_seers_hut::write(std::streambuf& stream) const
 {
-	return write_impl(stream) && write_string16(stream, m_completed_text);
+	return write_impl(stream) && write_string16(stream, m_completed_message);
 }
 
 void t_seers_hut::on_completed(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
-	if (!m_completed_text.empty() && !army->get_owner()->is_computer())
-		ok_dialog(m_completed_text, false);
+	if (!m_completed_message.empty() && !army->get_owner()->is_computer())
+		ok_dialog(m_completed_message, false);
 }

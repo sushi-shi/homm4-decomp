@@ -20,9 +20,9 @@ bool t_obelisk_marker::read(std::streambuf& stream)
 
 	if (version < 0 || version > 0)
 		return false;
-	m_position.row = get<u32>(stream);
-	m_position.column = get<u32>(stream);
-	m_position.level = get<u8>(stream);
+	m_location.row = get<u32>(stream);
+	m_location.column = get<u32>(stream);
+	m_location.level = get<u8>(stream);
 	m_radius = get<u16>(stream);
 	return true;
 }
@@ -30,9 +30,9 @@ bool t_obelisk_marker::read(std::streambuf& stream)
 bool t_obelisk_marker::write(std::streambuf& stream) const
 {
 	put<u16>(stream, 0);
-	put<u32>(stream, m_position.row);
-	put<u32>(stream, m_position.column);
-	put<u8>(stream, m_position.level);
+	put<u32>(stream, m_location.row);
+	put<u32>(stream, m_location.column);
+	put<u8>(stream, m_location.level);
 	put<u16>(stream, m_radius);
 	return true;
 }

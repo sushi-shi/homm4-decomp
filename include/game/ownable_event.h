@@ -16,7 +16,7 @@ class t_player;
 class t_ownable_event
 {
 public:
-	// Whether the event happens for this owner; 0 is no owner.
+	// Whether the event happens for this owner; NULL is no owner.
 	bool ownership_test(t_player const* owner) const;
 
 protected:

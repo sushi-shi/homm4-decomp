@@ -6,7 +6,10 @@
 code therefore names its integers by size. The names come from
 [fixed_ints.h](../include/game/fixed_ints.h) and work in Visual C++ 6.0 too.
 Every source file of the game has them through `precompiled.h`, and every one
-of the campaign editor through `stdafx.h`.
+of the campaign editor through `stdafx.h`. A source of
+the campaign editor has them through `stdafx.h`, or includes `fixed_ints.h`
+itself when it reads neither: the maps, objects and scripts of the editor need
+no MFC.
 
 | Use | For |
 | --- | --- |
@@ -24,12 +27,11 @@ Files and network messages use the fixed sizes only. `size_t` and
 with `%d` and `u32` with `%u`.
 
 The original types remain where another interface fixes them: functions with
-a Windows calling convention, `vendor/`, `include/smrtheap.h`,
-`include/htmlhelp.h` and `include/campaign_editor/objective_toolkit.h`, which
-describes the compiled library that the campaign editor is linked with. MFC
-names its own types (`UINT`, `BOOL`, `LRESULT`), and they stay as well. An
-override of a function of MFC that returns `int` may say `i32`: that is the
-same type.
+a Windows calling convention, `vendor/`, `include/smrtheap.h` and
+`include/htmlhelp.h`. MFC and Objective Toolkit, the bought library that the
+campaign editor is linked with, name their own types (`UINT`, `BOOL`,
+`LRESULT`), and they stay as well. An override of one of their functions that
+returns `int` may say `i32`: that is the same type.
 
 Bink's header defines macros named `u8`, `u16` and `u32`. `fixed_ints.h`
 removes them, so include it after that header.

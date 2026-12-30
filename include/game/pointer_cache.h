@@ -61,7 +61,7 @@ public:
 
 template <class t_type>
 t_pointer_cache<t_type>::t_pointer_cache()
-	: t_abstract_cache<t_type>(0)
+	: t_abstract_cache<t_type>(NULL)
 {
 }
 

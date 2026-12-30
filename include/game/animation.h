@@ -74,7 +74,7 @@ class t_animation_24 : public t_bitmap_group_24, public t_animation_base
 public:
 	t_animation_24();
 
-	bool read(std::streambuf& stream, t_progress_handler* handler = 0);
+	bool read(std::streambuf& stream, t_progress_handler* handler = NULL);
 	bool write(std::streambuf& stream) const;
 };
 

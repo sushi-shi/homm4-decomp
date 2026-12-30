@@ -46,10 +46,10 @@ bool fail_to_cast_spell(std::string const& text, t_spellbook_window_data const& 
 	return false;
 }
 
-// An empty boat of the player, of those on the same level if there is one. 0 without any.
+// An empty boat of the player, of those on the same level if there is one. NULL without any.
 t_army* find_nearest_owned_boat(t_adventure_map& map, i32 player_number, t_level_map_point_2d const& point)
 {
-	t_army*                                     result = 0;
+	t_army*                                     result = NULL;
 	std::list<t_counted_ptr<t_army> >::iterator it = map.get_armies_begin();
 	std::list<t_counted_ptr<t_army> >::iterator end = map.get_armies_end();
 	i32                                         best_level_distance;
@@ -66,7 +66,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, i32 player_number, t_level
 		i32                  distance = offset.row * offset.row + offset.column * offset.column;
 		i32                  level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
-		if (result == 0 || level_distance < best_level_distance
+		if (result == NULL || level_distance < best_level_distance
       || (level_distance == best_level_distance && distance < best_distance))
 		{
 			result = army;
@@ -109,7 +109,7 @@ void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges == 0)
+		if (charges == NULL)
 			continue;
 
 		t_spell spell = charges->get_spell();
@@ -128,7 +128,7 @@ void play_sound(t_spell spell)
 
 	t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
-	if (sound.get() != 0)
+	if (sound.get() != NULL)
 		sound->play(get_sound_volume());
 }
 
@@ -164,7 +164,7 @@ void t_mire_targeter::cast_spell(t_adventure_map_window& window, t_screen_point 
 {
 	t_army* army = get_army_ptr(window, point);
 
-	if (army != 0)
+	if (army != NULL)
 		apply(*army);
 }
 
@@ -172,15 +172,15 @@ bool t_mire_targeter::is_valid_target(t_adventure_map_window const& window, t_sc
 {
 	t_army* army = get_army_ptr(window, point);
 
-	return army != 0 && is_targetable(*army);
+	return army != NULL && is_targetable(*army);
 }
 
 t_army* t_mire_targeter::get_army_ptr(t_adventure_map_window const& window, t_screen_point const& point)
 {
 	t_adventure_object* object = window.get_object(point);
 
-	if (object == 0)
-		return 0;
+	if (object == NULL)
+		return NULL;
 	return dynamic_cast<t_army*>(object);
 }
 
@@ -308,7 +308,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, i32 caster, t_spell
 	if (heroes.empty())
 		return fail_to_cast_spell(k_text_no_healing, data);
 
-	t_hero* target = 0;
+	t_hero* target = NULL;
 
 	if (heroes.size() == 1)
 		target = heroes.front();
@@ -353,13 +353,13 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, i32 caster, t_spellboo
 
 		t_hero* hero = army[i].get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 			heroes.push_back(hero);
 	}
 	if (heroes.empty())
 		return fail_to_cast_spell(k_text_no_mana, data);
 
-	t_hero* target = 0;
+	t_hero* target = NULL;
 
 	if (heroes.size() == 1)
 		target = heroes.front();
@@ -437,12 +437,12 @@ bool t_adventure_frame::cast_summon_boat(t_creature_array& army, i32 caster, t_s
 
 	t_army* caster_army = army.get_army();
 
-	if (caster_army == 0)
+	if (caster_army == NULL)
 		return fail_to_cast_spell(k_text_not_adjacent_to_water, data);
 
 	t_army* boat = find_nearest_owned_boat(*m_map, caster_army->get_owner_number(), army.get_position());
 
-	if (boat == 0)
+	if (boat == NULL)
 		return fail_to_cast_spell(k_text_no_boats_available, data);
 
 	t_adv_map_point point;
@@ -463,7 +463,7 @@ bool t_adventure_frame::ai_cast_summon_boat(t_creature_array& army, t_hero& hero
 	t_army* caster_army = army.get_army();
 	t_army* boat = find_nearest_owned_boat(*m_map, caster_army->get_owner_number(), point);
 
-	if (boat == 0)
+	if (boat == NULL)
 		return false;
 
 	i32 cost = hero.get_spell_cost(k_spell_summon_boat);
@@ -487,13 +487,13 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, i3
 
 		t_hero* hero = army[i].get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 			heroes.push_back(hero);
 	}
 	if (heroes.empty())
 		return fail_to_cast_spell(k_text_no_spell_targets, data);
 
-	t_hero* target = 0;
+	t_hero* target = NULL;
 
 	if (heroes.size() == 1)
 		target = heroes.front();
@@ -518,7 +518,7 @@ static t_external_string const k_text_cant_cast_in_town("cant_cast_in_town.misc"
 bool t_adventure_frame::cast_mire(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town)
 {
 	assert(data.spell == k_spell_mire);
-	if (town != 0)
+	if (town != NULL)
 		return fail_to_cast_spell(k_text_cant_cast_in_town, data);
 	m_map_window->set_spell_targeter(new t_mire_targeter(*this, army, caster, data));
 	return true;
@@ -531,23 +531,23 @@ static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 bool t_adventure_frame::cast_town_gate(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
-	if (town != 0)
+	if (town != NULL)
 		return fail_to_cast_spell(k_text_cant_cast_in_town, data);
 
 	t_player* player = army.get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return fail_to_cast_spell(k_text_spells_no_town, data);
 
 	t_adv_map_point point;
 	bool            is_blocked;
 	t_town*         destination
-		= find_nearest_town(get_map(), player, army.get_position(), point, &army, 0, 0, &is_blocked, true, 0, 0);
+		= find_nearest_town(get_map(), player, army.get_position(), point, &army, NULL, NULL, &is_blocked, true, 0, NULL);
 
-	if (destination == 0)
+	if (destination == NULL)
 	{
-		destination = find_nearest_town(get_map(), player, army.get_position(), point, &army, 0, 0, &is_blocked, false, 0, 0);
-		if (destination == 0)
+		destination = find_nearest_town(get_map(), player, army.get_position(), point, &army, NULL, NULL, &is_blocked, false, 0, NULL);
+		if (destination == NULL)
 		{
 			if (is_blocked)
 				return fail_to_cast_spell(k_text_spells_town_blocked, data);
@@ -559,7 +559,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, i32 caster, t_spe
 	t_counted_ptr<t_creature_stack> stack = &army[caster];
 	t_army*                         moved_army = army.get_army();
 
-	if (moved_army != 0)
+	if (moved_army != NULL)
 	{
 		moved_army->t_adventure_object::move(point);
 		moved_army->set_boat_type(k_town_none);
@@ -586,10 +586,10 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, i32 caster, t_spe
 	pay_cost(*stack, data);
 	play_sound(k_spell_town_gate);
 	update();
-	if (moved_army != 0)
+	if (moved_army != NULL)
 	{
 		moved_army->visit_town(destination);
-		destination->check_bonus_buildings(moved_army, 0, true);
+		destination->check_bonus_buildings(moved_army, NULL, true);
 		moved_army->trigger_events();
 	}
 	return true;
@@ -694,7 +694,7 @@ bool t_adventure_frame::cast_adventure_spell(t_creature_array& army, i32 caster,
 		result = cast_endurance(army, caster, data);
 		break;
 	}
-	if (result && army.get_adventure_object() != 0)
+	if (result && army.get_adventure_object() != NULL)
 		army.get_adventure_object()->update_state();
 	return result;
 }

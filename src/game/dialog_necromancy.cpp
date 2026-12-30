@@ -35,9 +35,9 @@ t_dialog_necromancy::t_dialog_necromancy(t_window* parent)
 {
 	m_bitmaps = k_bitmaps.get();
 	m_skill_frames = k_skill_frames.get();
-	m_necromancer = 0;
-	m_healer = 0;
-	m_resurrected = 0;
+	m_necromancer = NULL;
+	m_healer = NULL;
+	m_resurrected = NULL;
 }
 
 void t_dialog_necromancy::open()
@@ -48,9 +48,9 @@ void t_dialog_necromancy::open()
 	t_screen_rect  extent(0, 0, 0, 0); // Never read
 	std::string    name;
 
-	if (m_necromancer != 0)
+	if (m_necromancer != NULL)
 		name = "necromancy";
-	if (m_healer != 0)
+	if (m_healer != NULL)
 	{
 		if (!name.empty())
 			name += "_and_";
@@ -59,9 +59,9 @@ void t_dialog_necromancy::open()
 
 	rect = m_bitmaps->find(name)->get_rect();
 	// The sign is missing here. It does no harm: both pictures with a resurrection begin at 0, 0.
-	if (m_healer != 0)
+	if (m_healer != NULL)
 		create_resurrection(rect.top_left());
-	if (m_necromancer != 0)
+	if (m_necromancer != NULL)
 		create_necromancy(-rect.top_left());
 
 	t_screen_rect text_rect; // Unused
@@ -170,7 +170,7 @@ static t_external_string const k_text_resurrection("resurrection.misc");
 
 void t_dialog_necromancy::create_resurrection(t_screen_point const& origin)
 {
-	assert(m_healer != 0);
+	assert(m_healer != NULL);
 	create_item(origin, "resurrection", k_skill_resurrection, m_healer, k_text_resurrection);
 
 	t_screen_rect rect;
@@ -219,7 +219,7 @@ void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array 
 #if HOMM4_FIX_BUGS
 		if (necromancer != 0 && !undead.empty())
 #else
-		if (necromancer != 0)
+		if (necromancer != NULL)
 #endif
 		{
 			put<bool>(*message, true);

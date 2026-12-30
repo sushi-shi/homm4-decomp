@@ -15,18 +15,16 @@
 
 namespace
 {
-	static char g_read_mode[] = "rb"; // not the string of add_resource_file
-
 	static t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
-	t_counted_ptr<t_os_file> no_file(0);
+	t_counted_ptr<t_os_file> no_file(NULL);
 	t_resource_entry const*  entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return no_file;
 
 	std::string file_name = entry->m_file->get_filename();
@@ -36,7 +34,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 
 	t_counted_ptr<t_os_file> file(new t_os_file);
 
-	if (!file->open(file_name.c_str(), g_read_mode))
+	if (!file->open(file_name.c_str(), "rb\0"))
 		return no_file;
 	return file;
 }
@@ -45,7 +43,7 @@ i32 find_resource_offset(std::string name)
 {
 	t_resource_entry const* entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return -1;
 	return entry->m_offset;
 }
@@ -199,7 +197,7 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory& di
 	std::map<std::string, i32, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
 
 	if (index == directory.m_indices.end())
-		return 0;
+		return NULL;
 	return &directory.m_entries[index->second];
 }
 

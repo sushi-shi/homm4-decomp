@@ -13,7 +13,7 @@ t_replay_mover::t_replay_mover(t_adventure_map_window* window, t_army* army, t_a
 {
 	for (i32 i = path.size() - 1; i >= 0; i--)
 		m_path.push_back(path[i]);
-	initialize(window, army, only_today, 0, false);
+	initialize(window, army, only_today, NULL, false);
 }
 
 t_replay_mover::~t_replay_mover()

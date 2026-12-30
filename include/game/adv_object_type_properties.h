@@ -37,7 +37,7 @@ public:
 	{
 	}
 	t_adv_object_major_subtype_properties(std::string const& keyword)
-		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0)
+		: m_keyword(keyword), m_subtype_count(0), m_subtypes(NULL)
 	{
 	}
 	t_adv_object_major_subtype_properties(std::string const& keyword, i32 subtype_count,
@@ -74,7 +74,7 @@ class t_adv_object_type_properties
 public:
 	t_adv_object_type_properties(); // k_adv_object_nothing
 	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword)
-		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0), m_type(type)
+		: m_keyword(keyword), m_subtype_count(0), m_subtypes(NULL), m_type(type)
 	{
 	}
 	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword, i32 subtype_count,

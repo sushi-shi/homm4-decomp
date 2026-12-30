@@ -15,19 +15,8 @@
 #include "owned_adv_object.h"
 #include "town_building.h"
 #include "town_image_level.h"
+#include "town_scriptable_event.h"
 #include "town_type.h"
-
-// The standard events of a town in the campaign editor: Attacked, Captured, Victorious, Entered.
-// The names follow the keywords of its texts (town_event_begin_combat_str).
-enum t_town_scriptable_event : i32
-{
-	k_town_event_begin_combat,
-	k_town_event_lose_combat,
-	k_town_event_win_combat,
-	k_town_event_entered,
-
-	k_town_scriptable_event_count
-};
 
 class t_external_string;
 class t_hero;

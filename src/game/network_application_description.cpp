@@ -11,15 +11,15 @@ t_network_application_description::t_network_application_description(bool can_mi
 	m_max_players = 0;
 }
 
-t_network_application_description::t_network_application_description(std::string const& name, bool can_migrate_host)
+t_network_application_description::t_network_application_description(std::string const& session_name, bool can_migrate_host)
 {
 	m_can_migrate_host = can_migrate_host;
 	m_max_players = 0;
-	m_name = name;
+	m_session_name = session_name;
 }
 
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
-                                                             i32 map_difficulty, bool has_password, i32 expansion)
+                                                             t_difficulty map_difficulty, bool has_password, i32 expansion)
 {
 	i32 name_size = map_name.length() + 1;
 	i32 size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;

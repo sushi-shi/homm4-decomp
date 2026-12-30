@@ -36,7 +36,7 @@ public:
 	}
 
 protected:
-	bool                          m_release;
+	bool                          m_release; // Never read: whether stop() gives the buffer back
 	bool                          m_loop;
 	bool                          m_unknown_a; // Never read: always false
 	bool                          m_is_playing;

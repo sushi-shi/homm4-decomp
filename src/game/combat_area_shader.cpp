@@ -69,7 +69,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 {
 	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
-	if (m_layer.get() != 0)
+	if (m_layer.get() != NULL)
 		m_layer.reset();
 	if (map.is_empty())
 		return;
@@ -203,7 +203,7 @@ void t_combat_area_shader::clear(t_battlefield& battlefield)
 {
 	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
-	if (m_layer.get() != 0)
+	if (m_layer.get() != NULL)
 		m_layer.reset();
 }
 
@@ -225,14 +225,14 @@ void t_combat_area_shader::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitm
 void t_combat_area_shader::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                                    t_screen_point const& position) const
 {
-	if (m_layer.get() != 0)
+	if (m_layer.get() != NULL)
 		m_layer->draw_to(source, bitmap, position, get_alpha());
 }
 
 void t_combat_area_shader::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                    t_screen_point const& position) const
 {
-	if (m_layer.get() != 0)
+	if (m_layer.get() != NULL)
 		m_layer->draw_to(bitmap, position, get_alpha());
 }
 
@@ -260,7 +260,7 @@ t_combat_object_type t_combat_area_shader::get_object_type() const
 
 t_screen_rect t_combat_area_shader::get_rect() const
 {
-	if (m_layer.get() == 0)
+	if (m_layer.get() == NULL)
 		return t_screen_rect();
 	return m_layer->get_rect();
 }

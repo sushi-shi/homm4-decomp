@@ -265,7 +265,7 @@ static void init_layer_names()
 	for (town = 0; town < k_town_type_count; town++)
 	{
 		for (building = 0; building < k_town_type_count; building++)
-			k_building_traits[town][building].layer_name = 0;
+			k_building_traits[town][building].layer_name = NULL;
 	}
 	for (town = 0; town < k_town_type_count; town++)
 		init_layer_names(t_town_type(town), k_common_layer_names, k_common_layer_count);
@@ -277,15 +277,15 @@ static void init_layer_names()
 	init_layer_names(k_town_might, k_might_layer_names, k_might_layer_count);
 }
 
-// 0 if the town has no building of this name.
+// NULL if the town has no building of this name.
 static t_building_traits* find_traits(t_town_type town, std::string const& name)
 {
 	for (i32 i = 0; i < k_town_building_count; i++)
 	{
-		if (k_building_traits[town][i].layer_name != 0 && platform::stricmp(k_building_traits[town][i].layer_name, name.c_str()) == 0)
+		if (k_building_traits[town][i].layer_name != NULL && platform::stricmp(k_building_traits[town][i].layer_name, name.c_str()) == 0)
 			return &k_building_traits[town][i];
 	}
-	return 0;
+	return NULL;
 }
 
 static void set_creature_dwellings()
@@ -338,7 +338,7 @@ static void read_traits()
 
 		t_building_traits* traits = find_traits(t_town_type(town), keyword);
 
-		if (traits == 0)
+		if (traits == NULL)
 			continue;
 		traits->name = (*row)[k_name_column];
 		for (i32 i = 0; i < k_material_count; i++)

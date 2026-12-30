@@ -26,13 +26,13 @@ t_toggle_button::t_toggle_button(t_screen_point point, t_window* parent, bool st
 
 bool t_toggle_button::key_down(t_key_event event)
 {
-	if (m_is_disabled || m_is_locked)
+	if (m_disabled || m_is_locked)
 		return false;
-	if (m_stays_pressed && m_is_pressed)
+	if (m_stays_pressed && m_pressed)
 		return false;
 	if (check_hotkeys(m_hotkeys, event))
 	{
-		m_is_pressed = !m_is_pressed;
+		m_pressed = !m_pressed;
 		set_image();
 		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		m_click_handler(this);
@@ -43,11 +43,11 @@ bool t_toggle_button::key_down(t_key_event event)
 
 void t_toggle_button::left_button_down(t_mouse_event const& event)
 {
-	if (m_is_disabled || m_is_locked)
+	if (m_disabled || m_is_locked)
 		return;
-	if (m_stays_pressed && m_is_pressed)
+	if (m_stays_pressed && m_pressed)
 		return;
-	m_is_pressed = !m_is_pressed;
+	m_pressed = !m_pressed;
 	set_image();
 	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 	m_click_handler(this);
@@ -62,30 +62,30 @@ void t_toggle_button::mouse_leaving(t_window* old_window, t_window* new_window, 
 {
 	if (is_child(new_window))
 		return;
-	if (!m_is_locked && m_is_highlighted)
+	if (!m_is_locked && m_highlighted)
 	{
-		m_is_highlighted = false;
+		m_highlighted = false;
 		set_image();
 	}
 }
 
 void t_toggle_button::mouse_move(t_mouse_event const& event)
 {
-	if (m_is_disabled || m_is_highlighted || m_is_locked)
+	if (m_disabled || m_highlighted || m_is_locked)
 		return;
 	if (event.screen_point != get_mouse_screen_position())
 		return;
-	if (get_drag_object() != 0)
+	if (get_drag_object() != NULL)
 		return;
-	m_is_highlighted = true;
+	m_highlighted = true;
 	set_image();
 }
 
 void t_toggle_button::set_pressed(bool pressed)
 {
-	if (m_is_pressed == pressed)
+	if (m_pressed == pressed)
 		return;
-	m_is_pressed = pressed;
+	m_pressed = pressed;
 	set_image();
 	m_click_handler(this);
 }

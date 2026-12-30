@@ -15,7 +15,7 @@ class t_respawn_point
 {
 public:
 	t_respawn_point(t_town_type alignment, i32 creature_experience, i32 growth, i32 hero_experience, bool on_water,
-                 u8 patrol_radius, t_patrol_type patrol_type, t_adv_map_point location);
+                 u8 patrol_radius, t_patrol_type patrol_type, t_adv_map_point position);
 	t_respawn_point(std::streambuf& stream, u16 version);
 
 	static u16 get_version();
@@ -40,7 +40,7 @@ private:
 	bool            m_on_water;
 	u8   m_patrol_radius;
 	t_patrol_type   m_patrol_type;
-	t_adv_map_point m_location;
+	t_adv_map_point m_position;
 };
 
 #endif

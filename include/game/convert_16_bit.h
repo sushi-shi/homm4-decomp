@@ -78,6 +78,8 @@ inline t_pixel_24 convert_to_24_bit(u16 color)
 // Mixes a color into another one, each of the three parts by itself.
 //
 // Never called.
+//
+// Ours, not proven: the name and the body.
 inline i32 alpha_blend16_by_channel(i32 background, i32 color, i32 opacity)
 {
 	i32 blue = background & g_blue_16_bit_mask;

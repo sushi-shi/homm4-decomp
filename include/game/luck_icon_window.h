@@ -23,7 +23,7 @@ public:
 	t_luck_icon_window(t_screen_rect const& rect, t_window* parent)
 		: t_luck_icon_display(rect, parent, 0)
 	{
-		m_creature = 0;
+		m_creature = NULL;
 	}
 
 	void set_creature(t_creature_stack const* creature);

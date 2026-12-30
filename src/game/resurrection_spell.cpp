@@ -38,7 +38,7 @@ t_resurrection_spell::t_resurrection_spell(t_battlefield& battlefield, t_spell s
 
 t_resurrection_spell::~t_resurrection_spell()
 {
-	if (m_menu != 0)
+	if (m_menu != NULL)
 		m_menu->close();
 }
 
@@ -60,7 +60,7 @@ i32 t_resurrection_spell::get_health_power(t_combat_creature const& target) cons
 t_combat_creature_list t_resurrection_spell::get_targets(t_screen_point const& point) const
 {
 	t_combat_creature_list targets;
-	bool                             defender = get_caster()->belongs_to_defender();
+	bool                   defender = get_caster()->belongs_to_defender();
 	t_battlefield&         battlefield = m_battlefield;
 
 	targets = battlefield.get_resurrection_targets(point, defender, m_spell);
@@ -68,7 +68,7 @@ t_combat_creature_list t_resurrection_spell::get_targets(t_screen_point const& p
 	{
 		t_combat_creature* creature = battlefield.creature_hit_test(point);
 
-		if (creature != 0 && can_cast_on(creature, 0))
+		if (creature != NULL && can_cast_on(creature, NULL))
 			targets.push_back(creature);
 	}
 	return targets;
@@ -104,7 +104,7 @@ bool t_resurrection_spell::can_cast(t_screen_point const& point) const
 
 void t_resurrection_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	if (target->get_number() == 0)
@@ -118,7 +118,7 @@ static t_external_string const k_text_heal("heal.spells");
 
 static std::string get_name_text(t_combat_creature* creature, i32 number)
 {
-	if (creature->get_hero() == 0)
+	if (creature->get_hero() == NULL)
 		return format_string("%i ", number) + creature->get_name(false, number);
 	return creature->get_name(false);
 }
@@ -162,14 +162,14 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 		t_battlefield_cell& cell = battlefield.get_cell(position);
 		bool                defender = creature->belongs_to_defender(); // Never read
 
-		battlefield.select_target(0);
+		battlefield.select_target(NULL);
 		targets = battlefield.get_creatures_with_casualties(point, true, true);
 		number = targets.size();
 		if (number == 0)
 			creature = battlefield.creature_hit_test(point);
 		else
 			creature = targets.front();
-		if (creature == 0)
+		if (creature == NULL)
 			return cursor;
 		cursor = m_battlefield.get_spell_cannot_cast_cursor();
 		can_cast_on(creature, &help_text);
@@ -281,7 +281,7 @@ bool t_rebirth_spell::begin_casting()
 		ok_dialog(reason);
 		return false;
 	}
-	if (m_battlefield.get_state() == k_combat_state_player_turn && m_battlefield.get_combat_window()->is_network_game())
+	if (m_battlefield.get_state() == k_combat_state_player_turn && m_battlefield.get_combat_window()->is_networked_combat())
 		initiate_remote_casting();
 	m_battlefield.begin_action(false);
 	execute(*get_caster());
@@ -305,7 +305,7 @@ t_combat_spell::t_action_list t_rebirth_spell::generate_combat_ai_action_list(t_
 	t_action_list      list;
 	t_combat_creature& creature = ai.get_actor();
 
-	if (::can_cast(creature, m_spell, creature, 0))
+	if (::can_cast(creature, m_spell, creature, NULL))
 		list.push_back(new t_combat_ai_spell_single_action(m_battlefield, this, &creature, false));
 	return list;
 }
@@ -366,7 +366,7 @@ i32 t_animate_dead::get_health_power(t_combat_creature const& target) const
 void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*target, m_spell, message);
 
@@ -378,7 +378,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i3
 	t_counted_ptr<t_combat_creature> creature;
 
 	creature = battlefield.find_summoned_creature(m_spell, get_creature_type(*target), caster.get_controller());
-	if (creature != 0)
+	if (creature != NULL)
 	{
 		creature->add_creatures(hits);
 		if (target->get_number() == 0 && target->get_salvageable_bodies() <= bodies)
@@ -416,7 +416,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i3
 	play_sound();
 	if (creature->get_alpha() < k_opaque_alpha)
 		creature->fade_in(message);
-	battlefield.set_spell(0);
+	battlefield.set_spell(NULL);
 }
 
 double t_animate_dead::get_cancel_weight(t_combat_creature const& target) const
@@ -443,7 +443,7 @@ t_combat_creature_list t_animate_dead::get_targets(t_screen_point const& point) 
 	{
 		current = iterator;
 		iterator++;
-		if (!::can_cast(*m_caster, m_spell, **current, 0))
+		if (!::can_cast(*m_caster, m_spell, **current, NULL))
 			targets.erase(current);
 	}
 	return targets;
@@ -475,14 +475,14 @@ t_counted_ptr<t_combat_creature> t_animate_dead::create_creature(t_counted_ptr<t
 {
 	t_creature_stack* stack;
 
-	if (target->get_hero() == 0)
+	if (target->get_hero() == NULL)
 		stack = new t_creature(target->get_creature_type(), get_bodies_affected(target));
 	else
 		stack = target->get_hero();
 
 	t_creature_array& army = m_battlefield.get_army(get_caster()->get_controller());
 
-	return new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+	return new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
 }
 
 namespace
@@ -522,7 +522,7 @@ t_counted_ptr<t_combat_creature> t_raise_undead::create_creature(t_counted_ptr<t
 	t_creature_stack* stack = new t_creature(type, get_undead_number(target));
 	t_creature_array& army = m_battlefield.get_army(get_caster()->get_controller());
 
-	return new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+	return new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
 }
 
 double t_raise_undead::ai_weight(t_combat_creature const& target) const
@@ -608,7 +608,7 @@ void t_acid::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
 	t_combat_action_message                                       message(*m_caster, get_action_text(false),
-                                                                       k_combat_action_message_priority_2);
+                                                                       k_combat_action_message_priority_normal);
 
 	start = m_caster->get_spell_origin();
 	handler = add_3rd_argument(bound_handler(*this, &t_acid::potion_impact), false);
@@ -650,7 +650,7 @@ t_combat_creature_list t_acid::get_targets(t_screen_point const& point) const
 
 void t_acid::potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored)
 {
-	t_combat_action_message message(*attacker, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*attacker, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*m_target, m_spell, message);
 	if (m_target->get_number() == 0)
@@ -714,7 +714,7 @@ namespace
 		virtual void resurrect(t_counted_ptr<t_combat_creature> creature);
 
 		t_counted_ptr<t_combat_creature> m_client; // the one that gets the hit points
-		i32                              m_health;
+		i32                              m_health_power;
 		t_bitmap_cursor                  m_client_cursor;
 		t_bitmap_cursor                  m_sacrifice_cursor;
 		bool                             m_is_choosing_sacrifice;
@@ -747,7 +747,7 @@ bool t_sacrifice::can_cast(t_screen_point const& point) const
 // creature asks for it before that, and gets whatever the memory held.
 i32 t_sacrifice::get_basic_health_power() const
 {
-	return m_health;
+	return m_health_power;
 }
 
 static t_external_string const k_text_sacrifice_is("sacrifice.is.spells");
@@ -762,7 +762,7 @@ bool t_sacrifice::can_cast_on(t_combat_creature* target, std::string* reason) co
 		return false;
 	if (target == m_client)
 	{
-		if (reason != 0)
+		if (reason != NULL)
 		{
 			if (target->get_number() == 1)
 				*reason = replace_keywords(k_text_sacrifice_is, "%the_creature", target->get_name(true));
@@ -779,18 +779,18 @@ void t_sacrifice::do_resurrection(t_window* window, t_combat_action_message mess
 	m_battlefield.start_animation(*m_client, k_spell_resurrection, message);
 	if (m_client->get_number() == 0)
 		m_client->show_resurrection(message);
-	m_client->resurrect(m_health, true);
+	m_client->resurrect(m_health_power, true);
 }
 
 void t_sacrifice::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	t_handler_1<t_window*>  handler;
 	i32                     number = m_target->get_number();
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	assert(m_client != m_target);
 	handler = add_2nd_argument(bound_handler(*this, &t_sacrifice::do_resurrection), message);
-	m_health = target->get_total_hits() * 2;
+	m_health_power = target->get_total_hits() * 2;
 	m_battlefield.start_animation(*m_target, k_spell_sacrifice, handler, message);
 	m_target->clear_spell(k_spell_guardian_angel, message);
 	m_target->kill_permanently(number, message);
@@ -839,9 +839,9 @@ bool t_sacrifice::left_click(t_screen_point const& point)
 	{
 		t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 
-		if (creature == 0)
+		if (creature == NULL)
 			return false;
-		if (!::can_cast(*m_caster, m_spell, *creature, 0))
+		if (!::can_cast(*m_caster, m_spell, *creature, NULL))
 			return false;
 		m_target = creature;
 		m_battlefield.add_prompt(*creature, k_text_sacrifice_client);

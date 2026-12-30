@@ -25,11 +25,11 @@ public:
 	void non_handled_mouse_event(t_mouse_event* event, bool* handled);
 	void set_input_handler(t_handler const& handler)
 	{
-		m_handler = handler;
+		m_input_handler = handler;
 	}
 
 private:
-	t_handler m_handler;
+	t_handler m_input_handler;
 	bool      m_keys_call_handler;
 	bool      m_mouse_calls_handler;
 	bool      m_characters_call_handler;

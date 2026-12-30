@@ -73,7 +73,7 @@ public:
 	}
 	t_player_setup* get_player_setup()
 	{
-		return m_setups;
+		return m_player_setup;
 	}
 	i32 get_turn_duration() const;
 
@@ -103,7 +103,7 @@ private:
 	std::vector<t_color_button_images*>  m_unknown_e4; // Unused: shown by the constructor and the destructor
 	std::vector<t_color_button_images*>  m_unknown_f4; // Unused: shown by the constructor and the destructor
 	t_difficulty                         m_difficulty;
-	t_cached_ptr<t_bitmap_group>         m_unknown_108; // Never read: only the constructor sets it to 0
+	t_cached_ptr<t_bitmap_group>         m_unknown_108; // Never read: only the constructor sets it to NULL
 	t_bitmap_group_window*               m_difficulty_icon;
 	t_text_window*                       m_difficulty_text;
 	t_counted_ptr<t_text_window>         m_condition_text; // of the victory and of the loss
@@ -113,11 +113,11 @@ private:
 	t_counted_ptr<t_bitmap_layer_window> m_difficulty_box;
 	t_string_vector                      m_names; // that no human player has now
 	t_counted_ptr<t_text_window>         m_description_text;
-	t_player_setup                       m_setups[k_max_players];
+	t_player_setup                       m_player_setup[k_max_players];
 	t_player_setup_controls              m_controls[k_max_players];
 	i32                                  m_team_numbers[k_max_players]; // from 0, in the order of the players
-	t_counted_ptr<t_window>              m_unknown_4b8; // Never read: only the constructor sets it to 0
-	t_counted_ptr<t_window>              m_unknown_4bc; // Never read: only the constructor sets it to 0
+	t_counted_ptr<t_window>              m_unknown_4b8; // Never read: only the constructor sets it to NULL
+	t_counted_ptr<t_window>              m_unknown_4bc; // Never read: only the constructor sets it to NULL
 	i32                                  m_turn_duration_index;
 };
 

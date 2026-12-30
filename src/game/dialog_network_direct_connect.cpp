@@ -24,7 +24,6 @@ static t_external_string const k_text_cancel("directconnect_cancel");
 static t_external_string const k_text_ip_address("directconnect_ip_address");
 static t_external_string const k_text_title("main_menu_direct_connect_game");
 
-static i32 const k_drop_shadow_size = 5;
 
 t_network_direct_connect::t_network_direct_connect(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -38,8 +37,8 @@ t_network_direct_connect::t_network_direct_connect(t_window* parent)
 	m_bitmaps = k_direct_connect_bitmaps.get();
 	rect = m_bitmaps->get_rect();
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
-	rect.right += k_drop_shadow_size;
-	rect.bottom += k_drop_shadow_size;
+	rect.right += k_drop_shadow_distance;
+	rect.bottom += k_drop_shadow_distance;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	button = new t_button(k_button.get(), find_location("cancel_button"), this, k_text_cancel);

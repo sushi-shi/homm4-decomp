@@ -23,7 +23,7 @@
 namespace
 {
 
-	std::string const k_file_name("data\\high_scores.dat");
+	std::string const k_high_scores_file_name("data\\high_scores.dat");
 
 	t_external_string const k_player_name_1("player_name_1.high_score");
 	t_external_string const k_player_name_2("player_name_2.high_score");
@@ -77,7 +77,7 @@ namespace
 
 		if (result[result.length() - 1] != '\\')
 			result += '\\';
-		result += k_file_name;
+		result += k_high_scores_file_name;
 		return result;
 	}
 
@@ -392,7 +392,7 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 	bool                         success = false;
 	t_counted_ptr<t_high_scores> result = new t_high_scores;
 
-	success = file.open(platform::file_to_read(get_file_name().c_str()).c_str(), std::ios_base::in | std::ios_base::binary) != 0;
+	success = file.open(platform::file_to_read(get_file_name().c_str()).c_str(), std::ios_base::in | std::ios_base::binary) != NULL;
 	if (success)
 	{
 		t_inflate_filter stream(file);
@@ -424,7 +424,7 @@ bool write_high_scores_file(t_counted_ptr<t_high_scores> scores)
 	std::string  message;
 	bool         result;
 
-	if (file.open(platform::file_to_write(get_file_name().c_str()).c_str(), std::ios_base::out | std::ios_base::binary) == 0)
+	if (file.open(platform::file_to_write(get_file_name().c_str()).c_str(), std::ios_base::out | std::ios_base::binary) == NULL)
 	{
 		message = replace_keywords(k_text_open_failure, "%file_name", get_file_name());
 		ok_dialog(message);

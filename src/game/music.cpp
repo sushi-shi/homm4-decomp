@@ -47,7 +47,7 @@ i32 get_music_volume()
 void set_music_volume(i32 volume)
 {
 	g_music_volume = volume;
-	if (g_playing_music.sound != 0)
+	if (g_playing_music.sound != NULL)
 	{
 		if (g_playing_music.sound->is_playing())
 		{
@@ -84,12 +84,12 @@ void play_music(t_sound_cache const& music)
 {
 	if (music == g_playing_music.cache)
 	{
-		if (g_playing_music.sound != 0 && (!g_playing_music.sound->is_playing() || g_playing_music.sound->is_fading_out()))
+		if (g_playing_music.sound != NULL && (!g_playing_music.sound->is_playing() || g_playing_music.sound->is_fading_out()))
 			g_playing_music.sound->play(g_music_volume, true, true);
 		return;
 	}
 
-	if (g_playing_music.sound != 0 && g_playing_music.sound->is_playing())
+	if (g_playing_music.sound != NULL && g_playing_music.sound->is_playing())
 		g_playing_music.sound->fade_out(true);
 	if (!music.is_valid())
 		return;
@@ -104,7 +104,7 @@ void play_music(t_sound_cache const& music)
 	if (i >= 0)
 	{
 		g_playing_music = g_music_list[i];
-		if (g_playing_music.sound != 0)
+		if (g_playing_music.sound != NULL)
 			g_playing_music.sound->play(g_music_volume, true, true);
 		return;
 	}
@@ -113,10 +113,10 @@ void play_music(t_sound_cache const& music)
 
 	g_playing_music.cache = music;
 	sound = music.get();
-	if (sound != 0)
+	if (sound != NULL)
 		g_playing_music.sound = sound->play(g_music_volume, true, true);
 	else
-		g_playing_music.sound = 0;
+		g_playing_music.sound = NULL;
 	g_music_list.push_back(g_playing_music);
 }
 

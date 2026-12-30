@@ -35,7 +35,7 @@ public:
 	t_combat_target(t_counted_ptr<t_combat_creature> creature)
 		: m_creature(creature), m_type(k_combat_target_creature)
 	{
-		if (m_creature == 0)
+		if (m_creature == NULL)
 			m_type = k_combat_target_none;
 	}
 	t_combat_target(t_abstract_combat_object* object);
@@ -49,10 +49,10 @@ public:
 	{
 		return m_creature;
 	}
-	t_abstract_combat_object* get_object() const; // 0 for a cell
-	t_map_point_2d const*     get_position() const // 0 for a creature or an object
+	t_abstract_combat_object* get_object() const; // NULL for a cell
+	t_map_point_2d const*     get_position() const // NULL for a creature or an object
 	{
-		return m_type == k_combat_target_position ? &m_position : 0;
+		return m_type == k_combat_target_position ? &m_position : NULL;
 	}
 	t_combat_target_type get_type() const
 	{

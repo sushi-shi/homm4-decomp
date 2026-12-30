@@ -1,0 +1,85 @@
+#include "fixed_ints.h"
+#include "editor_shipyard.h"
+
+#include "editor_adv_object_type_factory.h"
+#include "editor_adv_object_visitor.h"
+#include "streambuf_operators.h"
+
+namespace
+{
+	i32 const k_version = 2;
+
+	t_editor_adv_object_type_registration<t_editor_shipyard> const k_registration(k_adv_object_shipyard);
+}
+
+void t_editor_shipyard::accept(t_editor_adv_object_visitor& visitor)
+{
+	if (!visitor.visit(*this))
+		t_editor_ownable_scriptable_stationary_adv_object::accept(visitor);
+}
+
+void t_editor_shipyard::accept(t_editor_adv_object_visitor& visitor) const
+{
+	if (!visitor.visit(*this))
+		t_editor_ownable_scriptable_stationary_adv_object::accept(visitor);
+}
+
+std::unique_ptr<t_abstract_adv_object> t_editor_shipyard::clone() const
+{
+	return std::unique_ptr<t_abstract_adv_object>(new t_editor_shipyard(*this));
+}
+
+// The owner came with version 1, the events with version 2.
+//
+// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends
+// in the events of a shipyard is not refused; the exception goes on to whoever loads the map.
+//
+// Ours, not proven: state_version as a separate local.
+bool t_editor_shipyard::read(std::streambuf& stream)
+{
+	try
+	{
+		i32 version = get<u16>(stream);
+
+		if (version < 0 || version > k_version)
+			return false;
+
+		t_player_color owner;
+
+		if (version >= 1)
+		{
+			owner = t_player_color(get<u8>(stream));
+			if (owner < 0 || owner >= k_player_color_count)
+				return false;
+		}
+		else
+			owner = k_player_gray;
+
+		i32 const state_version = version >= 2 ? 1 : 0;
+		t_state   state(stream, state_version);
+
+		set_owner(owner);
+		swap(state);
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+bool t_editor_shipyard::write(std::streambuf& stream) const
+{
+	try
+	{
+		put<u16>(stream, k_version);
+		put<u8>(stream, get_owner());
+		if (!write_state(stream))
+			return false;
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

@@ -205,7 +205,7 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
                                 bool mirrored)
 {
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	handler = new t_chain_bolt(m_battlefield, m_caster, target, power, message);
 

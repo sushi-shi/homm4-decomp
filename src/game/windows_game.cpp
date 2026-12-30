@@ -36,7 +36,7 @@ struct t_key_code_pair
 	t_key_code code;
 };
 
-static t_windows_game* g_windows_game = 0;
+static t_windows_game* g_windows_game = NULL;
 
 static bool g_mouse_is_captured = false;
 
@@ -50,7 +50,7 @@ static bool g_changing_resolutions = false;
 
 static bool g_drag_may_begin = false; // the left button went down and the mouse has not moved since
 
-static t_screen_point g_resolution;
+static t_screen_point g_current_resolution;
 
 // The desktop that the game is told of is always the same and large enough for a window of each of the game's
 // sizes. So the game never chooses by the monitor of the computer it happens to run on.
@@ -213,21 +213,21 @@ t_char_pressed_handler get_char_pressed_handler()
 // What the windows are painted on: the back buffer if there is one.
 static t_abstract_bitmap<u16>* g_paint_surface;
 
-static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
+static t_screen_point g_paint_offset; // the point of the screen that the upper left corner of the surface shows
 
 void paint_windows()
 {
 	if (!t_window::painting_needed())
 		return;
 	g_paint_surface = g_back_buffer.get();
-	g_paint_origin = t_window::get_main_window()->get_screen_rect().top_left();
+	g_paint_offset = t_window::get_main_window()->get_screen_rect().top_left();
 
 	t_screen_rect rect(0, 0, 0, 0);
 
 	t_window::paint_windows(rect);
 	if (rect.width() != 0)
 	{
-		t_screen_rect source = rect - g_paint_origin;
+		t_screen_rect source = rect - g_paint_offset;
 
 		platform::copy_to_screen(rect.left, rect.top, rect.width(), rect.height(),
                            g_back_buffer->advance_line(g_back_buffer->get_data_ptr(), source.top) + source.left,
@@ -307,13 +307,13 @@ void enable_menu_item(i32 id, bool enabled)
 
 void load_cheat_menu()
 {
-	if (g_windows_game != 0)
+	if (g_windows_game != NULL)
 		g_windows_game->load_menu(k_menu_with_cheats);
 }
 
 void load_menu_without_cheats()
 {
-	if (g_windows_game != 0)
+	if (g_windows_game != NULL)
 		g_windows_game->load_menu(k_menu_without_cheats);
 }
 
@@ -348,7 +348,7 @@ t_screen_point get_mouse_position(t_window const* window)
 	t_screen_point point;
 
 	platform::get_mouse_position(point.x, point.y);
-	if (window == 0)
+	if (window == NULL)
 		window = t_window::get_main_window();
 	return window->to_client(point);
 }
@@ -371,7 +371,7 @@ static t_window* create_mouse_event(platform::t_event const& input, t_mouse_even
 
 	t_window* window = t_window::get_mouse_window(event.screen_point);
 
-	if (window != 0)
+	if (window != NULL)
 		event.point = window->to_client(event.screen_point);
 	return window;
 }
@@ -392,7 +392,7 @@ static void mouse_move(platform::t_event const& input)
 			t_game_application::update_cursor();
 	}
 	g_windows_game->mouse_move(window, event);
-	if (g_drag_may_begin && window != 0)
+	if (g_drag_may_begin && window != NULL)
 		window->drag_event(event);
 	g_drag_may_begin = false;
 }
@@ -409,7 +409,7 @@ static void left_button_down(platform::t_event const& input)
 	g_left_button_down_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window != 0)
+	if (window != NULL)
 		window->left_button_down(event);
 	g_drag_may_begin = true;
 }
@@ -427,7 +427,7 @@ static void left_button_up(platform::t_event const& input)
 	g_left_button_up_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window == 0)
+	if (window == NULL)
 		t_window::cancel_drag();
 	else
 	{
@@ -445,7 +445,7 @@ static void left_double_click(platform::t_event const& input)
 	g_left_button_double_clicked_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window != 0)
+	if (window != NULL)
 		window->left_double_click(event);
 }
 
@@ -461,7 +461,7 @@ static void right_button_down(platform::t_event const& input)
 	g_right_button_down_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window != 0)
+	if (window != NULL)
 		window->right_button_down(event);
 }
 
@@ -477,7 +477,7 @@ static void right_button_up(platform::t_event const& input)
 	g_right_button_up_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window != 0)
+	if (window != NULL)
 		window->right_button_up(event);
 }
 
@@ -493,13 +493,13 @@ static void right_double_click(platform::t_event const& input)
 	g_right_button_double_clicked_handler(&event, &handled);
 	if (handled)
 		return;
-	if (window != 0)
+	if (window != NULL)
 		window->right_double_click(event);
 }
 
 static void create_back_buffer()
 {
-	g_back_buffer.reset(new t_memory_bitmap<u16>(g_resolution.x, g_resolution.y));
+	g_back_buffer.reset(new t_memory_bitmap<u16>(g_current_resolution.x, g_current_resolution.y));
 }
 
 i32 const k_windows_key_count = 256;
@@ -561,7 +561,7 @@ static void window_handler(platform::t_event const& input)
 			}
 			if (handled)
 				return;
-			if (t_window::get_keyboard_focus() != 0)
+			if (t_window::get_keyboard_focus() != NULL)
 				t_window::get_keyboard_focus()->key_press(input.key);
 			return;
 
@@ -578,7 +578,7 @@ static void window_handler(platform::t_event const& input)
 				g_key_pressed_handler(&code, &handled);
 				if (handled)
 					break;
-				if (code != k_key_none && t_window::get_keyboard_focus() != 0)
+				if (code != k_key_none && t_window::get_keyboard_focus() != NULL)
 				{
 					t_game_application::close_help_balloon();
 					get_game_keys();
@@ -715,7 +715,7 @@ i32 game_main(char const* command_line)
 }
 t_screen_rect get_main_window_rect()
 {
-	return t_screen_rect(0, 0, g_resolution.x, g_resolution.y);
+	return t_screen_rect(0, 0, g_current_resolution.x, g_current_resolution.y);
 }
 
 // Nothing covers a part of the window.
@@ -753,7 +753,7 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 
 		i32                    width = g_direct_paint_buffer->get_width();
 		i32                    height = g_direct_paint_buffer->get_height();
-		t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+		t_direct_paint_surface surface(g_paint_offset, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
                                  t_screen_rect(0, 0, width, height));
 
 		paint_window(window, surface, rect);
@@ -786,7 +786,7 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 
 		i32                             width = g_direct_paint_buffer->get_width();
 		i32                             height = g_direct_paint_buffer->get_height();
-	t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+	t_buffered_direct_paint_surface surface(g_paint_offset, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
                                          t_screen_rect(0, 0, width, height));
 
 		paint_transparency(window, surface, rect);
@@ -806,20 +806,20 @@ bool changing_resolutions()
 void toggle_fullscreen()
 {
 	set_config_value("full_screen", !g_full_screen);
-	set_resolution(g_resolution.x, g_resolution.y, true, !g_full_screen);
+	set_resolution(g_current_resolution.x, g_current_resolution.y, true, !g_full_screen);
 }
 
 // A window may only be shown on a desktop that is large enough.
 void set_resolution(i32 width, i32 height, bool repaint, bool full_screen)
 {
-	if (width == g_resolution.x && height == g_resolution.y && full_screen == g_full_screen)
+	if (width == g_current_resolution.x && height == g_current_resolution.y && full_screen == g_full_screen)
 		return;
 
 	t_window* main_window = t_window::get_main_window();
 
 	g_changing_resolutions = true;
-	g_resolution.x = width;
-	g_resolution.y = height;
+	g_current_resolution.x = width;
+	g_current_resolution.y = height;
 	if (width + 10 > g_desktop_size.x || height + 60 > g_desktop_size.y)
 		full_screen = true;
 	main_window->set_visible(false);

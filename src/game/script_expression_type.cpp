@@ -138,17 +138,17 @@ std::string const& get_keyword(t_script_numeric_expression_type type)
 {
 	assert(type >= 0 && type < k_script_numeric_expression_type_count);
 
-	static t_numeric_keyword_table& s_numeric_table = get_numeric_keyword_table();
+	static t_numeric_keyword_table& k_keyword_table = get_numeric_keyword_table();
 
-	return s_numeric_table[type];
+	return k_keyword_table[type];
 }
 
 t_script_numeric_expression_type get_script_numeric_expression_type(std::string const& keyword)
 {
-	static t_numeric_type_map const&   s_numeric_map = get_numeric_type_map();
-	t_numeric_type_map::const_iterator type = s_numeric_map.find(keyword);
+	static t_numeric_type_map const&   k_type_map = get_numeric_type_map();
+	t_numeric_type_map::const_iterator type = k_type_map.find(keyword);
 
-	if (type == s_numeric_map.end())
+	if (type == k_type_map.end())
 		return static_cast<t_script_numeric_expression_type>(-1);
 	return type->second;
 }
@@ -183,10 +183,10 @@ bool available(t_script_numeric_expression_type type, t_script_context context)
 			k_script_context_garrison_and_enemy,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_contexts, ELEMENTS_OF(k_contexts));
 
-		return k_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	default:
 		return true;
@@ -197,17 +197,17 @@ std::string const& get_keyword(t_script_boolean_expression_type type)
 {
 	assert(type >= 0 && type < k_script_boolean_expression_type_count);
 
-	static t_boolean_keyword_table& s_boolean_table = get_boolean_keyword_table();
+	static t_boolean_keyword_table& k_keyword_table = get_boolean_keyword_table();
 
-	return s_boolean_table[type];
+	return k_keyword_table[type];
 }
 
 t_script_boolean_expression_type get_script_boolean_expression_type(std::string const& keyword)
 {
-	static t_boolean_type_map const&   s_boolean_map = get_boolean_type_map();
-	t_boolean_type_map::const_iterator type = s_boolean_map.find(keyword);
+	static t_boolean_type_map const&   k_type_map = get_boolean_type_map();
+	t_boolean_type_map::const_iterator type = k_type_map.find(keyword);
 
-	if (type == s_boolean_map.end())
+	if (type == k_type_map.end())
 		return static_cast<t_script_boolean_expression_type>(-1);
 	return type->second;
 }
@@ -240,10 +240,10 @@ bool available(t_script_boolean_expression_type type, t_script_context context)
 			k_script_context_garrison_and_enemy,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_contexts, ELEMENTS_OF(k_contexts));
 
-		return k_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	default:
 		return true;

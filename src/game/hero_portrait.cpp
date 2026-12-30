@@ -8,6 +8,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
 #include "elements_of.h"
+#include "expansion_version.h"
 #include "installed_expansion.h"
 #include "portrait_size.h"
 #include "string_pair.h"
@@ -373,23 +374,24 @@ namespace
 		t_bitmap_group_cache("portraits.nature.82"),
 		t_bitmap_group_cache("portraits.might.82")
 	};
+
+	t_bitmap_pool k_small_icons(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
+	t_bitmap_pool k_large_icons(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 }
 
-static t_bitmap_pool g_small_portraits(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
-static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 static std::bitset<k_hero_portrait_count> g_available_portraits;
 static bool g_available_portraits_are_known = false;
 
 i32 find_hero_portrait(std::string const& keyword)
 {
-	return g_small_portraits.find(keyword);
+	return k_small_icons.find(keyword);
 }
 
 t_cached_ptr<t_bitmap_layer> get_hero_portrait(i32 portrait_id, i32 size)
 {
 	if (size < k_large_portrait_size)
-		return g_small_portraits.get(portrait_id);
-	return g_large_portraits.get(portrait_id);
+		return k_small_icons.get(portrait_id);
+	return k_large_icons.get(portrait_id);
 }
 
 i32 get_hero_portrait_count()
@@ -432,7 +434,7 @@ void initialize_available_portraits()
 		return;
 	g_available_portraits_are_known = true;
 	g_available_portraits.set();
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
 		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_portraits); i++)
 		{
@@ -446,7 +448,7 @@ void initialize_available_portraits()
 			}
 		}
 	}
-	if (get_installed_expansion() < 2)
+	if (get_installed_expansion() < k_winds_of_war)
 	{
 		for (i = 0; i < ELEMENTS_OF(k_winds_of_war_portraits); i++)
 		{

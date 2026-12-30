@@ -12,13 +12,13 @@ template <class t_type>
 class t_owned_ptr : private t_uncopyable
 {
 public:
-	t_owned_ptr(t_type* ptr = 0);
+	t_owned_ptr(t_type* ptr = NULL);
 	t_owned_ptr(std::unique_ptr<t_type> ptr);
 	~t_owned_ptr();
 
 	t_type*      get() const;
 	t_type*      release();
-	void         reset(t_type* new_ptr = 0);
+	void         reset(t_type* new_ptr = NULL);
 	void         swap(t_owned_ptr& other);
 	t_type&      operator*() const;
 	t_type*      operator->() const;
@@ -78,7 +78,7 @@ t_type* t_owned_ptr<t_type>::release()
 {
 	t_type* result = m_ptr;
 
-	m_ptr = 0;
+	m_ptr = NULL;
 	return result;
 }
 
@@ -101,11 +101,11 @@ template <class t_type>
 class t_owned_array : private t_uncopyable
 {
 public:
-	t_owned_array(t_type* array = 0);
+	t_owned_array(t_type* array = NULL);
 	~t_owned_array();
 
 	t_type* get() const;
-	void    reset(t_type* new_array = 0);
+	void    reset(t_type* new_array = NULL);
 	void    swap(t_owned_array& other);
 	t_type& operator[](i32 index) const;
 

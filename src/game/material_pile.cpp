@@ -37,8 +37,6 @@ namespace
 		"resources.gem"
 	};
 
-	i32 const k_text_duration = 3000; // in milliseconds
-	i32 const k_text_drift_delay = 100;
 
 	i32 pick_material_amount(t_material material)
 	{

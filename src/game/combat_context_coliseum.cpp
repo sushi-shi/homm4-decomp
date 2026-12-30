@@ -29,28 +29,28 @@ t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero,
 
 	t_player* player = army->get_owner();
 
-	m_defenders = new t_creature_array_wrapper(coliseum->get_map(), -1, k_creature_array_wrapper_movement);
-	m_attackers = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), k_creature_array_wrapper_movement);
-	m_opponent = coliseum->get_opponent(*hero, player != 0 && !player->is_computer());
+	m_defending_army = new t_creature_array_wrapper(coliseum->get_map(), -1, k_creature_array_wrapper_movement);
+	m_hero_army = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), k_creature_array_wrapper_movement);
+	m_opponent = coliseum->get_opponent(*hero, player != NULL && !player->is_computer());
 	if (m_opponent->get_creature_type() == k_creature_faerie_dragon)
 	{
-		m_defenders->add(m_opponent->clone(), 3);
+		m_defending_army->add(m_opponent->clone(), 3);
 
-		t_creature_stack& stack = (*m_defenders)[3];
+		t_creature_stack& stack = (*m_defending_army)[3];
 
 		if (stack.get_number() > 1)
 		{
-			m_defenders->add(k_creature_faerie_dragon, 1, 1);
+			m_defending_army->add(k_creature_faerie_dragon, 1, 1);
 			stack.remove(1);
 		}
 		if (stack.get_number() > 1)
 		{
-			m_defenders->add(k_creature_faerie_dragon, 1, 5);
+			m_defending_army->add(k_creature_faerie_dragon, 1, 5);
 			stack.remove(1);
 		}
 	}
 	else
-		m_defenders->add(m_opponent->clone(), 4);
+		m_defending_army->add(m_opponent->clone(), 4);
 	for (m_hero_index = 0; m_hero_index < t_creature_array::k_size; m_hero_index++)
 	{
 		if (&(*army)[m_hero_index] == hero)
@@ -60,9 +60,9 @@ t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero,
 	t_counted_ptr<t_creature_stack> stack = hero->clone();
 
 	m_army->swap(stack, m_hero_index);
-	m_attackers->swap(stack, m_hero_index);
-	m_attacker = m_attackers;
-	m_defender = m_defenders;
+	m_hero_army->swap(stack, m_hero_index);
+	m_attacker = m_hero_army;
+	m_defender = m_defending_army;
 	m_location = army->get_position();
 }
 
@@ -100,7 +100,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 {
 	t_counted_ptr<t_creature_stack> stack = new t_creature_stack;
 
-	m_attackers->swap(stack, m_hero_index);
+	m_hero_army->swap(stack, m_hero_index);
 	m_army->swap(stack, m_hero_index);
 
 	t_hero*                 hero = (*m_army)[m_hero_index].get_hero();
@@ -109,7 +109,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 
 	get_adventure_frame()->update_army(m_army);
 	get_adventure_frame()->update_armies();
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		replacer.add_hero(hero);
 		replacer.add_creature(m_opponent->get_number(), m_opponent->get_creature_type(), false);
@@ -119,11 +119,11 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 
 			i32 experience = hero->add_experience_level();
 
-			if (player != 0 && !player->is_computer())
+			if (player != NULL && !player->is_computer())
 			{
 				t_screen_rect                 rect = t_window::get_main_window()->get_screen_rect();
 				t_screen_point                center((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
-				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 				dialog->set_text(replacer(m_coliseum->get_text("Victory")));
 				dialog->add_experience(experience, hero);
@@ -133,7 +133,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 			}
 			hero->check_level(*get_adventure_map(), get_adventure_frame(), player);
 		}
-		else if (player != 0 && !player->is_computer())
+		else if (player != NULL && !player->is_computer())
 			ok_dialog(replacer(m_coliseum->get_text("Loss")));
 	}
 	if (m_army->is_graveyard())
@@ -147,12 +147,12 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 			t_counted_ptr<t_adv_artifact_pile> pile;
 
 			t_adv_artifact_pile::is_good_creation_point(point, pile, get_adventure_map());
-			if (pile == 0)
+			if (pile == NULL)
 			{
 				pile = new t_adv_artifact_pile(get_adventure_map()->is_ocean(point));
 				pile->place(*get_adventure_map(), point);
 			}
-			pile->add_artifacts(artifacts, player, 0);
+			pile->add_artifacts(artifacts, player, NULL);
 		}
 	}
 	get_adventure_map()->post_trigger(m_army, m_coliseum, get_adventure_frame());
@@ -174,22 +174,22 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	if (!saved_combat.is_remote())
 	{
 		m_coliseum = dynamic_cast<t_adv_coliseum*>(map.get_object_by_global_id(id));
-		if (m_coliseum == 0)
+		if (m_coliseum == NULL)
 			return false;
 	}
 	id = read_adventure_global_id(stream);
 	if (!saved_combat.is_remote())
 	{
 		m_army = dynamic_cast<t_army*>(map.get_object_by_global_id(id));
-		if (m_army == 0)
+		if (m_army == NULL)
 			return false;
 	}
-	m_defenders = new t_creature_array_wrapper(&map, -1, k_creature_array_wrapper_movement);
-	m_attackers = new t_creature_array_wrapper(&map, m_army->get_owner_number(), k_creature_array_wrapper_movement);
-	if (!m_defenders->read(stream) || !m_attackers->read(stream))
+	m_defending_army = new t_creature_array_wrapper(&map, -1, k_creature_array_wrapper_movement);
+	m_hero_army = new t_creature_array_wrapper(&map, m_army->get_owner_number(), k_creature_array_wrapper_movement);
+	if (!m_defending_army->read(stream) || !m_hero_army->read(stream))
 		return false;
-	m_defenders->read_postplacement(map);
-	m_attackers->read_postplacement(map);
+	m_defending_army->read_postplacement(map);
+	m_hero_army->read_postplacement(map);
 	m_hero_index = get<u8>(stream);
 	m_opponent = new t_creature;
 	if (!m_opponent->read(stream))
@@ -215,7 +215,7 @@ bool t_combat_context_coliseum::write(std::streambuf& stream) const
 		return false;
 	write_adventure_global_id(stream, m_coliseum->get_global_id());
 	write_adventure_global_id(stream, m_army->get_global_id());
-	if (!m_defenders->write(stream) || !m_attackers->write(stream))
+	if (!m_defending_army->write(stream) || !m_hero_army->write(stream))
 		return false;
 	put<u8>(stream, m_hero_index);
 	if (!m_opponent->write(stream))

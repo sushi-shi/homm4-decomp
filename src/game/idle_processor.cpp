@@ -14,7 +14,6 @@ class t_idle_list : public std::list<t_idle_processor*>, public t_counted_object
 namespace
 {
 
-u32 const k_minimum_delay = 20;
 u32 const k_wait_without_processors = 10;
 
 t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
@@ -78,8 +77,8 @@ t_idle_processor::t_idle_processor(u32 suspend_count, u32 delay)
 	m_running_processors = get_running_processors();
 	m_position = std::list<t_idle_processor*>::iterator();
 	m_delay = delay;
-	if (m_delay < k_minimum_delay)
-		m_delay = k_minimum_delay;
+	if (m_delay < k_minimum_idle_delay)
+		m_delay = k_minimum_idle_delay;
 	m_next_time = get_time() + m_delay;
 	insert();
 }

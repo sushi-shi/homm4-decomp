@@ -38,7 +38,7 @@ protected:
 // While the mouse moves: the old action if the new one is about the same place, so that the
 // cursor does not flicker.
 t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* old_action, t_combat_user_action* new_action);
-// `target` is the creature under the mouse, 0 if there is none.
+// `target` is the creature under the mouse, NULL if there is none.
 t_counted_ptr<t_combat_user_action> get_combat_user_action(t_battlefield& battlefield, t_screen_point const& point,
                                                            t_combat_creature* target);
 

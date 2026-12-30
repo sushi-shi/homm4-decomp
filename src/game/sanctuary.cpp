@@ -25,7 +25,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static i32 const k_version = 3;
+static i32 const k_version_with_creature_array_version = 3;
+static i32 const k_version = k_version_with_creature_array_version;
 static i32 const k_cost = 200; // in gold, for each day
 
 namespace
@@ -174,7 +175,7 @@ void t_sanctuary::process_new_day()
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (!hero->is_dead())
 			hero->set_wounds(0);
@@ -209,7 +210,7 @@ bool t_sanctuary::read(std::streambuf& stream, t_qualified_adv_object_type const
 	::read(stream, m_paid, sizeof(m_paid));
 	if (version <= 1)
 		return t_creature_array::read_version(stream, 0);
-	if (version < 3)
+	if (version < k_version_with_creature_array_version)
 		return t_creature_array::read_version(stream, 1);
 	return t_creature_array::read(stream);
 }
@@ -260,7 +261,8 @@ void t_sanctuary::read_postplacement(t_adventure_map& map)
 void t_sanctuary::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+     && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -278,10 +280,10 @@ void t_sanctuary::on_end_turn()
 
 void t_sanctuary::set_owner(i32 player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove(this);
 	t_owned_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add(this);
 }
 
@@ -295,7 +297,7 @@ void t_sanctuary::place(t_adventure_map& map, t_adv_map_point const& point)
 void t_sanctuary::update_state()
 {
 	t_owned_adv_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }
 

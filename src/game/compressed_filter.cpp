@@ -27,7 +27,7 @@ enum
 // (raw deflate, no zlib header); uncompressed, the whole buffer holds input and no header is
 // written. An unknown compression value gets the default level.
 t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
-	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
+	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_is_open(false)
 {
 	i32   level;
 	i32   strategy;
@@ -60,19 +60,19 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 	buffer = get_input_buffer();
 	if (m_compression == k_uncompressed)
 	{
-		setg(0, 0, 0);
+		setg(NULL, NULL, NULL);
 		setp(buffer, buffer + 2 * k_buffer_size);
 	}
 	else
 	{
-		setg(0, 0, 0);
+		setg(NULL, NULL, NULL);
 		setp(buffer, buffer + k_buffer_size);
 		m_zlib.next_in = reinterpret_cast<u8*>(buffer);
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<u8*>(get_output_buffer());
 		m_zlib.avail_out = k_buffer_size;
-		m_zlib.zalloc = 0;
-		m_zlib.zfree = 0;
+		m_zlib.zalloc = NULL;
+		m_zlib.zfree = NULL;
 
 		i32 result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, strategy);
 
@@ -300,7 +300,7 @@ void t_inflate_filter::put_back_char(char c)
 
 // A stream without the two bytes of a .gz file is read as it is.
 t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
-	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_compression(compression),
+	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_compression(compression),
 	  m_is_compressed(true), m_at_end(false), m_is_inflating(false), m_is_open(false)
 {
 	if (m_compression == k_uncompressed)
@@ -320,8 +320,8 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<u8*>(output);
 		m_zlib.avail_out = k_buffer_size;
-		m_zlib.zalloc = 0;
-		m_zlib.zfree = 0;
+		m_zlib.zalloc = NULL;
+		m_zlib.zfree = NULL;
 		try
 		{
 			i32 first = get_char();

@@ -680,7 +680,7 @@ static t_artifact_effect* get_combined_effect(i32 set)
 		break;
 	default:
 		delete result;
-		return 0;
+		return NULL;
 	}
 	result->init(set, artifacts, trait.get_effects());
 	return result;
@@ -1280,23 +1280,23 @@ t_artifact get_parchment(t_spell spell)
 // Retail bug: the number of the artifacts and that of the spells pass the test too.
 bool read_from_map(std::streambuf& stream, t_artifact& artifact)
 {
-	i32 type = get<u16>(stream);
+	t_artifact_type type = static_cast<t_artifact_type>(get<u16>(stream));
 
 	if (type < 0 || type > k_artifact_type_count)
 		return false;
 	if (type == k_artifact_scroll || type == k_artifact_parchment)
 	{
-		i32 spell = get<u16>(stream);
+		t_spell spell = static_cast<t_spell>(get<u16>(stream));
 
 		if (spell < 0 || spell > k_spell_count)
 			return false;
 		if (type == k_artifact_scroll)
-			artifact = get_scroll_artifact(t_spell(spell));
+			artifact = get_scroll_artifact(spell);
 		else
-			artifact = get_parchment(t_spell(spell));
+			artifact = get_parchment(spell);
 		return true;
 	}
-	artifact = get_default_artifact(t_artifact_type(type));
+	artifact = get_default_artifact(type);
 	return true;
 }
 

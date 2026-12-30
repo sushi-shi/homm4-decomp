@@ -114,17 +114,17 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 	t_adventure_map*       map = context.get_adventure_map();
 	t_adv_map_point const* location = &context.get_location();
 	t_adventure_frame*     frame = context.get_adventure_frame(); // Never read
-	t_script_context_hero  attacker_context(map, 0, attacker, attacking_player, defender, defending_player, location);
-	t_script_context_hero  defender_context(map, 0, defender, defending_player, attacker, attacking_player, location);
+	t_script_context_hero  attacker_context(map, NULL, attacker, attacking_player, defender, defending_player, location);
+	t_script_context_hero  defender_context(map, NULL, defender, defending_player, attacker, attacking_player, location);
 	t_map_size             size = map->get_map_size_type();
 
-	if (attacking_player != 0 && attacker_won(result))
+	if (attacking_player != NULL && attacker_won(result))
 	{
 		i32 score = calculate_battle_victory_points(*attacker, *defender, losses[0], losses[1], size);
 
 		attacking_player->inc_battle_score(score);
 	}
-	else if (defending_player != 0 && defender_won(result))
+	else if (defending_player != NULL && defender_won(result))
 	{
 		i32 score = calculate_battle_victory_points(*defender, *attacker, losses[1], losses[0], size);
 
@@ -173,11 +173,11 @@ void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_
 		if (new_army && new_army->get_owner_number() == map->get_local_player_number())
 			frame->select_army(new_army);
 	}
-	if (!map->is_game_over() && attacking_army != 0)
+	if (!map->is_game_over() && attacking_army != NULL)
 		attacking_army->trigger_events();
-	if (!map->is_game_over() && new_army != 0)
+	if (!map->is_game_over() && new_army != NULL)
 		new_army->trigger_events();
-	if (!map->is_game_over() && defending_army != 0)
+	if (!map->is_game_over() && defending_army != NULL)
 		defending_army->trigger_events();
 }
 
@@ -197,17 +197,17 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	t_counted_ptr<t_adventure_frame> frame_ptr = frame; // keeps it until the end
 	t_counted_ptr<t_army>            new_army;
 	t_turn_duration_timer_suspender  timer_suspender(frame->get_turn_duration_timer());
-	t_script_context_hero            attacker_context(map, 0, attacker, attacking_player, defender, defending_player, &location);
-	t_script_context_hero            defender_context(map, 0, defender, defending_player, attacker, attacking_player, &location);
+	t_script_context_hero            attacker_context(map, NULL, attacker, attacking_player, defender, defending_player, &location);
+	t_script_context_hero            defender_context(map, NULL, defender, defending_player, attacker, attacking_player, &location);
 
-	execute_hero_script(k_hero_event_begin_combat, attacker_context, 0);
-	execute_hero_script(k_hero_event_begin_combat, defender_context, 0);
+	execute_hero_script(k_hero_event_begin_combat, attacker_context, NULL);
+	execute_hero_script(k_hero_event_begin_combat, defender_context, NULL);
 
-	bool is_attacker_human = attacking_player != 0 && !attacking_player->is_computer() && !attacking_player->is_eliminated();
-	bool is_defender_human = defending_player != 0 && !defending_player->is_computer() && !defending_player->is_eliminated();
+	bool is_attacker_human = attacking_player != NULL && !attacking_player->is_computer() && !attacking_player->is_eliminated();
+	bool is_defender_human = defending_player != NULL && !defending_player->is_computer() && !defending_player->is_eliminated();
 	bool is_defender_remote = is_defender_human && !defending_player->is_local();
 
-	assert(attacking_player == 0 || attacking_player->is_local());
+	assert(attacking_player == NULL || attacking_player->is_local());
 
 	context.set_cursor_visible(t_game_application::is_cursor_visible());
 
@@ -303,7 +303,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 		{
 			try
 			{
-				if (!send_combat_start(defending_player->get_network_id(), context, escape_data, seed, 0))
+				if (!send_combat_start(defending_player->get_network_id(), context, escape_data, seed, NULL))
 					is_quick_combat = true;
 			}
 			catch (...)
@@ -318,7 +318,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			combat.set_keeps_artifacts(context.keeps_artifacts());
 			if (!is_attacker_human && !is_defender_human
-       && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
+       && ((attacking_player == NULL && defending_player != NULL) || (attacking_player != NULL && defending_player == NULL)))
 			{
 				// A computer player does more damage to neutral armies the higher
 				// the difficulty is.
@@ -342,7 +342,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 					effectiveness = 1.5f;
 					break;
 				}
-				if (attacking_player == 0)
+				if (attacking_player == NULL)
 				{
 					combat.set_effectiveness(false, 1.0);
 					combat.set_effectiveness(true, effectiveness);
@@ -385,7 +385,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			{
 				t_counted_ptr<t_combat_window> window;
 
-				window = new t_combat_window(&context, 0, &escape_data, seed);
+				window = new t_combat_window(&context, NULL, &escape_data, seed);
 				window->start();
 				window->run_modal();
 				result = window->get_result();

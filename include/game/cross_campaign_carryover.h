@@ -41,9 +41,9 @@ public:
 	static char const extension[];
 };
 
-inline bool read(std::streambuf& stream, t_cross_campaign_carryover& data)
+inline bool read(std::streambuf& stream, t_cross_campaign_carryover& carryover)
 {
-	return data.read(stream);
+	return carryover.read(stream);
 }
 
 #endif

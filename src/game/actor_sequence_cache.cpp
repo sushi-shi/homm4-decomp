@@ -29,7 +29,7 @@ namespace
 
 	t_actor_sequence* t_sequence_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
-		t_actor_sequence*   result = 0;
+		t_actor_sequence*   result = NULL;
 		t_actor_sequence_24 sequence;
 
 		if (::read(stream, sequence))
@@ -99,7 +99,7 @@ namespace
 
 	t_actor_sequence* t_scaled_sequence_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
-		t_actor_sequence*   result = 0;
+		t_actor_sequence*   result = NULL;
 		t_actor_sequence_24 sequence;
 
 		if (::read(stream, sequence))

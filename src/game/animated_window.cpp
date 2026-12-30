@@ -7,7 +7,7 @@
 t_animated_window::t_animated_window(t_cached_ptr<t_animation> const& animation, t_screen_point point, i32 speed,
                                      t_window* parent)
 	: t_bitmap_group_window(t_cached_ptr<t_bitmap_group>(animation), point, animation->get_frame_order()[0], parent),
-	  t_idle_processor(0, 20)
+	  t_idle_processor(0, k_minimum_idle_delay)
 {
 	m_frame_position = 0;
 	set_delay(animation->get_frame_delay() * 100 / speed);

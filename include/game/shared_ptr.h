@@ -34,6 +34,13 @@ public:
 	std::unique_ptr<t_type> release();
 	bool                  unique() const;
 	t_shared_ptr&         operator=(t_type* ptr);
+	t_shared_ptr&         operator=(std::unique_ptr<t_type> ptr);
+	template <class t_other_type>
+	t_shared_ptr& operator=(t_shared_ptr<t_other_type> const& other)
+	{
+		assign(other.get(), other);
+		return *this;
+	}
 	t_shared_ptr&         operator=(t_shared_ptr const& other);
 	t_type*               operator->() const;
 	t_type&               operator*() const;
@@ -55,7 +62,7 @@ private:
 template <class t_type>
 t_shared_ptr<t_type>::t_shared_ptr()
 {
-	set(0);
+	set(NULL);
 }
 
 template <class t_type>
@@ -80,20 +87,20 @@ t_shared_ptr<t_type>::t_shared_ptr(t_shared_ptr const& other)
 template <class t_type>
 t_shared_ptr<t_type>::~t_shared_ptr()
 {
-	if (get() != 0)
+	if (get() != NULL)
 	{
 		if (m_next == this)
 		{
 			t_type* ptr = get();
 
-			set(0);
+			set(NULL);
 			delete ptr;
 		}
 		else
 		{
 			m_previous->m_next = m_next;
 			m_next->m_previous = m_previous;
-			set(0);
+			set(NULL);
 		}
 	}
 }
@@ -108,7 +115,7 @@ t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(t_shared_ptr const& other)
 template <class t_type>
 t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(t_type* ptr)
 {
-	if (get() == 0)
+	if (get() == NULL)
 		construct(ptr);
 	else
 	{
@@ -126,6 +133,12 @@ t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(t_type* ptr)
 		}
 	}
 	return *this;
+}
+
+template <class t_type>
+t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(std::unique_ptr<t_type> ptr)
+{
+	return *this = ptr.release();
 }
 
 template <class t_type>
@@ -149,31 +162,31 @@ t_type* t_shared_ptr<t_type>::operator->() const
 template <class t_type>
 std::unique_ptr<t_type> t_shared_ptr<t_type>::release()
 {
-	if (get() == 0)
+	if (get() == NULL)
 		return std::unique_ptr<t_type>();
 	if (m_next == this)
 	{
 		std::unique_ptr<t_type> result(get());
 
-		set(0);
+		set(NULL);
 		return result;
 	}
 	m_previous->m_next = m_next;
 	m_next->m_previous = m_previous;
-	set(0);
+	set(NULL);
 	return std::unique_ptr<t_type>();
 }
 
 template <class t_type>
 bool t_shared_ptr<t_type>::unique() const
 {
-	return m_next == this && get() != 0;
+	return m_next == this && get() != NULL;
 }
 
 template <class t_type>
 void t_shared_ptr<t_type>::add_link(t_shared_ptr_base const& other) const
 {
-	if (get() != 0)
+	if (get() != NULL)
 	{
 		m_previous = &other;
 		m_next = other.m_next;
@@ -187,7 +200,7 @@ void t_shared_ptr<t_type>::assign(t_type* ptr, t_shared_ptr_base const& other)
 {
 	if (this == &other)
 		return;
-	if (get() == 0)
+	if (get() == NULL)
 	{
 		set(ptr);
 		add_link(other);

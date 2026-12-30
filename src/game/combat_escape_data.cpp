@@ -39,7 +39,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 		town_gate_status[i] = k_town_gate_status_count;
 		if (i != 0)
 		{
-			if (garrison != 0 && !garrison->can_remove_garrison())
+			if (garrison != NULL && !garrison->can_remove_garrison())
 			{
 				retreat_status[i] = k_escape_object_prevents;
 				surrender_status[i] = k_escape_object_prevents;
@@ -47,13 +47,13 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 				object_type = garrison->get_type();
 				continue;
 			}
-			if (town != 0)
+			if (town != NULL)
 				retreat_status[i] = k_escape_from_town_or_to_neutral;
 		}
 
 		t_player* player = armies[i]->get_owner();
 
-		if (player == 0)
+		if (player == NULL)
 		{
 			if (retreat_status[i] == k_escape_status_count)
 				retreat_status[i] = k_escape_not_available;
@@ -63,7 +63,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 				town_gate_status[i] = k_town_gate_not_available;
 			continue;
 		}
-		if (surrender_status[i] == k_escape_status_count && armies[!i]->get_owner() == 0)
+		if (surrender_status[i] == k_escape_status_count && armies[!i]->get_owner() == NULL)
 			surrender_status[i] = k_escape_from_town_or_to_neutral;
 
 		t_adv_map_point destination;
@@ -78,7 +78,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 		t_town* nearest_town = find_nearest_town(map, player, location, destination, armies[i], town, &enemy_near, &no_space,
                                            true, k_minimum_town_distance, &too_near);
 
-		if (nearest_town != 0)
+		if (nearest_town != NULL)
 		{
 			if (retreat_status[i] == k_escape_status_count)
 			{

@@ -76,7 +76,7 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 	m_hero_window->select_none();
 	m_hero_window->select_first();
 	m_hero_index = 0;
-	hero_selection_change(0, 0);
+	hero_selection_change(NULL, NULL);
 
 	t_screen_point               icon_origin;
 	t_cached_ptr<t_bitmap_group> frames = k_skill_frames.get();
@@ -206,5 +206,5 @@ void t_dialog_altar::cancel_click(t_button* button)
 void t_dialog_altar::close_dialog()
 {
 	if (is_open())
-		cancel_click(0);
+		cancel_click(NULL);
 }

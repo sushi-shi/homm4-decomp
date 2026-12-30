@@ -37,7 +37,7 @@ void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direct
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	if (sequence.get() != 0)
+	if (sequence.get() != NULL)
 		sequence->draw_to(frame, bitmap, adjust_outgoing(point), opacity);
 }
 
@@ -48,7 +48,7 @@ void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direct
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	if (sequence.get() != 0)
+	if (sequence.get() != NULL)
 		sequence->draw_to(frame, adjust_incoming(rect), bitmap, adjust_outgoing(point), opacity);
 }
 
@@ -59,7 +59,7 @@ void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	if (sequence.get() != 0)
+	if (sequence.get() != NULL)
 		sequence->draw_shadow_to(frame, bitmap, adjust_outgoing(point), opacity);
 }
 
@@ -70,7 +70,7 @@ void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	if (sequence.get() != 0)
+	if (sequence.get() != NULL)
 		sequence->draw_shadow_to(frame, adjust_incoming(rect), bitmap, adjust_outgoing(point),
                            opacity);
 }
@@ -98,7 +98,7 @@ i32 t_actor_model<t_definition>::get_frame_count(t_action_id action, t_direction
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? sequence->get_frame_count() : 0;
+	return sequence.get() != NULL ? sequence->get_frame_count() : 0;
 }
 
 template <class t_definition>
@@ -106,7 +106,7 @@ t_screen_point t_actor_model<t_definition>::get_offset(t_action_id action, t_dir
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? adjust_outgoing(sequence->get_offset()) : t_screen_point(0, 0);
+	return sequence.get() != NULL ? adjust_outgoing(sequence->get_offset()) : t_screen_point(0, 0);
 }
 
 template <class t_definition>
@@ -114,7 +114,7 @@ t_screen_rect t_actor_model<t_definition>::get_rect(t_action_id action, t_direct
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? adjust_outgoing(sequence->get_rect(frame)) : t_screen_rect(0, 0, 0, 0);
+	return sequence.get() != NULL ? adjust_outgoing(sequence->get_rect(frame)) : t_screen_rect(0, 0, 0, 0);
 }
 
 template <class t_definition>
@@ -122,7 +122,7 @@ t_screen_rect t_actor_model<t_definition>::get_rect(t_action_id action, t_direct
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? adjust_outgoing(sequence->get_rect()) : t_screen_rect(0, 0, 0, 0);
+	return sequence.get() != NULL ? adjust_outgoing(sequence->get_rect()) : t_screen_rect(0, 0, 0, 0);
 }
 
 template <class t_definition>
@@ -148,7 +148,7 @@ t_screen_rect t_actor_model<t_definition>::get_shadow_rect(t_action_id action, t
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? adjust_outgoing(sequence->get_shadow_rect(frame)) : t_screen_rect(0, 0, 0, 0);
+	return sequence.get() != NULL ? adjust_outgoing(sequence->get_shadow_rect(frame)) : t_screen_rect(0, 0, 0, 0);
 }
 
 template <class t_definition>
@@ -156,7 +156,7 @@ t_screen_rect t_actor_model<t_definition>::get_shadow_rect(t_action_id action, t
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 ? adjust_outgoing(sequence->get_shadow_rect()) : t_screen_rect(0, 0, 0, 0);
+	return sequence.get() != NULL ? adjust_outgoing(sequence->get_shadow_rect()) : t_screen_rect(0, 0, 0, 0);
 }
 
 template <class t_definition>
@@ -171,7 +171,7 @@ bool t_actor_model<t_definition>::hit_test(t_action_id action, t_direction direc
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
-	return sequence.get() != 0 && sequence->hit_test(frame, adjust_incoming(point));
+	return sequence.get() != NULL && sequence->hit_test(frame, adjust_incoming(point));
 }
 
 template <class t_definition>

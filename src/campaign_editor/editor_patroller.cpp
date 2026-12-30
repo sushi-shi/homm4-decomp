@@ -1,0 +1,47 @@
+#include "fixed_ints.h"
+#include "editor_patroller.h"
+
+#include "streambuf_operators.h"
+
+bool read(std::streambuf& stream, t_editor_patrol_info& info)
+{
+	i32 type;
+	i32 radius;
+
+	try
+	{
+		type = get<i8>(stream);
+		if (type < 0 || type >= t_editor_patrol_info::k_type_count)
+			return false;
+		radius = get<i8>(stream);
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	if (type == t_editor_patrol_info::k_type_guard)
+	{
+		if (radius < 1 || radius > k_max_guard_radius)
+			return false;
+	}
+	else if (radius != k_unlimited_patrol_radius && (radius < 1 || radius > k_max_wander_radius))
+		return false;
+	if (radius != k_unlimited_patrol_radius && radius < k_min_patrol_radius)
+		radius = k_min_patrol_radius;
+	info = t_editor_patrol_info(t_editor_patrol_info::t_type(type), radius);
+	return true;
+}
+
+bool write(std::streambuf& stream, t_editor_patrol_info const& info)
+{
+	try
+	{
+		put<i8>(stream, info.get_type());
+		put<i8>(stream, info.get_radius());
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

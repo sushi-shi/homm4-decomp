@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "enum_operators.h"
 #include "map_point_2d.h"
 
 namespace
@@ -51,14 +52,14 @@ t_map_point_2d const& get_direction_offset(t_direction direction)
 
 t_map_point_2d const* get_direction_offsets()
 {
-	static t_map_point_2d s_offsets[k_direction_count];
-	static bool           s_initialized = false;
+	static t_map_point_2d offsets[k_direction_count];
+	static bool           initialized = false;
 
-	if (!s_initialized)
+	if (!initialized)
 	{
-		s_initialized = true;
-		for (i32 i = 0; i < k_direction_count; i++)
-			s_offsets[i] = get_direction_offset(t_direction(i));
+		initialized = true;
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
+			offsets[direction] = get_direction_offset(direction);
 	}
-	return s_offsets;
+	return offsets;
 }

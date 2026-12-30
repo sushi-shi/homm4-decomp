@@ -7,7 +7,7 @@
 #include "windows_game.h"
 
 t_override_input::t_override_input()
-	: m_handler(0)
+	: m_input_handler(NULL)
 {
 	common_constructor();
 }
@@ -58,34 +58,34 @@ void t_override_input::common_constructor()
 
 t_override_input::~t_override_input()
 {
-	set_left_button_down_handler(0);
-	set_left_button_up_handler(0);
-	set_left_button_double_clicked_handler(0);
-	set_right_button_down_handler(0);
-	set_right_button_up_handler(0);
-	set_right_button_double_clicked_handler(0);
-	set_key_pressed_handler(0);
-	set_char_pressed_handler(0);
+	set_left_button_down_handler(NULL);
+	set_left_button_up_handler(NULL);
+	set_left_button_double_clicked_handler(NULL);
+	set_right_button_down_handler(NULL);
+	set_right_button_up_handler(NULL);
+	set_right_button_double_clicked_handler(NULL);
+	set_key_pressed_handler(NULL);
+	set_char_pressed_handler(NULL);
 }
 
 void t_override_input::char_event(char* character, bool* handled)
 {
 	if (m_characters_call_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 
 void t_override_input::key_event(t_key_code* code, bool* handled)
 {
 	if (m_keys_call_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 
 void t_override_input::mouse_event(t_mouse_event* event, bool* handled)
 {
 	if (m_mouse_calls_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 

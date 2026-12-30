@@ -161,21 +161,21 @@ void t_army_info_window::create_buttons()
 	button->add_hotkey(t_key_event(k_key_enter));
 	if (m_information_level < k_mastery_grandmaster)
 		return;
-	if (m_army->get_town() != 0)
+	if (m_army->get_town() != NULL)
 	{
 		button = create_button(m_bitmaps, "town", m_background, t_screen_point(0, 0));
 		handler = bound_handler(*this, &t_army_info_window::open_town_click);
 		button->set_click_handler(handler);
 		set_help(button, army_help, "open_town");
 	}
-	else if (m_army->get_ownable_garrison() != 0)
+	else if (m_army->get_ownable_garrison() != NULL)
 	{
 		button = create_button(m_bitmaps, "town", m_background, t_screen_point(0, 0));
 		handler = bound_handler(*this, &t_army_info_window::open_garrison_click);
 		button->set_click_handler(handler);
 		set_help(button, army_help, "open_garrison");
 	}
-	else if (m_army->get_army() != 0)
+	else if (m_army->get_army() != NULL)
 	{
 		button = create_button(m_bitmaps, "army", m_background, t_screen_point(0, 0));
 		handler = bound_handler(*this, &t_army_info_window::open_army_click);
@@ -184,9 +184,9 @@ void t_army_info_window::create_buttons()
 	}
 }
 
-static t_external_string const k_text_neutral_army("right_click_title.neutral_army");
-static t_external_string const k_text_your_army("right_click_title.your_army");
-static t_external_string const k_text_other_army("right_click_title.other_army");
+static t_external_string const k_text_right_click_neutral_army("right_click_title.neutral_army");
+static t_external_string const k_text_right_click_your_army("right_click_title.your_army");
+static t_external_string const k_text_right_click_other_army("right_click_title.other_army");
 
 // The title and the text windows for the statistics, each in the rectangle of its layer and,
 // except for the damage with 14, in a font as high as that rectangle. The title says whether
@@ -202,26 +202,26 @@ void t_army_info_window::create_text_windows()
 	t_army*        army = m_army->get_army();
 	t_text_window* window;
 
-	if (army != 0)
+	if (army != NULL)
 	{
 		i32              owner = army->get_owner_number();
 		t_adventure_map* map = army->get_map();
 
-		assert(map != 0);
+		assert(map != NULL);
 		if (owner < 0 || !map)
-			title = k_text_neutral_army;
+			title = k_text_right_click_neutral_army;
 		else if (owner == map->get_local_player_number())
-			title = k_text_your_army;
+			title = k_text_right_click_your_army;
 		else
-			title = replace_keywords(k_text_other_army, "%color",
+			title = replace_keywords(k_text_right_click_other_army, "%color",
                             get_player_color_name(map->get_player(owner).get_color()));
 	}
 	else
 	{
 		t_adventure_object* object = m_army->get_adventure_object();
 
-		assert(object != 0);
-		if (object != 0)
+		assert(object != NULL);
+		if (object != NULL)
 			title = object->get_name();
 	}
 	rect = m_bitmaps->find("title")->get_rect();
@@ -301,7 +301,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, i32 slot)
 	std::string             text;
 	t_hero const*           hero = stack->get_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		text = hero->get_class_name();
 		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())) + " " + text;
@@ -334,12 +334,12 @@ void t_army_info_window::show_skills()
 
 	t_creature_stack const* stack = m_creatures->get_selected_army();
 
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 
 	t_hero const* hero = stack->get_const_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		if (m_information_level < k_mastery_master)
 			return;
@@ -356,7 +356,7 @@ void t_army_info_window::show_skills()
 	{
 		t_creature const* creature = stack->get_const_creature();
 
-		if (creature != 0)
+		if (creature != NULL)
 		{
 			t_creature_traits const&        traits = creature->get_traits();
 			std::vector<t_creature_ability> abilities = traits.ability_list;
@@ -373,10 +373,10 @@ void t_army_info_window::open_army_click(t_button* button)
 	t_counted_ptr<t_army_info_window> self(this);
 	t_army*                           army = m_army->get_army();
 
-	assert(army != 0);
+	assert(army != NULL);
 	close();
-	if (army != 0 && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
-		m_frame->run_army_dialog(army, 0, -1, true, t_handler());
+	if (army != NULL && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
+		m_frame->run_army_dialog(army, NULL, -1, true, t_handler());
 }
 
 void t_army_info_window::open_town_click(t_button* button)
@@ -384,10 +384,10 @@ void t_army_info_window::open_town_click(t_button* button)
 	t_counted_ptr<t_army_info_window> self(this);
 	t_town*                           town = m_army->get_town();
 
-	assert(town != 0);
+	assert(town != NULL);
 	close();
-	if (town != 0 && town->get_information_level() >= k_mastery_grandmaster)
-		m_frame->do_town_dialog(town, 0);
+	if (town != NULL && town->get_information_level() >= k_mastery_grandmaster)
+		m_frame->do_town_dialog(town, NULL);
 }
 
 void t_army_info_window::open_garrison_click(t_button* button)
@@ -396,15 +396,15 @@ void t_army_info_window::open_garrison_click(t_button* button)
 	t_adventure_map*                   map = m_frame->get_map();
 	t_ownable_garrisonable_adv_object* garrison = m_army->get_ownable_garrison();
 
-	assert(garrison != 0);
+	assert(garrison != NULL);
 	close();
-	if (garrison != 0 && garrison->get_information_level() >= k_mastery_grandmaster)
+	if (garrison != NULL && garrison->get_information_level() >= k_mastery_grandmaster)
 	{
 		if (garrison->get_owner_number() == map->get_local_player_number())
-			garrison->run_garrison_dialog(0);
+			garrison->run_garrison_dialog(NULL);
 		else
 		{
-			t_counted_ptr<t_army_dialog_garrison> dialog = new t_army_dialog_garrison(garrison, 0, m_frame, 0, -1);
+			t_counted_ptr<t_army_dialog_garrison> dialog = new t_army_dialog_garrison(garrison, NULL, m_frame, NULL, -1);
 
 			dialog->run_modal();
 		}
@@ -417,7 +417,7 @@ void t_army_info_window::show_stats()
 	t_creature_array const* army = m_creatures->get_army();
 	std::string             text;
 
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 	if (m_information_level < k_mastery_master)
 		return;
@@ -471,15 +471,15 @@ void t_army_info_window::show_stats()
 		m_shots_text->set_text(k_text_not_applicable);
 	}
 
-	i32 maximum_movement = army->get_max_movement(*stack) / 100;
-	i32 movement = army->get_movement(*stack) / 100;
+	i32 maximum_movement = army->get_max_movement(*stack) / k_basic_terrain_cost;
+	i32 movement = army->get_movement(*stack) / k_basic_terrain_cost;
 
 	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));
 
 	t_hero const* hero = stack->get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		m_experience_text->set_text("");
 		m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));

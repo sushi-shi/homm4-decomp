@@ -53,7 +53,7 @@ public:
 	{
 		t_counted_ptr<t_bitmap_layer_cache_window> portrait;
 		t_creature_type                            creature;
-		t_button*                                  button; // 0 if the image has no place for it
+		t_button*                                  button; // NULL if the image has no place for it
 		t_counted_ptr<t_bitmap_layer_window>       inset;
 		t_counted_ptr<t_text_window>               text; // the number of creatures
 	};
@@ -147,13 +147,13 @@ protected:
 	t_counted_ptr<t_army>                             m_army; // that visits the town
 	t_bitmap_group_array                              m_unknown_d4; // Unused: the constructor shows it, nothing names it
 	t_idle_processor*                                 m_animator;
-	t_counted_ptr<t_window>                           m_animations[k_town_building_count];
+	t_counted_ptr<t_window>                           m_building_animations[k_town_building_count];
 	t_counted_ptr<t_button>                           m_building_buttons[k_town_building_count];
-	t_counted_ptr<t_bitmap_layer_window>              m_highlights[k_town_building_count];
-	t_counted_ptr<t_blended_bitmap_window>            m_shadows[k_town_building_count];
+	t_counted_ptr<t_bitmap_layer_window>              m_building_highlights[k_town_building_count];
+	t_counted_ptr<t_blended_bitmap_window>            m_building_shadows[k_town_building_count];
 	t_counted_ptr<t_blended_bitmap_window>            m_building_images[k_town_building_count];
 	t_counted_ptr<t_chat_window>                      m_chat_window;
-	std::set<t_town*>                                 m_grail_towns; // where the player has read about the grail that he carries
+	std::set<t_town*>                                 m_checked_for_grail; // where the player has read about the grail that he carries
 	t_timed_callback                                  m_close_callback;
 	t_creature_detail_display                         m_creature_detail;
 	t_bitmap_layer_window*                            m_icon_detail;
@@ -165,9 +165,9 @@ protected:
 	t_cached_ptr<t_bitmap_group>                      m_highlight_bitmaps;
 	std::set<t_town_building>                         m_appearing_buildings;
 	std::set<t_town_building>                         m_vanishing_buildings;
-	t_cached_ptr<t_bitmap_group>                      m_bitmaps;
-	t_window*                                         m_background;
-	bool                                              m_army_is_selected; // not the garrison
+	t_cached_ptr<t_bitmap_group>                      m_interface_bitmaps;
+	t_window*                                         m_interface_window;
+	bool                                              m_is_army_selected; // not the garrison
 	t_cached_ptr<t_bitmap_group>                      m_layout;
 	t_counted_ptr<t_window>                           m_lord_border;
 	t_counted_ptr<t_button>                           m_lord_button;
@@ -177,7 +177,7 @@ protected:
 	t_counted_ptr<t_button>                           m_move_up_button;
 	t_cached_ptr<t_bitmap_group>                      m_creature_rings;
 	bool                                              m_shows_text_detail;
-	t_counted_ptr<t_bitmap_layer_window>              m_border; // of a garrison that stands alone
+	t_counted_ptr<t_bitmap_layer_window>              m_single_border; // of a garrison that stands alone
 	t_counted_ptr<t_toggle_button>                    m_divide_button;
 	t_counted_ptr<t_army>                             m_temporary_army; // takes the creatures that leave the garrison
 	t_cached_ptr<t_bitmap_group>                      m_backdrop;
@@ -185,9 +185,9 @@ protected:
 	t_window_list                                     m_backdrop_layers;
 	t_town*                                           m_town;
 	t_town_list_window*                               m_town_list;
-	t_counted_ptr<t_text_window>                      m_name_window;
+	t_counted_ptr<t_text_window>                      m_town_name_window;
 	std::map<t_town*, t_counted_ptr<t_army> >         m_visiting_armies; // of the towns that were shown before
-	t_counted_ptr<t_creature_array_window>            m_army_window;
+	t_counted_ptr<t_creature_array_window>            m_visiting_army_window;
 };
 
 bool check_garrison_space(t_town* town, t_creature_type creature); // tells the player if there is none

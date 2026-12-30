@@ -21,6 +21,13 @@ class t_player;
 class t_single_use_object;
 class t_text_window;
 
+// What the tree wants for a level.
+enum t_tree_of_knowledge_price : i32
+{
+	k_tree_of_knowledge_price_gold,
+	k_tree_of_knowledge_price_gems
+};
+
 class t_dialog_tree_of_knowledge : public t_window, public t_adventure_frame_listener
 {
 public:
@@ -49,8 +56,8 @@ protected:
 	t_text_window*               m_price_window;
 	i32                          m_price;
 	t_player*                    m_player;
-	i32                          m_funds; // what the player has of the material
-	i32                          m_price_type;
+	i32                          m_player_funds; // what the player has of the material
+	i32                          m_price_type; // a t_tree_of_knowledge_price
 	t_single_use_object const*   m_object;
 };
 

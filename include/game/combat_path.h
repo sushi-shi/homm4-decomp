@@ -8,6 +8,9 @@
 #include "direction.h"
 #include "map_point_2d.h"
 
+i32 const k_step_cost = 100;             // of a step on good ground; a diagonal one costs half more
+i32 const k_first_strike_distance = 4;   // who has come no farther, not one step, is not struck first
+
 // What a creature would find if it stood on a cell.
 struct t_combat_path_data
 {
@@ -24,7 +27,7 @@ struct t_combat_path_data
 	u32 is_wall         : 1;
 	u32 is_in_attack_reach : 1; // near enough for an attack of the turn, whether or not the creature can stop there
 	u32 attack_distance : 5; // in halves of a cell, from the last one that is_reached
-	i32          direction       : 5; // of the last step
+	t_direction  direction       : 5; // of the last step
 
 	t_map_point_2d last_point; // from which the way leads here, -1 at the start
 	t_map_point_2d landing_point;

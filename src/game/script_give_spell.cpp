@@ -55,13 +55,13 @@ void t_script_give_spell::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 {
 	t_give_spell_execution_context const* context = dynamic_cast<t_give_spell_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_spell(get_spell(), false);
 }
 
 void t_script_give_spell::do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		if (hero->in_spellbook(get_spell()))
 			return;

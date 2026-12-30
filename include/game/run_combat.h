@@ -10,7 +10,7 @@ class t_combat_context;
 class t_creature_array;
 class t_network_message;
 
-// The army that a combat has created can be 0.
+// The army that a combat has created can be NULL.
 void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_ptr<t_army> new_army);
 // A defender who gives up loses everything without a fight. A quick combat is not shown.
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat);

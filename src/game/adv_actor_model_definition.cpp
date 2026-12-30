@@ -8,6 +8,14 @@
 #include "streambuf_operators.h"
 #include "tile_size.h"
 
+namespace
+{
+	i32 const k_version_with_offset = 1;
+	i32 const k_version_with_walk_lengths = 2;
+	i32 const k_version_with_flag_offset = 3;
+	i32 const k_version = k_version_with_flag_offset;
+}
+
 char const t_resource_traits<t_adv_actor_model_definition>::prefix[] = "adv_actor";
 char const t_resource_traits<t_adv_actor_model_definition>::extension[] = "aac";
 
@@ -21,11 +29,11 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 	{
 		i32 version = get<u16>(stream);
 
-		if (version < 0 || version > 3)
+		if (version < 0 || version > k_version)
 			return false;
 
 		definition.set_footprint_size(get<u8>(stream));
-		if (version < 2)
+		if (version < k_version_with_walk_lengths)
 		{
 			definition.set_prewalk_length(t_adv_actor_model_definition::k_default_prewalk_length);
 			definition.set_walk_length(t_adv_actor_model_definition::k_default_walk_length);
@@ -64,13 +72,13 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 
 		t_screen_point offset(0, 0);
 
-		if (version >= 1)
+		if (version >= k_version_with_offset)
 			stream >> offset;
 		definition.set_offset(offset);
 
 		t_screen_point flag_offset(0, 0);
 
-		if (version >= 3)
+		if (version >= k_version_with_flag_offset)
 			stream >> flag_offset;
 		definition.set_flag_offset(flag_offset);
 	}
@@ -86,7 +94,7 @@ bool write(std::streambuf& stream, t_adv_actor_model_definition const& definitio
 {
 	try
 	{
-		put<u16>(stream, 3);
+		put<u16>(stream, k_version);
 		put<u8>(stream, definition.get_footprint_size());
 		put<u16>(stream, definition.get_prewalk_length());
 		put<u16>(stream, definition.get_walk_length());

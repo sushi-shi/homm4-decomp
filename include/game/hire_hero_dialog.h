@@ -36,7 +36,7 @@ public:
 	virtual void          close_dialog();
 	t_default_hero const& get_data() const
 	{
-		return m_hero;
+		return m_data;
 	}
 
 protected:
@@ -67,7 +67,7 @@ protected:
 	t_counted_ptr<t_button>              m_buy_button;
 	t_counted_ptr<t_text_window>         m_class_window;
 	t_counted_ptr<t_text_window>         m_cost_window;
-	t_default_hero                       m_hero;
+	t_default_hero                       m_data;
 	t_counted_ptr<t_toggle_button>       m_female_button;
 	i32                                  m_gold;
 	t_hero_data                          m_hero_data[k_hero_class_basic_count];
@@ -76,7 +76,7 @@ protected:
 	t_adventure_map const&               m_map;
 	t_text_edit_window*                  m_name_window;
 	t_counted_ptr<t_scrollbar>           m_scrollbar;
-	t_counted_ptr<t_bitmap_layer_window> m_portrait;
+	t_counted_ptr<t_bitmap_layer_window> m_selected_portrait;
 	t_screen_point                       m_highlight_offset; // from a portrait to its highlight
 	t_counted_ptr<t_bitmap_layer_window> m_magic_highlight;
 	t_counted_ptr<t_bitmap_layer_window> m_might_highlight;

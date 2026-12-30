@@ -69,8 +69,8 @@ public:
 protected:
 	t_adventure_event_playback_base* m_playback;
 	u32                     m_event_tick;
-	i32                              m_type; // a t_adventure_event_type
-	u32                     m_object_id;
+	i32                              m_event_type; // a t_adventure_event_type
+	u32                     m_global_id;
 	bool                             m_is_finished;
 	bool                             m_is_valid;
 	i32                              m_player_number;

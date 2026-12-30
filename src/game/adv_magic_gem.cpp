@@ -29,7 +29,7 @@ namespace
 	{
 		t_hero const* hero = stack.get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			return 0.0f;
 		switch (type)
 		{
@@ -66,11 +66,11 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	t_creature_array& creatures = army->get_creatures();
 	t_player*         player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	bool                 is_human = !player->is_computer();
-	t_hero*              best_hero = 0;
+	t_hero*              best_hero = NULL;
 	std::vector<t_hero*> heroes;
 	bool                 has_heroes = false;
 	float                best_value = 0.0f;
@@ -81,7 +81,7 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 		t_creature_stack& stack = creatures[i];
 		t_hero*           hero = stack.get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (is_human)
@@ -99,9 +99,9 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 	if (!is_human)
 	{
-		if (best_hero == 0)
+		if (best_hero == NULL)
 			return;
-		give_hero_gem_bonus(best_hero, m_type, 0);
+		give_hero_gem_bonus(best_hero, m_type, NULL);
 		destroy();
 		return;
 	}

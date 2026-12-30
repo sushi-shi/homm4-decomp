@@ -26,6 +26,8 @@ SUFFIXES = (".h", ".cpp", ".c", ".inl")
 # clang_vc6.cpp supplies names that the compiler and the C library fix. objective_toolkit.h describes a library that
 # the campaign editor gets compiled: the types are a part of the names that the linker looks for.
 SKIPPED = {HEADER, "clang_vc6.cpp", "objective_toolkit.h"}
+# The first include of a source file, which gives it the names: the game's, and that of the campaign editor's windows.
+COMMON = {"precompiled.h", "stdafx.h"}
 
 # The words of each type in sorted order. Plain `char` holds text and stays,
 # and so does `long double`.
@@ -137,8 +139,8 @@ def shorter_literal(text: str) -> str:
     return re.sub(r"^((?:0[xX][0-9a-fA-F]+|\d+)[uU]?)[lL]([uU]?)$", r"\1\2", text)
 
 
-def add_include(source: str) -> str:
-    """Put the header before the first project include of the file.
+def add_include(source: str, header: bool = True) -> str:
+    """Put the header before the first project include of the file. A source file has no guard round its includes.
 
     #ifndef FONT_H              #ifndef FONT_H              #ifndef HSV_H
     #define FONT_H              #define FONT_H              #define HSV_H
@@ -150,7 +152,7 @@ def add_include(source: str) -> str:
     """
     newline = "\r\n" if "\r\n" in source else "\n"
     line = f'#include "{HEADER}"' + newline
-    depth = 0
+    depth, level = 0, 1 if header else 0
     position = guard = library = project = None
     offset = 0
     for kind, value in tokenize(source):
@@ -165,7 +167,7 @@ def add_include(source: str) -> str:
                 guard = offset
             elif include and include[2] == HEADER:
                 return source
-            elif include and depth == 1:
+            elif include and depth == level:
                 if include[1] == "<":
                     library = offset
                 elif project is None:
@@ -181,6 +183,8 @@ def add_include(source: str) -> str:
             position = above
     position = library if library is not None else guard
     if position is None:
+        if not header:
+            return line + newline + source
         raise ValueError("no include guard")
     position = source.index("\n", position) + 1
     return source[:position] + newline + line + source[position:]
@@ -243,9 +247,12 @@ def convert(source: str, header: bool) -> str:
             opened.pop()
         result.append(after)
     converted = "".join(result)
-    # A .cpp file gets the names through its headers.
-    if header and any(kind == "word" and value in NAMES for kind, value in tokenize(converted)):
-        converted = add_include(converted)
+    # A .cpp file gets the names through its first include. One that reads neither of the two, as the sources of the
+    # campaign editor's maps and scripts do, includes the header itself.
+    tokens = tokenize(converted)
+    common = any(kind == "directive" and (include := INCLUDE.match(value)) and include[2] in COMMON for kind, value in tokens)
+    if (header or not common) and any(kind == "word" and value in NAMES for kind, value in tokens):
+        converted = add_include(converted, header)
     return converted
 
 

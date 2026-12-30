@@ -21,8 +21,8 @@ public:
 
 private:
 	std::vector<t_direction> m_angles; // the direction to each cell, k_direction_count for one without threat
-	i32                      m_arc;
-	t_direction              m_direction;
+	i32                      m_arc;       // Never read, like the next one
+	t_direction              m_direction; // Never read
 };
 
 t_threat_footprint const& get_threat_footprint(i32 size, t_direction direction, i32 arc);

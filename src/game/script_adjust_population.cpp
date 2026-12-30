@@ -43,7 +43,7 @@ void t_script_adjust_population::execute(t_script_context_hero const& context,
 void t_script_adjust_population::execute(t_script_context_town const& context,
                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (context.town == 0)
+	if (context.town == NULL)
 	{
 		assert(false);
 		return;

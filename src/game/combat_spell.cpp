@@ -99,7 +99,7 @@ bool t_combat_spell::can_cast_on(t_combat_creature* target, std::string* reason)
 
 t_mouse_window* t_combat_spell::mouse_move(t_screen_point const& point, std::string& help_text)
 {
-	return 0;
+	return NULL;
 }
 
 bool t_combat_spell::left_click(t_screen_point const& point)
@@ -134,11 +134,11 @@ static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, i32
 		return;
 
 	t_battlefield&          battlefield = creature->get_battlefield();
-	t_combat_action_message message(*creature, k_combat_action_spell_shackle_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*creature, k_combat_action_spell_shackle_effect, k_combat_action_message_priority_normal);
 
 	damage = creature->modify_spell_damage(creature.get(), damage, k_spell_spell_shackle);
 	battlefield.start_animation(*creature, k_spell_spell_shackle, message);
-	creature->add_damage(damage, 0, false, false, message);
+	creature->add_damage(damage, NULL, false, false, message);
 	creature->check_flinch(message);
 	creature->apply_damage(battlefield, true);
 }
@@ -183,7 +183,7 @@ void t_combat_spell::pay_cost()
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges == 0)
+		if (charges == NULL)
 			continue;
 
 		t_spell spell = charges->get_spell();
@@ -200,7 +200,7 @@ void t_combat_spell::play_sound() const
 {
 	t_cached_ptr<t_sound> sound = get_combat_sound(m_spell);
 
-	if (sound != 0)
+	if (sound != NULL)
 		sound->play(get_sound_volume());
 }
 
@@ -229,7 +229,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 	{
 		t_combat_window* window = m_battlefield.get_combat_window();
 
-		if (!window->is_network_game() || m_battlefield.is_computer_controlled(*m_caster))
+		if (!window->is_networked_combat() || m_battlefield.is_computer_controlled(*m_caster))
 			return;
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_cast_spell);
@@ -277,7 +277,7 @@ void t_magic_leech_action::operator()()
 	t_battlefield&                                                battlefield = m_client->get_battlefield();
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_handler                                                     self = this;
-	t_combat_action_message message(*m_client, k_combat_action_mana_leech, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_client, k_combat_action_mana_leech, k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*m_caster, k_spell_magic_leech, message);
 	handler = add_3rd_argument(bound_handler(*this, &t_magic_leech_action::receive_power), self);

@@ -18,7 +18,12 @@ char const t_resource_traits<t_adv_object_model_24>::extension[] = "psd";
 
 namespace
 {
-	i32 const k_version = 6;
+	i32 const k_version_with_type = 2;
+	i32 const k_version_with_footprint_version = 3;
+	i32 const k_version_with_flatness = 4;
+	i32 const k_version_with_flag = 5;
+	i32 const k_version_with_blocked_edges = 6; // and with the heights of the vertices
+	i32 const k_version = k_version_with_blocked_edges;
 	i32 const k_footprint_version = 1;
 
 	enum t_adv_object_image_type : i32
@@ -81,7 +86,7 @@ namespace
 {
 	std::unique_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, i32 version)
 	{
-		i32 type = get<i8>(stream);
+		t_adv_object_image_type type = static_cast<t_adv_object_image_type>(get<i8>(stream));
 
 		if (type < 0 || type >= k_image_type_count)
 			return std::unique_ptr<t_adv_object_image_24>();
@@ -260,7 +265,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 	std::vector<bool>           cells_impassable;
 	std::vector<bool>           left_edge_triggers;
 	std::vector<bool>           right_edge_triggers;
-	i32                         flatness;
+	t_adv_object_flatness       flatness;
 	i32                         footprint_version;
 	i32                         frames_per_second;
 	bool                        has_flag;
@@ -270,7 +275,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 	try
 	{
 		frames_per_second = get<u8>(stream);
-		if (version >= 3)
+		if (version >= k_version_with_footprint_version)
 		{
 			footprint_version = get<u16>(stream);
 			if (footprint_version < 0 || footprint_version > k_footprint_version)
@@ -287,8 +292,8 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 		cells_impassable.resize(size.row * size.column);
 		left_edge_triggers.resize(left_edge_count);
 		right_edge_triggers.resize(right_edge_count);
-		m_left_edges_blocked.resize(left_edge_count * 2);
-		m_right_edges_blocked.resize(right_edge_count * 2);
+		m_left_edge_blocked.resize(left_edge_count * 2);
+		m_right_edge_blocked.resize(right_edge_count * 2);
 		m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 		if (!read_bool_array(stream, cells_impassable))
 			return false;
@@ -306,19 +311,19 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 			if (!read_bool_array(stream, unused))
 				return false;
 		}
-		if (version >= 6)
+		if (version >= k_version_with_blocked_edges)
 		{
-			if (!read_bool_array(stream, m_left_edges_blocked))
+			if (!read_bool_array(stream, m_left_edge_blocked))
 				return false;
-			if (!read_bool_array(stream, m_right_edges_blocked))
+			if (!read_bool_array(stream, m_right_edge_blocked))
 				return false;
 			::read(stream, &m_vertex_heights[0], m_vertex_heights.size());
 		}
-		if (version >= 2)
+		if (version >= k_version_with_type)
 			::read(stream, type);
-		if (version >= 4)
+		if (version >= k_version_with_flatness)
 		{
-			flatness = get<u8>(stream);
+			flatness = static_cast<t_adv_object_flatness>(get<u8>(stream));
 			if (flatness < 0 || flatness >= k_adv_object_flatness_count)
 				return false;
 		}
@@ -326,7 +331,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 			flatness = k_adv_object_flat_where_impassable;
 		else
 			flatness = k_adv_object_flat_nowhere;
-		if (version >= 5)
+		if (version >= k_version_with_flag)
 		{
 			has_flag = get<u8>(stream) != 0;
 			if (has_flag)
@@ -340,8 +345,8 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, i32 version)
 		return false;
 	}
 	m_frames_per_second = frames_per_second;
-	m_type = type;
-	m_flatness = static_cast<t_adv_object_flatness>(flatness);
+	m_qualified_type = type;
+	m_flatness = flatness;
 	m_has_flag = has_flag;
 	m_size = size;
 	m_flag_offset = flag_offset;
@@ -366,8 +371,8 @@ void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 	cells_impassable.swap(m_cells_impassable);
 	left_edge_triggers.swap(m_left_edge_triggers);
 	right_edge_triggers.swap(m_right_edge_triggers);
-	m_left_edges_blocked.resize(left_edge_count * 2);
-	m_right_edges_blocked.resize(right_edge_count * 2);
+	m_left_edge_blocked.resize(left_edge_count * 2);
+	m_right_edge_blocked.resize(right_edge_count * 2);
 	m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 }
 
@@ -377,7 +382,7 @@ bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 	try
 	{
 		put<u8>(stream, m_frames_per_second);
-		if (!write_footprint(stream) || !::write(stream, m_type))
+		if (!write_footprint(stream) || !::write(stream, m_qualified_type))
 			return false;
 		put<u8>(stream, m_flatness);
 		put<u8>(stream, m_has_flag);
@@ -423,9 +428,9 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 			return false;
 		if (!write_bool_array(stream, m_right_edge_triggers))
 			return false;
-		if (!write_bool_array(stream, m_left_edges_blocked))
+		if (!write_bool_array(stream, m_left_edge_blocked))
 			return false;
-		if (!write_bool_array(stream, m_right_edges_blocked))
+		if (!write_bool_array(stream, m_right_edge_blocked))
 			return false;
 
 		::write(stream, &m_vertex_heights[0], m_vertex_heights.size());
@@ -439,24 +444,24 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 
 bool t_adv_object_model_base_base::is_left_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)];
+	return m_left_edge_blocked[get_blocked_left_edge_index(point, on_ground)];
 }
 
 bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)];
+	return m_right_edge_blocked[get_blocked_right_edge_index(point, on_ground)];
 }
 
 // Never called.
 void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
+	m_left_edge_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
 }
 
 // Never called.
 void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
+	m_right_edge_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
 }
 
 i32 t_adv_object_model_base_base::get_vertex_height(t_map_point_2d const& point) const
@@ -487,7 +492,7 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 
 	std::unique_ptr<t_adv_object_image_24> image = reconstruct_adv_object_image(stream, version);
 
-	if (image.get() == 0)
+	if (image.get() == NULL)
 		return false;
 	set_image(std::move(image));
 	return true;

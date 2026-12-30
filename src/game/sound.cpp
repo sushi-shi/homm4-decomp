@@ -317,7 +317,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
-		assert(m_direct_sound.get() != 0);
+		assert(m_direct_sound.get() != NULL);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()
@@ -354,17 +354,17 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_buffer != 0)
+		if (m_buffer != NULL)
 			return;
 
-		m_buffer = 0;
+		m_buffer = NULL;
 		m_state = k_play_state_none;
 
 		m_last_position = m_bytes_left % m_buffer_size;
 		m_buffer = get_direct_sound().create_buffer(m_sound.m_sound->get_channels(),
                                               m_sound.m_sound->get_samples_per_second(),
                                               m_sound.m_sound->get_bits_per_sample(), m_buffer_size, m_is_streamed);
-		assert(m_buffer != 0);
+		assert(m_buffer != NULL);
 		if (m_is_streamed)
 			fill_first_half();
 		else
@@ -381,7 +381,7 @@ namespace
 		if (m_buffer != 0)
 		{
 			platform::release_sound_buffer(m_buffer);
-			m_buffer = 0;
+			m_buffer = NULL;
 		}
 		m_sync_list.clear();
 	}
@@ -506,9 +506,9 @@ namespace
 				m_volume = DSBVOLUME_MIN;
 			else
 				m_volume = volume;
-			if (m_buffer == 0)
+			if (m_buffer == NULL)
 				create_buffer();
-			assert(m_buffer != 0);
+			assert(m_buffer != NULL);
 			assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
 			platform::set_sound_buffer_volume(m_buffer, m_volume);
 			// A long sound's buffer plays round and round while it is refilled. The original also gives
@@ -521,7 +521,7 @@ namespace
 
 	void t_sound_player::stop(bool release)
 	{
-		if (m_buffer == 0)
+		if (m_buffer == NULL)
 			return;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());

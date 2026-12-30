@@ -147,7 +147,7 @@ private:
 	t_attack_angle_map                      m_attack_angles;
 	double                                  m_unknown_0f8[2]; // Never read: new_action sets them to -1
 	t_battlefield*                          m_battlefield;
-	t_best_damage_map                       m_unknown_10c; // Never read: new_action clears these three
+	t_best_damage_map                       m_best_damages; // Never read: new_action clears these three
 	t_creature_effect_map                   m_unknown_11c; // Never read
 	t_creature_effect_map                   m_unknown_12c; // Never read
 	i32                                     m_unknown_13c[2]; // Never read: new_action sets these four to -1
@@ -163,7 +163,7 @@ private:
 	bool                                    m_retaliation_weight_reductions_are_valid[2][2]; // for each side, melee and ranged
 	t_terrain_map_map                       m_terrain_maps;
 	double                                  m_total_combat_values[2];
-	t_turns_to_combat_map                   m_unknown_1f0; // Never read: new_action clears it
+	t_turns_to_combat_map                   m_turns_to_combat; // Never read: new_action clears it
 };
 
 #endif

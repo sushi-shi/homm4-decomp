@@ -21,14 +21,14 @@ public:
 		if (!read_string16(stream, m_variable_name))
 			return false;
 		m_expression_ptr = t_expression::reconstruct(stream, version);
-		return m_expression_ptr.get() != 0;
+		return m_expression_ptr.get() != NULL;
 	}
 	virtual bool read_from_map(std::streambuf& stream, i32 version)
 	{
 		if (!read_string16(stream, m_variable_name))
 			return false;
 		m_expression_ptr = t_expression::reconstruct_from_map(stream, version);
-		return m_expression_ptr.get() != 0;
+		return m_expression_ptr.get() != NULL;
 	}
 	// Retail bug: a failure to write the expression is not reported.
 	virtual bool write(std::streambuf& stream) const
@@ -38,7 +38,7 @@ public:
 		if (!write_string16(stream, m_variable_name))
 			return false;
 		m_expression_ptr->write(stream);
-		return m_expression_ptr.get() != 0;
+		return m_expression_ptr.get() != NULL;
 	}
 
 	t_expression const& get_expression() const

@@ -35,7 +35,7 @@ namespace
 }
 
 t_animator::t_animator(t_scroll_menu* menu)
-	: t_idle_processor(0, 20), m_menu(menu)
+	: t_idle_processor(0, k_minimum_idle_delay), m_menu(menu)
 {
 }
 
@@ -47,7 +47,7 @@ void t_animator::on_idle()
 t_scroll_menu::t_scroll_menu(t_window* parent)
 	: t_window(k_invisible, parent), m_position(0, 0)
 {
-	m_animator = 0;
+	m_animator = NULL;
 	m_is_passing_event = false;
 	m_bitmaps = k_scroll_menu_bitmaps.get();
 	m_text_rect = m_bitmaps->find("text_size")->get_rect();
@@ -64,7 +64,7 @@ t_scroll_menu::t_scroll_menu(t_window* parent)
 
 t_scroll_menu::~t_scroll_menu()
 {
-	if (m_animator != 0)
+	if (m_animator != NULL)
 		delete m_animator;
 }
 
@@ -81,7 +81,7 @@ void t_scroll_menu::add_item(std::string const& text, t_handler handler, std::st
 	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
-	t_blend_window* highlighted_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, rect, button);
+	t_blend_window* highlighted_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, rect, button);
 	t_text_window*  highlighted_text_window
 		= new t_text_window(font, text_rect, highlighted_window, text.c_str(), t_pixel_24(255, 255, 255));
 
@@ -141,7 +141,7 @@ void t_scroll_menu::left_button_down(t_mouse_event const& event)
 		t_mouse_event           new_event = event;
 		t_counted_ptr<t_window> window = get_mouse_window(event.screen_point);
 
-		if (window != 0)
+		if (window != NULL)
 		{
 			new_event.point = window->to_client(event.screen_point);
 			window->left_button_down(new_event);
@@ -151,7 +151,7 @@ void t_scroll_menu::left_button_down(t_mouse_event const& event)
 	{
 		t_window* item = m_item_window->get_child(point, false);
 
-		if (item != 0)
+		if (item != NULL)
 		{
 			t_mouse_event new_event = event;
 
@@ -171,7 +171,7 @@ void t_scroll_menu::left_button_up(t_mouse_event const& event)
 	t_screen_point point = get_modal_window()->to_client(event.screen_point);
 	t_window*      item = get_modal_window()->get_child(point, false);
 
-	if (item != 0)
+	if (item != NULL)
 	{
 		t_mouse_event new_event = event;
 
@@ -193,7 +193,7 @@ void t_scroll_menu::mouse_move(t_mouse_event const& event)
 	t_screen_point          point = get_modal_window()->to_client(event.screen_point);
 	t_counted_ptr<t_window> item = get_modal_window()->get_child(point, false);
 
-	if (item != m_mouse_item && m_mouse_item != 0)
+	if (item != m_mouse_item && m_mouse_item != NULL)
 	{
 		t_mouse_event new_event = event;
 
@@ -201,7 +201,7 @@ void t_scroll_menu::mouse_move(t_mouse_event const& event)
 		m_mouse_item->mouse_leaving(m_mouse_item, item, new_event);
 	}
 	m_mouse_item = item;
-	if (item != 0)
+	if (item != NULL)
 	{
 		t_mouse_event new_event = event;
 

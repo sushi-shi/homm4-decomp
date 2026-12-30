@@ -29,7 +29,7 @@ bool t_os_file::open(char const* name, char const* mode)
 	FILE* handle;
 
 	close();
-	assert(name != 0 && mode != 0);
+	assert(name != NULL && mode != NULL);
 	if (strstr(mode, "w"))
 	{
 		handle = platform::open_file(name, "r+b");
@@ -103,7 +103,7 @@ u32 t_os_file::read(void* data, u32 size, u32 count)
 	FILE* handle = m_handle;
 
 	if (handle == 0)
-		return 0;
+		return NULL;
 	return fread(data, 1, size * count, handle);
 }
 
@@ -112,7 +112,7 @@ u32 t_os_file::write(void const* data, u32 size, u32 count)
 	FILE* handle = m_handle;
 
 	if (handle == 0)
-		return 0;
+		return NULL;
 	return fwrite(data, 1, size * count, handle);
 }
 

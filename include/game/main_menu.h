@@ -59,10 +59,10 @@ public:
 		void set(t_button* button, t_text_window* text);
 
 	private:
-		t_window*      m_animation; // Unused: always 0
+		t_window*      m_animation; // Unused: always NULL
 		t_button*      m_button;
 		bool           m_is_locked; // the button stays as it is when the line is selected
-		t_window*      m_still; // Unused: always 0
+		t_window*      m_still; // Unused: always NULL
 		t_text_window* m_text;
 	};
 
@@ -80,7 +80,7 @@ public:
 	virtual ~t_main_menu();
 
 	virtual bool key_down(t_key_event event);
-	virtual bool key_press(char key);
+	virtual bool key_press(char character);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	void         click(i32 index);
@@ -140,7 +140,7 @@ void                           launch_saved_game(t_counted_ptr<t_adventure_map> 
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 
-// The result of these is 0 if the game cannot be read, or if the player closes a
+// The result of these is NULL if the game cannot be read, or if the player closes a
 // dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, i32 scenario, t_difficulty difficulty,

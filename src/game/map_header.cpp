@@ -14,14 +14,6 @@
 
 namespace
 {
-	i32 const k_oldest_version = 20;
-	i32 const k_version_with_cut_scenes = 24;
-	i32 const k_version_with_standard_victory_condition = 25;
-	i32 const k_version_with_carryover_description = 27;
-	i32 const k_version_with_expansion = 28;
-	i32 const k_version_with_multiplayer = 29;
-	i32 const k_current_version = 29;
-
 	i32 const k_team_version = 0;
 
 	i32 const k_progress = 12;
@@ -36,9 +28,9 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	t_player_color color;
 
 	header.version = get<u16>(stream);
-	if (header.version < k_oldest_version || header.version > k_current_version)
+	if (header.version < k_oldest_map_header_version || header.version > k_current_map_version)
 		return false;
-	if (header.version >= k_version_with_expansion)
+	if (header.version >= k_map_version_with_expansion)
 		header.expansion = get<u16>(stream);
 	else
 		header.expansion = 0;
@@ -67,7 +59,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		return false;
 	if (!read_string16(stream, header.name))
 		return false;
-	header.difficulty = get<u8>(stream);
+	header.difficulty = static_cast<t_difficulty>(get<u8>(stream));
 	if (header.difficulty < 0 || header.difficulty >= k_difficulty_count)
 		return false;
 	if (!read_string16(stream, header.description))
@@ -138,11 +130,11 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	}
 	else
 		header.victory_condition = k_default_victory_condition;
-	if (header.version >= k_version_with_standard_victory_condition)
+	if (header.version >= k_map_version_with_standard_victory_option)
 		header.standard_victory_condition = get<i8>(stream) != 0;
 	else
 		header.standard_victory_condition = true;
-	if (header.version >= k_version_with_cut_scenes)
+	if (header.version >= k_map_version_with_cut_scenes_in_header)
 	{
 		if (get<u8>(stream) != 0)
 			if (!header.prologue.read_from_map(stream))
@@ -156,18 +148,18 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		header.prologue = t_scenario_cut_scene_info();
 		header.epilogue = t_scenario_cut_scene_info();
 	}
-	if (header.version >= k_version_with_carryover_description)
+	if (header.version >= k_map_version_with_carryover_description)
 	{
 		if (!read_string16(stream, header.carryover_description))
 			return false;
 	}
 	else
 		header.carryover_description = std::string();
-	if (header.version < k_version_with_multiplayer)
+	if (header.version < k_map_version_with_multiplayer)
 		header.is_multiplayer = false;
 	else
 		header.is_multiplayer = get<u8>(stream) != 0;
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment(k_progress);
 	return true;
 }

@@ -11,6 +11,8 @@
 
 namespace
 {
+	i32 const k_mask_bits = 4; // of a column in the mask of a transition, where a byte holds two
+
 	// The bits just above each color, where the sum of two colors runs over. A color that ran
 	// over is set to its maximum.
 	i32 g_blue_overflow_mask;
@@ -54,6 +56,7 @@ namespace
 		g_red_overflow_mask = (g_red_16_bit_mask << 1) & ~g_red_16_bit_mask;
 		g_inverted_red_overflow_mask = ~g_red_overflow_mask;
 		g_overflow_mask = g_blue_overflow_mask | g_green_overflow_mask | g_red_overflow_mask;
+
 		i32 blue_low_bit = g_blue_16_bit_mask & ~(g_blue_16_bit_mask << 1);
 		i32 green_low_bit = g_green_16_bit_mask & ~(g_green_16_bit_mask << 1);
 		i32 red_low_bit = g_red_16_bit_mask & ~(g_red_16_bit_mask << 1);
@@ -105,7 +108,7 @@ namespace
 					mask_ptr += count >> 1;
 					if (count & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -119,7 +122,7 @@ namespace
 						*dest_ptr = alpha_blend16(*dest_ptr, palette[index], (*mask_ptr >> mask_shift) & 15);
 						dest_ptr++;
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -269,7 +272,6 @@ namespace
 			case 16:
 				return color;
 			default:
-				break;
 				break;
 			}
 			return 0;
@@ -426,7 +428,7 @@ namespace
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
-							mask_shift = 4 - mask_shift;
+							mask_shift = k_mask_bits - mask_shift;
 							if (mask_shift == 0)
 								mask_ptr++;
 						}
@@ -459,7 +461,7 @@ namespace
 							mask_ptr += count >> 1;
 							if (count & 1)
 							{
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
@@ -497,7 +499,7 @@ namespace
 								if (row_count <= 0)
 									break;
 								source_ptr++;
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 								remainder += height;
@@ -571,7 +573,7 @@ namespace
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
-							mask_shift = 4 - mask_shift;
+							mask_shift = k_mask_bits - mask_shift;
 							if (mask_shift == 0)
 								mask_ptr++;
 						}
@@ -593,7 +595,7 @@ namespace
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					i32             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					i32             row_count = row_stop - y;
 
@@ -604,7 +606,7 @@ namespace
 							mask_ptr += count >> 1;
 							if (count & 1)
 							{
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
@@ -642,7 +644,7 @@ namespace
 								if (row_count <= 0)
 									break;
 								source_ptr++;
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 								remainder += height;
@@ -746,7 +748,7 @@ namespace
 						if (height > 0)
 						{
 							i32             y = start_y > draw_rect.top ? start_y : draw_rect.top;
-							u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+							u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 
 							i32 row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 							i32 row_count = row_stop - y;
@@ -830,7 +832,7 @@ namespace
 t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_column_offset_array()
 {
 	static bool is_first_call = true;
-	static i32 column_offsets[k_adventure_tile_width];
+	static i32 column_offset_array[k_adventure_tile_width];
 
 	if (is_first_call)
 	{
@@ -842,7 +844,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		{
 			for (i32 i = 0; i < 2; i++)
 			{
-				column_offsets[column + i] = offset;
+				column_offset_array[column + i] = offset;
 				offset += height;
 			}
 		}
@@ -850,17 +852,19 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		{
 			for (i32 i = 0; i < 2; i++)
 			{
-				column_offsets[column + i] = offset;
+				column_offset_array[column + i] = offset;
 				offset += height;
 			}
 		}
 		is_first_call = false;
 	}
-	return column_offsets;
+	return column_offset_array;
 }
 
+static i32 const k_first_data_size = 1024; // the list grows
+
 t_composite_tile_texture::t_composite_tile_texture()
-	: m_data(1024)
+	: m_data(k_first_data_size)
 {
 }
 
@@ -1301,7 +1305,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, u16 const* pale
 				}
 
 				bool            is_odd_row = ((y - pos.y) & 1) != 0;
-				u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				i32             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				i32             row_count = row_stop - y;
 
@@ -1617,7 +1621,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, u16 const* pale
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					i32             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					i32             row_count = row_stop - y;
 
@@ -1758,7 +1762,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -1783,7 +1787,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					while (remainder >= height)
 					{
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						remainder -= height;
@@ -1853,14 +1857,14 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
 				}
 
 				bool            is_odd_row = ((y - pos.y) & 1) != 0;
-				u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				i32             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				i32             row_count = row_stop - y;
 
@@ -1878,7 +1882,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					while (remainder >= height)
 					{
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						remainder -= height;
@@ -2069,7 +2073,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					i32             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					i32             row_count = row_stop - y;
 
@@ -2170,7 +2174,7 @@ void fill_adventure_tile_alpha_mask(u8 alpha, u8 background, t_abstract_bitmap<u
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2190,7 +2194,7 @@ void fill_adventure_tile_alpha_mask(u8 alpha, u8 background, t_abstract_bitmap<u
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2246,13 +2250,13 @@ void fill_adventure_tile_alpha_mask(u8 alpha, u8 background, t_abstract_bitmap<u
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
 				}
 
-				u8* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				u8* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				i32            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				i32            row_count = row_stop - y;
 
@@ -2266,7 +2270,7 @@ void fill_adventure_tile_alpha_mask(u8 alpha, u8 background, t_abstract_bitmap<u
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2340,7 +2344,7 @@ void compose_adventure_tile_alpha_mask(u8 alpha, t_abstract_bitmap<u8>& bitmap,
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2360,7 +2364,7 @@ void compose_adventure_tile_alpha_mask(u8 alpha, t_abstract_bitmap<u8>& bitmap,
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2416,13 +2420,13 @@ void compose_adventure_tile_alpha_mask(u8 alpha, t_abstract_bitmap<u8>& bitmap,
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
 				}
 
-				u8* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				u8* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				i32            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				i32            row_count = row_stop - y;
 
@@ -2436,7 +2440,7 @@ void compose_adventure_tile_alpha_mask(u8 alpha, t_abstract_bitmap<u8>& bitmap,
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2561,7 +2565,7 @@ void shade_adventure_tile_quarter(u16 color, t_abstract_bitmap<u16>& bitmap, t_s
 					if (height > 0)
 					{
 						i32             y = start_y > draw_rect.top ? start_y : draw_rect.top;
-						u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+						u16* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 
 						i32 row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 						i32 row_count = row_stop - y;

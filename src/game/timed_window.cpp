@@ -2,10 +2,8 @@
 
 #include "timed_window.h"
 
-i32 const k_idle_delay = 20;
-
 t_timed_window::t_timed_window(t_screen_point point, t_window* parent, i32 duration, t_screen_point drift, i32 drift_delay)
-	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), t_idle_processor(0, k_idle_delay)
+	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), t_idle_processor(0, k_minimum_idle_delay)
 {
 	m_duration = duration;
 	m_drift = drift;

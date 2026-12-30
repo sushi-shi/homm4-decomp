@@ -87,7 +87,7 @@ public:
 	virtual bool write(std::streambuf& stream) const;
 
 private:
-	std::string m_completed_text;
+	std::string m_completed_message;
 };
 
 #endif

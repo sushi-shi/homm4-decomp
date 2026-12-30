@@ -28,7 +28,7 @@ t_combat_actor::t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat
                                t_combat_actor_action_id action, t_direction direction)
 	: t_abstract_combat_object(battlefield), m_model(model)
 {
-	assert(m_model.get() != 0);
+	assert(m_model.get() != NULL);
 	m_current_action = action;
 	m_current_direction = direction;
 	initialize();
@@ -40,8 +40,8 @@ void t_combat_actor::initialize()
 	m_hue = 0;
 	m_hue_delta = 0;
 	m_saturation = k_normal_saturation;
-	m_is_shadow_enabled = true;
-	m_current_frame = 0;
+	m_shadow_enabled = true;
+	m_current_frame_num = 0;
 }
 
 void t_combat_actor::set_model(t_cached_ptr<t_combat_actor_model> model)
@@ -56,35 +56,35 @@ t_combat_actor::~t_combat_actor()
 void t_combat_actor::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                              t_screen_point const& position) const
 {
-	if (m_adjusted_frame.get() != 0)
+	if (m_adjusted_frame.get() != NULL)
 		m_model->draw_to(m_adjusted_frame.get(), source, bitmap, position + m_adjusted_frame_offset, get_alpha());
 	else
-		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, source, bitmap, position, get_alpha());
+		m_model->draw_to(m_current_action, m_current_direction, m_current_frame_num, source, bitmap, position, get_alpha());
 }
 
 void t_combat_actor::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                              t_screen_point const& position) const
 {
-	if (m_adjusted_frame.get() != 0)
+	if (m_adjusted_frame.get() != NULL)
 		m_model->draw_to(m_adjusted_frame.get(), bitmap, position + m_adjusted_frame_offset, get_alpha());
 	else
-		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, bitmap, position, get_alpha());
+		m_model->draw_to(m_current_action, m_current_direction, m_current_frame_num, bitmap, position, get_alpha());
 }
 
 void t_combat_actor::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                                     t_screen_point const& position) const
 {
-	if (!m_is_shadow_enabled)
+	if (!m_shadow_enabled)
 		return;
-	m_model->draw_shadow_to(m_current_action, m_current_direction, m_current_frame, source, bitmap, position, get_alpha());
+	m_model->draw_shadow_to(m_current_action, m_current_direction, m_current_frame_num, source, bitmap, position, get_alpha());
 }
 
 void t_combat_actor::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                     t_screen_point const& position) const
 {
-	if (!m_is_shadow_enabled)
+	if (!m_shadow_enabled)
 		return;
-	m_model->draw_shadow_to(m_current_action, m_current_direction, m_current_frame, bitmap, position, get_alpha());
+	m_model->draw_shadow_to(m_current_action, m_current_direction, m_current_frame_num, bitmap, position, get_alpha());
 }
 
 i32 t_combat_actor::get_footprint_size() const
@@ -144,23 +144,23 @@ t_combat_actor_model const& t_combat_actor::get_model() const
 
 t_screen_rect t_combat_actor::get_rect() const
 {
-	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
+	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame_num);
 }
 
 t_screen_rect t_combat_actor::get_rect(u32 time) const
 {
-	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
+	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame_num);
 }
 
 // Retail bug: this is the rectangle of the actor itself, not that of the shadow.
 t_screen_rect t_combat_actor::get_shadow_rect() const
 {
-	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
+	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame_num);
 }
 
 t_screen_rect t_combat_actor::get_shadow_rect(u32 time) const
 {
-	return m_model->get_shadow_rect(m_current_action, m_current_direction, m_current_frame);
+	return m_model->get_shadow_rect(m_current_action, m_current_direction, m_current_frame_num);
 }
 
 bool t_combat_actor::has_action(t_combat_actor_action_id action, t_direction direction) const
@@ -170,7 +170,7 @@ bool t_combat_actor::has_action(t_combat_actor_action_id action, t_direction dir
 
 bool t_combat_actor::hit_test(u32 time, t_screen_point const& point) const
 {
-	return m_model->hit_test(m_current_action, m_current_direction, m_current_frame, point);
+	return m_model->hit_test(m_current_action, m_current_direction, m_current_frame_num, point);
 }
 
 bool t_combat_actor::is_animated() const
@@ -192,7 +192,7 @@ void t_combat_actor::set_current_action(t_combat_actor_action_id action, i32 fra
 {
 	assert(action >= 0 && action < k_combat_actor_action_count);
 	m_current_action = action;
-	m_current_frame = frame;
+	m_current_frame_num = frame;
 }
 
 void t_combat_actor::set_current_direction(t_direction direction)
@@ -202,14 +202,14 @@ void t_combat_actor::set_current_direction(t_direction direction)
 
 	i32 frame_count = get_frame_count();
 
-	if (m_current_frame >= frame_count)
-		m_current_frame = frame_count - 1;
+	if (m_current_frame_num >= frame_count)
+		m_current_frame_num = frame_count - 1;
 }
 
 void t_combat_actor::set_current_frame_num(i32 frame)
 {
 	assert(frame >= 0 && frame < get_frame_count());
-	m_current_frame = frame;
+	m_current_frame_num = frame;
 }
 
 void t_combat_actor::set_animation(t_counted_idle_processor* animation)
@@ -248,7 +248,7 @@ void t_combat_actor::set_color(i32 hue, i32 hue_amount, i32 saturation, i32 brig
 	m_saturation = saturation;
 
 	t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
-	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame);
+	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame_num);
 
 	m_adjusted_frame.reset(frame->adjust_color(hue, hue_amount, saturation, brightness));
 	m_adjusted_frame_offset = sequence->get_offset();
@@ -271,7 +271,7 @@ void t_combat_actor::set_saturation(i32 saturation)
 	}
 
 	t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
-	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame);
+	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame_num);
 
 	m_adjusted_frame.reset(frame->adjust_saturation(saturation));
 	m_adjusted_frame_offset = sequence->get_offset();
@@ -316,12 +316,12 @@ bool t_combat_actor::read(t_combat_reader& reader)
 	m_brightness = get<u16>(stream);
 	m_current_action = t_combat_actor_action_id(get<i8>(stream));
 	m_current_direction = t_direction(get<i8>(stream));
-	m_current_frame = get<i8>(stream);
+	m_current_frame_num = get<i8>(stream);
 	m_adjusted_frame.reset();
 	m_hue_delta = get<i16>(stream);
 	m_hue = get<i16>(stream);
 	m_saturation = get<i16>(stream);
-	m_is_shadow_enabled = get<u8>(stream) != 0;
+	m_shadow_enabled = get<u8>(stream) != 0;
 	return true;
 }
 
@@ -335,11 +335,11 @@ bool t_combat_actor::write(t_combat_writer& writer) const
 	put<u16>(stream, m_brightness);
 	put<i8>(stream, m_current_action);
 	put<i8>(stream, m_current_direction);
-	put<i8>(stream, m_current_frame);
+	put<i8>(stream, m_current_frame_num);
 	put<i16>(stream, m_hue_delta);
 	put<i16>(stream, m_hue);
 	put<i16>(stream, m_saturation);
-	put<u8>(stream, m_is_shadow_enabled);
+	put<u8>(stream, m_shadow_enabled);
 	return true;
 }
 

@@ -6,13 +6,17 @@
 #include "convert_16_bit.h"
 #include "pixel_24.h"
 
+// With these amounts a color stays as it is. Less is grayer or darker.
+i32 const k_normal_saturation = 256;
+i32 const k_normal_brightness = 256;
+
 #pragma pack(push, 1)
 class t_hue_pixel
 {
 public:
-	void           adjust_brightness(i32 amount);              // 256 changes nothing, less is darker and more is brighter
+	void           adjust_brightness(i32 amount);              // k_normal_brightness changes nothing, more is brighter
 	void           adjust_hue(i32 hue, i32 amount);            // moves toward a hue: by all of the way for 256
-	void           adjust_saturation(i32 amount);              // 256 changes nothing
+	void           adjust_saturation(i32 amount);              // k_normal_saturation changes nothing
 	u16 get_color() const;
 	t_pixel_24     get_pixel_24() const;
 	void           set_color(i32 red, i32 green, i32 blue);

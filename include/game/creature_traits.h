@@ -27,6 +27,8 @@ enum t_article_type : i32
 	k_article_type_count
 };
 
+i32 const k_creature_unit = 256; // one creature, where parts of one count
+
 struct t_creature_traits
 {
 	bool has_ability(t_creature_ability ability) const
@@ -60,7 +62,7 @@ struct t_creature_traits
 	std::vector<t_creature_ability> ability_list; // the same abilities, for the dialogs
 	std::bitset<k_ability_count>    abilities;
 	bool                            enabled; // false if it belongs to an addition that is not installed
-	i32                             expansion; // 0 for the game itself, 1 and 2 for its additions
+	i32                             expansion; // a t_expansion_version
 };
 
 std::string                  get_army_size_name(i32 count, t_article_type article); // "a few", "several" and so on

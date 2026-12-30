@@ -71,7 +71,7 @@ namespace
 		m_map_renderer = &map_renderer;
 		map_renderer.set_view_level(level);
 		map_renderer.move_view(t_screen_point(0, -k_top_margin), map.get_view_size() + t_screen_point(0, k_top_margin));
-		assert(m_back_buffer.get() != 0);
+		assert(m_back_buffer.get() != NULL);
 		map_renderer.move_view(t_screen_point(0, 0), t_screen_point(0, 0));
 		assert(m_back_buffer.unique());
 
@@ -142,7 +142,7 @@ namespace
 	{
 		std::filebuf file;
 
-		if (file.open(platform::file_to_write(k_file_name).c_str(), std::ios::out | std::ios::binary) != 0)
+		if (file.open(platform::file_to_write(k_file_name).c_str(), std::ios::out | std::ios::binary) != NULL)
 			write_bitmap(file, bitmap);
 	}
 }

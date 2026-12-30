@@ -12,14 +12,9 @@ namespace
 	i32 const k_spell_count_version_0 = 184;
 	i32 const k_spell_count_version_1 = 186;
 
-	struct t_spell_conversion
-	{
-		i32     old_spell;
-		t_spell spell;
-	};
-
-	// Two effects came between the spells.
-	static t_spell_conversion k_version_0_conversion[] = {
+	// Two effects came between the spells. The columns of both tables are the number of a spell in
+	// the old version, and the spell.
+	static i32 k_version_0_conversion[][2] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },
@@ -208,7 +203,7 @@ namespace
 	i32 const k_version_0_conversion_count = ELEMENTS_OF(k_version_0_conversion);
 
 	// Two spells came at the end. The two effects are left out.
-	static t_spell_conversion k_version_1_conversion[] = {
+	static i32 k_version_1_conversion[][2] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },
@@ -409,8 +404,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, i3
 		old_spells = get_bitset<k_spell_count_version_0>(stream);
 		for (i = 0; i < k_version_0_conversion_count; i++)
 		{
-			if (old_spells[k_version_0_conversion[i].old_spell])
-				spells.set(k_version_0_conversion[i].spell);
+			if (old_spells[k_version_0_conversion[i][0]])
+				spells.set(k_version_0_conversion[i][1]);
 		}
 		return true;
 	}
@@ -421,8 +416,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, i3
 		old_spells = get_bitset<k_spell_count_version_1>(stream);
 		for (i = 0; i < k_version_1_conversion_count; i++)
 		{
-			if (old_spells[k_version_1_conversion[i].old_spell])
-				spells.set(k_version_1_conversion[i].spell);
+			if (old_spells[k_version_1_conversion[i][0]])
+				spells.set(k_version_1_conversion[i][1]);
 		}
 		return true;
 	}

@@ -29,18 +29,18 @@ bool read(std::streambuf& stream, t_string_vector& result)
 }
 
 // Never called.
-bool write(std::streambuf& stream, t_string_vector const& value)
+bool write(std::streambuf& stream, t_string_vector const& strings)
 {
-	u16 count = value.size();
+	u16 count = strings.size();
 	u16 length;
 	i32            i;
 
 	stream << count;
 	for (i = 0; i < count; i++)
 	{
-		length = value[i].length();
+		length = strings[i].length();
 		stream << length;
-		stream.sputn(value[i].data(), length);
+		stream.sputn(strings[i].data(), length);
 	}
 	return true;
 }
@@ -57,12 +57,12 @@ bool read(std::streambuf& stream, std::string& result)
 }
 
 // Never called.
-bool write(std::streambuf& stream, std::string const& value)
+bool write(std::streambuf& stream, std::string const& text)
 {
-	i32 length = value.length();
+	i32 length = text.length();
 
 	put(stream, length);
-	for (std::string::const_iterator character = value.begin(); character != value.end(); character++)
+	for (std::string::const_iterator character = text.begin(); character != text.end(); character++)
 		put(stream, *character);
 	return true;
 }

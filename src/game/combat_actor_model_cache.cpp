@@ -34,7 +34,7 @@ namespace
 }
 
 t_combat_actor_model_cache::t_combat_actor_model_cache()
-	: t_abstract_cache<t_combat_actor_model>(0)
+	: t_abstract_cache<t_combat_actor_model>(NULL)
 {
 }
 
@@ -46,7 +46,7 @@ t_combat_actor_model_cache::t_combat_actor_model_cache(std::string const& name, 
 namespace
 {
 	t_combat_actor_model_cache_data::t_combat_actor_model_cache_data(std::string const& name, double scale)
-		: m_scale(scale), m_definition(name), m_model(0)
+		: m_scale(scale), m_definition(name), m_model(NULL)
 	{
 	}
 
@@ -57,12 +57,12 @@ namespace
 
 	t_combat_actor_model* t_combat_actor_model_cache_data::do_get(t_progress_handler* handler)
 	{
-		if (m_model.get() == 0)
+		if (m_model.get() == NULL)
 		{
 			t_cached_ptr<t_combat_actor_model_definition> definition = m_definition.get();
 
-			if (definition.get() == 0)
-				return 0;
+			if (definition.get() == NULL)
+				return NULL;
 			m_model.reset(new t_combat_actor_model(definition, m_scale));
 		}
 		return m_model.get();
@@ -137,7 +137,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_creature_type type, 
 	t_cached_ptr<t_combat_actor_model> result;
 
 	result = position->second.get(type);
-	if (result.get() == 0 && type != k_creature_mage)
+	if (result.get() == NULL && type != k_creature_mage)
 		result = get_combat_actor_model(k_creature_mage, scale);
 	return result;
 }
@@ -201,7 +201,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 	t_cached_ptr<t_combat_actor_model> result;
 
 	result = position->second.get(alignment, is_male, type);
-	if (result.get() == 0)
+	if (result.get() == NULL)
 		result = get_combat_actor_model(k_creature_mage, scale);
 	return result;
 }
@@ -290,7 +290,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_missile_type type, d
 	t_cached_ptr<t_combat_actor_model> result;
 
 	result = caches[i].get(type);
-	if (result == 0 && type != k_missile_magic)
+	if (result == NULL && type != k_missile_magic)
 		return get_combat_actor_model(k_missile_magic, scale);
 	return result;
 }

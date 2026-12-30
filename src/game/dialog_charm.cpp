@@ -21,8 +21,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static t_bitmap_group_cache const k_bitmaps_one("dialog.charm_or_diplomacy");
-static t_bitmap_group_cache const k_bitmaps_both("dialog.charm_and_diplomacy");
+static t_bitmap_group_cache const k_bitmaps_charm_or_diplomacy("dialog.charm_or_diplomacy");
+static t_bitmap_group_cache const k_bitmaps_charm_and_diplomacy("dialog.charm_and_diplomacy");
 static t_external_string const k_text_charm_title("charm_title.charmdialog");
 static t_external_string const k_text_diplomacy_title("diplomacy_title.charmdialog");
 static t_external_string const k_text_diplomacy("diplomacy.charmdialog");
@@ -44,11 +44,11 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 
 	if (diplomacy_creatures.empty() || charmed_creatures.empty())
 	{
-		m_bitmaps = k_bitmaps_one.get();
+		m_bitmaps = k_bitmaps_charm_or_diplomacy.get();
 		has_title = true;
 	}
 	else
-		m_bitmaps = k_bitmaps_both.get();
+		m_bitmaps = k_bitmaps_charm_and_diplomacy.get();
 
 	rect = m_bitmaps->get_rect();
 	parent_rect = parent->get_client_rect();

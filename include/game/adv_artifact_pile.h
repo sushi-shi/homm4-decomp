@@ -26,7 +26,7 @@ public:
 	// Leaves there what the army carries, for example when it is lost. Without a map or
 	// a place nothing happens.
 	static void drop_graveyard_artifacts(t_creature_array& army, t_player* player);
-	// `pile` becomes the one that lies there already, 0 if there is none.
+	// `pile` becomes the one that lies there already, NULL if there is none.
 	static bool is_good_creation_point(t_adv_map_point point, t_counted_ptr<t_adv_artifact_pile>& pile, t_adventure_map* map);
 	// Finds a cell next to the object, best one with a pile.
 	static bool scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,

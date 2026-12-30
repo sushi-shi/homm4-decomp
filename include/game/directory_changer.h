@@ -16,13 +16,15 @@ public:
 		if (!platform::change_folder(path))
 			throw t_constructor_failure<t_directory_changer>();
 	}
-	~t_directory_changer()
-	{
-		platform::change_folder(m_old_path.c_str());
-	}
+	~t_directory_changer();
 
 private:
 	std::string m_old_path;
 };
+
+inline t_directory_changer::~t_directory_changer()
+{
+	platform::change_folder(m_old_path.c_str());
+}
 
 #endif

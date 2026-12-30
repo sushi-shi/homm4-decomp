@@ -8,25 +8,25 @@
 
 t_adventure_map* t_adv_object_map_info::get_map() const
 {
-	return 0;
+	return NULL;
 }
 
 t_adventure_frame* t_adv_object_map_info::get_adventure_frame() const
 {
-	return 0;
+	return NULL;
 }
 
 t_player* t_adv_object_map_info::get_owner() const
 {
 	t_adventure_map* map = get_map();
 
-	if (map == 0)
-		return 0;
+	if (map == NULL)
+		return NULL;
 
 	i32 owner_number = get_owner_number();
 
 	if (owner_number < 0)
-		return 0;
+		return NULL;
 	return &map->get_player(owner_number);
 }
 
@@ -34,7 +34,7 @@ bool t_adv_object_map_info::is_local_human() const
 {
 	t_player* owner = get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return false;
 	if (owner->is_computer())
 		return false;
@@ -59,37 +59,37 @@ bool t_adv_object_map_info::get_virtual_position(t_adv_map_point& result) const
 
 t_army* t_adv_object_map_info::get_army()
 {
-	return 0;
+	return NULL;
 }
 
 t_army const* t_adv_object_map_info::get_army() const
 {
-	return 0;
+	return NULL;
 }
 
 t_ownable_garrisonable_adv_object* t_adv_object_map_info::get_ownable_garrison()
 {
-	return 0;
+	return NULL;
 }
 
 t_town* t_adv_object_map_info::get_town()
 {
-	return 0;
+	return NULL;
 }
 
 t_adventure_object* t_adv_object_map_info::get_adventure_object()
 {
-	return 0;
+	return NULL;
 }
 
 t_creature_array* t_adv_object_map_info::get_creature_array()
 {
-	return 0;
+	return NULL;
 }
 
 t_adventure_ai const* t_adv_object_map_info::get_ai() const
 {
-	return 0;
+	return NULL;
 }
 
 bool t_adv_object_map_info::is_boat() const

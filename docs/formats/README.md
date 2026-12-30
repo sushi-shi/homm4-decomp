@@ -46,7 +46,11 @@ Outside the archives:
 | --- | --- |
 | `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the [blocks](maps.md) around the file |
 | `high_scores.dat` | `read_high_scores_file` |
+| `*.aop` | the campaign editor, `campaign_editor.exe` |
+| `default.pbg` | the campaign editor |
 | `*.h4s`, [saved games](saved-games.md) | `t_adventure_map::read` |
 | `data/carryover.dat`, [heroes for later campaigns](campaigns.md#datacarryoverdat) | `create_carryover_data` |
+
+heroes4.exe does not name the files of the editor.
 
 What the computers of a network game send each other is no file, but it is read and written the same way: [messages](network.md).

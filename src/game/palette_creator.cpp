@@ -31,7 +31,7 @@ t_color_count* t_palette_creator::find(t_pixel_24 const& color, bool add)
      || m_table[hash][low]->m_color[1] != color.green || m_table[hash][low]->m_color[2] != color.blue)
 	{
 		if (!add)
-			return 0;
+			return NULL;
 
 		t_color_count* entry = new t_color_count(color);
 

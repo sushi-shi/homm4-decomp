@@ -253,7 +253,7 @@ void t_dialog_booty::update_booty_display()
 
 			if (index >= m_artifacts->size() || index == m_dragged)
 			{
-				m_displays[i].m_source->set(t_artifact(), 0, 0);
+				m_displays[i].m_source->set(t_artifact(), NULL, 0);
 				if (index >= m_artifacts->size())
 					m_displays[i].m_index = -1;
 				else
@@ -264,7 +264,7 @@ void t_dialog_booty::update_booty_display()
 			}
 			else
 			{
-				m_displays[i].m_source->set((*m_artifacts)[index], 0, 0);
+				m_displays[i].m_source->set((*m_artifacts)[index], NULL, 0);
 				m_displays[i].m_index = index;
 			}
 			m_displays[i].m_frame->set_visible(!is_dragged);
@@ -272,9 +272,9 @@ void t_dialog_booty::update_booty_display()
 			index++;
 		}
 	}
-	if (m_left_button != 0)
+	if (m_left_button != NULL)
 		m_left_button->set_visible(m_artifacts->size() > k_max_display);
-	if (m_right_button != 0)
+	if (m_right_button != NULL)
 		m_right_button->set_visible(m_artifacts->size() > k_max_display);
 }
 

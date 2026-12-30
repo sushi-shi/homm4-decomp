@@ -9,6 +9,7 @@
 #include <string>
 
 #include "fixed_ints.h"
+#include "combat_random_number_generator.h"
 #include "counted_object.h"
 
 class t_battlefield;
@@ -21,7 +22,8 @@ public:
 		: m_battlefield(battlefield), m_never_use(false), m_weight(std::numeric_limits<double>::quiet_NaN()), m_random_weight(0.0)
 	{
 	}
-	t_abstract_combat_ai_action(t_battlefield& battlefield, bool never_use, double weight, i32 id_1, i32 id_2, i32 purpose)
+	t_abstract_combat_ai_action(t_battlefield& battlefield, bool never_use, double weight, i32 id_1, i32 id_2,
+                             t_combat_random_purpose purpose)
 		: m_battlefield(battlefield), m_never_use(never_use)
 	{
 		set_weight(weight, id_1, id_2, purpose);
@@ -49,7 +51,7 @@ public:
 
 protected:
 	// The ids and the purpose are those of t_combat_random_number_generator.
-	void set_weight(double weight, i32 id_1, i32 id_2, i32 purpose);
+	void set_weight(double weight, i32 id_1, i32 id_2, t_combat_random_purpose purpose);
 
 	t_battlefield& m_battlefield;
 	bool           m_never_use;

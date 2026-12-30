@@ -23,8 +23,8 @@
 namespace
 {
 	// A square of the window has this many pixels in each direction, as a power of 2.
-	i32 const k_view_cell_shift = 5;
-	i32 const k_view_cell_size = 1 << k_view_cell_shift;
+	i32 const k_square_shift = 5;
+	i32 const k_square_size = 1 << k_square_shift;
 
 	i32 greatest_common_divisor(i32 left, i32 right)
 	{
@@ -232,13 +232,13 @@ t_battlefield_window::t_battlefield_window(t_screen_point const& position, t_win
 
 	t_screen_point cells_size;
 
-	cells_size.x = (get_width() + k_view_cell_size - 1) >> k_view_cell_shift;
-	cells_size.y = (get_height() + k_view_cell_size - 1) >> k_view_cell_shift;
+	cells_size.x = (get_width() + k_square_size - 1) >> k_square_shift;
+	cells_size.y = (get_height() + k_square_size - 1) >> k_square_shift;
 	m_shadow_cells.set_size(cells_size);
 	m_cells.set_size(cells_size);
 	battlefield->add_viewer(this);
-	m_area_shader = new t_combat_area_shader(battlefield);
-	battlefield->place_object(m_area_shader.get(), t_map_point_3d(0, 0, 0));
+	m_grid_shader = new t_combat_area_shader(battlefield);
+	battlefield->place_object(m_grid_shader.get(), t_map_point_3d(0, 0, 0));
 
 	t_combat_object_list::iterator object = m_battlefield->objects_begin();
 	t_combat_object_list::iterator end = m_battlefield->objects_end();
@@ -274,7 +274,7 @@ static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<u16>&
 		// The parts of an object stand one behind the other and go together.
 		t_compound_object* compound_object = object->get_compound_object();
 
-		if (compound_object != 0)
+		if (compound_object != NULL)
 		{
 			while (position != end && (*position)->get_compound_object() == compound_object)
 				++position;
@@ -304,13 +304,12 @@ void t_battlefield_window::draw_preset_background_onto(
 }
 
 // The squares that a part of the window touches.
-
 static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rect, t_screen_point const& size)
 {
-	view_rect.left = rect.left >> k_view_cell_shift;
-	view_rect.top = rect.top >> k_view_cell_shift;
-	view_rect.right = (rect.right + k_view_cell_size - 1) >> k_view_cell_shift;
-	view_rect.bottom = (rect.bottom + k_view_cell_size - 1) >> k_view_cell_shift;
+	view_rect.left = rect.left >> k_square_shift;
+	view_rect.top = rect.top >> k_square_shift;
+	view_rect.right = (rect.right + k_square_size - 1) >> k_square_shift;
+	view_rect.bottom = (rect.bottom + k_square_size - 1) >> k_square_shift;
 	if (view_rect.left < 0)
 		view_rect.left = 0;
 	if (view_rect.top < 0)
@@ -536,7 +535,7 @@ void t_battlefield_window::update_cursor(t_screen_point point)
 
 t_combat_object_list& t_battlefield_window::get_objects(t_screen_point const& point)
 {
-	return m_cells.get(point >> k_view_cell_shift);
+	return m_cells.get(point >> k_square_shift);
 }
 
 // Shows or hides the grid of the battlefield. Its two colours and its strength depend on the
@@ -548,14 +547,14 @@ void t_battlefield_window::show_combat_grid(bool show)
 {
 	if (show)
 	{
-		if (m_battlefield == 0)
+		if (m_battlefield == NULL)
 			return;
-		if (m_battlefield->get_combat_window() == 0)
+		if (m_battlefield->get_combat_window() == NULL)
 			return;
 
 		t_counted_ptr<t_combat_context> context = m_battlefield->get_combat_window()->get_context();
 
-		if (context == 0)
+		if (context == NULL)
 			return;
 
 		t_adv_map_point const&  location = context->get_location();
@@ -598,9 +597,9 @@ void t_battlefield_window::show_combat_grid(bool show)
 				map.set(point, color_numbers[index]);
 			}
 		}
-		m_area_shader->set_alpha(*m_battlefield, colors.alpha);
-		m_area_shader->set_area(map, *m_battlefield);
+		m_grid_shader->set_alpha(*m_battlefield, colors.alpha);
+		m_grid_shader->set_area(map, *m_battlefield);
 	}
 	else
-		m_area_shader->clear(*m_battlefield);
+		m_grid_shader->clear(*m_battlefield);
 }

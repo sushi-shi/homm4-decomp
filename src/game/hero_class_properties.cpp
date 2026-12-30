@@ -402,17 +402,17 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 
 bool is_spellcaster(t_hero_class hero_class)
 {
-	static bool s_is_spellcaster[k_hero_class_count];
+	static bool table[k_hero_class_count];
 	static bool s_is_spellcaster_set = false;
 
 	if (!s_is_spellcaster_set)
 	{
 		s_is_spellcaster_set = true;
-		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
+		memset(table, 0, sizeof(table));
 		for (u32 i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
-			s_is_spellcaster[k_spellcasters[i]] = true;
+			table[k_spellcasters[i]] = true;
 	}
-	return s_is_spellcaster[hero_class];
+	return table[hero_class];
 }
 
 std::string get_type_keyword(t_town_type alignment, bool is_male, bool is_magic)
@@ -448,17 +448,17 @@ i32 compute_default_experience_level(t_hero_class hero_class, std::vector<t_skil
 
 	i32                                  level = 1;
 	std::vector<t_skill>::const_iterator end = skills.end();
-	std::vector<t_skill>::const_iterator ptr = skills.begin();
+	std::vector<t_skill>::const_iterator skill = skills.begin();
 
-	for (; ptr != end; ptr++)
-		level += ptr->mastery + 1;
+	for (; skill != end; skill++)
+		level += skill->mastery + 1;
 
 	std::vector<t_skill> const& starting_skills = get_starting_skills(hero_class);
 
 	end = starting_skills.end();
-	ptr = starting_skills.begin();
-	for (; ptr != end; ptr++)
-		level -= ptr->mastery + 1;
+	skill = starting_skills.begin();
+	for (; skill != end; skill++)
+		level -= skill->mastery + 1;
 	assert(level > 0);
 	if (level > k_max_default_level)
 		return k_max_default_level;

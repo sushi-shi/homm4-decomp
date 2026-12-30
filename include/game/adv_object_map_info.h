@@ -38,7 +38,7 @@ public:
 	virtual bool                               is_actor() const;
 	virtual bool                               is_boat() const;
 
-	t_player* get_owner() const; // 0 for what no player owns
+	t_player* get_owner() const; // NULL for what no player owns
 	bool      is_local_human() const;
 
 protected:

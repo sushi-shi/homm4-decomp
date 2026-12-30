@@ -91,25 +91,25 @@ bool t_influence_visitor::check_target(t_artifact_effect& effect) const
 	case k_artifact_target_enemy_creatures:
 		if (m_friendly)
 			return false;
-		if (m_target.get_hero() != 0)
+		if (m_target.get_hero() != NULL)
 			return false;
 		break;
 	case k_artifact_target_enemy_heroes:
 		if (m_friendly)
 			return false;
-		if (m_target.get_hero() == 0)
+		if (m_target.get_hero() == NULL)
 			return false;
 		break;
 	case k_artifact_target_friendly_creatures:
 		if (!m_friendly)
 			return false;
-		if (m_target.get_hero() != 0)
+		if (m_target.get_hero() != NULL)
 			return false;
 		break;
 	case k_artifact_target_friendly_heroes:
 		if (!m_friendly)
 			return false;
-		if (m_target.get_hero() == 0)
+		if (m_target.get_hero() == NULL)
 			return false;
 		break;
 	}
@@ -220,7 +220,7 @@ void check_artifact_influence(t_combat_creature const& source, t_combat_creature
 {
 	t_hero const* hero = source.get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_influence_visitor visitor(source, target, distance, bonus);
@@ -295,7 +295,7 @@ void check_artifacts(t_combat_creature& creature)
 {
 	t_hero const* hero = creature.get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_artifact_attribute_visitor visitor(creature);
@@ -326,7 +326,7 @@ void check_artifact_spell_attack(t_combat_creature& attacker, t_combat_creature&
 {
 	t_hero const* hero = attacker.get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_spell_attack_visitor visitor(attacker, target, ranged);

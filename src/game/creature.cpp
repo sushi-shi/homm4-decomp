@@ -10,6 +10,7 @@
 #include "artifact_effect_type.h"
 #include "bitmap_layer.h"
 #include "combat_actor_model_cache.h"
+#include "combat_path.h"
 #include "creature_array.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -25,12 +26,12 @@ t_creature::t_creature()
 {
 	m_number = 0;
 	m_fraction = 0;
-	m_type = k_creature_none;
+	m_creature_type = k_creature_none;
 }
 
 t_creature::t_creature(t_creature_type type, i32 number)
 {
-	m_type = type;
+	m_creature_type = type;
 	m_number = number;
 	m_fraction = 0;
 }
@@ -40,7 +41,7 @@ t_creature::t_creature(t_creature_type type, i32 number)
 // Retail bug: a malus is meant to stay. That of this stack does, that of the other stack is lost.
 void t_creature::add(t_creature const& other)
 {
-	assert(m_type == other.m_type);
+	assert(m_creature_type == other.m_creature_type);
 
 	i32 i;
 
@@ -153,14 +154,14 @@ void t_creature::add(t_creature const& other)
 
 bool t_creature::can_add(t_creature_type type) const
 {
-	return type == m_type;
+	return type == m_creature_type;
 }
 
 bool t_creature::can_add(t_creature_stack const& stack) const
 {
-	if (stack.get_creature() == 0)
+	if (stack.get_creature() == NULL)
 		return false;
-	return m_type == stack.get_creature()->get_creature_type();
+	return m_creature_type == stack.get_creature()->get_creature_type();
 }
 
 i32 t_creature::get_damage_high() const
@@ -188,7 +189,7 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 #if HOMM4_FIX_BUGS
 		if (hero->is_dead())
@@ -227,7 +228,7 @@ float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 #if HOMM4_FIX_BUGS
 		if (hero->is_dead())
@@ -290,18 +291,18 @@ i32 t_creature::get_move_cost(t_terrain_type terrain) const
 {
 	i32 result = t_creature_stack::get_move_cost(terrain);
 
-	if (is_native_terrain(terrain) && result > 100)
+	if (is_native_terrain(terrain) && result > k_basic_terrain_cost)
 	{
 		result -= 50;
-		if (result < 100)
-			result = 100;
+		if (result < k_basic_terrain_cost)
+			result = k_basic_terrain_cost;
 	}
 	return result;
 }
 
 bool t_creature::has_ability(t_creature_ability ability) const
 {
-	return ::has_ability(m_type, ability);
+	return ::has_ability(m_creature_type, ability);
 }
 
 bool t_creature::is_active() const
@@ -311,19 +312,19 @@ bool t_creature::is_active() const
 
 i32 t_creature::get_combat_movement() const
 {
-	return get_traits().combat_movement * 100;
+	return get_traits().combat_movement * k_step_cost;
 }
 
 std::string t_creature::get_army_name() const
 {
-	return get_army_size_name(m_number, k_article_indefinite) + " " + get_creature_name(m_type, 2, false, false);
+	return get_army_size_name(m_number, k_article_indefinite) + " " + get_creature_name(m_creature_type, 2, false, false);
 }
 
 std::string t_creature::get_name(bool with_article, i32 count) const
 {
 	if (count < 0)
 		count = m_number;
-	return get_creature_name(m_type, count, with_article, false);
+	return get_creature_name(m_creature_type, count, with_article, false);
 }
 
 i32 t_creature::get_number() const
@@ -333,7 +334,7 @@ i32 t_creature::get_number() const
 
 t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(i32 size, bool as_living) const
 {
-	return get_creature_portrait(m_type, size);
+	return get_creature_portrait(m_creature_type, size);
 }
 
 i32 t_creature::get_shots() const
@@ -354,7 +355,7 @@ i32 t_creature::get_speed(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 #if HOMM4_FIX_BUGS
 		if (hero->is_dead())
@@ -388,12 +389,12 @@ void t_creature::remove(i32 count)
 
 t_creature_traits const& t_creature::get_traits() const
 {
-	return ::get_traits(m_type);
+	return ::get_traits(m_creature_type);
 }
 
 bool t_creature::knows_spell(t_spell spell) const
 {
-	return ::knows_spell(m_type, spell);
+	return ::knows_spell(m_creature_type, spell);
 }
 
 i32 t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, i32 number) const
@@ -412,7 +413,7 @@ i32 t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source cons
 
 t_town_type t_creature::get_alignment() const
 {
-	return ::get_traits(m_type).alignment;
+	return ::get_traits(m_creature_type).alignment;
 }
 
 bool t_creature::is_native_terrain(t_terrain_type terrain) const
@@ -424,33 +425,33 @@ bool t_creature::is_native_terrain(t_terrain_type terrain) const
 		return false;
 	if (has_terrain_mastery(terrain))
 		return true;
-	return terrain == k_native_terrains[::get_traits(m_type).alignment];
+	return terrain == k_native_terrains[::get_traits(m_creature_type).alignment];
 }
 
 bool t_creature::is_undead() const
 {
-	return ::has_ability(m_type, k_ability_undead);
+	return ::has_ability(m_creature_type, k_ability_undead);
 }
 
 t_cached_ptr<t_combat_actor_model> t_creature::get_combat_model(double scale) const
 {
-	return get_combat_actor_model(m_type, scale);
+	return get_combat_actor_model(m_creature_type, scale);
 }
 
 t_cached_ptr<t_adv_actor_model> t_creature::get_adv_model() const
 {
-	return ::get_adv_model(m_type);
+	return ::get_adv_model(m_creature_type);
 }
 
 t_missile_type t_creature::get_missile_type() const
 {
-	return ::get_missile_type(m_type);
+	return ::get_missile_type(m_creature_type);
 }
 
 bool t_creature::write(std::streambuf& stream) const
 {
 	write_header(stream);
-	put<t_creature_type>(stream, m_type);
+	put<t_creature_type>(stream, m_creature_type);
 	put<i32>(stream, m_number);
 	put<u16>(stream, m_fraction);
 	return true;
@@ -461,7 +462,7 @@ bool t_creature::read(std::streambuf& stream)
 	i32 version;
 
 	read_header(stream, version);
-	m_type = get<t_creature_type>(stream);
+	m_creature_type = get<t_creature_type>(stream);
 	m_number = get<i32>(stream);
 	if (version < 2)
 		m_fraction = 0;
@@ -491,14 +492,14 @@ bool t_creature::read_from_map(std::streambuf& stream)
 
 		number = get_random_monster_experience(traits.level) << 8;
 		number /= traits.experience;
-		if (number < 256)
-			number = 256;
+		if (number < k_creature_unit)
+			number = k_creature_unit;
 		m_fraction = number & 0xff;
 		number >>= 8;
 	}
 	if (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
 		return false;
-	m_type = type;
+	m_creature_type = type;
 	m_number = number;
 	return true;
 }
@@ -510,7 +511,7 @@ bool t_creature::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 {
 	if (t_creature_stack::preplacement(map, pass, player))
 		return true;
-	if (player != 0)
+	if (player != NULL)
 		return false;
 #if HOMM4_FIX_BUGS
 	// An army that waits for its hero comes here a second time.
@@ -521,8 +522,8 @@ bool t_creature::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 	i32 number = (m_number << 8) + m_fraction;
 
 	number = number * get_monster_difficulty(map.get_player_difficulty());
-	if (number < 256)
-		number = 256;
+	if (number < k_creature_unit)
+		number = k_creature_unit;
 	m_number = number >> 8;
 	m_fraction = number & 0xff;
 	return false;
@@ -530,16 +531,16 @@ bool t_creature::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 
 void t_creature::get_income(i32 day, t_material_array& result) const
 {
-	if (m_type == k_creature_peasant)
+	if (m_creature_type == k_creature_peasant)
 		result[k_gold] += m_number;
 }
 
 void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, i32 day)
 {
 	t_creature_stack::process_new_day(player, creatures_grow, army, day);
-	if (m_type == k_creature_peasant && player != 0)
+	if (m_creature_type == k_creature_peasant && player != NULL)
 		player->gain(k_gold, get_number());
-	if (player != 0 || !creatures_grow)
+	if (player != NULL || !creatures_grow)
 		return;
 
 	// Without an owner a stack grows by a tenth in a week, but not by more than a dwelling gives.
@@ -578,9 +579,9 @@ t_counted_ptr<t_creature_stack> t_creature::clone() const
 
 i32 t_creature::get_magic_resistance(i32 percentage, t_spell spell) const
 {
-	if (::has_ability(m_type, k_ability_magic_immunity))
+	if (::has_ability(m_creature_type, k_ability_magic_immunity))
 		return 100;
-	switch (m_type)
+	switch (m_creature_type)
 	{
 	case k_creature_gold_golem:
 		return 75;

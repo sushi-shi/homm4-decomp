@@ -48,7 +48,7 @@ bool t_network_peer::get_player_info(u32 player_id, t_network_player_info& resul
 		return false;
 }
 
-bool t_network_peer::set_session_description(t_network_application_description const& description) const
+bool t_network_peer::set_application_description(t_network_application_description const& description) const
 {
 		return false;
 }
@@ -99,7 +99,7 @@ t_network_peer::t_player_map const& t_network_peer::get_players() const
 	return m_players;
 }
 
-std::unique_ptr<t_network_application_description> t_network_peer::get_session_description() const
+std::unique_ptr<t_network_application_description> t_network_peer::get_application_description() const
 {
 	return std::unique_ptr<t_network_application_description>();
 }

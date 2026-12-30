@@ -37,7 +37,7 @@ class t_bitmap_layer_cache : public t_abstract_cache<t_bitmap_layer>
 {
 public:
 	t_bitmap_layer_cache(t_abstract_cache<t_bitmap_group> const& group, std::string const& name)
-		: t_abstract_cache<t_bitmap_layer>(0)
+		: t_abstract_cache<t_bitmap_layer>(NULL)
 	{
 		m_layer_data = new t_bitmap_layer_cache_data(group, name);
 		set(m_layer_data);

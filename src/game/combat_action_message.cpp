@@ -16,9 +16,9 @@ t_combat_action_message::t_combat_action_message(t_combat_creature const& creatu
 
 void t_combat_action_message::clear()
 {
-	m_creature = 0;
+	m_creature = NULL;
 	m_text.erase();
-	m_priority = k_combat_action_message_priority_2;
+	m_priority = k_combat_action_message_priority_normal;
 }
 
 t_combat_creature const* t_combat_action_message::get_creature() const
@@ -38,7 +38,7 @@ t_combat_action_message_priority t_combat_action_message::get_priority() const
 
 bool t_combat_action_message::is_displayable() const
 {
-	return m_creature != 0 && !m_text.empty();
+	return m_creature != NULL && !m_text.empty();
 }
 
 void t_combat_action_message::set_creature(t_combat_creature const& creature)

@@ -11,15 +11,15 @@ t_adventure_frame_listener::t_adventure_frame_listener(t_adventure_frame* frame)
 
 t_adventure_frame_listener::~t_adventure_frame_listener()
 {
-	if (m_frame != 0)
+	if (m_frame != NULL)
 		m_frame->remove_listener(this);
 }
 
 void t_adventure_frame_listener::on_frame_closed()
 {
-	if (m_frame != 0)
+	if (m_frame != NULL)
 		m_frame->remove_listener(this);
-	m_frame = 0;
+	m_frame = NULL;
 }
 
 void t_adventure_frame_listener::on_armies_changed()
@@ -40,6 +40,6 @@ void t_adventure_frame_listener::close_dialog()
 
 void t_adventure_frame_listener::stop_listening()
 {
-	if (m_frame != 0)
+	if (m_frame != NULL)
 		m_frame->remove_listener(this);
 }

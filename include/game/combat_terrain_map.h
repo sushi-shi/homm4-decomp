@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "fixed_ints.h"
+#include "combat_path.h"
 #include "isometric_map.h"
 #include "map_rect_2d.h"
 
@@ -53,13 +54,13 @@ protected:
 
 struct t_terrain_bit_cost
 {
-	t_terrain_bit_cost(u32 new_bits = 0, i32 new_cost = 100)
+	t_terrain_bit_cost(u32 new_bits = 0, i32 new_cost = k_step_cost)
 		: bits(new_bits), cost(new_cost)
 	{
 	}
 
 	u32 bits;
-	i32           cost; // of a step, 100 on good ground
+	i32           cost; // of a step
 };
 
 inline bool operator<(t_terrain_bit_cost const& left, t_terrain_bit_cost const& right)

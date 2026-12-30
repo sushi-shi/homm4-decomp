@@ -24,7 +24,7 @@ void t_spell_actor_animation::on_idle()
 
 		animation_ended();
 		suspend_idle_processing();
-		m_actor.set_animation(0);
+		m_actor.set_animation(NULL);
 		m_battlefield.remove_object(&m_actor);
 		m_battlefield.update_state();
 		return;
@@ -33,6 +33,6 @@ void t_spell_actor_animation::on_idle()
 	if (frame >= m_actor.get_key_frame(m_actor.get_current_action()))
 	{
 		m_handler();
-		m_handler = 0;
+		m_handler = NULL;
 	}
 }

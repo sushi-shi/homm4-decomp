@@ -22,7 +22,7 @@ static t_spell_factory_base** get_create_functions()
 
 void t_combat_spell_registration_base::register_spell(t_spell spell, t_spell_factory_base* factory)
 {
-	assert(get_create_functions()[spell] == 0);
+	assert(get_create_functions()[spell] == NULL);
 	get_create_functions()[spell] = factory;
 }
 
@@ -30,7 +30,7 @@ void t_combat_spell_registration_base::register_spells(t_spell const* spells, i3
 {
 	while (count--)
 	{
-		assert(get_create_functions()[*spells] == 0);
+		assert(get_create_functions()[*spells] == NULL);
 		get_create_functions()[*spells++] = factory;
 	}
 }
@@ -40,7 +40,7 @@ t_combat_spell* create_combat_spell(t_battlefield& battlefield, t_spell spell)
 {
 	t_spell_factory_base* factory = get_create_functions()[spell];
 
-	if (factory == 0)
-		return 0;
+	if (factory == NULL)
+		return NULL;
 	return factory->create(battlefield, spell);
 }

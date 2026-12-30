@@ -19,10 +19,10 @@ enum t_path_search_type : i32
 	k_path_search_destinations = 7, // where an army of the computer can go; counts the danger, calls and builds ships
 	k_path_search_guard_danger,     // the cells in reach of an army that guards, for the computer
 	k_path_search_danger,           // the same of all other armies; no army blocks
-	k_path_search_10,
+	k_path_search_unknown_10,
 	k_path_search_wandering = 12,   // of an army without an owner that wanders; every army blocks
 	k_path_search_guarding,         // of an army without an owner that guards; every army blocks
-	k_path_search_14,
+	k_path_search_unknown_14,
 	k_path_search_value             // the cells from which an object can be reached, for the computer; no army blocks
 };
 

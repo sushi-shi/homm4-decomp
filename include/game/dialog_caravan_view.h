@@ -27,7 +27,7 @@ public:
 	t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map);
 
 	virtual void close_dialog();
-	bool         init_dialog(t_town* town); // 0: for all towns; false, after a message, if there are no caravans
+	bool         init_dialog(t_town* town); // NULL: for all towns; false, after a message, if there are no caravans
 
 private:
 	enum
@@ -52,7 +52,7 @@ private:
 
 	t_cached_ptr<t_bitmap_group>  m_bitmaps;
 	std::vector<t_caravan const*> m_caravans;
-	i32                           m_position; // of the first caravan that is shown
+	i32                           m_first_visible; // of the first caravan that is shown
 	t_cached_ptr<t_bitmap_group>  m_banners;
 	t_adventure_map&              m_map;
 	t_counted_ptr<t_town>         m_town;

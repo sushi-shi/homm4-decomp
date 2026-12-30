@@ -193,7 +193,7 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 			else
 			{
 				t_object_segment* segment
-				    = new t_object_segment(model, segment_size, map_point << 4, model, segment_frames);
+				    = new t_object_segment(model, segment_size, map_point << k_subcell_shift, model, segment_frames);
 
 				segment_top.y += map_point.height * scale;
 				segment->set_offset(-segment_top);

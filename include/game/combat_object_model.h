@@ -76,9 +76,9 @@ public:
 	{
 		return m_obscures_vision;
 	}
-	static void set_combat_has_changed(bool value)
+	static void set_combat_has_changed(bool has_changed)
 	{
-		m_combat_has_changed = value;
+		m_combat_has_changed = has_changed;
 	}
 	void set_frames_per_second(i32 new_frames_per_second)
 	{

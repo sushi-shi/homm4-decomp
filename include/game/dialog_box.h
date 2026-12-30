@@ -17,7 +17,7 @@ public:
 private:
 	void drag(t_screen_point point);
 
-	bool           m_is_dragging;
+	bool           m_dragging;
 	t_screen_point m_drag_point;
 };
 

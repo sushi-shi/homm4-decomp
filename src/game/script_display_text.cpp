@@ -41,7 +41,7 @@ void t_script_display_text::execute_dialog(t_basic_dialog* dialog) const
 void t_script_display_text::execute(t_script_context_hero const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(NULL);
 	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
 	i32                                                            i;
@@ -74,7 +74,7 @@ void t_script_display_text::execute(t_script_context_hero const& context,
 void t_script_display_text::execute(t_script_context_town const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(NULL);
 	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
 	i32                                                            i;
@@ -107,7 +107,7 @@ void t_script_display_text::execute(t_script_context_town const& context,
 void t_script_display_text::execute(t_script_context_object const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(NULL);
 	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
 	i32                                                            i;
@@ -140,7 +140,7 @@ void t_script_display_text::execute(t_script_context_object const& context,
 void t_script_display_text::execute(t_script_context_army const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(NULL);
 	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
 	i32                                                            i;
@@ -174,7 +174,7 @@ void t_script_display_text::execute(t_script_context_army const& context,
 void t_script_display_text::execute(t_script_context_global const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(NULL);
 	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
 	i32                                                            i;

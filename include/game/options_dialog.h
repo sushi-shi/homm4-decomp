@@ -41,7 +41,7 @@ protected:
 	t_text_window* m_enemy_speed_text;
 	i32            m_enemy_speed;
 	bool           m_full_screen;
-	bool           m_army_movement_reminder;
+	bool           m_move_army_reminder;
 	bool           m_quick_combat;
 	i32            m_resolution; // the width
 	t_button_group m_resolution_buttons;

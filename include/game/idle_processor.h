@@ -10,6 +10,8 @@
 
 class t_idle_list;
 
+i32 const k_minimum_idle_delay = 20; // who asks for less gets this; most want to be called as often as that
+
 // All times are in milliseconds.
 class t_idle_processor
 {

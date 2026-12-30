@@ -14,6 +14,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "seminary_window.h"
 #include "simple_dialog.h"
@@ -28,8 +29,6 @@
 namespace
 {
 	i32 const k_price = 2000;
-	i32 const k_magic_university_subtype = 0;
-	i32 const k_war_college_subtype = 1;
 	i32 const k_map_version = 1;
 	i32 const k_version = 2;
 
@@ -68,7 +67,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 		{
 			t_hero* hero = (*army)[i].get_hero();
 
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 #if HOMM4_FIX_BUGS
 			if (hero->is_dead())
@@ -79,7 +78,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 
 			while (skill != k_skill_none)
 			{
-				hero->learn_skill(t_skill(skill, k_mastery_basic), 0);
+				hero->learn_skill(t_skill(skill, k_mastery_basic), NULL);
 				army->get_owner()->spend(k_gold, price);
 				skill = get_best_compatible_skill(hero, army);
 			}
@@ -94,7 +93,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	{
 		hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -143,7 +142,7 @@ void t_magic_university::set_available_skills()
 {
 	t_adventure_map* map = get_map();
 
-	assert(map != 0);
+	assert(map != NULL);
 
 	t_skill_set      used_skills;
 	t_skill_set      skills = m_allowed_skills & map->get_allowed_skills();
@@ -177,7 +176,7 @@ void t_magic_university::set_available_skills()
 void t_magic_university::select_heroes_dialog(std::vector<t_hero*> const& heroes, t_adventure_frame* frame,
                                               t_army* army)
 {
-	t_seminary_window* window = new t_seminary_window(army, 0, *this, get_name(), m_skills, frame, frame);
+	t_seminary_window* window = new t_seminary_window(army, NULL, *this, get_name(), m_skills, frame, frame);
 
 	window->run_modal();
 }
@@ -284,7 +283,7 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		for (j = 0; j < k_skill_count; j++)
 		{

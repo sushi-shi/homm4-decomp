@@ -441,5 +441,5 @@ void t_buy_building_window::describe_building(t_button* button, i32 building)
 void t_buy_building_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

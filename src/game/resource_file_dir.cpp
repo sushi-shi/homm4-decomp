@@ -13,6 +13,11 @@ i32 const t_resource_file_dir::k_version = 5;
 
 static char const k_signature[] = "H4R";
 
+static i32 const k_oldest_version = 2;
+static i32 const k_version_with_aliases = 3;
+static i32 const k_version_with_uncompressed_sizes = 4; // before, a compressed resource ends with it
+static i32 const k_last_version_without_compression_kind = 4;
+
 static i32 const k_signature_size = 3;
 static i32 const k_header_size = 8;                  // the signature, the version and the offset of the directory
 static i32 const k_unlimited = 1000000000;
@@ -64,7 +69,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 	m_version = stream.sbumpc();
 	if (m_version > k_version)
 		return false;
-	if (m_version < 2)
+	if (m_version < k_oldest_version)
 		return false;
 	m_offset = get<i32>(stream);
 	stream.pubseekpos(m_offset);
@@ -74,7 +79,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 	{
 		stream >> entry.m_offset;
 		entry.set_length(get<i32>(stream));
-		if (m_version < 4)
+		if (m_version < k_version_with_uncompressed_sizes)
 			entry.set_uncompressed_size(0);
 		else
 			entry.set_uncompressed_size(get<u32>(stream));
@@ -83,7 +88,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			return false;
 		if (!read_string16(stream, entry.m_directory))
 			return false;
-		if (m_version < 3)
+		if (m_version < k_version_with_aliases)
 			entry.m_alias = "";
 		else if (!read_string16(stream, entry.m_alias))
 			return false;
@@ -94,13 +99,13 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			entry.m_offset = 0;
 			entry.set_length(0);
 		}
-		if (m_version > 4)
+		if (m_version > k_last_version_without_compression_kind)
 			entry.m_compression = get<u32>(stream);
 		m_entries.push_back(entry);
 	}
 	m_length = tell(stream) - m_offset;
 	allocate(m_offset, m_length);
-	if (m_version < 4)
+	if (m_version < k_version_with_uncompressed_sizes)
 	{
 		for (u32 i = 0; i < m_entries.size(); i++)
 		{

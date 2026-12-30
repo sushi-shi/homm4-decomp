@@ -21,7 +21,7 @@ enum t_combat_context_type : i32
 {
 	k_combat_context_adv_object,
 	k_combat_context_army,
-	k_combat_context_2,
+	k_combat_context_unknown_2,
 	k_combat_context_remote,
 	k_combat_context_script,
 	k_combat_context_coliseum
@@ -48,7 +48,7 @@ public:
 	{
 		return m_town;
 	}
-	t_adventure_frame* get_adventure_frame() const; // 0 if the combat did not begin on an adventure map
+	t_adventure_frame* get_adventure_frame() const; // NULL if the combat did not begin on an adventure map
 	t_adventure_map*   get_adventure_map() const;
 	t_creature_array*  get_losses()
 	{
@@ -80,10 +80,10 @@ public:
 protected:
 	t_combat_context() // to be read
 	{
-		m_attacker = 0;
-		m_defender = 0;
-		m_garrison = 0;
-		m_town = 0;
+		m_attacker = NULL;
+		m_defender = NULL;
+		m_garrison = NULL;
+		m_town = NULL;
 		m_was_cursor_visible = true;
 	}
 	t_combat_context(t_creature_array* attacker, t_creature_array* defender, t_adv_map_point const& location, t_town* town,

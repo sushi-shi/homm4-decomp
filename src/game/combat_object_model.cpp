@@ -8,6 +8,13 @@
 #include "streambuf_operators.h"
 #include "platform/runtime.h"
 
+namespace
+{
+	i32 const k_version_with_type = 1;
+	i32 const k_version_with_columns = 2; // before, the footprint is a square
+	i32 const k_version = k_version_with_columns;
+}
+
 bool t_combat_object_model_root::m_combat_has_changed;
 
 // Never read.
@@ -31,10 +38,10 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 	{
 		i32 version = get<u16>(stream);
 
-		if (version < 0 || version > 2)
+		if (version < 0 || version > k_version)
 			return false;
 
-		if (version < 2)
+		if (version < k_version_with_columns)
 		{
 			rows = get<u8>(stream);
 			columns = rows;
@@ -49,7 +56,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 		frames_per_second = get<u8>(stream);
 		is_underlay = get<u8>(stream) != 0;
 
-		if (version < 1)
+		if (version < k_version_with_type)
 		{
 			m_blocks_movement = false;
 			m_can_be_destroyed = false;
@@ -100,7 +107,7 @@ bool t_combat_object_model_base::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<u16>(stream, 2);
+		put<u16>(stream, k_version);
 		put<u8>(stream, m_footprint_size.row);
 		put<u8>(stream, m_footprint_size.column);
 		put<u8>(stream, get_height());

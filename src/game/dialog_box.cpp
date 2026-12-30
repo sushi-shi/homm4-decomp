@@ -11,14 +11,14 @@ static t_dialog_box_cache dialog_box_cache("dialog.generic");
 t_dialog_box::t_dialog_box(t_window* parent)
 	: t_window_background(dialog_box_cache.get(), parent)
 {
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 // Never called.
 t_dialog_box::t_dialog_box(t_screen_rect const& rect, t_window* parent)
 	: t_window_background(dialog_box_cache.get(), rect, parent)
 {
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 void t_dialog_box::drag(t_screen_point point)
@@ -38,30 +38,30 @@ void t_dialog_box::left_button_down(t_mouse_event const& event)
 {
 	if (capture_mouse())
 	{
-		m_is_dragging = true;
+		m_dragging = true;
 		m_drag_point = event.screen_point;
 	}
 }
 
 void t_dialog_box::left_button_up(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 	}
 }
 
 void t_dialog_box::mouse_move(t_mouse_event const& event)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 	if (!event.left_button)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 		return;
 	}
 	// Skips the events that are too old.

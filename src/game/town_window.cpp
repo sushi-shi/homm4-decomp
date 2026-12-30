@@ -2647,7 +2647,7 @@ void t_town_window::choose_lord()
 
 	t_counted_ptr<t_dialog_choose_lord> dialog = new t_dialog_choose_lord(heroes, m_town, this);
 
-	if (dialog->run_modal() != 0)
+	if (dialog->run_modal() != t_dialog_choose_lord::k_result_cancel)
 		update_nobility_display();
 }
 

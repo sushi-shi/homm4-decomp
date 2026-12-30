@@ -205,7 +205,7 @@ void t_dialog_choose_lord::close_dialog()
 
 void t_dialog_choose_lord::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -247,7 +247,7 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 		replacer.add_keyword("%governer", lord->get_name(false));
 		ok_dialog(replacer(k_text_failed));
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 

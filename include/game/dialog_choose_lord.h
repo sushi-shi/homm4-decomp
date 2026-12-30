@@ -23,6 +23,12 @@ class t_town_window;
 class t_dialog_choose_lord : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t_abstract_town* town, t_town_window* parent);
 
 	virtual void close_dialog();

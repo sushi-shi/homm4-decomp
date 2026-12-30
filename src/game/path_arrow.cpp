@@ -3,6 +3,14 @@
 #include "path_arrow.h"
 
 // By the color, the turn to the next direction and the first direction.
+//
+//     turn       picture
+//     0          straight, by the first direction
+//     1          an eighth to the right, by the first direction
+//     2 .. 6     straight, by the next direction
+//     7          an eighth to the left, by the first direction
+//
+// The ninth of a row, for k_direction_count as the first direction, is the end of the way.
 DATA_AT(0x00a76430)
 static char const* k_model_names[k_path_arrow_color_count][k_direction_count][k_direction_count + 1] =
 {

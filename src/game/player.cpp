@@ -438,6 +438,11 @@ void t_player::initialize(bool is_computer, t_difficulty difficulty)
 	int i;
 
 	for (i = 0; i < k_material_count; i++)
+		// Gold, then wood and ore, then each of the other four:
+		//
+		//                     novice       intermediate  advanced     expert       champion
+		//     a player        20000 20 10  15000 15  7   10000 10  5   5000 10  5      0 10  5
+		//     the computer        0 10  5   5000 10  5   10000 10  5  15000 15  7  20000 20 10
 		m_funds[i] = k_initial_budget[is_computer][difficulty][i];
 	for (i = 0; i < k_key_count; i++)
 		m_keys[i] = false;

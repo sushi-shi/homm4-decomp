@@ -199,8 +199,11 @@ namespace
 		return (color & g_alpha_16th_mask) >> 4;
 	}
 
-	// The light as a number of 17 bits. The step picks one of 33 mixtures of the color with its
-	// half, fourth, eighth and sixteenth: 0 is black, 16 leaves the color and 32 doubles it.
+	// The light as a number of 17 bits. The step goes from 0, which is black, over 16, which leaves
+	// the color alone, to 32, which doubles it. In between a half, a fourth, an eighth and a
+	// sixteenth of the color are added or taken off, one for each bit of the distance from 16:
+	// step 21 is 16 + 4 + 1 and adds a fourth and a sixteenth, step 6 is 16 - 8 - 2 and takes off a
+	// half and an eighth.
 	//
 	//     16         11 10       9 8          0
 	//     +------------+----------+-----------+

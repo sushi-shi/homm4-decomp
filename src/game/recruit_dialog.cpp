@@ -174,7 +174,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 
 	for (int i = 0; i < k_material_count; i++)
 	{
-		if (cost[i] == 0 && i != 0)
+		if (cost[i] == 0 && i != k_gold)
 			continue;
 		layer = m_material_icons->find(k_material_keyword[i]);
 		point.x = (icon_rects[place].width() - layer->get_width()) / 2 + icon_rects[place].left;
@@ -409,7 +409,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 
 	for (int i = 0; i < k_material_count; i++)
 	{
-		if (m_cost[i] == 0 && i != 0)
+		if (m_cost[i] == 0 && i != k_gold)
 			continue;
 		assert(place < texts.size());
 		texts[place]->set_color(t_pixel_24(0, 0, 0));

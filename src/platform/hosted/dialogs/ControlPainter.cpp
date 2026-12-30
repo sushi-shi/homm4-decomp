@@ -399,8 +399,16 @@ void ControlPainter::paintPicture(Picture& picture, const Area& area)
 {
     if (picture.image().pixels.empty())
         fill(area, color::Off);
-    else
-        ImGui::GetWindowDrawList()->AddImage(texture(picture, picture.image(), picture.version()), area.from, area.to);
+    else {
+        // As large as there is room for, in the middle and in its own shape: the dialogs' pixels are square, and those
+        // that the original counted in were not (Resources.h).
+        const ImVec2 size(static_cast<float>(picture.image().width), static_cast<float>(picture.image().height));
+        const float grow = std::min(area.width() / size.x, area.height() / size.y);
+        const ImVec2 corner(std::floor((area.from.x + area.to.x - size.x * grow) / 2),
+                            std::floor((area.from.y + area.to.y - size.y * grow) / 2));
+        ImGui::GetWindowDrawList()->AddImage(texture(picture, picture.image(), picture.version()), corner,
+                                             { corner.x + size.x * grow, corner.y + size.y * grow });
+    }
     if (picture.has(kFrame))
         frame(area, color::Border);
 }

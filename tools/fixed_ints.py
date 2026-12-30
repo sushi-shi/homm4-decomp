@@ -23,9 +23,8 @@ HEADER = "fixed_ints.h"
 FOLDERS = ("include/game", "src/game", "include/campaign_editor", "src/campaign_editor", "tests")
 SUFFIXES = (".h", ".cpp", ".c", ".inl")
 
-# clang_vc6.cpp supplies names that the compiler and the C library fix. objective_toolkit.h describes a library that
-# the campaign editor gets compiled: the types are a part of the names that the linker looks for.
-SKIPPED = {HEADER, "clang_vc6.cpp", "objective_toolkit.h"}
+# clang_vc6.cpp supplies names that the compiler and the C library fix.
+SKIPPED = {HEADER, "clang_vc6.cpp"}
 # The first include of a source file, which gives it the names: the game's, and that of the campaign editor's windows.
 COMMON = {"precompiled.h", "stdafx.h"}
 

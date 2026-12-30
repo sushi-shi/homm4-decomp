@@ -184,7 +184,7 @@ void t_game::initialize()
 		long          result;
 		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
-		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, 0, KEY_READ, &key);
+		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, REG_OPTION_RESERVED, KEY_READ, &key);
 		if (result != ERROR_SUCCESS)
 			exit(EXIT_FAILURE);
 

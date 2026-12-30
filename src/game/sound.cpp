@@ -495,7 +495,7 @@ namespace
 	int t_sound_player::get_balance() const
 	{
 		if (!m_is_playing)
-			return 0;
+			return DSBPAN_CENTER;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 		long          balance;

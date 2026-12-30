@@ -121,6 +121,13 @@ namespace
 
 	// The corners of the tiles in blocks of 12 by 12. There is one more of them than of the
 	// tiles in each direction.
+	//
+	// The numbers of the blocks run down the rows first. With three blocks on a side:
+	//
+	//     column    0-11   12-23   24-35
+	//   row  0-11     0       3       6
+	//       12-23     1       4       7       the second level goes on with 9
+	//       24-35     2       5       8
 	class t_vertex_map
 	{
 	public:
@@ -222,6 +229,16 @@ namespace
 	}; // SIZE(t_object_info, 0x1c)
 
 	// The objects in blocks of 16, these in blocks of 16, and so on.
+	//
+	// The number of an object says where it stands. Each part of it is the index in one list, which
+	// leads to the next one, and the last list has the objects themselves:
+	//
+	//    bit      12 | 11      8 | 7       4 | 3       0
+	//   +------------+-----------+-----------+-----------+
+	//   |  m_infos   |  level_1  |  level_2  |  level_3  |
+	//   +------------+-----------+-----------+-----------+
+	//
+	// A change after the map was copied copies only the lists on this way.
 	class t_object_info_array
 	{
 	public:
@@ -766,6 +783,14 @@ namespace
 		t_tile_map                                m_tiles;
 		t_vertex_map                              m_vertices;
 		t_object_info_array                       m_object_infos;
+		// The objects of the map are a list, and so are the numbers that are free again. The arrows
+		// are next_id and previous_id of t_object_info, and -1 is the end:
+		//
+		//   m_first_object_id --> 2 <--> 0 <--> 4 <-- m_last_object_id
+		//   m_free_object_id  --> 3 ---> 1
+		//
+		// A new object takes the first free number, or the next one behind all others if there is
+		// none. It goes to the end of the list, and so does an object that is moved.
 		int                                       m_first_object_id;
 		int                                       m_last_object_id;
 		int                                       m_free_object_id; // the first of a list of the free ones
@@ -2626,6 +2651,14 @@ t_abstract_adventure_tile_vertex const& t_editor_adventure_map::get_tile_vertex(
 	return m_impl->m_vertices.get(point);
 }
 
+// The corners of a tile, as what to add to its row and column. The next row lies down to the left,
+// the next column down to the right:
+//
+//               top
+//               0,0
+//     left  1,0     0,1  right
+//               1,1
+//             bottom
 VA(0x0054b7b0, 0x225)
 t_quad<t_abstract_adventure_tile_vertex&> t_editor_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point)
 {
@@ -3267,6 +3300,28 @@ namespace
 	}
 }
 
+// A map in the file:
+//
+//   0         2           4      6        7      11
+//   +---------+-----------+------+--------+------+------
+//   | version | expansion | size | levels | seed | ...
+//   +---------+-----------+------+--------+------+------
+//
+// What follows has parts of any length, in this order:
+//
+//   players, name, difficulty, description, teams
+//   custom conditions, standard victory, cut scenes, carryover description, multiplayer
+//   events of the map: timed, triggerable, continuous, placed
+//   obelisks, more data of the players
+//   what is allowed: artifacts, heroes, skills, spells
+//   carryover artifacts, AI importance of artifacts, parchments and scrolls
+//   count of the objects, and each object behind its row, column and level
+//   tiles
+//   heights of the corners, a byte each
+//
+// Tiles and corners stand level by level and row by row, and a row has only what belongs to the map
+// (get_row_start).
+//
 // Chosen for the match, not proven: the asserts, which the game's t_adventure_map::write() has at
 // the same places, the braces and the two references of the last loops. They leave no code, but the
 // inliner counts them.

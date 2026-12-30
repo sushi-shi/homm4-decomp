@@ -50,14 +50,14 @@ void t_cinematic_window::cancel()
 {
 	m_input.reset();
 	close();
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 }
 
 VA(0x0069fb10, 0x3d)
 void t_cinematic_window::end(t_window* window)
 {
 	cancel();
-	m_modal_result = 1;
+	m_modal_result = k_result_end;
 }
 
 VA(0x0069fb50, 0x8d6)

@@ -325,7 +325,7 @@ void t_game::initialize()
 	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
 
 	window->init_bink(window, "3do_logo", std::string(), std::string(), k_cinematic_frame_logo, false, 0);
-	if (window->run_modal(true) != 0)
+	if (window->run_modal(true) != t_cinematic_window::k_result_cancel)
 	{
 		window = new t_cinematic_window(t_window::get_main_window());
 		window->init_bink(window, "nwc_logo", std::string(), std::string(), k_cinematic_frame_logo, false, 0);

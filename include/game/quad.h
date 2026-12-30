@@ -1,5 +1,14 @@
 // Four values, one for each corner of a tile.
 //
+// The four of the tile at (row, column), as the maps of vertices number them:
+//
+//                         top (row, column)
+//                                /\
+//                               /  \
+//     left (row + 1, column)   <    >   right (row, column + 1)
+//                               \  /
+//                                \/
+//                     bottom (row + 1, column + 1)
 // Evidence: the debug map has the constructor of four values and one that converts another quad,
 // and instances of references, so the values are members and no array. The names of the members are
 // ours. The copy constructor is written by hand: without it the compiler of the Chinese edition

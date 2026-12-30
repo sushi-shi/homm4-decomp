@@ -2,13 +2,13 @@
 
 [File formats](README.md) | [Animations and objects](sprites.md) | [Ground](terrain.md) | [Archives](archives.md)
 
-Nearly every picture of the game is made of **layers**: a small picture with a name, a table of colors, and a place in a
-larger one. This page shows the layer first, then the three kinds of members that hold still pictures: `layers`, `bitmap_raw`
-and `font`. What moves is made of the same layers and stands in [Animations and objects](sprites.md).
+Nearly every picture of the game is made of **layers**: a small picture with a name, a table of colors, and a place in a larger
+one. This page shows the layer first, then the three kinds of members that hold still pictures: `layers`, `bitmap_raw` and
+`font`. What moves is made of the same layers and stands in [Animations and objects](sprites.md).
 
-All numbers are little-endian. A text is a `u16` length and its bytes, without a zero at the end. A color is three bytes:
-blue, green, red. A rectangle is four `i32`: left, top, right, bottom; right and bottom are the first column and row that no
-longer belong to it. `u8`, `u16`, `u32` are numbers without a sign, `i16` and `i32` numbers with one.
+All numbers are little-endian. A text is a `u16` length and its bytes, without a zero at the end. A color is three bytes: blue,
+green, red. A rectangle is four `i32`: left, top, right, bottom; right and bottom are the first column and row that no longer
+belong to it. `u8`, `u16`, `u32` are numbers without a sign, `i16` and `i32` numbers with one.
 
 ## A layer
 
@@ -53,8 +53,8 @@ A layer without a height ends behind the rectangle. Many shadows are such a laye
 
 A row stores one run of pixels and leaves out what lies left and right of it. `left` and `right` count from the left side of
 the layer, `start` counts pixels from the first one of the layer. The rows lie one behind the other without gaps, so `start` is
-the sum of the lengths above it. This is the arrow of the mouse pointer in combat, `layers.cursor.combat.normal`, 10 by 18 pixels
-with an alpha depth of 1:
+the sum of the lengths above it. This is the arrow of the mouse pointer in combat, `layers.cursor.combat.normal`, 10 by 18
+pixels with an alpha depth of 1:
 
 ```text
    row  left right start     0         10
@@ -80,8 +80,8 @@ with an alpha depth of 1:
                              +----------+
 ```
 
-The last row starts at 88 and has 3 pixels, so P is 91. The layer has 44 colors and the name `Layer 1`:
-4 + 132 + 9 + 1 + 16 + 144 + 91 = 397 bytes.
+The last row starts at 88 and has 3 pixels, so P is 91. The layer has 44 colors and the name `Layer 1`: 4 + 132 + 9 + 1 + 16 +
+144 + 91 = 397 bytes.
 
 ### How much of a pixel is seen
 
@@ -113,8 +113,8 @@ On the screen a level counts as sixteenths. From 8 on it is one more, so that 15
    result = (below * 16 + (color - below) * w) / 16     for red, green and blue each
 ```
 
-A picture can also be drawn with a level for the whole of it. That one is multiplied with the level of the pixel and divided by 15
-first.
+A picture can also be drawn with a level for the whole of it. That one is multiplied with the level of the pixel and divided by
+15 first.
 
 ### The summary of the alpha
 
@@ -168,8 +168,8 @@ nothing, and not all files have a 0 there. The game does not check the summary. 
 keeps them in the colors of the screen. The game asks for a layer by its name; capital and small letters are the same.
 
 The layers of a member can stand for one another or belong side by side. A button has four that lie on the same place,
-`Disabled`, `Highlighted`, `Pressed` and `Released`, and its window shows one of them. A dialog is one large picture whose layers
-are its frame, its parts and the places for its buttons and texts. `layers.dialog.split_creatures`, 561 by 432 pixels:
+`Disabled`, `Highlighted`, `Pressed` and `Released`, and its window shows one of them. A dialog is one large picture whose
+layers are its frame, its parts and the places for its buttons and texts. `layers.dialog.split_creatures`, 561 by 432 pixels:
 
 ```text
    +----------------------------------------------------------+
@@ -208,12 +208,12 @@ One picture without a table of colors and without alpha, in three sizes: `bitmap
    16       *       rows from the top, each width * (blue, green, red)
 ```
 
-Height comes before width. For 800 by 600 pixels the member has 16 + 800 * 600 * 3 = 1,440,016 bytes. The row y begins at
-16 + y * 2,400.
+Height comes before width. For 800 by 600 pixels the member has 16 + 800 * 600 * 3 = 1,440,016 bytes. The row y begins at 16 +
+y * 2,400.
 
-[t_bitmap_raw_24::read](../../src/game/bitmap_raw.cpp) makes room for `width * height` pixels and then reads as many bytes as the
-fourth number says. If that number is too large, it writes behind the picture; if it is too small, the rest of the picture is what
-lay in the memory before.
+[t_bitmap_raw_24::read](../../src/game/bitmap_raw.cpp) makes room for `width * height` pixels and then reads as many bytes as
+the fourth number says. If that number is too large, it writes behind the picture; if it is too small, the rest of the picture
+is what lay in the memory before.
 
 ## `font`: letters with a shadow
 
@@ -236,9 +236,9 @@ lay in the memory before.
 
 [t_font::read](../../src/game/font.cpp) reads all of it. A character that the font does not have looks like its first letter.
 
-A pixel has two levels of 0 to 15: the upper half of the byte is for the letter, the lower half for its shadow. `F0` is the letter
-alone, `0F` the shadow alone. A font has no colors; the game chooses both when it writes a text. It mixes the shadow first and the
-letter over it, by the same rule as the alpha of a layer.
+A pixel has two levels of 0 to 15: the upper half of the byte is for the letter, the lower half for its shadow. `F0` is the
+letter alone, `0F` the shadow alone. A font has no colors; the game chooses both when it writes a text. It mixes the shadow
+first and the letter over it, by the same rule as the alpha of a layer.
 
 The R of `font.Small Fonts7`, 8 by 12 pixels:
 
@@ -258,11 +258,11 @@ The R of `font.Small Fonts7`, 8 by 12 pixels:
        11   . . . . . . . .
 ```
 
-In every font of the game the shadow is the letter, moved by one pixel to the right and down, and left out where the letter covers
-the ground wholly. The fonts `Prose_Antique` and `Script` have soft edges, with all levels between 0 and 15.
+In every font of the game the shadow is the letter, moved by one pixel to the right and down, and left out where the letter
+covers the ground wholly. The fonts `Prose_Antique` and `Script` have soft edges, with all levels between 0 and 15.
 
-`font.Small Fonts7` has 224 letters from the space on, and all together are 1,308 pixels wide:
-7 + 224 * 16 + 1,308 * 12 = 19,287 bytes.
+`font.Small Fonts7` has 224 letters from the space on, and all together are 1,308 pixels wide: 7 + 224 * 16 + 1,308 * 12 =
+19,287 bytes.
 
 ### A line of text
 
@@ -279,15 +279,15 @@ into its neighbor, as the slanted ones of `Script` do.
                          pen
 ```
 
-The `leading` of the first letter does not count, nor, when the game measures a text, the `trailing` of the last one. The
-lines of a longer text stand `height` rows apart. `t_font::wrap_text` breaks it at spaces, and a word that is too long for
-the width at any letter.
+The `leading` of the first letter does not count, nor, when the game measures a text, the `trailing` of the last one. The lines
+of a longer text stand `height` rows apart. `t_font::wrap_text` breaks it at spaces, and a word that is too long for the width
+at any letter.
 
 ### An older form
 
-If the first two bytes, taken as one number, are 256 or more, they are no version. The font then begins with the first character
-and the height, and its pixels have three values: 0 nothing, 1 shadow, 2 letter. The game turns 1 into `0F` and 2 into `F0`. It
-does so for a font of version 0, too, which has the layout above. No member has either form.
+If the first two bytes, taken as one number, are 256 or more, they are no version. The font then begins with the first
+character and the height, and its pixels have three values: 0 nothing, 1 shadow, 2 letter. The game turns 1 into `0F` and 2
+into `F0`. It does so for a font of version 0, too, which has the layout above. No member has either form.
 
 ```text
    offset   bytes   field
@@ -298,7 +298,8 @@ does so for a font of version 0, too, which has the layout above. No member has 
 
 ## What the game does with other values
 
-- `layers` and `font` do not say when the file ends too early inside of colors, pixels or alpha: the game goes on with what it has.
+- `layers` and `font` do not say when the file ends too early inside of colors, pixels or alpha: the game goes on with what it
+  has.
 - A pixel with a color that the table does not have gives a color from the memory behind the table.
 - A version of a layer other than 0 counts as 1, and a version of a font from 1 to 255 as 1.
 
@@ -312,5 +313,5 @@ does so for a font of version 0, too, which has the layout above. No member has 
 | `bitmap_raw` | `t_bitmap_raw_24::read` 0x00599710 | [raw.rs](../../tools/homm4-image/src/raw.rs) |
 | `font` | `t_font::read` 0x0071bee0, `t_font_bitmap::read` 0x0071baa0 | [font.rs](../../tools/homm4-image/src/font.rs) |
 
-The numbers of the examples are from the files of GOG Complete 3.0. The rule for the shadow of the letters was compared with every
-pixel of the 21 fonts, that for the spare byte of the summary with the 171,611 layers that have one.
+The numbers of the examples are from the files of GOG Complete 3.0. The rule for the shadow of the letters was compared with
+every pixel of the 21 fonts, that for the spare byte of the summary with the 171,611 layers that have one.

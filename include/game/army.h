@@ -183,7 +183,7 @@ private:
 	bool write_built_in_events(std::streambuf& stream) const;
 
 	bool                                    m_add_start_creatures; // when the map is ready
-	t_ai_importance                         m_initial_importance;
+	t_ai_importance                         m_ai_importance;
 	int                                     m_ai_wander_direction;
 	t_town_type                             m_boat_type; // -1 for an army on land
 	t_counted_ptr<t_ownable_built_in_event> m_built_in_events[k_army_scriptable_event_count];
@@ -194,9 +194,9 @@ private:
 	int                                     m_initial_growth; // of the experience, in a day; saved, but nothing uses it
 	int                                     m_initial_hero_experience;
 	bool                                    m_is_graveyard : 1;
-	bool                                    m_in_owner_army_list : 1;
-	bool                                    m_in_owner_graveyard_list : 1;
-	bool                                    m_in_owner_object_list : 1;
+	bool                                    m_is_in_owner_army_list : 1;
+	bool                                    m_is_in_owner_graveyard_list : 1;
+	bool                                    m_is_in_owner_object_list : 1;
 	t_cached_ptr<t_adv_actor_model>         m_model;
 	int                                     m_owner_number;
 	t_adventure_path                        m_path;

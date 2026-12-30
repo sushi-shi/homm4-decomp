@@ -301,7 +301,7 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 
 	text = format_string("%i-%i", low, high);
 	// Evidence: the debug build compares a number with a small one here and sets font_height again.
-	// That it is the high damage is a guess.
+	// That it is the high damage is chosen, not proven.
 	if (high > 99)
 		font_height = 20; // Dead in retail (redundant)
 	m_damage_window->set_font(get_font(font_height));

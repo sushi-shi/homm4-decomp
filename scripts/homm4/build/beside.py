@@ -285,7 +285,7 @@ class Beside:
         return (self.code if self.theirs.in_text(rva) else self.data)(rva, here, a, b)
 
     def code(self, rva: int, here: int, a: bytes, b: bytes) -> tuple[int, Fields]:
-        """All bytes or none."""
+        """All bytes or none. The fields also say something if other bytes differ, as long as each address stands at the same offset."""
         fields, covered, x, y = [], set(), bytearray(a), bytearray(b)
         for site in self.absolute[bisect_left(self.absolute, rva):bisect_right(self.absolute, rva + len(a) - 4)]:
             at = site - rva
@@ -303,7 +303,11 @@ class Beside:
                 fields.append(targets)
         for at in covered:
             x[at] = y[at] = 0
-        return (len(a), fields) if x == y else (0, [])
+        if x == y:
+            return len(a), fields
+        alike = sites is not None and all(site - rva in sites for site in self.absolute[bisect_left(self.absolute, rva):
+                                                                                        bisect_right(self.absolute, rva + len(a) - 4)])
+        return 0, fields if alike else []
 
     def data(self, rva: int, here: int, a: bytes, b: bytes) -> tuple[int, Fields]:
         """The equal bytes. Where no object of ours says it, two different numbers that are addresses on both sides are a field."""

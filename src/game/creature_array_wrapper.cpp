@@ -5,7 +5,7 @@
 
 VA(0x00647dd0, 0xb4)
 t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int player_number, int movement)
-	: m_movement(movement), m_map(map), m_player_number(player_number)
+	: m_movement(movement), m_map(map), m_owner_number(player_number)
 {
 }
 
@@ -44,7 +44,7 @@ int t_creature_array_wrapper::get_max_movement(bool at_sea) const
 VA(0x00647f30, 0x4)
 int t_creature_array_wrapper::get_owner_number() const
 {
-	return m_player_number;
+	return m_owner_number;
 }
 
 VA(0x00647f40, 0x24)

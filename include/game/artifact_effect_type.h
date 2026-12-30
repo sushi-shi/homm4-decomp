@@ -4,7 +4,7 @@
 
 // Files have the numbers.
 //
-// Evidence: the names are ours. They follow the functions of get_artifact_damage_modifier.cpp that
+// Evidence: the names follow the functions of get_artifact_damage_modifier.cpp that
 // look for a number (get_artifact_luck looks for 22) and those of default_artifacts.cpp that make
 // an effect with it (get_scouting, get_magic_weapon). Number 51, a higher mastery of a skill, is
 // known only to the estimate of the computer player: no artifact has it.

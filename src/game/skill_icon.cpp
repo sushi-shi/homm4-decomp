@@ -85,8 +85,8 @@ void t_skill_icon::set_skill(t_skill const& skill)
 VA(0x00852260, 0x89)
 void t_skill_icon::right_button_up(t_mouse_event const& event)
 {
-	if (!m_popup_text.empty())
-		show_popup_text(m_popup_text, this);
+	if (!m_custom_popup_text.empty())
+		show_popup_text(m_custom_popup_text, this);
 	else if (m_skill.type != k_skill_none)
 		show_popup_text(::get_help_text(m_skill), this);
 	else if (m_ability != k_ability_none)

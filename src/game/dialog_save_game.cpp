@@ -54,7 +54,7 @@ t_dialog_save_game::t_dialog_save_game(t_window* parent) : t_dialog_file(k_bitma
 VA(0x006ef190, 0xcb)
 std::string t_dialog_save_game::get_file_name() const
 {
-	return m_directory + m_edit_window->get_text() + ".h4s";
+	return m_folder + m_edit_window->get_text() + ".h4s";
 }
 
 VA(0x006ef260, 0x133)

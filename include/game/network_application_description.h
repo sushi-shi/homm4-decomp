@@ -26,7 +26,7 @@ class t_network_application_description
 {
 public:
 	t_network_application_description(bool can_migrate_host);
-	t_network_application_description(std::string const& name, bool can_migrate_host);
+	t_network_application_description(std::string const& session_name, bool can_migrate_host);
 	t_network_application_description(unsigned long size); // for DirectPlay to fill
 
 	void set_application_data(std::string const& map_name, std::string const& map_description, t_difficulty map_difficulty,
@@ -43,7 +43,7 @@ private:
 	t_owned_array<char>           m_description;
 	t_owned_array<char>           m_application_data;
 	t_owned_array<unsigned short> m_password;
-	t_owned_array<unsigned short> m_name;
+	t_owned_array<unsigned short> m_session_name;
 }; // SIZE(t_network_application_description, 0x10)
 
 #endif

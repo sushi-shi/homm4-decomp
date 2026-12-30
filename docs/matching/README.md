@@ -827,6 +827,8 @@ text's key into one pattern and count how many of the names are in the order of 
 | `combat_spell`, the actions | `k_combat_action_<key>` | 4 of 4 | - | unnamed namespace, two others global |
 | `options_dialog`, the check boxes | `k_text_<key>` | 7 of 9 | - | unnamed namespace, four others global |
 | `puzzle_window` | `k_text_<key>` | 4 of 4 | - | unnamed namespace |
+| `hero`, the pronouns | `k_text_<key>` | 8 of 8 | 6 | global |
+| `luck_icon_window`, `morale_icon_window` | `k_text_<key>`, `k_text_<key>_help` | 6 of 6 | 4 | global |
 | `dialog_caravan_initial` | `k_caravan_initial_<key>`, `k_hot_key_<key>`, `k_bitmaps` | 9 of 9 | - | unnamed namespace |
 
 `k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
@@ -838,7 +840,7 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **A single name proves nothing.** One name fits a gap of ten places by chance once in a hundred times, and a list of words
   always has some that fit. With one free word beside the parts of the key, 3,582 names fit where chance gives 3,666.
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
-  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
+  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_high_score_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
   Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
   989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
@@ -858,6 +860,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   would fit and what was tried. [`homm4 name-guess`](#looking-for-a-name) finds them.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
+
+The **static member of a class** has its whole decorated name as key: `?k_nobility_town_position_not_in_use@t_hero@@1U...` has the place
+351, and its neighbours in `hero` leave 349 to 423. `homm4 name-guess` still takes the bare name there, and says that it does not fit.
 
 The **static variable of a function** stands in the table of 1,024 too, but its key is the whole decorated name without the leading
 underscore, with `@@YI` for a function, and with the number of the unnamed namespace in that very build. The guard `$S30` beside it
@@ -1667,7 +1672,7 @@ All `script_*` units are exact. What decided about their code again and again:
 ## What the units of heroes, armies, towns and maps showed
 
 - `homm4 vc6 predict-inline` says "N sites more" when the original has more calls that can be copied. Nearly always that
-  is a getter: `get_class()` for `m_class`. The same is true when the scratch registers EAX, ECX and EDX are off by one
+  is a getter: `get_class()` for `m_hero_class`. The same is true when the scratch registers EAX, ECX and EDX are off by one
   from some load on.
 - `sema diff --asm` masks numbers. A function at 99.9% without a difference there has a wrong constant, slot or name.
 - `if (a) return x; if (b) return x; return y;` and `if (a || b) return x; return y;` lay out their blocks differently.

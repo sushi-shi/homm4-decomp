@@ -43,7 +43,7 @@ namespace
 }
 
 DATA_AT(0x00abe008)
-static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book");
+static t_bitmap_group_cache const k_book_bitmaps("dialog.mage_guild.book");
 DATA_AT(0x00abe000)
 extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
@@ -77,10 +77,10 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	// reads; the name is ours.
 	t_button*       button;
 
-	m_page = 0;
+	m_current_page = 0;
 	m_town = town;
 	m_army = army;
-	m_bitmaps = k_mage_guild_bitmaps.get();
+	m_bitmaps = k_book_bitmaps.get();
 	m_frame_bitmaps = k_frame_bitmaps.get();
 
 	t_screen_point origin(0, 0);
@@ -131,9 +131,9 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	create_labels();
 	create_detail_page();
 	create_hero_icons();
-	m_page = 1;
+	m_current_page = 1;
 	change_spell_set_visibility(false);
-	m_page = 0;
+	m_current_page = 0;
 	change_spell_set_visibility(true);
 	if (m_spell_buttons[1].size() == 0)
 	{
@@ -266,7 +266,7 @@ void t_mage_guild_window::create_labels()
 	rect = m_bitmaps->find("description_text")->get_rect();
 	m_description = new t_text_window(get_font(20), rect, m_detail_window, "", t_pixel_24(0, 0, 0));
 	m_description->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_description_height = rect.height();
+	m_max_description_height = rect.height();
 	m_flavor_text = new t_text_window(k_script_font.get(), rect, m_detail_window, "", t_pixel_24(0, 0, 0));
 	m_flavor_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("hero_list")->get_rect();
@@ -440,10 +440,10 @@ VA(0x00763790, 0x65)
 void t_mage_guild_window::last_page_click(t_button* button)
 {
 	change_spell_set_visibility(false);
-	m_page--;
-	if (m_page < 0)
-		m_page = 0;
-	if (m_page == 0)
+	m_current_page--;
+	if (m_current_page < 0)
+		m_current_page = 0;
+	if (m_current_page == 0)
 	{
 		m_last_page_button->set_visible(false);
 		m_next_page_button->set_visible(true);
@@ -469,7 +469,7 @@ static t_spell get_last_spell(t_spell spell, std::vector<t_spell> const& spells)
 VA(0x00763800, 0x89)
 void t_mage_guild_window::last_spell_click(t_button* button)
 {
-	t_spell spell = get_last_spell(m_spell, m_spells);
+	t_spell spell = get_last_spell(m_current_spell, m_spells);
 
 	if (spell != k_spell_none)
 		spell_click(button, spell);
@@ -492,10 +492,10 @@ VA(0x007639a0, 0x6a)
 void t_mage_guild_window::next_page_click(t_button* button)
 {
 	change_spell_set_visibility(false);
-	m_page++;
-	if (m_page > k_page_count - 1)
-		m_page = k_page_count - 1;
-	if (m_page == 0)
+	m_current_page++;
+	if (m_current_page > k_page_count - 1)
+		m_current_page = k_page_count - 1;
+	if (m_current_page == 0)
 	{
 		m_last_page_button->set_visible(false);
 		m_next_page_button->set_visible(true);
@@ -523,7 +523,7 @@ static t_spell get_next_spell(t_spell spell, std::vector<t_spell> const& spells)
 VA(0x00763a10, 0x91)
 void t_mage_guild_window::next_spell_click(t_button* button)
 {
-	t_spell spell = get_next_spell(m_spell, m_spells);
+	t_spell spell = get_next_spell(m_current_spell, m_spells);
 
 	if (spell != k_spell_none)
 		spell_click(button, spell);
@@ -537,7 +537,7 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 {
 	std::string text = get_spell_help(spell);
 
-	text += "\n\n" + static_cast<std::string const&>(k_text_cost) + ": " + format_string("%i", get_spell_cost(spell));
+	text += "\n\n" + k_text_cost.get() + ": " + format_string("%i", get_spell_cost(spell));
 	m_index_window->set_visible(false);
 	m_detail_window->set_visible(true);
 	m_spell_name->set_text(get_spell_name(spell));
@@ -546,15 +546,15 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 	t_screen_rect rect = m_description->get_screen_rect();
 	int           height = m_description->get_text_height();
 
-	if (height > m_description_height)
-		height = m_description_height;
+	if (height > m_max_description_height)
+		height = m_max_description_height;
 	rect.bottom = rect.top + height;
 	m_description->move_screen_rect(rect, true);
 
 	t_screen_rect flavor_rect = rect;
 
 	flavor_rect.top = rect.bottom + 20;
-	flavor_rect.bottom = rect.top + m_description_height;
+	flavor_rect.bottom = rect.top + m_max_description_height;
 	if (flavor_rect.bottom < flavor_rect.top)
 		m_flavor_text->set_visible(false);
 	else
@@ -569,7 +569,7 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 	t_bitmap_layer* layer = m_frame_bitmaps->find(k_town_keyword[alignment]);
 
 	m_spell_frame->set_bitmap(layer, false);
-	m_spell = spell;
+	m_current_spell = spell;
 	m_spell_bitmap = get_spell_icon(spell, 180);
 	m_silhouette_window->set_bitmap(m_spell_bitmap, false);
 	m_spell_name_background->set_visible(true);
@@ -592,7 +592,7 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 
 		if (hero == NULL)
 			continue;
-		if (hero->knows_spell(m_spell))
+		if (hero->knows_spell(m_current_spell))
 			m_heroes.push_back(hero);
 	}
 }
@@ -603,12 +603,12 @@ static t_external_string const k_text_no_knowledge("no_knowledge.mage_guild");
 VA(0x00764270, 0x3f6)
 void t_mage_guild_window::scroll_hero_list(int index)
 {
-	std::string name = get_spell_name(m_spell);
+	std::string name = get_spell_name(m_current_spell);
 	std::string text;
 	int         i;
 
 	m_first_hero = index;
-	text = get_mage_guild_text(m_spell);
+	text = get_mage_guild_text(m_current_spell);
 	for (i = 0; i < k_hero_window_count && m_first_hero + i < m_heroes.size(); i++)
 	{
 		t_hero const* hero = m_heroes[index + i];
@@ -617,7 +617,7 @@ void t_mage_guild_window::scroll_hero_list(int index)
 		m_hero_windows[i].portrait->set_visible(true);
 		m_hero_windows[i].text->set_visible(true);
 		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
-		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), NULL));
+		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_current_spell, m_town->get_grail_data(), NULL));
 	}
 	while (i < k_hero_window_count)
 	{
@@ -654,28 +654,28 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 				max_level = level;
 		}
 	}
-	for (window = m_spell_buttons[m_page].begin(); window != m_spell_buttons[m_page].end(); ++window)
+	for (window = m_spell_buttons[m_current_page].begin(); window != m_spell_buttons[m_current_page].end(); ++window)
 		(*window)->set_visible(visible);
-	for (window = m_spell_names[m_page].begin(); window != m_spell_names[m_page].end(); ++window)
+	for (window = m_spell_names[m_current_page].begin(); window != m_spell_names[m_current_page].end(); ++window)
 		(*window)->set_visible(visible);
 	i = 0;
 	// Retail bug: the second page begins with the texts of level 3, but they are
 	// counted from 0 here too.
-	for (window = m_level_texts[m_page].begin(); window != m_level_texts[m_page].end(); ++window, i++)
+	for (window = m_level_texts[m_current_page].begin(); window != m_level_texts[m_current_page].end(); ++window, i++)
 	{
 		if (visible && i >= max_level)
 			continue;
 		(*window)->set_visible(visible);
 	}
 	i = 0;
-	for (window = m_level_backgrounds[m_page].begin(); window != m_level_backgrounds[m_page].end(); ++window, i++)
+	for (window = m_level_backgrounds[m_current_page].begin(); window != m_level_backgrounds[m_current_page].end(); ++window, i++)
 	{
 		if (visible && i >= max_level)
 			continue;
 		(*window)->set_visible(visible);
 	}
-	for (window = m_spell_backgrounds[m_page].begin(); window != m_spell_backgrounds[m_page].end(); ++window)
+	for (window = m_spell_backgrounds[m_current_page].begin(); window != m_spell_backgrounds[m_current_page].end(); ++window)
 		(*window)->set_visible(visible);
-	for (window = m_spell_frames[m_page].begin(); window != m_spell_frames[m_page].end(); ++window)
+	for (window = m_spell_frames[m_current_page].begin(); window != m_spell_frames[m_current_page].end(); ++window)
 		(*window)->set_visible(visible);
 }

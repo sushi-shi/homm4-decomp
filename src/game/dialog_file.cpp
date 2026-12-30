@@ -261,7 +261,7 @@ void t_dialog_file::double_click(t_button* button, int number)
 
 	if (data.is_directory)
 	{
-		t_directory_changer changer(m_directory.c_str());
+		t_directory_changer changer(m_folder.c_str());
 
 		read_directory(data.name);
 	}
@@ -289,9 +289,9 @@ void t_dialog_file::read_directory(std::string const& path)
 	_finddata_t         find_data;
 	long                handle;
 
-	m_directory = get_current_folder();
-	if (m_directory[m_directory.length() - 1] != '\\')
-		m_directory += '\\';
+	m_folder = get_current_folder();
+	if (m_folder[m_folder.length() - 1] != '\\')
+		m_folder += '\\';
 	handle = _findfirst("*.*", &find_data);
 	m_files.clear();
 	if (handle != -1)

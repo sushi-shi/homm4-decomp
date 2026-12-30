@@ -43,11 +43,11 @@ protected:
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_button*                    m_buy_button;
-	t_text_window*               m_price_window;
-	int                          m_price;
+	t_text_window*               m_cost_window;
+	int                          m_cost;
 	t_creature_select_window*    m_hero_window;
 	t_single_use_object const*   m_object;
-	int                          m_funds; // the gold of the player
+	int                          m_gold; // of the player
 	t_player*                    m_player;
 	std::string                  m_rejected_text; // Dead in retail (never used)
 	t_skill_type                 m_skills[2];

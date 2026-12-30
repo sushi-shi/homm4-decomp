@@ -139,12 +139,12 @@ void t_army::init()
 	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
-	m_in_owner_army_list = false;
-	m_in_owner_graveyard_list = false;
-	m_in_owner_object_list = false;
+	m_is_in_owner_army_list = false;
+	m_is_in_owner_graveyard_list = false;
+	m_is_in_owner_object_list = false;
 	m_scouting_range = 0;
 	m_ai_wander_direction = -1;
-	m_initial_importance = k_ai_importance_normal;
+	m_ai_importance = k_ai_importance_normal;
 	m_sleeping = false;
 	m_add_start_creatures = false;
 	std::fill(m_built_in_events, m_built_in_events + k_army_scriptable_event_count,
@@ -165,9 +165,9 @@ void t_army::add_to_owner_army_list()
 
 	if (owner == NULL)
 		return;
-	if (!m_in_owner_army_list && !empty())
+	if (!m_is_in_owner_army_list && !empty())
 	{
-		m_in_owner_army_list = true;
+		m_is_in_owner_army_list = true;
 		owner->add_army(this);
 	}
 }
@@ -181,9 +181,9 @@ void t_army::add_to_owner_graveyard_list()
 
 	if (owner == NULL)
 		return;
-	if (!m_in_owner_graveyard_list && !empty())
+	if (!m_is_in_owner_graveyard_list && !empty())
 	{
-		m_in_owner_graveyard_list = true;
+		m_is_in_owner_graveyard_list = true;
 		owner->add_graveyard(this);
 	}
 }
@@ -194,9 +194,9 @@ void t_army::add_to_owner_object_list()
 
 	if (owner == NULL)
 		return;
-	if (!m_in_owner_object_list)
+	if (!m_is_in_owner_object_list)
 	{
-		m_in_owner_object_list = true;
+		m_is_in_owner_object_list = true;
 		owner->add_object(this);
 	}
 }
@@ -204,9 +204,9 @@ void t_army::add_to_owner_object_list()
 VA(0x00520a60, 0x32)
 void t_army::remove_from_owner_army_list()
 {
-	if (m_in_owner_army_list)
+	if (m_is_in_owner_army_list)
 	{
-		m_in_owner_army_list = false;
+		m_is_in_owner_army_list = false;
 
 		t_player* owner = get_owner();
 
@@ -218,9 +218,9 @@ void t_army::remove_from_owner_army_list()
 VA(0x00520aa0, 0x32)
 void t_army::remove_from_owner_graveyard_list()
 {
-	if (m_in_owner_graveyard_list)
+	if (m_is_in_owner_graveyard_list)
 	{
-		m_in_owner_graveyard_list = false;
+		m_is_in_owner_graveyard_list = false;
 
 		t_player* owner = get_owner();
 
@@ -232,9 +232,9 @@ void t_army::remove_from_owner_graveyard_list()
 VA(0x00520ae0, 0x45)
 void t_army::remove_from_owner_object_list()
 {
-	if (m_in_owner_object_list)
+	if (m_is_in_owner_object_list)
 	{
-		m_in_owner_object_list = false;
+		m_is_in_owner_object_list = false;
 
 		t_player* owner = get_owner();
 
@@ -586,14 +586,14 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 		if (count == 0)
 			continue;
 
-		int value = creature->get_experience_value(1);
-		int max_count = experience / value;
+		int experience_value = creature->get_experience_value(1);
+		int max_count = experience / experience_value;
 
 		if (max_count < count)
 			count = max_count;
 		if (count == 0)
 			continue;
-		experience -= count * value;
+		experience -= count * experience_value;
 		result.add(creature->get_creature_type(), count);
 	}
 }
@@ -648,14 +648,14 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 		if (count == 0)
 			continue;
 
-		int value = creature->get_experience_value(1);
-		int max_count = experience / value;
+		int experience_value = creature->get_experience_value(1);
+		int max_count = experience / experience_value;
 
 		if (max_count < count)
 			count = max_count;
 		if (count == 0)
 			continue;
-		experience -= count * value;
+		experience -= count * experience_value;
 		result.add(creature->get_creature_type(), count);
 	}
 }
@@ -1041,7 +1041,7 @@ bool t_army::write_object(std::streambuf& stream) const
 	put<int>(stream, m_initial_growth);
 	put<int>(stream, m_initial_hero_experience);
 	put<signed char>(stream, m_ai_wander_direction);
-	put<unsigned char>(stream, m_initial_importance);
+	put<unsigned char>(stream, m_ai_importance);
 	return true;
 }
 
@@ -1102,9 +1102,9 @@ bool t_army::read(std::streambuf& stream, int version)
 	if (version >= k_version_with_ai_wander_direction)
 		m_ai_wander_direction = get<signed char>(stream);
 	if (version < k_version_with_ai_importance)
-		m_initial_importance = k_ai_importance_normal;
+		m_ai_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	m_trigger_location = m_position;
 	return true;
 }
@@ -1190,10 +1190,10 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	else
 		m_boat_type = k_town_none;
 	if (version < k_army_map_version_with_ai_importance)
-		m_initial_importance = k_ai_importance_normal;
+		m_ai_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
-	set_importance(m_initial_importance);
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
+	set_importance(m_ai_importance);
 	if (version < k_army_map_version_with_start_creatures)
 		m_add_start_creatures = false;
 	else
@@ -1968,13 +1968,13 @@ void t_army::trigger_events()
 	m_trigger_location = m_position;
 	if (tile.is_trigger(position.on_bridge))
 	{
-		int const* number = tile.triggers_begin(position.on_bridge);
+		int const* trigger = tile.triggers_begin(position.on_bridge);
 		int const* end = tile.triggers_end(position.on_bridge);
 
 		std::vector<t_counted_ptr<t_adventure_object> > objects;
 
-		while (number != end)
-			objects.push_back(t_counted_ptr<t_adventure_object>(&map->get_adv_object(*number++)));
+		while (trigger != end)
+			objects.push_back(t_counted_ptr<t_adventure_object>(&map->get_adv_object(*trigger++)));
 
 		bool                                                      triggered = false;
 		std::vector<t_counted_ptr<t_adventure_object> >::iterator object = objects.begin();

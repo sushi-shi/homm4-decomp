@@ -185,9 +185,9 @@ void t_army_list_window::set_army_array(t_army_array* armies)
 }
 
 DATA_AT(0x00a99ea8)
-static t_external_string const k_text_hero("army_list_right_click_hero.misc");
+static t_external_string const k_text_right_click_hero("army_list_right_click_hero.misc");
 DATA_AT(0x00a99e90)
-static t_external_string const k_text_creature("army_list_right_click_creature.misc");
+static t_external_string const k_text_right_click_creature("army_list_right_click_creature.misc");
 
 // Shows the part of the image of a bar that the value makes of the maximum.
 static void set_bar_height(int value, int maximum, t_window* bar, t_window* image, t_window* window, std::string const& text)
@@ -228,12 +228,12 @@ void t_army_list_window::update()
 		{
 			std::string hero_text;
 
-			hero_text = replace_keywords(k_text_hero, "%name", hero->get_name(false), "%level",
+			hero_text = replace_keywords(k_text_right_click_hero, "%name", hero->get_name(false), "%level",
 			                             format_string("%i", hero->get_level()), "%class", hero->get_class_name());
 			text = replace_keywords(hero_text, "%align", get_alignment_name(hero->get_alignment()));
 		}
 		else
-			text = replace_keywords(k_text_creature, "%number", format_string("%i", leader.get_number()), "%name",
+			text = replace_keywords(k_text_right_click_creature, "%number", format_string("%i", leader.get_number()), "%name",
 			                        leader.get_name(false));
 		item.portrait->set_right_click_text(text);
 		if (item.portrait->get_bitmap() != NULL)

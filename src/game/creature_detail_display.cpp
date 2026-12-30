@@ -80,7 +80,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_health_text = create_text("creature_health", "health_text", k_text_hit_points, 0);
 	m_damage_text = create_text("creature_damage", "damage_text", k_text_damage, 0);
 	m_movement_text = create_text("creature_move", "move_text", k_text_movement, 12);
-	m_spell_points_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
+	m_mana_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
 
 	t_screen_point position; // Dead in retail (never used)
 
@@ -140,8 +140,8 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_damage_text->set_center_horizontal();
 	m_movement_text->set_visible(army != NULL);
 	m_movement_text->set_center_horizontal();
-	m_spell_points_text->set_visible(army != NULL);
-	m_spell_points_text->set_center_horizontal();
+	m_mana_text->set_visible(army != NULL);
+	m_mana_text->set_center_horizontal();
 	m_luck_icon->set_visible(army != NULL);
 	m_morale_icon->set_visible(army != NULL);
 	if (army == NULL)
@@ -185,7 +185,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	int movement = army->get_movement(stack) / k_basic_terrain_cost;
 
 	m_movement_text->set_text(format_string("%i / %i", movement, maximum));
-	m_spell_points_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
+	m_mana_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
 	m_morale_icon->set_creature(&stack, army);
 	m_morale_icon->update();
 	m_luck_icon->set_creature(&stack);
@@ -223,7 +223,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 	if (window != NULL)
 		window->set_right_justified(true);
 
-	// Dead in retail (never read). The name is ours.
+	// Dead in retail (never read).
 	t_text_window* label_window = create_text(label_name, label, height);
 
 	return window;

@@ -48,13 +48,13 @@ t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 DATA_AT(0x00aa62b0)
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
 DATA_AT(0x00aa6298)
-static t_external_string const    k_not_enough_slots("not_enough_slots.castle_window");
+static t_external_string const    k_text_not_enough_slots("not_enough_slots.castle_window");
 DATA_AT(0x00aa6280)
-static t_external_string const    k_not_enough_creatures("not_enough_creatures.castle_window");
+static t_external_string const    k_text_not_enough_creatures("not_enough_creatures.castle_window");
 DATA_AT(0x00aa6268)
-static t_external_string const    k_weekly_growth("weekly_growth.castle_window");
+static t_external_string const    k_text_weekly_growth("weekly_growth.castle_window");
 DATA_AT(0x00aa6250)
-static t_external_string const    k_creatures_recruited("creatures_recruited.castle_window");
+static t_external_string const    k_text_creatures_recruited("creatures_recruited.castle_window");
 
 VA(0x005c1a90, 0x151e)
 t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int discount)
@@ -426,7 +426,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 
 	if (growth < 1)
 		growth = 1;
-	text = replace_keywords(k_weekly_growth, "%number", format_string("%i", growth));
+	text = replace_keywords(k_text_weekly_growth, "%number", format_string("%i", growth));
 	window.m_growth_text->set_text(text);
 }
 
@@ -605,12 +605,12 @@ void t_castle_window::purchase_all_click(t_button* button)
 	}
 	if (!has_creatures)
 	{
-		ok_dialog(k_not_enough_creatures, false);
+		ok_dialog(k_text_not_enough_creatures, false);
 		return;
 	}
 	if (!has_space)
 	{
-		ok_dialog(k_not_enough_slots, false);
+		ok_dialog(k_text_not_enough_slots, false);
 		return;
 	}
 	if (!has_bought)
@@ -622,7 +622,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 	t_screen_point  point = get_mouse_screen_position();
 	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
-	dialog->set_text(k_creatures_recruited);
+	dialog->set_text(k_text_creatures_recruited);
 	for (i = 0; i < types.size(); i++)
 		dialog->add_creature(types[i], counts[i], false);
 	dialog->add_ok_button();

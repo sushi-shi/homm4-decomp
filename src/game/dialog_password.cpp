@@ -46,9 +46,9 @@ t_dialog_password::t_dialog_password(bool is_new, t_player_color color, t_window
 	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("password.text")->get_rect();
-	m_edit_window = new t_text_edit_window(get_font(16), rect, background, "", t_pixel_24(0, 0, 0));
-	m_edit_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	set_help(m_edit_window, help, "password");
+	m_password_edit = new t_text_edit_window(get_font(16), rect, background, "", t_pixel_24(0, 0, 0));
+	m_password_edit->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	set_help(m_password_edit, help, "password");
 
 	t_button* button;
 
@@ -78,7 +78,7 @@ t_dialog_password::~t_dialog_password()
 VA(0x006ee140, 0x175)
 void t_dialog_password::ok_clicked()
 {
-	m_password = m_edit_window->get_text();
+	m_password = m_password_edit->get_text();
 	m_modal_result = 1;
 	close();
 }

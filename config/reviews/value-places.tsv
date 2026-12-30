@@ -780,12 +780,12 @@ column {8} of t_transition_mask::k_offsets	8	-	1	index	where a column of the mas
 column {8} of t_transition_mask::k_offsets	20	-	1	index	where a column of the mask starts in the data
 column {9} of t_transition_mask::k_offsets	10	-	1	index	where a column of the mask starts in the data
 column {9} of t_transition_mask::k_offsets	25	-	1	index	where a column of the mask starts in the data
-enumeration t_artifact_level	-1	-	1	no name	no level of an artifact: t_artifact_level has no value for none; the cast is the default of the keyword map
+enumeration t_artifact_level	-1	-	1	named	k_artifact_level_none
 enumeration t_artifact_type	0	-	1	index	start of the loop over all artifacts; every such loop of the game says (0)
-enumeration t_creature_bank_type	-1	-	1	no name	-1: no such keyword; t_creature_bank_type has no enumerator for it
-enumeration t_script_action_type	-1	-	1	no name	unknown keyword; the enumeration has no enumerator for it
-enumeration t_script_boolean_expression_type	-1	-	1	no name	unknown keyword; the enumeration has no enumerator for it
-enumeration t_script_numeric_expression_type	-1	-	1	no name	unknown keyword; the enumeration has no enumerator for it
+enumeration t_creature_bank_type	-1	-	1	named	k_bank_none
+enumeration t_script_action_type	-1	-	1	named	k_script_action_none, beside get_script_action_type()
+enumeration t_script_boolean_expression_type	-1	-	1	named	k_script_boolean_none
+enumeration t_script_numeric_expression_type	-1	-	1	named	k_script_numeric_none
 index of -::do_adventure_map_dialogs::setups	0	-	1	index	first or fixed element
 index of -::g_transition_ids[]	0	-	1	index	first or fixed element
 index of -::is_table_entry(row)	0	-	1	index	character of a text
@@ -1246,7 +1246,7 @@ local -::offset_to_direction::result	0	-	1	number
 local -::parse_layer_name::frame	1	-	1	number	frames count from 1
 local -::pick_spell::number	0	-	1	number	
 local -::read_objects::count	0	-	1	number	
-local -::read_table_helper::portrait_biographies	-1	-	1	no name	the portrait has no biography
+local -::read_table_helper::portrait_biographies	-1	-	1	named	k_no_biography
 local -::read_visibility_data::old_data	3	-	1	arithmetic	mask of two bits
 local -::read_visibility_data::shift	0	-	1	number	
 local -::reconstruct_stack_from_map::kind	-1	-	1	no name	stack in a map: -1 empty, 0 creatures, 1 hero
@@ -1690,7 +1690,7 @@ local t_adventure_ai::move_current_army::i	2	-	1	number
 local t_adventure_ai::move_current_army::i	5	-	1	number	
 local t_adventure_ai::process_wandering_army::chance	2	-	1	amount	
 local t_adventure_ai::process_wandering_army::chance	3	-	1	amount	
-local t_adventure_ai::process_wandering_army::direction	-1	-	2	no name	a direction, -1: none; t_direction has no name for it
+local t_adventure_ai::process_wandering_army::direction	-1	-	2	named	k_no_wander_direction
 local t_adventure_ai::process_wandering_army::tries	0	-	1	number	
 local t_adventure_ai::process_wandering_army::tries	2	-	1	number	
 local t_adventure_ai::read::ai_version	1	-	1	version	
@@ -2571,7 +2571,7 @@ member -::t_terrain_texture::preferred	0	-	6	index	table: texture of the terrain
 member -::t_terrain_texture::preferred	1	-	2	index	table: texture of the terrain
 member -::t_texture_info::count	1	-	3	amount	table: number of textures
 member -::t_texture_info::count	2	-	28	amount	table: number of textures
-member -::t_type_string::subtype	-1	-	5	no name	any subtype; no town
+member -::t_type_string::subtype	-1	-	5	named	k_any_subtype
 member ::::_GUID::Data1	1296946175	-	1	number	bytes of a GUID
 member ::::_GUID::Data2	43154	-	1	number	bytes of a GUID
 member ::::_GUID::Data3	18590	-	1	number	bytes of a GUID
@@ -2633,7 +2633,7 @@ member ::z_stream_s::avail_out	8192	k_buffer_size	0	length	no bare number
 member abstract_stationary_adv_object_details::t_impl::m_flag_subimage	0	-	1	number	
 member abstract_stationary_adv_object_details::t_impl::m_time_offset	0	-	1	number	
 member copy_on_write_ptr_details::t_body::count	1	-	2	amount	
-member std::pair::second in actor_sequence.cpp	-1	-	4	no name	-1: the type has no such subtype
+member std::pair::second in actor_sequence.cpp	-1	-	4	named	k_no_subtype: the type has none of that keyword
 member std::pair::second in actor_sequence.cpp	0	-	1	number	
 member std::pair::second in adventure_map.cpp	-1	-	3	no name	-1: the ferry has no group yet
 member std::pair::second in network_player_map.cpp	-1	-	1	no name	a network id, -1: no such player
@@ -2660,7 +2660,7 @@ member t_abstract_combat_object::m_shadow_displacement	0	-	3	number
 member t_abstract_resource_cache_base::m_data_size	0	-	2	number	
 member t_abstract_target::m_wounds	0	-	15	number	
 member t_abstract_tile::m_has_rock_terrain_transition	0	-	1	number	a flag of one bit
-member t_abstract_tile::m_terrain_subtype	0	-	3	index	the first variant of the terrain
+member t_abstract_tile::m_terrain_subtype	0	-	3	partly	k_grass_dry for a battlefield; the 0 of t_abstract_tile would be k_water_shallow, but choose_next_month_creature of adventure_map allows no further names in abstract_tile.h; a river has one look
 member t_abstract_tile_vertex::m_height	0	-	1	geometry	
 member t_actor::m_frame	0	-	2	index	the first frame
 member t_actor::m_frame_count	1	-	1	number	
@@ -2783,7 +2783,7 @@ member t_animated_window::m_start	0	-	3	index	first frame of a range
 member t_animation_base::m_frame_delay	100	-	1	amount	milliseconds
 member t_area_effect_point::m_range_factor	0	-	1	amount	
 member t_area_effect_point::m_unknown_24	0	-	1	number	unknown member
-member t_army::m_ai_wander_direction	-1	-	1	no name	no direction yet; t_direction has no value for none, the parameter is an int
+member t_army::m_ai_wander_direction	-1	-	1	named	k_no_wander_direction
 member t_army::m_initial_creature_experience	-1	-	2	amount	not computed yet
 member t_army::m_initial_creature_experience	0	-	1	amount	
 member t_army::m_initial_growth	-1	-	1	amount	not computed yet
@@ -2809,11 +2809,11 @@ member t_army_mover::m_steps_left	0	-	2	amount
 member t_army_mover::m_steps_left	1	-	2	amount	
 member t_artifact::m_is_combined	0	-	1	number	an unsigned char written as a truth value
 member t_artifact_effect::m_amount	0	-	2	amount	
-member t_artifact_prop::t_combined_effect::m_set	0	-	1	no name	number of the set of artifacts, the same as in get_combined_effect of default_artifacts.cpp
-member t_artifact_prop::t_combined_effect::m_set	1	-	1	no name	number of the set of artifacts, the same as in get_combined_effect of default_artifacts.cpp
-member t_artifact_prop::t_combined_effect::m_set	2	-	1	no name	number of the set of artifacts, the same as in get_combined_effect of default_artifacts.cpp
-member t_artifact_prop::t_combined_effect::m_set	3	-	1	no name	number of the set of artifacts, the same as in get_combined_effect of default_artifacts.cpp
-member t_artifact_prop::t_combined_effect::m_set	4	-	1	no name	number of the set of artifacts, the same as in get_combined_effect of default_artifacts.cpp
+member t_artifact_prop::t_combined_effect::m_set	0	-	1	named	k_combination_light_and_darkness
+member t_artifact_prop::t_combined_effect::m_set	1	-	1	named	k_combination_balance
+member t_artifact_prop::t_combined_effect::m_set	2	-	1	named	k_combination_tiger
+member t_artifact_prop::t_combined_effect::m_set	3	-	1	named	k_combination_music
+member t_artifact_prop::t_combined_effect::m_set	4	-	1	named	k_combination_archmage
 member t_artifact_prop::t_fragment::m_count	4	-	1	amount	parts of the statue
 member t_artifact_prop::t_spell_charges_base::m_spell_points	0	-	1	amount	
 member t_attack_angle::angle	0	-	1	number	
@@ -2849,7 +2849,7 @@ member t_battlefield_cell::m_is_forbidden	0	-	1	number	a byte or bit field given
 member t_battlefield_cell::m_is_obscured	0	-	1	number	a byte or bit field given back as a bool
 member t_battlefield_cell::m_is_obstacle_allowed	0	-	1	number	a byte or bit field given back as a bool
 member t_battlefield_cell::m_is_quicksand	0	-	1	number	a byte or bit field given back as a bool
-member t_battlefield_cell::m_terrain_subtype	0	-	4	no name	first of the two looks of the grass; the numbers count for each terrain
+member t_battlefield_cell::m_terrain_subtype	0	-	4	named	k_grass_dry
 member t_battlefield_cell::m_terrain_type	9	k_basic_terrain_count k_terrain_river	0	coincidence	only names: k_terrain_river as a terrain, k_basic_terrain_count as a limit
 member t_battlefield_cell_vertex::m_height	0	-	1	geometry	
 member t_battlefield_cell_vertex::m_height	256	-	1	geometry	limit in an assert
@@ -2877,7 +2877,7 @@ member t_blended_bitmap_window::m_alpha	0	-	5	amount	opacity of nothing
 member t_cache_base::m_reference_count	0	-	3	amount	
 member t_cache_base::m_size	0	-	1	amount	
 member t_campaign_position_choice::m_max_human_positions	1	-	1	amount	
-member t_campaign_position_choice::t_position::portrait	-1	-	1	no name	no portrait; find_hero_portrait gives the same -1
+member t_campaign_position_choice::t_position::portrait	-1	-	1	named	k_no_portrait
 member t_caravan::m_arrival_day	-1	-	5	number	no day: only the town counts for the search
 member t_caravan::m_id	0	-	2	number	no id yet, a running number
 member t_caravan::m_owner_number	-1	-	5	no name	the number of no player; k_player_none is a color and does not fit
@@ -3426,17 +3426,17 @@ member t_dialog_choose_lord::t_hero_display::hero	-1	-	3	partly	t_dialog_choose_
 member t_dialog_file::m_first_file	0	-	2	index	first of a list
 member t_dialog_file::m_selected_file	0	-	1	index	first of a list
 member t_dialog_kingdom_trade::m_amount	0	-	3	amount	
-member t_dialog_kingdom_trade::m_material	-1	-	1	no name	-1: no material chosen; t_material has no none
+member t_dialog_kingdom_trade::m_material	-1	-	1	named	k_no_material
 member t_dialog_kingdom_trade::m_selected_flag	-1	-	1	named	t_dialog_kingdom_trade::k_no_flag
 member t_dialog_kingdom_trade::m_selected_flag	0	-	1	index	first of a list
 member t_dialog_magic_gem::m_hero_index	0	-	1	index	first of a list
 member t_dialog_marketplace::m_exchange_rate	2	-	1	number	
 member t_dialog_marketplace::m_exchange_rate	3	-	1	number	
 member t_dialog_marketplace::m_market_amount	0	-	3	number	
-member t_dialog_marketplace::m_market_material	-1	-	2	no name	-1: no material chosen; t_material has no none
+member t_dialog_marketplace::m_market_material	-1	-	2	named	k_no_material
 member t_dialog_marketplace::m_maximum	0	-	1	amount	
 member t_dialog_marketplace::m_player_amount	0	-	4	number	
-member t_dialog_marketplace::m_player_material	-1	-	2	no name	-1: no material chosen; t_material has no none
+member t_dialog_marketplace::m_player_material	-1	-	2	named	k_no_material
 member t_dialog_resurrect::m_price	0	-	3	number	
 member t_dialog_school_of_magic::m_cost	0	-	5	number	
 member t_dialog_school_of_magic::m_skill_index	0	-	2	index	first of a list
@@ -3478,14 +3478,14 @@ member t_graphics_mode::width	1280	-	1	named	k_high_resolution_width
 member t_hero::m_ai_player_number	-1	-	2	no name	-1: no player number; k_player_none is a color
 member t_hero::m_ai_spell_offense	-1	-	2	number	-1 and 0: nothing computes it
 member t_hero::m_ai_spell_offense	0	-	1	number	-1 and 0: nothing computes it
-member t_hero::m_biography_id	-1	-	2	no name	-1: no biography of the game
+member t_hero::m_biography_id	-1	-	2	named	k_no_biography
 member t_hero::m_experience	0	-	2	number	
 member t_hero::m_last_toughness_offer	0	-	3	number	level, 0 for never
-member t_hero::m_level	0	-	1	number	
+member t_hero::m_level	0	-	1	named	k_hero_level_from_skills
 member t_hero::m_level	1	-	2	number	
 member t_hero::m_nobility_priority	0	-	8	number	
 member t_hero::m_nobility_town_id	0	-	6	no name	0: no town; global ids begin at 1
-member t_hero::m_portrait_id	-1	-	3	no name	-1: no portrait chosen
+member t_hero::m_portrait_id	-1	-	3	named	k_random_portrait
 member t_hero::m_spell_points	0	-	1	number	
 member t_hero::m_spell_points	1000	-	1	number	
 member t_hero::m_sphinx_count	0	-	1	number	
@@ -3530,13 +3530,13 @@ member t_kingdom_overview_window::m_selected_army	0	-	1	index	first of a list
 member t_kingdom_overview_window::m_selected_hero	0	-	2	index	first of a list
 member t_level_map_point_2d::level	-4	-	1	geometry	definition of a place that cannot be
 member t_level_map_point_2d::level	-1	-	7	geometry	-1: no place, or one step back
-member t_level_map_point_2d::level	0	-	32	geometry	
-member t_level_map_point_2d::level	1	-	1	geometry	
+member t_level_map_point_2d::level	0	-	32	partly	k_map_level_surface for the gates; the others are the only level of a battlefield, or stand beside row and column -1 for no place
+member t_level_map_point_2d::level	1	-	1	named	k_map_level_underground
 member t_luck_object::m_bonus	1	-	3	amount	bonus to a statistic, luck or morale
 member t_mage_guild_window::m_current_page	0	-	5	index	page of a list
 member t_mage_guild_window::m_current_page	1	-	1	index	page of a list
 member t_mage_guild_window::m_first_hero	0	-	1	index	first of a list
-member t_magi_hut::m_old_level	-1	-	1	no name	-1: no level kept yet
+member t_magi_hut::m_old_level	-1	-	1	number	start value; activate_trigger() sets the level before anything reads it
 member t_magi_hut::m_team	-1	-	2	no name	-1: no team
 member t_map_header::human_player_count	0	-	2	number	
 member t_map_header::human_player_count	1	-	4	number	
@@ -3611,13 +3611,13 @@ member t_map_point_2d::row	91	-	1	geometry
 member t_map_point_3d::height	0	-	20	geometry	
 member t_map_renderer::t_impl::m_last_update_time	0	-	2	amount	
 member t_map_renderer::t_impl::m_team_view	-1	-	1	no name	-1: no team; k_team_view_nothing (6) is another view
-member t_map_renderer::t_impl::m_view_level	0	-	3	no name	0: the surface; levels of a map have no names
+member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
 member t_material_amount::amount	0	-	1	number	
 member t_metatile_map::t_impl::m_metatiles_per_level	0	-	1	number	
 member t_metatile_map::t_impl::t_row_data::end	0	-	1	number	
 member t_metatile_map::t_tile_info::m_metatile_point_count	0	-	1	number	
 member t_metatile_map::t_tile_info::m_metatile_point_count	1	-	2	number	
-member t_mini_map_renderer::t_impl::m_view_level	0	-	1	no name	0: the surface; levels of a map have no names
+member t_mini_map_renderer::t_impl::m_view_level	0	-	1	named	k_map_level_surface
 member t_move_missile::m_rise	0	-	1	number	
 member t_mp3_stream::m_stream	0	-	3	library	0: no stream of the decoder; Mss.h makes HASISTREAM a number and has no name for none
 member t_network_application_description::m_password	0	-	1	number	end of a text
@@ -3805,7 +3805,7 @@ member t_profile_marker::m_time_total	0	-	1	number
 member t_progress_handler::m_maximum	0	-	3	number	
 member t_progress_handler::m_progress	0	-	2	number	
 member t_puzzle_window::m_alpha	0	-	3	number	
-member t_puzzle_window::m_selected_color	-1	-	1	type	-1: no color of an obelisk; the member is cast to t_obelisk_color, which has no none
+member t_puzzle_window::m_selected_color	-1	-	1	named	k_no_obelisk_color
 member t_quad::bottom	0	-	1	geometry	
 member t_quad::left	0	-	1	geometry	
 member t_quad::right	0	-	1	geometry	
@@ -4303,11 +4303,11 @@ parameter get_charmed_creatures(power)	100	-	1	number
 parameter get_combat_movement(amount)	-600	-	1	amount	
 parameter get_combat_movement(amount)	-300	-	1	amount	
 parameter get_combat_movement(amount)	600	-	2	amount	
-parameter get_combined_effect(set)	0	-	3	no name	set of artifacts: 0 Guardian Angel, 1 Magic Mirror, 2 tiger, 3 Song of Peace, 4 archmage
-parameter get_combined_effect(set)	1	-	4	no name	set of artifacts: 0 Guardian Angel, 1 Magic Mirror, 2 tiger, 3 Song of Peace, 4 archmage
-parameter get_combined_effect(set)	2	-	4	no name	set of artifacts: 0 Guardian Angel, 1 Magic Mirror, 2 tiger, 3 Song of Peace, 4 archmage
-parameter get_combined_effect(set)	3	-	4	no name	set of artifacts: 0 Guardian Angel, 1 Magic Mirror, 2 tiger, 3 Song of Peace, 4 archmage
-parameter get_combined_effect(set)	4	-	6	no name	set of artifacts: 0 Guardian Angel, 1 Magic Mirror, 2 tiger, 3 Song of Peace, 4 archmage
+parameter get_combined_effect(set)	0	-	3	named	k_combination_light_and_darkness
+parameter get_combined_effect(set)	1	-	4	named	k_combination_balance
+parameter get_combined_effect(set)	2	-	4	named	k_combination_tiger
+parameter get_combined_effect(set)	3	-	4	named	k_combination_music
+parameter get_combined_effect(set)	4	-	6	named	k_combination_archmage
 parameter get_creature_name(count)	-1	-	1	amount	1 or many; -1 for any number
 parameter get_creature_name(count)	1	-	4	amount	1 or many; -1 for any number
 parameter get_creature_name(count)	2	-	6	amount	1 or many; -1 for any number
@@ -4462,7 +4462,7 @@ parameter operator*(factor) in player.cpp	2	-	1	arithmetic
 parameter operator/(divisor) in adventure_frame.cpp	2	-	60	arithmetic	
 parameter operator/(divisor) in draw_terrain.h	2	-	6	arithmetic	
 parameter pause(time)	3000	-	1	amount	milliseconds; k_text_duration is another 3000
-parameter place_terrain(texture)	0	-	2	index	the first texture of the terrain
+parameter place_terrain(texture)	0	-	2	index	a river, which has one look
 parameter player_can_afford(gold)	2000	k_price price	0	amount	no bare number here
 parameter put(value)	0	k_artifact_map_version k_artifact_version k_combat_actor_version k_compound_object_version k_current_version k_file_version k_overlay_image k_path_data_version k_path_point_version k_path_version k_place_town k_skill_set_version k_spell_map_version k_town_type_set_version k_version	19	transport	versions, counts and "nothing follows"; in creature_array 0: an empty stack, a kind without a name
 parameter put(value)	1	k_footprint_version k_place_garrison k_stationary_object_version k_underlay_image k_version	17	transport	versions and "something follows"; in creature_array 1: creatures, a kind without a name
@@ -4522,7 +4522,7 @@ parameter std::vector::resize(_N)	7	k_panel_count k_player_color_count k_row_arr
 parameter std::vector::vector<_Ty, _A>(_N)	1	-	6	number	
 parameter std::vector::vector<_Ty, _A>(_N)	2	-	2	number	
 parameter std::vector::vector<_Ty, _A>(_N)	4	-	3	number	
-parameter std::vector::vector<_Ty, _A>(_V)	-1	-	1	no name	-1: the portrait has no hero
+parameter std::vector::vector<_Ty, _A>(_V)	-1	-	1	named	k_no_biography, an enumerator: a constant would have an address here
 parameter std::vector::vector<_Ty, _A>(_V)	0	-	2	number	
 parameter t_abstract_adv_object::draw_subimage_to(opacity)	8	-	1	amount	an opacity, half of k_opaque_alpha; k_covering_alpha stands in battlefield.cpp
 parameter t_abstract_adv_object::draw_subimage_to(subimage) in abstract_adv_actor.cpp	0	-	3	index	the pictures of an object, counted: which ones there are changes with highlight and flag
@@ -4588,8 +4588,8 @@ parameter t_adventure_ai::apply_trim(last_step)	-1	-	1	no name	a step of the pat
 parameter t_adventure_ai::apply_trim(step)	-1	-	1	no name	a step of the path, -1: none
 parameter t_adventure_ai::apply_trim(step)	0	-	1	index	the first step
 parameter t_adventure_ai::log_path(trimmed_step)	-1	-	1	no name	a step of the path, -1: none
-parameter t_adventure_ai::select_wandering_destination(direction)	-1	-	3	no name	a direction, -1: none; t_direction has no name for it
-parameter t_adventure_ai::select_wandering_destination(new_direction)	-1	-	1	no name	a direction, -1: none; t_direction has no name for it
+parameter t_adventure_ai::select_wandering_destination(direction)	-1	-	3	named	k_no_wander_direction
+parameter t_adventure_ai::select_wandering_destination(new_direction)	-1	-	1	named	k_no_wander_direction
 parameter t_adventure_frame::net_send_full_update(player_id)	0	-	3	no name	a network id, 0: nobody
 parameter t_adventure_frame::process_arriving_caravans_generate_external_armies(full_count)	0	-	1	amount	
 parameter t_adventure_frame::process_arriving_caravans_generate_external_armies(occupied_count)	0	-	1	amount	
@@ -4600,12 +4600,12 @@ parameter t_adventure_frame::run_army_dialog(selected)	-1	-	3	no name	a slot, -1
 parameter t_adventure_frame::set_resolution(resolution)	800	-	3	named	k_low_resolution_width
 parameter t_adventure_frame::set_resolution(resolution)	1024	-	1	named	k_medium_resolution_width
 parameter t_adventure_frame::set_resolution(resolution)	1280	-	2	named	k_high_resolution_width
-parameter t_adventure_frame::set_view_level(level)	0	-	1	no name	a level of the map: 0 surface, 1 underground
-parameter t_adventure_frame::set_view_level(level)	1	-	1	no name	a level of the map: 0 surface, 1 underground
+parameter t_adventure_frame::set_view_level(level)	0	-	1	named	k_map_level_surface
+parameter t_adventure_frame::set_view_level(level)	1	-	1	named	k_map_level_underground
 parameter t_adventure_map::assign_global_id(global_id)	0	-	1	no name	a global id, 0: no object
 parameter t_adventure_map::corners_block(direction)	1	-	1	arithmetic	the lowest bit of a direction: along a side of the cells or across
 parameter t_adventure_map::get_adventure_object_with_gid(global_id)	0	-	1	no name	a global id, 0: no object
-parameter t_adventure_map::get_obelisk_list(color)	-1	-	1	no name	the color of an obelisk, -1: all
+parameter t_adventure_map::get_obelisk_list(color)	-1	-	1	named	k_all_obelisk_colors
 parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h	0	-	1	no name	a global id, 0: no object
 parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h#2	0	-	1	no name	a global id, 0: no object
 parameter t_adventure_map::get_random_parchment(level)	1	-	2	number	the level of a spell
@@ -4920,11 +4920,11 @@ parameter t_network_join::scrollbar_move(position)	1	-	5	index	first of a list
 parameter t_network_manager::send(player_id)	0	-	25	no name	0: all players; DPNID_ALL_PLAYERS_GROUP of dplay8.h, which these files do not see
 parameter t_network_peer::cancel_async_operation(operation)	0	-	1	no name	0: no operation of DirectPlay runs
 parameter t_notification_handler::receive(data)	0	-	1	number	
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype	1	no name	subtype of a treasure: backpack, chest of a mage, treasure chest, sea chest
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	1	k_war_college_subtype	1	no name	subtype of a treasure: backpack, chest of a mage, treasure chest, sea chest
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	2	k_school_of_magic_subtype	1	no name	subtype of a treasure: backpack, chest of a mage, treasure chest, sea chest
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	3	k_school_of_war_subtype	1	no name	subtype of a treasure: backpack, chest of a mage, treasure chest, sea chest
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	5	k_war_institute_subtype	1	no name	subtype of a mana recharger: the mana vortex
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype	1	named	k_travelers_backpack_subtype and k_magic_university_subtype: each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	1	k_war_college_subtype	1	named	k_mages_chest_subtype and k_war_college_subtype: each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	2	k_school_of_magic_subtype	1	named	k_treasure_chest_subtype and k_school_of_magic_subtype: each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	3	k_school_of_war_subtype	1	named	k_sea_chest_subtype and k_school_of_war_subtype: each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	5	k_war_institute_subtype	1	named	k_mana_vortex_subtype and k_war_institute_subtype: each type of objects numbers its own
 parameter t_overlay_adv_object_image_24::read_version(version)	0	-	1	version	the oldest
 parameter t_overlay_adv_object_image_base_base::get_column_depth_offset(column)	0	-	1	geometry	
 parameter t_ownable_garrisonable_adv_object::read_data_from_map(version)	2	k_garrison_map_version_with_garrison k_map_version	0	named	no bare number
@@ -5397,7 +5397,7 @@ variable -::g_guard_experience	166	-	1	amount	table
 variable -::g_guard_experience	750	-	1	amount	table
 variable -::g_guard_experience	2000	-	1	amount	table
 variable -::g_old_music_volume	0	-	1	named	k_loudest
-variable -::g_portrait_to_biography_id_table	-1	-	1	no name	the portrait has no biography
+variable -::g_portrait_to_biography_id_table	-1	-	1	named	k_no_biography
 variable -::get_diagonal_priority::k_diagonal_priority	1	-	1	number	order of priority
 variable -::get_diagonal_priority::k_diagonal_priority	2	-	1	number	order of priority
 variable -::get_diagonal_priority::k_diagonal_priority	3	-	1	number	order of priority

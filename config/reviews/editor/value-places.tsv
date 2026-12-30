@@ -258,7 +258,7 @@ member -::t_cell::stamp	-1	-	1	no name	-1: no stamp yet
 member -::t_choose_position_page::m_portrait_index	0	-	2	number	counter or start value
 member -::t_creature_action_dialog_base::m_quantity	1	-	1	amount	
 member -::t_general_page::m_is_multiplayer	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
-member -::t_general_page::m_portrait_ids	-1	-	3	no name	-1: any portrait
+member -::t_general_page::m_portrait_ids	-1	-	3	named	k_random_portrait
 member -::t_general_page::m_portrait_index	0	-	2	number	counter or start value
 member -::t_general_page::m_stack_count	0	-	3	amount	
 member -::t_hero_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
@@ -329,7 +329,7 @@ member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	named	t_adv
 member t_adv_object_palette_metagroup_page::m_selected_group	-1	-	2	named	t_adv_object_palette_metagroup_page::k_no_group
 member t_adv_object_palette_metagroup_page::m_selected_group	0	-	1	index	
 member t_basic_isometric_map::m_levels	1	-	5	amount	
-member t_campaign_position_choice::t_position::portrait	-1	-	3	no name	-1: any portrait
+member t_campaign_position_choice::t_position::portrait	-1	-	3	named	k_no_portrait
 member t_dialog_template_data::t_impl::m_font_italic_and_charset	0	-	1	number	a plain template has no such field
 member t_dialog_template_data::t_impl::m_font_weight	0	-	1	amount	
 member t_editor_adv_object_type_registration::m_entry	0	k_adv_object_abandoned_mine k_magic_university_subtype k_wall_subtype	0	named	names only, no bare number
@@ -337,8 +337,8 @@ member t_editor_adv_object_type_registration::m_entry	4	k_adv_object_artifact k_
 member t_editor_adventure_tile::m_covering_object_count	0	-	1	number	counter or start value
 member t_editor_creature_stack::m_quantity	0	-	4	amount	0: no fixed number of creatures
 member t_editor_hero::m_class	-1	k_hero_class_none k_random_hero_class	0	named	names only; no class means a random one, so both -1 are meant
-member t_editor_hero::m_level	0	-	4	no name	0: the hero has no level of its own
-member t_editor_hero::m_portrait_id	-1	-	4	no name	-1: any portrait
+member t_editor_hero::m_level	0	-	4	named	k_hero_level_from_skills
+member t_editor_hero::m_portrait_id	-1	-	4	named	k_random_portrait
 member t_editor_multi_scenario_campaign::t_impl::m_map_ids	-1	-	1	no name	-1: no map
 member t_editor_multi_scenario_campaign::t_impl::m_map_ids	0	-	2	number	an id, or the range of all ids
 member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	-1	-	1	no name	-1: no map
@@ -357,8 +357,8 @@ member t_elevation_tool_options_dialog::m_brush_size	1	-	1	index	number of a siz
 member t_elevation_tool_options_dialog::m_max_distance	1	-	1	index	number of a size in the list of the tool
 member t_eraser_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
 member t_idle_processor::m_suspend_count	1	-	3	number	counter or start value
-member t_level_map_point_2d::level	0	-	12	no name	level of the map: 0 the ground, 1 below it
-member t_level_map_point_2d::level	1	-	5	no name	level of the map: 0 the ground, 1 below it
+member t_level_map_point_2d::level	0	-	12	partly	k_map_level_surface; the others are the only level of the cells that a brush of heights changes
+member t_level_map_point_2d::level	1	-	5	named	k_map_level_underground
 member t_main_frame::m_find_index	0	-	1	amount	
 member t_main_frame::m_num_tool_bar_ids	0	-	1	number	counter or start value
 member t_map_point_2d::column	-1	-	10	geometry	
@@ -375,8 +375,8 @@ member t_map_point_2d::row	2	-	1	geometry
 member t_map_point_2d::row	4	k_tiles_per_metatile	1	coincidence	size of a brush, not the tiles of a metatile
 member t_map_point_2d::row	8	-	1	geometry	
 member t_map_point_2d::row	16	k_subtile_count	0	named	names only, no bare number
-member t_map_renderer::t_impl::m_view_level	0	-	3	no name	level of the map: 0 the ground, 1 below it
-member t_map_renderer::t_impl::m_view_level	1	-	1	no name	level of the map: 0 the ground, 1 below it
+member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
+member t_map_renderer::t_impl::m_view_level	1	-	1	named	k_map_level_underground
 member t_map_window::t_impl::m_change_stamp	0	-	2	number	counter or start value
 member t_map_window::t_impl::m_height_change	0	-	1	geometry	
 member t_map_window::t_impl::m_minimized_count	0	-	2	number	counter or start value
@@ -582,8 +582,8 @@ parameter insert_item(data) in ai_data_property_page.cpp	0	FALSE k_ai_importance
 parameter insert_item(data) in ai_data_property_page.cpp	1	TRUE k_ai_importance_high k_gender_male	0	named	names only, no bare number
 parameter insert_item(data) in army_troops_dialog.cpp	0	-	4	number	data of a line that nobody reads
 parameter insert_item(data) in timed_event_list_dialog.h	0	-	4	number	data of a line that nobody reads
-parameter is_valid_level(level)	0	-	1	no name	0: the hero has no level of its own
-parameter is_valid_portrait_id(portrait_id)	-1	-	1	no name	-1: any portrait
+parameter is_valid_level(level)	0	-	1	named	k_hero_level_from_skills
+parameter is_valid_portrait_id(portrait_id)	-1	-	1	named	k_random_portrait
 parameter limit_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
 parameter limit_window_int(minimum)	0	-	4	amount	
 parameter limit_window_int(minimum)	1	-	6	amount	
@@ -627,7 +627,7 @@ parameter t_campaign_doc_body::set_num_levels(num_levels)	1	-	1	amount
 parameter t_campaign_view::set_num_levels(num_levels)	1	-	1	amount	
 parameter t_campaign_view::set_num_levels(num_levels)	2	-	1	amount	
 parameter t_campaign_view_client::on_map_selected(map_id)	-1	-	1	no name	-1: no map
-parameter t_campaign_view_client::on_view_level_changed(level)	0	-	1	no name	level of the map: 0 the ground, 1 below it
+parameter t_campaign_view_client::on_view_level_changed(level)	0	-	1	named	k_map_level_surface
 parameter t_complex_scriptable_properties_events_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_discrete_event_properties_effects_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_edit_adv_object_palette_dialog::on_begin_drag(pResult)	0	-	1	number	answer to a message: handled
@@ -661,13 +661,13 @@ parameter t_ring_calculator::t_ring_calculator(inner_diameter)	0	-	1	number	coun
 parameter t_road_tool_options_dialog::t_road_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
 parameter t_rock_terrain_tool_options_dialog::t_rock_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
 parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
-parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(subtype)	0	-	1	no name	subtype of a terrain, numbered for each terrain
+parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(subtype)	0	-	1	named	k_grass_dry
 parameter t_timed_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_vector_set::reserve(count)	2	-	1	amount	
 result -::do_compare()	0	-	20	number	two texts are equal
 result -::get_level()	1	-	1	amount	
 result -::get_max_rise()	0	-	1	amount	
-result -::limit()	0	-	1	no name	0: the hero has no level of its own
+result -::limit()	0	-	1	named	k_hero_level_from_skills
 result -::quest_gate_details::to_base_map_format_version()	0	-	1	version	
 result -::quest_gate_details::to_base_map_format_version()	1	-	1	version	
 result -::quest_guard_details::to_base_map_format_version()	0	-	1	version	
@@ -802,7 +802,7 @@ variable -::s_elevation_brush_size	1	-	1	index	number of a size in the list of t
 variable -::s_elevation_brush_size	2	-	1	index	number of a size in the list of the tool
 variable -::s_max_elevation_distance	1	-	1	index	number of a size in the list of the tool
 variable -::s_max_elevation_distance	2	-	1	index	number of a size in the list of the tool
-variable -::s_terrain_subtype	0	-	2	no name	subtype of a terrain, numbered for each terrain
+variable -::s_terrain_subtype	0	-	2	named	k_grass_dry
 variable -::t_thumbnail_cache_data::s_count	0	-	3	number	counter or start value
 variable -::t_thumbnail_cache_data::s_unused_count	0	-	1	number	counter or start value
 variable get_hero_slots::k_slots	0	-	3	number	no slot, in a table of bits

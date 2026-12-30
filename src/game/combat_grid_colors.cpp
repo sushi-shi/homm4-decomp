@@ -96,10 +96,10 @@ void read_combat_grid_colors()
 			continue;
 		}
 		colors->alpha = atoi((*row)[k_alpha_column].c_str());
-		for (unsigned int i = 0; i < 2; i++)
+		for (unsigned int i = 0; i < k_square_kind_count; i++)
 		{
 			t_combat_grid_color& color = colors->colors[i];
-			int                  column = i == 0 ? k_odd_squares_column : k_even_squares_column;
+			int                  column = i == k_odd_squares ? k_odd_squares_column : k_even_squares_column;
 
 			color.is_transparent = string_insensitive_compare((*row)[column + k_transparent_column], k_yes_keyword) == 0;
 

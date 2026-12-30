@@ -17,6 +17,13 @@
 
 namespace
 {
+	// The columns of the table of the weights.
+	enum t_skill_weight_column
+	{
+		k_column_class,
+		k_column_skills // one for each skill, with its keyword in the first row
+	};
+
 	int const k_max_class_skills = 5;
 	int const k_max_default_level = 40;
 
@@ -264,25 +271,25 @@ t_skill_weight_table::t_skill_weight_table()
 	unsigned int              i;
 
 	memset(m_weights, 0, sizeof(m_weights));
-	assert(row->size() > 1);
-	columns.reserve(row->size() - 1);
-	for (i = 1; i < row->size(); i++)
+	assert(row->size() > k_column_skills);
+	columns.reserve(row->size() - k_column_skills);
+	for (i = k_column_skills; i < row->size(); i++)
 	{
 		skill = get_skill_type((*row)[i]);
 		columns.push_back(skill);
 	}
 	for (row++; row != table->end(); row++)
 	{
-		t_hero_class hero_class = get_hero_class((*row)[0]);
+		t_hero_class hero_class = get_hero_class((*row)[k_column_class]);
 
 		if (hero_class == k_hero_class_none)
 			continue;
-		for (i = 1; i < row->size() && i < columns.size() + 1; i++)
+		for (i = k_column_skills; i < row->size() && i < columns.size() + k_column_skills; i++)
 		{
-			skill = columns[i - 1];
+			skill = columns[i - k_column_skills];
 			if (skill == k_skill_none)
 				continue;
-			m_weights[hero_class][columns[i - 1]] = atoi((*row)[i].c_str());
+			m_weights[hero_class][columns[i - k_column_skills]] = atoi((*row)[i].c_str());
 		}
 	}
 }

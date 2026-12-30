@@ -229,19 +229,10 @@ if(arrived)
   message(FATAL_ERROR "Neither built nor in tools/removed-paths.txt: ${arrived}")
 endif()
 heroes4_game(CampaignModel)
-add_library(CampaignWindow OBJECT
-  editor_layout.cpp
-  editor_window.cpp
-  map_view.cpp
-  edit_town.cpp
-  hero_properties.cpp
-  inventory.cpp
-  object_palettes.cpp
-  map_choices.cpp
-  artifact_priorities.cpp
-  object_properties.cpp
-  properties.cpp
-  work_area.cpp)
+# The window and its dialogs: every other file of this folder.
+file(GLOB window CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" *.cpp)
+list(REMOVE_ITEM window ${model} main.cpp)
+add_library(CampaignWindow OBJECT ${window})
 heroes4_game(CampaignWindow)
 target_link_libraries(CampaignWindow PUBLIC CampaignModel DialogPainter EditorResources)
 

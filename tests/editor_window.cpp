@@ -750,9 +750,9 @@ namespace
 			press(page, IDC_MULTIPLAYER);
 			auto& conditions = tab(dialog, IDD_MAP_PROPERTIES_WINLOSS);
 
-			press(conditions, IDC_CUSTOM_VICTORY);
+			press(conditions, IDC_VICTORY_CUSTOMIZE);
 			type(conditions, IDC_VICTORY_CONDITION, "Capture the gate.");
-			press(conditions, IDC_STANDARD_VICTORY);
+			press(conditions, IDC_ENABLE_STANDARD_VICTORY);
 			auto& players = tab(dialog, IDD_MAP_PROPERTIES_PLAYER);
 
 			check(!players.control(IDC_MAX_LEVEL).isEnabled(), "A level cap was available with no players.");

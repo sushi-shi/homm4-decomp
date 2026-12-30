@@ -88,6 +88,7 @@ namespace editor
 		void onFileDropped(std::string const& path) override;
 		i32 onIdle() override;
 		std::string title() const override;
+		std::string prompt(i32 command) const override;
 		std::string tip(i32 command) const override;
 
 	private:
@@ -123,6 +124,7 @@ namespace editor
 		std::optional<t_stroke> m_stroke;
 		std::optional<t_elevation> m_elevation;
 		dialogs::Toolbar& m_toolbar;
+		dialogs::Image m_icon;
 		std::string m_recent;
 		std::string m_find;
 		bool m_grid = false;

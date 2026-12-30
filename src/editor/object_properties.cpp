@@ -53,13 +53,13 @@ namespace editor
 			void onInit() override
 			{
 				fill_owners(get<Combo>(IDC_OWNER), m_army.get_owner());
-				auto& boats = get<Combo>(IDC_BOAT_TYPE);
+				auto& boats = get<Combo>(IDC_SHIP_ALIGNMENT);
 
 				boats.setItemData(boats.add(k_none_str), k_town_none);
 				for (i32 i = 0; i < k_town_type_count; ++i)
 					boats.setItemData(boats.add(get_town_type_name(t_town_type(i))), i);
 				boats.select(boats.itemWith(m_army.get_boat_type()));
-				get<Button>(IDC_ADD_START_CREATURES).setCheck(m_army.get_add_start_creatures());
+				get<Button>(IDC_GIVE_STARTING_TROOPS).setCheck(m_army.get_add_start_creatures());
 				place_panel(*this, IDC_PANE, m_troops);
 				place_panel(*this, IDC_ARMY_PATROL_INFO_PANE, m_patrol);
 			}
@@ -76,7 +76,7 @@ namespace editor
 			bool apply()
 			{
 				auto owner = selected_owner(*this);
-				bool give = get<Button>(IDC_ADD_START_CREATURES).check() != 0;
+				bool give = get<Button>(IDC_GIVE_STARTING_TROOPS).check() != 0;
 				bool changed = m_patrol.apply();
 
 				if (!(m_troops.troops == m_army.get_troops()))
@@ -107,7 +107,7 @@ namespace editor
 			t_troops m_troops;
 			t_patrol m_patrol;
 
-			t_town_type boat_type() const { return t_town_type(get<Combo>(IDC_BOAT_TYPE).selectedData(k_town_none)); }
+			t_town_type boat_type() const { return t_town_type(get<Combo>(IDC_SHIP_ALIGNMENT).selectedData(k_town_none)); }
 		};
 
 		class t_garrison_page : public Page

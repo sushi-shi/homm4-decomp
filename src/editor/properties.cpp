@@ -47,15 +47,15 @@ namespace
 	public:
 		explicit t_winloss_page(t_editor_adventure_map& map) : t_map_page(IDD_MAP_PROPERTIES_WINLOSS, map)
 		{
-			onClick(IDC_CUSTOM_LOSS, &t_winloss_page::update);
-			onClick(IDC_CUSTOM_VICTORY, &t_winloss_page::update);
+			onClick(IDC_LOSS_CUSTOMIZE, &t_winloss_page::update);
+			onClick(IDC_VICTORY_CUSTOMIZE, &t_winloss_page::update);
 		}
 
 		void onInit() override
 		{
-			check(IDC_STANDARD_VICTORY, m_map.is_standard_victory_condition_enabled());
-			check(IDC_CUSTOM_LOSS, m_map.get_custom_loss_condition_enabled());
-			check(IDC_CUSTOM_VICTORY, m_map.get_custom_victory_condition_enabled());
+			check(IDC_ENABLE_STANDARD_VICTORY, m_map.is_standard_victory_condition_enabled());
+			check(IDC_LOSS_CUSTOMIZE, m_map.get_custom_loss_condition_enabled());
+			check(IDC_VICTORY_CUSTOMIZE, m_map.get_custom_victory_condition_enabled());
 			control(IDC_LOSS_CONDITION).setText(m_map.get_loss_condition());
 			control(IDC_VICTORY_CONDITION).setText(m_map.get_victory_condition());
 			update();
@@ -63,9 +63,9 @@ namespace
 
 		bool onApply() override
 		{
-			if (checked(IDC_CUSTOM_LOSS) && empty(IDC_LOSS_CONDITION))
+			if (checked(IDC_LOSS_CUSTOMIZE) && empty(IDC_LOSS_CONDITION))
 				return reject(IDC_LOSS_CONDITION, k_error_map_no_loss_condition_str);
-			if (checked(IDC_CUSTOM_VICTORY) && empty(IDC_VICTORY_CONDITION))
+			if (checked(IDC_VICTORY_CUSTOMIZE) && empty(IDC_VICTORY_CONDITION))
 				return reject(IDC_VICTORY_CONDITION, k_error_map_no_victory_condition_str);
 			return true;
 		}
@@ -77,24 +77,24 @@ namespace
 
 			std::erase(loss, '\r');
 			std::erase(victory, '\r');
-			if (checked(IDC_STANDARD_VICTORY) != m_map.is_standard_victory_condition_enabled())
+			if (checked(IDC_ENABLE_STANDARD_VICTORY) != m_map.is_standard_victory_condition_enabled())
 			{
-				m_map.enable_standard_victory_condition(checked(IDC_STANDARD_VICTORY));
+				m_map.enable_standard_victory_condition(checked(IDC_ENABLE_STANDARD_VICTORY));
 				m_changed = true;
 			}
-			if (checked(IDC_CUSTOM_LOSS) != m_map.get_custom_loss_condition_enabled()
-			    || (checked(IDC_CUSTOM_LOSS) && loss != m_map.get_loss_condition()))
+			if (checked(IDC_LOSS_CUSTOMIZE) != m_map.get_custom_loss_condition_enabled()
+			    || (checked(IDC_LOSS_CUSTOMIZE) && loss != m_map.get_loss_condition()))
 			{
-				if (checked(IDC_CUSTOM_LOSS))
+				if (checked(IDC_LOSS_CUSTOMIZE))
 					m_map.set_loss_condition(loss);
 				else
 					m_map.clear_custom_loss_condition();
 				m_changed = true;
 			}
-			if (checked(IDC_CUSTOM_VICTORY) != m_map.get_custom_victory_condition_enabled()
-			    || (checked(IDC_CUSTOM_VICTORY) && victory != m_map.get_victory_condition()))
+			if (checked(IDC_VICTORY_CUSTOMIZE) != m_map.get_custom_victory_condition_enabled()
+			    || (checked(IDC_VICTORY_CUSTOMIZE) && victory != m_map.get_victory_condition()))
 			{
-				if (checked(IDC_CUSTOM_VICTORY))
+				if (checked(IDC_VICTORY_CUSTOMIZE))
 					m_map.set_victory_condition(victory);
 				else
 					m_map.clear_custom_victory_condition();
@@ -110,8 +110,8 @@ namespace
 
 		void update()
 		{
-			control(IDC_LOSS_CONDITION).enable(checked(IDC_CUSTOM_LOSS));
-			control(IDC_VICTORY_CONDITION).enable(checked(IDC_CUSTOM_VICTORY));
+			control(IDC_LOSS_CONDITION).enable(checked(IDC_LOSS_CUSTOMIZE));
+			control(IDC_VICTORY_CONDITION).enable(checked(IDC_VICTORY_CUSTOMIZE));
 		}
 	};
 

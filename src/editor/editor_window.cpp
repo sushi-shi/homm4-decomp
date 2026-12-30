@@ -11,7 +11,6 @@
 #include <set>
 #include <utility>
 
-#include "bad_type_dialog.h"
 #include "campaign_editor_strings.h"
 #include "dialogs/FileDialog.h"
 #include "dialogs/WindowPainter.h"
@@ -75,12 +74,13 @@ namespace
 		messageBox(text, editor::k_window_title, Buttons::OK, Sign::Error);
 	}
 
-	void load_artwork(Toolbar& toolbar)
+	// The pictures of the toolbar and the program's icon, if the installation has the original editor.
+	Image load_artwork(Toolbar& toolbar)
 	{
 		std::ifstream stream(platform::file_to_read("campaign_editor.exe"), std::ios::binary);
 
 		if (!stream)
-			return;
+			return {};
 		std::vector<u8> bytes(std::istreambuf_iterator<char>(stream), {});
 		i32 count = std::count_if(toolbar.commands().begin(), toolbar.commands().end(), [](i32 id) { return id != 0; });
 		auto result = editorresources::readArtwork(std::move(bytes), IDR_MAINFRAME, count);
@@ -90,22 +90,13 @@ namespace
 			toolbar.setPictures(std::move(artwork->toolbar));
 			if (auto* painter = dynamic_cast<WindowPainter*>(&Desktop::current().painter()))
 				painter->setIcon(artwork->icon);
+			auto large = std::find_if(artwork->icon.begin(), artwork->icon.end(), [](auto const& icon) { return icon.width == 32; });
+
+			return large == artwork->icon.end() ? Image() : *large;
 		}
-		else
-			std::cerr << std::get<editorresources::Problem>(result).text << " Using text buttons.\n";
+		std::cerr << std::get<editorresources::Problem>(result).text << " Using text buttons.\n";
+		return {};
 	}
-}
-
-t_bad_type_answer ask_bad_type(t_qualified_adv_object_type const&, t_qualified_adv_object_type const&,
-                              std::string const& model_name, t_adv_object_source)
-{
-	i32 response = dialogs::messageBox("The type of " + model_name + " has changed. Use its current type?\n"
-	                                   "Choose No to leave this object out of the map.",
-	                                   editor::k_window_title, dialogs::Buttons::YesNoCancel, dialogs::Sign::Question);
-
-	if (response == IDCANCEL)
-		throw std::runtime_error("Loading cancelled.");
-	return response == IDYES ? k_bad_type_change : k_bad_type_skip;
 }
 
 namespace editor
@@ -115,7 +106,7 @@ namespace editor
 	{
 		label_menu(menu());
 		setContents(m_area);
-		load_artwork(m_toolbar);
+		m_icon = load_artwork(m_toolbar);
 		m_toolbar.show();
 		statusBar().addPane(170);
 		statusBar().addPane(142);
@@ -129,7 +120,7 @@ namespace editor
 		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL,
 		                ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_FOREST_MOUNTAIN_TOOL,
 		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_EDIT_PROPERTIES, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE,
-		                ID_EDIT_CUT, ID_EDIT_COPY, ID_EDIT_PASTE, ID_VIEW_OBJECT_PALETTES, ID_TOOLS_PLAYER,
+		                ID_EDIT_CUT, ID_EDIT_COPY, ID_EDIT_PASTE, ID_PASTE_OBJECT, ID_VIEW_OBJECT_PALETTES, ID_TOOLS_PLAYER,
 		                ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_SELECTED_TYPE, ID_EDIT_FIND_NEXT, ID_EDIT_FIND_PREVIOUS,
 		                ID_FILE_IMPORT_TEXT, ID_FILE_EXPORT_TEXT };
 
@@ -221,10 +212,19 @@ namespace editor
 		return title + " - " + k_window_title;
 	}
 
+	std::string t_editor_window::prompt(i32 id) const
+	{
+		return command_prompt(id);
+	}
+
 	std::string t_editor_window::tip(i32 id) const
 	{
+		if (!m_toolbar.pictures().pixels.empty())
+			return command_tip(id);
+		// The words on the buttons, as short as they can be.
 		switch (id)
 		{
+		case ID_TOOLS_PLAYER: return "Player";
 		case ID_TOOLS_SELECTION_TOOL: return "Select";
 		case ID_TOOLS_TERRAIN_TOOL: return "Terrain";
 		case ID_TOOLS_ROAD_TOOL: return "Road";
@@ -683,6 +683,10 @@ namespace editor
 			dialogs::Dialog about(IDD_ABOUTBOX);
 
 			translate_dialog(about);
+			if (m_icon.pixels.empty())
+				about.control(IDR_MAINFRAME).show(false);
+			else
+				about.get<dialogs::Picture>(IDR_MAINFRAME).setImage(m_icon);
 			about.run();
 			break;
 		}
@@ -721,7 +725,8 @@ namespace editor
 			m_area.show_palettes(true);
 			m_area.palettes.select_player();
 			break;
-		case ID_EDIT_PASTE: paste(); break;
+		case ID_EDIT_PASTE:
+		case ID_PASTE_OBJECT: paste(); break;
 		case ID_EDIT_COPY: copy_selection(); break;
 		case ID_CAMPAIGN_NEW_SCENARIO: add_scenario(); break;
 		case ID_CAMPAIGN_REMOVE_SCENARIO: remove_scenario(); break;
@@ -832,7 +837,8 @@ namespace editor
 		case ID_CAMPAIGN_EXPORT_SCENARIO:
 		case ID_CAMPAIGN_CAMPAIGN_PROPERTIES: state.enabled = campaign != nullptr; break;
 		case ID_VIEW_OBJECT_PALETTES: state.checked = m_area.shows_palettes(); break;
-		case ID_EDIT_PASTE: state.enabled = doc && m_clipboard; break;
+		case ID_EDIT_PASTE:
+		case ID_PASTE_OBJECT: state.enabled = doc && m_clipboard; break;
 		case ID_EDIT_FIND_SELECTED_TYPE:
 		case ID_EDIT_CUT:
 		case ID_EDIT_COPY:

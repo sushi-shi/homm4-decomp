@@ -92,6 +92,54 @@ flags_less = ["/Yu", "/Fp"]
 # their functions behind the editor's own code. docs/reference/editor-libraries.md has what else stands there.
 libraries = [["msvc6-sp5", "mfc/LIB/NAFXCW.LIB"], ["msvc6-sp5", "lib/CTL3D32S.LIB"]]
 
+# Headers that the editor's sources read and that are not ours to publish. None of them ever enters this repository: `homm4 --image
+# editor init` takes them from where they are public, or from `--headers FOLDER`, into `path`, and accepts only files with this
+# digest (homm4.core.fetched). The compiler sees each folder of `drive` on C:, behind the headers of Visual C++. The game reads none.
+#
+# Objective Toolkit: the editor has the Pro edition of 7.0, and no public place has its headers. The first part is the plain edition of
+# 7.01, the second the Pro edition of 8.02, whose headers keep what the plain edition lacks in blocks `#ifdef OTPRO`: those blocks
+# go into the files of 7.01. `without` is what 7.01 added. docs/reference/editor-libraries.md has the proof against the
+# program: the size of 54 classes, 4,070 places of virtual tables and the message maps.
+#
+# ATL: MFC's <afxconv.h> reads two headers of Visual C++ 6.0 that the service pack in our toolchain does not have.
+[inputs.editor-3_0.headers]
+name = "headers of Objective Toolkit Pro 7.0 and of ATL 3.0"
+path = "build/orig/editor-3.0/headers"
+env = "HOMM4_EDITOR_HEADERS"
+option = "--headers"
+sha256 = "3c271ea78c56af4b234f54770a6a0bb28e8d4970686e09bd495ae24fe5ab6301"
+without = [
+  ["stingray/Toolkit/tbarcust.h", "m_nMaxBtnHeight;"],
+  ["stingray/Toolkit/slstcore.h", "virtual void OnSpaceKeyPressed("],
+  ["stingray/Toolkit/lstbxedt.h", "afx_msg void OnEnable( BOOL bEnable );"],
+]
+
+[inputs.editor-3_0.headers.drive]
+"Program Files/Microsoft Visual Studio/VC98/ATL/Include" = "atl"
+"Program Files/Stingray" = "stingray"
+
+[[inputs.editor-3_0.headers.parts]]
+into = "stingray"
+url = "https://github.com/MECTsrl/ATCMcontrol_Engineering"
+commit = "98a74f8791a1c95213de35d470fe9a9e4be32308"
+folder = "src/COM/softing/fc/CE/inc/STINGRAY"
+names = ["Foundation", "Toolkit"]
+
+[[inputs.editor-3_0.headers.parts]]
+into = "stingray/Toolkit"
+url = "https://github.com/jmfrank63/STINGRAY-STUDIO-2003"
+commit = "0040e999e3598d5fe1a913b79e7543452028e352"
+folder = "Include/Toolkit"
+names = ["BWDef.h", "secres_pro.h", "smsgfilt.h"]
+blocks = { name = "OTPRO", names = ["secopt.h", "swinmdi.h"] }
+
+[[inputs.editor-3_0.headers.parts]]
+into = "atl"
+url = "https://github.com/itsmattkc/MSVC600"
+commit = "001c4bafdcf2ef4b474d693acccd35a91e848f40"
+folder = "VC98/ATL/Include"
+names = ["ATLCONV.H", "ATLDEF.H"]
+
 # --------------------------------------------------------------- toolchain
 # scripts/create-toolchain-release.nix takes the archives of the releases and lays out one tree
 # for each compiler. config/units.toml chooses a compiler by its name here.

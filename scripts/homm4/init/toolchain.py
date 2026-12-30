@@ -1,11 +1,13 @@
 """homm4 init - prepare this checkout: programs, Wine prefix, a proof that it compiles.
 
     homm4 init [--exe FILE] [--editor-exe FILE] [--chs-exe FILE] [--cht-exe FILE] [--force]
-    homm4 --image editor init --exe FILE
+    homm4 --image editor init --exe FILE [--headers FOLDER]
 
 1. Copies each program of config/project.toml [inputs] to build/orig/ after
    checking size and SHA-256. The option, then its environment variable, then
    the copy that is there already.
+   With --image editor also the headers of [inputs.editor-3_0.headers], from the public repositories that are named there
+   or from a folder (homm4.core.fetched).
 2. Creates build/wineprefix (--force: again). It holds no state a compile
    depends on, but links with fixed names: C:\\Work\\include is this checkout's
    include/, and so on. They keep the length of a checkout's path out of the order
@@ -16,7 +18,7 @@
    of its first release has no build number in its resources either: there
    the SHA-256 of the compiler's files counts.
 
-The compilers come with `nix develop` (HOMM4_TOOLCHAINS, HOMM4_MSVC5); nothing is downloaded here.
+The compilers come with `nix develop` (HOMM4_TOOLCHAINS, HOMM4_MSVC5); nothing is downloaded here but those headers.
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ import struct
 import sys
 from pathlib import Path
 
-from homm4.core import image, wine
+from homm4.core import fetched, image, wine
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
 
 
@@ -125,10 +127,16 @@ def main(argv: list[str] | None = None) -> int:
     for key, row in inputs.items():
         options = [row["option"]] if image.IS_GAME else ["--exe", row["option"]]
         parser.add_argument(*options, dest=key, metavar="FILE", help=f"{row['name']} (${row['env']})")
+    if headers := image.pin().get("headers"):
+        parser.add_argument(headers["option"], metavar="FOLDER", help=f"the {headers['name']} (${headers['env']})")
     parser.add_argument("--force", action="store_true", help="create the Wine prefix again")
     args = vars(parser.parse_args(argv))
     for key, row in inputs.items():
         stage(row, args[key], required=not image.IS_GAME)
+    if headers:
+        given = args["headers"] or os.environ.get(headers["env"])
+        fetched.stage(headers, ROOT / headers["path"], Path(given).expanduser() if given else None)
+        log(f"{headers['name']}: {headers['path']}")
     create_prefix(args["force"])
     needed = {source.compiler for source in sources().values()} if not image.IS_GAME else None
     for compiler, row in SPEC["toolchain"]["compilers"].items():

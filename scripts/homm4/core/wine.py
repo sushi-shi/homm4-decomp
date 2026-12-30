@@ -28,7 +28,7 @@ from functools import cache
 from pathlib import Path
 
 from homm4.core import image
-from homm4.core.project import ROOT, SPEC, directx, find_ci, includes, toolchain
+from homm4.core.project import ROOT, SPEC, directx, fetched_includes, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
 #: The folder on drive C: that the game was compiled in, and the two folders of ours that it was: the original
@@ -71,7 +71,7 @@ def links() -> dict[str, Path]:
         table[f"{home}/VC98/Include"] = toolchain(compiler) / "include"
         if (mfc := toolchain(compiler) / "mfc/INCLUDE").is_dir():
             table[f"{home}/VC98/MFC/Include"] = mfc
-    return table
+    return table | fetched_includes()
 
 
 def link() -> None:

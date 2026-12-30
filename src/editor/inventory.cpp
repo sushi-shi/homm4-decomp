@@ -127,7 +127,6 @@ namespace editor
 	{
 		i32 const portrait_side = 52;
 		i32 const side = 56;
-		u16 const transparent = 0x7C1F;
 		auto const& shape = layout.dialog(IDD_HERO_PROPERTIES);
 		auto const* control = std::find_if(shape.controls.begin(), shape.controls.end(),
 		                                   [](auto const& row) { return row.id == IDC_PORTRAIT; });
@@ -147,8 +146,10 @@ namespace editor
 			return picture;
 		t_memory_bitmap<u16> buffer(portrait_side, portrait_side);
 
-		fill(buffer, buffer.get_rect(), transparent);
+		fill(buffer, buffer.get_rect(), 0x7C1F);
 		portrait->draw_to(buffer);
+		// The color of the first pixel is transparent, whether the portrait covers it or not.
+		u16 const transparent = *buffer.get_data_ptr();
 		i32 const pitch = buffer.get_pitch() / sizeof(u16);
 		Image const drawn = imageFrom15Bit(buffer.get_data_ptr(), portrait_side, portrait_side, pitch);
 		i32 const margin = (side - portrait_side) / 2;

@@ -1,4 +1,5 @@
-// The fields of the actions that hold other actions, a condition, a number or troops.
+// The dialogs for the actions that hold other actions, a condition, a number or troops, from the original's
+// create_script_action.cpp and in its order.
 #include "precompiled.h"
 
 #include "script_actions.h"
@@ -17,15 +18,16 @@
 namespace
 {
 	using namespace dialogs;
-	using editor::add_fields;
-	using editor::t_action_fields;
+	using editor::add_factories;
+	using editor::t_action_dialog;
 	using editor::t_action_of;
 	using editor::t_action_set;
 	using editor::t_script_place;
 
 	using t_action_ptr = std::unique_ptr<t_editor_script_action>;
 
-	// Two actions of which one happens. Each has a text and a button beside it:
+	// Two actions of which one happens. The original has them twice, in t_branch_action_dialog_base and in
+	// t_combat_subaction_dialog. Each has a text and a button beside it:
 	//
 	//     If yes
 	//     [ Give 3 gems to the current player.   ] [Edit...]
@@ -36,23 +38,23 @@ namespace
 	public:
 		t_branches(Dialog& dialog, t_script_place const& place, t_editor_script_branch_action_base const* from)
 			: m_dialog(dialog), m_place(place),
-			  m_true(from ? from->get_true_subaction().clone() : std::make_unique<t_editor_script_sequence>()),
-			  m_false(from ? from->get_false_subaction().clone() : std::make_unique<t_editor_script_sequence>())
+			  m_true_subaction(from ? from->get_true_subaction().clone() : std::make_unique<t_editor_script_sequence>()),
+			  m_false_subaction(from ? from->get_false_subaction().clone() : std::make_unique<t_editor_script_sequence>())
 		{
-			m_dialog.on(Event::Click, IDC_EDIT_TRUE_SUBACTION, [this](i32, i32) { return edit(m_true); });
-			m_dialog.on(Event::Click, IDC_EDIT_FALSE_SUBACTION, [this](i32, i32) { return edit(m_false); });
+			m_dialog.on(Event::Click, IDC_EDIT_TRUE_SUBACTION, [this](i32, i32) { return edit(m_true_subaction); });
+			m_dialog.on(Event::Click, IDC_EDIT_FALSE_SUBACTION, [this](i32, i32) { return edit(m_false_subaction); });
 		}
 		t_branches(t_branches const&) = delete;
 		t_branches& operator=(t_branches const&) = delete;
 
 		void show()
 		{
-			m_dialog.control(IDC_TRUE_SUBACTION).setText(m_true->get_description(m_place.context));
-			m_dialog.control(IDC_FALSE_SUBACTION).setText(m_false->get_description(m_place.context));
+			m_dialog.control(IDC_TRUE_SUBACTION).setText(m_true_subaction->get_description(m_place.context));
+			m_dialog.control(IDC_FALSE_SUBACTION).setText(m_false_subaction->get_description(m_place.context));
 		}
 
-		t_action_ptr if_true() const { return m_true->clone(); }
-		t_action_ptr if_false() const { return m_false->clone(); }
+		t_action_ptr get_true_subaction() const { return m_true_subaction->clone(); }
+		t_action_ptr get_false_subaction() const { return m_false_subaction->clone(); }
 
 	private:
 		bool edit(t_action_ptr& action)
@@ -64,18 +66,18 @@ namespace
 
 		Dialog& m_dialog;
 		t_script_place m_place;
-		t_action_ptr m_true;
-		t_action_ptr m_false;
+		t_action_ptr m_true_subaction;
+		t_action_ptr m_false_subaction;
 	};
 
-	class t_conditional_fields : public t_action_fields
+	class t_conditional_dialog : public t_action_dialog
 	{
 	public:
-		t_conditional_fields(t_script_place const& place, t_editor_script_conditional const* action)
-			: t_action_fields(IDD_SCRIPT_CONDITIONAL), m_place(place), m_branches(*this, place, action),
+		t_conditional_dialog(t_script_place const& place, t_editor_script_conditional const* action)
+			: t_action_dialog(IDD_SCRIPT_CONDITIONAL), m_place(place), m_branches(*this, place, action),
 			  m_condition(action ? action->get_condition().clone() : t_traits::default_expression())
 		{
-			onClick(IDC_EDIT_SCRIPT_CONDITION, &t_conditional_fields::edit);
+			onClick(IDC_EDIT_SCRIPT_CONDITION, &t_conditional_dialog::on_edit_condition);
 		}
 
 		void onInit() override
@@ -84,15 +86,16 @@ namespace
 			control(IDC_SCRIPT_CONDITION).setText(m_condition->get_description());
 		}
 
-		t_action_ptr value() const override
+		t_action_ptr get_action() const override
 		{
-			return std::make_unique<t_editor_script_conditional>(m_condition->clone(), m_branches.if_true(), m_branches.if_false());
+			return std::make_unique<t_editor_script_conditional>(m_condition->clone(), m_branches.get_true_subaction(),
+			                                                     m_branches.get_false_subaction());
 		}
 
 	private:
 		using t_traits = t_editor_script_expression_traits<t_editor_script_boolean_expression>;
 
-		void edit()
+		void on_edit_condition()
 		{
 			if (editor::edit_expression(m_condition, m_place.where, m_place.context))
 				control(IDC_SCRIPT_CONDITION).setText(m_condition->get_description());
@@ -103,11 +106,11 @@ namespace
 		std::unique_ptr<t_editor_script_boolean_expression> m_condition;
 	};
 
-	class t_question_fields : public t_action_fields
+	class t_question_dialog : public t_action_dialog
 	{
 	public:
-		t_question_fields(t_script_place const& place, t_editor_script_question const* action)
-			: t_action_fields(IDD_SCRIPT_QUESTION), m_branches(*this, place, action), m_text(action ? action->get_text() : "")
+		t_question_dialog(t_script_place const& place, t_editor_script_question const* action)
+			: t_action_dialog(IDD_SCRIPT_QUESTION), m_branches(*this, place, action), m_text(action ? action->get_text() : "")
 		{
 		}
 
@@ -124,9 +127,9 @@ namespace
 			return true;
 		}
 
-		t_action_ptr value() const override
+		t_action_ptr get_action() const override
 		{
-			return std::make_unique<t_editor_script_question>(m_text, m_branches.if_true(), m_branches.if_false());
+			return std::make_unique<t_editor_script_question>(m_text, m_branches.get_true_subaction(), m_branches.get_false_subaction());
 		}
 
 	private:
@@ -135,19 +138,19 @@ namespace
 	};
 
 	template <t_script_action_type t_type>
-	class t_variable_fields : public t_action_fields
+	class t_set_variable_dialog : public t_action_dialog
 	{
 		using t_action = t_action_of<t_type>;
 		using t_expression = std::remove_cvref_t<decltype(std::declval<t_action const&>().get_expression())>;
 		using t_traits = t_editor_script_expression_traits<t_expression>;
 
 	public:
-		t_variable_fields(t_script_place const& place, t_action const* action)
-			: t_action_fields(IDD_SCRIPT_SET_VARIABLE), m_place(place), m_name(action ? action->get_variable_name() : ""),
+		t_set_variable_dialog(t_script_place const& place, t_action const* action)
+			: t_action_dialog(IDD_SCRIPT_SET_VARIABLE), m_place(place), m_name(action ? action->get_variable_name() : ""),
 			  m_expression(action ? action->get_expression().clone() : t_traits::default_expression())
 		{
-			onFocusLost(IDC_VARIABLE_NAME, &t_variable_fields::list_name);
-			onClick(IDC_EDIT_VARIABLE_EXPRESSION, &t_variable_fields::edit);
+			onFocusLost(IDC_VARIABLE_NAME, &t_set_variable_dialog::on_kill_focus_name);
+			onClick(IDC_EDIT_VARIABLE_EXPRESSION, &t_set_variable_dialog::on_edit_expression);
 		}
 
 		void onInit() override
@@ -173,7 +176,7 @@ namespace
 			return true;
 		}
 
-		t_action_ptr value() const override { return std::make_unique<t_action>(m_name, m_expression->clone()); }
+		t_action_ptr get_action() const override { return std::make_unique<t_action>(m_name, m_expression->clone()); }
 
 	private:
 		Combo& box() const { return get<Combo>(IDC_VARIABLE_NAME); }
@@ -189,7 +192,7 @@ namespace
 			return true;
 		}
 
-		void list_name()
+		void on_kill_focus_name()
 		{
 			auto name = box().text();
 
@@ -197,7 +200,7 @@ namespace
 				box().add(name);
 		}
 
-		void edit()
+		void on_edit_expression()
 		{
 			if (editor::edit_expression(m_expression, m_place.where, m_place.context))
 				control(IDC_VARIABLE_EXPRESSION).setText(m_expression->get_description());
@@ -209,113 +212,126 @@ namespace
 	};
 
 	// A list of actions. The player puts them in order by dragging.
-	class t_list_fields : public t_action_fields
+	class t_sequence_dialog_base : public t_action_dialog
 	{
 	public:
 		void onInit() override
 		{
-			for (auto const& action : m_actions)
-				m_list.add(action->get_description(m_place.context));
-			update();
+			for (auto const& action : m_subactions)
+				add_action(*action);
+			on_selection_changed();
 		}
 
 	protected:
-		using t_actions = t_editor_script_sequence_base::t_action_vector;
+		using t_action_vector = t_editor_script_sequence_base::t_action_vector;
 
-		t_list_fields(i32 id, t_script_place const& place, t_action_set const& allowed, t_editor_script_sequence_base const* from)
-			: t_action_fields(id), m_place(place), m_allowed(allowed), m_list(get<List>(IDC_SCRIPT_SUBACTIONS))
+		t_sequence_dialog_base(i32 id, t_script_place const& place, t_action_set const& allowed, t_editor_script_sequence_base const* action)
+			: t_action_dialog(id), m_place(place), m_allowed(allowed), m_list(get<List>(IDC_SCRIPT_SUBACTIONS))
 		{
-			for (i32 i = 0; from && i < from->get_subaction_count(); ++i)
-				m_actions.push_back(from->get_subaction(i).clone());
+			if (action)
+				for (i32 i = 0; i < action->get_subaction_count(); ++i)
+					m_subactions.push_back(action->get_subaction(i).clone());
 			m_list.setDrag([](i32, i32) { return true; });
-			onMove(IDC_SCRIPT_SUBACTIONS, &t_list_fields::move);
-			onSelect(IDC_SCRIPT_SUBACTIONS, &t_list_fields::update);
-			onDoubleClick(IDC_SCRIPT_SUBACTIONS, &t_list_fields::edit);
-			onKey(IDC_SCRIPT_SUBACTIONS, &t_list_fields::press_key);
-			onClick(IDC_NEW_BUTTON, &t_list_fields::add);
-			onClick(IDC_EDIT_BUTTON, &t_list_fields::edit);
-			onClick(IDC_REMOVE_BUTTON, &t_list_fields::remove_one);
+			onMove(IDC_SCRIPT_SUBACTIONS, &t_sequence_dialog_base::on_drop);
+			onDoubleClick(IDC_SCRIPT_SUBACTIONS, &t_sequence_dialog_base::on_action_double_clicked);
+			onClick(IDC_EDIT_BUTTON, &t_sequence_dialog_base::on_edit_clicked);
+			onClick(IDC_NEW_BUTTON, &t_sequence_dialog_base::on_new_clicked);
+			onClick(IDC_REMOVE_BUTTON, &t_sequence_dialog_base::on_remove_clicked);
+			onSelect(IDC_SCRIPT_SUBACTIONS, &t_sequence_dialog_base::on_selection_changed);
+			onKey(IDC_SCRIPT_SUBACTIONS, &t_sequence_dialog_base::on_key_to_item);
 		}
 
-		t_actions const& actions() const { return m_actions; }
+		t_action_vector const& get_subactions() const { return m_subactions; }
 
 	private:
-		void update()
+		i32 add_action(t_editor_script_action const& action) { return m_list.add(action.get_description(m_place.context)); }
+
+		// The list has the new order already.
+		void on_drop(i32 source, i32 destination)
 		{
-			control(IDC_EDIT_BUTTON).enable(m_list.selected() != -1);
-			control(IDC_REMOVE_BUTTON).enable(m_list.selected() != -1);
+			auto action = m_subactions[source];
+
+			m_subactions.erase(m_subactions.begin() + source);
+			m_subactions.insert(m_subactions.begin() + destination, action);
 		}
 
-		void move(i32 from, i32 to)
+		void on_action_double_clicked()
 		{
-			auto action = m_actions[from];
-
-			m_actions.erase(m_actions.begin() + from);
-			m_actions.insert(m_actions.begin() + to, action);
+			if (m_list.selected() != -1)
+				on_edit_clicked();
 		}
 
-		void add()
+		void on_edit_clicked()
 		{
-			if (auto action = editor::create_action(m_place, m_allowed))
+			i32 index = m_list.selected();
+			auto action = m_subactions[index]->clone();
+
+			if (editor::edit_action(action, m_place, m_allowed))
 			{
-				m_list.select(m_list.add(action->get_description(m_place.context)));
-				m_actions.push_back(std::move(action));
-				update();
+				m_list.insert(index + 1, action->get_description(m_place.context));
+				m_list.removeItem(index);
+				m_list.select(index);
+				m_subactions[index] = std::move(action);
 			}
 		}
 
-		void edit()
+		void on_new_clicked()
 		{
-			i32 index = m_list.selected();
+			auto action = editor::create_script_action(m_place, m_allowed);
 
-			if (index == -1)
-				return;
-			auto action = m_actions[index]->clone();
-
-			if (!editor::edit_action(action, m_place, m_allowed))
-				return;
-			m_list.removeItem(index);
-			m_list.select(m_list.insert(index, action->get_description(m_place.context)));
-			m_actions[index] = std::move(action);
+			if (action)
+			{
+				m_list.select(add_action(*action));
+				m_subactions.push_back(std::move(action));
+				on_selection_changed();
+			}
 		}
 
-		void remove_one()
+		void on_remove_clicked()
 		{
 			i32 index = m_list.selected();
 
 			m_list.removeItem(index);
-			m_actions.erase(m_actions.begin() + index);
+			m_subactions.erase(m_subactions.begin() + index);
 			m_list.select(std::min(index, m_list.count() - 1));
-			update();
+			on_selection_changed();
 		}
 
-		bool press_key(KeyPress press)
+		void on_selection_changed()
+		{
+			bool selected = m_list.selected() != -1;
+
+			control(IDC_EDIT_BUTTON).enable(selected);
+			control(IDC_REMOVE_BUTTON).enable(selected);
+		}
+
+		bool on_key_to_item(KeyPress press)
 		{
 			if (press.key != Key::Delete || m_list.selected() == -1)
 				return false;
-			remove_one();
+			on_remove_clicked();
 			return true;
 		}
 
 		t_script_place m_place;
 		t_action_set m_allowed;
-		t_actions m_actions;
+		t_action_vector m_subactions;
 		List& m_list;
 	};
 
-	class t_sequence_fields : public t_list_fields
+	class t_sequence_dialog : public t_sequence_dialog_base
 	{
 	public:
-		t_sequence_fields(t_script_place const& place, t_editor_script_sequence const* action)
-			: t_list_fields(IDD_SCRIPT_SEQUENCE, place, t_action_set().set(), action)
+		t_sequence_dialog(t_script_place const& place, t_editor_script_sequence const* action)
+			: t_sequence_dialog_base(IDD_SCRIPT_SEQUENCE, place, t_action_set().set(), action)
 		{
 		}
 
-		t_action_ptr value() const override { return std::make_unique<t_editor_script_sequence>(actions()); }
+		t_action_ptr get_action() const override { return std::make_unique<t_editor_script_sequence>(get_subactions()); }
 	};
 
 	// What can happen along with a message: rewards and punishments, but nothing that asks, fights or decides.
-	t_action_set message_actions()
+	t_action_set allowed_actions()
 	{
 		t_action_set result;
 
@@ -338,17 +354,17 @@ namespace
 		return result;
 	}
 
-	class t_message_fields : public t_list_fields
+	class t_display_text_dialog : public t_sequence_dialog_base
 	{
 	public:
-		t_message_fields(t_script_place const& place, t_editor_script_display_text const* action)
-			: t_list_fields(IDD_SCRIPT_DISPLAY_TEXT, place, message_actions(), action), m_text(action ? action->get_text() : "")
+		t_display_text_dialog(t_script_place const& place, t_editor_script_display_text const* action)
+			: t_sequence_dialog_base(IDD_SCRIPT_DISPLAY_TEXT, place, allowed_actions(), action), m_text(action ? action->get_text() : "")
 		{
 		}
 
 		void onInit() override
 		{
-			t_list_fields::onInit();
+			t_sequence_dialog_base::onInit();
 			control(IDC_SCRIPT_DISPLAY_TEXT).setText(m_text);
 		}
 
@@ -358,22 +374,22 @@ namespace
 			return true;
 		}
 
-		t_action_ptr value() const override { return std::make_unique<t_editor_script_display_text>(m_text, actions()); }
+		t_action_ptr get_action() const override { return std::make_unique<t_editor_script_display_text>(m_text, get_subactions()); }
 
 	private:
 		std::string m_text;
 	};
 
 	// The panels behind the tabs of a battle. All of them are there from the beginning, so all of them are asked at the end.
-	class t_army_page : public Dialog
+	class t_combat_target_dialog : public Dialog
 	{
 	public:
-		t_army_page(t_script_place const& place, t_script_army_target target)
+		t_combat_target_dialog(t_script_place const& place, t_script_army_target target)
 			: Dialog(IDD_SCRIPT_COMBAT_TARGET), m_where(place.where), m_target(target)
 		{
 		}
 
-		void onInit() override { editor::show_targets(*this, m_where, m_target); }
+		void onInit() override { editor::init_target_box(*this, m_where, m_target); }
 		void apply() { editor::take_choice(*this, IDC_SCRIPT_TARGET, m_target); }
 		t_script_army_target target() const { return m_target; }
 
@@ -382,10 +398,10 @@ namespace
 		t_script_army_target m_target;
 	};
 
-	class t_enemy_page : public Dialog
+	class t_combat_troops_dialog : public Dialog
 	{
 	public:
-		t_enemy_page(t_script_place const& place, t_editor_army_troops const* troops)
+		t_combat_troops_dialog(t_script_place const& place, t_editor_army_troops const* troops)
 			: Dialog(IDD_SCRIPT_COMBAT_TROOPS), m_troops(IDD_COMBAT_TROOPS, troops, place.context, true)
 		{
 			if (troops)
@@ -410,10 +426,10 @@ namespace
 		t_editor_army_troops m_taken;
 	};
 
-	class t_outcome_page : public Dialog
+	class t_combat_subaction_dialog : public Dialog
 	{
 	public:
-		t_outcome_page(t_script_place const& place, t_editor_script_combat const* action)
+		t_combat_subaction_dialog(t_script_place const& place, t_editor_script_combat const* action)
 			: Dialog(IDD_SCRIPT_COMBAT_SUBACTIONS), branches(*this, place, action)
 		{
 		}
@@ -423,16 +439,16 @@ namespace
 		t_branches branches;
 	};
 
-	class t_combat_fields : public t_action_fields
+	class t_combat_dialog : public t_action_dialog
 	{
 	public:
-		t_combat_fields(t_script_place const& place, t_editor_script_combat const* action)
-			: t_action_fields(IDD_SCRIPT_COMBAT),
+		t_combat_dialog(t_script_place const& place, t_editor_script_combat const* action)
+			: t_action_dialog(IDD_SCRIPT_COMBAT),
 			  m_army(place, action ? action->get_target() : editor::first_target<t_script_army_target>(place.where)),
 			  m_enemy(place, action ? &action->get_opponents() : nullptr), m_outcome(place, action),
 			  m_tabs(get<TabStrip>(IDC_SCRIPT_COMBAT_TABS))
 		{
-			onSelect(IDC_SCRIPT_COMBAT_TABS, &t_combat_fields::turn);
+			onSelect(IDC_SCRIPT_COMBAT_TABS, &t_combat_dialog::on_tab_selected);
 		}
 
 		void onInit() override
@@ -449,7 +465,7 @@ namespace
 			m_tabs.add(k_script_combat_target_tab_label_str);
 			m_tabs.add(k_script_combat_troops_tab_label_str);
 			m_tabs.add(k_script_combat_subaction_tab_label_str);
-			turn();
+			on_tab_selected();
 		}
 
 		bool apply() override
@@ -458,16 +474,16 @@ namespace
 			return m_enemy.apply();
 		}
 
-		t_action_ptr value() const override
+		t_action_ptr get_action() const override
 		{
-			return std::make_unique<t_editor_script_combat>(m_army.target(), m_enemy.troops(), m_outcome.branches.if_true(),
-			                                               m_outcome.branches.if_false());
+			return std::make_unique<t_editor_script_combat>(m_army.target(), m_enemy.troops(), m_outcome.branches.get_true_subaction(),
+			                                               m_outcome.branches.get_false_subaction());
 		}
 
 	private:
 		std::array<Dialog*, 3> pages() { return { &m_army, &m_enemy, &m_outcome }; }
 
-		void turn()
+		void on_tab_selected()
 		{
 			i32 index = 0;
 
@@ -475,19 +491,19 @@ namespace
 				page->show(index++ == m_tabs.selected());
 		}
 
-		t_army_page m_army;
-		t_enemy_page m_enemy;
-		t_outcome_page m_outcome;
+		t_combat_target_dialog m_army;
+		t_combat_troops_dialog m_enemy;
+		t_combat_subaction_dialog m_outcome;
 		TabStrip& m_tabs;
 	};
 }
 
-void editor::add_nested_fields(t_fields_makers& makers)
+void editor::add_nested_factories(t_action_dialog_table& factories)
 {
-	add_fields<t_variable_fields, k_script_set_boolean_variable, k_script_set_numeric_variable>(makers);
-	makers[k_script_combat] = &make_fields<t_combat_fields, k_script_combat>;
-	makers[k_script_conditional] = &make_fields<t_conditional_fields, k_script_conditional>;
-	makers[k_script_display_text] = &make_fields<t_message_fields, k_script_display_text>;
-	makers[k_script_question] = &make_fields<t_question_fields, k_script_question>;
-	makers[k_script_sequence] = &make_fields<t_sequence_fields, k_script_sequence>;
+	add_factories<t_set_variable_dialog, k_script_set_boolean_variable, k_script_set_numeric_variable>(factories);
+	factories[k_script_combat] = &create_action_dialog<t_combat_dialog, k_script_combat>;
+	factories[k_script_conditional] = &create_action_dialog<t_conditional_dialog, k_script_conditional>;
+	factories[k_script_display_text] = &create_action_dialog<t_display_text_dialog, k_script_display_text>;
+	factories[k_script_question] = &create_action_dialog<t_question_dialog, k_script_question>;
+	factories[k_script_sequence] = &create_action_dialog<t_sequence_dialog, k_script_sequence>;
 }

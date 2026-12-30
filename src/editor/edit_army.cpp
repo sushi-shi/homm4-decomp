@@ -229,8 +229,8 @@ namespace
 		addPage(m_ai_data_page);
 	}
 
-	// Retail bug: the first page is made in here, before the sheet has its button and begins to count. So an army that has no
-	// stack when its sheet opens can be left with OK, whatever the player does.
+	// The first page is made in here, before the sheet has its button and begins to count. What the page asks for then is
+	// forgotten, so that an empty ship is accepted as it is. No army has neither a stack nor a ship.
 	void t_army_properties_sheet::onInit()
 	{
 		Sheet::onInit();

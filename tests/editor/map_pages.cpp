@@ -29,6 +29,7 @@
 #include "editor_team_list.h"
 #include "material_names.h"
 #include "platform/file.h"
+#include "inventory.h"
 #include "portrait_ids.h"
 #include "town_properties.h"
 
@@ -190,6 +191,69 @@ namespace
 		      && map_of(*again).get_is_multiplayer() != multiplayer, "The file has other texts of the map.");
 		run(session, ID_EDIT_UNDO);
 		check(document.map().get_map_name() == old && !document.modified(), "The map's name could not be undone.");
+	}
+
+	void win_and_lose()
+	{
+		t_session session;
+
+		open_where(session, [](auto const& map) { return map.is_standard_victory_condition_enabled() && !map.get_custom_loss_condition_enabled(); });
+
+		auto& document = *session.window.current();
+
+		document.map().clear_custom_victory_condition();
+		session.player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_MAP_PROPERTIES_WINLOSS);
+
+			check(!page.control(IDC_LOSS_CONDITION).isEnabled() && !page.control(IDC_LOSS_CONDITION).text().empty(), "The usual defeat is not shown.");
+			press(page, IDC_ENABLE_STANDARD_VICTORY);
+			press(page, IDC_LOSS_CUSTOMIZE);
+			press(page, IDC_VICTORY_CUSTOMIZE);
+			type(page, IDC_LOSS_CONDITION, " \r\n ");
+			type(page, IDC_VICTORY_CONDITION, "");
+			turnToPage(dialog, IDD_MAP_PROPERTIES_GENERAL);
+			press(dialog, IDOK);
+			check(page_in_front(dialog) == &page && page.control(IDC_LOSS_CONDITION).hasFocus(), "The missing defeat is not in front.");
+			type(page, IDC_LOSS_CONDITION, "Lose Emilia.");
+			press(dialog, IDOK);
+			check(page.control(IDC_VICTORY_CONDITION).hasFocus(), "The missing victory is not in front.");
+			type(page, IDC_VICTORY_CONDITION, "Find the gate.\r\nOpen it.");
+			press(dialog, IDOK);
+		});
+		expect(session, k_error_map_no_loss_condition_str);
+		expect(session, k_error_map_no_victory_condition_str);
+		run(session, ID_CAMPAIGN_MAP_PROPERTIES);
+
+		auto const again = reread(document);
+
+		check(!map_of(*again).is_standard_victory_condition_enabled() && map_of(*again).get_loss_condition() == "Lose Emilia."
+		      && map_of(*again).get_victory_condition() == "Find the gate.\nOpen it.", "The file has another end of the map.");
+		run(session, ID_EDIT_UNDO);
+		check(map_of(document).is_standard_victory_condition_enabled() && !map_of(document).get_custom_loss_condition_enabled(), "The end of the map could not be undone.");
+	}
+
+	void rank_artifact()
+	{
+		t_session session;
+
+		open_where(session, [](auto const&) { return true; });
+
+		auto& document = *session.window.current();
+		t_artifact_ai_importance_map ranks;
+
+		ranks[k_artifact_adamantine_shield] = k_ai_importance_vital;
+		document.map().set_artifact_ai_importance_map(ranks);
+		session.player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE);
+
+			choose(page, IDC_AI_IMPORTANCE_LIST, 0);
+			press(page, IDC_EDIT_BUTTON);
+			press(dialog, IDOK);
+		});
+		session.player.thenDesktop([](Desktop& desktop) { desktop.chooseFromContextMenu(ID_AI_IMPORTANCE_HIGH); });
+		run(session, ID_CAMPAIGN_MAP_PROPERTIES);
+		ranks[k_artifact_adamantine_shield] = k_ai_importance_high;
+		check(map_of(*reread(document)).get_artifact_ai_importance_map() == ranks, "The file has another importance.");
 	}
 
 	void reward_obelisks()
@@ -381,6 +445,43 @@ namespace
 		      && info.get_ai_importance() == k_ai_importance_vital, "The file has other players.");
 		run(session, ID_EDIT_UNDO);
 		check(!document.modified(), "The players could not be undone.");
+
+		// Of the alignments one has to be left.
+		auto const free = std::find_if(present.begin(), present.end(), [&](t_player_color color) {
+			t_editor_player_info::t_alignment_set legal;
+
+			map_of(document).get_player_info(color).get_legal_alignments(legal);
+			return legal.count() > 1;
+		});
+
+		check(free != present.end(), "No player of this map has a choice.");
+		session.player.then([&](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_MAP_PROPERTIES_PLAYER);
+			i32 left = 0;
+
+			choose_value(page, IDC_CHOICE_PLAYER, *free);
+			if (!page.get<Button>(IDC_CUSTOM_ALIGNMENTS).check())
+				press(page, IDC_CUSTOM_ALIGNMENTS);
+			for (i32 id = IDC_ALIGNMENT_LIFE; id < IDC_ALIGNMENT_LIFE + i32(k_town_type_count); ++id)
+				if (page.control(id).isEnabled() && page.get<Button>(id).check())
+					press(page, id);
+			for (i32 id = IDC_ALIGNMENT_LIFE; id < IDC_ALIGNMENT_LIFE + i32(k_town_type_count); ++id)
+				if (page.get<Button>(id).check())
+				{
+					check(!page.control(id).isEnabled(), "The last alignment can go.");
+					++left;
+				}
+			check(left == 1, "The player has no alignment left.");
+			press(dialog, IDOK);
+		});
+		run(session, ID_CAMPAIGN_MAP_PROPERTIES);
+
+		auto const chosen = reread(document);
+		t_editor_player_info::t_alignment_set alignments;
+
+		map_of(*chosen).get_player_info(*free).get_alignments(alignments);
+		check(map_of(*chosen).get_player_info(*free).get_alignments_customized() && alignments.count() == 1, "The file has other alignments.");
+		run(session, ID_EDIT_UNDO);
 
 		// Nobody opens the page, and it comes to the front nevertheless.
 		for (auto color : present)
@@ -591,7 +692,7 @@ namespace
 			type(positions, IDC_MAX_HUMAN_POSITIONS, "2");
 			press(dialog, IDOK); // no positions
 			press(positions, IDC_HUMAN_CHECKBOX);
-			check(picture.image().width == 52 && positions.control(IDC_BALLOON_HELP).text() == positions.control(IDC_RIGHT_CLICK_TEXT).text()
+			check(picture.image().pixels != editor::portrait_picture(-1).pixels && positions.control(IDC_BALLOON_HELP).text() == positions.control(IDC_RIGHT_CLICK_TEXT).text()
 			      && !positions.control(IDC_BALLOON_HELP).text().empty() && !positions.control(IDC_BALLOON_HELP).isEnabled(),
 			      "The portrait does not have the name of its hero.");
 			press(dialog, IDOK); // one position
@@ -657,6 +758,26 @@ namespace
 		run(session, ID_EDIT_UNDO);
 		check(document.multiple()->get_name() == old && !document.multiple()->has_carryin() && !document.multiple()->get_choice().is_enabled(),
 		      "The campaign could not be undone.");
+
+		// A file can have a position without a portrait.
+		t_campaign_position_choice damaged;
+
+		damaged.set_enabled(true);
+		damaged.set_text("Who?");
+		damaged.set_max_human_positions(1);
+		damaged.set_enabled(k_player_red, true);
+		damaged.set_enabled(k_player_blue, true);
+		damaged.set_portrait(k_player_blue, -1);
+		document.multiple()->set_choice(damaged);
+		session.player.then([](Dialog& dialog) {
+			auto& positions = tab(dialog, IDD_CAMPAIGN_PROPERTIES_CHOOSE_POSITION);
+
+			press(dialog, IDOK);
+			check(value_of(positions, IDC_CHOICE_PLAYER) == k_player_blue, "The position without a portrait is not named.");
+			press(dialog, IDCANCEL);
+		});
+		expect(session, k_error_campaign_no_choice_portrait_str);
+		run(session, ID_CAMPAIGN_CAMPAIGN_PROPERTIES);
 	}
 
 	// The map as it stands in a file, with another type for one of its objects.
@@ -753,6 +874,8 @@ namespace
 static editor_test::t_test const test("map_pages", [] {
 	order_pages();
 	name_map();
+	win_and_lose();
+	rank_artifact();
 	reward_obelisks();
 	set_players();
 	allow_heroes();

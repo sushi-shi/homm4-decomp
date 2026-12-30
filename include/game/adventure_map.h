@@ -95,10 +95,6 @@ enum k_spell_effects_event_id;
 
 extern t_external_string const k_text_password_incorrect;
 
-// The number of a player in the list of the map, where there is none: the owner of what no player
-// owns, or the next human player if there is no other. The name is ours. k_player_none is a color.
-int const k_no_player_number = -1;
-
 // The team of what no player owns, and that which wins or has all towns while none does. The name
 // is ours.
 int const k_no_team = -1;

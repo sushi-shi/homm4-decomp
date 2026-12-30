@@ -144,6 +144,16 @@ namespace
 	}
 
 	// The cells of one level, in blocks of 4 by 4.
+	//
+	// The blocks stand in m_blocks row by row. x and y are counted from m_top_left, which lies
+	// above the view: its y is k_view_cell_top, or -8. For an m_width of 3:
+	//
+	//        x   0-3  4-7  8-11
+	//      y    +----+----+----+
+	//      0-3  | 0  | 1  | 2  |      block y / 4 * m_width + x / 4,
+	//           +----+----+----+      and in the block [y % 4][x % 4]
+	//      4-7  | 3  | 4  | 5  |
+	//           +----+----+----+
 	class t_adventure_map_view_cell_grid
 	{
 	public:
@@ -434,6 +444,14 @@ public:
 	unsigned                                                          m_next_placement_num;
 	t_copy_on_write_ptr<t_properties>                                 m_properties;
 	t_copy_on_write_ptr<std::vector<t_adventure_map_view_cell_grid> > m_view_cell_grids; // for each level
+	// The number of an object has the three steps to its info:
+	//
+	//      31                  12 11        6 5         0
+	//     +----------------------+-----------+-----------+
+	//     |   block of blocks    |   block   |   place   |
+	//     +----------------------+-----------+-----------+
+	//
+	// So 4500 is place 20 in block 6 of the second block of blocks.
 	t_object_info_array                                               m_object_infos;
 };
 
@@ -717,6 +735,16 @@ long t_abstract_adventure_map::get_terrain_random_seed() const
 	return m_impl->m_properties->m_terrain_random_seed;
 }
 
+// A tile hangs between four corners and has the row and the column of its upper one:
+//
+//                        row, column
+//                            /\
+//                           /  \
+//        row + 1, column   /    \   row, column + 1
+//                          \    /
+//                           \  /
+//                            \/
+//                   row + 1, column + 1
 VA(0x00405f10, 0xa6)
 t_quad<t_abstract_adventure_tile_vertex const&> t_abstract_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point) const
 {

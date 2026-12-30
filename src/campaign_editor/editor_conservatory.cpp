@@ -62,7 +62,7 @@ bool t_editor_conservatory::read(std::streambuf& stream)
 
 		::read(stream, potential_spells);
 		::read(stream, required_spells);
-		set_allowed_spells(potential_spells);
+		set_potential_spells(potential_spells);
 		set_required_spells(required_spells);
 	}
 	catch (t_streambuf_read_failure const&)
@@ -78,7 +78,7 @@ bool t_editor_conservatory::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned short>(stream, k_version);
-		if (!::write(stream, get_allowed_spells()))
+		if (!::write(stream, get_potential_spells()))
 			return false;
 		if (!::write(stream, get_required_spells()))
 			return false;
@@ -168,7 +168,7 @@ bool t_editor_random_conservatory::read(std::streambuf& stream)
 
 			::read(stream, potential_spells);
 			::read(stream, required_spells);
-			set_allowed_spells(potential_spells);
+			set_potential_spells(potential_spells);
 			set_required_spells(required_spells);
 		}
 		// fall through
@@ -190,7 +190,7 @@ bool t_editor_random_conservatory::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned short>(stream, k_random_version);
-		if (!::write(stream, get_allowed_spells()))
+		if (!::write(stream, get_potential_spells()))
 			return false;
 		if (!::write(stream, get_required_spells()))
 			return false;

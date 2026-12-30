@@ -62,7 +62,7 @@ private:
 
 	t_obstacle_paint_brush_layer*                      m_layer; // the one that is shown
 	int                                                m_layer_index;
-	t_dialog_template                                  m_template;
+	t_dialog_template                                  m_dialog_template;
 	t_obstacle_paint_brush&                            m_brush;
 	t_obstacle_paint_brush                             m_copy;
 	t_owned_ptr<t_adv_object_palette_metagroup_window> m_palettes_window;

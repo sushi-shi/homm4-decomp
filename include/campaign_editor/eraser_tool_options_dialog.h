@@ -43,7 +43,7 @@ protected:
 private:
 	t_eraser_tool_options_dialog_client& m_client;
 	int                                  m_brush_size; // the number of the button
-	t_dialog_template                    m_template;
+	t_dialog_template                    m_dialog_template;
 	bool                                 m_initialized;
 	CStatic                              m_terrain_type_label;
 	CComboBox                            m_terrain_type_box;

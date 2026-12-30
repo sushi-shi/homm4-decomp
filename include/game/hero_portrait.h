@@ -9,8 +9,8 @@
 class t_bitmap_layer;
 class t_external_string;
 
-// Evidence: our name for the text "gathering_storm_required_error"
-extern t_external_string const k_map_needs_addition;
+// The text "gathering_storm_required_error".
+extern t_external_string const k_text_gathering_storm_required_error;
 
 t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size); // the stone that stands for every dead hero
 t_cached_ptr<t_bitmap_layer> get_hero_portrait(int portrait_id, int size);

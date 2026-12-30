@@ -26,7 +26,7 @@ public:
 	virtual bool                               has_text() const;
 	virtual void                               import_text(std::istream& stream);
 
-	int get_count() const // 0: the game chooses the number
+	int get_quantity() const // 0: the game chooses the number
 	{
 		return m_quantity;
 	}
@@ -35,7 +35,7 @@ public:
 		return m_creature_type;
 	}
 	bool read(std::streambuf& stream);
-	void set_count(int quantity)
+	void set_quantity(int quantity)
 	{
 		m_quantity = quantity;
 	}

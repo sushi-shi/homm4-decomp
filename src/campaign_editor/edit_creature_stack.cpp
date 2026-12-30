@@ -79,7 +79,7 @@ VA(0x00519840, 0x117)
 BOOL t_creature_stack_properties_dialog::OnInitDialog()
 {
 	m_modified = false;
-	m_has_custom_quantity = m_stack.get_count() > 0;
+	m_has_custom_quantity = m_stack.get_quantity() > 0;
 	CDialog::OnInitDialog();
 	for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 	{
@@ -94,7 +94,7 @@ BOOL t_creature_stack_properties_dialog::OnInitDialog()
 	m_quantity_spin.SetRange(1, k_maximum_quantity);
 	m_custom_quantity_button.SetCheck(m_has_custom_quantity);
 	if (m_has_custom_quantity)
-		set_window_int(m_quantity_edit, m_stack.get_count());
+		set_window_int(m_quantity_edit, m_stack.get_quantity());
 	else
 		disable_quantity();
 	create_backpack_dialog();
@@ -121,9 +121,9 @@ void t_creature_stack_properties_dialog::OnOK()
 			quantity = k_maximum_quantity;
 	}
 	m_modified = m_modified || m_backpack_dialog->is_modified() || type != m_stack.get_creature_type()
-	               || quantity != m_stack.get_count();
+	               || quantity != m_stack.get_quantity();
 	m_stack.set_creature_type(type);
-	m_stack.set_count(quantity);
+	m_stack.set_quantity(quantity);
 }
 
 VA(0x00519a20, 0x9b)

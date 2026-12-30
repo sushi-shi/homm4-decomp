@@ -100,8 +100,8 @@ namespace
 	VA(0x004618b0, 0x26)
 	void t_army_stack_alignment_getter::visit(t_editor_hero const& hero)
 	{
-		if (hero.get_hero_class() != k_hero_class_none)
-			m_alignment = ::get_alignment(hero.get_hero_class());
+		if (hero.get_class() != k_hero_class_none)
+			m_alignment = ::get_alignment(hero.get_class());
 		else
 			m_alignment = k_town_none;
 	}
@@ -3122,11 +3122,11 @@ void t_multi_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 		::export_text(stream, choice.get_text());
 		for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
 		{
-			if (choice.has_custom_text(color))
+			if (choice.has_custom_help(color))
 			{
 				write_text_tag(stream, checkpoint + color);
-				::export_text(stream, choice.get_name(color));
-				::export_text(stream, choice.get_biography(color));
+				::export_text(stream, choice.get_help_balloon_text(color));
+				::export_text(stream, choice.get_right_click_text(color));
 			}
 		}
 	}
@@ -3268,13 +3268,13 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 			choice.set_text(::import_text(stream));
 			for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
 			{
-				if (choice.has_custom_text(color))
+				if (choice.has_custom_help(color))
 				{
 					read_text_tag(stream, checkpoint + color);
-					std::string name = ::import_text(stream);
-					std::string biography = ::import_text(stream);
+					std::string help_balloon_text = ::import_text(stream);
+					std::string right_click_text = ::import_text(stream);
 
-					choice.set_custom_text(color, name, biography);
+					choice.set_custom_help(color, help_balloon_text, right_click_text);
 				}
 			}
 			if (choice != original)

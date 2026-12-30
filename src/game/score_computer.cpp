@@ -308,8 +308,8 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 		value = 0;
 	scores.resource_value = value;
 	scores.wealth_score = std::_cpp_min(int(value * k_points_per_gold[map_size]), k_maximum_wealth_score);
-	scores.explored_fraction = map.get_percent_explored(team);
-	scores.exploration_score = scores.explored_fraction * 12.0f;
+	scores.percent_explored = map.get_percent_explored(team);
+	scores.exploration_score = scores.percent_explored * 12.0f;
 	scores.map_difficulty_percent = k_map_difficulty_score_percentages[map_difficulty];
 
 	int          weeks = map.get_day() / k_days_in_week;

@@ -25,8 +25,8 @@ t_eraser_tool_options_dialog::t_eraser_tool_options_dialog(CWnd* parent, t_erase
                                                            int brush_size)
 	: m_client(client), m_brush_size(brush_size), m_initialized(false)
 {
-	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_eraser_tool_options_dialog>();
 }
 

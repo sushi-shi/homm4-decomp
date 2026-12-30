@@ -798,6 +798,10 @@ Of two names with the same place the one declared later comes first.
 What moves the number in the name of a guard, and what the number of the scope in the name of a local static says about blocks, stands in
 [counters.md](../vc6/counters.md#the-number-of-the-scope).
 
+A variable of the editor that does not stand where the original has it is a question to its name, or to the headers in front of the unit if
+it is a guard. [The page of the exact link](../todos/order-of-sections.editor.md#uninitialized-variables) lists them all by unit, and until
+they are answered [the exact link](../reference/exact-link.md#uninitialized-variables) tells LINK the places.
+
 ### Names and scopes from the programs without `/Yu`
 
 Complete has only two units without `/Yu`. But the 1.0 of March 2002, the 1.1 of July and all campaign editors were compiled

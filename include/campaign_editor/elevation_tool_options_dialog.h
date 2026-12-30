@@ -44,7 +44,7 @@ protected:
 private:
 	CSliderCtrl                             m_distance_slider;
 	CSliderCtrl                             m_brush_size_slider;
-	t_dialog_template                       m_template;
+	t_dialog_template                       m_dialog_template;
 	bool                                    m_initialized;
 	t_elevation_tool_options_dialog_client& m_client;
 	int                                     m_brush_size;

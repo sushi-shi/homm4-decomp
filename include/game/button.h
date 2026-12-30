@@ -72,16 +72,16 @@ protected:
 	t_handler_1<t_button*>         m_right_click_handler;
 	t_handler_1<t_button*>         m_leaving_handler;
 	t_counted_ptr<t_window>        m_current_image;
-	bool                           m_is_disabled;
+	bool                           m_disabled;
 	t_counted_ptr<t_window>        m_disabled_image;
 	t_screen_rect                  m_disabled_rect; // where the text goes, in the image
-	bool                           m_is_highlighted;
+	bool                           m_highlighted;
 	t_counted_ptr<t_window>        m_highlighted_image;
 	t_screen_rect                  m_highlighted_rect;
 	t_counted_ptr<t_window>        m_highlighted_pressed_image;
 	t_screen_rect                  m_highlighted_pressed_rect;
 	std::vector<t_key_event>       m_hotkeys;
-	bool                           m_is_pressed;
+	bool                           m_pressed;
 	t_counted_ptr<t_window>        m_pressed_image;
 	t_screen_rect                  m_pressed_rect;
 	t_counted_ptr<t_window>        m_released_image;
@@ -100,9 +100,9 @@ inline void t_button::add_hotkey(t_key_event const& hotkey)
 
 inline void t_button::enable(bool enabled)
 {
-	if (m_is_disabled == enabled)
+	if (m_disabled == enabled)
 	{
-		m_is_disabled = !enabled;
+		m_disabled = !enabled;
 		set_image();
 	}
 }
@@ -114,12 +114,12 @@ inline t_handler_1<t_button*> t_button::get_click_handler() const
 
 inline bool t_button::is_enabled() const
 {
-	return !m_is_disabled;
+	return !m_disabled;
 }
 
 inline bool t_button::is_pressed() const
 {
-	return m_is_pressed;
+	return m_pressed;
 }
 
 inline void t_button::reset_hotkeys()

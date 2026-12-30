@@ -6,6 +6,7 @@
     |                              |        |  0xFFFF, 0xFFFE, ...         |     turn.tsv: these stand in front of all others, in this order
     |  checksum of each            |        |  the number of checksum.tsv  |     checksum.tsv: what has the same number becomes one
     | ??_R3: attributes 5          |        | ??_R3: attributes 1          |     mark.tsv: one dword of the object's data
+    | .bss  `a` at 0, `b` at 8     |        | .bss  `b` at 0, `a` at 4     |     bss.tsv: the offsets of the uninitialized variables
 
     LINK.EXE                                its copy
     | .text  call qsort           |         | .text  call .exact           |
@@ -25,9 +26,12 @@ from typing import NamedTuple
 
 from homm4.core import coff, tsv
 
-KINDS = ("fold", "checksum", "text", "data", "mark")
+KINDS = ("fold", "checksum", "text", "data", "bss", "mark")
 FOLD, CHECKSUMS, ORDER, MARKS = "fold.tsv", "checksum.tsv", "order.tsv", "mark.tsv"
 TURNS = "turn.tsv"                              # of the kind `fold`; missing where nobody needs it
+VARIABLES = "bss.tsv"                           # missing where nobody needs it, too
+OWN, COMMON = ".bss", "common"                  # its two sections: the unit's own variables, and what LINK places behind all objects
+WHOLE = "-"                                     # its name for the unit's own variables as a whole: the place is their length
 SHOWN = 40                                      # lines about doubts
 PARTS = ("mspdb60.dll", "msobj10.dll", "cvtres.exe")    # what LINK.EXE loads and starts
 #: Where LINK 6.00.8447 compares two functions for its sort, in the file, and what stands there. It tells the version and stays.
@@ -108,16 +112,17 @@ class Doubts:
 
 
 class Decisions(NamedTuple):
-    """The four tables, by unit; a member of the runtime's libraries is `libcmt/throw`."""
+    """The tables, by unit; a member of the runtime's libraries is `libcmt/throw`."""
     ranks: dict[str, dict[str, int]]            # fold.tsv and turn.tsv: function -> its rank in front of its equals
     merged: dict[str, dict[str, int]]           # checksum.tsv: function -> its number
     moved: dict[str, list[dict[str, str]]]      # order.tsv: its rows, in their order
     attributes: dict[str, dict[str, int]]       # mark.tsv: ??_R3 -> the original's attributes
+    variables: dict[str, list[dict[str, str]]]  # bss.tsv: its rows
 
 
 def read(folder: Path, kinds: tuple[str, ...] = KINDS) -> Decisions:
     """The tables of a folder, with the kinds that are wanted."""
-    ranks, merged, moved, attributes = defaultdict(dict), defaultdict(dict), defaultdict(list), defaultdict(dict)
+    ranks, merged, moved, attributes, variables = (defaultdict(kind) for kind in (dict, dict, list, dict, list))
     for row in tsv.read(folder / FOLD) if "fold" in kinds else ():
         ranks[row["unit"]][row["name"]] = MARK
     for number, row in enumerate(tsv.read(folder / TURNS)) if "fold" in kinds and (folder / TURNS).is_file() else ():
@@ -131,7 +136,9 @@ def read(folder: Path, kinds: tuple[str, ...] = KINDS) -> Decisions:
             moved[row["unit"]].append(row)
     for row in tsv.read(folder / MARKS) if "mark" in kinds and (folder / MARKS).is_file() else ():
         attributes[row["unit"]][row["name"]] = int(row["original"])
-    return Decisions(ranks, merged, moved, attributes)
+    for row in tsv.read(folder / VARIABLES) if "bss" in kinds and (folder / VARIABLES).is_file() else ():
+        variables[row["unit"]].append(row)
+    return Decisions(ranks, merged, moved, attributes, variables)
 
 
 def functions(object_: coff.Coff) -> list[tuple[int, coff.Symbol, tuple[int, int, int]]]:
@@ -216,6 +223,48 @@ def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) 
     return object_.write()
 
 
+def own_variables(object_: coff.Coff) -> tuple[int, dict[str, coff.Symbol]]:
+    """The section where the compiler put the unit's own uninitialized variables, 0 if there is none, and the variables by offset. The
+    static members of templates have a section each, and the variables of inline functions are common."""
+    number = next((number for number, section in enumerate(object_.sections, 1)
+                   if section.flags & coff.UNINITIALIZED and not section.once), 0)
+    return number, {plain(symbol.name): symbol for symbol in object_.defined(number)} if number else {}
+
+
+def common_variables(object_: coff.Coff) -> dict[str, coff.Symbol]:
+    """The common variables of an object, in the order of its table of names. LINK places those of all objects behind the sections, and
+    what it meets first comes last."""
+    return {plain(symbol.name): symbol for symbol in object_.symbols if symbol.common}
+
+
+def placed(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) -> bytes:
+    """An object with its uninitialized variables where the original has them. The compiler refers to each variable by its own symbol, so
+    the offset of the symbol is all that says where it stands. What has no row keeps its offset."""
+    object_ = coff.Coff.parse(data, unit)
+    (number, own), common = own_variables(object_), common_variables(object_)
+    ours = {(OWN, name): symbol.value for name, symbol in own.items()}
+    ours |= {(COMMON, name): at for at, name in enumerate(common)}
+    ours |= {(OWN, WHOLE): object_.sections[number - 1].size} if number else {}
+    told_ = {(row["section"], row["name"]) for row in rows}
+    line = [name for name in common if (COMMON, name) not in told_]
+    for row in sorted(rows, key=lambda row: int(row["place"], 0)):
+        name, place, was = row["name"], int(row["place"], 0), ours.get((row["section"], row["name"]))
+        if was is None:
+            doubts.add("stale, not in the object", VARIABLES, unit, name)
+            continue
+        if was != int(row["was"], 0):
+            doubts.add(f"stale, ours has it at {was:#x} now and not at {row['was']}", VARIABLES, unit, name)
+        if row["section"] == COMMON:
+            line.insert(place, name)
+        elif name == WHOLE:
+            object_.sections[number - 1].size = place
+        else:
+            own[name].value = place
+    slots = iter([common[name] for name in line])               # they change places among each other, and no other symbol moves
+    object_.symbols = [next(slots) if symbol.common else symbol for symbol in object_.symbols]
+    return object_.write()
+
+
 def marked(unit: str, data: bytes, attributes: dict[str, int], doubts: Doubts) -> bytes:
     """An object with the original's attributes in these ??_R3: a byte of its data, where the others change numbers of its tables."""
     out, object_ = bytearray(data), coff.Coff.parse(data, unit)
@@ -256,6 +305,7 @@ def changed(unit: str, data: bytes, decisions: Decisions, doubts: Doubts) -> byt
         return None
     data = marked(unit, data, decisions.attributes[unit], doubts) if unit in decisions.attributes else data
     data = reorder(unit, data, decisions.moved[unit], doubts) if unit in decisions.moved else data
+    data = placed(unit, data, decisions.variables[unit], doubts) if unit in decisions.variables else data
     return told(unit, data, decisions.ranks.get(unit, {}), decisions.merged.get(unit, {}), doubts)
 
 

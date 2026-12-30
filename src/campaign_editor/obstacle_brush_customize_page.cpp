@@ -49,10 +49,10 @@ VA(0x006019a0, 0x188)
 t_obstacle_brush_customize_page::t_obstacle_brush_customize_page()
 	: m_brushes(g_obstacle_paint_brushes)
 {
-	m_is_changed = false;
-	create_dialog_template(IDD_OBSTACLE_BRUSH_CUSTOMIZE_PAGE, "obstacle_brush_customize_page", m_template);
+	m_modified = false;
+	create_dialog_template(IDD_OBSTACLE_BRUSH_CUSTOMIZE_PAGE, "obstacle_brush_customize_page", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x00601bb0, 0xe8)
@@ -96,7 +96,7 @@ BOOL t_obstacle_brush_customize_page::OnInitDialog()
 VA(0x00601dc0, 0x3e8)
 void t_obstacle_brush_customize_page::OnOK()
 {
-	if (m_is_changed)
+	if (m_modified)
 	{
 		CWaitCursor wait_cursor;
 
@@ -164,7 +164,7 @@ void t_obstacle_brush_customize_page::on_reset_button_clicked()
 				if (!m_brushes.read(filter, k_adv_object_source_brush, change_set))
 					throw t_streambuf_read_failure();
 			}
-			m_is_changed = true;
+			m_modified = true;
 			fill_brush_list();
 			update_buttons();
 		}
@@ -198,7 +198,7 @@ void t_obstacle_brush_customize_page::on_add_button_clicked()
 	if (dialog.DoModal() == IDOK)
 	{
 		m_brushes.push_back(brush);
-		m_is_changed = true;
+		m_modified = true;
 		fill_brush_list();
 		m_brush_list.SetCurSel(m_brush_list.GetCount() - 1);
 		update_buttons();
@@ -220,7 +220,7 @@ void t_obstacle_brush_customize_page::on_copy_button_clicked()
 
 		brush.set_name(replace_keywords(k_copied_obstacle_brush_name, "%original_name", brush.get_name()));
 		m_brushes.push_back(brush);
-		m_is_changed = true;
+		m_modified = true;
 		fill_brush_list();
 		m_brush_list.SetCurSel(m_brush_list.GetCount() - 1);
 		update_buttons();
@@ -244,7 +244,7 @@ void t_obstacle_brush_customize_page::on_delete_button_clicked()
 		if (MessageBox(message.c_str(), NULL, MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES)
 			return;
 		m_brushes.erase(position);
-		m_is_changed = true;
+		m_modified = true;
 		fill_brush_list();
 		if (index >= m_brush_list.GetCount())
 			index = m_brush_list.GetCount() - 1;
@@ -397,7 +397,7 @@ void t_obstacle_brush_customize_page::on_import_brush_clicked()
 		std::advance(last, -1);
 		position = last;
 	}
-	m_is_changed = true;
+	m_modified = true;
 	fill_brush_list();
 	m_brush_list.SetCurSel(std::distance(m_brushes.begin(), position));
 	update_buttons();
@@ -527,7 +527,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 		MessageBox(message, NULL, MB_ICONERROR);
 		return;
 	}
-	m_is_changed = true;
+	m_modified = true;
 	fill_brush_list();
 	Invalidate();
 }
@@ -554,7 +554,7 @@ void t_obstacle_brush_customize_page::edit_brush()
 
 	if (dialog.DoModal() == IDOK)
 	{
-		m_is_changed = true;
+		m_modified = true;
 		fill_brush_list();
 	}
 }

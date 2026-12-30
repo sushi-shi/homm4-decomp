@@ -35,8 +35,8 @@ VA(0x0060de80, 0x1e7)
 t_obstacle_tool_options_dialog::t_obstacle_tool_options_dialog(CWnd* parent)
 	: m_document(NULL)
 {
-	create_dialog_template(IDD_OBSTACLE_TOOL, "obstacle_tool", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_OBSTACLE_TOOL, "obstacle_tool", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_obstacle_tool_options_dialog>();
 }
 

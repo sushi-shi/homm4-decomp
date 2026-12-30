@@ -136,12 +136,13 @@ def read(source: Path):
 
 @cache
 def proven() -> re.Pattern:
-    """The asserts whose text the debug map has. It cuts a text after 32 characters and writes `...`; blanks may differ."""
+    """The asserts whose text the debug map has. It cuts a text after 32 characters and writes `...`; blanks may differ. Of a cut one the
+    beginning decides for all of it, as in `dynamic_cast<t_actual const*>(this) != 0`; `homm4 debug-map --text` proves the rest."""
     found = []
     for row in tsv.read(ROOT / "config/symbols/variables.tsv"):
         if row["kind"] == "assert":
             words = re.findall(r"\w+|\S", row["name"].removesuffix("..."))
-            found.append(r"\s*".join(map(re.escape, words)) + ("" if row["name"].endswith("...") else r"\s*\)"))
+            found.append(r"\s*".join(map(re.escape, words)) + (r"[^;]*" if row["name"].endswith("...") else r"\s*\)"))
     return re.compile(rf"\bassert\(\s*(?:{'|'.join(found)})".encode())
 
 

@@ -631,7 +631,7 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_waspwort, k_missile_thorn },
 			{ k_creature_gargantuan, k_missile_boulder },
 			{ k_creature_evil_sorceress, k_missile_magic },
-			{ k_creature_catapult, k_missile_fireball_2 },
+			{ k_creature_catapult, k_missile_catapult_fireball },
 		};
 		int                      i;
 

@@ -57,7 +57,7 @@ void t_stack_model_name_getter::visit(t_editor_creature_stack const& stack)
 VA(0x0055fa10, 0x105)
 void t_stack_model_name_getter::visit(t_editor_hero const& hero)
 {
-	t_hero_class hero_class = hero.get_hero_class();
+	t_hero_class hero_class = hero.get_class();
 	t_gender     gender = hero.get_gender();
 
 	if (hero_class == k_random_hero_class || gender == k_gender_unknown)

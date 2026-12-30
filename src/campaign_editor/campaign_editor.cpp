@@ -57,15 +57,15 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
-	t_dialog_template m_template;
+	t_dialog_template m_dialog_template;
 }; // SIZE(t_about_box, 0x60)
 
 } // namespace
 
 t_about_box::t_about_box()
 {
-	create_dialog_template(IDD_ABOUTBOX, "about_box", m_template);
-	InitModalIndirect(m_template.get());
+	create_dialog_template(IDD_ABOUTBOX, "about_box", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get());
 }
 
 // Evidence: the table leads to 0x4326e0, where LINK keeps empty functions that are not

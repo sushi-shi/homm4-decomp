@@ -35,7 +35,7 @@ namespace
 		CString            m_text;
 		CEdit              m_text_edit;
 		bool               m_can_be_empty;
-		t_dialog_template  m_template;
+		t_dialog_template  m_dialog_template;
 		std::string const& m_title;
 		bool               m_is_number;
 		int                m_maximum; // of a number
@@ -50,8 +50,8 @@ t_enter_string_dialog::t_enter_string_dialog(CWnd* parent, std::string const& ti
 {
 	m_prompt = prompt.c_str();
 	m_text = text.c_str();
-	create_dialog_template(IDD_ENTER_STRING, "enter_string", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_ENTER_STRING, "enter_string", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x005be1b0, 0x1d3)
@@ -64,8 +64,8 @@ t_enter_string_dialog::t_enter_string_dialog(CWnd* parent, std::string const& ti
 
 	m_prompt = prompt.c_str();
 	m_text = _itoa(value, buffer, 10);
-	create_dialog_template(IDD_ENTER_STRING, "enter_string", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_ENTER_STRING, "enter_string", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x005be390, 0x4f)

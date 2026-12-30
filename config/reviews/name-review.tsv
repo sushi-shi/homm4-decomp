@@ -67,12 +67,12 @@ function	t_campaign_file_header::create_carryover_data	include/game/campaign_fil
 function	t_campaign_file_header::has_been_completed	include/game/campaign_file_header.h	-	keep	true if carryover.dat has the campaign; stands between get_name and is_multi_scenario in the alphabet of the table
 function	t_campaign_file_header::has_required_campaigns	include/game/campaign_file_header.h	-	keep	true if all campaigns that this one takes from have been won; by its place as has_been_completed
 function	t_multi_scenario_campaign_file_header::get_position_choice	include/game/campaign_file_header.h	-	keep	gives back m_position_choice
-function	t_campaign_position_choice::get_biography	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
-function	t_campaign_position_choice::get_maximum_count	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
-function	t_campaign_position_choice::get_name	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
+function	t_campaign_position_choice::get_help_balloon_text	include/game/campaign_position_choice.h	as t_window::get_help_balloon_text	keep	the dialog hands it to the proven set_help_balloon_text(); the editor's dialog calls it %balloon_help
+function	t_campaign_position_choice::get_max_human_positions	include/game/campaign_position_choice.h	-	keep	returns the member of this name; the editor's dialog calls it %max_human_positions_label
 function	t_campaign_position_choice::get_portrait	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
+function	t_campaign_position_choice::get_right_click_text	include/game/campaign_position_choice.h	-	keep	the dialog hands it to the proven set_right_click_text(); the editor's dialog calls it %right_click_text
 function	t_campaign_position_choice::get_text	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
-function	t_campaign_position_choice::has_custom_text	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
+function	t_campaign_position_choice::has_custom_help	include/game/campaign_position_choice.h	-	keep	whether the author wrote the two texts; the editor's dialog calls it %customize_help_strings
 function	t_campaign_position_choice::is_enabled	include/game/campaign_position_choice.h	-	keep	gives back the member of this name
 function	t_caravan::get_id	include/game/caravan.h	-	keep	gives back m_id; the events of the caravans find theirs by it
 function	t_hero_carryover_data::get_player_color	include/game/carryover_data.h	-	keep	returns the t_player_color of the member; the owned objects have a proven get_player_color for the same thing
@@ -103,7 +103,7 @@ function	t_combat_window::clear_declined_retreat	include/game/combat_window.h	-	
 function	t_combat_window::declined_retreat	include/game/combat_window.h	-	keep	set by k_message_no_retreat, asked by the listener for the retreat
 function	t_combat_window::get_battlefield_window	include/game/combat_window.h	-	keep	returns m_battlefield_window, a t_battlefield_window
 function	t_combat_window::is_local	include/game/combat_window.h	as t_player::is_local	keep	ai_check_retreat asks the player at this computer if it is true, else it waits for the other one
-function	t_combat_window::is_network_game	include/game/combat_window.h	-	rename is_networked_combat	false in a network game against a computer player: it asks for a human at another computer, whom net_drop_player calls "networked_combat_opponent_dropped". Used in battlefield.cpp too, so it is on the list for the last lane
+function	t_combat_window::is_networked_combat	include/game/combat_window.h	-	keep	returns m_is_networked_combat: false in a network game against a computer player, true for a human at another computer, whom net_drop_player calls "networked_combat_opponent_dropped"
 function	t_combat_window::is_remote	include/game/combat_window.h	-	keep	t_battlefield asks it which side sits at this computer and whom it has to send the results, t_summoning_spell before it shows a text
 function	t_combat_window::is_remote_combat	include/game/combat_window.h	-	keep	net_drop_player shows "remote_combat_opponent_dropped" if it is true; with the member read directly the function is not exact (71.71)
 function	alpha_1	include/game/convert_16_bit.h	-	keep	Completes the row of the proven alpha_4 and alpha_8. The order of .bss shows a function here that uses g_alpha_16th_mask first
@@ -334,11 +334,11 @@ function	t_single_scenario_campaign_file_header::create_carryover_data	src/game/
 function	t_single_scenario_campaign_file_header::has_been_completed	src/game/campaign_file_header.cpp	-	keep	overrides the function of t_campaign_file_header
 function	t_single_scenario_campaign_file_header::has_required_campaigns	src/game/campaign_file_header.cpp	proposed C	keep	overrides the function of t_campaign_file_header
 function	t_campaign_position_choice::clear	src/game/campaign_position_choice.cpp	proposed C	keep	sets everything back, and reads it from the header of a campaign
-function	t_campaign_position_choice::clear_custom_text	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
+function	t_campaign_position_choice::clear_custom_help	src/game/campaign_position_choice.cpp	-	keep	clears the two texts and the flag; clear and the campaign editor call it
 function	t_campaign_position_choice::read	src/game/campaign_position_choice.cpp	proposed C	keep	sets everything back, and reads it from the header of a campaign
-function	t_campaign_position_choice::set_custom_text	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
+function	t_campaign_position_choice::set_custom_help	src/game/campaign_position_choice.cpp	-	keep	sets the two texts and the flag; only the campaign editor calls it
 function	t_campaign_position_choice::set_enabled	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
-function	t_campaign_position_choice::set_maximum_count	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
+function	t_campaign_position_choice::set_max_human_positions	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name; only the campaign editor calls it
 function	t_campaign_position_choice::set_portrait	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
 function	t_campaign_position_choice::set_text	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
 function	t_campaign_position_choice::write	src/game/campaign_position_choice.cpp	-	keep	sets the member of this name, or writes all; only the campaign editor calls them, and it has them in this order
@@ -2525,10 +2525,10 @@ enumerator	t_missile_type::k_missile_arrow	include/game/missile_type.h	text: arr
 enumerator	t_missile_type::k_missile_axe	include/game/missile_type.h	text: axe	keep	the keyword "axe" of the table
 enumerator	t_missile_type::k_missile_beam	include/game/missile_type.h	text: beam	keep	the keyword "beam" of the table
 enumerator	t_missile_type::k_missile_boulder	include/game/missile_type.h	text: boulder	keep	the keyword "boulder" of the table
+enumerator	t_missile_type::k_missile_catapult_fireball	include/game/missile_type.h	-	keep	the table of missiles in creature_traits.cpp gives it to the catapult alone, and is_parabolic says that it flies in an arc; the spell Fireball throws k_missile_fireball. Both have the keyword "fireball"
 enumerator	t_missile_type::k_missile_chain_lightning	include/game/missile_type.h	text: chain_lightning	keep	the keyword "chain_lightning" of the table
 enumerator	t_missile_type::k_missile_fire_bolt	include/game/missile_type.h	text: fire_bolt	keep	the keyword "fire_bolt" of the table
 enumerator	t_missile_type::k_missile_fireball	include/game/missile_type.h	text: fireball	keep	the keyword "fireball" of the table
-enumerator	t_missile_type::k_missile_fireball_2	include/game/missile_type.h	-	rename k_missile_catapult_fireball	the table of missiles in creature_traits.cpp gives it to the catapult alone, and is_parabolic says that it flies in an arc; the spell Fireball throws k_missile_fireball. Both have the keyword "fireball"
 enumerator	t_missile_type::k_missile_heavy_bolt	include/game/missile_type.h	text: heavy_bolt	keep	the keyword "heavy_bolt" of the table
 enumerator	t_missile_type::k_missile_ice_bolt	include/game/missile_type.h	text: ice_bolt	keep	the keyword "ice_bolt" of the table
 enumerator	t_missile_type::k_missile_life_force	include/game/missile_type.h	text: life_force	keep	the keyword "life_force" of the table
@@ -3745,13 +3745,13 @@ constant	k_battlefield_tile_size	include/game/battlefield_size.h	-	keep	nothing 
 constant	k_battlefield_width	include/game/battlefield_size.h	-	keep	the width of the largest view; get_model_scale divides by it
 constant	k_combat_tile_height	include/game/battlefield_size.h	-	keep	convert_map_point_to_screen gets it as the height of a cell
 constant	k_half_battlefield_cell	include/game/battlefield_size.h	-	keep	get_cell_center adds it to the corner of a cell
-constant	k_subcell_shift	include/game/battlefield_size.h	-		
+constant	k_subcell_shift	include/game/battlefield_size.h	-	keep	the bits between a cell and the parts of a cell: positions of objects shift by it, cells back
 constant	k_full_volume	include/game/bink_window.h	-	keep	The volume in percent, and nobody asks for another
 constant	k_opaque_alpha	include/game/bitmap_layer.h	-	keep	With an opacity of so much draw_to draws without mixing; the greatest value of four bits
 constant	k_selection_opacity	include/game/blend_window.h	-	keep	The lists and menus give it to the bar on the chosen line
-constant	k_days_in_month	include/game/calendar.h	-		
-constant	k_days_in_week	include/game/calendar.h	-		
-constant	k_weeks_in_month	include/game/calendar.h	-		
+constant	k_days_in_month	include/game/calendar.h	-	keep	the product of the two above it
+constant	k_days_in_week	include/game/calendar.h	-	keep	7: weekly events and growth count by it
+constant	k_weeks_in_month	include/game/calendar.h	-	keep	4: the names of the months and the monthly creature count by it
 constant	k_caravan_block_size	include/game/caravan.h	-	keep	the parameter block_size of t_memory_buffer_counted for the state of a caravan
 constant	k_caravan_movement	include/game/caravan.h	-	keep	the way of a caravan is divided by it for the days
 constant	t_combat_area_shader_map::k_no_bounds	include/game/combat_area_shader_map.h	-	keep	the rectangle of a map in which no cell has been set
@@ -3759,7 +3759,7 @@ constant	k_breath_range	include/game/combat_creature.h	-	keep	multi_attack adds 
 constant	k_haste_movement	include/game/combat_creature.h	-	keep	get_combat_movement adds it for Haste
 constant	k_haste_speed	include/game/combat_creature.h	-	keep	get_speed adds it for Haste
 constant	k_sanctuary_turns	include/game/combat_creature.h	-	keep	set_spell makes it the duration of Sanctuary
-constant	k_first_strike_distance	include/game/combat_path.h	-		
+constant	k_first_strike_distance	include/game/combat_path.h	-	keep	who has come fewer steps than one cell is not struck first: resolve in battlefield.cpp and the exchange in combat_creature.cpp
 constant	k_step_cost	include/game/combat_path.h	-	keep	push_first_point and initialize write it as the cost of a step
 constant	k_conservatory_level_count	include/game/conservatory_spell_counts.h	-	keep	how many spells of each level a conservatory offers, and for how many levels
 constant	k_conservatory_spell_counts	include/game/conservatory_spell_counts.h	-	keep	how many spells of each level a conservatory offers, and for how many levels
@@ -3777,82 +3777,82 @@ constant	k_minimum_idle_delay	include/game/idle_processor.h	-	keep	the construct
 constant	k_large_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_large
 constant	k_medium_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_medium
 constant	k_small_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_small
-constant	k_abstract_town_map_version_with_ai_importance	include/game/map_version.h	-		
-constant	k_abstract_town_map_version_with_buildings	include/game/map_version.h	-		
-constant	k_abstract_town_map_version_with_garrison	include/game/map_version.h	-		
-constant	k_abstract_town_map_version_with_owner	include/game/map_version.h	-		
-constant	k_abstract_town_map_version_with_school_skills	include/game/map_version.h	-		
-constant	k_abstract_town_map_version_with_separate_event_lists	include/game/map_version.h	-		
-constant	k_army_map_version_with_ai_importance	include/game/map_version.h	-		
-constant	k_army_map_version_with_all_stacks	include/game/map_version.h	-		
-constant	k_army_map_version_with_boat	include/game/map_version.h	-		
-constant	k_army_map_version_with_events	include/game/map_version.h	-		
-constant	k_army_map_version_with_optional_patrol	include/game/map_version.h	-		
-constant	k_army_map_version_with_owner	include/game/map_version.h	-		
-constant	k_army_map_version_with_patrol	include/game/map_version.h	-		
-constant	k_army_map_version_with_start_creatures	include/game/map_version.h	-		
-constant	k_campaign_version_with_carryover	include/game/map_version.h	-		
-constant	k_campaign_version_with_description	include/game/map_version.h	-		
-constant	k_campaign_version_with_position_choice	include/game/map_version.h	-		
-constant	k_current_map_version	include/game/map_version.h	-		
-constant	k_current_tile_version	include/game/map_version.h	-		
-constant	k_dwelling_map_version_with_events	include/game/map_version.h	-		
-constant	k_garrison_map_version_with_garrison	include/game/map_version.h	-		
-constant	k_garrison_map_version_with_owner	include/game/map_version.h	-		
-constant	k_hero_map_version_with_ai_importance	include/game/map_version.h	-		
-constant	k_hero_map_version_with_artifacts	include/game/map_version.h	-		
-constant	k_hero_map_version_with_events	include/game/map_version.h	-		
-constant	k_hero_map_version_with_level	include/game/map_version.h	-		
-constant	k_hero_map_version_with_skills	include/game/map_version.h	-		
-constant	k_hero_map_version_with_small_bonuses	include/game/map_version.h	-		
-constant	k_hero_map_version_with_spells	include/game/map_version.h	-		
-constant	k_map_version_with_ai_importance	include/game/map_version.h	-		
-constant	k_map_version_with_anti_stealth	include/game/map_version.h	-		
-constant	k_map_version_with_army_data	include/game/map_version.h	-		
-constant	k_map_version_with_carryover_artifacts	include/game/map_version.h	-		
-constant	k_map_version_with_carryover_description	include/game/map_version.h	-		
-constant	k_map_version_with_custom_conditions	include/game/map_version.h	-		
-constant	k_map_version_with_custom_lists	include/game/map_version.h	-		
-constant	k_map_version_with_cut_scenes	include/game/map_version.h	-		
-constant	k_map_version_with_cut_scenes_in_header	include/game/map_version.h	-		
-constant	k_map_version_with_description	include/game/map_version.h	-		
-constant	k_map_version_with_expansion	include/game/map_version.h	-		
-constant	k_map_version_with_multiplayer	include/game/map_version.h	-		
-constant	k_map_version_with_new_terrain_types	include/game/map_version.h	-		
-constant	k_map_version_with_obelisk_data	include/game/map_version.h	-		
-constant	k_map_version_with_object_data	include/game/map_version.h	-		
-constant	k_map_version_with_placed_events	include/game/map_version.h	-		
-constant	k_map_version_with_player_list	include/game/map_version.h	-		
-constant	k_map_version_with_player_options	include/game/map_version.h	-		
-constant	k_map_version_with_qualified_object_type	include/game/map_version.h	-		
-constant	k_map_version_with_rock_terrain	include/game/map_version.h	-		
-constant	k_map_version_with_script_events	include/game/map_version.h	-		
-constant	k_map_version_with_separate_event_lists	include/game/map_version.h	-		
-constant	k_map_version_with_standard_victory_option	include/game/map_version.h	-		
-constant	k_map_version_with_teams	include/game/map_version.h	-		
-constant	k_map_version_with_tile_visibility	include/game/map_version.h	-		
-constant	k_map_version_with_timed_events	include/game/map_version.h	-		
-constant	k_map_version_with_vertex_heights	include/game/map_version.h	-		
-constant	k_map_version_with_wide_size	include/game/map_version.h	-		
-constant	k_oldest_abstract_town_map_version	include/game/map_version.h	-		
-constant	k_oldest_hero_map_version	include/game/map_version.h	-		
-constant	k_oldest_map_header_version	include/game/map_version.h	-		
-constant	k_original_tile_version	include/game/map_version.h	-		
-constant	k_random_dwelling_map_version_with_events	include/game/map_version.h	-		
-constant	k_random_dwelling_map_version_with_link	include/game/map_version.h	-		
-constant	k_random_monster_map_version_with_events	include/game/map_version.h	-		
-constant	k_random_monster_map_version_with_link	include/game/map_version.h	-		
-constant	k_random_monster_map_version_with_patrol	include/game/map_version.h	-		
-constant	k_random_monster_map_version_with_strength	include/game/map_version.h	-		
-constant	k_random_shrine_map_version_with_link	include/game/map_version.h	-		
-constant	k_random_town_map_version_with_link	include/game/map_version.h	-		
-constant	k_shrine_map_version_with_spell_set_version	include/game/map_version.h	-		
-constant	k_shrine_map_version_with_spells	include/game/map_version.h	-		
-constant	k_tile_version_with_anti_stealth	include/game/map_version.h	-		
-constant	k_tile_version_with_new_terrain_types	include/game/map_version.h	-		
-constant	k_tile_version_with_rock_terrain	include/game/map_version.h	-		
-constant	k_tile_version_with_visibility	include/game/map_version.h	-		
-constant	k_town_map_version_with_spells	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_ai_importance	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_town.cpp, editor_town.cpp)
+constant	k_abstract_town_map_version_with_buildings	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_town.cpp, editor_town.cpp)
+constant	k_abstract_town_map_version_with_garrison	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_town.cpp, editor_town.cpp)
+constant	k_abstract_town_map_version_with_owner	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_town.cpp)
+constant	k_abstract_town_map_version_with_school_skills	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_town.cpp, editor_town.cpp)
+constant	k_abstract_town_map_version_with_separate_event_lists	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_town.cpp)
+constant	k_army_map_version_with_ai_importance	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_all_stacks	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_boat	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_optional_patrol	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_owner	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_patrol	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_army_map_version_with_start_creatures	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (army.cpp, editor_army.cpp)
+constant	k_campaign_version_with_carryover	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (campaign_file_header.cpp, editor_campaign.cpp)
+constant	k_campaign_version_with_description	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (campaign_file_header.cpp, editor_campaign.cpp)
+constant	k_campaign_version_with_position_choice	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (campaign_file_header.cpp, editor_campaign.cpp)
+constant	k_current_map_version	include/game/map_version.h	-	keep	the newest version, which the writer writes (editor_adventure_map.cpp, map_header.cpp)
+constant	k_current_tile_version	include/game/map_version.h	-	keep	the newest version, which the writer writes (battlefield_terrain_map.cpp)
+constant	k_dwelling_map_version_with_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_dwelling.cpp, editor_creature_dwelling.cpp)
+constant	k_garrison_map_version_with_garrison	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_ownable_garrisoned_adv_object.cpp, ownable_garrisonable_adv_object.cpp)
+constant	k_garrison_map_version_with_owner	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_ownable_garrisoned_adv_object.cpp, ownable_garrisonable_adv_object.cpp)
+constant	k_hero_map_version_with_ai_importance	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_hero_map_version_with_artifacts	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_hero_map_version_with_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp)
+constant	k_hero_map_version_with_level	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_hero_map_version_with_skills	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_hero_map_version_with_small_bonuses	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_hero_map_version_with_spells	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_hero.cpp, hero.cpp)
+constant	k_map_version_with_ai_importance	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_anti_stealth	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_army_data	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_carryover_artifacts	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_carryover_description	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp, map_header.cpp)
+constant	k_map_version_with_custom_conditions	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_custom_lists	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_cut_scenes	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_cut_scenes_in_header	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp, map_header.cpp)
+constant	k_map_version_with_description	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_expansion	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp, map_header.cpp)
+constant	k_map_version_with_multiplayer	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp, map_header.cpp)
+constant	k_map_version_with_new_terrain_types	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_obelisk_data	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp, obelisk_data.cpp)
+constant	k_map_version_with_object_data	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_placed_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_player_list	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_player_options	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_qualified_object_type	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_rock_terrain	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_script_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_separate_event_lists	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_standard_victory_option	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp, map_header.cpp)
+constant	k_map_version_with_teams	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_tile_visibility	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_map_version_with_timed_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_vertex_heights	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_map_version_with_wide_size	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_adventure_map.cpp)
+constant	k_oldest_abstract_town_map_version	include/game/map_version.h	-	keep	the reader refuses an older one (abstract_town.cpp)
+constant	k_oldest_hero_map_version	include/game/map_version.h	-	keep	the reader refuses an older one (editor_hero.cpp, hero.cpp)
+constant	k_oldest_map_header_version	include/game/map_version.h	-	keep	the reader refuses an older one (editor_adventure_map.cpp, map_header.cpp)
+constant	k_original_tile_version	include/game/map_version.h	-	keep	a tile from before the first change (adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_random_dwelling_map_version_with_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_dwelling.cpp, editor_creature_dwelling.cpp)
+constant	k_random_dwelling_map_version_with_link	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_dwelling.cpp, editor_creature_dwelling.cpp)
+constant	k_random_monster_map_version_with_events	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_random_monster.cpp, random_monster.cpp)
+constant	k_random_monster_map_version_with_link	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (random_monster.cpp)
+constant	k_random_monster_map_version_with_patrol	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_random_monster.cpp, random_monster.cpp)
+constant	k_random_monster_map_version_with_strength	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_random_monster.cpp, random_monster.cpp)
+constant	k_random_shrine_map_version_with_link	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_shrine.cpp, editor_shrine.cpp)
+constant	k_random_town_map_version_with_link	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_town.cpp, random_town.cpp)
+constant	k_shrine_map_version_with_spell_set_version	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_shrine.cpp, editor_shrine.cpp)
+constant	k_shrine_map_version_with_spells	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (adv_shrine.cpp)
+constant	k_tile_version_with_anti_stealth	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_tile_version_with_new_terrain_types	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_tile_version_with_rock_terrain	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_tile_version_with_visibility	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
+constant	k_town_map_version_with_spells	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_town.cpp, town.cpp)
 constant	k_game_cursor	include/game/menu_commands.h	-	keep	the numbers of the icon and the cursor in the resources
 constant	k_game_icon	include/game/menu_commands.h	-	keep	the numbers of the icon and the cursor in the resources
 constant	k_menu_with_cheats	include/game/menu_commands.h	-	keep	the numbers of the two menus in the resources; load_cheat_menu() takes the first
@@ -3865,70 +3865,70 @@ constant	k_large_portrait_size	include/game/portrait_size.h	-	keep	get_creature_
 constant	k_small_portrait_size	include/game/portrait_size.h	-	keep	get_creature_portrait takes the picture "icons.creatures.52" for it
 constant	k_free_rect_count	include/game/rect_list_cache.h	-	keep	So many free rectangles the list begins with, and has again after it was cut
 constant	k_max_free_rect_count	include/game/rect_list_cache.h	-	keep	With more free rectangles than this the list is cut
-constant	k_first_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-		
-constant	k_first_saved_game_version_with_states_last	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_with_states_last	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_without_deletion_markers	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_without_placed_events	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_without_script_variables	include/game/saved_game_version.h	-		
-constant	k_last_saved_game_version_without_skipped_byte	include/game/saved_game_version.h	-		
-constant	k_oldest_saved_game_version	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_ai_data	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_ai_importance	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_allowed_lists	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_anti_stealth	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_bridges	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_bridges_in_events	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_campaign	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_caravan_caches	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_caravans	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_carry_out_data	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_carryover	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_combat	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_completed_obelisks	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_conditions	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_cut_scenes	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_defeated_heroes	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_difficulty	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_event_ticks	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_events	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_expansion	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_global_id_counter	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_global_ids	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_guards_can_move	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_monthly_creatures	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_multi_scenario	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_neutral_turn	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_new_model_flag	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_new_terrain_types	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_obelisk_artifacts	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_obelisk_data	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_obelisk_markers	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_obelisk_treasures	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_object_states	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_paired_gates	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_password	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_path_version	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_player_conditions	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_player_replays	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_players	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_position_choice	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_qualified_object_type	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_removed_states	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_replay_buffers	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_rock_terrain	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_scenario_scores	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_separate_event_lists	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_shroud_transitions	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_standard_victory_option	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_states_first	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_teams	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_tile_visibility	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_turn_duration	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_turn_limit	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_turn_time	include/game/saved_game_version.h	-		
-constant	k_saved_game_version_with_valid_difficulty	include/game/saved_game_version.h	-		
+constant	k_first_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-	keep	this version and the next have a number that read takes and drops
+constant	k_first_saved_game_version_with_states_last	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_last_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-	keep	the second of the two versions with a number that read takes and drops
+constant	k_last_saved_game_version_with_states_last	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_last_saved_game_version_without_deletion_markers	include/game/saved_game_version.h	-	keep	behind this version the reader finds it in the file (adventure_map.cpp)
+constant	k_last_saved_game_version_without_placed_events	include/game/saved_game_version.h	-	keep	behind this version the reader finds it in the file (adventure_map.cpp)
+constant	k_last_saved_game_version_without_script_variables	include/game/saved_game_version.h	-	keep	behind this version the reader finds it in the file (adventure_map.cpp)
+constant	k_last_saved_game_version_without_skipped_byte	include/game/saved_game_version.h	-	keep	behind it read takes a byte and drops it
+constant	k_oldest_saved_game_version	include/game/saved_game_version.h	-	keep	read refuses an older header
+constant	k_saved_game_version_with_ai_data	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_ai.cpp)
+constant	k_saved_game_version_with_ai_importance	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_allowed_lists	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_anti_stealth	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_bridges	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_bridges_in_events	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_events_mover.cpp, adventure_events_teleport.cpp)
+constant	k_saved_game_version_with_campaign	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_caravan_caches	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_caravans	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_carry_out_data	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_carryover	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_combat	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_completed_obelisks	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_conditions	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_cut_scenes	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_defeated_heroes	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_difficulty	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_event_ticks	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_events_base.cpp, adventure_map.cpp)
+constant	k_saved_game_version_with_events	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_expansion	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_global_id_counter	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_global_ids	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_guards_can_move	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_monthly_creatures	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_multi_scenario	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_neutral_turn	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_new_model_flag	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_events_update.cpp)
+constant	k_saved_game_version_with_new_terrain_types	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_obelisk_artifacts	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_obelisk_data	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (obelisk_data.cpp)
+constant	k_saved_game_version_with_obelisk_markers	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_obelisk_treasures	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_object_states	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adv_abandoned_mine.cpp, adv_dwelling.cpp, creature_bank.cpp)
+constant	k_saved_game_version_with_paired_gates	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_password	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_path_version	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_events_mover.cpp)
+constant	k_saved_game_version_with_player_conditions	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_player_replays	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_players	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_position_choice	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_qualified_object_type	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_removed_states	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_events_remove.cpp)
+constant	k_saved_game_version_with_replay_buffers	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_rock_terrain	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_scenario_scores	include/game/saved_game_version.h	-	keep	only this version has the scores of the scenarios behind the obelisks
+constant	k_saved_game_version_with_separate_event_lists	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_shroud_transitions	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_standard_victory_option	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_states_first	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_teams	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp, main_menu.cpp)
+constant	k_saved_game_version_with_tile_visibility	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_turn_duration	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
+constant	k_saved_game_version_with_turn_limit	include/game/saved_game_version.h	-	keep	a byte that read() takes for the time of a turn and drops, until k_saved_game_version_with_turn_duration
+constant	k_saved_game_version_with_turn_time	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (adventure_map.cpp)
+constant	k_saved_game_version_with_valid_difficulty	include/game/saved_game_version.h	-	keep	what the reader finds in a file from this version on (dialog_file.cpp)
 constant	k_max_campaign_score	include/game/score_computer.h	-	keep	get_rank_creature gives the best creature for it after a campaign
 constant	k_max_scenario_score	include/game/score_computer.h	-	keep	calculate_scores hands it to get_rank_creature
 constant	k_pi	include/game/screen_point.h	-	keep	The value of pi; the original has it in every unit with this header
@@ -4055,7 +4055,7 @@ constant	-::k_registration	src/game/adv_border_guard.cpp	as in adv_altar	keep	re
 constant	-::k_value_with_key	src/game/adv_border_guard.cpp	-	keep	what the guard is worth to a computer player who has the key
 constant	-::k_registration	src/game/adv_chain_link.cpp	as in adv_altar	keep	registers t_adv_chain_link for k_adv_object_chain; the debug map has this name in adv_altar and seventeen other units
 constant	-::k_registration	src/game/adv_coliseum.cpp	as in adv_altar	keep	registers t_adv_coliseum for k_adv_object_coliseum; the debug map has this name in adv_altar and seventeen other units
-constant	k_map_needs_addition	src/game/adv_coliseum.cpp	-	rename k_text_gathering_storm_required_error	the text "gathering_storm_required_error"; five files of other lanes use it, so it stands in the list of the last lane. The new name keeps the place in .bss
+constant	k_text_gathering_storm_required_error	src/game/adv_coliseum.cpp	key: gathering_storm_required_error	keep	by its whole text key; the new name keeps the place in .bss
 constant	-::k_creature_level_count	src/game/adv_dwelling.cpp	-	keep	the levels up to which pick_creature_type sorts the creatures
 constant	-::k_map_version	src/game/adv_dwelling.cpp	-	keep	the newest version of the object in a map: read_from_map refuses a later one
 constant	-::k_model_names	src/game/adv_dwelling.cpp	-	keep	the model of the dwelling for each creature; the debug map has k_model_name in adv_temple for the same
@@ -4461,10 +4461,10 @@ constant	k_text_spacing	src/game/basic_dialog.cpp	-	keep	the room under m_text i
 constant	k_title_bitmaps	src/game/basic_dialog.cpp	-	keep	the pictures "dialog.title"; the name stands in the measured order of .bss
 constant	k_window_spacing	src/game/basic_dialog.cpp	-	keep	the room that arrange() leaves between buttons and windows; both names stand in the measured order of .bss
 constant	k_battlefield_version	src/game/battlefield.cpp	-	keep	write puts it first, read refuses a greater one
-constant	k_battlefield_version_with_cell_version	src/game/battlefield.cpp	-		
-constant	k_battlefield_version_with_magic_dampener	src/game/battlefield.cpp	-		
-constant	k_battlefield_version_with_object_version	src/game/battlefield.cpp	-		
-constant	k_battlefield_version_with_sanctuary_limits	src/game/battlefield.cpp	-		
+constant	k_battlefield_version_with_cell_version	src/game/battlefield.cpp	-	keep	from it on the cells have a version of their own in the file
+constant	k_battlefield_version_with_magic_dampener	src/game/battlefield.cpp	-	keep	before it read asks the two armies for m_magic_dampener_bonus
+constant	k_battlefield_version_with_object_version	src/game/battlefield.cpp	-	keep	before it the objects have no version of their own in the file
+constant	k_battlefield_version_with_sanctuary_limits	src/game/battlefield.cpp	-	keep	before it read looks at the creatures for a sanctuary
 constant	k_blocked_cursor	src/game/battlefield.cpp	key: cursor.blocked	keep	the text or picture "cursor.blocked"
 constant	k_castle_wall_bonuses	src/game/battlefield.cpp	-	keep	get_castle_wall_bonus takes the one of the level
 constant	k_combat_action_block	src/game/battlefield.cpp	key: combat_action.block	keep	the text or picture "combat_action.block"
@@ -4477,10 +4477,10 @@ constant	k_combat_action_ranged_attack	src/game/battlefield.cpp	key: combat_acti
 constant	k_combat_action_ranged_retaliation	src/game/battlefield.cpp	key: combat_action.ranged_retaliation	keep	the text or picture "combat_action.ranged_retaliation"
 constant	k_combat_action_regenerate_ability	src/game/battlefield.cpp	key: combat_action.regenerate_ability	keep	the text or picture "combat_action.regenerate_ability"
 constant	k_combat_action_wait	src/game/battlefield.cpp	key: combat_action.wait	keep	the text or picture "combat_action.wait"
-constant	k_covering_alpha	src/game/battlefield.cpp	-		
+constant	k_covering_alpha	src/game/battlefield.cpp	-	keep	check_transparency gives it to what stands in front of a selected creature
 constant	k_fly_cursor	src/game/battlefield.cpp	key: cursor.combat.fly	keep	the text or picture "cursor.combat.fly"
 constant	k_garrison_castle	src/game/battlefield.cpp	key: garrison.garrison	keep	the castle "garrison.garrison", for a place that is no town
-constant	k_idle_check_delay	src/game/battlefield.cpp	-		
+constant	k_idle_check_delay	src/game/battlefield.cpp	-	keep	the delay in milliseconds while no creature stands and waits
 constant	k_incapacitating_spells	src/game/battlefield.cpp	-	keep	set_acting shows the first of them that is active and lets the creature miss its turn
 constant	k_info_cursor	src/game/battlefield.cpp	key: cursor.combat.info	keep	the text or picture "cursor.combat.info"
 constant	k_melee_cursors	src/game/battlefield.cpp	-	keep	the pictures "cursor.combat.melee", one for each direction
@@ -4518,13 +4518,13 @@ constant	k_turns_without_sanctuary	src/game/battlefield.cpp	-	keep	sanctuary_end
 constant	k_walk_cursor	src/game/battlefield.cpp	key: cursor.combat.walk	keep	the text or picture "cursor.combat.walk"
 constant	k_wish_to_retreat	src/game/battlefield.cpp	key: wish_to_retreat.combat	keep	the text or picture "wish_to_retreat.combat"
 constant	k_wish_to_surrender	src/game/battlefield.cpp	key: wish_to_surrender.combat	keep	the text or picture "wish_to_surrender.combat"
-constant	-::k_solid	src/game/battlefield_preset_map.cpp	-		
+constant	-::k_solid	src/game/battlefield_preset_map.cpp	-	keep	the alpha of a cell through which nothing shines, at three places of the file
 constant	-::k_version	src/game/battlefield_preset_map.cpp	as in battlefield_passablity_map	keep	write puts it first; other units of the debug map have the name for this
 constant	k_file_version	src/game/battlefield_terrain_map.cpp	-	keep	write puts it first, read refuses a greater one
 constant	k_river_height	src/game/battlefield_terrain_map.cpp	-	keep	set_river_height gives it to the corners of a river
 constant	k_tile_height	src/game/battlefield_terrain_map.cpp	-	keep	the constructor of t_impl gives it to both maps
-constant	-::k_square_shift	src/game/battlefield_window.cpp	-		
-constant	-::k_square_size	src/game/battlefield_window.cpp	-		
+constant	-::k_square_shift	src/game/battlefield_window.cpp	-	keep	the bits of a square of the grid of m_cells: points shift by it
+constant	-::k_square_size	src/game/battlefield_window.cpp	-	keep	one square of that grid, 1 << k_square_shift
 constant	-::k_version	src/game/beastmaster_hut.cpp	as in battlefield_passablity_map	keep	the newest version of the data: writing gives it, reading refuses a later one; the debug map has the name in battlefield_passablity_map
 constant	-::k_alpha_bits	src/game/bitmap_layer.cpp	-	keep	The bits of a pixel in the mask, and the depth of a mask with shades
 constant	-::k_block_shift	src/game/bitmap_layer.cpp	-	keep	The size of a block as a power of 2
@@ -4730,13 +4730,13 @@ constant	k_width	src/game/cheats.cpp	-	keep	the width of the window for the chea
 constant	k_first_delay	src/game/cloud_animation.cpp	-	keep	the delay that the idle processor starts with; both constructors replace it at once
 constant	-::k_combat_actor_version	src/game/combat_actor.cpp	-	keep	write puts it first, read refuses a greater one
 constant	-::k_definition_count	src/game/combat_actor_action.cpp	-	keep	the length of k_definitions, which the constructor of the map gets
-constant	-::k_version	src/game/combat_actor_model_definition.cpp	as in battlefield_passablity_map		
-constant	-::k_version_with_footprint_size	src/game/combat_actor_model_definition.cpp	-		
-constant	-::k_version_with_height	src/game/combat_actor_model_definition.cpp	-		
-constant	-::k_version_with_key_frames	src/game/combat_actor_model_definition.cpp	-		
-constant	-::k_version_with_missile_origins	src/game/combat_actor_model_definition.cpp	-		
-constant	-::k_version_with_offset	src/game/combat_actor_model_definition.cpp	-		
-constant	-::k_version_with_walk_lengths	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version	src/game/combat_actor_model_definition.cpp	as in battlefield_passablity_map	keep	the newest version that read takes and write writes; the debug map has the name for this in other units
+constant	-::k_version_with_footprint_size	src/game/combat_actor_model_definition.cpp	-	keep	before it the size of the footprint in the file counts as 0
+constant	-::k_version_with_height	src/game/combat_actor_model_definition.cpp	-	keep	from it on the file has the height
+constant	-::k_version_with_key_frames	src/game/combat_actor_model_definition.cpp	-	keep	from it on an action has its key frame in the file
+constant	-::k_version_with_missile_origins	src/game/combat_actor_model_definition.cpp	-	keep	from it on the file has the origins of the missiles
+constant	-::k_version_with_offset	src/game/combat_actor_model_definition.cpp	-	keep	from it on the file has the offset
+constant	-::k_version_with_walk_lengths	src/game/combat_actor_model_definition.cpp	-	keep	from it on the file has the lengths of prewalk, walk and postwalk
 constant	k_forced_surrender	src/game/combat_ai.cpp	key: forced_surrender.combat	keep	the text "forced_surrender.combat", for request_surrender; k_text_forced_surrender does not fit the measured order of .bss, this does
 constant	k_text_request_surrender	src/game/combat_ai.cpp	key: request_surrender.misc	keep	the text "request_surrender.misc", for request_surrender
 constant	k_text_suggest_retreat	src/game/combat_ai.cpp	key: suggest_retreat.misc	keep	the text "suggest_retreat.misc", for suggest_retreat
@@ -4750,11 +4750,11 @@ constant	k_combat_action_guardian_robe_effect	src/game/combat_creature.cpp	key: 
 constant	k_combat_action_martyr_protected_effect	src/game/combat_creature.cpp	key: combat_action.martyr_protected_effect	keep	the text or picture "combat_action.martyr_protected_effect"
 constant	k_combat_action_pain_mirror_effect	src/game/combat_creature.cpp	key: combat_action.pain_mirror_effect	keep	the text or picture "combat_action.pain_mirror_effect"
 constant	k_max_damage_rolls	src/game/combat_creature.cpp	-	keep	get_damage rolls for at most so many creatures
-constant	k_morale_speed	src/game/combat_creature.cpp	-		
+constant	k_morale_speed	src/game/combat_creature.cpp	-	keep	what get_adjusted_speed adds for the morale, more than any speed
 constant	k_turn_time	src/game/combat_creature.cpp	-	keep	process_new_turn adds it to m_retaliation_time
-constant	k_turns_without_target	src/game/combat_creature.cpp	-		
+constant	k_turns_without_target	src/game/combat_creature.cpp	-	keep	the time that get_ai_melee_reduction takes when no target is near
 constant	k_version	src/game/combat_creature.cpp	as in battlefield_passablity_map	keep	write puts it first, read refuses a greater one; other units of the debug map have the name for this
-constant	k_version_with_sanctuary_end	src/game/combat_creature.cpp	-		
+constant	k_version_with_sanctuary_end	src/game/combat_creature.cpp	-	keep	an older game had a sanctuary without an end: read gives it k_sanctuary_turns
 constant	k_minimum_town_distance	src/game/combat_escape_data.cpp	-	keep	find_nearest_town refuses a nearer town, and the reason is k_escape_town_too_close
 constant	k_version	src/game/combat_escape_data.cpp	as in battlefield_passablity_map	keep	what the table or the number is for shows in t_abstract_combat_creature::read, t_abstract_combat_creature::write and others
 constant	k_bridge_keyword	src/game/combat_grid_colors.cpp	key: bridge	keep	the keyword "bridge" of the table, whose row gives g_bridge_colors
@@ -4764,12 +4764,12 @@ constant	k_odd_squares_column	src/game/combat_grid_colors.cpp	-	keep	the column 
 constant	k_terrain_colors_count	src/game/combat_grid_colors.cpp	-	keep	the length of g_terrain_colors, one for each basic terrain
 constant	k_yes_keyword	src/game/combat_grid_colors.cpp	key: yes	keep	the keyword "yes" of the table, for a color that is transparent
 constant	-::k_bitmap_count	src/game/combat_label.cpp	-	keep	one picture for each color of a player; set_creature goes through k_player_color_keyword with it
-constant	k_label_delay	src/game/combat_label.cpp	-		
+constant	k_label_delay	src/game/combat_label.cpp	-	keep	the delay that both constructors give to t_idle_processor
 constant	k_label_depth	src/game/combat_label.cpp	-	keep	get_depth takes it off
 constant	k_label_height	src/game/combat_label.cpp	-	keep	compute_position adds it to the height of the creature
-constant	-::k_version	src/game/combat_object_model.cpp	as in battlefield_passablity_map		
-constant	-::k_version_with_columns	src/game/combat_object_model.cpp	-		
-constant	-::k_version_with_type	src/game/combat_object_model.cpp	-		
+constant	-::k_version	src/game/combat_object_model.cpp	as in battlefield_passablity_map	keep	the newest version that read takes and write writes; the debug map has the name for this in other units
+constant	-::k_version_with_columns	src/game/combat_object_model.cpp	-	keep	before it the footprint is a square and the file has one number
+constant	-::k_version_with_type	src/game/combat_object_model.cpp	-	keep	before it the file does not say what kind of obstacle it is
 constant	-::k_frequency_keywords	src/game/combat_obstacle_placer.cpp	-	keep	the keywords of t_frequency_type
 constant	k_adjacent_weights	src/game/combat_obstacle_placer.cpp	-	keep	read_adjacent_weights takes the weight of a frequency from it
 constant	k_chance	src/game/combat_obstacle_placer.cpp	-	keep	the constructor of t_obstacle_placer_data writes it
@@ -5476,7 +5476,7 @@ constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-	keep	the mil
 constant	-::k_version	src/game/image_sequence.cpp	as in battlefield_passablity_map	keep	write puts it first; other units of the debug map have the name for this
 constant	-::k_version_with_sequence_type	src/game/image_sequence.cpp	-	keep	read makes up the type of the sequence below it
 constant	k_no_help	src/game/interface_help.cpp	-	keep	operator[] of t_help_block gives it back for a key that is not there; the name stands in the measured order of .bss
-constant	k_capitalize_prefix	src/game/keyword_replacer.cpp	key: %capitalize_		
+constant	k_capitalize_prefix	src/game/keyword_replacer.cpp	key: %capitalize_	keep	the text "%capitalize_" in front of a keyword
 constant	k_text_the	src/game/keyword_replacer.cpp	key: the.dialog	keep	the text "the.dialog"
 constant	-::k_ring_count	src/game/kingdom_overview_window.cpp	-	keep	which ring stands at each place of t_town_creature_window, and how many
 constant	-::k_ring_positions	src/game/kingdom_overview_window.cpp	-	keep	which ring stands at each place of t_town_creature_window, and how many
@@ -5636,7 +5636,6 @@ constant	k_text_size	src/game/new_game_details.cpp	key: size	keep	the text "size
 constant	k_text_title	src/game/new_game_details.cpp	key: details_title	keep	the text "details_title"; the name stands in the measured order of .bss
 constant	k_text_victory_conditions	src/game/new_game_details.cpp	key: victory_conditions	keep	the text "victory_conditions"; the name stands in the measured order of .bss
 constant	k_line_count	src/game/new_map_dialog.cpp	-	keep	how many lines the dialog has, the layers "map_1" to "map_10"
-constant	k_map_needs_second_addition	src/game/new_map_dialog.cpp	-	keep	the text "x2_required_error"
 constant	k_map_type_icons	src/game/new_map_dialog.cpp	key: icons.map_type	keep	the pictures "icons.map_type"
 constant	k_map_type_names	src/game/new_map_dialog.cpp	-	keep	the pictures of "icons.map_type"
 constant	k_multiplayer_suffix	src/game/new_map_dialog.cpp	key: _multiplayer	keep	the text "_multiplayer"
@@ -5644,6 +5643,7 @@ constant	k_text_choose_map	src/game/new_map_dialog.cpp	key: choose_map	unresolve
 constant	k_text_details	src/game/new_map_dialog.cpp	key: details	keep	the text "details"; the name stands in the measured order of .bss
 constant	k_text_details_help	src/game/new_map_dialog.cpp	key: details_help	keep	the text "details_help"; the name stands in the measured order of .bss
 constant	k_text_map_name	src/game/new_map_dialog.cpp	key: map_name	keep	the text "map_name"; the name stands in the measured order of .bss
+constant	k_text_x2_required_error	src/game/new_map_dialog.cpp	key: x2_required_error	keep	by its whole text key; the new name keeps the place in .bss
 constant	k_title_height	src/game/new_map_dialog.cpp	-	keep	nobody reads them; 44 is the height of the title in create_controls()
 constant	k_title_margin	src/game/new_map_dialog.cpp	-	keep	nobody reads them; 44 is the height of the title in create_controls()
 constant	k_arrow_bitmaps	src/game/new_map_options_dialog.cpp	-	unresolved	the pictures "button.arrows" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
@@ -6216,7 +6216,7 @@ variable	adv_actor_model_cache_details::s_initializer	include/game/adv_actor_mod
 variable	t_network_setup::t_player_panel::g_alignment_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
 variable	t_network_setup::t_player_panel::g_color_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
 variable	t_network_setup::t_player_panel::g_team_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
-variable	g_highlight_ring	src/game/abstract_adv_actor.cpp	-		
+variable	g_highlight_ring	src/game/abstract_adv_actor.cpp	-	keep	the animation "highlight_ring" that the text of the constructor names
 variable	-::g_tome_names	src/game/adv_artifact.cpp	-	keep	the names behind "artifacts.tomes-books-manuals." in the models; g_, because the table stands in .data and is no constant
 variable	-::g_wand_names	src/game/adv_artifact.cpp	-	keep	the names behind "artifacts.wands." in the models; g_, because the table stands in .data and is no constant
 variable	-::g_weapon_names	src/game/adv_artifact.cpp	-	keep	the names behind "artifacts.weapons." in the models; g_, because the table stands in .data and is no constant
@@ -7550,11 +7550,13 @@ member	t_building_traits::name	include/game/building_traits.h	-	keep	the column 
 member	t_button::m_bitmaps	include/game/button.h	-	keep	the parameter bitmaps of the constructor
 member	t_button::m_click_handler	include/game/button.h	get_click_handler	keep	the word of get_click_handler of the debug map
 member	t_button::m_current_image	include/game/button.h	-	keep	set_image() of the debug map shows this one of the five
+member	t_button::m_disabled	include/game/button.h	-	keep	enable() of the debug map sets it, is_enabled() gives the opposite; it stands in front of m_disabled_image in a row that follows the alphabet
 member	t_button::m_disabled_image	include/game/button.h	set_disabled_image	keep	the word of set_disabled_image of the debug map
 member	t_button::m_disabled_rect	include/game/button.h	-	keep	the rectangle of the text in m_disabled_image: get_disabled_rect() of the bitmaps
 member	t_button::m_disabled_text	include/game/button.h	-	keep	the text window that add_text() of the debug map puts into m_disabled_image
 member	t_button::m_double_click_handler	include/game/button.h	set_double_click_handler	keep	the word of set_double_click_handler of the debug map
 member	t_button::m_down_click_handler	include/game/button.h	set_down_click_handler	keep	the word of set_down_click_handler of the debug map
+member	t_button::m_highlighted	include/game/button.h	set_highlighted	keep	set_highlighted() of the debug map sets it; it stands in front of m_highlighted_image
 member	t_button::m_highlighted_image	include/game/button.h	set_highlighted_image	keep	the word of set_highlighted_image of the debug map
 member	t_button::m_highlighted_pressed_image	include/game/button.h	set_highlighted_pressed_image	keep	the word of set_highlighted_pressed_image of the debug map
 member	t_button::m_highlighted_pressed_rect	include/game/button.h	-	keep	get_highlighted_pressed_rect() of the bitmaps
@@ -7562,10 +7564,8 @@ member	t_button::m_highlighted_pressed_text	include/game/button.h	-	keep	the tex
 member	t_button::m_highlighted_rect	include/game/button.h	-	keep	get_highlighted_rect() of the bitmaps
 member	t_button::m_highlighted_text	include/game/button.h	-	keep	the text window in m_highlighted_image
 member	t_button::m_hotkeys	include/game/button.h	-	keep	add_hotkey() of the debug map adds to it
-member	t_button::m_is_disabled	include/game/button.h	-	keep	enable() of the debug map sets it, is_enabled() gives the opposite. In the rename list as m_disabled: it stands in front of m_disabled_image in a row that follows the alphabet
-member	t_button::m_is_highlighted	include/game/button.h	-	keep	set_highlighted() of the debug map sets it. In the rename list as m_highlighted: it stands in front of m_highlighted_image
-member	t_button::m_is_pressed	include/game/button.h	is_pressed	keep	is_pressed() of the debug map gives it back. In the rename list as m_pressed: it stands in front of m_pressed_image
 member	t_button::m_leaving_handler	include/game/button.h	-	keep	mouse_leaving() of the debug map calls it; nothing sets it
+member	t_button::m_pressed	include/game/button.h	is_pressed	keep	is_pressed() of the debug map gives it back; it stands in front of m_pressed_image
 member	t_button::m_pressed_image	include/game/button.h	set_pressed_image	keep	the word of set_pressed_image of the debug map
 member	t_button::m_pressed_rect	include/game/button.h	-	keep	get_down_rect() of the bitmaps
 member	t_button::m_pressed_text	include/game/button.h	-	keep	the text window in m_pressed_image
@@ -7617,14 +7617,14 @@ member	t_single_scenario_campaign_file_header::m_map_data_end	include/game/campa
 member	t_single_scenario_campaign_file_header::m_map_data_start	include/game/campaign_file_header.h	get_map_data_start	keep	the word of the proven get_map_data_start of the class
 member	t_single_scenario_campaign_file_header::m_map_header	include/game/campaign_file_header.h	get_map_header	keep	the word of the proven get_map_header of the class
 member	t_campaign_position_choice::m_is_enabled	include/game/campaign_position_choice.h	-	keep	do_campaign_position_choice_dialog() asks nothing without it
-member	t_campaign_position_choice::m_maximum_count	include/game/campaign_position_choice.h	-	keep	how many buttons position_click() leaves pressed
+member	t_campaign_position_choice::m_max_human_positions	include/game/campaign_position_choice.h	-	keep	how many buttons position_click() leaves pressed; the editor's dialog calls it %max_human_positions_label
 member	t_campaign_position_choice::m_positions	include/game/campaign_position_choice.h	-	keep	one for each color
 member	t_campaign_position_choice::m_text	include/game/campaign_position_choice.h	-	keep	the text of the dialog
-member	t_campaign_position_choice::t_position::biography	include/game/campaign_position_choice.h	-	keep	the help of the button, else those of the hero of the portrait
-member	t_campaign_position_choice::t_position::has_custom_text	include/game/campaign_position_choice.h	-	keep	the help of the button, else those of the hero of the portrait
+member	t_campaign_position_choice::t_position::has_custom_help	include/game/campaign_position_choice.h	-	keep	without it both texts are the name of the hero of the portrait; the editor's dialog calls it %customize_help_strings
+member	t_campaign_position_choice::t_position::help_balloon_text	include/game/campaign_position_choice.h	-	keep	the dialog hands it to the proven set_help_balloon_text(); the editor's dialog calls it %balloon_help
 member	t_campaign_position_choice::t_position::is_enabled	include/game/campaign_position_choice.h	-	keep	the dialog has a button for the color
-member	t_campaign_position_choice::t_position::name	include/game/campaign_position_choice.h	-	keep	the help of the button, else those of the hero of the portrait
 member	t_campaign_position_choice::t_position::portrait	include/game/campaign_position_choice.h	-	keep	the picture of the button
+member	t_campaign_position_choice::t_position::right_click_text	include/game/campaign_position_choice.h	-	keep	the dialog hands it to the proven set_right_click_text(); the editor's dialog calls it %right_click_text
 member	t_campfire::m_gold	include/game/campfire.h	-	keep	set in the constructor and others, read in activate_trigger, write and others
 member	t_campfire::m_material	include/game/campfire.h	-	keep	set in the constructor, read in activate_trigger, write and others
 member	t_caravan::m_arrival_day	include/game/caravan.h	get_arrival_day	keep	the word of get_arrival_day of the debug map
@@ -7705,14 +7705,14 @@ member	t_castle_window::t_castle_creature_window::m_shots_text	include/game/cast
 member	t_castle_window::t_castle_creature_window::m_speed_text	include/game/castle_window.h	-	keep	the layers "ability_1", "resource_1", "damage_text", "creature_growth" and so on
 member	t_center_map_window::m_adventure_map_window	include/game/center_map_window.h	-	keep	the parameter adventure_map_window of the constructor
 member	t_center_map_window::m_back_buffer	include/game/center_map_window.h	-	keep	create_back_buffer of the debug map makes it
-member	t_center_map_window::m_is_dragging	include/game/center_map_window.h	-	rename m_dragging	the same flag as in t_adventure_map_window, where the place asks for a name with dr; the bodies stand in kingdom_overview_window.cpp
+member	t_center_map_window::m_dragging	include/game/center_map_window.h	-	keep	the same flag as in t_adventure_map_window, where the place in front of m_drag_point asks for dr; one word for all windows that the mouse pulls
 member	t_chat_processor::m_text	include/game/chat_window.h	-	keep	all lines of the chat, which add_message() makes longer
 member	t_chat_processor::m_windows	include/game/chat_window.h	-	keep	the open windows, whose update_text() add_message() calls
 member	t_chat_window::m_background	include/game/chat_window.h	-	keep	the layer "background" and the pictures "dialog.multiplayer.chat"
 member	t_chat_window::m_bitmaps	include/game/chat_window.h	-	keep	the layer "background" and the pictures "dialog.multiplayer.chat"
 member	t_chat_window::m_drag_point	include/game/chat_window.h	-	keep	where the mouse was last, drag() measures from there
+member	t_chat_window::m_dragging	include/game/chat_window.h	-	keep	the mouse pulls the window; it stands in front of m_drag_point as in t_adventure_map_window
 member	t_chat_window::m_input	include/game/chat_window.h	-	keep	the layers "input", "output" and "target"
-member	t_chat_window::m_is_dragging	include/game/chat_window.h	-	keep	the mouse pulls the window; the word that t_dialog_box and t_scrollbar have
 member	t_chat_window::m_output	include/game/chat_window.h	-	keep	the layers "input", "output" and "target"
 member	t_chat_window::m_processor	include/game/chat_window.h	-	keep	the t_chat_processor of the constructor
 member	t_chat_window::m_target	include/game/chat_window.h	-	keep	set_target() sets it; the player who gets the messages
@@ -8346,7 +8346,7 @@ member	t_dialog_booty::t_booty_display::m_highlight	include/game/dialog_booty.h	
 member	t_dialog_booty::t_booty_display::m_index	include/game/dialog_booty.h	-	keep	begin_artifact_drag takes the artifact of this place by it
 member	t_dialog_booty::t_booty_display::m_source	include/game/dialog_booty.h	-	keep	a t_drag_artifact_source
 member	t_dialog_box::m_drag_point	include/game/dialog_box.h	-	keep	left_button_down() sets them, drag() moves the window by them
-member	t_dialog_box::m_is_dragging	include/game/dialog_box.h	-	keep	left_button_down() sets them, drag() moves the window by them
+member	t_dialog_box::m_dragging	include/game/dialog_box.h	-	keep	left_button_down() sets it, drag() moves the window by it; it stands in front of m_drag_point as in t_adventure_map_window
 member	t_dialog_box_bitmaps::m_background	include/game/dialog_box_bitmaps.h	get_background	keep	the word of the proven get_background of the class
 member	t_dialog_box_bitmaps::m_bottom	include/game/dialog_box_bitmaps.h	get_bottom	keep	the word of the proven get_bottom of the class
 member	t_dialog_box_bitmaps::m_bottom_left	include/game/dialog_box_bitmaps.h	get_bottom_left	keep	the word of the proven get_bottom_left of the class
@@ -9176,11 +9176,11 @@ member	t_adv_vein::m_material	include/game/mine.h	-	keep	set in the constructor,
 member	t_mine::m_guards_text	include/game/mine.h	-	keep	set in activate_trigger, read in visit
 member	t_mini_map_marker_window::m_adventure_map_window	include/game/mini_map_marker_window.h	-	keep	The big view, whose place the frame shows
 member	t_mini_map_marker_window::m_back_buffer	include/game/mini_map_marker_window.h	-	keep	What create_back_buffer, a proven name, makes
-member	t_mini_map_marker_window::m_is_dragging	include/game/mini_map_marker_window.h	-	keep	The member of t_mini_map_window, of which the class is a copy: center_view does nothing without it, and here nobody sets it
+member	t_mini_map_marker_window::m_dragging	include/game/mini_map_marker_window.h	-	keep	the member of t_mini_map_window, of which the class is a copy: center_view does nothing without it, and here nobody sets it
 member	t_mini_map_renderer::m_impl	include/game/mini_map_renderer.h	-	keep	The hidden class t_impl, a proven name
 member	t_mini_map_window::m_adventure_map_window	include/game/mini_map_window.h	-	keep	The big view, which center_view moves
 member	t_mini_map_window::m_back_buffer	include/game/mini_map_window.h	-	keep	What create_back_buffer, a proven name, makes
-member	t_mini_map_window::m_is_dragging	include/game/mini_map_window.h	-	keep	Set while the left button is down: center_view does nothing without it
+member	t_mini_map_window::m_dragging	include/game/mini_map_window.h	-	keep	set while the left button is down: center_view does nothing without it; the word of t_adventure_map_window
 member	t_morale_icon_window::m_army	include/game/morale_icon_window.h	-	keep	set in the constructor and others, read in set_creature, update
 member	t_morale_icon_window::m_creature	include/game/morale_icon_window.h	set_creature	keep	the class has the proven set_creature() for it
 member	t_mouse_event::control_key	include/game/mouse_event.h	-	keep	MK_CONTROL of the message of Windows
@@ -9775,7 +9775,6 @@ member	t_saved_game_header::alignments	include/game/saved_game_header.h	-	keep	t
 member	t_saved_game_header::campaign	include/game/saved_game_header.h	-	keep	the t_campaign_file_ref of the map
 member	t_saved_game_header::can_be_human	include/game/saved_game_header.h	-	keep	can_be_human() of each player
 member	t_saved_game_header::description	include/game/saved_game_header.h	-	keep	get_map_description() of the map in the debug map
-member	t_saved_game_header::difficulty	include/game/saved_game_header.h	-	keep	get_player_difficulty() of the map in the debug map. In the rename list as player_difficulty: map_difficulty is the other one, and the member of the map has that name
 member	t_saved_game_header::expansion	include/game/saved_game_header.h	-	keep	the t_expansion_version of the map, as a long
 member	t_saved_game_header::guards_can_move	include/game/saved_game_header.h	-	keep	guards_can_move() of the map
 member	t_saved_game_header::is_eliminated	include/game/saved_game_header.h	-	keep	is_eliminated() of each player in the debug map
@@ -9787,6 +9786,7 @@ member	t_saved_game_header::level_count	include/game/saved_game_header.h	-	keep	
 member	t_saved_game_header::loss_condition	include/game/saved_game_header.h	-	keep	the text m_map_loss_condition of the map
 member	t_saved_game_header::map_difficulty	include/game/saved_game_header.h	-	keep	get_map_difficulty() of the map in the debug map
 member	t_saved_game_header::map_name	include/game/saved_game_header.h	-	keep	get_map_name() of the map in the debug map
+member	t_saved_game_header::player_difficulty	include/game/saved_game_header.h	-	keep	get_player_difficulty() of the debug map fills it, beside map_difficulty; it stands between is_present and random_seed
 member	t_saved_game_header::random_seed	include/game/saved_game_header.h	-	keep	get_seed() of the generator `random`
 member	t_saved_game_header::scenario_number	include/game/saved_game_header.h	-	keep	the number of the scenario in the campaign
 member	t_saved_game_header::size	include/game/saved_game_header.h	-	keep	get_size() of the map in the debug map
@@ -9815,11 +9815,11 @@ member	t_final_scores::battle_score	include/game/score_computer.h	-	keep	get_bat
 member	t_final_scores::battles_won	include/game/score_computer.h	-	keep	get_battles_won of the players
 member	t_final_scores::days	include/game/score_computer.h	-	keep	get_day of the map
 member	t_final_scores::exploration_score	include/game/score_computer.h	-	keep	twelve times the part of the map that is explored
-member	t_final_scores::explored_fraction	include/game/score_computer.h	-	rename percent_explored	get_percent_explored of the debug map gives it, and the place between map_difficulty_percent and player_difficulty_percent asks for p
 member	t_final_scores::hero_name	include/game/score_computer.h	-	keep	the name of strongest_hero
 member	t_final_scores::hero_score	include/game/score_computer.h	-	keep	the levels of strongest_hero by k_points_per_hero_level
 member	t_final_scores::human_player	include/game/score_computer.h	-	keep	the human of the team; the dialog of the scores shows the alignment and the name
 member	t_final_scores::map_difficulty_percent	include/game/score_computer.h	-	keep	k_map_difficulty_score_percentages of the debug map by the difficulty of the map
+member	t_final_scores::percent_explored	include/game/score_computer.h	-	keep	get_percent_explored of the debug map gives it, and the place between map_difficulty_percent and player_difficulty_percent asks for p
 member	t_final_scores::player_difficulty_percent	include/game/score_computer.h	-	keep	k_player_difficulty_percent by the difficulty of the player
 member	t_final_scores::quest_score	include/game/score_computer.h	-	keep	quests_completed by k_points_per_quest
 member	t_final_scores::quests_completed	include/game/score_computer.h	-	keep	get_quests_completed_count of the players
@@ -9960,8 +9960,8 @@ member	t_scroll_window::m_state	include/game/scroll_window.h	-	keep	holds a t_st
 member	t_scroll_window::m_text_window	include/game/scroll_window.h	-	keep	get_text_window() gives it back
 member	t_scrollbar::m_bitmaps	include/game/scrollbar.h	-	keep	the t_scrollbar_bitmaps of the constructor
 member	t_scrollbar::m_drag_point	include/game/scrollbar.h	-	keep	the point of the click on the thumb; drag() of the debug map counts from it
+member	t_scrollbar::m_dragging	include/game/scrollbar.h	-	keep	true from the click on the thumb until the mouse button goes up; drag() of the debug map does nothing without it; it stands in front of m_drag_point as in t_adventure_map_window
 member	t_scrollbar::m_handler	include/game/scrollbar.h	set_handler	keep	the word of set_handler of the debug map
-member	t_scrollbar::m_is_dragging	include/game/scrollbar.h	-	keep	true from the click on the thumb until the mouse button goes up; drag() of the debug map does nothing without it. The sisters t_dialog_box and t_mini_map_window have the same word
 member	t_scrollbar::m_is_vertical	include/game/scrollbar.h	-	keep	the parameter is_vertical of init()
 member	t_scrollbar::m_max_value	include/game/scrollbar.h	get_max_value	keep	the word of get_max_value of the debug map
 member	t_scrollbar::m_min_value	include/game/scrollbar.h	-	keep	the parameter min_value of set_limits(); get_max_value() of the debug map has the form of its neighbour
@@ -10443,14 +10443,14 @@ member	t_window::m_help_balloon_text	include/game/window.h	get_help_balloon_text
 member	t_window::m_invalid_region	include/game/window.h	-	keep	invalidate() of the debug map adds to it
 member	t_window::m_is_invalid	include/game/window.h	-	keep	set when the window stands in the list of those that have to be painted
 member	t_window::m_is_open	include/game/window.h	is_open	keep	the word of is_open of the debug map
-member	t_window::m_is_visible	include/game/window.h	is_visible	keep	the word of is_visible of the debug map
 member	t_window::m_modal_result	include/game/window.h	-	keep	run_modal() of the debug map gives it back
+member	t_window::m_obscured_regions	include/game/window.h	-	keep	the proven clear_obscured_regions() does nothing but empty it, here and in all children; its place between m_is_open and m_parent allows it
 member	t_window::m_parent	include/game/window.h	get_parent	keep	the word of get_parent of the debug map
 member	t_window::m_position	include/game/window.h	-	keep	the place in the m_children of the parent; the proven move_before takes such an iterator as `position`
 member	t_window::m_right_click_text	include/game/window.h	get_right_click_text	keep	the word of get_right_click_text of the debug map
 member	t_window::m_screen_rect	include/game/window.h	get_screen_rect	keep	the word of get_screen_rect of the debug map
 member	t_window::m_transparency	include/game/window.h	get_transparency	keep	the word of get_transparency of the debug map
-member	t_window::m_transparent_regions	include/game/window.h	-	keep	rename list: m_obscured_regions, for the proven clear_obscured_regions() does nothing but empty it, here and in all children. By its place between m_is_open and m_parent, too. Used in game_window.cpp of another lane
+member	t_window::m_visible	include/game/window.h	is_visible	keep	is_visible() of the debug map gives it back; its place between m_screen_rect and m_visible_regions rules out m_is_
 member	t_window::m_visible_regions	include/game/window.h	get_visible_regions	keep	the word of get_visible_regions of the debug map
 member	t_window_background::m_bitmaps	include/game/window_background.h	-	keep	the t_dialog_box_bitmaps of the constructor
 member	t_window_background::m_border	include/game/window_background.h	-	keep	get_left_border() of the debug map and its sisters give the four sides back
@@ -10708,7 +10708,7 @@ member	-::t_standard_campaign_id_body::m_id	src/game/campaign_file_ref.cpp	-	kee
 member	-::t_write_helper::m_stream	src/game/campaign_file_ref.cpp	-	keep	access() of the map writes to it and notes that it worked
 member	-::t_write_helper::m_succeeded	src/game/campaign_file_ref.cpp	-	keep	access() of the map writes to it and notes that it worked
 member	-::t_position_selection_data::buttons	src/game/campaign_position_choice_dialog.cpp	-	keep	the button of each color
-member	-::t_position_selection_data::maximum_count	src/game/campaign_position_choice_dialog.cpp	-	keep	get_maximum_count() of the choice
+member	-::t_position_selection_data::max_human_positions	src/game/campaign_position_choice_dialog.cpp	-	keep	get_max_human_positions() of the choice
 member	-::t_position_selection_data::selected	src/game/campaign_position_choice_dialog.cpp	-	keep	the colors whose buttons are pressed, the last click in front
 member	-::t_gate_sound_set::m_sounds	src/game/castle_gate.cpp	-	keep	play plays the one of the town
 member	-::t_chain_bolt::m_battlefield	src/game/chain_lightning.cpp	-	keep	set in the constructor, read in get_next_target

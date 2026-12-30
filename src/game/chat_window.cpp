@@ -145,7 +145,7 @@ namespace
 
 VA(0x005c9a10, 0x107)
 t_chat_window::t_chat_window(t_window* parent, t_counted_ptr<t_chat_processor> processor)
-	: t_window(k_invisible, parent), m_processor(processor), m_is_dragging(false), m_target(0)
+	: t_window(k_invisible, parent), m_processor(processor), m_dragging(false), m_target(0)
 {
 	m_processor->add_window(this);
 	initialize();
@@ -317,7 +317,7 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 {
 	if (capture_mouse())
 	{
-		m_is_dragging = true;
+		m_dragging = true;
 		m_drag_point = event.screen_point;
 	}
 }
@@ -325,24 +325,24 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 VA(0x005cb220, 0x132)
 void t_chat_window::left_button_up(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 	}
 }
 
 VA(0x005cb360, 0x202)
 void t_chat_window::mouse_move(t_mouse_event const& event)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 	if (!event.left_button)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 	}
 	else if (get_mouse_position(this) == event.point)
 		drag(event.screen_point);

@@ -330,7 +330,7 @@ t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 {
 	if (get_installed_expansion() < k_gathering_storm)
 	{
-		ok_dialog(k_map_needs_addition);
+		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_potential_spells.set();
@@ -445,7 +445,7 @@ t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_na
 {
 	if (get_installed_expansion() < k_winds_of_war)
 	{
-		ok_dialog(k_map_needs_second_addition);
+		ok_dialog(k_text_x2_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_potential_spells.set();

@@ -30,7 +30,6 @@ name	hash	note
 -::get_passability_color(t_passability_color)	1d114f43e49f	not in 2002 with this signature; read, no helper is written out
 -::get_shroud_texture()	5a8307fe9d63	read with the distances of 2002; what differs and could be read from them is in the source
 -::get_visibility_alpha(t_tile_visibility)	8635858d5bef	read with the distances of 2002; what differs and could be read from them is in the source
--::positive_modulo(int, int)	9f7cb5648285	read with the distances of 2002; what differs and could be read from them is in the source
 -::scroll(t_abstract_bitmap<t_pixel> &, const t_screen_rect &, const t_screen_point &)	8de6d743ae94	read with the distances of 2002; what differs and could be read from them is in the source
 -::t_adventure_metatile_map::t_adventure_map_adapter::get_row_bounds(int, int &, int &) const	03edd9c4967d	read with the distances of 2002; what differs and could be read from them is in the source
 -::t_adventure_metatile_map::t_adventure_map_adapter::get_size(int &, int &) const	2959d1025e36	read with the distances of 2002; what differs and could be read from them is in the source

@@ -347,7 +347,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
 	m_local_panel = NULL;
 	m_map_name_window->set_text(header.map_name);
-	set_difficulty(header.difficulty);
+	set_difficulty(header.player_difficulty);
 	set_guards_move(header.guards_can_move);
 
 	std::string text;

@@ -24,8 +24,8 @@ for decisions that better source evidence could remove.
 ## How the tables work
 
 Two things decided bytes of the original that no source says: which of several equal functions LINK kept, and where the memory
-of the compiler happened to lie when it wrote an object. The tables of this link are the list of that, and nothing else belongs
-into them:
+of the compiler happened to lie when it wrote an object. The tables of this link are the list of that. One kind, `bss`, tells what a
+source does say, but only by names and numbers that left no other trace. Nothing else belongs into them:
 
 - **Structure that is recovered goes into the source and shortens the table.** The order of definitions, the first use of an
   inline function, a header that names a class earlier, the order of two classes in a header: each of these has a witness
@@ -48,6 +48,7 @@ always. Without any decision the image is the one of the stock link, byte for by
 | `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `adventure_ai`, `actor` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
 | `text` | the order of the functions in an object | the sections of the object are written in another order, a function together with its exception parts; a row moves a block of functions that stand side by side in ours and in the original | in the source of the unit: where a function is defined, and where an inline one is needed first |
 | `data` | the order of strings, tables, type information and the records of `throw` | the same | mostly the same, since these follow the functions that need them; for type information the keys of the classes |
+| `bss` | where an uninitialized variable stands inside its object | the symbol of the variable [gets the offset](#uninitialized-variables) that the original has, and the section its length; common symbols change places in the table of names | in the source: the names of the variables, and the declarations in front of the unit ([the law](../matching/README.md#what-bss-says)) |
 | `mark` | which class of a unit is called ambiguous in its descriptor `??_R3` | **a byte of the object's data is changed, no order**: the attributes of the descriptor in the copy get the original's value | nothing in the source: the compiler gives the mark to the class whose record lay lowest in its memory, and where that memory lies is chance ([the law](../matching/README.md#what-the-order-of-code-and-data-says)) |
 
 `homm4 link --exact fold,text` takes only some of them.
@@ -56,19 +57,58 @@ always. Without any decision the image is the one of the stock link, byte for by
 information of a class, 1 or 5, in the copy of the object that the link reads. No code, no table of functions and no string is
 changed by it, and the object of the build stays as it is.
 
-What shortens each table: `text` and `data` shrink with every recovered order in a source or a header; `checksum` follows the
+What shortens each table: `text` and `data` shrink with every recovered order in a source or a header; `bss` with every recovered name
+of a variable, and with every header that brings the numbers of the guards to those of the original; `checksum` follows the
 order of the adjustors; `mark` and the type information that follows the keys of the classes stay as long as the place of the
 compiler's memory is not known. `fold` has a row only for a choice that the stock LINK gets wrong, so a row goes away when a
 function comes to stand where it belongs; it ends only if GameSpy's library is found as the developers had it. LINK chose with the whole
 list in hand, and four files of that library, whose functions stood in the list and were dropped, are unknown. Until then the choice
 among equal functions stays told, as in Heroes III.
 
+## Uninitialized variables
+
+How the objects of Visual C++ 6.0 carry them, read from all objects of the editor on 30 December 2026:
+
+- **The unit's own variables** stand in one section `.bss` that LINK always takes, if the unit has any: globals, statics, the static
+  variables of its ordinary functions, and the guard `$S30` of one byte that says whether such a variable has been made. The section
+  has no bytes, only a length. Each variable is a symbol with an offset.
+- **The static members of class templates** have a section `.bss` each, which LINK takes once from all objects. Those move with the kind
+  `data`, like any other section.
+- **The static variables of inline functions, and their guards** `??_B`, are mostly common symbols: no section, only a name and a
+  length. LINK places them behind the sections of all objects and of the libraries, in the reverse of the order in which it met them: the
+  last object first, and in an object the last name of its table first. So it is with all that the units of the editor bring.
+- **The code names each variable by its own symbol.** 12,515 relocations of the editor's objects lead into a `.bss`, and none
+  names the section. 4,036 have a number in the field, which counts from the start of the variable. So nothing in the code depends on where the
+  compiler put a variable, and to move one the symbol gets another offset.
+- A class or a number of 8 bytes or more begins at a multiple of 8, smaller ones and an array of them at one of 4, a `char` or a `bool`
+  anywhere. The section has the largest alignment of its variables, and there is no padding behind the last one.
+
+The order is the compiler's: [a hash of the names](../matching/README.md#what-bss-says). A guard's number counts what was declared in front
+of it, so one declaration more in a header can put it elsewhere. A single variable at another place moves all variables behind it, and if
+the length changes, everything behind the unit. In the editor that was nearly all that differed.
+
+[`homm4.build.bss`](../../scripts/homm4/build/bss.py) makes the table. Each function and table of ours that has a place in the original says
+where a variable stands there: the field of the same instruction, less the number in ours. The section of a unit begins where LINK's
+rule puts it. What nothing refers to that LINK kept, like the static of a function that nobody calls, has no place there that anything
+could show. It has no row and keeps its offset, also where another variable stands now. The command says how many these are.
+
+A row is needed for each variable whose offset differs, also for those that only make room. [The page](../todos/order-of-sections.editor.md#uninitialized-variables)
+lists by unit those that leave the order: these are the questions to the source.
+
+**Two things the kind does not hide.** It says so when more bytes stand between two objects than LINK's rule explains: the original has a
+variable there that ours lacks. The table then gives the section the original's length, so that the rest can be compared, and the page
+names the unit. And it leaves a section alone that does not begin at a multiple of its alignment there, since the original's variables
+have other types.
+
+The game needs no row: all its variables stand where the original has them. All but two of its units were compiled with a precompiled
+header, and there the order of `.bss` is that of the first use, which the source shows.
+
 ## The same link in the source branch
 
 The exact build of [the source branch](../tooling/clean-source.md) ends with this link, by the same code. What writes the copies
 of the objects, of the runtime's two libraries and of LINK is [homm4.core.exact_link](../../scripts/homm4/core/exact_link.py);
 `homm4 link --exact` calls it for `build/link/exact`, and the branch has the file as `tools/heroes4/exact_link.py`, called where its
-CMake build links the game. `homm4 clean` copies the four tables of the game with the columns that the link reads. So a table made again here
+CMake build links the game. `homm4 clean` copies the tables of the game with the columns that the link reads. So a table made again here
 is the branch's table after the next `homm4 clean`, and the two links cannot differ in what they tell LINK.
 
 Checked on 27 December 2026 with the objects of the exact link of that day: the branch's own step wrote the same 243 copies, the
@@ -76,9 +116,9 @@ same libraries and the same LINK, byte for byte, and a link through the branch's
 
 ## Its tables
 
-`config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`, and `turn.tsv` where it is needed. All are generated, and
-`homm4 link --exact --write` makes them again from the objects of the last build. It links once, and a second time only if the
-order inside some object is another one than before. Every change of a source can make a decision wrong. So the command says which
+`config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`, and `turn.tsv` and `bss.tsv`
+where they are needed. All are generated, and `homm4 link --exact --write` makes them again from the objects of the last build. It links
+once, and a second time only if the order inside some object is another one than before. Every change of a source can make a decision wrong. So the command says which
 ones are in doubt:
 
 - **stale**: the object has no such function or table any more. The decision is left out.

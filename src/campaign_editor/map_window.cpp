@@ -94,11 +94,7 @@ namespace map_window_details
 		t_internal_map_data(t_campaign_doc_body& doc_body, int map_id);
 		~t_internal_map_data();
 
-		int                         add_window(t_map_window* window);
-		t_level_map_point_2d const* get_drop_pos() const
-		{
-			return m_drop_pos.get();
-		}
+		int                                 add_window(t_map_window* window);
 		std::auto_ptr<t_level_map_point_2d> remove_drop_pos()
 		{
 			return m_drop_pos.release();
@@ -1416,7 +1412,7 @@ inline t_cell& t_map_window::t_impl::get_cell(t_editor_adventure_map const& adve
 }
 
 // How much ground has to be moved until the object stands level at the height. What goes up counts
-// against what goes down.
+// against what goes down. A corner that moves counts 8 beside the levels that it moves.
 VA(0x005e6a70, 0x534)
 int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& adventure_map, t_editor_adv_object const& object,
                                                 t_level_map_point_2d const& pos, int height)

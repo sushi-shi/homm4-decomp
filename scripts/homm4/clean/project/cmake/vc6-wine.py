@@ -279,7 +279,7 @@ def exact_link(program: Program, arguments: list[str], environment: dict[str, st
     """The link of a program with what its tables in exact-link say, and the linker to run.
 
         x.cpp.obj --+-- no table names it ------------------------------> x.cpp.obj
-                    +-- order, mark, fold, checksum --> exact-link/x.cpp.obj     the same code and data, other numbers in its tables
+                    +-- order, bss, mark, fold, checksum --> exact-link/x.cpp.obj     the same code and data, other numbers in its tables
         LIBCMT.LIB, LIBCPMT.LIB ----- fold ----------> exact-link/*.LIB         found first, by LIB
         haw32m.lib ------------------ fold ----------> exact-link/haw32m.lib
         LINK.EXE -------------------------------------> exact-link/link.exe      moves the functions of fold.tsv to the front

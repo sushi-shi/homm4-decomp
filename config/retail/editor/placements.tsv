@@ -3936,13 +3936,13 @@ rva	size	kind	name	unit	evidence
 0x8e070	0x20	function	_$E2104	campaign_editor_strings	body
 0x8e090	0x19b	function	??0t_campaign_position_choice@@QAE@XZ	-	body
 0x8e230	0x27	function	??0t_position@t_campaign_position_choice@@QAE@XZ	-	body
-0x8e260	0x14d	function	?clear_custom_text@t_campaign_position_choice@@QAEXW4t_player_color@@@Z	-	body
+0x8e260	0x14d	function	?clear_custom_help@t_campaign_position_choice@@QAEXW4t_player_color@@@Z	-	body
 0x8e3b0	0x2df	function	?read@t_campaign_position_choice@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	body
 0x8e690	0x195	function	?clear@t_campaign_position_choice@@QAEXXZ	-	body
 0x8e830	0x9	function	?set_enabled@t_campaign_position_choice@@QAEX_N@Z	-	body
 0x8e840	0x131	function	?set_text@t_campaign_position_choice@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	body
-0x8e980	0x220	function	?set_custom_text@t_campaign_position_choice@@QAEXW4t_player_color@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z	-	body
-0x8eba0	0xa	function	?set_maximum_count@t_campaign_position_choice@@QAEXE@Z	-	body
+0x8e980	0x220	function	?set_custom_help@t_campaign_position_choice@@QAEXW4t_player_color@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z	-	body
+0x8eba0	0xa	function	?set_max_human_positions@t_campaign_position_choice@@QAEXE@Z	-	body
 0x8ebb0	0x12	function	?set_enabled@t_campaign_position_choice@@QAEXW4t_player_color@@_N@Z	-	body
 0x8ebd0	0x12	function	?set_portrait@t_campaign_position_choice@@QAEXW4t_player_color@@H@Z	-	body
 0x8ebf0	0x25f	function	?write@t_campaign_position_choice@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	body
@@ -31051,7 +31051,7 @@ rva	size	kind	name	unit	evidence
 0x432cb8	0x0	data	?k_script_if_then_fmt_str@@3Vt_external_string@@B	-	referent
 0x432cd0	0x0	data	?k_script_boolean_or_str@@3Vt_external_string@@B	-	referent
 0x432ce8	0x0	data	?k_script_hero_target_opposing_army_least_powerful_str@@3Vt_external_string@@B	-	referent
-0x432d00	0x0	data	?k_advanced_edit_hero_str@@3Vt_external_string@@B	-	referent
+0x432d00	0x0	data	?k_edit_hero_mastery_menu_advanced_str@@3Vt_external_string@@B	-	referent
 0x432d18	0x0	data	?k_random_town_village_hall_str@@3Vt_external_string@@B	-	referent
 0x432d30	0x0	data	?k_script_action_decrease_max_hit_points_str@@3Vt_external_string@@B	-	referent
 0x432d48	0x0	data	?k_town_properties_spell_first_library_str@@3Vt_external_string@@B	-	referent
@@ -31099,7 +31099,7 @@ rva	size	kind	name	unit	evidence
 0x433138	0x0	data	?k_hero_level_fmt_str@@3Vt_external_string@@B	-	referent
 0x433150	0x0	data	?k_query_create_second_level_str@@3Vt_external_string@@B	-	referent
 0x433168	0x0	data	?k_artifact_slot_torso_str@@3Vt_external_string@@B	-	referent
-0x433180	0x0	data	?k_grandmaster_edit_hero_str@@3Vt_external_string@@B	-	referent
+0x433180	0x0	data	?k_edit_hero_mastery_menu_grandmaster_str@@3Vt_external_string@@B	-	referent
 0x433198	0x0	data	?k_script_action_increase_morale_str@@3Vt_external_string@@B	-	referent
 0x4331b0	0x0	data	?k_script_remove_this_adv_object_description_str@@3Vt_external_string@@B	-	referent
 0x4331c8	0x0	data	?k_script_action_give_artifacts_str@@3Vt_external_string@@B	-	referent
@@ -31172,7 +31172,7 @@ rva	size	kind	name	unit	evidence
 0x433810	0x0	data	?k_random_town_caravan_str@@3Vt_external_string@@B	-	referent
 0x433828	0x0	data	?k_script_action_delete_adv_objects_str@@3Vt_external_string@@B	-	referent
 0x433840	0x0	data	?k_random_town_citadel_str@@3Vt_external_string@@B	-	referent
-0x433858	0x0	data	?k_expert_edit_hero_str@@3Vt_external_string@@B	-	referent
+0x433858	0x0	data	?k_edit_hero_mastery_menu_expert_str@@3Vt_external_string@@B	-	referent
 0x433870	0x0	data	?k_enter_weight_text@@3Vt_external_string@@B	-	referent
 0x433888	0x0	data	?k_obelisk_reward_material_format_str@@3Vt_external_string@@B	-	referent
 0x4338a0	0x0	data	?k_error_obelisk_no_reward_str@@3Vt_external_string@@B	-	referent
@@ -31273,7 +31273,7 @@ rva	size	kind	name	unit	evidence
 0x434188	0x0	data	?k_script_action_conditional_str@@3Vt_external_string@@B	-	referent
 0x4341a0	0x0	data	?k_script_action_give_skill_str@@3Vt_external_string@@B	-	referent
 0x4341b8	0x0	data	?k_script_hero_target_garrison_least_powerful_str@@3Vt_external_string@@B	-	referent
-0x4341d0	0x0	data	?k_master_edit_hero_str@@3Vt_external_string@@B	-	referent
+0x4341d0	0x0	data	?k_edit_hero_mastery_menu_master_str@@3Vt_external_string@@B	-	referent
 0x4341e8	0x0	data	?k_invalid_script_hero_name_str@@3Vt_external_string@@B	-	referent
 0x434200	0x0	data	?k_sexed_hero_fmt_str@@3Vt_external_string@@B	-	referent
 0x434218	0x0	data	?k_script_boolean_army_has_alignment_str@@3Vt_external_string@@B	-	referent
@@ -31311,7 +31311,7 @@ rva	size	kind	name	unit	evidence
 0x434518	0x0	data	?k_named_hero_fmt_str@@3Vt_external_string@@B	-	referent
 0x434530	0x0	data	?k_script_set_victory_message_description_fmt_str@@3Vt_external_string@@B	-	referent
 0x434548	0x0	data	?k_default_continuous_event_name_str@@3Vt_external_string@@B	-	referent
-0x434560	0x0	data	?k_basic_edit_hero_str@@3Vt_external_string@@B	-	referent
+0x434560	0x0	data	?k_edit_hero_mastery_menu_basic_str@@3Vt_external_string@@B	-	referent
 0x434578	0x0	data	?k_script_set_loss_condition_text_description_fmt_str@@3Vt_external_string@@B	-	referent
 0x434590	0x0	data	?k_army_properties_str@@3Vt_external_string@@B	-	referent
 0x4345a8	0x0	data	?k_failed_to_save_campaign_file_fmt_str@@3Vt_external_string@@B	-	referent

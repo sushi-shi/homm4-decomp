@@ -88,7 +88,7 @@ void t_scrollbar::left_button_down(t_mouse_event const& event)
 		return;
 	if (m_thumb->is_contained(m_thumb->to_client(event.screen_point)))
 	{
-		m_is_dragging = true;
+		m_dragging = true;
 		m_drag_point = event.point;
 		return;
 	}
@@ -111,9 +111,9 @@ void t_scrollbar::left_button_down(t_mouse_event const& event)
 VA(0x0083b000, 0x2a)
 void t_scrollbar::left_button_up(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 		drag(event.point);
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 VA(0x0083b030, 0x13)
@@ -125,11 +125,11 @@ void t_scrollbar::mouse_leaving(t_window* old_window, t_window* new_window, t_mo
 VA(0x0083b050, 0x82)
 void t_scrollbar::mouse_move(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 	{
 		if (!event.left_button)
 		{
-			m_is_dragging = false;
+			m_dragging = false;
 			return;
 		}
 		if (event.point != get_mouse_position(this))
@@ -240,7 +240,7 @@ void t_scrollbar::button_released(t_button* button)
 VA(0x0083b570, 0x198)
 void t_scrollbar::drag(t_screen_point point)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 
 	t_screen_point distance = point - m_drag_point;
@@ -303,7 +303,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	t_bitmap_layer const* background = bitmaps->get_background();
 
 	m_bitmaps = bitmaps;
-	m_is_dragging = false;
+	m_dragging = false;
 
 	t_scrollbar_button* up_button = new t_scrollbar_button(t_screen_point(0, 0), this);
 	t_scrollbar_button* down_button = new t_scrollbar_button(t_screen_point(0, 0), this);

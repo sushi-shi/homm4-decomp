@@ -163,9 +163,10 @@ inline bool operator!=(t_qualified_adv_object_type const& left, t_qualified_adv_
 // of the types alone (0x00540460 of the editor), as it does when it knows nothing but the
 // conversion to a t_adv_object_type. So < is not declared.
 //
-// Chosen for the match, not proven: that <= and >= are not here either, but that > is. How many
-// declarations stand here decides about the order of two instructions in 0x0044caf0 of the editor
-// and in 0x004d8ef0 of the game.
+// Chosen for the match, not proven: that <= and >= are not here either, but that > is.
+//
+// Evidence: how many declarations stand here decides about the order of two instructions in
+// 0x0044caf0 of the editor and in 0x004d8ef0 of the game.
 bool operator>(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
 
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type);

@@ -18,16 +18,16 @@ class t_editor_ownable_scriptable_stationary_adv_object_events_page : public CPr
 public:
 	t_editor_ownable_scriptable_stationary_adv_object_events_page(t_editor_ownable_scriptable_stationary_adv_object& object,
 	                                                              t_edit_adv_object_context const& context)
-		: m_object(object), m_context(context), m_changed(false)
+		: m_object(object), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_OWNABLE_SCRIPTABLE_EVENTS, "ownable_scriptable_properties_events", m_template);
+		create_dialog_template(IDD_OWNABLE_SCRIPTABLE_EVENTS, "ownable_scriptable_properties_events", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_changed;
+		return m_modified;
 	}
 
 protected:
@@ -41,10 +41,10 @@ private:
 
 	t_editor_ownable_scriptable_stationary_adv_object& m_object;
 	t_edit_adv_object_context const&                   m_context;
-	bool                                               m_changed;
+	bool                                               m_modified;
 	t_event_vector                                     m_events;
 	t_owned_ptr<t_event_list_dialog>                   m_event_list;
-	t_dialog_template                                  m_template;
+	t_dialog_template                                  m_dialog_template;
 }; // SIZE(t_editor_ownable_scriptable_stationary_adv_object_events_page, 0xb0)
 
 #endif

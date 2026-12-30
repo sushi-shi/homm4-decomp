@@ -91,7 +91,7 @@ namespace
 	}; // SIZE(t_general_page, 0x184)
 
 	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
-		ON_CBN_SELCHANGE(IDC_BOAT_TYPE, on_ship_alignment_changed)
+		ON_CBN_SELCHANGE(IDC_SHIP_ALIGNMENT, on_ship_alignment_changed)
 	END_MESSAGE_MAP()
 
 	VA(0x00507070, 0x1ab)
@@ -107,9 +107,9 @@ namespace
 	VA(0x00507320, 0x43)
 	void t_general_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_ADD_START_CREATURES, m_add_start_creatures_button);
+		DDX_Control(pDX, IDC_GIVE_STARTING_TROOPS, m_add_start_creatures_button);
 		DDX_Control(pDX, IDC_OWNER, m_owner_box);
-		DDX_Control(pDX, IDC_BOAT_TYPE, m_ship_alignment_box);
+		DDX_Control(pDX, IDC_SHIP_ALIGNMENT, m_ship_alignment_box);
 	}
 
 	// Retail bug: on opening the page, an empty stack list disables OK even on

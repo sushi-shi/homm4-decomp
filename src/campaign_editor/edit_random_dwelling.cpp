@@ -79,7 +79,7 @@ namespace
 
 		bool is_modified() const
 		{
-			return m_owner_page->is_modified() || m_linkage_page->is_modified() || m_events_page->is_changed();
+			return m_owner_page->is_modified() || m_linkage_page->is_modified() || m_events_page->is_modified();
 		}
 
 	private:

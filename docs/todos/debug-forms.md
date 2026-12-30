@@ -7,14 +7,14 @@ The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with `
 
 | Functions that 2002 has too | |
 | --- | ---: |
-| equal to 2002: the size and every call | 10,399 |
-| changed by Complete: compiled without the change it was equal, or a release or a class proves it | 1,188 |
+| equal to 2002: the size and every call | 10,397 |
+| changed by Complete: compiled without the change it was equal, or a release or a class proves it | 1,187 |
 | [explained](#explained): equal to 2002 with something of the debug build alone, so it is not in our source | 21 |
 | open: looked at, with an idea that nobody compiled | 10 |
 | open: never looked at | 0 |
-| open: tried out, no idea left | 34 |
+| open: tried out, no idea left | 35 |
 | of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 11 |
-| of all these, with other parameters or another result in 2002: 82 equal, 259 changed by Complete, 0 explained, 6 open (0 never looked at) | 347 |
+| of all these, with other parameters or another result in 2002: 82 equal, 258 changed by Complete, 0 explained, 7 open (0 never looked at) | 347 |
 | made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | 4 |
 | initializers of variables that differ, most often tables with other entries; not looked at one by one | 3 |
 | of 2002, not in our source, and not explained | 6 |
@@ -38,7 +38,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 | Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [adventure_frame](#adventure_frame) | 78 | 60 | 3 | 1 | 0 | 2 |
+| [adventure_frame](#adventure_frame) | 78 | 59 | 4 | 1 | 0 | 3 |
 | [town_window](#town_window) | 70 | 30 | 3 | 1 | 0 | 2 |
 | [adventure_ai](#adventure_ai) | 138 | 26 | 2 | 0 | 0 | 2 |
 | [adventure_path_finder](#adventure_path_finder) | 29 | 0 | 2 | 0 | 0 | 2 |
@@ -87,6 +87,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 ## adventure_frame
 
 - **tried** `t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)`<br>adventure_frame.cpp; 0x7f0 bytes, there 0x651; 94 calls, there 74; other parameters in 2002; frame, ?, registers; clue: local; unchanged in: 2.2<br>read again: the text is as it was read, only a declaration that it uses has changed
+- **tried** `t_adventure_frame::net_send_full_update(unsigned long, bool)`<br>adventure_frame.cpp; 0x35e bytes, there 0x3aa; 38 calls; other parameters in 2002; frame, ?, signature, registers; unchanged in: 2.2<br>read 2026-12-29: no helper holds the size and the picture: inside of one the constructor of t_streambuf_write_failure (54) gets 20 tuples in restore_map_image, and the game expands it; seven forms compiled. The block is flagged; the rest as before: another network layer in 2002
 - **tried** `t_adventure_frame::kingdom_trade()`<br>adventure_frame.cpp; 0x243 bytes, there 0x1ca; 31 calls, there 24; ?, signature; unchanged in: 2.2<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
 - **ideas** `t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list &, int &, t_town_list &, int &, std::list<t_counted_ptr<t_army> > &)`<br>adventure_frame.cpp; 0x481 bytes, there 0x47e; 55 calls; ?; unchanged in: 2.2<br>read again: the caravans are reached through operator-> of the iterator, which the debug build has in this unit; nothing else changed
 
@@ -98,7 +99,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 ## adventure_ai
 
-- **tried** `t_adventure_ai::do_turn(t_adventure_frame *)`<br>adventure_ai.cpp; 0x5f4 bytes, there 0x5fd; 62 calls, there 61; frame, ?, registers; unchanged in: -<br>read 2026-12-26, looking for a named constant: our sources have no constant that is false and asked in an if, the map of 2002 lists no static data (only functions), and the program of July 2002 calls start_turn directly behind the flush, as Complete does, so the constant was false there too. The count of register loads adds one condition: at the text of the second log 2002 is one load behind ours, so its first block loads 4, 7 or 1 registers where our four calls and the test load 5. The 13 bytes in front of the first and the fifth call fit, besides the forms of the comment, a test of the constant and a bool stored in a global (7) with a plain function, which nobody has compiled; untried: none that the sizes can decide
+- **tried** `t_adventure_ai::do_turn(t_adventure_frame *)`<br>adventure_ai.cpp; 0x5da bytes, there 0x5fd; 61 calls; ?; unchanged in: -<br>tried 2026-12-29: frame->set_team_view(color), window = m_map.get_map_window(), window->set_visible(true) and, behind the second flush, frame->set_team_view(color) have the places of the first, second, third and fifth call of 2002, with the local of 4 bytes; they stand in the source under a flag. m_map.get_shroud_transition_map_ptr(0) as the fourth is 5 bytes short (35 of 40): a virtual function of m_map with an argument of 4 bytes and an answer of the third call that is kept has all 40. With any fourth call the function is 97.46 in Complete; untried: none that the sizes can decide
 - **tried** `t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)`<br>adventure_ai.cpp; 0x21c bytes, there 0x213; 15 calls; ?; unchanged in: offsets in 1.0, offsets in 1.1, 2.2<br>read 2026-12-26: one question of the note is answered. The program of January 2003, the release of the branch of the debug build, has this function at 0x475b60 to 0x475d69 with the end of Complete: the cost is loaded and its upper half stored in front of the multiplication by k_value_scale. So the branch of 2002 had no text of its own: one text gives 9 bytes less without optimization and this order with it, unless the compiler of that program (the one with the processor pack) orders otherwise. The count of register loads has no witness, the 9 bytes lie behind the last call among instructions of the floating point unit. Measured here: the single return is 97.95 in Complete, the multiplication stands in front of the load, as in the first return of the same function, which is one expression and has that order in Complete too; untried: none
 
 ## adventure_path_finder
@@ -264,7 +265,7 @@ The debug build has a call, a block or a version of its own that the releases be
 
 ## Doubt: called a change of Complete, but 1.1 has the code
 
-In 11 of the 1,188 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
+In 11 of the 1,187 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
 
 - `t_adventure_event_update::write(std::streambuf &)` (adventure_events_update): m_has_new_model is Complete's, else equal to 2002; compiled so: equal
 - `t_saved_combat::get_battlefield()` (adventure_map): changed: as in 2002, only the member's place differs

@@ -107,7 +107,7 @@ public:
 	{
 		return m_gender;
 	}
-	t_hero_class get_hero_class() const // the one that the hero starts in
+	t_hero_class get_class() const // the one that the hero starts in
 	{
 		return m_class;
 	}
@@ -154,7 +154,7 @@ public:
 	{
 		m_gender = gender;
 	}
-	void set_hero_class(t_hero_class hero_class)
+	void set_class(t_hero_class hero_class)
 	{
 		m_class = hero_class;
 	}

@@ -86,10 +86,12 @@ reads for itself stands in its source, and its newest version is `k_version` the
 asserts keep their numbers, since the debug map has `version >= 4` in one of them and the debug build the length of the others.
 
 **A constant in a header can change a function that does not use it.** Each name in front of a function counts, and a few functions
-turn with that number: `choose_next_month_creature` (0x4d8ef0), `dig` (0x4ac160), `create_garrison_window` (0x6b7410) and `dirty`
-(0x77ed10) in the game, `import_text` (0x54be90) and two functions called `read` (0x54fdd0, 0x5e4ac0) in the editor. An enumeration is
-no way around it, for its values count as well. So build these units after a change in a header that they read. Where a constant could
-stand in one of two headers, both of them right, take the one with which they stay exact.
+turn with that number: `choose_next_month_creature` (0x4d8ef0), `dig` (0x4ac160), `create_garrison_window` (0x6b7410), `dirty`
+(0x77ed10) and `t_new_map_item::set` (0x7b1c60) in the game, `import_text` (0x54be90) and two functions called `read` (0x54fdd0, 0x5e4ac0)
+in the editor. An enumeration is no way around it: its type counts, and so does each value. So build these units after a change in a header
+that they read. Where a constant could stand in one of two headers, both of them right, take the one with which they stay exact. Only the
+sum counts, and in rounds of 64: `choose_next_month_creature` is exact with 28 of each 64 numbers. So two changes that each turn it can be
+right together.
 
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number
 beside a keyword in a table stays one too.

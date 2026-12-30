@@ -41,8 +41,8 @@ int const k_chance_beside_others = 200;
 namespace
 {
 
-// The columns of the table of the weights in front of those for the kinds of obstacles: the section,
-// which only its first row names, and the terrain or the obstacle that the row is for.
+// The columns of the table of the weights in front of those for the kinds of obstacles: the
+// section, which only its first row names, and the terrain or the obstacle that the row is for.
 enum t_weight_column
 {
 	k_column_section,

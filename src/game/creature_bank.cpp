@@ -100,8 +100,8 @@ namespace
 		k_column_total
 	};
 
-	// What the table has for each kind of creature: the number at the start, the growth in a day and
-	// the creature.
+	// What the table has for each kind of creature: the number at the start, the growth in a day
+	// and the creature.
 	enum t_bank_creature_column
 	{
 		k_creature_column_initial,

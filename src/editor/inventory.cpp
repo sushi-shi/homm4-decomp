@@ -49,6 +49,30 @@ namespace editor
 
 	namespace
 	{
+		i32 number_of(std::string const& text)
+		{
+			i32 number = 0;
+
+			std::from_chars(text.data(), text.data() + text.size(), number);
+			return number;
+		}
+	}
+
+	i32 number_in(Dialog const& dialog, i32 edit, i32 minimum, i32 maximum)
+	{
+		return std::clamp(number_of(dialog.control(edit).text()), minimum, maximum);
+	}
+
+	void limit_number(Dialog& dialog, i32 edit, i32 minimum, i32 maximum)
+	{
+		i32 const number = number_in(dialog, edit, minimum, maximum);
+
+		if (number != number_of(dialog.control(edit).text()))
+			dialog.control(edit).setText(std::to_string(number));
+	}
+
+	namespace
+	{
 		// Puts "&" in front of the first letter or digit that is not in use yet.
 		std::string with_mnemonic(std::string text, std::string& used)
 		{
@@ -562,7 +586,14 @@ namespace editor
 			switch (runContextMenu(menu))
 			{
 			case ID_NEW_CREATURE_STACK: copy = std::make_unique<t_editor_creature_stack>(); break;
-			case ID_NEW_HERO: copy = std::make_unique<t_editor_hero>(k_random_hero_class, k_gender_unknown); break;
+			case ID_NEW_HERO:
+				copy = create_hero(m_context);
+				if (copy)
+				{
+					troops.set_stack(slot, std::move(copy));
+					refresh(slot);
+				}
+				return;
 			default: return;
 			}
 		}

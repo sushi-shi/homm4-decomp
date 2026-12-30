@@ -691,7 +691,7 @@ namespace editor
 		};
 	}
 
-	bool edit_hero(t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title)
+	static bool run(t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title)
 	{
 		t_general general(hero);
 		t_skills skills(hero, general);
@@ -715,5 +715,19 @@ namespace editor
 			return false;
 		hero.set_ai_importance(ai.importance);
 		return true;
+	}
+
+	bool edit_hero(t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title)
+	{
+		t_editor_hero const before = hero;
+
+		return run(hero, context, title) && !(hero == before);
+	}
+
+	std::unique_ptr<t_editor_hero> create_hero(t_edit_script_context_info const& context, std::string const& title)
+	{
+		auto hero = std::make_unique<t_editor_hero>(k_random_hero_class, k_gender_unknown);
+
+		return run(*hero, context, title) ? std::move(hero) : nullptr;
 	}
 }

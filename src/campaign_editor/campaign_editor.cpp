@@ -40,6 +40,11 @@ namespace
 i32 const k_error_message_size = 256;
 
 // The editor uses RGB555 for 16-bit pixels.
+//
+//   bit  15  14      10 9        5 4        0
+//       +---+----------+----------+----------+
+//       | - |   red    |  green   |   blue   |
+//       +---+----------+----------+----------+
 u16 const k_red_mask = 0x7c00;
 u16 const k_green_mask = 0x03e0;
 u16 const k_blue_mask = 0x001f;

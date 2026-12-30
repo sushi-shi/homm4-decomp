@@ -9,6 +9,7 @@
 #include "adventure_map_window.h"
 #include "army.h"
 #include "army_array.h"
+#include "army_list_window.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -432,10 +433,14 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_window* bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	t_window* image = new t_bitmap_layer_window(layer, origin, bar, false);
 
-	set_bar_height(value, 1500, bar, image, window);
+	set_bar_height(value, k_full_bar_movement, bar, image, window);
 
 	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic
 	// scale from 100 to 18000.
+	//
+	//     experience    100     366    1342    4914   18000
+	//                    |-------|-------|-------|-------|
+	//     bar          empty    1/4     1/2     3/4     full
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	i32 maximum = (log(18000.0) - log(100.0)) * 1000.0;
@@ -770,7 +775,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	for (i = 0; i < count; i++)
 	{
 		point = m_hero_layout->find(format_string("primary_%i", i + 1))->get_rect().top_left();
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		rect += point;
 
 		t_skill_icon* icon = new t_skill_icon(rect, frame);
@@ -971,7 +976,7 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 #if HOMM4_FIX_BUGS
 	m_experience_text->set_text(format_string("%i", hero->get_experience()));
 #else
-	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
+	m_experience_text->set_text(format_string("%i", hero->get_experience_value(k_whole_stack)));
 #endif
 
 	std::string help;
@@ -1258,7 +1263,7 @@ void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
 	t_cached_grail_data_source        grail_data(m_hero_armies[m_selected_hero]->get_grail_data());
 
 	window = new t_spellbook_window(hero, this, m_frame, grail_data, t_spellbook_window::k_open_all_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 }
 

@@ -9,6 +9,7 @@
 
 enum t_script_numeric_expression_type
 {
+	k_script_numeric_none = -1, // no such keyword
 	k_script_numeric_creatures_in_army,
 	k_script_numeric_day,
 	k_script_numeric_day_of_week,
@@ -35,6 +36,7 @@ enum t_script_numeric_expression_type
 
 enum t_script_boolean_expression_type
 {
+	k_script_boolean_none = -1, // no such keyword
 	k_script_boolean_and,
 	k_script_boolean_army_has_alignment,
 	k_script_boolean_army_has_hero,
@@ -65,7 +67,7 @@ enum t_script_boolean_expression_type
 // The word that stands for the expression in a file.
 std::string const& get_keyword(t_script_numeric_expression_type type);
 std::string const& get_keyword(t_script_boolean_expression_type type);
-// The type for a keyword in upper or lower case, or a value outside the enumeration.
+// The type for a keyword in upper or lower case, or none.
 t_script_numeric_expression_type get_script_numeric_expression_type(std::string const& keyword);
 t_script_boolean_expression_type get_script_boolean_expression_type(std::string const& keyword);
 // Whether the editor offers the expression to a script of this kind.

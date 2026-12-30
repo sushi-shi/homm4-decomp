@@ -36,6 +36,7 @@
 #include "combat_creature_icon.h"
 #include "combat_escape_data.h"
 #include "combat_random_number_generator.h"
+#include "combat_side.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
 #include "combat_start_position.h"
@@ -69,6 +70,7 @@
 #include "player.h"
 #include "random.h"
 #include "saved_combat.h"
+#include "screen_resolution.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_cache.h"
@@ -78,6 +80,7 @@
 #include "standard_fonts.h"
 #include "streambuf_map_point_2d.h"
 #include "streambuf_operators.h"
+#include "terrain_subtype.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
@@ -99,6 +102,11 @@ namespace
 
 // The places in which an army of the computer puts its stacks, best first: those that fight at the
 // front, and those that shoot or cast spells.
+//
+//     the places     fighters: 1 is      shooters
+//                    the best place
+//      0 2 4 6           3 1 2 4         6 4 5 7     the front row
+//       1 3 5             6 5 7           2 1 3      the back row
 static i32 const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3, 1, 5}, {3, 1, 5, 2, 4, 0, 6}};
 
 namespace
@@ -121,8 +129,14 @@ namespace
 }
 
 static t_terrain_texture const k_terrain_textures[] = {
-	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
-	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
+	{k_terrain_grass, k_grass_lush, k_grass_dry},
+	{k_terrain_rough, k_rough_rocky, k_rough_rocky},
+	{k_terrain_swamp, k_swamp_shallow, k_swamp_deep},
+	{k_terrain_volcanic, k_volcanic_hot, k_volcanic_hot},
+	{k_terrain_snow, k_snow_plain, k_snow_ice},
+	{k_terrain_sand, k_sand_beach, k_sand_beach},
+	{k_terrain_dirt, k_dirt_plain, k_dirt_mossy},
+	{k_terrain_subterranean, k_subterranean_dirt, k_subterranean_rock}};
 
 u32 const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
 
@@ -267,7 +281,7 @@ namespace
 		t_combat_context*           m_context;
 		t_combat_window*            m_window;
 		bool                        m_is_garrison;
-		i32                         m_dampener_bonuses[2];
+		i32                         m_dampener_bonuses[k_combat_side_count];
 		t_combat_escape_data const* m_escape_data;
 		t_town_type                 m_town_type;
 		t_town_image_level          m_castle_level;
@@ -298,7 +312,7 @@ namespace
 		: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
 		  m_town_type(town_type), m_castle_level(castle_level)
 	{
-		for (i32 i = 0; i < 2; i++)
+		for (i32 i = 0; i < k_combat_side_count; i++)
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
@@ -651,13 +665,13 @@ void t_combat_window::initialize()
 		else
 		{
 			m_is_networked_combat = false;
-			m_remote_opponent_player_id = 0;
+			m_remote_opponent_player_id = k_no_network_player;
 		}
 	}
 	else
 	{
 		m_is_networked_combat = false;
-		m_remote_opponent_player_id = 0;
+		m_remote_opponent_player_id = k_no_network_player;
 	}
 	frame->get_map_window()->enable_animation(false);
 	t_game_application::set_cursor_visible(false);
@@ -666,13 +680,13 @@ void t_combat_window::initialize()
 	m_result = k_combat_result_none;
 	switch (rect.width())
 	{
-		case 800:
+		case k_low_resolution_width:
 			m_bitmaps = k_bitmaps_800.get();
 			break;
-		case 1024:
+		case k_medium_resolution_width:
 			m_bitmaps = k_bitmaps_1024.get();
 			break;
-		case 1280:
+		case k_high_resolution_width:
 			m_bitmaps = k_bitmaps_1280.get();
 			break;
 	}
@@ -940,6 +954,14 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 // Weighs the terrains under a square as large as a cell of the adventure map, whose corner
 // lies anywhere in the cell.
+//
+//     +-------+-------+
+//     |   +---|---+   |     Four cells of the adventure map, of 16 x 16 parts each. The square has
+//     |   | a | b |   |     as many. Its areas a to d, together 256, are the weights that the
+//     +---|---+---|---+     terrains of the four cells get. first_width and first_height are the
+//     |   | c | d |   |     sides of a.
+//     |   +---|---+   |
+//     +-------+-------+
 static void get_terrain_weights(t_adventure_map const& map, i32* weights, t_level_map_point_2d const& location,
                                 t_map_point_2d const& offset)
 {
@@ -1135,6 +1157,15 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 
 // Gives the battlefield its hills: divides it into ever smaller rectangles and moves the
 // middle of each up or down.
+//
+//     o----e----o     o  the corners
+//     |    |    |     e  the mean of the two corners beside it (set_height)
+//     e----m----e     m  the mean of the four corners, and by chance up to half of the range higher
+//     |    |    |        or lower (choose_height)
+//     o----e----o
+//
+// The four parts are divided in the same way, each time with half of the range: 800, 400, 200 and
+// so on. From each of the four corners m differs by at most 16 for each cell of the distance.
 static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_number_generator& random)
 {
 	i32                           size = map.get_size();
@@ -1329,6 +1360,14 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 
 // Covers the battlefield with the terrain of the adventure map around the combat. Two cells of the
 // adventure map meet halfway between their middles, where their terrains mix over 10 cells.
+//
+// Of the 128 parts from the middle of one cell to that of the next, 16 lie in the mixed part:
+//
+//     0                    56        72                  127
+//     +--------------------+---------+--------------------+
+//     |     this cell      |  mixed  |   the next cell    |
+//     +--------------------+---------+--------------------+
+//     offset     0           0 .. 15           0
 static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_terrain_map& map,
                            t_level_map_point_2d const& location, t_combat_random_number_generator& random)
 {
@@ -2904,6 +2943,9 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 }
 
+// t_battlefield counts the actions from 1. The first one waits for an answer of its own.
+static u32 const k_first_action_id = 1;
+
 void t_combat_window::net_send_action_started(u32 action_id)
 {
 	if (!m_is_networked_combat)
@@ -2913,7 +2955,7 @@ void t_combat_window::net_send_action_started(u32 action_id)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_action_started);
 
 		put(*message, action_id);
-		if (action_id != 1 && is_local(m_battlefield->get_acting_creature()->get_controller()))
+		if (action_id != k_first_action_id && is_local(m_battlefield->get_acting_creature()->get_controller()))
 			put<i32>(*message, m_battlefield->get_random().get_seed());
 		if (!get_network_manager()->send(get_remote_opponent_player_id(), message))
 			show_communications_failure();
@@ -2929,7 +2971,7 @@ void t_combat_window::net_action_started(t_network_message* message)
 {
 	u32 action_id = get<u32>(*message);
 
-	if (action_id == 1)
+	if (action_id == k_first_action_id)
 		net_send_first_action_received();
 	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
@@ -2960,7 +3002,7 @@ void t_combat_window::net_send_first_action_received()
 
 void t_combat_window::net_first_action_received(t_network_message* message)
 {
-	m_battlefield->remote_action_started(1);
+	m_battlefield->remote_action_started(k_first_action_id);
 }
 
 void t_combat_window::net_send_begin_move(t_map_point_2d const& position)

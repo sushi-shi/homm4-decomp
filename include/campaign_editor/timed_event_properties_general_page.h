@@ -40,7 +40,7 @@ private:
 	t_editor_timed_event& m_event;
 	bool                  m_modified;
 	i32                   m_first_occurrence;
-	i32                   m_recurrence_interval; // 0 if it happens only once
+	i32                   m_recurrence_interval; // or k_never_recurs
 	bool                  m_recurs;
 	CEdit                 m_first_occurrence_edit;
 	CSpinButtonCtrl       m_first_occurrence_spin;
@@ -72,7 +72,7 @@ void t_timed_event_properties_general_page<t_base>::DoDataExchange(CDataExchange
 		if (m_recurs)
 			m_recurrence_interval = get_window_int(m_recurrence_interval_edit, 1, SHRT_MAX);
 		else
-			m_recurrence_interval = 0;
+			m_recurrence_interval = k_never_recurs;
 	}
 }
 

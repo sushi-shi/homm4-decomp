@@ -22,6 +22,11 @@ class t_text_window;
 class t_dialog_kingdom_trade : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_close
+	};
+
 	t_dialog_kingdom_trade(t_window* parent);
 
 	void init_dialog(std::string const& title, std::string const& text);
@@ -40,7 +45,8 @@ protected:
 
 	enum
 	{
-		k_flag_count = k_max_players - 1
+		k_flag_count = k_max_players - 1,
+		k_no_flag = -1 // chosen
 	};
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

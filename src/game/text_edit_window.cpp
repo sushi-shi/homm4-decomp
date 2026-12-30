@@ -101,12 +101,12 @@ bool t_text_edit_window::key_down(t_key_event event)
 		return false;
 	switch (event.code)
 	{
-	case VK_RETURN:
+	case k_key_enter:
 		m_is_editing = false;
 		m_caret_window->set_visible(false);
 		m_end_edit_handler(this);
 		return true;
-	case VK_BACK:
+	case k_key_backspace:
 		if (m_caret_position > 0)
 		{
 			m_caret_position--;
@@ -114,15 +114,15 @@ bool t_text_edit_window::key_down(t_key_event event)
 			m_change_handler(this);
 		}
 		return true;
-	case VK_DELETE:
+	case k_key_delete:
 		delete_char();
 		m_change_handler(this);
 		return true;
-	case VK_LEFT:
+	case k_key_left:
 #if !HOMM4_FIX_BUGS
 	// With the fix these two keys only type their digits. They have this code only while
 	// Num Lock is on; without it the same keys come as the arrows.
-	case VK_NUMPAD4:
+	case k_keypad_4:
 #endif
 		if (m_caret_position > 0)
 		{
@@ -130,9 +130,9 @@ bool t_text_edit_window::key_down(t_key_event event)
 			position_caret();
 		}
 		return true;
-	case VK_RIGHT:
+	case k_key_right:
 #if !HOMM4_FIX_BUGS
-	case VK_NUMPAD6:
+	case k_keypad_6:
 #endif
 		if (m_caret_position < m_text.size())
 		{

@@ -35,6 +35,7 @@
 #include "carryover_data.h"
 #include "hero_class_properties.h"
 #include "hero_events.h"
+#include "hero_ids.h"
 #include "hero_messages.h"
 #include "hero_portrait.h"
 #include "map_version.h"
@@ -94,6 +95,13 @@ t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -
 t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
 
 // By the mastery of the skill, from none.
+//
+//     index      0      1       2        3       4         5
+//     mastery   none  basic  advanced  expert  master  grandmaster
+//
+// Offense and defense are percent and count for each creature of the army, the others are points.
+// Of two heroes in an army only the higher bonus of a kind counts, so they do not add up. The move
+// belongs to a combat, where a hero has 2400 points of its own.
 extern i32 const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 extern i32 const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 extern i32 const k_tactics_speed[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
@@ -111,6 +119,16 @@ static t_skill_type const k_spell_power_skills[] = {k_skill_spirit, k_skill_mind
                                                     k_skill_meditation};
 
 static i32 const k_estates_income[k_skill_mastery_count + 1] = {0, 100, 200, 300, 400, 500};
+// What a hero with Mining brings, by the material and the mastery. On one day it is
+//
+//     entry * (level + 9) / k_mining_divisor
+//
+// so an entry is the yield of a hero of level 1 in twenty days.
+//
+//                 none  basic  advanced  expert  master  grandmaster
+//     gold          0     0       0        0       0         0
+//     wood, ore     0     8       8        8      12        16
+//     the others    0     0       2        4       5         6
 static i32 const k_mining_income[k_material_count][k_skill_mastery_count + 1] = {
 	{0, 0, 0,  0,  0,  0 },
 	{0, 8, 8,  8,  12, 16},
@@ -121,6 +139,16 @@ static i32 const k_mining_income[k_material_count][k_skill_mastery_count + 1] = 
 	{0, 0, 2,  4,  5,  6 }
 };
 
+// The creatures that Summoning brings to the army, by half of the mastery:
+//
+//     k_summoned_creatures   mastery
+//       0                    basic, advanced   leprechaun, sprite, wolf
+//       1                    expert, master    elf, satyr, white tiger
+//       2                    grandmaster       air, earth, fire and water elemental
+//
+// The skill gives points each day, which are kept until they pay for a creature: it costs its
+// experience. The creature is drawn from those of the row that the army has room for. If it has
+// room for none of them, the row above is tried.
 static t_creature_type const k_summoned_creatures_1[] = {k_creature_leprechaun, k_creature_sprite, k_creature_wolf};
 static t_creature_type const k_summoned_creatures_2[] = {k_creature_elf, k_creature_satyr, k_creature_white_tiger};
 static t_creature_type const k_summoned_creatures_3[] = {k_creature_air_elemental, k_creature_earth_elemental,
@@ -263,13 +291,13 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 
 void t_hero::initialize()
 {
-	m_ai_player_number = -1;
+	m_ai_player_number = k_no_player_number;
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
-	m_biography_id = -1;
+	m_biography_id = k_no_biography;
 	m_hero_class = k_hero_class_none;
 	m_dead = false;
-	m_portrait_id = -1;
+	m_portrait_id = k_random_portrait;
 	m_gender = k_gender_unknown;
 	m_last_toughness_offer = 0;
 	m_level = 1;
@@ -277,7 +305,7 @@ void t_hero::initialize()
 	m_is_imprisoned = false;
 	m_max_experience_flag = false;
 	m_nobility_town = NULL;
-	m_nobility_town_id = 0;
+	m_nobility_town_id = k_no_global_id;
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
@@ -286,7 +314,7 @@ void t_hero::initialize()
 	m_summoning_points = 0;
 	m_named_by_map = false;
 	m_uses_spellcaster_model = false;
-	m_ai_importance = 0;
+	m_ai_importance = k_ai_importance_normal;
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
 	std::fill(m_built_in_events, m_built_in_events + k_hero_scriptable_event_count,
            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
@@ -318,7 +346,7 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 			learn_skill(skills[i]);
 	}
 	m_spell_points = get_maximum_spell_points();
-	m_ai_player_number = -1;
+	m_ai_player_number = k_no_player_number;
 	m_ai_spell_offense = 0;
 }
 
@@ -898,6 +926,14 @@ std::string t_hero::get_class_name() const
 	return ::get_class_name(get_class());
 }
 
+// The experience at which each level begins. The first three are given. From there on each step is
+// the one before it times 1.2, cut to whole hundreds. get_experience() adds the entries when they
+// are asked for.
+//
+//     index         0     1     2     3     4     5     6      7      8      9
+//     level         1     2     3     4     5     6     7      8      9      10
+//     experience    0  1000  2000  3200  4600  6200  8100  10300  12900  16000
+//     step           1000  1000  1200  1400  1600  1900  2200   2600   3100
 static std::vector<i32> k_experience_table;
 
 i32 t_hero::get_experience(i32 level)
@@ -1025,6 +1061,12 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 // Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and
 // for a player who does not answer. Combat (toughness here) and Magic Resistance come first as the
 // hero grows; anything else is left to chance.
+//
+// The level that the hero has before the new one opens the masteries, one after another:
+//
+//     level          3      6         9       12       15           18      24      30
+//     Combat         basic  advanced  expert  master   grandmaster
+//     Resistance            basic             advanced              expert  master  grandmaster
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	i32 i;
@@ -1291,6 +1333,16 @@ void t_hero::get_income(i32 day, t_material_array& result) const
 
 			// The rest comes as one piece on some of the days, and not all
 			// materials come on the same day.
+			//
+			// A hero of level 1 with expert Mining, by the number of the day:
+			//
+			//     day       1  2  3  4  5  6  7  8  9 10
+			//     wood      .  .  #  .  #  .  .  #  .  #
+			//     ore       .  #  .  #  .  .  #  .  #  .
+			//     crystal   .  .  .  .  #  .  .  .  .  #
+			//     sulfur    .  .  .  #  .  .  .  .  #  .
+			//     mercury   .  .  #  .  .  .  .  #  .  .
+			//     gems      .  #  .  .  .  .  #  .  .  .
 			i32 period = k_mining_divisor / remainder;
 			i32 shifted_day;
 
@@ -1536,7 +1588,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<u8>(stream, m_is_imprisoned);
 	put(stream, m_named_by_map);
 	if (!m_nobility_town)
-		write_adventure_global_id(stream, 0);
+		write_adventure_global_id(stream, k_no_global_id);
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
 	put(stream, m_nobility_priority);
@@ -1575,7 +1627,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version >= k_version_with_biography_id)
 		m_biography_id = get<i16>(stream);
 	else
-		m_biography_id = -1;
+		m_biography_id = k_no_biography;
 	set_class(get<t_hero_class>(stream));
 	if (version >= k_version_with_spellcaster_model)
 		m_uses_spellcaster_model = get<bool>(stream);
@@ -1648,12 +1700,12 @@ bool t_hero::read(std::streambuf& stream)
 		m_named_by_map = get<bool>(stream);
 	if (version < k_version_with_nobility_town)
 	{
-		m_nobility_town_id = 0;
+		m_nobility_town_id = k_no_global_id;
 		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	else if (version < k_version_with_nobility_town_id)
 	{
-		m_nobility_town_id = 0;
+		m_nobility_town_id = k_no_global_id;
 		m_nobility_town_location.row = get<i32>(stream);
 		m_nobility_town_location.column = get<i32>(stream);
 		m_nobility_town_location.level = get<i32>(stream);
@@ -1674,7 +1726,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (!read_events(stream, version))
 		return false;
 	if (version < k_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<u8>(stream);
 	if (version < k_version_with_experience_limit)
@@ -1683,7 +1735,7 @@ bool t_hero::read(std::streambuf& stream)
 		m_max_experience_flag = get<u8>(stream) != 0;
 	if (version < k_version_with_model_names)
 	{
-		if (m_biography_id > -1)
+		if (m_biography_id > k_no_biography)
 		{
 			t_default_hero const& hero = get_default_hero(m_biography_id);
 
@@ -1841,9 +1893,9 @@ bool t_hero::read_level_from_map(std::streambuf& stream, i32 version)
 bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 {
 	m_portrait_id = get<i16>(stream);
-	if (m_portrait_id < -1 || m_portrait_id >= get_hero_portrait_count())
+	if (m_portrait_id < k_random_portrait || m_portrait_id >= get_hero_portrait_count())
 		return false;
-	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
+	if (m_portrait_id != k_random_portrait && !is_hero_portrait_available(m_portrait_id))
 	{
 		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
@@ -1992,7 +2044,7 @@ bool t_hero::read_events(std::streambuf& stream, i32 version)
 bool t_hero::read_ai_importance_from_map(std::streambuf& stream, i32 version)
 {
 	if (version < k_hero_map_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<u8>(stream);
 	return true;
@@ -2205,11 +2257,11 @@ bool t_hero::has_ability(t_creature_ability ability) const
 
 bool t_hero::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 {
-	if (m_named_by_map && pass == 0)
+	if (m_named_by_map && pass == k_first_preplacement_pass)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		if (pass == 0)
+		if (pass == k_first_preplacement_pass)
 		{
 			t_default_hero hero;
 
@@ -2221,9 +2273,9 @@ bool t_hero::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 		}
 		return false;
 	}
-	if (pass < 1)
+	if (pass < k_second_preplacement_pass)
 		return true;
-	if (pass == 1)
+	if (pass == k_second_preplacement_pass)
 		derandomize(map, player);
 	return false;
 }
@@ -2303,7 +2355,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 
 	i32 level = compute_default_experience_level(get_class(), get_skills());
 
-	if (m_level == 0)
+	if (m_level == k_hero_level_from_skills)
 	{
 		m_level = level;
 		m_experience = get_experience(m_level);
@@ -2721,7 +2773,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	if (m_named_by_map)
 		map.add_mapped_name(get_name(false), this);
 	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
-	if (m_nobility_town_id != 0)
+	if (m_nobility_town_id != k_no_global_id)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
 		t_abstract_town*    town = dynamic_cast<t_abstract_town*>(object);
@@ -2758,7 +2810,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	else
 		clear_nobility_town();
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
-	m_nobility_town_id = 0;
+	m_nobility_town_id = k_no_global_id;
 	t_stack_with_backpack::read_postplacement(map);
 }
 
@@ -2776,7 +2828,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
 	bool should_move;
 
-	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != 0)
+	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != k_no_global_id)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;

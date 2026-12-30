@@ -27,6 +27,11 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	enum
+	{
+		k_no_type = -1 // no button is pressed, for DDX_Radio
+	};
+
 	std::auto_ptr<t_editor_patrol_info> get_patrol_info() const; // NULL without a patrol of its own
 	void                                enable_controls(bool enable);
 	void                                show_radius(bool show);
@@ -37,7 +42,7 @@ private:
 	bool                m_is_custom;
 	CButton             m_custom_button;
 	CStatic             m_type_label;
-	i32                 m_type; // the index of the button: t_editor_patrol_info::t_type
+	i32                 m_type; // the index of the button: t_editor_patrol_info::t_type, or k_no_type
 	CButton             m_guard_button;
 	CButton             m_wander_button;
 	CStatic             m_radius_label;

@@ -416,7 +416,7 @@ namespace
 			if (m_portrait_index >= 0 && m_portrait_index < portrait_ids.size())
 				m_choice.set_portrait(m_color, portrait_ids[m_portrait_index]);
 			else
-				m_choice.set_portrait(m_color, -1);
+				m_choice.set_portrait(m_color, k_no_portrait);
 			if (m_custom_help_button.GetCheck() != BST_UNCHECKED)
 				m_choice.set_custom_help(m_color, get_window_text(m_balloon_help_edit), get_window_text(m_right_click_text_edit));
 			else
@@ -424,7 +424,7 @@ namespace
 		}
 		else
 		{
-			m_choice.set_portrait(m_color, -1);
+			m_choice.set_portrait(m_color, k_no_portrait);
 			m_choice.clear_custom_help(m_color);
 		}
 	}

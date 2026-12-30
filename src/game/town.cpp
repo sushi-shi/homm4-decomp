@@ -47,6 +47,7 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "simple_dialog.h"
+#include "single_use_object.h"
 #include "skill_properties.h"
 #include "sound.h"
 #include "sound_cache.h"
@@ -122,7 +123,17 @@ double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / k_days_in_wee
 i32 const k_mage_guild_spell_points[k_spell_level_count + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
-t_town_type const k_library_types[k_town_type_count][2] = {
+//
+// The alignments with magic form a ring. Going clockwise, the first library of a town has the
+// magic of the one before it and the second library that of the one after it: nature and
+// order for a town of life.
+//
+//                 life
+//       nature            order
+//           chaos     death
+//
+// A town of might has no library.
+t_town_type const k_library_types[k_town_type_count][k_library_count] = {
 	{ k_town_nature, k_town_order },
 	{ k_town_life, k_town_death },
 	{ k_town_order, k_town_chaos },
@@ -296,6 +307,30 @@ t_initializer::t_initializer()
 	m_library_2 = new t_requires_building(k_building_library_2);
 }
 
+// Each building needs the one on its left. magic_guild() adds the branch of the mage guild, which
+// the towns of might do not have.
+//
+//      village hall -+- town hall --- city hall
+//                    |
+//                    +- fort -+- citadel --- castle
+//                    |        +- caravan
+//                    |        +- shipyard
+//                    |        +- dwelling 1
+//                    |        +- dwelling 2
+//                    |
+//                    +- tavern
+//                    +- blacksmith
+//                    |
+//                    +- mage guild 1 -+- 2 --- 3 --- 4 --- 5
+//                                     +- library 1
+//                                     +- library 2
+//
+// The other dwellings stand with each kind of town. There a town can have only one of two, and
+// needs the fort, one of the two before them and mostly one building more:
+//
+//      1 and 2   ->   3 or 4   ->   5 or 6   ->   7 or 8
+//
+// Dwelling 4 of the towns of life and death needs dwelling 2 and not just any of the first two.
 void t_initializer::common(t_counted_ptr<t_requires> requirements[k_town_building_count])
 {
 	requirements[k_building_village_hall] = new t_requires_nothing;
@@ -817,8 +852,8 @@ void t_town::init()
 	memset(m_population, 0, sizeof(m_population));
 	m_buildings.set(k_building_village_hall);
 	m_buildings.set(k_building_prison);
-	m_single_use_id = -1;
-	m_training_grounds_id = -1;
+	m_single_use_id = k_no_single_use_id;
+	m_training_grounds_id = k_no_single_use_id;
 	m_ai_town_data_cache.reset(new t_ai_town_data_cache);
 	m_last_treasury_bonus = 0;
 	m_mana_vortex_delay = 0;
@@ -1013,7 +1048,7 @@ i32 t_town::create_creatures(t_creature_type type, i32 count, i32 gold_cost)
 
 		owner->spend(total_cost);
 		creature->process_new_day(get_owner(), false, NULL, 0);
-		add(creature, -1);
+		add(creature, k_any_slot);
 	}
 	assert(count >= 0);
 	return count;
@@ -1145,19 +1180,19 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, i32 id, t_town_
 	std::vector<t_hero*> heroes;
 	bool                 is_visited = false;
 	bool                 is_shown = false;
-	t_creature_array*    arrays[2];
+	t_creature_array*    arrays[k_army_count];
 	i32                  i;
 	t_hero*              hero;
 
 	if (visit_garrison)
-		arrays[0] = this;
+		arrays[k_garrison] = this;
 	else
-		arrays[0] = NULL;
+		arrays[k_garrison] = NULL;
 	if (army != NULL)
-		arrays[1] = &army->get_creatures();
+		arrays[k_visiting_army] = &army->get_creatures();
 	else
-		arrays[1] = NULL;
-	for (u32 index = 0; index < 2; index++)
+		arrays[k_visiting_army] = NULL;
+	for (u32 index = 0; index < k_army_count; index++)
 	{
 		if (arrays[index] != NULL)
 		{
@@ -1283,7 +1318,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 	t_qualified_adv_object_type type;
 	t_stat_type                 stat;
 	i32                         amount;
-	t_creature_array*           arrays[2];
+	t_creature_array*           arrays[k_army_count];
 	i32                         i;
 
 	if (building == k_building_rainbow)
@@ -1306,14 +1341,14 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		amount = 2;
 	}
 	if (visit_garrison)
-		arrays[0] = this;
+		arrays[k_garrison] = this;
 	else
-		arrays[0] = NULL;
+		arrays[k_garrison] = NULL;
 	if (army != NULL)
-		arrays[1] = &army->get_creatures();
+		arrays[k_visiting_army] = &army->get_creatures();
 	else
-		arrays[1] = NULL;
-	for (u32 index = 0; index < 2; index++)
+		arrays[k_visiting_army] = NULL;
+	for (u32 index = 0; index < k_army_count; index++)
 	{
 		if (arrays[index] != NULL)
 		{
@@ -1613,7 +1648,7 @@ bool create_nearby_army_with_hero(t_army_array* armies, t_adventure_map* map, t_
 	t_adv_map_point point;
 	t_army*         army = new t_army;
 
-	army->add(hero, -1);
+	army->add(hero, t_creature_array::k_any_slot);
 	army->set_owner(player_number);
 	if (!town->find_nearby_space(point, *army))
 		return false;
@@ -1670,7 +1705,7 @@ void t_town::free_prisoners()
 		hero = m_prisoner_list[i].hero;
 		if (get_owner_number() == player_number && can_add_hero())
 		{
-			add(hero, -1);
+			add(hero, k_any_slot);
 			is_placed = true;
 		}
 		else
@@ -1688,7 +1723,7 @@ void t_town::free_prisoners()
 						continue;
 					if (army->can_add_hero())
 					{
-						army->add(hero, -1);
+						army->add(hero, k_any_slot);
 						found = true;
 						break;
 					}
@@ -1848,6 +1883,11 @@ static t_external_string const k_text_icon_label("town_icon_label.misc");
 
 // Whether a number of creatures is so small, and so far from a whole number, that
 // its first decimal counts.
+//
+//      part of a creature    0     0.05                        0.95    1
+//                            +------+----------------------------+------+
+//                            |  no  |  yes, up to 5 creatures    |  no  |
+//                            +------+----------------------------+------+
 static bool number_needs_decimal(i32 population)
 {
 	i32 const k_maximum_population = 5 * k_population_scale;
@@ -1975,7 +2015,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->add_creature_icon(creature, label, "");
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->open();
 	dialog->run_modal();
 }
@@ -2290,9 +2330,10 @@ void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 	setup_flag_color();
 	if (get_owner_number() >= 0)
 		get_owner()->add_town(this);
-	if (m_single_use_id == -1 && (has(k_building_grove) || has(k_building_arena) || has(k_building_academy)))
+	if (m_single_use_id == k_no_single_use_id
+     && (has(k_building_grove) || has(k_building_arena) || has(k_building_academy)))
 		m_single_use_id = map.get_new_single_use_id();
-	if (m_training_grounds_id == -1 && has(k_building_training_grounds))
+	if (m_training_grounds_id == k_no_single_use_id && has(k_building_training_grounds))
 		m_training_grounds_id = map.get_new_single_use_id();
 
 	t_town_building hall = k_building_village_hall;
@@ -2416,7 +2457,7 @@ bool t_town::preplacement(t_adventure_map& map, i32 pass)
 {
 	i32 i;
 
-	if (pass == 0)
+	if (pass == k_first_preplacement_pass)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);
@@ -2709,7 +2750,7 @@ void t_town::update_spells()
 		level = k_spell_level_count;
 	memset(has_library, 0, sizeof(has_library));
 	has_library[m_type] = true;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_library_count; i++)
 	{
 		if (has(static_cast<t_town_building>(k_building_library_1 + i)))
 			has_library[get_library_type(static_cast<t_town_building>(k_building_library_1 + i))] = true;
@@ -2785,7 +2826,7 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 			skills = &possible_skills;
 
 		u32 choice = random(skills->count());
-		t_skill_type skill = static_cast<t_skill_type>(0);
+		t_skill_type skill = k_skill_tactics;
 
 		while (!skills->at(skill))
 			enum_incr(skill);
@@ -2973,8 +3014,8 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (version < k_version_with_single_use_ids)
 	{
-		m_single_use_id = -1;
-		m_training_grounds_id = -1;
+		m_single_use_id = k_no_single_use_id;
+		m_training_grounds_id = k_no_single_use_id;
 	}
 	else
 	{

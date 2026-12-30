@@ -38,6 +38,9 @@ static i32 const k_enemy_penalty = std::numeric_limits<i32>::max(); // for the f
 
 static i32 const k_good_road_cost = 75; // of a step on any road but one of dirt, and on a bridge
 
+// The game shows no danger that is farther away, in cells.
+static i32 const k_max_shown_danger_radius = 3;
+
 // How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road
 // is k_basic_terrain_cost.
 static float const          k_barrier_weight = 10.0f;
@@ -217,9 +220,9 @@ void t_adventure_path_finder::initialize()
 
 	i32 radius = m_army->get_patrol_radius();
 
-	// The game shows no danger that is farther than three cells away.
-	if (m_path_type == k_path_search_shown_danger && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
-		radius = 3;
+	if (m_path_type == k_path_search_shown_danger
+     && (m_army->get_patrol_type() == k_patrol_none || radius > k_max_shown_danger_radius))
+		radius = k_max_shown_danger_radius;
 	m_area_radius = radius + 1;
 	m_area_size = m_area_radius * 2 + 1;
 	if (m_army->get_army() != NULL)
@@ -702,6 +705,16 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 		return false;
+	// The area for a patrol radius of 2, with an m_area_radius of 3 and an m_area_size of 7:
+	//
+	//     e e e e e e e
+	//     e . . . . . e      S  the start, row and column 3 here
+	//     e . . . . . e      .  the cells inside
+	//     e . . S . . e      e  the edge
+	//     e . . . . . e
+	//     e . . . . . e
+	//     e e e e e e e
+	//
 	// The way may come to the edge of the area, but not go along it.
 	if (column == 0 || row == 0 || column == m_area_size - 1 || row == m_area_size - 1)
 	{
@@ -873,6 +886,9 @@ bool t_adventure_path::read(std::streambuf& stream)
 namespace
 {
 	// How the oldest saved games have a path.
+	//
+	// The first word is that of t_adventure_path_data but for bit 19, which is
+	// visible_enemy_can_attack here. There is no enemy_can_attack, and no step_count.
 	struct t_adventure_path_data_old
 	{
 		u32          is_reached : 1;
@@ -907,7 +923,7 @@ bool t_adventure_path::read(std::streambuf& stream, i32 version)
 {
 	i32 count = get<i32>(stream);
 
-	if (version == -1)
+	if (version == k_unversioned_path)
 	{
 		clear();
 		for (i32 i = 0; i < count; i++)

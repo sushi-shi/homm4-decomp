@@ -3,6 +3,7 @@
 #include "combat_escape_data.h"
 
 #include "adventure_object_global_id.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
@@ -16,7 +17,7 @@ static i32 const k_minimum_town_distance = 10;
 
 t_combat_escape_data::t_combat_escape_data()
 {
-	for (i32 i = 0; i < 2; i++)
+	for (i32 i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = k_escape_status_count;
 		surrender_status[i] = k_escape_status_count;
@@ -32,12 +33,12 @@ t_combat_escape_data::t_combat_escape_data()
 void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* const* armies, t_adv_map_point const& location,
                                       t_town const* town, t_ownable_garrisonable_adv_object const* garrison)
 {
-	for (i32 i = 0; i < 2; i++)
+	for (i32 i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = k_escape_status_count;
 		surrender_status[i] = k_escape_status_count;
 		town_gate_status[i] = k_town_gate_status_count;
-		if (i != 0)
+		if (i != k_combat_side_attacker)
 		{
 			if (garrison != NULL && !garrison->can_remove_garrison())
 			{
@@ -146,7 +147,7 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 {
 	if (get<u16>(stream) > k_version)
 		return false;
-	for (i32 i = 0; i < 2; i++)
+	for (i32 i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = t_escape_status(get<u16>(stream));
 		surrender_status[i] = t_escape_status(get<u16>(stream));
@@ -189,8 +190,9 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 			town_ids[i + k_town_for_gate] = read_adventure_global_id(stream);
 		}
 	}
-	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents
-     || town_gate_status[1] == k_town_gate_object_prevents)
+	if (retreat_status[k_combat_side_defender] == k_escape_object_prevents
+     || surrender_status[k_combat_side_defender] == k_escape_object_prevents
+     || town_gate_status[k_combat_side_defender] == k_town_gate_object_prevents)
 	{
 		if (!::read(stream, object_type))
 			return false;
@@ -201,7 +203,7 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 bool t_combat_escape_data::write(std::streambuf& stream) const
 {
 	put(stream, k_version);
-	for (i32 i = 0; i < 2; i++)
+	for (i32 i = 0; i < k_combat_side_count; i++)
 	{
 		put<u16>(stream, retreat_status[i]);
 		put<u16>(stream, surrender_status[i]);
@@ -238,8 +240,9 @@ bool t_combat_escape_data::write(std::streambuf& stream) const
 			write_adventure_global_id(stream, town_ids[i + k_town_for_gate]);
 		}
 	}
-	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents
-     || town_gate_status[1] == k_town_gate_object_prevents)
+	if (retreat_status[k_combat_side_defender] == k_escape_object_prevents
+     || surrender_status[k_combat_side_defender] == k_escape_object_prevents
+     || town_gate_status[k_combat_side_defender] == k_town_gate_object_prevents)
 	{
 		if (!::write(stream, object_type))
 			return false;

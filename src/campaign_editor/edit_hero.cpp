@@ -21,6 +21,7 @@
 #include "external_string.h"
 #include "handler.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "hero_portrait.h"
 #include "mfc_control_item_insert_failure.h"
 #include "owned_ptr.h"
@@ -91,12 +92,12 @@ namespace
 		std::string get_default_biography() const;
 		std::string get_default_name() const;
 		std::string get_name() const; // empty if the hero has that of the portrait
-		i32         get_portrait_id() const // -1: any
+		i32         get_portrait_id() const // or k_random_portrait
 		{
 			i32 result;
 
 			if (!m_has_custom_portrait)
-				result = -1;
+				result = k_random_portrait;
 			else
 				result = (*m_portrait_ids)[m_portrait_index];
 			return result;
@@ -183,7 +184,7 @@ namespace
 		m_gender = m_hero.get_gender();
 		m_is_random = m_hero_class == k_random_hero_class || m_gender == k_gender_unknown;
 		portrait_id = m_hero.get_portrait_id();
-		m_has_custom_portrait = portrait_id != -1;
+		m_has_custom_portrait = portrait_id != k_random_portrait;
 		if (!m_is_random)
 		{
 			m_portrait_ids = &get_portrait_ids(m_hero_class, m_gender == k_gender_male);
@@ -260,7 +261,7 @@ namespace
 	{
 		i32 portrait_id = get_portrait_id();
 
-		if (portrait_id == -1)
+		if (portrait_id == k_random_portrait)
 			return k_unknown_str;
 		return ::get_default_biography(get_default_biography_id_from_portrait_id(portrait_id));
 	}
@@ -269,7 +270,7 @@ namespace
 	{
 		i32 portrait_id = get_portrait_id();
 
-		if (portrait_id == -1)
+		if (portrait_id == k_random_portrait)
 			return k_unknown_str;
 		return ::get_default_name(get_default_biography_id_from_portrait_id(portrait_id));
 	}
@@ -1105,7 +1106,7 @@ namespace
 	BOOL t_skills_page::OnInitDialog()
 	{
 		m_modified = false;
-		m_has_custom_level = m_hero.get_level() != 0;
+		m_has_custom_level = m_hero.get_level() != k_hero_level_from_skills;
 		CPropertyPage::OnInitDialog();
 		m_level_edit.SetLimitText(2);
 		m_level_spin.SetRange(1, k_maximum_hero_level);
@@ -1163,7 +1164,8 @@ namespace
 		CPropertyPage::OnOK();
 
 		bool skills_changed = have_skills_changed();
-		i32  level = m_has_custom_level ? limit(get_window_int(m_level_edit), 1, k_maximum_hero_level) : 0;
+		i32  level = m_has_custom_level ? limit(get_window_int(m_level_edit), 1, k_maximum_hero_level)
+		                                : k_hero_level_from_skills;
 
 		m_modified = m_modified || skills_changed || level != m_hero.get_level();
 		if (skills_changed)

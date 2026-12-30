@@ -179,9 +179,9 @@ std::streampos t_memory_buffer::seekoff(std::streamoff offset, std::ios_base::se
 	u32 size;
 
 	if (!m_is_merged)
-		return -1;
+		return std::_BADOFF;
 	if (!(mode & std::ios_base::out))
-		return -1;
+		return std::_BADOFF;
 	size = m_get_buffer.size();
 	switch (direction)
 	{
@@ -196,7 +196,7 @@ std::streampos t_memory_buffer::seekoff(std::streamoff offset, std::ios_base::se
 		break;
 	}
 	if (position < 0 || position > size)
-		return -1;
+		return std::_BADOFF;
 	setg(m_get_buffer.begin(), m_get_buffer.begin() + position, m_get_buffer.end());
 	return position;
 }

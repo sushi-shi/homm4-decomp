@@ -12,6 +12,7 @@
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "enum_operators.h"
 #include "estimate_outcome.h"
@@ -61,7 +62,7 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 {
 	i32 player_number = army->get_owner_number();
 
-	if (player_number == -1)
+	if (player_number == k_no_player_number)
 		return;
 
 	bool is_computer = army->get_owner()->is_computer();
@@ -88,14 +89,14 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
 			dialog->set_title(get_name());
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->open(get_dialog_bottom(point));
 
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_abandoned_mine)->play(get_sound_volume());
-			if (dialog->run_modal() == 0)
+			if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 				return;
 			play_music(music);
 		}
@@ -120,7 +121,7 @@ void t_adv_abandoned_mine::on_combat_end(t_army* army, t_combat_result result, t
 		return;
 	}
 	execute_script(k_garrison_event_lose_combat, army);
-	visit(army, frame, losses[1]);
+	visit(army, frame, losses[k_combat_side_defender]);
 }
 
 // Retail bug: the message that the army has no hero appears for a computer player, too. A mine and
@@ -151,7 +152,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	mine->place(*map, position);
 	if (army->get_living_hero_count() == 0)
 	{
-		mine->set_owner(-1);
+		mine->set_owner(k_no_player_number);
 #if HOMM4_FIX_BUGS
 		if (army->is_local_human())
 			ok_dialog(mine->get_text("no_heroes"));
@@ -627,9 +628,9 @@ void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& po
 
 	t_stationary_adventure_object::place(map, point);
 	if (get_material() == k_gold)
-		income = 1000;
+		income = k_gold_income;
 	else
-		income = 500;
+		income = k_material_income;
 	map.add_to_total_income(income);
 }
 

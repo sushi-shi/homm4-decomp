@@ -86,7 +86,8 @@ void t_treasure_chest_window::create_buttons(t_screen_point origin)
 	m_buttons.add(m_experience_button);
 
 	m_buttons.select(0);
-	m_modal_result = 1; // without effect: run_modal sets it to 0 again, which is the gold, the pressed button
+	// Without effect: run_modal sets the result to 0 again, the gold, whose button is pressed.
+	m_modal_result = k_result_experience;
 }
 
 void t_treasure_chest_window::create_labels(t_screen_point origin)
@@ -133,17 +134,17 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 void t_treasure_chest_window::exp_change(t_button* button)
 {
 	if (button->is_pressed())
-		m_modal_result = 1;
+		m_modal_result = k_result_experience;
 	else
-		m_modal_result = 0;
+		m_modal_result = k_result_gold;
 }
 
 void t_treasure_chest_window::gold_change(t_button* button)
 {
 	if (button->is_pressed())
-		m_modal_result = 0;
+		m_modal_result = k_result_gold;
 	else
-		m_modal_result = 1;
+		m_modal_result = k_result_experience;
 }
 
 void t_treasure_chest_window::close_click(t_button* button)

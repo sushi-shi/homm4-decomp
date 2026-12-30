@@ -67,12 +67,12 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, i32 sou
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), this, "");
 	set_help(button, help, "ok");
-	add_close_button(button, 1);
+	add_close_button(button, k_result_ok);
 
 	layer = m_bitmaps->find("cancel_button");
 	button = new t_button(g_cancel_button.get(), layer->get_rect().top_left(), this, "");
 	set_help(button, help, "cancel");
-	add_close_button(button, 0);
+	add_close_button(button, k_result_cancel);
 
 	// The dialog opens above the mouse, but inside of its parent.
 	window = get_parent();
@@ -123,7 +123,7 @@ void t_split_creatures_dialog::close_dialog()
 {
 	if (is_open() && m_can_be_interrupted)
 	{
-		m_modal_result = 0;
+		m_modal_result = k_result_cancel;
 		close();
 	}
 }

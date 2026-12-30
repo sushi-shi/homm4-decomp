@@ -490,6 +490,18 @@ void t_editor_army::set_boat_type(t_town_type boat_type)
 	m_impl->set_boat_type(boat_type);
 }
 
+// An army in the file. The numbers are the bytes:
+//
+//   version 2 | owner 1 | troops | patrol | events | boat 1 | AI importance 1 | start creatures 1
+//
+//   troops:   version 2 | slot | slot | slot | slot | slot | slot | slot
+//   slot:     -1                         empty
+//              0 | data of the creatures
+//              1 | data of the hero
+//   patrol:    0                         none
+//              1 | type 1 | radius 1
+//
+// The numbers of the slots and the patrol have one byte.
 bool t_editor_army::write(std::streambuf& stream) const
 {
 	t_impl const& impl = *m_impl;

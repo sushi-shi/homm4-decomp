@@ -64,7 +64,7 @@ void t_campaign_position_choice::clear()
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		m_positions[color].is_enabled = false;
-		m_positions[color].portrait = -1;
+		m_positions[color].portrait = k_no_portrait;
 		clear_custom_help(color);
 	}
 }

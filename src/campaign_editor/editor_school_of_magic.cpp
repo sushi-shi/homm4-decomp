@@ -15,6 +15,8 @@ namespace
 	i32 const k_university_skill_count = 4;
 	i32 const k_school_skill_count = 2;
 	i32 const k_hut_skill_count = 1;
+	// A library or an institute of war improves one skill of a hero.
+	i32 const k_institute_skill_count = 1;
 
 	t_editor_adv_object_type_registration<t_editor_magic_university> const k_university_of_magic_registration(
 		k_adv_object_school, k_magic_university_subtype);
@@ -228,7 +230,7 @@ i32 t_editor_library::get_maximum_preferred_skills() const
 
 i32 t_editor_library::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_institute_skill_count;
 }
 
 t_skill_set const& t_editor_library::get_default_available_skill_set() const
@@ -260,7 +262,7 @@ i32 t_editor_war_institute::get_maximum_preferred_skills() const
 
 i32 t_editor_war_institute::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_institute_skill_count;
 }
 
 t_skill_set const& t_editor_war_institute::get_default_available_skill_set() const

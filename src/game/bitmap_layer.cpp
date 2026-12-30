@@ -12,11 +12,18 @@
 
 namespace
 {
-	i32 const k_alpha_bits = 4; // of a pixel in the mask, where a byte holds two; a depth of 1 is a mask without shades
-
 	// set_block_alpha() notes for so many pixels at a time what kind they are.
 	i32 const k_block_shift = 5;
 	i32 const k_block_size = 1 << k_block_shift;
+
+	// What the pixels of a block are like. The files store it, in two bits for each block.
+	enum t_block_opacity
+	{
+		k_block_clear,
+		k_block_solid,
+		k_block_keyed, // transparent and opaque ones
+		k_block_mixed  // also something between
+	};
 }
 
 t_bitmap_layer::~t_bitmap_layer()
@@ -57,9 +64,9 @@ i32 t_bitmap_layer::get_data_size() const
 	return row.offset + row.right - row.left;
 }
 
-// Finds for each 32 pixels whether they are all transparent (0), all opaque (1), only these two (2)
-// or also something between (3). A byte holds four such blocks, 128 pixels; the size is a byte too
-// large now and then, but the files store it so.
+// Finds for each 32 pixels whether they are all transparent, all opaque, only these two or also
+// something between. A byte holds four such blocks, 128 pixels; the size is a byte too large now
+// and then, but the files store it so.
 void t_bitmap_layer::set_block_alpha()
 {
 	u8 const* alpha = m_alpha_mask.get();
@@ -89,34 +96,34 @@ void t_bitmap_layer::set_block_alpha()
 
 		count--;
 
-		i32 alpha_shift = 4;
+		i32 alpha_shift = k_alpha_bits;
 		i32 state;
 
 		if (opacity == 0)
-			state = 0;
+			state = k_block_clear;
 		else if (opacity == k_opaque_alpha)
-			state = 1;
+			state = k_block_solid;
 		else
-			state = 3;
-		while (count > 0 && state != 3)
+			state = k_block_mixed;
+		while (count > 0 && state != k_block_mixed)
 		{
 			opacity = (*alpha >> alpha_shift) & 0xf;
 
-			alpha_shift ^= 4;
+			alpha_shift ^= k_alpha_bits;
 			if (alpha_shift == 0)
 				alpha++;
 			if (opacity == 0)
 			{
-				if (state == 1)
-					state = 2;
+				if (state == k_block_solid)
+					state = k_block_keyed;
 			}
 			else if (opacity == k_opaque_alpha)
 			{
-				if (state == 0)
-					state = 2;
+				if (state == k_block_clear)
+					state = k_block_keyed;
 			}
 			else
-				state = 3;
+				state = k_block_mixed;
 			count--;
 		}
 		alpha += (count + 1) >> 1;
@@ -464,6 +471,19 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_poin
 	}
 }
 
+// How the arrays of a layer lie to each other. All are asked with the number of a pixel among those
+// that the layer stores; the rows follow each other, each from its `left` to its `right`:
+//
+//     data          p0 p1 p2 p3 ...     a color for each pixel
+//
+//                    7     4 3     0
+//     alpha_mask    +-------+-------+
+//      byte n / 2   |  odd  | even  |   how opaque the pixel is, 0 to 15
+//                   +-------+-------+
+//                    7  6 5  4 3  2 1  0
+//     block_alpha   +----+----+----+----+
+//      byte n / 128 | 96 | 64 | 32 | 0  |   the 32 pixels from there on: 0 all transparent,
+//                   +----+----+----+----+   1 all opaque, 2 only these two, 3 shades too
 static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, u16 const* data, u8 const* alpha_mask,
                  u8 const* block_alpha)
@@ -513,18 +533,18 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_poin
 				remaining -= count;
 				switch ((*block_ptr >> shift) & 3)
 				{
-				case 0:
+				case k_block_clear:
 					offset += count;
 					source += count;
 					dest_ptr += count;
 					break;
-				case 1:
+				case k_block_solid:
 					offset += count;
 					while (count--)
 						*dest_ptr++ = *source++;
 					break;
-				case 2:
-				case 3:
+				case k_block_keyed:
+				case k_block_mixed:
 				{
 					u8 const* alpha_ptr = alpha_mask + (offset >> 1);
 
@@ -579,7 +599,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap,
 	case 0:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get());
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_alpha_mask.get(), m_block_alpha.get());
 		break;
 	}
@@ -705,7 +725,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap,
 	case 0:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), opacity);
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_alpha_mask.get(), opacity);
 		break;
 	}
@@ -713,7 +733,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap,
 
 bool t_paletted_layer::data_contains(i32 offset) const
 {
-	return m_data[offset] != 0;
+	return m_data[offset] != k_transparent_pixel;
 }
 
 t_paletted_16_layer::t_paletted_16_layer(t_bitmap_layer_24 const& layer)
@@ -882,12 +902,12 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			{
 				if (alpha_depth > 0)
 				{
-					while (left < right && *source == 0)
+					while (left < right && *source == k_transparent_pixel)
 					{
 						left++;
 						source++;
 					}
-					while (left < right && source[right - left - 1] == 0)
+					while (left < right && source[right - left - 1] == k_transparent_pixel)
 						right--;
 					count = right - left;
 				}
@@ -1080,7 +1100,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t
 
 			while (count--)
 			{
-				if (*source != 0)
+				if (*source != k_transparent_pixel)
 					*dest_ptr = palette[*source];
 				source++;
 				dest_ptr++;
@@ -1140,27 +1160,27 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_poin
 				remaining -= count;
 				switch ((*block_ptr >> shift) & 3)
 				{
-				case 0:
+				case k_block_clear:
 					offset += count;
 					source += count;
 					dest_ptr += count;
 					break;
-				case 1:
+				case k_block_solid:
 					offset += count;
 					while (count--)
 						*dest_ptr++ = palette[*source++];
 					break;
-				case 2:
+				case k_block_keyed:
 					offset += count;
 					while (count--)
 					{
-						if (*source != 0)
+						if (*source != k_transparent_pixel)
 							*dest_ptr = palette[*source];
 						source++;
 						dest_ptr++;
 					}
 					break;
-				case 3:
+				case k_block_mixed:
 				{
 					i32 const            k_max_pairs = 4; // that a pass blends: eight pixels, with four bytes of alpha
 					u8 const* alpha_ptr = alpha_mask + (offset >> 1);
@@ -1292,7 +1312,7 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitma
 	case 1:
 		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin());
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), m_block_alpha.get());
 		break;
 	}
@@ -1385,7 +1405,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t
 
 			while (count--)
 			{
-				if (*source != 0)
+				if (*source != k_transparent_pixel)
 					*dest_ptr = alpha_blend16(*dest_ptr, palette[*source], opacity);
 				source++;
 				dest_ptr++;
@@ -1472,7 +1492,7 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitma
 	case 1:
 		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), opacity);
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), opacity);
 		break;
 	}
@@ -1622,6 +1642,20 @@ i32 read(std::streambuf& stream, void* data, u32 size, t_progress_handler* handl
 	return result;
 }
 
+// A layer in a file, with the bytes of each part:
+//
+//     2        2         3 a color  string  1       16     8 a row
+//     +--------+---------+---------+------+-------+------+------+
+//     | colors | version | palette | name | depth | rect | rows |  ...
+//     +--------+---------+---------+------+-------+------+------+
+//
+//          1 a pixel   half a byte   2 bits for 32 pixels
+//          +--------+--------------+----------------------+
+//     ...  |  data  |  alpha_mask  |     block_alpha      |
+//          +--------+--------------+----------------------+
+//
+// The two masks are there only for a depth of 4, and the second one from version 1 on. A layer
+// without height ends behind `rect`.
 bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
 	i32 palette_size = get<u16>(stream);
@@ -1783,7 +1817,7 @@ namespace
 		{
 			while (count--)
 			{
-				if (*pixel != 0)
+				if (*pixel != k_transparent_pixel)
 					*dest = m_source.get_pixel(*dest, *pixel);
 				dest++;
 				pixel++;
@@ -1902,7 +1936,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap,
 		draw_layer(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), pixel_draw);
 		break;
 	}
-	case 4:
+	case k_alpha_bits:
 	{
 		t_draw_alpha_4<t_paletted_24_source> pixel_draw(source, m_alpha_mask.get());
 
@@ -1932,7 +1966,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap,
 		draw_layer(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), pixel_draw);
 		break;
 	}
-	case 4:
+	case k_alpha_bits:
 	{
 		t_draw_alpha_4<t_blended_paletted_24_source> pixel_draw(source, m_alpha_mask.get());
 

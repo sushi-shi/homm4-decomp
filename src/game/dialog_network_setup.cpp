@@ -90,7 +90,7 @@ i32 get_turn_time_limit(i32 index)
 static inline i32 find_next_color(bool const* is_present, i32 color)
 {
 	if (color >= k_player_color_count)
-		return -1;
+		return k_player_none;
 #if HOMM4_FIX_BUGS
 	for (i32 i = color + 1; i < k_player_gray; i++)
 #else
@@ -100,7 +100,7 @@ static inline i32 find_next_color(bool const* is_present, i32 color)
 		if (is_present[i] == true)
 			return i;
 	}
-	return -1;
+	return k_player_none;
 }
 
 t_network_setup::t_network_setup(t_window* parent)
@@ -135,7 +135,7 @@ void t_network_setup::initialize(t_window* parent)
 	if (m_is_host)
 		m_host_id = get_network_manager()->get_local_player_id();
 	else
-		m_host_id = 0;
+		m_host_id = k_no_network_player;
 	m_player_count = 0;
 	m_difficulty = k_difficulty_intermediate;
 	m_local_panel = NULL;
@@ -165,7 +165,7 @@ void t_network_setup::initialize(t_window* parent)
 // Those that are not ready have to go.
 void t_network_setup::begin(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 
 	t_network_peer* peer = get_network_manager()->get_peer();
 
@@ -204,7 +204,7 @@ void t_network_setup::begin(t_button* button)
 	for (i32 i = 0; i < count; i++)
 		get_network_manager()->kick_player(unready_players[i]);
 	if (m_is_host)
-		get_network_manager()->send(0, new t_network_message(k_message_begin_game));
+		get_network_manager()->send(k_all_network_players, new t_network_message(k_message_begin_game));
 	close();
 }
 
@@ -217,7 +217,7 @@ void t_network_setup::on_close()
 {
 	t_window::on_close();
 	get_network_manager()->remove_message_processor(this);
-	if (m_modal_result != 0)
+	if (m_modal_result != k_result_back)
 		store_player_setup();
 }
 
@@ -261,7 +261,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 		return;
 	}
 
-	i32                            previous_color = -1;
+	i32                            previous_color = k_player_none;
 	std::vector<t_player_position> positions;
 	i32                            i;
 
@@ -269,7 +269,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	{
 		i32 color = find_next_color(header.is_present, previous_color);
 
-		if (color == -1)
+		if (color == k_player_none)
 			break;
 		previous_color = color;
 
@@ -334,14 +334,14 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		return;
 	}
 
-	i32                            previous_color = -1;
+	i32                            previous_color = k_player_none;
 	std::vector<t_player_position> positions;
 
 	for (i = 1; i <= count; i++)
 	{
 		i32 color = find_next_color(header.is_present, previous_color);
 
-		if (color == -1)
+		if (color == k_player_none)
 			break;
 		previous_color = color;
 
@@ -591,7 +591,7 @@ void t_network_setup::create_kick_buttons()
 		m_kick_buttons[i] = button;
 		m_player_windows[i]->set_visible(false);
 		m_kick_buttons[i]->set_visible(false);
-		m_player_ids[i] = 0;
+		m_player_ids[i] = k_no_network_player;
 		if (!m_is_host)
 			m_kick_buttons[i]->enable(false);
 	}
@@ -604,7 +604,7 @@ void t_network_setup::turn_limit_scrollbar_move(t_scrollbar* scrollbar, i32 posi
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_turn_limit);
 
 	*message << position;
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::increase_difficulty(t_button* button)
@@ -617,7 +617,7 @@ void t_network_setup::increase_difficulty(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 	if (m_difficulty == k_difficulty_count - 1)
 		m_increase_difficulty_button->enable(false);
 }
@@ -632,7 +632,7 @@ void t_network_setup::decrease_difficulty(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 	if (m_difficulty == k_difficulty_novice)
 		m_decrease_difficulty_button->enable(false);
 }
@@ -644,7 +644,7 @@ void t_network_setup::guards_clicked(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_guards_move);
 
 	put(*message, button->is_pressed());
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::password_clicked(t_button* button)
@@ -652,7 +652,7 @@ void t_network_setup::password_clicked(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_protection);
 
 	put(*message, button->is_pressed());
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::kick_clicked(i32 index, t_button* button)
@@ -686,7 +686,7 @@ void t_network_setup::name_edited(i32 index, t_text_edit_window* window)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_name);
 
 	write_string16(*message, name);
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 // The host can begin when all persons are ready.
@@ -727,7 +727,7 @@ void t_network_setup::ready_clicked(i32 index, t_button* button)
 
 	*message << index;
 	*message << is_ready;
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 	update_begin_button();
 }
 
@@ -769,7 +769,7 @@ void t_network_setup::human_clicked(i32 index, t_button* button)
 		*message << index;
 		*message << true;
 		*message << get_network_manager()->get_local_player_id();
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 		return;
 	}
 	if (&m_panels[index] != m_local_panel)
@@ -779,7 +779,7 @@ void t_network_setup::human_clicked(i32 index, t_button* button)
 
 	*message << index;
 	*message << false;
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 	m_local_panel->set_human(false);
 	m_local_panel = NULL;
 	lock_free_panels(false);
@@ -795,7 +795,7 @@ void t_network_setup::next_alignment_clicked(i32 index, t_button* button)
 
 	*message << index;
 	*message << m_local_panel->get_alignment();
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::previous_alignment_clicked(i32 index, t_button* button)
@@ -808,7 +808,7 @@ void t_network_setup::previous_alignment_clicked(i32 index, t_button* button)
 
 	*message << index;
 	*message << m_local_panel->get_alignment();
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::set_turn_limit(i32 index)
@@ -927,7 +927,7 @@ void t_network_setup::chat_entered(t_text_edit_window* window)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_chat);
 
 	write_string16(*message, text);
-	get_network_manager()->send(0, message);
+	get_network_manager()->send(k_all_network_players, message);
 }
 
 void t_network_setup::create_text()
@@ -1185,7 +1185,7 @@ void t_network_setup::update_player_list()
 	{
 		m_player_windows[i]->set_visible(false);
 		m_kick_buttons[i]->set_visible(false);
-		m_player_ids[i] = 0;
+		m_player_ids[i] = k_no_network_player;
 	}
 	peer->lock(false);
 }
@@ -1346,7 +1346,7 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 		*reply << index;
 		*reply << taken;
 		put(*reply, message->get_sender_id());
-		get_network_manager()->send(0, reply);
+		get_network_manager()->send(k_all_network_players, reply);
 	}
 	update_begin_button();
 }

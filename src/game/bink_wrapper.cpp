@@ -180,7 +180,7 @@ void t_bink_wrapper::next_frame()
 	BinkDoFrame(m_bink);
 	BinkCopyToBuffer(m_bink, bitmap.get_data_ptr(), m_bink->Width * sizeof(u16), m_bink->Height, 0, 0,
                   m_surface_type);
-	BinkGetRects(m_bink, 0);
+	BinkGetRects(m_bink, BINKSURFACEFAST);
 	BinkNextFrame(m_bink);
 	m_is_new_frame = true;
 }

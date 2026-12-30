@@ -4,7 +4,10 @@
 
 #include "fixed_ints.h"
 
-i32 const k_silent = -10000; // hundredths of a decibel, the DSBVOLUME_MIN of Direct Sound
+// The ends of a volume in hundredths of a decibel, the DSBVOLUME_MIN and
+// DSBVOLUME_MAX of DirectSound.
+i32 const k_silent = -10000;
+i32 const k_loudest = 0;
 
 i32  get_sound_volume();
 void set_sound_volume(i32 volume);

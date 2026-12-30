@@ -151,6 +151,27 @@ inline bool read_script_target_from_map(std::streambuf& stream, i32 version, t_t
 }
 
 // Whether a script of this kind has such a target.
+//
+//                             hero  army  garrison  opposing  owner  current player
+//      hero                    x     x                         x
+//      hero and enemy          x     x                 x       x
+//      town                                  x                 x
+//      town and enemy                        x         x       x
+//      town and visitor              x       x                 x
+//      placed event                  x                                x
+//      global event                                                   x
+//      the three quests              x                                x
+//      army                          x                         x
+//      army and enemy                x                 x       x
+//      owned object                                            x      x
+//      garrison                              x                 x
+//      garrison and enemy                    x         x       x
+//      garrison and visitor          x       x                 x
+//
+// `hero` stands for the hero itself. Each of the three armies (its own, the garrison and the
+// opposing one) can be a target as a whole or with one of its heroes: any, the most or the
+// least powerful. With the opposing army comes the opposing player. A player can always be
+// named by the color, too.
 bool is_valid(t_script_context context, t_script_stack_target target);
 bool is_valid(t_script_context context, t_script_hero_target target);
 bool is_valid(t_script_context context, t_script_army_target target);

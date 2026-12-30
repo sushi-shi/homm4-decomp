@@ -9,6 +9,7 @@
 #include "combat_context.h"
 #include "combat_escape_data.h"
 #include "combat_results_listener.h"
+#include "combat_side.h"
 #include "combat_window.h"
 #include "creature_array.h"
 #include "game_application.h"
@@ -120,13 +121,15 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 
 	if (attacking_player != NULL && attacker_won(result))
 	{
-		i32 score = calculate_battle_victory_points(*attacker, *defender, losses[0], losses[1], size);
+		i32 score = calculate_battle_victory_points(*attacker, *defender, losses[k_combat_side_attacker],
+                                              losses[k_combat_side_defender], size);
 
 		attacking_player->inc_battle_score(score);
 	}
 	else if (defending_player != NULL && defender_won(result))
 	{
-		i32 score = calculate_battle_victory_points(*defender, *attacker, losses[1], losses[0], size);
+		i32 score = calculate_battle_victory_points(*defender, *attacker, losses[k_combat_side_defender],
+                                              losses[k_combat_side_attacker], size);
 
 		defending_player->inc_battle_score(score);
 	}
@@ -211,10 +214,10 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 	context.set_cursor_visible(t_game_application::is_cursor_visible());
 
-	t_creature_array* armies[2] = {attacker, defender};
+	t_creature_array* armies[k_combat_side_count] = {attacker, defender};
 	i32               i;
 
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		armies[i]->set_in_combat(true);
 	frame->set_in_combat(true);
 
@@ -229,12 +232,12 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	{
 		result = k_combat_result_defender_defeated;
 
-		t_creature_array losses[2];
+		t_creature_array losses[k_combat_side_count];
 
 		run_result_scripts(context, losses, result);
 
 		t_artifact_list artifacts;
-		t_player*       players[2] = {attacking_player, defending_player};
+		t_player*       players[k_combat_side_count] = {attacking_player, defending_player};
 
 		if (!context.keeps_artifacts())
 			strip_artifacts(*defender, artifacts);
@@ -360,8 +363,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			result = combat.get_result();
 
-			t_creature_array* armies[2] = {attacker, defender};
-			t_player*         players[2] = {attacking_player, defending_player};
+			t_creature_array* armies[k_combat_side_count] = {attacker, defender};
+			t_player*         players[k_combat_side_count] = {attacking_player, defending_player};
 
 			post_process_apply_combat_results(armies, players, combat.get_losses(), result, context.get_location(), frame,
                                      context.get_town());

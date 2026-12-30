@@ -13,6 +13,7 @@
 #include "adventure_path_finder.h"
 #include "army.h"
 #include "creature_array.h"
+#include "map_level.h"
 #include "object_registration.h"
 #include "player.h"
 #include "simple_dialog.h"
@@ -112,11 +113,11 @@ void t_adv_subterranean_gate::calculate_pairs(t_adventure_map* map)
 	for (upper = gates.begin(); upper != gates.end(); upper++)
 	{
 		(*upper)->m_exit = NULL;
-		if ((*upper)->get_position().level != 0)
+		if ((*upper)->get_position().level != k_map_level_surface)
 			continue;
 		for (lower = gates.begin(); lower != gates.end(); lower++)
 		{
-			if ((*lower)->get_position().level != 1)
+			if ((*lower)->get_position().level != k_map_level_underground)
 				continue;
 			pairs.push_back(t_gate_pair(*upper, *lower));
 		}
@@ -185,13 +186,13 @@ bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_objec
 	if (version >= 2)
 		m_exit_id = read_adventure_global_id(stream);
 	else
-		m_exit_id = 0;
+		m_exit_id = k_no_global_id;
 	return true;
 }
 
 void t_adv_subterranean_gate::read_postplacement(t_adventure_map& map)
 {
-	if (m_exit_id == 0)
+	if (m_exit_id == k_no_global_id)
 		m_exit = NULL;
 	else
 	{
@@ -207,7 +208,7 @@ bool t_adv_subterranean_gate::write(std::streambuf& stream) const
 	if (!t_gateway_base::write(stream))
 		return false;
 	if (m_exit.get() == NULL)
-		write_adventure_global_id(stream, 0);
+		write_adventure_global_id(stream, k_no_global_id);
 	else
 		write_adventure_global_id(stream, m_exit->get_global_id());
 	return true;

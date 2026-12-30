@@ -240,6 +240,13 @@ void t_obstacle_brush_customize_page::on_delete_button_clicked()
 	}
 }
 
+// A file with one brush, all of it compressed. It has the versions like the list of all brushes,
+// but its own number in the place of that of the list, and no count:
+//
+//   0           8      10      12      14      16        20
+//   +-----------+------+-------+-------+-------+---------+-------
+//   | H4BRUSH\0 | file | brush | layer | entry | objects | brush
+//   +-----------+------+-------+-------+-------+---------+-------
 void t_obstacle_brush_customize_page::on_export_brush_clicked()
 {
 	i32 index = m_brush_list.GetCurSel();

@@ -75,7 +75,7 @@ protected:
 	void cancel(); // sees the rest of the eyes at once
 	bool visit_next_eye(t_tile_visibility visibility);
 
-	i32                                         m_team; // of the visitor, -1 for none
+	i32                                         m_team; // of the visitor
 	std::vector<t_adv_magi_eye>::const_iterator m_eye;
 	bool                                        m_is_eye_visible; // the window shows m_eye
 	bool                                        m_is_first_eye;

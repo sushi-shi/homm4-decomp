@@ -9,6 +9,7 @@
 #include "editor_army_stack_visitor.h"
 #include "enum_operators.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "hero_portrait.h"
 #include "map_version.h"
 #include "spell_set.h"
@@ -51,8 +52,8 @@ bool is_valid_hero_name(std::string const& name)
 }
 
 t_editor_hero::t_editor_hero(t_hero_class hero_class, t_gender gender)
-	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender), m_portrait_id(-1), m_level(0),
-	  m_bonuses(0)
+	: m_ai_importance(k_ai_importance_normal), m_class(hero_class), m_gender(gender),
+	  m_portrait_id(k_random_portrait), m_level(k_hero_level_from_skills), m_bonuses(0)
 {
 }
 
@@ -74,7 +75,7 @@ t_editor_hero::t_editor_hero(t_editor_hero const& other)
 
 static bool is_valid_portrait_id(i32 portrait_id)
 {
-	return portrait_id == -1 || (portrait_id >= 0 && portrait_id < get_hero_portrait_count());
+	return portrait_id == k_random_portrait || (portrait_id >= 0 && portrait_id < get_hero_portrait_count());
 }
 
 static i32 read_portrait_id(std::streambuf& stream)
@@ -114,10 +115,9 @@ static t_gender read_gender(std::streambuf& stream)
 	return t_gender(result);
 }
 
-// Zero leaves the level to the game.
 static bool is_valid_level(i32 level)
 {
-	return level == 0 || (level >= 0 && level <= k_maximum_hero_level);
+	return level == k_hero_level_from_skills || (level >= 0 && level <= k_maximum_hero_level);
 }
 
 static i32 read_level(std::streambuf& stream)
@@ -152,7 +152,7 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		m_gender = read_gender(stream);
 		if (version < 1)
 		{
-			m_portrait_id = -1;
+			m_portrait_id = k_random_portrait;
 			if (m_class == k_hero_class_none)
 				m_class = get_default_hero_class(biography_id);
 			if (m_gender == k_gender_unknown)
@@ -161,7 +161,7 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		if (version >= k_hero_map_version_with_level)
 			m_level = read_level(stream);
 		else
-			m_level = 0;
+			m_level = k_hero_level_from_skills;
 		read_bonuses(stream, version);
 		read_biography(stream);
 		read_name(stream);
@@ -286,6 +286,18 @@ void t_editor_hero::swap(t_editor_hero& other)
 	std::swap(m_ai_importance, other.m_ai_importance);
 }
 
+// A hero in the file. The numbers in front are the bytes:
+//
+//   0         2          4       5        6       7        8         9       10             11
+//   +---------+----------+-------+--------+-------+--------+---------+-------+--------------+---
+//   | version | portrait | class | gender | level | attack | defense | speed | spell points | ...
+//   +---------+----------+-------+--------+-------+--------+---------+-------+--------------+---
+//                                                  \______________ bonuses ______________/
+//
+//   ... biography, name, [a byte for the mastery of each skill], spells, for each slot
+//   [its artifact], the artifacts of the stack, events, a byte for the AI importance
+//
+// What stands in brackets has a byte in front that says whether it is there.
 bool t_editor_hero::write(std::streambuf& stream) const
 {
 	try

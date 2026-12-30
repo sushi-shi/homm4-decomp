@@ -20,6 +20,12 @@ class t_text_window;
 class t_dialog_mana_vortex : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_mana_vortex(t_window* parent, t_adventure_frame* frame);
 
 	// The second army can be NULL.

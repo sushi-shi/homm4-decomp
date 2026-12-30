@@ -23,11 +23,12 @@ namespace
 
 		bool operator()(u32 left, u32 right) const
 		{
-			return string_insensitive_compare(m_table[left][0], m_table[right][0]) < 0;
+			return string_insensitive_compare(m_table[left][t_string_table::k_column_key],
+                                     m_table[right][t_string_table::k_column_key]) < 0;
 		}
 		bool operator()(u32 row, std::string const& key) const
 		{
-			return string_insensitive_compare(m_table[row][0], key) < 0;
+			return string_insensitive_compare(m_table[row][t_string_table::k_column_key], key) < 0;
 		}
 
 	private:
@@ -37,7 +38,7 @@ namespace
 	// A row without a key or with a comment for a key is no entry.
 	inline bool is_table_entry(t_string_vector const& row)
 	{
-		if (row.size() < 2)
+		if (row.size() < t_string_table::k_column_count)
 			return false;
 
 		std::string const& key = row.front();
@@ -96,7 +97,7 @@ u32 const* t_string_table::do_find(std::string const& key) const
 	std::vector<u32>::const_iterator position
 	    = std::lower_bound(m_index.begin(), m_index.end(), key, t_compare_keys(m_table));
 
-	if (position == m_index.end() || string_insensitive_compare(m_table[*position][0], key) != 0)
+	if (position == m_index.end() || string_insensitive_compare(m_table[*position][k_column_key], key) != 0)
 		return m_index.end();
 	return position;
 }
@@ -117,16 +118,16 @@ void t_string_table::insert(std::string const& key, std::string const& value)
 	std::vector<u32>::iterator position
 	    = std::lower_bound(m_index.begin(), m_index.end(), key, t_compare_keys(m_table));
 
-	if (position == m_index.end() || string_insensitive_compare(m_table[*position][0], key) != 0)
+	if (position == m_index.end() || string_insensitive_compare(m_table[*position][k_column_key], key) != 0)
 	{
 		m_index.insert(position, m_table.size());
 		m_table.push_back(t_table_row());
-		m_table.back().resize(2);
-		m_table.back()[0] = key;
-		m_table.back()[1] = value;
+		m_table.back().resize(k_column_count);
+		m_table.back()[k_column_key] = key;
+		m_table.back()[k_column_text] = value;
 	}
 	else
-		m_table[*position][1] = value;
+		m_table[*position][k_column_text] = value;
 }
 
 // The table, then the number of its index entries and the entries, each in 32 bits.

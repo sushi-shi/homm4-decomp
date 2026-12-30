@@ -101,6 +101,7 @@ t_deflate_filter::~t_deflate_filter()
 	}
 }
 
+// Gives 0, or EOF after an error, as fclose does.
 i32 t_deflate_filter::close()
 {
 	if (!m_is_open)
@@ -112,7 +113,7 @@ i32 t_deflate_filter::close()
 		i32   count = pptr() - pbase();
 
 		if (m_stream.sputn(buffer, count) < count)
-			return -1;
+			return EOF;
 	}
 	else
 	{
@@ -128,18 +129,18 @@ i32 t_deflate_filter::close()
 		{
 			assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 			if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
-				return -1;
+				return EOF;
 			m_zlib.next_out = reinterpret_cast<u8*>(output);
 			m_zlib.avail_out = k_buffer_size;
 		}
 		assert(result == Z_STREAM_END);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
-			return -1;
-		if (put(m_crc) == -1 || put(m_zlib.total_in) == -1)
-			return -1;
+			return EOF;
+		if (put(m_crc) == EOF || put(m_zlib.total_in) == EOF)
+			return EOF;
 		result = deflateEnd(&m_zlib);
 		if (result != Z_OK)
-			return -1;
+			return EOF;
 	}
 	return 0;
 }
@@ -148,13 +149,13 @@ i32 t_deflate_filter::close()
 i32 t_deflate_filter::put(u32 value)
 {
 	if (m_stream.sputc(value & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 8) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 16) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 24) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	return 0;
 }
 
@@ -297,6 +298,16 @@ void t_inflate_filter::put_back_char(char c)
 }
 
 // A stream without the two bytes of a .gz file is read as it is.
+//
+//     0       2         3       4              10
+//     +-------+---------+-------+--------------+-------------+------+----------+--------+
+//     | 1f 8b | deflate | flags | time, system | extra parts | data | checksum | length |
+//     +-------+---------+-------+--------------+-------------+------+----------+--------+
+//                                                                     4          4
+//
+// The extra parts come in this order, each only with its flag, and are passed over: two bytes and
+// as many as they say (k_extra_field), a name and a comment, each up to a 0, and a checksum of two
+// bytes. The files that the game writes have none of them.
 t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_compression(compression),
 	  m_is_compressed(true), m_at_end(false), m_is_inflating(false), m_is_open(false)
@@ -430,7 +441,7 @@ i32 t_inflate_filter::close()
 				i32 result = inflateEnd(&m_zlib);
 
 				if (result != Z_OK)
-					return -1;
+					return EOF;
 			}
 		}
 		else

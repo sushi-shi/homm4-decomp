@@ -10,6 +10,7 @@
 #include "enum_operators.h"
 #include "map_version.h"
 #include "object_registration.h"
+#include "patrol_radius.h"
 #include "random.h"
 #include "random_monster_experience.h"
 #include "streambuf_operators.h"
@@ -92,7 +93,7 @@ void add_random_helpers(t_army* army, bool in_water, i32 experience, i32 expansi
 
 t_random_monster_base::t_random_monster_base(std::string const& model_name)
 	: t_stationary_adventure_object(model_name), m_linkage_data(true), m_maximum_strength(0), m_minimum_strength(0),
-	  m_patrol_type(k_patrol_none), m_patrol_radius(-1)
+	  m_patrol_type(k_patrol_none), m_patrol_radius(k_unlimited_patrol_radius)
 {
 }
 
@@ -200,7 +201,7 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, i32 pass)
 
 void t_random_random_monster::get_default_experience_range(i32& minimum, i32& maximum) const
 {
-	get_random_monster_experience_range(3, minimum, maximum);
+	get_random_monster_experience_range(k_random_monster_level, minimum, maximum);
 }
 
 void t_random_random_monster::get_valid_creatue_levels(i32& minimum, i32& maximum) const

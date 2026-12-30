@@ -117,7 +117,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	i32                          size = height * width;
 	t_owned_array<u8> mask(new u8[size]);
 
-	memset(mask.get(), 0, size);
+	memset(mask.get(), t_combat_area_shader_map::k_no_color, size);
 	for (point.row = map.get_bounds().top(); point.row < map.get_bounds().bottom(); point.row++)
 	{
 		for (point.column = map.get_bounds().left(); point.column < map.get_bounds().right(); point.column++)
@@ -127,7 +127,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 			u8 color = map.get_cells().get(point);
 
-			if (color == 0)
+			if (color == t_combat_area_shader_map::k_no_color)
 				continue;
 
 			t_screen_point upper = battlefield.cell_to_screen_point(point);
@@ -159,7 +159,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		row.offset = offset;
 		row.left = 0;
 		row.right = area.width();
-		while (row.left < width && mask[y * width + row.left] == 0)
+		while (row.left < width && mask[y * width + row.left] == t_combat_area_shader_map::k_no_color)
 			row.left++;
 		if (row.left == width)
 		{
@@ -171,7 +171,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		}
 		else
 		{
-			while (row.right > row.left && mask[y * width + row.right - 1] == 0)
+			while (row.right > row.left && mask[y * width + row.right - 1] == t_combat_area_shader_map::k_no_color)
 				row.right--;
 			i32 row_width = row.get_width();
 
@@ -236,11 +236,13 @@ void t_combat_area_shader::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
 		m_layer->draw_to(bitmap, position, get_alpha());
 }
 
+static i32 const k_shader_depth = 10000;
+
 // Drawn after what lies on the ground, which has k_underlay_depth in its depth, and before all that
 // stands, whose depth is 0 or less. So it need not be an underlay itself.
 i32 t_combat_area_shader::get_depth() const
 {
-	return 10000;
+	return k_shader_depth;
 }
 
 i32 t_combat_area_shader::get_footprint_size() const

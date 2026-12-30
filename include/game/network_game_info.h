@@ -7,6 +7,8 @@
 
 #include <string>
 
+i32 const k_no_port = 0; // of a game over IPX.
+
 struct t_network_game_info : public t_counted_object
 {
 	i32         m_unknown_8;  // Unused: the places of the members after it show it
@@ -15,7 +17,7 @@ struct t_network_game_info : public t_counted_object
 	std::string m_unknown_20; // Unused: the constructor shows it
 	i32         m_max_players;
 	std::string m_password;
-	i32         m_port; // 0 if the connection needs none
+	i32         m_port; // k_no_port if the connection needs none
 	std::string m_player_name;
 	std::string m_session_name;
 	i32         m_unknown_68; // Unused: the size of the class shows it

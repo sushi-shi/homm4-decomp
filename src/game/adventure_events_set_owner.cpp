@@ -12,7 +12,7 @@
 t_adventure_event_set_owner::t_adventure_event_set_owner()
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
-	m_new_owner = -1;
+	m_new_owner = k_no_player_number;
 }
 
 t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* object, i32 player_number)

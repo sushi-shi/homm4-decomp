@@ -75,6 +75,10 @@ public:
 	{
 		m_fill_factor = fill_factor;
 	}
+	// Retail bug: the dialog lets the reach go up to 255, and paint asks t_ring_calculator for a
+	// ring of twice that plus one. Its tables end at a diameter of 205, so a reach above 102
+	// reads behind them. For 28 numbers, such as 111 and 200, a 0 stands there, and the layer
+	// stays empty. The others still give 11 tiles or more, as much as any object needs.
 	void set_outer_extension(i32 outer_extension)
 	{
 		m_outer_extension = outer_extension;
@@ -88,6 +92,14 @@ public:
 private:
 	u16 m_width; // in tiles
 	t_entry_list   m_entries;
+	// The tiles (o) that an obstacle may cover beside each tile (#) of the layer:
+	//
+	//   m_outer_extension   1            2
+	//                                  o o o
+	//                     o o o      o o o o o
+	//                     o # o      o o # o o
+	//                     o o o      o o o o o
+	//                                  o o o
 	u8  m_outer_extension; // by how many tiles an obstacle may reach out of the layer
 	u8  m_fill_factor;                // in percent
 };

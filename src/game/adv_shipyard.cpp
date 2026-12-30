@@ -77,7 +77,7 @@ void t_adv_shipyard::build_ship(t_town_type type)
 			{
 				text = get_text("initial");
 				dialog->add_cancel_button();
-				dialog->set_default_result(0);
+				dialog->set_default_result(t_basic_dialog::k_result_cancel);
 				can_build = true;
 			}
 			text = replace_keywords(text, cost);
@@ -165,6 +165,19 @@ static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& 
 	return false;
 }
 
+// Looks for a free place in a border of k_ship_distance cells round the shipyard: four parts, one
+// after the other, and each of them row by row.
+//
+//             columns
+//      rows   +--------------+-----+
+//             |      4       |     |
+//             +-----+--------+     |
+//             |  3  |shipyard|  2  |
+//             +-----+--------+-----+
+//             |          1         |
+//             +--------------------+
+//
+// On the screen 1 lies to the lower left and 2 to the lower right.
 bool t_adv_shipyard::find_new_ship_position(t_adv_map_point& result) const
 {
 	t_map_rect_2d   rect;
@@ -208,7 +221,7 @@ void t_adv_shipyard::read_postplacement(t_adventure_map& map)
 
 bool t_adv_shipyard::preplacement(t_adventure_map& map, i32 pass)
 {
-	if (pass == 0)
+	if (pass == k_first_preplacement_pass)
 		map.add_shipyard(*this);
 	return t_owned_scriptable_adv_object::preplacement(map, pass);
 }

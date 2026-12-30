@@ -21,6 +21,12 @@ enum t_skill_mastery;
 enum t_skill_type;
 enum t_terrain_type;
 
+// As many creatures as the stack has, where a function asks for their number.
+i32 const k_whole_stack = -1;
+
+// The index in the backpack of an artifact that a hero wears, and of no artifact.
+i32 const k_not_in_backpack = -1;
+
 class t_has_defense
 {
 public:
@@ -49,7 +55,7 @@ public:
 	virtual i32               get_experience_value(i32 count) const = 0;
 	virtual i32               get_hit_points() const = 0;
 	virtual i32               get_luck() const = 0;
-	virtual std::string       get_name(bool with_article, i32 count = -1) const = 0;
+	virtual std::string       get_name(bool with_article, i32 count = k_whole_stack) const = 0;
 	virtual i32               get_maximum_spell_points() const = 0;
 	virtual i32               get_number() const = 0;
 	virtual float             get_offense(bool ranged) const = 0;

@@ -24,6 +24,15 @@ static i32 const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
 // The most that a single blow takes off.
 static i32 const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
+// How much of the gate is left. The names are those of the keywords.
+enum t_gate_state
+{
+	k_gate_destroyed,
+	k_gate_heavy_damage,
+	k_gate_light_damage,
+	k_gate_intact
+};
+
 static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
 t_castle_gate::t_castle_gate(t_battlefield& battlefield)
@@ -92,7 +101,7 @@ static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_
 {
 	std::string name;
 
-	assert(state >= 0 && state < 3);
+	assert(state >= 0 && state < k_gate_intact);
 	if (town_type == k_town_none)
 		name = "garrison.gate.";
 	else
@@ -119,6 +128,12 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		return;
 
 	std::string text = format_string("-%i", m_new_damage);
+	// The state by the part of the hit points that is left. An edge belongs to the state on its
+	// left, so the gate is destroyed only at 0:
+	//
+	//     0          1/3         2/3          1
+	//     +-----------+-----------+-----------+
+	//     0     1           2           3           k_damage_keyword
 	i32         old_state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
 	i32         state;
 
@@ -129,7 +144,7 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 	if (state == old_state)
 		return;
 	change_model(get_gate_cache(m_town_type, m_level, state, battlefield.get_model_scale()));
-	if (state == 0)
+	if (state == k_gate_destroyed)
 		start_animation(battlefield, k_gate_animation_destroy, t_handler());
 }
 

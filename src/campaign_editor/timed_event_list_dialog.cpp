@@ -10,7 +10,7 @@
 
 BOOL t_timed_event_listbox::BeginDrag(CPoint pt)
 {
-	m_nLast = -1;
+	m_nLast = LB_ERR;
 	return TRUE;
 }
 
@@ -27,7 +27,7 @@ UINT t_timed_event_listbox::Dragging(CPoint pt)
 	else
 	{
 		can_drop = false;
-		destination = -1;
+		destination = LB_ERR;
 	}
 	DrawInsert(destination);
 	ItemFromPt(pt); // scrolls the list
@@ -36,7 +36,7 @@ UINT t_timed_event_listbox::Dragging(CPoint pt)
 
 void t_timed_event_listbox::Dropped(i32 nSrcIndex, CPoint pt)
 {
-	DrawInsert(-1);
+	DrawInsert(LB_ERR);
 	if (nSrcIndex == LB_ERR)
 		return;
 

@@ -18,6 +18,13 @@ struct t_combat_path_data
 	u16 blocked_cost; // since the last cell on which the creature could stop
 	u32   cost;                  // since the start
 
+	//     31          18 17     13 12      8  7  6  5  4  3  2  1  0
+	//    +--------------+---------+---------+--+--+--+--+--+--+--+--+
+	//    |    unused    |direction|distance |at|wa|to|of|bl|ob|la|re|
+	//    +--------------+---------+---------+--+--+--+--+--+--+--+--+
+	//
+	// re is_reached, la can_land, ob is_obstacle, bl is_blocked, of is_off_map, to is_tower,
+	// wa is_wall, at is_in_attack_reach.
 	u32 is_reached      : 1;
 	u32 can_land        : 1; // the creature covers the cell if it stops at landing_point
 	u32 is_obstacle     : 1; // others stand there, so that the creature cannot stop

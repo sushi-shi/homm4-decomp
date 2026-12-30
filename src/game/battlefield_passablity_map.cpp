@@ -28,6 +28,13 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 
 // The rows follow each other from the last to the first, and nobody checks
 // whether they are all there.
+//
+//     0         4      8             12      16       20
+//     +---------+------+-------------+-------+--------+----------+----------------+-----
+//     | version | size | tile height | width | height | last row | the one before | ...
+//     +---------+------+-------------+-------+--------+----------+----------------+-----
+//
+// Width and height are those of the view. A cell has one byte, a t_preset_cell.
 void t_battlefield_passablity_map::read(std::streambuf& stream, i32 version)
 {
 	i32            map_version = ::get<i32>(stream); // nobody looks at the version
@@ -36,7 +43,7 @@ void t_battlefield_passablity_map::read(std::streambuf& stream, i32 version)
 	t_screen_point view_size;
 
 	stream >> view_size;
-	initialize(size, tile_height, view_size, 0);
+	initialize(size, tile_height, view_size, k_preset_cell_outside);
 
 	t_map_point_2d point;
 

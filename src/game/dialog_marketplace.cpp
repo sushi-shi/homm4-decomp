@@ -27,8 +27,8 @@ t_bitmap_group_cache k_marketplace_bitmaps("dialog.marketplace");
 t_dialog_marketplace::t_dialog_marketplace(t_window* parent, t_adventure_frame* frame)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
-	m_player_material = -1;
-	m_market_material = -1;
+	m_player_material = k_no_material;
+	m_market_material = k_no_material;
 	m_market_selected = false;
 	m_player_selected = false;
 	m_market_icon = NULL;
@@ -350,8 +350,8 @@ void t_dialog_marketplace::buy_clicked(t_button* button)
 		return;
 	m_player->spend(static_cast<t_material>(m_player_material), m_player_amount);
 	m_player->gain(static_cast<t_material>(m_market_material), m_market_amount);
-	m_player_material = -1;
-	m_market_material = -1;
+	m_player_material = k_no_material;
+	m_market_material = k_no_material;
 	m_player_selected = false;
 	m_market_selected = false;
 	m_player_frame->set_visible(false);
@@ -369,7 +369,7 @@ void t_dialog_marketplace::max_clicked(t_button* button)
 
 void t_dialog_marketplace::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

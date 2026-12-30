@@ -36,6 +36,9 @@ struct t_bitmap_line
 };
 
 i32 const k_opaque_alpha = 15; // an opacity of so much covers what is there
+i32 const k_alpha_bits = 4;    // of a pixel in a mask, two in a byte; a depth of 1 has no shades
+// A layer with one bit of transparency does not draw the pixels of this color of its table.
+i32 const k_transparent_pixel = 0;
 
 class t_bitmap_layer
 {
@@ -102,7 +105,7 @@ protected:
 	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const = 0;
 
 	std::string                   m_name;
-	i32                           m_alpha_depth; // the bits of transparency for a pixel: 0, 1 or 4
+	i32                           m_alpha_depth; // bits of transparency for a pixel: 0, 1 or k_alpha_bits
 	t_screen_rect                 m_rect;
 	t_shared_array<t_bitmap_row>  m_rows;
 	t_shared_array<u8> m_alpha_mask;             // 4 bits for a pixel, the first one in the lower half of a byte

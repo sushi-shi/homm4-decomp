@@ -60,7 +60,7 @@ void t_dialog_load_game::select_file(t_file_dialog_data& data)
 
 void t_dialog_load_game::finish()
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 

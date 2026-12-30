@@ -132,12 +132,12 @@ public:
 	}
 	void on_clearing(t_view_info& info)
 	{
-		m_window.set_selection(-1);
+		m_window.set_selection(k_no_selection);
 	}
 	void on_removing_adv_object(t_view_info& info, i32 index)
 	{
 		if (m_window.get_selection() == index)
-			m_window.set_selection(-1);
+			m_window.set_selection(k_no_selection);
 		else if (m_window.get_selection() > index)
 			m_window.offset_selection(-1);
 	}

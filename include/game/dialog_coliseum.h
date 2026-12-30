@@ -30,6 +30,12 @@ struct t_coliseum_hero
 class t_dialog_coliseum : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* coliseum, std::vector<t_coliseum_hero> const& heroes);
 	~t_dialog_coliseum() // written out
 	{

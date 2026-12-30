@@ -26,6 +26,12 @@ struct t_creature_traits;
 class t_recruit_dialog : public t_bitmap_layer_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_buy
+	};
+
 	// The price in gold is that of the creature if cost is negative.
 	t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, i32 available,
                   t_material_array const& funds, i32 cost);

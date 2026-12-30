@@ -88,7 +88,9 @@ static bool g_is_inactive = true;
 static i32 g_desktop_color_bits = 16;
 
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
-	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
+	{ k_low_resolution_width, k_low_resolution_height, false },
+	{ k_medium_resolution_width, k_medium_resolution_height, false },
+	{ k_high_resolution_width, k_high_resolution_height, false }
 };
 
 // Where the resources of the program keep its version.
@@ -309,7 +311,7 @@ void paint_windows()
 			result = g_primary_surface->Restore();
 		if (g_full_screen)
 		{
-			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0);
+			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_NOCOLORKEY);
 			if (result == DDERR_WASSTILLDRAWING)
 				result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
 		}
@@ -737,6 +739,9 @@ static void handle_size(i32 type, i32 width, i32 height)
 }
 
 i32 const k_windows_key_count = 256;
+// The keys that count as characters, from the blank on.
+i32 const k_first_character_key = ' ';
+i32 const k_last_character_key = 127;
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is
 // asked. So on the number pad minus counts as the point, the point as the slash, and the slash as
@@ -749,7 +754,7 @@ static t_key_code translate_key_code(i32 windows_key)
 
 	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
-	if (windows_key >= 32 && windows_key <= 127)
+	if (windows_key >= k_first_character_key && windows_key <= k_last_character_key)
 		return static_cast<t_key_code>(windows_key);
 	if (!is_initialized)
 	{
@@ -802,8 +807,8 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		case WM_SYSCOMMAND:
 			if (w_param == SC_CLOSE)
 			{
-				t_game_application::exit(0);
-				PostQuitMessage(0);
+				t_game_application::exit(EXIT_SUCCESS);
+				PostQuitMessage(EXIT_SUCCESS);
 				return 0;
 			}
 			break;
@@ -826,8 +831,8 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			break;
 
 		case WM_DESTROY:
-			t_game_application::exit(0);
-			PostQuitMessage(0);
+			t_game_application::exit(EXIT_SUCCESS);
+			PostQuitMessage(EXIT_SUCCESS);
 			return 0;
 
 		case WM_KEYDOWN:
@@ -1022,8 +1027,8 @@ void t_windows_game::create_window()
 {
 	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
 	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
-                              WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, NULL, NULL,
-                              g_instance, NULL);
+                              WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT,
+                              k_low_resolution_width, k_low_resolution_height, NULL, NULL, g_instance, NULL);
 	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
 }
 
@@ -1084,8 +1089,9 @@ static void read_product_version()
 // Notes which of the resolutions of the game exist, and what the pixels look like there.
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
-	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
-     && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
+	if ((mode->dwWidth != k_low_resolution_width || mode->dwHeight != k_low_resolution_height)
+     && (mode->dwWidth != k_medium_resolution_width || mode->dwHeight != k_medium_resolution_height)
+     && (mode->dwWidth != k_high_resolution_width || mode->dwHeight != k_high_resolution_height))
 		return DDENUMRET_OK;
 
 	DDPIXELFORMAT format = mode->ddpfPixelFormat;
@@ -1165,14 +1171,14 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 	g_instance = instance;
 	g_show_command = show_command;
 	if (!create_mutex())
-		return 0;
+		return EXIT_SUCCESS;
 	if (g_windows_game == NULL)
-		return 0;
+		return EXIT_SUCCESS;
 	g_windows_game->create_arguments_map(command_line);
 	read_product_version();
 	g_windows_game->create_window();
 	if (g_main_window == NULL)
-		return 0;
+		return EXIT_SUCCESS;
 #ifdef _DEBUG
 	{
 		t_game_application::t_argument_map const&          arguments = t_game_application::get().get_command_line_arguments_map();
@@ -1201,7 +1207,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
                                          g_green_16_bit_mask, g_blue_16_bit_mask);
 	g_windows_game->run();
 	timeEndPeriod(1);
-	return 0;
+	return EXIT_SUCCESS;
 }
 
 t_screen_rect get_main_window_rect()
@@ -1477,7 +1483,7 @@ void set_resolution(i32 width, i32 height, bool repaint, bool full_screen)
 void fatal_error(std::string const& message)
 {
 	MessageBox(NULL, message.c_str(), "Fatal Error", MB_OK | MB_ICONSTOP);
-	exit(0);
+	exit(EXIT_SUCCESS);
 }
 
 std::string get_current_folder()

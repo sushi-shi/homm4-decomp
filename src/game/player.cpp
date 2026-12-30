@@ -43,8 +43,16 @@ extern t_external_string const k_player_income_text("player_income.text");
 static i32 const k_replay_shroud_block_size = 2000;
 static i32 const k_replay_terrain_block_size = 8000;
 
-// What a player starts with: the first table for the players, the second for the computer.
-static i32 const k_initial_budget[2][k_difficulty_count][k_material_count] =
+// The tables of k_initial_budget, in the order of is_computer.
+enum
+{
+	k_human_budget,
+	k_computer_budget,
+	k_budget_count
+};
+
+// What a player starts with.
+static i32 const k_initial_budget[k_budget_count][k_difficulty_count][k_material_count] =
 {
 	{
 		{ 20000, 20, 20, 10, 10, 10, 10 },
@@ -82,7 +90,7 @@ t_material_array get_initial_budget(t_difficulty difficulty)
 	i32              i;
 
 	for (i = 0; i < k_material_count; i++)
-		result[i] = k_initial_budget[0][difficulty][i];
+		result[i] = k_initial_budget[k_human_budget][difficulty][i];
 	return result;
 }
 
@@ -112,7 +120,7 @@ void t_player::common_construct()
 
 	m_local = true;
 	m_lighthouse_count = 0;
-	m_network_id = 0;
+	m_network_id = k_no_network_player;
 	m_armies = new t_army_array;
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
@@ -422,6 +430,11 @@ void t_player::initialize(bool is_computer, t_difficulty difficulty)
 {
 	i32 i;
 
+	// k_initial_budget: gold, then wood and ore, then each of the other four:
+	//
+	//                     novice       intermediate  advanced     expert       champion
+	//     a player        20000 20 10  15000 15  7   10000 10  5   5000 10  5      0 10  5
+	//     the computer        0 10  5   5000 10  5   10000 10  5  15000 15  7  20000 20 10
 	for (i = 0; i < k_material_count; i++)
 		m_funds[i] = k_initial_budget[is_computer][difficulty][i];
 	for (i = 0; i < k_key_count; i++)
@@ -961,6 +974,9 @@ t_player::t_garrison_list const& t_player::get_garrisons() const
 	return m_garrisons;
 }
 
+// For ai_calculate_reserved_funds: the income of no day counts.
+static i32 const k_no_day = -1;
+
 void t_player::ai_start_turn(t_adventure_map& map)
 {
 	std::fill(m_weekly_creature_growth, m_weekly_creature_growth + k_creature_level_count, 0);
@@ -1001,7 +1017,7 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	}
 	ai_calculate_artifact_values();
 	ai_calculate_resource_demand(map.get_day());
-	ai_calculate_reserved_funds(-1);
+	ai_calculate_reserved_funds(k_no_day);
 }
 
 void t_player::ai_calculate_resource_demand(i32 day)
@@ -1125,7 +1141,7 @@ void t_player::ai_calculate_reserved_funds(i32 day)
 
 	t_material_array funds = m_funds;
 
-	if (day != -1)
+	if (day != k_no_day)
 		funds += get_income(day);
 	m_ai_discretionary_funds = funds - m_ai_reserved_funds;
 
@@ -1604,6 +1620,15 @@ void t_player::eliminate()
 
 // By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
 // and one and a half times the loser.
+//
+//     value of winner / value of loser
+//     0        0.333       0.5       0.666        1         1.5
+//     +----------+----------+----------+----------+----------+------->
+//     | column 0 |    1     |    2     |    3     |    4     | nothing
+//
+// The value is that of the experience, and each side is counted with what it has lost. A ratio on a
+// mark still belongs to the column on its left. The rows are small, medium, large and extra large
+// maps.
 static i32 const k_victory_points[k_map_size_count][5] =
 {
 	{ 60, 40, 30, 20, 10 },

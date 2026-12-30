@@ -19,7 +19,7 @@ void ok_dialog(std::string const& text, t_screen_point point, std::string const&
 	dialog->set_text(text);
 	dialog->set_title(title);
 	if (has_default_result)
-		dialog->set_default_result(1);
+		dialog->set_default_result(t_basic_dialog::k_result_ok);
 	else
 		dialog->clear_default_result();
 	dialog->open(point);
@@ -56,7 +56,7 @@ bool yes_no_dialog(std::string const& text, t_screen_point point, bool has_defau
 	else
 		dialog->clear_default_result();
 	dialog->open(point);
-	return dialog->run_modal() != 0;
+	return dialog->run_modal() != t_basic_dialog::k_result_cancel;
 }
 
 bool yes_no_dialog(std::string const& text, bool centered)

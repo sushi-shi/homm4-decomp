@@ -202,7 +202,7 @@ private:
 	void                 show_map(t_campaign_view& view, i32 map_id);
 
 	std::string                                      m_directory;
-	i32                                              m_find_start_id; // the first object that the search found, or -1
+	i32                                              m_find_start_id; // the first object that the search found, or k_no_object
 	i32                                              m_unknown_244; // Unused: nothing touches it
 	std::vector<std::string>                         m_object_names; // of all types, in the order of the alphabet
 	i32                                              m_find_index; // the name of the type that is looked for

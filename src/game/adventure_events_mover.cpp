@@ -126,7 +126,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, i32 version)
 	if (version >= k_saved_game_version_with_path_version)
 		m_path.read(stream);
 	else
-		m_path.read(stream, -1);
+		m_path.read(stream, k_unversioned_path);
 	return t_adventure_event_base::read(stream, version);
 }
 

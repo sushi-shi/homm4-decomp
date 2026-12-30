@@ -31,6 +31,12 @@ enum t_magic_gem_type
 class t_dialog_magic_gem : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_magic_gem(t_adventure_frame* frame);
 
 	// Without a result type in the original too, where it was int: it sets no result, and nothing reads one.

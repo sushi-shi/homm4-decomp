@@ -8,6 +8,17 @@ namespace
 		t_town_building alternative_building;
 	};
 
+	// The same for all kinds of towns. Each building stands below the one that it needs, as the
+	// page of the buildings shows them:
+	//
+	//   town hall             fort                 mage guild 1
+	//     +- city hall          +- citadel           +- mage guild 2
+	//                               +- castle        |    +- 3 -- 4 -- 5
+	//                                                +- library 1
+	//                                                +- library 2
+	//
+	// A town can have only one dwelling of each of these pairs: 3 and 4, 5 and 6, 7 and 8. What is
+	// not named here needs and excludes nothing.
 	t_editor_building_traits const k_traits[k_town_type_count][k_town_building_count] = {
 		{
 			// k_town_life

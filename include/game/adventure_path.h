@@ -24,6 +24,18 @@ enum t_army_path_state
 
 // What is known about the way to one cell of the map. The two sets of members about the enemies are
 // for all enemies and for those that the player sees.
+//
+// The bit fields fill one word and the lowest bit of a second, which is visible_enemy_can_attack.
+// The first word:
+//
+//      31     27 26     22 21 20 19 18     14 13      9  8  7  6 5        1  0
+//     +---------+---------+--+--+--+---------+---------+--+--+--+---------+--+
+//     |  vdist  |  vdir   |vn|da|ca|  dist   |   dir   |ne|wv|bl|direction|re|
+//     +---------+---------+--+--+--+---------+---------+--+--+--+---------+--+
+//
+// re is_reached, bl blocked_by_enemy, wv was_visited, da is_dangerous. ne, dir, dist and ca are
+// enemy_near, enemy_direction, enemy_distance and enemy_can_attack; vn, vdir and vdist are the same
+// for the visible enemy.
 struct t_adventure_path_data
 {
 	u32          is_reached : 1;
@@ -68,6 +80,9 @@ struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_p
 	virtual bool read(std::streambuf& stream);
 	virtual bool write(std::streambuf& stream) const;
 };
+
+// The version of a path that a saved game keeps without one, in the old order of its members.
+i32 const k_unversioned_path = -1;
 
 // The cells from the destination back to the next step.
 class t_adventure_path : public std::vector<t_adventure_path_point>

@@ -179,6 +179,22 @@ public:
 	};
 
 	// The frame of a picture, its shadow, and the space around both.
+	//
+	//   x    0  1  2                 62 63    67 68
+	//   y  0 +-------------------------------------+
+	//      1 |  +--------------------+             |
+	//        |  |                    |             |
+	//      5 |  |                    |#####        |
+	//        |  |      60 by 60      |#####        |
+	//        |  |                    |#####        |
+	//     62 |  +--------------------+#####        |
+	//     63 |      #######################        |
+	//     67 |                                     |
+	//     68 +-------------------------------------+
+	//
+	// The frame is one pixel wide, the shadow (#) four, and it begins four pixels further in than
+	// the frame. The next cell begins at 68. The pictures of a brush are 60 by 70, with the weight
+	// below.
 	static t_screen_point const k_frame_size;
 	static t_screen_point const k_shadow_size;
 	static t_screen_point const k_margin_size;
@@ -357,7 +373,7 @@ std::auto_ptr<t_editor_adv_object> clone_adv_object(t_editor_adv_object const& o
 }
 
 t_adv_object_listing_window_base::t_impl::t_impl(t_adv_object_listing_window_base& window)
-	: m_window(window), m_selection(-1), m_first_tool(0), m_end_tool(0), m_is_own_object(false), m_was_moved(false),
+	: m_window(window), m_selection(k_no_selection), m_first_tool(0), m_end_tool(0), m_is_own_object(false), m_was_moved(false),
 	  m_moves_by_default(true)
 {
 }
@@ -627,18 +643,18 @@ i32 t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 	i32            num_columns = get_grid_size(get_client_rect().width()).x;
 
 	if (column >= num_columns)
-		return -1;
+		return k_no_selection;
 
 	i32 index = row * num_columns + column;
 
 	if (index >= m_window.get_num_objects())
-		return -1;
+		return k_no_selection;
 
 	t_screen_point rest(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y);
 	t_screen_rect  rect(k_margin_size, k_frame_size * 2 + m_window.get_image_size());
 
 	if (!is_point_in_rect(rest, rect))
-		return -1;
+		return k_no_selection;
 	return index;
 }
 
@@ -860,7 +876,7 @@ void t_adv_object_listing_window_base::t_impl::redraw_object(i32 index)
 
 void t_adv_object_listing_window_base::t_impl::redraw_selection()
 {
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		redraw_object(m_selection);
 }
 
@@ -901,11 +917,11 @@ void t_adv_object_listing_window_base::t_impl::select_object(i32 index)
 	if (index == old_selection)
 		return;
 	m_selection = index;
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		ensure_visible(m_selection);
-	if (old_selection != -1)
+	if (old_selection != k_no_selection)
 		redraw_object(old_selection);
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		redraw_object(m_selection);
 	m_window.UpdateWindow();
 }
@@ -1188,7 +1204,7 @@ void t_adv_object_listing_window_base::OnLButtonDown(UINT nFlags, CPoint point)
 	i32 index = impl.hit_test(t_screen_point(point.x, point.y));
 
 	impl.select_object(index);
-	if (index == -1)
+	if (index == k_no_selection)
 		return;
 
 	std::auto_ptr<t_editor_adv_object> object(dynamic_cast<t_editor_adv_object*>(get_adv_object(index).clone().release()));
@@ -1243,7 +1259,7 @@ void t_adv_object_listing_window_base::OnKeyDown(UINT nChar, UINT nRepCnt, UINT 
 	case VK_DOWN:
 	case VK_LEFT:
 	case VK_RIGHT:
-		if (impl.m_selection != -1)
+		if (impl.m_selection != k_no_selection)
 		{
 			t_screen_point grid_size = impl.get_grid_size(impl.get_client_rect().width());
 			i32            row = impl.m_selection / grid_size.x;
@@ -1316,13 +1332,13 @@ BOOL t_adv_object_listing_window_base::OnToolTipText(UINT id, NMHDR* pNMHDR, LRE
 
 void t_adv_object_listing_window_base::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
 void t_adv_object_listing_window_base::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	if (m_impl->m_selection == -1)
+	if (m_impl->m_selection == k_no_selection)
 	{
 		Default();
 		return;
@@ -1377,19 +1393,19 @@ void t_adv_object_listing_window_base::set_selection(i32 index)
 
 void t_adv_object_listing_window_base::OnEditProperties()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
 void t_adv_object_listing_window_base::OnEditDelete()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		remove_adv_object(m_impl->m_selection);
 }
 
 t_editor_adv_object const* t_adv_object_listing_window_base::get_selected_object() const
 {
-	if (m_impl->m_selection == -1)
+	if (m_impl->m_selection == k_no_selection)
 		return NULL;
 	return &get_adv_object(m_impl->m_selection);
 }
@@ -1401,7 +1417,7 @@ void t_adv_object_listing_window_base::OnEditCut()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	if (copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format))
 		remove_adv_object(impl.m_selection);
@@ -1409,7 +1425,7 @@ void t_adv_object_listing_window_base::OnEditCut()
 
 void t_adv_object_listing_window_base::OnUpdateEditCut(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != k_no_selection);
 }
 
 void t_adv_object_listing_window_base::OnEditCopy()
@@ -1419,14 +1435,14 @@ void t_adv_object_listing_window_base::OnEditCopy()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format);
 }
 
 void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != k_no_selection);
 }
 
 void t_adv_object_listing_window_base::OnEditPaste()
@@ -1443,7 +1459,7 @@ void t_adv_object_listing_window_base::OnEditPaste()
 	i32 selection = get_selection();
 	i32 index;
 
-	if (selection == -1)
+	if (selection == k_no_selection)
 		index = get_num_objects();
 	else
 	{

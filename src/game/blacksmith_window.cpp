@@ -549,7 +549,7 @@ void t_blacksmith_window::show_current_creature()
 void t_blacksmith_window::hero_select(t_creature_array_window* window, i32 slot)
 {
 	m_selected_window = window;
-	if (slot == -1)
+	if (slot == t_creature_array::k_no_slot)
 		return;
 	show_current_creature();
 	m_buy_button->enable(true);

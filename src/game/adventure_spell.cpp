@@ -322,7 +322,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, i32 caster, t_spell
 		target = dialog->get_target();
 	}
 
-	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
+	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), k_whole_stack);
 	i32 wounds = target->get_wounds();
 
 	if (data.spell == k_spell_regeneration)
@@ -405,7 +405,7 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, i32 caster, t_
 	if (heroes.empty())
 		return fail_to_cast_spell(k_text_no_healing, data);
 
-	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
+	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), k_whole_stack);
 
 	pay_cost(stack, data);
 	play_sound(k_spell_heal);

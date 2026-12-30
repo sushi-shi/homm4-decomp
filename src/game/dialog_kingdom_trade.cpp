@@ -27,8 +27,8 @@ static t_external_string const k_text_allies("allies.kingdom_trade");
 t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 {
-	m_material = -1;
-	m_selected_flag = -1;
+	m_material = k_no_material;
+	m_selected_flag = k_no_flag;
 	m_amount = 0;
 }
 
@@ -202,7 +202,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_amount_text->set_justification(k_justify_center);
 	m_amount_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	flag_clicked(NULL, 0);
-	material_clicked(NULL, 0);
+	material_clicked(NULL, k_gold);
 	m_amount_text->set_text("0");
 	show_material_amount();
 
@@ -277,7 +277,7 @@ void t_dialog_kingdom_trade::max_clicked(t_button* button)
 
 void t_dialog_kingdom_trade::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

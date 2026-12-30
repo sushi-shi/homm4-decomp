@@ -41,7 +41,7 @@ public:
 		m_renderer.reset();
 		m_document->get_body().remove_viewer(*this);
 		m_document = NULL;
-		m_map_id = -1;
+		m_map_id = k_no_map;
 		m_adventure_map = NULL;
 		Invalidate(FALSE);
 		UpdateWindow();
@@ -156,7 +156,7 @@ DWORD const t_mini_map_inner_window::k_style = WS_CHILD | WS_VISIBLE;
 DWORD const t_mini_map_inner_window::k_extended_style = WS_EX_CLIENTEDGE;
 
 t_mini_map_inner_window::t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client)
-	: m_window(window), m_client(client), m_document(NULL), m_map_id(-1), m_adventure_map(NULL), m_is_dragging(false)
+	: m_window(window), m_client(client), m_document(NULL), m_map_id(k_no_map), m_adventure_map(NULL), m_is_dragging(false)
 {
 	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 
@@ -179,7 +179,7 @@ void t_mini_map_inner_window::set_map(t_campaign_doc& document, i32 map_id, t_sc
 	m_document = &document;
 	m_map_id = map_id;
 	m_adventure_map = &document.get_campaign().get_map(map_id);
-	m_renderer.reset(new t_mini_map_renderer(*this, get_map(), -1));
+	m_renderer.reset(new t_mini_map_renderer(*this, get_map(), k_team_view_everything));
 	m_renderer->set_view_level(level);
 	m_renderer->set_viewport_rect(t_screen_rect(view_pos, view_size));
 

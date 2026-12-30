@@ -122,7 +122,7 @@ public:
 	void          center_on_object(i32 const& object_id);
 	i32           get_view_level() const;
 	t_screen_rect get_view_rect() const;
-	i32           get_selected_object_id() const; // -1 for none
+	i32           get_selected_object_id() const; // k_no_object for none
 	void          move_view(t_screen_point const& pos);
 	virtual void  on_minimize();
 	virtual void  on_restore();

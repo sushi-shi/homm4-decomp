@@ -103,7 +103,7 @@ public:
 	{
 		return m_class;
 	}
-	i32 get_level() const // 0: what the skills are worth
+	i32 get_level() const // or k_hero_level_from_skills
 	{
 		return m_level;
 	}
@@ -111,7 +111,7 @@ public:
 	{
 		return m_name;
 	}
-	i32 get_portrait_id() const // -1: any
+	i32 get_portrait_id() const // or k_random_portrait
 	{
 		return m_portrait_id;
 	}

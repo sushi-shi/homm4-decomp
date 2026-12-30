@@ -17,6 +17,13 @@
 
 namespace
 {
+	// The columns of the table of the weights.
+	enum t_skill_weight_column
+	{
+		k_column_class,
+		k_column_skills // one for each skill, with its keyword in the first row
+	};
+
 	i32 const k_max_class_skills = 5;
 	i32 const k_max_default_level = 40;
 
@@ -62,6 +69,27 @@ namespace
 		i32 m_weights[k_hero_class_count][k_skill_type_count];
 	};
 
+	// The first eleven are the classes of the towns, and a hero of one of them starts with the
+	// skills beside it. Each pair of primary skills makes one of the others (toughness is Combat on
+	// the screen):
+	//
+	//                toughness  scouting       nobility        life
+	//     tactics    general    field_marshal  lord_commander  crusader
+	//     toughness             ranger         warlord         paladin
+	//     scouting                             guildmaster     prophet
+	//     nobility                                             cardinal
+	//
+	//                order        death        chaos         nature
+	//     tactics    illusionist  reaver       pyromancer    warden
+	//     toughness  battle_mage  assassin     fireguard     green_knight
+	//     scouting   seer         ninja        fire_diviner  bard
+	//     nobility   wizard_king  dark_lord    witch_king    beast_lord
+	//     life       monk         dark_priest  heretic       summoner
+	//     order                   shadow_mage  wizard        enchanter
+	//     death                                lich          demonologist
+	//     chaos                                              warlock
+	//
+	// The archmage has all of the last five.
 	t_class_data const k_class_data[] =
 	{
 		{ k_hero_class_knight, "knight", k_town_life, { k_skill_tactics, k_skill_defense, k_skill_none } },
@@ -115,6 +143,14 @@ namespace
 	};
 
 	// What the levels of a class with that many primary skills are worth less.
+	//
+	//     primary skills    1                   2           3  4  5
+	//     penalty           0                   1           3  3  3
+	//     classes           the first eleven    the pairs         archmage
+	//
+	// A skill counts for the primary skill that it belongs to, with 1 for basic to 5 for
+	// grandmaster. With 4 levels in the family of tactics and 3 in that of life a knight has 4, a
+	// priest 3 and a crusader 4 + 3 - 1 = 6, which is the most.
 	i32 const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
 
 	// The druid is in the list twice.
@@ -221,25 +257,25 @@ t_skill_weight_table::t_skill_weight_table()
 	u32              i;
 
 	memset(m_weights, 0, sizeof(m_weights));
-	assert(row->size() > 1);
-	columns.reserve(row->size() - 1);
-	for (i = 1; i < row->size(); i++)
+	assert(row->size() > k_column_skills);
+	columns.reserve(row->size() - k_column_skills);
+	for (i = k_column_skills; i < row->size(); i++)
 	{
 		skill = get_skill_type((*row)[i]);
 		columns.push_back(skill);
 	}
 	for (row++; row != table->end(); row++)
 	{
-		t_hero_class hero_class = get_hero_class((*row)[0]);
+		t_hero_class hero_class = get_hero_class((*row)[k_column_class]);
 
 		if (hero_class == k_hero_class_none)
 			continue;
-		for (i = 1; i < row->size() && i < columns.size() + 1; i++)
+		for (i = k_column_skills; i < row->size() && i < columns.size() + k_column_skills; i++)
 		{
-			skill = columns[i - 1];
+			skill = columns[i - k_column_skills];
 			if (skill == k_skill_none)
 				continue;
-			m_weights[hero_class][columns[i - 1]] = atoi((*row)[i].c_str());
+			m_weights[hero_class][columns[i - k_column_skills]] = atoi((*row)[i].c_str());
 		}
 	}
 }

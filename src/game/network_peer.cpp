@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "constructor_failure.h"
+#include "expansion_version.h"
 #include "format_string.h"
 #include "game_time.h"
 #include "network_manager.h"
@@ -20,7 +21,7 @@ std::ofstream g_network_receive_log;
 bool g_network_log_enabled = false;
 
 t_network_peer::t_network_peer(t_message_handler handler, void* context)
-	: m_host_player_id(0)
+	: m_host_player_id(k_no_network_player)
 {
 	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Peer, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Peer,
                                    reinterpret_cast<void**>(&m_peer));
@@ -55,7 +56,7 @@ void t_network_peer::close()
 
 bool t_network_peer::cancel_async_operation(u32 operation)
 {
-	if (m_peer == NULL || operation == 0)
+	if (m_peer == NULL || operation == k_no_async_operation)
 		return false;
 	return SUCCEEDED(m_peer->CancelAsyncOperation(operation, DPNCANCEL_ALL_OPERATIONS));
 }
@@ -116,6 +117,22 @@ bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> messag
 	t_owned_array<char> buffer(new char[buffer_size]);
 	char*               data = buffer.get();
 
+	// What goes over the line, with the number of each byte above it:
+	//
+	//     in one piece    0   1      5
+	//                     +---+------+------------------------
+	//                     | 0 | size | the message, compressed
+	//                     +---+------+------------------------
+	//
+	//     in pieces       0   1                 5      9
+	//                     +---+-----------------+------+-----------------------------
+	//       the first     | 1 | compressed_size | size | the first max_payload bytes
+	//                     +---+-----------------+------+-----------------------------
+	//       the others    | 1 | the next max_payload bytes
+	//                     +---+--------------------------------
+	//
+	// The size is that of the message before it was compressed. The pieces share one compressed
+	// message, and the last of them has what is left of it.
 	if (in_one_piece)
 	{
 		*reinterpret_cast<bool*>(data) = false;
@@ -299,7 +316,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 		info.map_name = "Not selected";
 		info.is_started = false;
 		info.has_password = false;
-		info.expansion = 0;
+		info.expansion = k_original_game;
 	}
 	else
 	{

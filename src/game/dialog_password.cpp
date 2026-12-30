@@ -73,13 +73,13 @@ t_dialog_password::~t_dialog_password()
 void t_dialog_password::ok_clicked()
 {
 	m_password = m_password_edit->get_text();
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
 void t_dialog_password::cancel_clicked()
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

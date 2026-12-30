@@ -21,9 +21,19 @@ class t_bitmap_group_cache;
 class t_bitmap_layer;
 class t_scrollbar;
 
+// The bar for the movement of an army is full with 15 cells, here and in the kingdom overview.
+i32 const k_full_bar_movement = 1500;
+
 class t_army_list_window : public t_window, public t_list_viewer
 {
 public:
+	// The bits that the limit handler gets.
+	enum
+	{
+		k_shows_first_army = 1,
+		k_shows_last_army = 2
+	};
+
 	t_army_list_window(t_screen_rect const& rect, t_window* parent, bool hide_empty_rings);
 	virtual ~t_army_list_window();
 
@@ -45,6 +55,11 @@ public:
 	void         update();
 
 protected:
+	enum
+	{
+		k_no_army = -1 // chosen in the list
+	};
+
 	// The windows of a ring.
 	struct t_item
 	{
@@ -80,7 +95,7 @@ protected:
 	t_counted_ptr<t_army_array>  m_armies;
 	i32                          m_first_visible;
 	t_handler_1<i32>             m_limit_handler; // gets a flag for each end that is in sight
-	i32                          m_selected;      // -1 for none
+	i32                          m_selected;      // or k_no_army
 	t_handler_1<t_army*>         m_select_handler;
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // NULL if there is none

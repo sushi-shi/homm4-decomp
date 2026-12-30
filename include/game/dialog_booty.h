@@ -27,7 +27,8 @@ class t_dialog_booty : public t_window, public t_drag_artifact_source_holder
 public:
 	enum
 	{
-		k_max_display = 5
+		k_max_display = 5,
+		k_no_artifact = -1 // in a place of the dialog, or on the mouse
 	};
 
 	t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_creature_array& creatures, t_artifact_list& artifacts,
@@ -45,7 +46,7 @@ protected:
 	// One of the places in which an artifact is seen.
 	struct t_booty_display
 	{
-		i32                                   m_index; // of the artifact in the list, below 0 for none
+		i32                                   m_index; // of the artifact in the list, or k_no_artifact
 		t_counted_ptr<t_drag_artifact_source> m_source;
 		t_counted_ptr<t_bitmap_layer_window>  m_frame;
 		t_counted_ptr<t_bitmap_layer_window>  m_highlight; // instead of the frame while the artifact is dragged
@@ -60,7 +61,7 @@ protected:
 	t_artifact_list*                       m_artifacts;
 	t_booty_display                        m_displays[k_max_display];
 	i32                                    m_first;   // the artifact in the first place
-	i32                                    m_dragged; // the artifact that hangs on the mouse, below 0 for none
+	i32                                    m_dragged; // the artifact that hangs on the mouse, or k_no_artifact
 	t_counted_ptr<t_button>                m_left_button;
 	t_counted_ptr<t_button>                m_right_button;
 	t_creature_array*                      m_creatures;

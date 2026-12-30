@@ -49,6 +49,7 @@ extern t_external_string const k_text_player("Player.new_game");
 extern t_external_string const k_text_begin("begin");
 
 static i32 const k_turn_duration_unlimited = 10;
+static i32 const k_no_team_number = -1; // of a team that no line has yet.
 
 t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_header const& header)
 	: t_window(k_invisible, parent)
@@ -445,7 +446,7 @@ void t_new_map_options_dialog::set_controls()
 	i32 team_count = 0;
 
 	for (i = 0; i < k_max_players; i++)
-		m_team_numbers[i] = -1;
+		m_team_numbers[i] = k_no_team_number;
 	for (i = 0; i < count; i++)
 	{
 		color = m_player_setup[i].color;
@@ -513,13 +514,13 @@ void t_new_map_options_dialog::begin(t_button* button)
 	for (i32 i = 0; i < k_max_players; i++)
 		m_player_setup[i].name = m_controls[i].name_window->get_text();
 	set_guard_move_preference(m_guards_move);
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
 void t_new_map_options_dialog::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

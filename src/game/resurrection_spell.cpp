@@ -482,7 +482,7 @@ t_counted_ptr<t_combat_creature> t_animate_dead::create_creature(t_counted_ptr<t
 
 	t_creature_array& army = m_battlefield.get_army(get_caster()->get_controller());
 
-	return new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
+	return new t_combat_creature(m_battlefield, stack, t_creature_array::k_no_slot, NULL, scale, defender);
 }
 
 namespace
@@ -522,7 +522,7 @@ t_counted_ptr<t_combat_creature> t_raise_undead::create_creature(t_counted_ptr<t
 	t_creature_stack* stack = new t_creature(type, get_undead_number(target));
 	t_creature_array& army = m_battlefield.get_army(get_caster()->get_controller());
 
-	return new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
+	return new t_combat_creature(m_battlefield, stack, t_creature_array::k_no_slot, NULL, scale, defender);
 }
 
 double t_raise_undead::ai_weight(t_combat_creature const& target) const

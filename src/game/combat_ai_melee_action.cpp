@@ -745,6 +745,12 @@ void t_combat_ai_melee_action::perform_action()
 	battlefield.defend();
 }
 
+// The order of the attacks. The weight decides only between two of the same part:
+//
+//     worst                                                          best
+//     +---------------------+----------------------+--------------------+
+//     | cannot be reached   |  in a later turn     |    in this turn    |
+//     +---------------------+----------------------+--------------------+
 bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, t_combat_ai const& ai)
 {
 	if (left.get_unreachable())

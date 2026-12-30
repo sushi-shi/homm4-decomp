@@ -7,6 +7,7 @@
 
 #include "difficulty.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "progress_handler.h"
 #include "streambuf_bitset.h"
@@ -33,7 +34,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	if (header.version >= k_map_version_with_expansion)
 		header.expansion = get<u16>(stream);
 	else
-		header.expansion = 0;
+		header.expansion = k_original_game;
 	header.size = get<u16>(stream);
 	header.level_count = get<u8>(stream);
 	header.terrain_random_seed = get<i32>(stream);

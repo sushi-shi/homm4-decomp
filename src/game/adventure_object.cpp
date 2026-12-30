@@ -61,9 +61,9 @@ private:
 
 t_adventure_object::t_adventure_object()
 {
-	m_global_id = 0;
+	m_global_id = k_no_global_id;
 	m_map = NULL;
-	m_map_id = -1;
+	m_map_id = k_no_object;
 	m_floating = false;
 	m_move_count = 0;
 	m_event_recordable = true;
@@ -120,7 +120,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 	m_floating = false;
 	m_map = &map;
 	m_position = point;
-	if (m_global_id == 0)
+	if (m_global_id == k_no_global_id)
 		m_global_id = map.get_new_global_adventure_id();
 	m_map_id = map.place_object(this, point);
 	set_adventure_manager_for_memory_cache(m_map);
@@ -158,7 +158,7 @@ void t_adventure_object::on_adventure_map_destruction()
 void t_adventure_object::on_removed()
 {
 	assert(m_map_id >= 0);
-	m_map_id = -1;
+	m_map_id = k_no_object;
 
 	t_player* owner = get_owner();
 
@@ -425,7 +425,7 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 	i32                                     index;
 
 	for (index = 0; index < t_creature_array::k_size; index++)
-		army_clone->add(army[index].clone(), -1);
+		army_clone->add(army[index].clone(), t_creature_array::k_any_slot);
 	if (!start_object_adjacent_pathfind(finder, *this, *army_clone, k_path_search_nearby_space,
                                      bound_handler(*army_clone, &t_creature_array_wrapper::set_position)))
 		return false;
@@ -504,6 +504,18 @@ bool t_adventure_object::uses_bridge_heights() const
 //
 // Distances are doubled, so that the middle of each object is a whole number: that of cell 3 is
 // 3 * 2 + 1 = 7, that of the cells 3 and 4 is 3 * 2 + 2 = 8.
+//
+// An army on one cell (@) with a scouting range of 4 sees o and #, and can attack those of #:
+//
+//     . . . . . o . . . . .
+//     . . . o o o o o . . .
+//     . . o # # # # # o . .
+//     . . o # # # # # o . .
+//     . o o # # @ # # o o .
+//     . . o # # # # # o . .
+//     . . o # # # # # o . .
+//     . . . o o o o o . . .
+//     . . . . . o . . . . .
 void t_adventure_object::mark_visibility(i32 level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
 	assert(get_owner() != NULL);
@@ -620,11 +632,11 @@ void t_adventure_object::on_owner_changed(i32 new_player_number, i32 old_player_
 		i32 new_team;
 
 		if (old_player_number < 0)
-			old_team = -1;
+			old_team = k_no_team;
 		else
 			old_team = map->get_player(old_player_number).get_team();
 		if (new_player_number < 0)
-			new_team = -1;
+			new_team = k_no_team;
 		else
 			new_team = map->get_player(new_player_number).get_team();
 		if (new_team != old_team)

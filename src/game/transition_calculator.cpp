@@ -113,9 +113,9 @@ void initialize_transition_ids()
 	i32 i = 0;
 	i32 id = 0;
 
-	while (k_transition_coordinates[i][0] >= 0)
+	while (k_transition_coordinates[i][k_transition_column_left] >= 0)
 	{
-		i32 code = translate_transition_code(k_transition_coordinates[i][2]);
+		i32 code = translate_transition_code(k_transition_coordinates[i][k_transition_column_code]);
 
 		if (code >= k_tile_code_count)
 			g_corner_transitions[code - k_tile_code_count] = id++;
@@ -189,6 +189,20 @@ i32 choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 }
 
 // Moves a point outside of the map to the nearest cell of the map.
+//
+// On the screen row + column grows downwards and column - row to the right, by one for each half of
+// a tile. The view is a rectangle around the center of the map. A point beyond one of its edges
+// comes back in whole tiles, by the step (row, column) that stands there:
+//
+//                          (+1, +1)
+//                 +------------------------+   row + column = first
+//                 |                        |
+//       (-1, +1)  |        the view        |  (+1, -1)
+//                 |                        |
+//                 +------------------------+   row + column = last
+//                          (-1, -1)
+//            column - row             column - row
+//              = first                  = last
 void clamp_to_map(i32 size, t_screen_point const& view_size, t_map_point_2d& point)
 {
 	i32 sum = point.row + point.column;
@@ -433,6 +447,13 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 }
 
 // Of two terrains the one with the higher number reaches into the other one.
+//
+// From the lowest to the highest:
+//
+//      river < lava < ice < water < swamp < grass < rough < volcanic < snow < sand < dirt
+//        < subterranean < special_all < life < order < death < chaos < nature < combat
+//
+// Of the two variants of a terrain the first one is higher.
 inline i32 get_edge_priority(t_full_terrain_type type)
 {
 	static i32 const k_edge_priority[k_terrain_count] =
@@ -457,6 +478,23 @@ inline i32 get_edge_priority(t_tile_visibility visibility)
 
 // The one with the higher number is not cut in two where the tiles of a square belong
 // to two terrains crosswise.
+//
+// Here A and B meet in one point. The higher one goes on over it and parts the other.
+//
+//               /\
+//              /A \
+//             /\  /\
+//            /B \/B \
+//            \  /\  /
+//             \/  \/
+//              \A /
+//               \/
+//
+// The order is that of the edges, but the three kinds of rivers are the highest
+// here and not the lowest:
+//
+//      water < swamp < grass < rough < volcanic < snow < sand < dirt < subterranean
+//        < special_all < life < order < death < chaos < nature < combat < river < lava < ice
 inline i32 get_diagonal_priority(t_full_terrain_type type)
 {
 	static i32 const k_diagonal_priority[k_terrain_count] =
@@ -546,6 +584,22 @@ protected:
 // Goes around the four corners of a tile. The tile across the corner and the two beside it decide
 // what reaches into the tile there. The code of a transition has two bits for each corner: from the
 // left, from the right or from both sides. What only touches the corner is a transition of its own.
+//
+// At corner 0, the east one, `l` is the tile on the left, `r` the tile on the right and `c` the one
+// across the corner of the tile T. Then it is the turn of the south, the west and the north.
+//
+//              3
+//             / \     /
+//            /   \ l /
+//           /     \ /
+//          2   T   0   c
+//           \     / \
+//            \   / r \
+//             \ /     \
+//              1
+//
+//      bits of the code    7 6    5 4    3 2    1 0
+//      corner               3      2      1      0     1 from l, 2 from r, 3 from both
 template <class t_traits>
 class t_calculator_base : public virtual t_calculator_base_base<typename t_traits::t_tile>
 {

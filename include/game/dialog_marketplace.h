@@ -22,6 +22,11 @@ class t_text_window;
 class t_dialog_marketplace : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_close
+	};
+
 	t_dialog_marketplace(t_window* parent, t_adventure_frame* frame);
 
 	void init_dialog(t_window* parent, std::string const& title, std::string const& text, i32 exchange_rate);

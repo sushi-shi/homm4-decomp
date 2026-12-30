@@ -1,4 +1,5 @@
-// The two kinds of players for whom an event can happen. The bits of a filter have this order.
+// The two kinds of players for whom an event can happen. The bits of a filter in a map have this
+// order.
 #ifndef EVENT_PLAYER_TYPE_H
 #define EVENT_PLAYER_TYPE_H
 

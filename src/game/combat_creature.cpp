@@ -22,6 +22,7 @@
 #include "combat_object_model_cache.h"
 #include "combat_path_finder.h"
 #include "combat_reader.h"
+#include "combat_side.h"
 #include "combat_sounds.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
@@ -72,9 +73,9 @@ void t_combat_creature_ai_data::clear()
 	spellcasting_value_per_hit = -1.0;
 	tactics_value_per_hit = -1.0;
 	i32 i;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < ELEMENTS_OF(path_finders); i++)
 		path_finders[i].reset();
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_attack_type_count; i++)
 	{
 		damage_done_limits[i] = -1;
 		damage_taken_limits[i] = -1;
@@ -101,8 +102,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 {
 	initialize();
 	m_wounds = stack->get_wounds();
-	m_defense_factors[0] = stack->get_defense_bonus(false);
-	m_defense_factors[1] = stack->get_defense_bonus(true);
+	m_defense_factors[k_melee_attack] = stack->get_defense_bonus(false);
+	m_defense_factors[k_ranged_attack] = stack->get_defense_bonus(true);
 	transfer_spells(stack);
 	m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
@@ -178,7 +179,7 @@ void t_combat_creature::initialize()
 	m_artifact_spell_cost = 0;
 	m_blocking = false;
 	m_block_chance = 0;
-	m_battlefield_id = 0;
+	m_battlefield_id = k_no_battlefield_id;
 	m_defending = false;
 	m_got_bad_luck = false;
 	m_got_bad_morale = false;
@@ -737,6 +738,14 @@ static void recharge_wands(t_combat_creature& creature)
 }
 
 // A turn, for the time stamps of retaliation: more than the difference between any two of them.
+// The stamp is the adjusted speed of the creature that acts, which falls from the first creature of
+// a turn to the last. Who has struck back can do so again when it comes down to the same stamp:
+//
+//          one turn             the next turn
+//     high ....... low       high ....... low
+//           ^                      ^
+//           strikes back           can strike back again
+//           stamp - k_turn_time    stamp
 i32 const k_turn_time = 3000000;
 
 void t_combat_creature::process_new_turn()
@@ -1150,7 +1159,7 @@ i32 t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	i32                      high = get_damage_high();
 	i32                      damage = 0;
 	i32                      i;
-	i32                      target_id = 0;
+	i32                      target_id = k_no_battlefield_id;
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
 	if (creature != NULL)
@@ -1704,6 +1713,16 @@ i32 t_combat_creature::get_morale() const
 	return morale;
 }
 
+// How wide a blow at several enemies spreads, half of the arc to each side. The cells of a creature
+// C of 3 x 3 cells with three heads, which strikes to the northeast with an arc of 135 degrees:
+//
+//     . . . x x x x x . . .     row - 1 is above
+//     . . x x x x x x x . .
+//     . x x x x x x x x x .     4 cells far: 2 more than the
+//     . x x x x x x x x x .     range of its attack
+//     . . . x C C C x . . .
+//     . . . . C C C . . . .
+//     . . . . C C C . . . .
 i32 t_combat_creature::get_arc_attack() const
 {
 	i32 arc = 90;
@@ -1726,6 +1745,17 @@ i32 t_combat_creature::get_arc_threat() const
 	return arc;
 }
 
+// The cells in which the creature hinders others, by the direction in which it looks. For one of
+// 3 x 3 cells with a range of 2 and an arc of 200 degrees:
+//
+//     northeast            east
+//     . . x x x . .        . . x x x . .     row - 1 is above, column + 1 to the right
+//     . x x x x x .        . x x x x x .
+//     x x C C C x x        . . C C C x x
+//     x x C C C x x        . . C C C x x
+//     . . C C C . .        . . C C C x x
+//     . . . . . . .        . . . . . x .
+//     . . . . . . .        . . . . . . .
 t_threat_footprint const& t_combat_creature::get_threat_footprint() const
 {
 	i32 size = get_attack_range() * 2 + get_footprint_size();
@@ -2602,7 +2632,7 @@ i32 t_combat_creature::add_damage(i32 damage, t_combat_creature* attacker, bool 
 
 void t_combat_creature::check_morale()
 {
-	m_morale_roll = get_battlefield().get_random()(10, 0, get_battlefield_id(), k_combat_random_morale);
+	m_morale_roll = get_battlefield().get_random()(10, k_no_battlefield_id, get_battlefield_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
@@ -2624,6 +2654,13 @@ static i32 const k_morale_speed = 1000; // more than any speed
 
 // The order of the creatures in a round: all with bad morale come after the others, those with good
 // morale before, and creatures that wait act in the reverse order at the end.
+//
+//     2000 + s   1000 + s      s    |    -s     -1000 - s  -2000 - s
+//     ---+-----------+---------+----|-----+---------+----------+---->  the last
+//       good       normal     bad   |    bad      normal     good
+//           have not acted yet      |        wait
+//
+// s is the speed. Among those that wait the slow ones come before the fast ones.
 i32 t_combat_creature::get_adjusted_speed() const
 {
 	i32 speed = get_speed();
@@ -2822,7 +2859,7 @@ void t_combat_creature::check_blocking()
 		return;
 	if (m_block_chance <= 0)
 		return;
-	if (get_battlefield().get_random()(100, get_battlefield_id(), 0, k_combat_random_block) >= m_block_chance)
+	if (get_battlefield().get_random()(100, get_battlefield_id(), k_no_battlefield_id, k_combat_random_block) >= m_block_chance)
 		return;
 	m_blocking = true;
 }
@@ -3347,7 +3384,7 @@ bool t_combat_creature::is_giant() const
 {
 	t_creature_type type = get_creature_type();
 
-	return type != k_creature_none && get_traits(type).level >= 4;
+	return type != k_creature_none && get_traits(type).level >= k_highest_creature_level;
 }
 
 i32 t_combat_creature::get_normal_alpha() const
@@ -3896,7 +3933,7 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 		t_combat_creature_list::iterator end = battlefield.creatures_end();
 		i32                              i;
 
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_attack_type_count; i++)
 			m_ai_data->threat_type_weights[i] = 0.0;
 		for (; it != end; ++it)
 		{
@@ -3914,30 +3951,30 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 			i32 low = creature->get_damage_low();
 			i32 high = creature->get_damage_high();
 			i32 damage = (low + high) * creature->get_number() / 2;
-			i32 damages[2];
+			i32 damages[k_attack_type_count];
 
-			for (i = 0; i < 2; i++)
+			for (i = 0; i < k_attack_type_count; i++)
 			{
-				if (i == 1 && !battlefield.can_shoot(*creature))
+				if (i == k_ranged_attack && !battlefield.can_shoot(*creature))
 					damages[i] = 0;
 				else
 				{
-					damages[i] = damage * (creature->get_attacks(i != 0) + 1) / 2;
-					damages[i] = creature->adjust_attack_damage(damages[i], *this, i != 0, creature->get_combat_movement(),
-                                                 k_wall_bonus_none);
+					damages[i] = damage * (creature->get_attacks(i != k_melee_attack) + 1) / 2;
+					damages[i] = creature->adjust_attack_damage(damages[i], *this, i != k_melee_attack,
+                                                 creature->get_combat_movement(), k_wall_bonus_none);
 				}
 			}
-			if (damages[0] > damages[1])
-				m_ai_data->threat_type_weights[0] += damages[0];
+			if (damages[k_melee_attack] > damages[k_ranged_attack])
+				m_ai_data->threat_type_weights[k_melee_attack] += damages[k_melee_attack];
 			else
-				m_ai_data->threat_type_weights[1] += damages[1];
+				m_ai_data->threat_type_weights[k_ranged_attack] += damages[k_ranged_attack];
 		}
 
-		double total = m_ai_data->threat_type_weights[0] + m_ai_data->threat_type_weights[1];
+		double total = m_ai_data->threat_type_weights[k_melee_attack] + m_ai_data->threat_type_weights[k_ranged_attack];
 
 		if (total != 0.0)
 		{
-			for (i = 0; i < 2; i++)
+			for (i = 0; i < k_attack_type_count; i++)
 				m_ai_data->threat_type_weights[i] /= total;
 		}
 	}
@@ -4471,11 +4508,11 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	// A hero without a place in the army is looked for: it can have joined during the combat.
 	if (place < 0 && get_hero() != NULL)
 	{
-		for (i32 i = 0; i < 2; i++)
+		for (i32 i = 0; i < k_combat_side_count; i++)
 		{
 			i32 j;
 
-			defender = i != 0;
+			defender = i != k_combat_side_attacker;
 
 			t_creature_array const& army = battlefield.get_army(defender);
 

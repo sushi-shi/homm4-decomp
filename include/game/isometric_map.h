@@ -168,6 +168,21 @@ protected:
 	}
 
 	i32                 m_levels;
+	// Row after row without the cells that the view does not show, and the levels one behind the
+	// other, m_cell_count values each. A cell stands at column + offset + level * m_cell_count,
+	// with the numbers that t_isometric_map_row_data has for its row. A map of six tiles on a side
+	// has 24 cells:
+	//
+	//     column   0  1  2  3  4  5     start  end  offset
+	//     row 0    .  .  0  1  .  .       2     4     -2
+	//         1    .  2  3  4  5  .       1     5      1
+	//         2    6  7  8  9 10 11       0     6      6
+	//         3   12 13 14 15 16 17       0     6     12
+	//         4    . 18 19 20 21  .       1     5     17
+	//         5    .  . 22 23  .  .       2     4     20
+	//
+	// Such a map stands on its corner on the screen, and the view is a rectangle whose sides cut
+	// off the four corners.
 	std::vector<t_type> m_values;
 };
 

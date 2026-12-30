@@ -1,6 +1,7 @@
 #include "precompiled.h"
 
 #include "battlefield_metrics.h"
+#include "screen_resolution.h"
 
 #include <assert.h>
 
@@ -16,9 +17,9 @@ t_battlefield_view_size const& get_battlefield_view_size(t_battlefield_view_size
 {
 	assert(id >= 0 && id < k_battlefield_view_size_count);
 	static t_battlefield_view_size sizes[k_battlefield_view_size_count] = {
-		t_screen_point(691, 600),
-		t_screen_point(885, 768),
-		t_screen_point(1180, 1024)
+		t_screen_point(691, k_low_resolution_height),
+		t_screen_point(885, k_medium_resolution_height),
+		t_screen_point(k_battlefield_width, k_battlefield_height)
 	};
 
 	return sizes[id];
@@ -26,10 +27,10 @@ t_battlefield_view_size const& get_battlefield_view_size(t_battlefield_view_size
 
 t_battlefield_view_size_id compute_view_size_id(t_screen_point const& screen_size)
 {
-	if (screen_size == t_screen_point(800, 600))
+	if (screen_size == t_screen_point(k_low_resolution_width, k_low_resolution_height))
 		return k_battlefield_view_800;
-	if (screen_size == t_screen_point(1024, 768))
+	if (screen_size == t_screen_point(k_medium_resolution_width, k_medium_resolution_height))
 		return k_battlefield_view_1024;
-	assert(screen_size == t_screen_point(1280, 1024));
+	assert(screen_size == t_screen_point(k_high_resolution_width, k_high_resolution_height));
 	return k_battlefield_view_1280;
 }

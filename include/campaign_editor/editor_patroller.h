@@ -9,10 +9,16 @@
 
 // The panel and the map reader use the same bounds. The starting radius of a
 // guard also identifies an army without a patrol of its own in version 4.
+//
+//   radius in the file    -1   0   1   2   3   4   5   6  ...  40  41
+//   guard                  .   .   3   3   3   4   5   .   .    .   .
+//   wander                 oo  .   3   3   3   4   5   6  ...  40   .
+//
+// The number below is the radius that the editor takes, oo k_unlimited_patrol_radius, and a dot an
+// error. The slider has the place 41 for no limit.
 i32 const k_min_patrol_radius = 3;
 i32 const k_max_guard_radius = 5;
 i32 const k_max_wander_radius = 40;
-i32 const k_unlimited_patrol_radius = -1;
 i32 const k_default_guard_radius = 5;
 
 class t_editor_patrol_info
@@ -31,7 +37,7 @@ public:
 	{
 	}
 
-	i32 get_radius() const // -1 without a limit, only for one who wanders
+	i32 get_radius() const // k_unlimited_patrol_radius only for one who wanders
 	{
 		return m_radius;
 	}

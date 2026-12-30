@@ -47,6 +47,8 @@ enum t_image_sequence_type
 	k_sequence_with_base // a base frame or a base shadow lies under all frames
 };
 
+i32 const k_no_base_layer = -1; // in place of the number of the base frame or of the base shadow
+
 class t_image_sequence_base_base
 {
 	friend class t_image_sequence;
@@ -63,7 +65,7 @@ public:
 	{
 		return std::numeric_limits<u32>::max();
 	}
-	// The layer below all frames, or -1.
+	// The layer below all frames, or k_no_base_layer.
 	i16 get_base_frame() const
 	{
 		return m_base_frame;
@@ -101,7 +103,7 @@ public:
 
 		t_screen_rect rect = get_layer_base(index).get_rect();
 
-		if (m_sequence_type == k_sequence_simple || m_base_frame == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_frame == k_no_base_layer)
 			return rect + get_offset();
 		rect = get_extent(rect, get_layer_base(m_base_frame).get_rect());
 		return rect + get_offset();
@@ -129,7 +131,7 @@ public:
 
 		t_screen_rect rect = get_layer_base(index).get_rect();
 
-		if (m_sequence_type == k_sequence_simple || m_base_shadow == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_shadow == k_no_base_layer)
 			return rect + get_offset();
 		rect = get_extent(rect, get_layer_base(m_base_shadow).get_rect());
 		return rect + get_offset();
@@ -139,7 +141,7 @@ public:
 	{
 		u32 index = get_frame_index(frame_num);
 
-		if (m_sequence_type == k_sequence_simple || m_base_frame == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_frame == k_no_base_layer)
 			return index != empty_frame_index() && get_layer_base(index).contains(point - get_offset());
 		if (m_sequence_type == k_sequence_with_base)
 			return index != empty_frame_index()
@@ -223,8 +225,8 @@ template <class t_group>
 t_image_sequence_base<t_group>::t_image_sequence_base()
 {
 	m_sequence_type = k_sequence_simple;
-	m_base_frame = -1;
-	m_base_shadow = -1;
+	m_base_frame = k_no_base_layer;
+	m_base_shadow = k_no_base_layer;
 	m_draw_base_frame = true;
 }
 
@@ -308,7 +310,7 @@ public:
 			return;
 		if (g_disable_base_frames_drawing == true)
 			return;
-		if (m_base_frame == -1)
+		if (m_base_frame == k_no_base_layer)
 			return;
 		assert(m_base_frame < m_frames.size());
 
@@ -323,7 +325,7 @@ public:
 			return;
 		if (g_disable_base_frames_drawing == true)
 			return;
-		if (m_base_frame == -1)
+		if (m_base_frame == k_no_base_layer)
 			return;
 		assert(m_base_frame < m_frames.size());
 
@@ -339,7 +341,7 @@ public:
 			return;
 		if (g_disable_base_shadow_drawing == true)
 			return;
-		if (m_base_shadow == -1)
+		if (m_base_shadow == k_no_base_layer)
 			return;
 		assert(m_base_shadow < m_frames.size());
 
@@ -354,7 +356,7 @@ public:
 			return;
 		if (g_disable_base_shadow_drawing == true)
 			return;
-		if (m_base_shadow == -1)
+		if (m_base_shadow == k_no_base_layer)
 			return;
 		assert(m_base_shadow < m_frames.size());
 

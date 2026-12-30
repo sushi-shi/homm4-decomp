@@ -2,7 +2,7 @@
 
 [Optional engine fixes](optional-fixes.md) | [Errors in the original game](bugs.md)
 
-Each of the 516 places that the source marks, by the file it stands in and the beginning of its comment. A fixed one is in a row of [the tables](optional-fixes.md) that names its file; the others are in the groups of ["What stays"](optional-fixes.md#what-stays).
+Each of the 522 places that the source marks, by the file it stands in and the beginning of its comment. A fixed one is in a row of [the tables](optional-fixes.md) that names its file; the others are in the groups of ["What stays"](optional-fixes.md#what-stays).
 
 ## Fixed with `HOMM4_FIX_BUGS`
 
@@ -323,7 +323,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 
 ## A text and a number that disagree
 
-32 places.
+33 places.
 
 | File | The comment begins |
 | --- | --- |
@@ -332,6 +332,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 | [adv_fountain.cpp](../src/game/adv_fountain.cpp) | The dialog shows 20 percent more damage or hit points and 2 points of speed. The spells give 25 percent and 3 ... |
 | [attack.cpp](../src/game/attack.cpp) | The text of the evil eye names Magic Leech, which is not here. That of the ability says Chaos or Death, but ... |
 | [battlefield.cpp](../src/game/battlefield.cpp) | The text of the ability says that all hit points come back. For the Troll with its 45 the 50 do that, for the ... |
+| [combat_obstacle_placer.cpp](../src/game/combat_obstacle_placer.cpp) | The table spells some kinds otherwise than the list of keywords does, and a column or a row with an ... |
 | [default_artifacts.cpp](../src/game/default_artifacts.cpp) | The text says that the four pieces can be joined to the Statue of Legion. Nothing in the game asks for ... |
 | [default_artifacts.cpp](../src/game/default_artifacts.cpp) | The text says that all friendly targets are immune to Fear. The heroes are not, not even the one who wears ... |
 | [default_artifacts.cpp](../src/game/default_artifacts.cpp) | The text says all Chaos spells that do direct damage. Fireball is missing. |
@@ -386,7 +387,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 
 ## Not saved, or saved too narrow
 
-15 places.
+16 places.
 
 | File | The comment begins |
 | --- | --- |
@@ -400,6 +401,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 | [adventure_map.cpp](../src/game/adventure_map.cpp) | The numbers of the scripts lose their upper 16 bits: 100,000 is -31,072 after the game is loaded. |
 | [army.cpp](../src/game/army.cpp) | That the army sleeps is not saved, so it is awake after a game is loaded. |
 | [battlefield.cpp](../src/game/battlefield.cpp) | M_used_town_gate and m_removed_creatures are not saved. If a combat is saved while the summoned creatures of ... |
+| [battlefield.cpp](../src/game/battlefield.cpp) | Nobody calls mark_gate here. If somebody stands in the open gate of a castle, its cells have lost their ... |
 | [player.cpp](../src/game/player.cpp) | The points for battles, the number of battles won and that of quests completed are not saved. So the score at ... |
 | [script_adjust_hero_attribute.cpp](../src/game/script_adjust_hero_attribute.cpp) | A saved game has the adjustment a second time, as one byte, and that one counts. So what is more than 127 or ... |
 | [script_adjust_population.cpp](../src/game/script_adjust_population.cpp) | A decrease loses its sign in a saved game. After loading, -5 is 65531. |
@@ -551,13 +553,14 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 
 ## Drawing, sound and film
 
-24 places.
+26 places.
 
 | File | The comment begins |
 | --- | --- |
 | [adventure_frame.cpp](../src/game/adventure_frame.cpp) | The music from before the turn comes back in any case, also when do_end_turn() has begun that of the next ... |
 | [angle.cpp](../src/game/angle.cpp) | The height has to be doubled for that and not halved. From (0, 0) to (100, 50) the screen shows a row of ... |
 | [battlefield.cpp](../src/game/battlefield.cpp) | The direction that the creature turns to is lost here. |
+| [battlefield.cpp](../src/game/battlefield.cpp) | The height is halved here as in get_map_angle, where it has to be doubled, so the angle of the mouse round ... |
 | [battlefield_window.cpp](../src/game/battlefield_window.cpp) | Only the first part of an object is drawn into the picture of the ground, and remove_object takes all parts ... |
 | [bink_wrapper.cpp](../src/game/bink_wrapper.cpp) | A film that is played once ends two pictures early. Bink counts from 1, and FrameNum is the picture that ... |
 | [castle_window.cpp](../src/game/castle_window.cpp) | The color was meant for the text window, the text has no place for it. |
@@ -575,6 +578,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 | [scroll_menu.cpp](../src/game/scroll_menu.cpp) | An item gets the event with the point in the menu. The point in the item is computed for nothing. |
 | [sorted_clip_list.cpp](../src/game/sorted_clip_list.cpp) | The right and the bottom edge of a rectangle lie outside, so the areas do not touch, and a rectangle that ... |
 | [sorted_clip_list.cpp](../src/game/sorted_clip_list.cpp) | Rectangles that lie outside only in part are clipped if the tree is used, and stay as they are if not. |
+| [sound.cpp](../src/game/sound.cpp) | The silence is always 0. In samples of 8 bits that is the lowest value, and the middle is 128. So the end ... |
 | [spell_displacement.cpp](../src/game/spell_displacement.cpp) | M_cursor_direction is never set, so each move of the mouse makes a new cursor. |
 | [text_edit_window.cpp](../src/game/text_edit_window.cpp) | The color is not converted to one of 16 bits. The player sees it only where the text is not black, in the ... |
 | [town_window.cpp](../src/game/town_window.cpp) | The window gets the size of the animation alone, not that of both. |
@@ -582,7 +586,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 
 ## Nothing comes of it
 
-27 places.
+29 places.
 
 | File | The comment begins |
 | --- | --- |
@@ -592,9 +596,11 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 | [adventure_map.cpp](../src/game/adventure_map.cpp) | These are the armies of this map, not those of the copy. Nothing comes of it: an army of the copy that an ... |
 | [adventure_path_finder.cpp](../src/game/adventure_path_finder.cpp) | The answer is meant to be kept, but m_boat_checked never becomes true, so it is worked out every time. |
 | [adventure_sounds.cpp](../src/game/adventure_sounds.cpp) | The name of the sound of a magi has a space at the end. Nothing asks for it. |
+| [battlefield.cpp](../src/game/battlefield.cpp) | The line begins at 99 percent, so that a way that costs 501 to 524 takes damage ... |
 | [bitmap_layer.cpp](../src/game/bitmap_layer.cpp) | An opaque layer that is cut to an uneven shape becomes one with a transparent color, so its pixels of color 0 ... |
 | [building_traits.cpp](../src/game/building_traits.cpp) | The second loop counts towns instead of buildings. Nothing has a name yet, so it does no harm. |
 | [button.cpp](../src/game/button.cpp) | Calls key_down where key_press is meant. The children of a button are images and texts, and none of them ... |
+| [combat_actor_model_definition.cpp](../src/game/combat_actor_model_definition.cpp) | For older files a missile starts at half of the footprint in cells, where 16ths of a cell are counted, so ... |
 | [combat_area_shader.cpp](../src/game/combat_area_shader.cpp) | The last row and the last column of pixels of the window never get a color. The right and the bottom edge of ... |
 | [combat_non_blocking_message_displayer.cpp](../src/game/combat_non_blocking_message_displayer.cpp) | A message of higher priority than the shown one is refused, not one of lower priority. The two messages that ... |
 | [creature_array_window.cpp](../src/game/creature_array_window.cpp) | 7 is no slot, but it gets through. Nobody asks for it. |

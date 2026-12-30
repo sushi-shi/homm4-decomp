@@ -32,7 +32,7 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 	if (has_id)
 		m_id = m_battlefield.get_new_stationary_object_id();
 	else
-		m_id = 0;
+		m_id = k_no_stationary_object_id;
 }
 
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefield, t_compound_object* object)

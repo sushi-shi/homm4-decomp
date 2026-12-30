@@ -16,7 +16,22 @@
 
 namespace
 {
+	// The columns of the table of the skills.
+	enum t_skill_column
+	{
+		k_column_keyword,
+		k_column_name,
+		k_column_help_text
+	};
+
 	i32 const k_secondary_skill_count = 3; // of each primary skill
+
+	// The columns of the tables in set_requirements().
+	enum t_skill_family_column
+	{
+		k_family_primary,
+		k_family_secondary // k_secondary_skill_count of them
+	};
 
 	// A skill at one mastery.
 	struct t_skill_properties
@@ -93,6 +108,22 @@ namespace
 	i32 const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
+	//
+	// B is basic, A advanced, E expert, M master and G grandmaster:
+	//
+	//      mastery of ...             B  A  E  M  G     needs this mastery of ...
+	//      a secondary skill of might B  B  A  A  E     its primary skill
+	//      Stealth                    B  A  E  M  G     Scouting
+	//      a school of magic          -  B  A  E  G     its first secondary skill
+	//                                 -  -  B  E  G     and its second one
+	//      its first secondary skill  B  A  E  M  M     the school
+	//      its second one             A  E  E  M  M     the school
+	//      its third one              B  B  A  A  E     the school
+	//      Tactics                    -  -  B  A  E     Offense and Defense
+	//      Scouting                   -  -  B  A  M     Pathfinding
+	//      Nobility                   -  -  B  A  E     Estates and Mining
+	//
+	// The last three rows stand in set_requirements(), with the order of the secondary skills.
 	t_skill_mastery const k_secondary_masteries[k_skill_mastery_count] =
 		{ k_mastery_basic, k_mastery_basic, k_mastery_advanced, k_mastery_advanced, k_mastery_expert };
 	t_skill_mastery const k_stealth_masteries[k_skill_mastery_count] =
@@ -220,13 +251,13 @@ static void set_magic_requirements(t_skill_type primary, t_skill_type const* sec
 static void set_requirements()
 {
 	// Each primary skill with its secondary skills.
-	t_skill_type const k_secular_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_secular_skills[][k_family_secondary + k_secondary_skill_count] = {
 		{ k_skill_tactics, k_skill_offense, k_skill_defense, k_skill_leadership },
 		{ k_skill_toughness, k_skill_combat, k_skill_archery, k_skill_resistance },
 		{ k_skill_scouting, k_skill_pathfinding, k_skill_seamanship, k_skill_stealth },
 		{ k_skill_nobility, k_skill_estates, k_skill_mining, k_skill_diplomacy },
 	};
-	t_skill_type const k_magic_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_magic_skills[][k_family_secondary + k_secondary_skill_count] = {
 		{ k_skill_life, k_skill_healing, k_skill_spirit, k_skill_resurrection },
 		{ k_skill_order, k_skill_enchantment, k_skill_mind, k_skill_charm },
 		{ k_skill_death, k_skill_black, k_skill_demonology, k_skill_necromancy },
@@ -236,9 +267,9 @@ static void set_requirements()
 	i32                i;
 
 	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
-		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
+		set_secular_requirements(k_secular_skills[i][k_family_primary], k_secular_skills[i] + k_family_secondary);
 	for (i = 0; i < ELEMENTS_OF(k_magic_skills); i++)
-		set_magic_requirements(k_magic_skills[i][0], k_magic_skills[i] + 1);
+		set_magic_requirements(k_magic_skills[i][k_family_primary], k_magic_skills[i] + k_family_secondary);
 
 	// Stealth alone needs the same mastery of its primary skill.
 	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; mastery = t_skill_mastery(mastery + 1))
@@ -297,13 +328,13 @@ static void read_table()
 	row++; // without effect: the loop reads the headings too, and set_properties finds no skill for them
 	for (row = table->begin(); row != table->end(); row++)
 	{
-		bool is_empty = (*row)[0].empty();
+		bool is_empty = (*row)[k_column_keyword].empty();
 
 		if (is_empty)
 			continue;
-		properties.keyword = (*row)[0];
-		properties.name = (*row)[1];
-		properties.help_text = (*row)[2];
+		properties.keyword = (*row)[k_column_keyword];
+		properties.name = (*row)[k_column_name];
+		properties.help_text = (*row)[k_column_help_text];
 		list.push_back(properties);
 	}
 	std::sort(list.begin(), list.end(), t_sort_properties());

@@ -21,6 +21,12 @@ class t_toggle_button;
 class t_dialog_options_base : public t_window
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps);
 
 	// Whether the scrollbar was moved, even if it stands where it was: the two
@@ -47,6 +53,9 @@ protected:
 	void             combat_speed_change(t_scrollbar* scrollbar, i32 position);
 	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of
 	// two. "Linear" is the percentage here, not the position of the scrollbar.
+	//
+	//     position    -2   -1    0    1    2    3    4    5    6
+	//     percent     50   71  100  141  200  283  400  566  800
 	i32            convert_speed_from_linear(i32 speed);
 	i32            convert_speed_to_linear(i32 position);
 	void           create_scrollbars();

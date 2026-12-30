@@ -36,6 +36,7 @@
 #include "map_version.h"
 #include "options.h"
 #include "path_search_type.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "random.h"
 #include "respawn_point.h"
@@ -127,7 +128,7 @@ void t_army::init()
 	m_destination.level = -1;
 	m_destination.on_bridge = false;
 	m_partial_movement = 0;
-	m_owner_number = -1;
+	m_owner_number = k_no_player_number;
 	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
@@ -135,7 +136,7 @@ void t_army::init()
 	m_is_in_owner_graveyard_list = false;
 	m_is_in_owner_object_list = false;
 	m_scouting_range = 0;
-	m_ai_wander_direction = -1;
+	m_ai_wander_direction = k_no_wander_direction;
 	m_ai_importance = k_ai_importance_normal;
 	m_sleeping = false;
 	m_add_start_creatures = false;
@@ -877,7 +878,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		ok_dialog(k_text_gate_present);
 	}
 	else
-		frame->run_army_dialog(this, army, -1, true, t_handler());
+		frame->run_army_dialog(this, army, t_creature_array::k_no_slot, true, t_handler());
 }
 
 // The army has attacked this one.
@@ -1088,7 +1089,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 		m_initial_color = k_player_gray;
-	m_owner_number = -1;
+	m_owner_number = k_no_player_number;
 	if (version >= k_army_map_version_with_all_stacks)
 	{
 		if (!t_creature_array::read_from_map(stream))
@@ -1120,7 +1121,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		else
 		{
 			set_patrol_type(k_patrol_none);
-			set_patrol_radius(-1);
+			set_patrol_radius(k_unlimited_patrol_radius);
 		}
 	}
 	if (version >= k_army_map_version_with_events)
@@ -1194,7 +1195,7 @@ bool t_army::preplacement(t_adventure_map& map, i32 pass)
 
 	t_player* player = map.get_player(m_initial_color);
 
-	if (m_add_start_creatures && pass == 0)
+	if (m_add_start_creatures && pass == k_first_preplacement_pass)
 	{
 		t_town_type alignment = k_town_none;
 
@@ -1228,7 +1229,7 @@ void t_army::initialize(t_adventure_map& map)
 
 		add_to_owner_lists();
 		set_flag_color(owner->get_color());
-		on_owner_changed(m_owner_number, -1);
+		on_owner_changed(m_owner_number, k_no_player_number);
 	}
 	if (random(2) == 0)
 		set_direction(k_direction_southeast);
@@ -1309,7 +1310,7 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 	i32 team;
 
 	if (army.get_owner_number() < 0)
-		team = -1;
+		team = k_no_team;
 	else
 	{
 		t_player* army_owner = army.get_owner();
@@ -1682,16 +1683,16 @@ void t_army::compute_initial_alignment_and_xp()
 
 		// An empty place has no alignment. The original added its 0 one place in front of the table.
 		if (stack.get_alignment() >= 0)
-			experience[stack.get_alignment()] += stack.get_experience_value(-1);
+			experience[stack.get_alignment()] += stack.get_experience_value(k_whole_stack);
 		if (stack.get_hero() != NULL)
-			m_initial_hero_experience += stack.get_experience_value(-1);
+			m_initial_hero_experience += stack.get_experience_value(k_whole_stack);
 		else
 		{
 			t_creature* creature = stack.get_creature();
 
 			if (creature != NULL)
 			{
-				m_initial_creature_experience += creature->get_experience_value(-1);
+				m_initial_creature_experience += creature->get_experience_value(k_whole_stack);
 
 				t_creature_traits const& traits = get_traits(creature->get_creature_type());
 
@@ -1831,7 +1832,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		i32                     team;
 
 		if (army.get_owner() == NULL)
-			team = -1;
+			team = k_no_team;
 		else
 			team = army.get_owner()->get_team();
 		if (get_stealth_level() > tile.get_anti_stealth(team))

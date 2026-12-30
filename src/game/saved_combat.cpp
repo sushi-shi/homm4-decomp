@@ -15,6 +15,7 @@
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"
 #include "combat_results_listener.h"
+#include "combat_side.h"
 #include "combat_window.h"
 #include "external_string.h"
 #include "network_combat.h"
@@ -101,7 +102,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	{
 		if (!m_is_remote)
 		{
-			t_creature_array* armies[2] = {m_context->get_attacker(), m_context->get_defender()};
+			t_creature_array* armies[k_combat_side_count] = {m_context->get_attacker(), m_context->get_defender()};
 
 			m_escape_data.find_towns(map, armies, m_context->get_location(), m_context->get_town(), m_context->get_garrison());
 		}
@@ -119,6 +120,13 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	return m_battlefield->read(stream, m_context);
 }
 
+//      +---------+------+---------+-------------+-------------+------+-------------+
+//      | version | type | context | terrain map | escape data | seed | battlefield |
+//      +---------+------+---------+-------------+-------------+------+-------------+
+//           2       1                                            4                   bytes
+//
+// The type is that of the context and says which class reads it. Version 0 has no escape data and
+// no seed, version 1 has no seed.
 bool t_saved_combat::write(std::streambuf& stream) const
 {
 	put<u16>(stream, k_version);
@@ -336,12 +344,12 @@ bool t_combat_context::write(std::streambuf& stream) const
 
 	put<u16>(stream, 1);
 	if (m_garrison == NULL)
-		id = 0;
+		id = k_no_global_id;
 	else
 		id = m_garrison->get_global_id();
 	write_adventure_global_id(stream, id);
 	if (m_town == NULL)
-		id = 0;
+		id = k_no_global_id;
 	else
 		id = m_town->get_global_id();
 	write_adventure_global_id(stream, id);

@@ -87,12 +87,12 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 				switch (alpha_depth)
 				{
 				case 1:
-					if (data[source] == 0)
+					if (data[source] == k_transparent_pixel)
 						m_alpha[dest] = 0;
 					else
 						m_alpha[dest] = k_solid;
 					break;
-				case 4:
+				case k_alpha_bits:
 					if (source & 1)
 						m_alpha[dest] = (alpha_mask[source / 2] >> 4) * 17;
 					else
@@ -244,7 +244,7 @@ t_battlefield_preset_map::~t_battlefield_preset_map()
 void t_battlefield_preset_map::initialize_passability_map(i32 size, i32 tile_height, t_screen_point const& view_size)
 {
 	m_passability_map = NULL;
-	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, 0);
+	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, k_preset_cell_outside);
 }
 
 // Never called.

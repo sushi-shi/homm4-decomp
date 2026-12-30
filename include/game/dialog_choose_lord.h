@@ -24,6 +24,12 @@ class t_town_window;
 class t_dialog_choose_lord : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t_abstract_town* town, t_town_window* parent);
 
 	virtual void close_dialog();
@@ -31,12 +37,13 @@ public:
 private:
 	enum
 	{
-		k_display_count = 4 // the lines of the dialog
+		k_display_count = 4, // the lines of the dialog
+		k_no_hero = -1       // in a line
 	};
 
 	struct t_hero_display
 	{
-		i32                                                    hero; // its number, -1 if the line is empty
+		i32                                                    hero; // its number, or k_no_hero
 		t_counted_ptr<t_button>                                button;
 		std::list<t_counted_ptr<t_bitmap_layer_cache_window> > portraits;
 		t_counted_ptr<t_text_window>                           name;

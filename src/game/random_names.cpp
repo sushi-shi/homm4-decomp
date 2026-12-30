@@ -15,7 +15,16 @@
 
 namespace
 {
+	// The columns of the table, which has no headings: a list, and a name that belongs to it.
+	enum t_random_name_column
+	{
+		k_column_list,
+		k_column_name
+	};
+
 	t_pointer_cache<t_table> g_random_names_table("random_names");
+
+	i32 const k_any_subtype = -1; // the list is for all objects of the type
 
 	struct t_type_string
 	{
@@ -25,7 +34,7 @@ namespace
 		}
 
 		t_adv_object_type type;
-		i32               subtype; // -1 for all
+		i32               subtype; // or k_any_subtype
 		std::string       name;    // in the first column of the table
 	};
 }
@@ -38,10 +47,10 @@ static t_type_string const k_type_strings[] =
 	t_type_string(k_adv_object_town, k_town_nature, "nature_town"),
 	t_type_string(k_adv_object_town, k_town_chaos, "chaos_town"),
 	t_type_string(k_adv_object_town, k_town_might, "might_town"),
-	t_type_string(k_adv_object_teleporter_entrance, -1, "Teleporter_Entrance"),
-	t_type_string(k_adv_object_teleporter_exit, -1, "Teleporter_Exit"),
-	t_type_string(k_adv_object_ferry, -1, "Ferry"),
-	t_type_string(k_adv_object_gateway, -1, "Gateway"),
+	t_type_string(k_adv_object_teleporter_entrance, k_any_subtype, "Teleporter_Entrance"),
+	t_type_string(k_adv_object_teleporter_exit, k_any_subtype, "Teleporter_Exit"),
+	t_type_string(k_adv_object_ferry, k_any_subtype, "Ferry"),
+	t_type_string(k_adv_object_gateway, k_any_subtype, "Gateway"),
 };
 static i32 const k_type_string_count = ELEMENTS_OF(k_type_strings);
 
@@ -51,7 +60,7 @@ i32 get_random_name_list_index(t_qualified_adv_object_type const& type)
 
 	while (i < k_type_string_count
         && !(k_type_strings[i].type == type.get()
-             && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
+             && (k_type_strings[i].subtype == k_any_subtype || k_type_strings[i].subtype == type.major_subtype())))
 		i++;
 	if (i == k_type_string_count)
 		return -1;
@@ -74,8 +83,8 @@ t_string_vector const& get_random_name_list(i32 index)
 		{
 			for (i32 i = 0; i < k_type_string_count; i++)
 			{
-				if (string_insensitive_compare((*row)[0], k_type_strings[i].name) == 0)
-					s_lists[i].push_back((*row)[1]);
+				if (string_insensitive_compare((*row)[k_column_list], k_type_strings[i].name) == 0)
+					s_lists[i].push_back((*row)[k_column_name]);
 			}
 		}
 	}

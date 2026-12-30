@@ -16,7 +16,12 @@ class t_town;
 class t_buy_building_detail : public t_window, public t_adventure_frame_listener
 {
 public:
-	// The result of run_modal is 1 if the player buys the building.
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_buy
+	};
+
 	t_buy_building_detail(t_town* town, t_town_building building, t_window* parent, t_adventure_frame* frame);
 
 	virtual void close_dialog();

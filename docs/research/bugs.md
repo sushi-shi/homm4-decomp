@@ -146,6 +146,9 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **A creature in the open gate of a citadel or a castle fights as if it stood in the moat**: 25% less attack and 20% less defense. The
   game looks at the ground alone, and under the lowered bridge that is the moat. Let a defender stop in the gate, and compare the
   damage that the cursor promises with that one step farther inside. (read, `0x005F1CC0`, `0x005EE170`, `0x005F1ED0`)
+- **Quicksand on the bridge of a castle works only after loading.** While the gate stands open the game takes the bridge for grass
+  and leaves out the quicksand on it. The saved game does not say so. Let a defender stand in the open gate, cast Quicksand on the
+  bridge beside it, save and load: now a step there costs half of a turn. (read, `0x005780A0`, `0x006253E0`)
 
 ### Which spell ends which
 

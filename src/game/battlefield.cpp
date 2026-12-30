@@ -6153,6 +6153,10 @@ static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_bat
 // armies), version 5 the two counters for ids and the version of the objects, and version 6
 // the limits on Sanctuary. Without these a side that has a Sanctuary now may cast no new one
 // for three turns from here, and the other side is free.
+//
+// Retail bug: nobody calls mark_gate here. If somebody stands in the open gate of a castle, its
+// cells have lost their has_gate, which made the bridge count as grass. The moat costs a step no
+// more than grass, but quicksand on the bridge slows creatures down from now on.
 VA(0x005780a0, 0x9d3)
 bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {

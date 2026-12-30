@@ -38,6 +38,9 @@ static int const k_enemy_penalty = std::numeric_limits<int>::max(); // for the f
 
 static int const k_good_road_cost = 75; // of a step on any road but one of dirt, and on a bridge
 
+// The game shows no danger that is farther away, in cells. The name is ours.
+static int const k_max_shown_danger_radius = 3;
+
 // How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road
 // is k_basic_terrain_cost.
 static float const          k_barrier_weight = 10.0f;
@@ -224,9 +227,9 @@ void t_adventure_path_finder::initialize()
 
 	int radius = m_army->get_patrol_radius();
 
-	// The game shows no danger that is farther than three cells away.
-	if (m_path_type == k_path_search_shown_danger && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
-		radius = 3;
+	if (m_path_type == k_path_search_shown_danger
+	    && (m_army->get_patrol_type() == k_patrol_none || radius > k_max_shown_danger_radius))
+		radius = k_max_shown_danger_radius;
 	m_area_radius = radius + 1;
 	m_area_size = m_area_radius * 2 + 1;
 	if (m_army->get_army() != NULL)

@@ -502,7 +502,6 @@ bare number:in code	src/game/adventure_map.cpp	*set_id_counter(0x80000000);	A ga
 bare number:in code	src/game/adventure_map.cpp	*clockwise(direction, 3))*	Three eighths of a turn: the neighbour seen from the other cell.
 bare number:in code	src/game/adventure_map.cpp	player.gain(*	What the cheat gives.
 bare number:in code	src/game/adventure_map.cpp	int *chance = 50;	A percentage.
-bare number:in code	src/game/adventure_path_finder.cpp	*radius* 3*	The path that is shown needs only the danger near the army.
 bare number:in code	src/game/ai_value.cpp	*(best_*nse + 1) / 20 * k_tactics_values*	Always 0: it divides whole numbers.
 bare number:in code	src/game/ai_value.cpp	*get_skill(k_skill_offense)*	The comment above says what is wrong with it.
 bare number:in code	src/game/ai_value.cpp	*power*10*	The formula of the damage of a spell, by the skill and the level.

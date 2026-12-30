@@ -28,6 +28,7 @@
 #include "editor_script_target_names.h"
 #include "editor_scriptable_object.h"
 #include "editor_timed_event.h"
+#include "editor_town.h"
 #include "editor_triggerable_event.h"
 #include "enum_operators.h"
 #include "inventory.h"
@@ -40,7 +41,13 @@
 namespace
 {
 	using namespace dialogs;
-	using editor_test::check;
+	// The window shows what a command throws in a message box, over which the script goes on. So it is told here.
+	void check(bool ok, std::string const& description)
+	{
+		if (!ok)
+			std::cerr << description << '\n';
+		editor_test::check(ok, description);
+	}
 
 	using t_action_ptr = std::unique_ptr<t_editor_script_action>;
 
@@ -1061,8 +1068,23 @@ namespace
 		check(total > 0, "The installed maps have no scripts.");
 	}
 
-	// A script of an installed map: changed, saved, read back and undone.
-	void change_installed_script()
+	// The list of events that an Events page shows.
+	Dialog& event_list(Page& page)
+	{
+		for (auto* control : page.children())
+			if (control->kind() == Kind::Panel && control->isVisible())
+				return static_cast<Dialog&>(*control);
+		throw std::runtime_error("The page shows no list of events.");
+	}
+
+	// The panel in the dialog of an event.
+	Dialog& script_fields(Dialog& sheet)
+	{
+		return panel_of(editor_test::tab(sheet, IDD_EVENT_SCRIPT).get<Dialog>(IDD_SCRIPT_ACTION_PANE));
+	}
+
+	// An event of an installed map: its script changed through Map Properties, saved, read back and undone.
+	void change_installed_event()
 	{
 		editor_test::t_session session;
 		auto& window = session.window;
@@ -1089,38 +1111,85 @@ namespace
 		}
 		check(window.current(), "No installed map has such an event.");
 		auto& document = *window.current();
-		editor::t_edit_context context(document);
-		auto script_of = [&](editor::t_document const& from) -> t_editor_script_action const& {
-			auto const& events = std::as_const(from.map()).get_triggerable_events();
+		auto place = [&] {
+			auto const& events = std::as_const(document.map()).get_triggerable_events();
 
-			return std::find_if(events.begin(), events.end(), has_message)->get_script();
+			return i32(std::find_if(events.begin(), events.end(), has_message) - events.begin());
+		}();
+		auto script_of = [&](editor::t_document const& from) -> t_editor_script_action const& {
+			return std::as_const(from.map()).get_triggerable_events()[place].get_script();
 		};
 		auto original = script_of(document).clone();
-		auto script = original->clone();
 
-		session.player.then([](Dialog& dialog) {
-			auto& panel = fields(dialog, IDD_SCRIPT_DISPLAY_TEXT);
+		session.player.then([&](Dialog& dialog) {
+			auto& page = editor_test::tab(dialog, IDD_MAP_PROPERTIES_EVENTS);
+
+			choose(page, IDC_EVENT_CATEGORY, 1);
+			choose(event_list(page), IDC_EVENT_LIST, place);
+			press(event_list(page), IDC_EDIT_BUTTON);
+			press(dialog, IDOK);
+		});
+		session.player.then([](Dialog& event) {
+			auto& panel = script_fields(event);
 
 			type(panel, IDC_SCRIPT_DISPLAY_TEXT, "Beware of the editor.");
 			press(panel, IDC_NEW_BUTTON);
-			press(dialog, IDOK);
+			press(event, IDOK);
 		});
 		session.player.then([](Dialog& dialog) {
 			choose_kind(dialog, k_script_give_materials);
 			type(fields(dialog), IDC_SCRIPT_WOOD, "30");
 			press(dialog, IDOK);
 		});
-		check(editor::edit_action(script, k_script_context_global, context), "The script did not change.");
-		document.remember();
-		auto events = std::as_const(document.map()).get_triggerable_events();
+		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES) && session.player.isDone(), "The map's dialog did not open.");
+		auto const again = editor_test::reread(document);
+		auto const& script = dynamic_cast<t_editor_script_display_text const&>(script_of(*again));
+		i32 const count = dynamic_cast<t_editor_script_display_text const&>(*original).get_subaction_count();
 
-		std::find_if(events.begin(), events.end(), has_message)->set_script(script->clone());
-		document.map().swap_triggerable_events(events);
-		auto again = editor_test::reread(document);
-
-		check(script_of(*again).equals(*script) && !script->equals(*original), "The map lost the script.");
+		check(script.get_text() == "Beware of the editor." && script.get_subaction_count() == count + 1
+		      && script.get_subaction(count).get_type() == k_script_give_materials, "The map lost the script.");
 		check(window.command(ID_EDIT_UNDO) && script_of(document).equals(*original) && !window.hasChanges(),
 		      "The script could not be undone.");
+	}
+
+	// The scripts of a town know its buildings.
+	void change_installed_town()
+	{
+		editor_test::t_session session;
+		auto& window = session.window;
+		i32 const id = editor_test::open_with<t_editor_town>(window);
+		auto script_of = [&](editor::t_document const& from) -> t_editor_script_action const& {
+			return editor_test::object_of<t_editor_town>(from, id).get_built_in_event(0).get_script();
+		};
+		auto original = script_of(*window.current()).clone();
+		auto const town = editor_test::object_of<t_editor_town>(*window.current(), id).get_type();
+		auto building = k_building_none;
+
+		session.player.then([](Dialog& dialog) {
+			auto& page = editor_test::tab(dialog, IDD_TOWN_EVENTS);
+
+			choose(event_list(page), IDC_EVENT_LIST, 0);
+			press(event_list(page), IDC_EDIT_BUTTON);
+			press(dialog, IDOK);
+		});
+		session.player.then([&](Dialog& event) {
+			auto& pane = editor_test::tab(event, IDD_EVENT_SCRIPT).get<Dialog>(IDD_SCRIPT_ACTION_PANE);
+
+			choose_item(pane, IDC_ACTION_TYPE, k_script_build_building);
+			auto& buildings = panel_of(pane).get<Combo>(IDC_SCRIPT_BUILDING);
+
+			// The last one belongs to this kind of town alone.
+			choose(panel_of(pane), IDC_SCRIPT_BUILDING, buildings.count() - 1);
+			building = t_town_building(buildings.selectedData(k_building_none));
+			check(building >= k_building_seminary && buildings.text() == get_building_name(town, building),
+			      "The script does not know the town.");
+			press(event, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && session.player.isDone(), "The town's dialog did not open.");
+		check(script_of(*editor_test::reread(*window.current())).equals(t_editor_script_build_building(building)),
+		      "The town lost the script.");
+		check(window.command(ID_EDIT_UNDO) && script_of(*window.current()).equals(*original) && !window.hasChanges(),
+		      "The town's script could not be undone.");
 	}
 }
 
@@ -1139,5 +1208,6 @@ static editor_test::t_test const test("actions", [] {
 	show_message();
 	fight();
 	read_installed_scripts();
-	change_installed_script();
+	change_installed_event();
+	change_installed_town();
 });

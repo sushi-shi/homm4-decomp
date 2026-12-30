@@ -1206,7 +1206,7 @@ int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& 
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
 	if (entry == m_subtype_map.end())
-		return -1;
+		return k_no_subtype;
 	return entry->second;
 }
 
@@ -1237,7 +1237,7 @@ int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) 
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
 	if (entry == m_subtype_map.end())
-		return -1;
+		return k_no_subtype;
 	return entry->second;
 }
 

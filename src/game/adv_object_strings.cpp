@@ -86,7 +86,7 @@ namespace
 
 	void t_minor_type_strings::add(std::string const& minor_keyword, std::string const& keyword, std::string const& text)
 	{
-		int subtype = -1;
+		int subtype = k_no_subtype;
 
 		if (!minor_keyword.empty())
 			subtype = m_properties->get_subtype_value(minor_keyword);
@@ -131,7 +131,7 @@ namespace
 	void t_major_type_strings::add(std::string const& major_keyword, std::string const& minor_keyword,
 	                               std::string const& keyword, std::string const& text)
 	{
-		int subtype = -1;
+		int subtype = k_no_subtype;
 
 		if (!major_keyword.empty())
 			subtype = get_adv_object_type_properties(m_type).get_subtype_value(major_keyword);

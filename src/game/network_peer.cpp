@@ -125,6 +125,22 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	t_owned_array<char> buffer(new char[buffer_size]);
 	char*               data = buffer.get();
 
+	// What goes over the line, with the number of each byte above it:
+	//
+	//     in one piece    0   1      5
+	//                     +---+------+------------------------
+	//                     | 0 | size | the message, compressed
+	//                     +---+------+------------------------
+	//
+	//     in pieces       0   1                 5      9
+	//                     +---+-----------------+------+-----------------------------
+	//       the first     | 1 | compressed_size | size | the first max_payload bytes
+	//                     +---+-----------------+------+-----------------------------
+	//       the others    | 1 | the next max_payload bytes
+	//                     +---+--------------------------------
+	//
+	// The size is that of the message before it was compressed. The pieces share one compressed
+	// message, and the last of them has what is left of it.
 	if (in_one_piece)
 	{
 		*reinterpret_cast<bool*>(data) = false;

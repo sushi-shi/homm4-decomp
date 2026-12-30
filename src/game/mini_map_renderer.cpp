@@ -699,6 +699,17 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 //
 //     x = width * (column - row + map_size / 2) / map_size
 //     y = height * (row + column - map_size / 2) / map_size
+//
+// The corners of its footprint give the four sides of the rectangle:
+//
+//     +------+    top       the y of point
+//     | /\   |
+//     |/  \  |    left      the x of point + size.row
+//     |\   \ |
+//     | \   \|    right     the x of point + size.column
+//     |  \  /|
+//     |   \/ |
+//     +------+    bottom    the y of point + size
 VA(0x007a0800, 0xe4)
 t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) const
 {

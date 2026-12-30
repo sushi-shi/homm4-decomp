@@ -437,6 +437,11 @@ void t_player::initialize(bool is_computer, t_difficulty difficulty)
 {
 	int i;
 
+	// k_initial_budget: gold, then wood and ore, then each of the other four:
+	//
+	//                     novice       intermediate  advanced     expert       champion
+	//     a player        20000 20 10  15000 15  7   10000 10  5   5000 10  5      0 10  5
+	//     the computer        0 10  5   5000 10  5   10000 10  5  15000 15  7  20000 20 10
 	for (i = 0; i < k_material_count; i++)
 		m_funds[i] = k_initial_budget[is_computer][difficulty][i];
 	for (i = 0; i < k_key_count; i++)
@@ -1702,6 +1707,15 @@ void t_player::eliminate()
 
 // By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
 // and one and a half times the loser.
+//
+//     value of winner / value of loser
+//     0        0.333       0.5       0.666        1         1.5
+//     +----------+----------+----------+----------+----------+------->
+//     | column 0 |    1     |    2     |    3     |    4     | nothing
+//
+// The value is that of the experience, and each side is counted with what it has lost. A ratio on a
+// mark still belongs to the column on its left. The rows are small, medium, large and extra large
+// maps.
 DATA_AT(0x0098eb00)
 static int const k_victory_points[k_map_size_count][5] =
 {

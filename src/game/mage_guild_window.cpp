@@ -303,6 +303,16 @@ void t_mage_guild_window::create_hero_icons()
 }
 
 // The place of a spell on the two pages of the index.
+//
+//     m_current_page   level   of the town   of its first library   others
+//           0            1        1 2 3            4 5               6 7
+//                        2        1 2 3            4 5               6 7
+//           1            3        1 2              3 4               5 6
+//                        4        1 2              3                 4
+//                        5        1                2                 3
+//
+// A number is the one in the name of a layer, level_1_frame_3 for the third spell of the town's own
+// alignment at level 1. 0 stands for no place.
 DATA_AT(0x0098b480)
 static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3] =
 {

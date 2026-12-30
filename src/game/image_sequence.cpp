@@ -412,6 +412,14 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 // "base_shadow" lies under all frames and makes the sequence one with a base; any other layer is
 // left out. It fails when two layers want to be the picture, or the shadow, of the same frame,
 // and when no layer names a frame.
+//
+//     layers                       frame_info    0  1  2
+//       0  "frame 1 3"               frame       0  2  0
+//       1  "shadow 1 2 3"            shadow      1  1  1
+//       2  "frame 2"
+//       3  "base_shadow"           m_base_shadow 3
+//
+// The numbers in the names count from 1.
 VA(0x007492b0, 0x870)
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 {

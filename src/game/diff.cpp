@@ -132,6 +132,18 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 	}
 }
 
+// Makes the new data out of the old data and the difference, which is a row of parts:
+//
+//     +---+-------+
+//     | 0 | count |                            as many bytes of the old data stay
+//     +---+-------+-----------+-------------
+//     | 1 | new_count | old_count | bytes      these new_count bytes replace old_count old ones
+//     +---+-----------+-----------+---------
+//     | 2 |                                    the end
+//     +---+
+//
+// The kind of a part is one byte and each count four.
+//
 // Evidence: for (;;) and not while (true): the game repeats the first read at the end of the loop,
 // which the compiler does only for this form. The Mac version reads the type at the top, too.
 VA(0x007050a0, 0x1e0)

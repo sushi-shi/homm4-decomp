@@ -925,6 +925,13 @@ void t_new_map_dialog::read_directory(std::string const& path)
 // that are switched on. A column that is off gets an x of -100, which hides its heading and its
 // texts. The name takes all that is left, and a dividing line shows only if it does not lie
 // left of the first column.
+//
+//     0                 x                                         m_line_rect.right
+//     |                 |                                                         |
+//     | name            | size | difficulty | players | humans | allies | map type |
+//
+// Each `|` right of the name is a dividing line, and the columns behind them all have the width
+// m_column_width.
 VA(0x007b60b0, 0x4d2)
 void t_new_map_dialog::set_columns()
 {

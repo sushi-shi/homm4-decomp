@@ -234,6 +234,26 @@ void t_resource_file_dir::dispose(int offset, int length)
 	}
 }
 
+// An archive as the present version writes it. The directory lies wherever it fits, and the data of
+// the entries in the rest of the file:
+//
+//     0       3         4        8
+//     +-------+---------+--------+---------------+-----------+----------
+//     | "H4R" | version | offset | data and gaps | directory | data ...
+//     +-------+---------+--------+---------------+-----------+----------
+//                           |                    ^
+//                           +--------------------+
+//
+// The directory is the number of the entries in four bytes, and for each entry:
+//
+//     bytes   4        4        4         4      2 + n  2 + n       2 + n   4
+//             +--------+--------+---------+------+------+-----------+-------+-------------+
+//             | offset | length | in full | date | name | directory | alias | compression |
+//             +--------+--------+---------+------+------+-----------+-------+-------------+
+//
+// `in full` is the length without the compression. A text has its length in two bytes in front of
+// its letters. Version 2 has no alias, only versions 4 and 5 have the length in full, and only
+// version 5 has the kind of compression.
 VA(0x00801c00, 0x4af)
 bool t_resource_file_dir::write(std::streambuf& stream)
 {

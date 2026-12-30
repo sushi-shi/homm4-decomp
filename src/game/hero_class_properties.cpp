@@ -62,6 +62,27 @@ namespace
 		int m_weights[k_hero_class_count][k_skill_type_count];
 	};
 
+	// The first eleven are the classes of the towns, and a hero of one of them starts with the
+	// skills beside it. Each pair of primary skills makes one of the others (toughness is Combat on
+	// the screen):
+	//
+	//                toughness  scouting       nobility        life
+	//     tactics    general    field_marshal  lord_commander  crusader
+	//     toughness             ranger         warlord         paladin
+	//     scouting                             guildmaster     prophet
+	//     nobility                                             cardinal
+	//
+	//                order        death        chaos         nature
+	//     tactics    illusionist  reaver       pyromancer    warden
+	//     toughness  battle_mage  assassin     fireguard     green_knight
+	//     scouting   seer         ninja        fire_diviner  bard
+	//     nobility   wizard_king  dark_lord    witch_king    beast_lord
+	//     life       monk         dark_priest  heretic       summoner
+	//     order                   shadow_mage  wizard        enchanter
+	//     death                                lich          demonologist
+	//     chaos                                              warlock
+	//
+	// The archmage has all of the last five.
 	DATA_AT(0x00989440)
 	t_class_data const k_class_data[] =
 	{
@@ -116,6 +137,14 @@ namespace
 	};
 
 	// What the levels of a class with that many primary skills are worth less.
+	//
+	//     primary skills    1                   2           3  4  5
+	//     penalty           0                   1           3  3  3
+	//     classes           the first eleven    the pairs         archmage
+	//
+	// A skill counts for the primary skill that it belongs to, with 1 for basic to 5 for
+	// grandmaster. With 4 levels in the family of tactics and 3 in that of life a knight has 4, a
+	// priest 3 and a crusader 4 + 3 - 1 = 6, which is the most.
 	DATA_AT(0x00989a40)
 	int const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
 

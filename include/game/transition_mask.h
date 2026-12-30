@@ -17,6 +17,14 @@ class t_transition_mask
 {
 public:
 	// The first and the last row of each column.
+	//
+	//      column  0               32             63
+	//      row  0                 ##
+	//           7          ################
+	//          15  ################################
+	//          16  ################################
+	//          24          ################
+	//          31                 ##
 	static int const k_column_start[];
 	static int const k_column_stop[];
 
@@ -61,6 +69,13 @@ protected:
 	}
 
 	// Where each column starts in the data, for one bit and for four bits.
+	//
+	// Each column begins with a new byte, and its upper pixels have the lower bits:
+	//
+	//    columns         0..7   8..15   16..23     24..39     40..47   48..55   56..63
+	//    pixels          2..8  10..16   18..24   26..32..26   24..18   16..10    8..2
+	//    bytes, 1 bit     1       2        3          4          3        2        1     160 in all
+	//    bytes, 4 bits   1..4   5..8     9..12   13..16..13   12..9     8..5     4..1    544 in all
 	static int const k_offsets[][k_adventure_tile_width];
 
 	int            m_code;

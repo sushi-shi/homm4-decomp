@@ -33,7 +33,7 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 	if (has_id)
 		m_id = m_battlefield.get_new_stationary_object_id();
 	else
-		m_id = 0;
+		m_id = k_no_stationary_object_id;
 }
 
 VA(0x008766f0, 0x10d)

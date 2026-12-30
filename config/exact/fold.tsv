@@ -137,6 +137,7 @@ rva	unit	name
 0x105b50	adventure_spell	??_Gt_mire_targeter@?%c:\work\game\adventure_spell.cpp@@UAEPAXI@Z
 0x109480	adventure_spell_effect	?draw_shadow_to@t_adventure_spell_effect@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z
 0x109530	adventure_spell_effect	?get_subimage_depth_offset@t_adventure_spell_effect@@UBEHH@Z
+0x10a490	adventure_spell_effect	?get_rect@t_adventure_spell_effect@@$4PPPPPPPM@A@BE?AUt_screen_rect@@K@Z
 0x10af80	adventure_treasure_map	?on_view_moved@t_adventure_treasure_map@@MAEXHABUt_screen_point@@0@Z
 0x10b080	adventure_treasure_map	??0?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@ABV?$t_shared_ptr@V?$t_dib_section@G@@@@@Z
 0x10e5f0	ai_combat_data_cache	??1?$pair@HVt_combat_terrain_map@@@std@@QAE@XZ
@@ -471,7 +472,6 @@ rva	unit	name
 0x4e3fe5	libcmt/frame	?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 0x4ec069	libcmt/initcoll	___init_collate
 0x4ee648	libcmt/a_cmp	_strncnt
-0x4f1b50	libcpmt/wiostrea	?flush@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEAAV12@XZ
 0x4f3c40	libcpmt/wlocale	?do_truename@?$numpunct@G@std@@MBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
 0x4f4252	libcpmt/wlocale	?do_decimal_point@?$_Mpunct@G@std@@MBEGXZ
 0x4f4257	libcpmt/wlocale	?do_thousands_sep@?$_Mpunct@G@std@@MBEGXZ

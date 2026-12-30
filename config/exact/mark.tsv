@@ -9,8 +9,17 @@ rva	unit	name	ours	original
 0x59d178	adv_actor_model_cache	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	5	1
 0x59d558	adv_actor_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	1	5
 0x5a43a8	adventure_frame	??_R3?$t_abstract_resource_cache_data@Vt_button_bitmaps@@@@8	5	1
+0x5a8e38	basic_dialog	??_R3?$t_abstract_resource_cache_data@Vt_dialog_box_bitmaps@@@@8	1	5
 0x5a8f50	battlefield	??_R3?$t_ptr_cache_data@Vt_combat_castle@@@@8	1	5
+0x5aa880	battlefield_preset_map_cache	??_R3t_battlefield_preset_map_cache_data@@8	1	5
+0x5aa918	battlefield_preset_map_cache	??_R3?$t_abstract_resource_cache_data@Vt_battlefield_preset_map_in_game@@@@8	5	1
 0x5aaf08	bitmap_group_cache	??_R3t_scaled_bitmap_group_cache_data@?%C:\Work\game\bitmap_group_cache.cpp2754610759@@8	5	1
 0x5aafa0	bitmap_group_cache	??_R3t_bitmap_group_cache_data@@8	1	5
 0x5ab4d8	bitmap_raw_cache	??_R3t_bitmap_raw_cache_data@@8	1	5
+0x5ac308	campaign_file_header	??_R3?$t_ptr_cache_data@Vt_campaign_file@@@@8	1	5
+0x5ac418	campaign_file_header	??_R3?$t_abstract_resource_cache_data@Vt_campaign_file@@@@8	5	1
+0x5aef90	combat_obstacle_placer	??_R3?$t_abstract_resource_cache_data@Vt_combat_header_table@@@@8	5	1
+0x5b9bd0	heroes4	??_R3?$t_ptr_cache_data@Vt_string_table@@@@8	5	1
+0x5c2858	scaled_animation_cache	??_R3t_scaled_animation_cache_data@@8	5	1
 0x5c93d8	scrollbar	??_R3?$t_abstract_resource_cache_data@Vt_scrollbar_bitmaps@@@@8	5	1
+0x5cc700	town_window	??_R3t_layout_cache_data@?%C:\Work\game\town_window.cpp2264030838@@8	5	1

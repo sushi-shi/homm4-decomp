@@ -26,6 +26,15 @@ static int const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
 DATA_AT(0x0097ec30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
+// How much of the gate is left. The names are those of the keywords.
+enum t_gate_state
+{
+	k_gate_destroyed,
+	k_gate_heavy_damage,
+	k_gate_light_damage,
+	k_gate_intact
+};
+
 DATA_AT(0x00a5d880)
 static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
@@ -102,7 +111,7 @@ static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_
 {
 	std::string name;
 
-	assert(state >= 0 && state < 3);
+	assert(state >= 0 && state < k_gate_intact);
 	if (town_type == k_town_none)
 		name = "garrison.gate.";
 	else
@@ -146,7 +155,7 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 	if (state == old_state)
 		return;
 	change_model(get_gate_cache(m_town_type, m_level, state, battlefield.get_model_scale()));
-	if (state == 0)
+	if (state == k_gate_destroyed)
 		start_animation(battlefield, k_gate_animation_destroy, t_handler());
 }
 

@@ -143,6 +143,17 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 // In front of each neighbor stands a test whether it could reach the tile with any shift. With a
 // shift of 0 to 2 tiles and an edge of 2 it always can.
 //
+// What a neighbor covers of a square, by its shift and the row of the tile (- nothing, . partly, #
+// completely). Columns go the same way, and a neighbor over a corner needs both:
+//
+//     square of the neighbor    offset.row    tile.row  0 1 2 3
+//     row - 1                   0                       . . - -
+//                               1                       # . . -
+//                               2                       # # . .
+//     row + 1                   0                       . . # #
+//                               1                       - . . #
+//                               2                       - - . .
+//
 // Evidence: the debug build has two more calls in the loop that looks for the covering metatile,
 // and their sizes fit an assert. Its text is ours.
 VA(0x00795040, 0xc56)

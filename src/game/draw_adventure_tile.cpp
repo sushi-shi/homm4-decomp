@@ -199,6 +199,21 @@ namespace
 		return (color & g_alpha_16th_mask) >> 4;
 	}
 
+	// The light as a number of 17 bits. The step picks one of 33 mixtures of the color with its
+	// half, fourth, eighth and sixteenth: 0 is black, 16 leaves the color and 32 doubles it.
+	//
+	//     16         11 10       9 8          0
+	//     +------------+----------+-----------+
+	//     |    step    | quarters |  rounded  |
+	//     +------------+----------+-----------+
+	//
+	// The quarters say how many pixels of a square of two by two get the next step (#), so that
+	// lights between two steps look smooth:
+	//
+	//     quarters     0       1       2       3
+	//     even row    . .     . .     . #     . #
+	//     odd row     . .     . #     # .     # #
+	//
 	// Chosen for the match, not proven: a `break` in every case, a `default` in every switch, and
 	// `!= 0` in the tests of the masks.
 	//
@@ -349,6 +364,14 @@ namespace
 			break;
 		}
 
+		// The bit into which a color runs over is the lowest one of the next color. So the sum is
+		// made without the lowest bits (l), a color that ran over (o) gets all of its bits, and the
+		// lowest bits of the old color are put back. With five, six and five bits:
+		//
+		//     bit     16 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+		//     color    .  R  R  R  R  R  G  G  G  G  G  G  B  B  B  B  B
+		//     l        .  .  .  .  .  #  .  .  .  .  .  #  .  .  .  .  #
+		//     o        #  .  .  .  .  #  .  .  .  .  .  #  .  .  .  .  .
 		int          low_bits = color & g_low_bit_mask;
 		unsigned int result = color & g_inverted_low_bit_mask;
 

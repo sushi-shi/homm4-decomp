@@ -133,6 +133,29 @@ bool t_artifact_effect::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit(*this);
 }
 
+// How an effect stands in a file, behind the byte with its kind that the artifact writes:
+//
+//      +--------+---+--------------+-------- - -
+//      | target | 0 |    amount    | the part of the class
+//      +--------+---+--------------+-------- - -
+//          1      1         4        bytes
+//
+//      t_aligned_bonus_base        alignment 1, hit points 2, speed 1
+//      t_movement                  land 1, sea 1
+//      t_combat                    melee 1, ranged 1
+//      t_creature_growth           4 for each of 4 levels
+//      t_fragment                  artifact 2, count 1
+//      t_damage_bonus_base         melee 1, ranged 1, additional bonus 2, levels 1, type 1
+//      t_income                    4 for each of 7 materials
+//      t_single_spell              spell 2
+//      t_spell_with_attack_base    spell 2, melee 1, ranged 1
+//      t_spell_charges_base        spell 2, spell points 2, points per round 1
+//      t_skill_effect              skill 2
+//      t_spell_list_effect         count 2, then 2 for each spell
+//      t_spell_cost_base           the same, then percentage 1
+//
+// t_combined_effect has no target and no amount, but count 2, each effect with its kind, then
+// count 2 and 1 for each artifact.
 VA(0x00548960, 0xa9)
 bool t_artifact_effect::write(std::streambuf& stream) const
 {

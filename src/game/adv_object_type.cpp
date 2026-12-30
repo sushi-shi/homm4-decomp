@@ -1358,6 +1358,16 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 // Files name a type by its number and its keyword. If they do not fit, the keyword wins, unless
 // there is no such type in just this spelling. The same goes for the subtypes, but there the case
 // of the letters does not matter.
+//
+// The mine with the major subtype "sawmill" and the minor subtype "right":
+//
+//      +---+----+--------+---+-----------+---+---------+
+//      | 0 | 44 | "mine" | 1 | "sawmill" | 1 | "right" |
+//      +---+----+--------+---+-----------+---+---------+
+//    version    type      major subtype   minor subtype
+//
+// Each number has two bytes, and each word has its length in front, in two bytes as well. Where a
+// type has no subtypes, 0 and a word without letters stand in their place.
 VA(0x00465e50, 0x402)
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {

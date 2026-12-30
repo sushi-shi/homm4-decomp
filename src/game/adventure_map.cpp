@@ -1324,6 +1324,14 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
+// The file of a map has its parts in this order:
+//
+//      header -> events: timed, triggerable, continuous, placed -> obelisks -> players
+//      -> what is allowed: artifacts, heroes, skills, spells -> cut scenes
+//      -> artifacts to carry over -> importance for the computer players
+//      -> objects -> tiles -> heights of the corners
+//
+// Files of older versions lack some of them.
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
@@ -1489,6 +1497,16 @@ void t_adventure_map::clear_saved_combat()
 
 // Retail bug: m_cheater is not saved. After loading, the player has the full points and a name
 // again.
+//
+// The file of a saved game has its parts in this order:
+//
+//      header -> whose turn, day -> tiles -> heights of the corners -> artifacts, heroes in use
+//      -> players -> darkness of the teams -> events -> variables of the scripts
+//      -> deletion markers -> obelisks -> what is allowed: artifacts, heroes, skills, spells
+//      -> texts for victory and defeat -> creatures of the month -> computer players
+//      -> cut scenes -> what is carried over -> defeated heroes
+//      -> objects -> caravans -> replay -> a combat that was going on
+//      -> victory -> treasures of the obelisks -> time of the turn
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)

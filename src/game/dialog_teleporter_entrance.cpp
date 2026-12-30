@@ -28,6 +28,13 @@ t_bitmap_group_cache k_teleporter_icons("icons.teleporter"); // Dead in retail (
 
 int const k_exits_shown = 3;
 
+// What run_modal() returns; the names are ours. Nobody asks for it, all callers take the exit.
+enum
+{
+	k_result_cancel,
+	k_result_ok
+};
+
 VA(0x006f82e0, 0xcc)
 t_mini_map_marker_window::t_mini_map_marker_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
                                                    t_adventure_map_window* adventure_map_window, t_window* parent)
@@ -117,7 +124,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	if (exits.size() == 1)
 	{
 		m_selected_map = selected;
-		m_modal_result = 1;
+		m_modal_result = k_result_ok;
 		return;
 	}
 	m_selected_map = 0;
@@ -286,7 +293,7 @@ void t_dialog_teleporter_entrance::map_clicked(t_button* button, int index)
 
 void t_dialog_teleporter_entrance::ok_click(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
@@ -294,7 +301,7 @@ VA(0x006fa340, 0x1b)
 void t_dialog_teleporter_entrance::close_click(t_button* button)
 {
 	m_selected_map = -1;
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

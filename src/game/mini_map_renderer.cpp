@@ -410,7 +410,7 @@ namespace
 			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
 		}
 		else
-			color = 0;
+			color = k_black;
 		return color;
 	}
 
@@ -448,11 +448,11 @@ namespace
 		{
 			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
 			if (shroud_transition_map != NULL && transitions_to_unexplored(*shroud_transition_map, point))
-				color = alpha_blend16(color, 0, 5);
+				color = alpha_blend16(color, k_black, 5);
 		}
 		else
 		{
-			color = 0;
+			color = k_black;
 			if (shroud_transition_map != NULL && !shroud_transition_map->get_transitions(point).empty())
 				color = alpha_blend16(
 				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
@@ -692,7 +692,7 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		}
 	}
 	else
-		fill(*m_back_buffer, rect, 0);
+		fill(*m_back_buffer, rect, k_black);
 }
 
 // The area of all tiles below the object, rounded up to whole points. A corner of a tile lies at

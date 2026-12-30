@@ -12,6 +12,7 @@
 #include "abstract_tile.h"
 #include "adv_map_point.h"
 #include "cached_ptr.h"
+#include "convert_16_bit.h"
 #include "draw_adventure_tile.h"
 #include "map_point_2d.h"
 #include "metatile_map.h"
@@ -396,7 +397,7 @@ namespace draw_terrain_details
 				draw_grid(heights, dest, pos, clip_rect);
 		}
 		else
-			fill_adventure_tile(static_cast<unsigned short>(0), dest, pos, clip_rect, heights);
+			fill_adventure_tile(k_black, dest, pos, clip_rect, heights);
 	}
 
 	template <class t_map>

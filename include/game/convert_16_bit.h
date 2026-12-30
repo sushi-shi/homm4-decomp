@@ -44,6 +44,8 @@ extern int g_green_red_blue_16_bit_mask_shifted;
 
 void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigned short blue_mask);
 
+unsigned short const k_black = 0; // in each layout
+
 inline unsigned short convert_to_16_bit(int red, int green, int blue)
 {
 	return ((red << g_red_16_bit_shift) & g_red_16_bit_mask) | ((green << g_green_16_bit_shift) & g_green_16_bit_mask)

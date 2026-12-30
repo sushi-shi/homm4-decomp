@@ -256,7 +256,7 @@ namespace
 			switch (light)
 			{
 			case 0:
-				return 0;
+				return k_black;
 				break;
 			case 1:
 				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
@@ -308,7 +308,7 @@ namespace
 			default:
 				break;
 			}
-			return 0;
+			return k_black;
 		}
 
 		int more;

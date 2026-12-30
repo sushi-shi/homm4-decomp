@@ -1247,7 +1247,7 @@ namespace
 		case k_passability_color_water:
 			return g_water_color;
 		default:
-			return 0;
+			return k_black;
 		}
 	}
 
@@ -2325,7 +2325,7 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() < 0)
 			return;
@@ -2388,7 +2388,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() <= 0)
 			return;
@@ -2402,7 +2402,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() <= 0)
 			return;
@@ -2521,7 +2521,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() <= 0)
 			return;
@@ -2535,7 +2535,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() <= 0)
 			return;
@@ -2603,7 +2603,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() < 0)
 			return;
@@ -2839,7 +2839,7 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() < 0)
 			return;
@@ -3088,7 +3088,7 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() < 0)
 			return;
@@ -3147,7 +3147,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() <= 0)
 			return;
@@ -3161,7 +3161,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() <= 0)
 			return;
@@ -3291,7 +3291,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() <= 0)
 			return;
@@ -3305,7 +3305,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() <= 0)
 			return;

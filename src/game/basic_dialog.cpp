@@ -778,6 +778,10 @@ void t_basic_dialog::add_mana(int amount)
 	add_statistic("spell_points", amount, k_text_spell_points, false);
 }
 
+// What a dialog shows of artifacts, skills, spells, luck and morale stands in a square of so many
+// pixels, with a frame or without. The name is ours.
+int const k_display_icon_size = 52;
+
 VA(0x0055c300, 0x448)
 void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
 {
@@ -796,7 +800,7 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 	}
 
 	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
-	t_screen_rect                rect(0, 0, 52, 52);
+	t_screen_rect                rect(0, 0, k_display_icon_size, k_display_icon_size);
 	t_window*                    window = new t_window(rect, k_invisible, this);
 	t_screen_rect                icon_rect = frames->find("icon")->get_rect();
 
@@ -820,7 +824,7 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 VA(0x0055c750, 0x340)
 void t_basic_dialog::add_skill(t_skill const& skill, bool show_frame)
 {
-	t_screen_rect rect(0, 0, 52, 52);
+	t_screen_rect rect(0, 0, k_display_icon_size, k_display_icon_size);
 
 	if (!show_frame)
 	{
@@ -925,13 +929,13 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 
 	if (!show_frame)
 	{
-		window = new t_spell_icon_window(spell, t_screen_rect(0, 0, 52, 52), this);
+		window = new t_spell_icon_window(spell, t_screen_rect(0, 0, k_display_icon_size, k_display_icon_size), this);
 		add_display_window(window, get_spell_name(spell));
 		return;
 	}
 
 	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
-	t_screen_rect                rect(0, 0, 52, 52);
+	t_screen_rect                rect(0, 0, k_display_icon_size, k_display_icon_size);
 
 	window = new t_window(rect, k_invisible, this);
 
@@ -948,7 +952,7 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 VA(0x0055d680, 0xe3)
 void t_basic_dialog::add_luck(int amount)
 {
-	t_screen_rect rect(0, 0, 52, 52);
+	t_screen_rect rect(0, 0, k_display_icon_size, k_display_icon_size);
 	t_window*     window = new t_luck_icon_display(rect, this, amount);
 
 	add_display_window(window, format_string("%+i", amount));
@@ -957,7 +961,7 @@ void t_basic_dialog::add_luck(int amount)
 VA(0x0055d770, 0xe3)
 void t_basic_dialog::add_morale(int amount)
 {
-	t_screen_rect rect(0, 0, 52, 52);
+	t_screen_rect rect(0, 0, k_display_icon_size, k_display_icon_size);
 	t_window*     window = new t_morale_icon_display(rect, this, amount);
 
 	add_display_window(window, format_string("%+i", amount));

@@ -59,7 +59,7 @@ length of get_portrait_ids::portrait_ids[]	2	-	2	length	by sex, false and true
 length of t_adv_object_listing_window_base::OnToolTipText::tooltip_text	200	-	1	length	
 local -::digit_count::count	0	-	1	number	counter or start value
 local -::draw_tile::start	0	-	1	index	
-local -::get_button::button	0	-	1	no name	the button for no player
+local -::get_button::button	0	-	1	named	k_no_player_button
 local -::get_equipped_artifact_count::count	0	-	1	number	counter or start value
 local -::get_object_count::result	0	-	1	number	counter or start value
 local -::get_stack_count::count	0	-	1	number	counter or start value
@@ -415,7 +415,7 @@ parameter -::add_artifact_count(count)	1	-	1	amount
 parameter -::add_type(type)	0	k_road_none k_rock_none	0	named	names only, no bare number
 parameter -::digit_count(number)	0	-	1	number	counter or start value
 parameter -::get_max_rise(direction)	1	-	1	arithmetic	
-parameter -::get_player(button)	0	-	1	no name	the button for no player
+parameter -::get_player(button)	0	-	1	named	k_no_player_button
 parameter -::has_diagonal_gap(mask)	80	-	1	number	bits of a mask
 parameter -::has_diagonal_gap(mask)	160	-	1	number	bits of a mask
 parameter -::has_diagonal_gap(mask)	240	-	2	number	bits of a mask

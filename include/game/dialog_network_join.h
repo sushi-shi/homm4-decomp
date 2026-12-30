@@ -68,6 +68,12 @@ private:
 		k_row_array_size
 	};
 
+	// The id in a row without a game, and while no game is selected. The name is ours.
+	enum
+	{
+		k_no_server = 0
+	};
+
 	void           back_clicked(t_button* button);
 	void           clear_servers();
 	void           create_buttons();
@@ -104,7 +110,7 @@ private:
 	int                                  m_unknown_e4; // Dead in retail (never used)
 	std::vector<t_bitmap_group_window*>  m_difficulty_windows;
 	bool                                 m_is_tcp_ip;
-	std::vector<int>                     m_server_ids; // of the rows, 0 in an empty one
+	std::vector<int>                     m_server_ids; // of the rows
 	t_screen_point                       m_offset;     // from the pictures to the dialog
 	std::string                          m_password;
 	t_text_edit_window*                  m_password_edit;

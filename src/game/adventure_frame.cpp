@@ -4579,7 +4579,7 @@ void t_adventure_frame::puzzle_window()
 		return;
 	}
 
-	t_counted_ptr<t_puzzle_window> window = new t_puzzle_window(this, this, &m_map->get_local_player(), -1);
+	t_counted_ptr<t_puzzle_window> window = new t_puzzle_window(this, this, &m_map->get_local_player(), k_no_obelisk_color);
 
 	window->run_modal();
 }

@@ -21,6 +21,10 @@ class t_idle_processor;
 class t_player;
 class t_text_window;
 
+// Instead of a t_obelisk_color: the window begins with the first color that the map has. The name is
+// ours.
+int const k_no_obelisk_color = -1;
+
 class t_puzzle_window : public t_window, public t_adventure_frame_listener
 {
 public:
@@ -44,7 +48,7 @@ protected:
 	std::vector<t_counted_ptr<t_window> > m_pieces;
 	std::vector<t_blended_bitmap_window*> m_fading_pieces;
 	t_player*                             m_player;
-	int                                   m_selected_color; // -1 for none
+	int                                   m_selected_color; // or k_no_obelisk_color
 	t_adventure_treasure_map*             m_treasure_map; // NULL until the place of the artifact is known
 	t_text_window*                        m_text_window;
 }; // SIZE(t_puzzle_window, 0x118)

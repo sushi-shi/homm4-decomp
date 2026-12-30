@@ -4429,6 +4429,8 @@ std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& t_adventure_map::get
 	return m_subterranean_gates;
 }
 
+int const k_all_obelisk_colors = -1; // the name is ours
+
 // Dead in retail (never called).
 //
 // Evidence: the distances of the calls in the debug build. That the value for all colors is -1 is
@@ -4439,7 +4441,7 @@ std::vector<t_adv_obelisk> t_adventure_map::get_obelisk_list(int color)
 
 	for (int i = 0; i < m_obelisks.size(); i++)
 	{
-		if (color == -1)
+		if (color == k_all_obelisk_colors)
 			result.push_back(m_obelisks[i]);
 		else if (m_obelisks[i].get_major_subtype() == color)
 			result.push_back(m_obelisks[i]);

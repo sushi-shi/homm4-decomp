@@ -378,7 +378,7 @@ public:
 	void add_magi_eye(t_adv_magi_eye& eye);
 	void add_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void add_obelisk(t_adv_obelisk& obelisk);
-	std::vector<t_adv_obelisk>                         get_obelisk_list(int color); // of all colors for -1
+	std::vector<t_adv_obelisk>                         get_obelisk_list(int color); // or k_all_obelisk_colors
 	void                                               add_shipyard(t_adv_shipyard& shipyard);
 	void                                               add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
 	std::vector<t_counted_ptr<t_adv_whirlpool> >       get_whirlpools();

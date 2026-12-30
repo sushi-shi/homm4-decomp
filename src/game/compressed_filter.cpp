@@ -104,6 +104,7 @@ t_deflate_filter::~t_deflate_filter()
 	}
 }
 
+// Gives 0, or EOF after an error, as fclose does.
 VA(0x0063a1b0, 0x380)
 int t_deflate_filter::close()
 {
@@ -116,7 +117,7 @@ int t_deflate_filter::close()
 		int   count = pptr() - pbase();
 
 		if (m_stream.sputn(buffer, count) < count)
-			return -1;
+			return EOF;
 	}
 	else
 	{
@@ -132,18 +133,18 @@ int t_deflate_filter::close()
 		{
 			assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 			if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
-				return -1;
+				return EOF;
 			m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
 			m_zlib.avail_out = k_buffer_size;
 		}
 		assert(result == Z_STREAM_END);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
-			return -1;
-		if (put(m_crc) == -1 || put(m_zlib.total_in) == -1)
-			return -1;
+			return EOF;
+		if (put(m_crc) == EOF || put(m_zlib.total_in) == EOF)
+			return EOF;
 		result = deflateEnd(&m_zlib);
 		if (result != Z_OK)
-			return -1;
+			return EOF;
 	}
 	return 0;
 }
@@ -152,13 +153,13 @@ int t_deflate_filter::close()
 int t_deflate_filter::put(unsigned long value)
 {
 	if (m_stream.sputc(value & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 8) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 16) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	if (m_stream.sputc((value >> 24) & 0xff) == traits_type::eof())
-		return -1;
+		return EOF;
 	return 0;
 }
 
@@ -456,7 +457,7 @@ int t_inflate_filter::close()
 				int result = inflateEnd(&m_zlib);
 
 				if (result != Z_OK)
-					return -1;
+					return EOF;
 			}
 		}
 		else

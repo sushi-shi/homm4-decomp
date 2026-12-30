@@ -126,6 +126,13 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	return m_battlefield->read(stream, m_context);
 }
 
+//      +---------+------+---------+-------------+-------------+------+-------------+
+//      | version | type | context | terrain map | escape data | seed | battlefield |
+//      +---------+------+---------+-------------+-------------+------+-------------+
+//           2       1                                            4                   bytes
+//
+// The type is that of the context and says which class reads it. Version 0 has no escape data and
+// no seed, version 1 has no seed.
 VA(0x0080dea0, 0xf2)
 bool t_saved_combat::write(std::streambuf& stream) const
 {

@@ -353,6 +353,14 @@ void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_messa
 	effect.is_active = true;
 }
 
+// Only the rows of the battlefield count here. A distance is the difference of two rows,
+// and two creatures in one row can strike each other. The armies start in the loose
+// formation, whatever their own is:
+//
+//      row       24        33                              76        85
+//                 |         |                               |         |
+//      place    1 3 5    0 2 4 6                         0 2 4 6    1 3 5
+//                  defender                                  attacker
 VA(0x00846640, 0x1a3)
 static void add_creatures(t_creature_array& army, t_simulated_combat_creature_list& creatures, bool defender,
                           double effectiveness, t_abstract_grail_data_source const& grail_data, int magic_dampener)

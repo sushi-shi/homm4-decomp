@@ -141,6 +141,17 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	gold_offset = gold_border->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
 	inner_offset = inner_outline->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
 
+	// How far each part shows, from the lower edge of its picture:
+	//
+	//      +-----------------+   height + 8   black_outline
+	//      | +-------------+ |   height + 6   gold_border
+	//      | |  +-------+  | |   height + 2   inner_outline
+	//      | |  | +---+ |  | |   height       the bar in the color of the player
+	//      | |  | |   | |  | |
+	//      | |  | |   | |  | |
+	//      +-+--+-+---+-+--+-+
+	//
+	// The height is value / maximum of the whole bar, but at least 1.
 	rect = black_outline->get_rect();
 	window = new t_window(rect - rect.top_left() + point + black_offset, k_transparent, parent);
 	bars.push_back(window);

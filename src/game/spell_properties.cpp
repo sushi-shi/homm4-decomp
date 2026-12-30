@@ -571,6 +571,11 @@ t_creature_type get_summoned_creature(t_spell spell)
 	return get_properties(spell).summoned_creature;
 }
 
+// How many spells of a level the guild of a town gets:
+//
+//      level                               1  2  3  4  5
+//      of the alignment of the town        3  3  2  2  1
+//      of each of the two neighboring ones 2  2  2  1  1
 VA(0x00865520, 0x1a)
 int get_mage_guild_spell_count(int level, bool is_neighbor)
 {

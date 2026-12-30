@@ -142,6 +142,17 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 }
 
 // The lines of the result: from the first to the last pixel on which something falls.
+//
+// A line of the picture is `scale` parts of a pixel high, and 1024 parts make a line of the
+// result. A line that lies across the border of two counts for both, each time with the
+// part that falls there. With a scale of 0.4, which is 409 parts, line 2 gives 206 parts to
+// one and 203 to the next:
+//
+//      lines of the picture    |---0---|---1---|---2----|---3---|---4---|---5---|
+//      lines of the result     |---------0---------|---------1----------|---2---
+//                              0                  1024                 2048
+//
+// The first line of the result can begin within a pixel: start_coverage is what stands in front.
 static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_row>& rows, t_screen_rect& dest_rect,
                          int scale)
 {

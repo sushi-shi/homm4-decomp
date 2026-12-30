@@ -34,6 +34,17 @@
 
 #include "debug_message.h"
 
+// The side of the enemy.
+//
+// Evidence: the debug map has the name, among the inline functions of this source, and nothing
+// else calls it. In front of all functions it stands where the debug build has it.
+inline t_combat_side other_side(t_combat_side side)
+{
+	if (side == k_combat_side_attacker)
+		return k_combat_side_defender;
+	return k_combat_side_attacker;
+}
+
 // Gives the artifacts to a hero who lives, or to any hero, or to anybody who can carry them.
 VA(0x007fb560, 0x1bf)
 void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifacts)

@@ -163,7 +163,7 @@ t_script_numeric_expression_type get_script_numeric_expression_type(std::string 
 	t_numeric_type_map::const_iterator type = k_type_map.find(keyword);
 
 	if (type == k_type_map.end())
-		return static_cast<t_script_numeric_expression_type>(-1);
+		return k_script_numeric_none;
 	return type->second;
 }
 
@@ -226,7 +226,7 @@ t_script_boolean_expression_type get_script_boolean_expression_type(std::string 
 	t_boolean_type_map::const_iterator type = k_type_map.find(keyword);
 
 	if (type == k_type_map.end())
-		return static_cast<t_script_boolean_expression_type>(-1);
+		return k_script_boolean_none;
 	return type->second;
 }
 

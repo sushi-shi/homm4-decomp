@@ -1702,6 +1702,15 @@ void t_player::eliminate()
 
 // By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
 // and one and a half times the loser.
+//
+//     value of winner / value of loser
+//     0        0.333       0.5       0.666        1         1.5
+//     +----------+----------+----------+----------+----------+------->
+//     | column 0 |    1     |    2     |    3     |    4     | nothing
+//
+// The value is that of the experience, and each side is counted with what it has lost. A ratio on a
+// mark still belongs to the column on its left. The rows are small, medium, large and extra large
+// maps.
 DATA_AT(0x0098eb00)
 static int const k_victory_points[k_map_size_count][5] =
 {

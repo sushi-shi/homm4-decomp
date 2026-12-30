@@ -11,6 +11,12 @@ int const k_monster_level_count = 4;
 DATA_AT(0x00990028)
 static double const k_monster_difficulty[k_difficulty_count] = { 0.6667, 1.0, 1.5, 2.0, 3.0 };
 
+// What the monsters of a level are worth together: the two tables multiplied, and a fifth of that
+// more or less.
+//
+//     level                  1           2           3            4
+//     experience * count     310         775         1860         4960
+//     from .. to          248 .. 372  620 .. 930  1488 .. 2232  3968 .. 5952
 DATA_AT(0x00990050)
 static int const k_experience[k_monster_level_count] = { 155, 310, 620, 1240 };
 

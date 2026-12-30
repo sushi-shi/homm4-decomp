@@ -32,15 +32,15 @@ public:
 	}
 	i32 get_fractional_population() const
 	{
-		return m_population;
+		return m_fractional_population;
 	}
 	i32 get_population() const // of whole creatures
 	{
-		return m_population / k_population_unit;
+		return m_fractional_population / k_population_unit;
 	}
 	void set_fractional_population(i32 population)
 	{
-		m_population = population;
+		m_fractional_population = population;
 	}
 	void run_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_array& army);
 
@@ -73,7 +73,7 @@ protected:
 	void visit(t_army* army, t_adventure_frame* frame);
 
 private:
-	i32          m_population;
+	i32          m_fractional_population;
 	t_bool_array m_visited; // the players who know the creatures: after a visit, or a right click with enough scouting
 };
 

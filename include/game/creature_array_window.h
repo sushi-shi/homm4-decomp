@@ -91,7 +91,7 @@ public:
 	bool select_next(); // true if the end of the row was passed or no other place has creatures
 	bool select_prev();
 	void set_allow_drags(bool allow_drags);
-	void set_split_can_be_interrupted(bool value);
+	void set_split_can_be_interrupted(bool can_be_interrupted);
 	void set_army(t_creature_array* army);
 	void set_change_handler(t_handler handler);
 	void set_change_handler(t_handler_1<t_creature_array_window_change_type> handler);
@@ -163,7 +163,7 @@ protected:
 	bool                                                 m_split_can_be_interrupted; // for the dialog that divides a stack
 	t_creature_array*                                    m_army;
 	i32                                                  m_transfer_cost; // movement that a creature pays to come into this army
-	t_handler                                            m_divide_mode_handler;
+	t_handler                                            m_cancel_divide_mode_handler;
 	t_handler_1<t_creature_array_window_change_type>     m_change_handler;
 	t_counted_ptr<t_mouse_window>                        m_divide_cursor;
 	t_cached_ptr<t_bitmap_group>                         m_divide_cursor_bitmaps;
@@ -226,9 +226,9 @@ inline void t_creature_array_window::set_allow_drags(bool allow_drags)
 	m_allow_drags = allow_drags;
 }
 
-inline void t_creature_array_window::set_split_can_be_interrupted(bool value)
+inline void t_creature_array_window::set_split_can_be_interrupted(bool can_be_interrupted)
 {
-	m_split_can_be_interrupted = value;
+	m_split_can_be_interrupted = can_be_interrupted;
 }
 
 inline void t_creature_array_window::set_change_handler(t_handler_1<t_creature_array_window_change_type> handler)

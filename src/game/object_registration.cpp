@@ -15,7 +15,7 @@ namespace
 	public:
 		t_subtype_table()
 		{
-			m_default = 0;
+			m_default = NULL;
 		}
 
 		void add(t_object_factory_base const* factory)
@@ -67,7 +67,7 @@ namespace
 	void t_subtype_table::add(i32 minor_subtype, t_object_factory_base const* factory)
 	{
 		if (minor_subtype >= m_factories.size())
-			m_factories.insert(m_factories.end(), m_factories.size() - minor_subtype + 1, 0);
+			m_factories.insert(m_factories.end(), m_factories.size() - minor_subtype + 1, NULL);
 		m_factories[minor_subtype] = factory;
 	}
 
@@ -77,7 +77,7 @@ namespace
 
 		if (minor_subtype >= m_factories.size())
 			return m_default;
-		if (m_factories[minor_subtype] == 0)
+		if (m_factories[minor_subtype] == NULL)
 			return m_default;
 		return m_factories[minor_subtype];
 	}
@@ -114,7 +114,7 @@ namespace
 		if (major_subtype >= m_subtypes.size())
 			return m_default;
 		result = m_subtypes[major_subtype].get(type);
-		if (result == 0)
+		if (result == NULL)
 			return m_default;
 		return result;
 	}

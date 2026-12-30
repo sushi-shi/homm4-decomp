@@ -1,0 +1,46 @@
+#include "convert_newlines.h"
+
+// The text with a carriage return in front of every line feed, for an edit control.
+std::string add_carriage_returns(std::string const& text)
+{
+	std::string::size_type end = text.find('\n');
+
+	if (end == std::string::npos)
+		return text;
+
+	std::string            result;
+	std::string::size_type start = 0;
+
+	do
+	{
+		result.append(text, start, end - start);
+		result.append("\r\n");
+		start = end + 1;
+		end = text.find('\n', start);
+	} while (end != std::string::npos);
+	result.append(text, start, std::string::npos);
+	return result;
+}
+
+// The text of an edit control as the game keeps it: every carriage return with its line
+// feed becomes a line feed.
+std::string remove_carriage_returns(std::string const& text)
+{
+	std::string::size_type end = text.find("\r\n");
+
+	if (end == std::string::npos)
+		return text;
+
+	std::string            result;
+	std::string::size_type start = 0;
+
+	do
+	{
+		result.append(text, start, end - start);
+		result += '\n';
+		start = end + 2;
+		end = text.find("\r\n", start);
+	} while (end != std::string::npos);
+	result.append(text, start, std::string::npos);
+	return result;
+}

@@ -4,6 +4,7 @@
 
 #include "adventure_map.h"
 #include "building_traits.h"
+#include "map_version.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
@@ -13,7 +14,7 @@
 
 namespace
 {
-	i32 const k_map_version = 7;
+	i32 const k_map_version = k_random_town_map_version_with_link;
 
 	t_object_registration<t_random_town> k_registration(k_adv_object_random_town);
 }
@@ -29,18 +30,18 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 7)
+	if (version >= k_random_town_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream)
       || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-                        m_allowed_skills, m_required_skills))
+                        m_potential_skills, m_required_skills))
 			return false;
 	}
 	else
 	{
 		m_linkage_data.reset();
 		if (!read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-                     m_allowed_skills, m_required_skills, version))
+                     m_potential_skills, m_required_skills, version))
 			return false;
 	}
 	return true;
@@ -77,16 +78,16 @@ bool t_random_town::preplacement(t_adventure_map& map, i32 pass)
 		m_town->set_start_population();
 		if (!m_has_custom_school_skills)
 		{
-			m_allowed_skills.set();
+			m_potential_skills.set();
 			m_required_skills.reset();
 		}
-		m_town->setup_school_skills(m_allowed_skills, m_required_skills, map.get_allowed_skills());
+		m_town->setup_school_skills(m_potential_skills, m_required_skills, map.get_allowed_skills());
 	}
 	return m_town->preplacement(map, pass);
 }
 
 void t_random_town::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	if (m_town.get() != 0)
+	if (m_town.get() != NULL)
 		m_town->place(map, point);
 }

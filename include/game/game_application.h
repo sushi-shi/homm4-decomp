@@ -26,16 +26,16 @@ public:
 	static t_game_application const& get();
 	bool                             get_command_line_argument(std::string const& name, std::string& value) const
 	{
-		t_argument_map::const_iterator argument = m_arguments.find(name);
+		t_argument_map::const_iterator argument = m_command_line_arguments_map.find(name);
 
-		if (argument == m_arguments.end())
+		if (argument == m_command_line_arguments_map.end())
 			return false;
 		value = argument->second;
 		return true;
 	}
 	t_argument_map const& get_command_line_arguments_map() const
 	{
-		return m_arguments;
+		return m_command_line_arguments_map;
 	}
 	// Returns how many milliseconds the caller may wait before the next call.
 	virtual u32 idle();
@@ -50,7 +50,7 @@ public:
 protected:
 	virtual void initialize();
 
-	t_argument_map m_arguments; // of the command line
+	t_argument_map m_command_line_arguments_map; // of the command line
 };
 
 #endif

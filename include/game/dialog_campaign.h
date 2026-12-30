@@ -67,16 +67,16 @@ protected:
 	virtual void     scenario_info_clicked(t_button* button);
 	void             set_difficulty(t_difficulty difficulty);
 
-	t_adventure_map*                      m_map;                     // 0 in front of the first scenario and after one
+	t_adventure_map*                      m_map;                     // NULL in front of the first scenario and after one
 	t_counted_ptr<t_window>               m_background;
 	t_difficulty                          m_difficulty;
 	t_cached_ptr<t_bitmap_group>          m_difficulty_icons;
 	t_counted_ptr<t_button>               m_difficulty_left_button;  // both only in front of the first scenario of a campaign
 	t_counted_ptr<t_button>               m_difficulty_right_button;
 	t_text_window*                        m_difficulty_text;
-	t_counted_ptr<t_campaign_file_header> m_header;
+	t_counted_ptr<t_campaign_file_header> m_file_header;
 	bool                                  m_guards_can_move;
-	t_text_window*                        m_guard_text;
+	t_text_window*                        m_guards_text;
 	bool                                  m_has_voice_over;
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
 	t_cached_ptr<t_bitmap_group>          m_picture_bitmaps;
@@ -84,8 +84,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>          m_map_size_icons;
 	t_window*                             m_parent_window;
 	bool                                  m_is_pause_pressed;
-	t_counted_ptr<t_window>               m_difficulty_box;
-	t_bitmap_group_window*                m_difficulty_icon;
+	t_counted_ptr<t_window>               m_player_difficulty_box;
+	t_bitmap_group_window*                m_player_difficulty_icon;
 	t_counted_ptr<t_window>               m_scenario_info_window;
 	t_counted_ptr<t_window>               m_scenario_details_window;
 	t_button_group                        m_tabs;

@@ -86,7 +86,7 @@ protected:
 	i32                         m_area_size;   // the patrol keeps to a square around the start
 	i32                         m_area_radius;
 	t_adv_map_point             m_start;
-	bool                        m_boat_checked;
+	bool                        m_summon_boat_checked;
 	std::list<t_adv_map_point>* m_seeds;
 };
 

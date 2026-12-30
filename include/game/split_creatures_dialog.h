@@ -27,9 +27,9 @@ public:
 	{
 		return m_dest_count;
 	}
-	void set_can_be_interrupted(bool value)
+	void set_can_be_interrupted(bool can_be_interrupted)
 	{
-		m_can_be_interrupted = value;
+		m_can_be_interrupted = can_be_interrupted;
 	}
 
 protected:
@@ -37,7 +37,7 @@ protected:
 	void           slider_change(t_scrollbar* scrollbar, i32 position);
 
 	bool                         m_can_be_interrupted; // by a message or the end of the turn: close_dialog does nothing without it
-	t_creature_type              m_type;
+	t_creature_type              m_creature_type;
 	i32                          m_dest_count;
 	i32                          m_dest_maximum;
 	i32                          m_dest_minimum;

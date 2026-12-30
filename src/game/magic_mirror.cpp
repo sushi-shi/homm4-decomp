@@ -23,7 +23,7 @@ void t_mirror_spell_action::operator()()
 {
 	t_handler_1<t_window*>  handler;
 	t_battlefield&          battlefield = m_creature->get_battlefield();
-	t_combat_action_message message(*m_creature, m_spell->get_action_text(true), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_creature, m_spell->get_action_text(true), k_combat_action_message_priority_normal);
 
 	handler = new t_mirror_spell_handler(m_creature, m_spell, m_power);
 	battlefield.start_animation(*m_creature, k_spell_magic_mirror, handler, message);
@@ -55,7 +55,7 @@ void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spe
 	if (text.empty())
 		text = get_effect_text(spell);
 
-	t_combat_action_message message(*caster, text, k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, text, k_combat_action_message_priority_normal);
 	bool                    is_mirrored = target->has_magic_mirror();
 	t_battlefield&          battlefield = caster->get_battlefield();
 	i32                     power = caster->get_spell_power(spell);

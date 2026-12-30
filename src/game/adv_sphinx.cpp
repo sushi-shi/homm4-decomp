@@ -35,7 +35,7 @@ bool t_adv_sphinx::are_all_heroes_ineligible(t_army* army) const
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (!hero->can_add_experience(player))
@@ -74,7 +74,7 @@ float t_adv_sphinx::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 		t_creature_stack const* stack = &army[i];
 		t_hero const*           hero = stack->get_const_hero();
 
-		if (hero != 0 && !hero->has_visited(*this))
+		if (hero != NULL && !hero->has_visited(*this))
 		{
 			float experience = hero->get_sphinx_count() * k_sphinx_experience;
 

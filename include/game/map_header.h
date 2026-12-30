@@ -6,7 +6,9 @@
 #include <string>
 
 #include "fixed_ints.h"
+#include "difficulty.h"
 #include "external_string.h"
+#include "map_version.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
 #include "town_type_set.h"
@@ -22,14 +24,14 @@ public:
 	std::string               name;
 	std::string               description;
 	i32                       version;            // from 20 to 29
-	i32                       expansion;          // from 28: the addition to the game that the map needs
+	i32                       expansion;          // from 28: the t_expansion_version that the map needs
 	i32                       size;               // rows, and columns
 	i32                       level_count;
 	i32                      terrain_random_seed;
 	i32                       player_count;
 	i32                       human_player_count; // the most that can be
 	i32                       human_team_count;   // teams that a human can play in
-	i32                       difficulty;
+	t_difficulty              difficulty;
 	std::string               victory_condition;
 	std::string               loss_condition;
 	bool                      standard_victory_condition;         // from 25, else true

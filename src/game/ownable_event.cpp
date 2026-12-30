@@ -57,7 +57,7 @@ inline i32 to_continuous_event_standard_base_map_format_version(i32)
 
 bool t_ownable_event::ownership_test(t_player const* owner) const
 {
-	if (owner == 0)
+	if (owner == NULL)
 		return m_players.test(k_player_gray);
 	if (owner->is_computer())
 	{

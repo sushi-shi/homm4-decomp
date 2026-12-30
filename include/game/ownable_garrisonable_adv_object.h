@@ -8,20 +8,10 @@
 #include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
+#include "garrison_scriptable_event.h"
 #include "ownable_event.h"
 #include "owned_adv_object.h"
 #include "sound_cache.h"
-
-// The standard events of a mine or a garrison in the campaign editor: Attacked, Captured,
-// Victorious, Entered. The names follow the keywords of its texts (garrison_event.begin_combat).
-enum t_garrison_scriptable_event
-{
-	k_garrison_event_begin_combat,
-	k_garrison_event_lose_combat,
-	k_garrison_event_win_combat,
-	k_garrison_event_entered,
-	k_garrison_scriptable_event_count
-};
 
 class t_ownable_garrisonable_adv_object : public t_owned_adv_object, public t_creature_array
 {
@@ -76,9 +66,9 @@ protected:
 	bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type);
 	bool        read_data_from_map(std::streambuf& stream, u16 version);
 	bool        read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
-	void        set_can_remove_garrison(bool value)
+	void        set_can_remove_garrison(bool can_remove)
 	{
-		m_can_remove_garrison = value;
+		m_can_remove_garrison = can_remove;
 	}
 
 private:

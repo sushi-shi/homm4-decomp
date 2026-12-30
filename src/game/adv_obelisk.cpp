@@ -78,7 +78,7 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 
 	t_counted_ptr<t_basic_dialog> dialog;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	if (!player->is_computer() && map->get_obelisk_completed(color))
 	{
 		dialog->set_text(get_text("completed"));
@@ -125,7 +125,7 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 	else
 		return;
 
-	t_puzzle_window* window = new t_puzzle_window(0, frame, player, color);
+	t_puzzle_window* window = new t_puzzle_window(NULL, frame, player, color);
 	t_sound_cache    music = get_music_playing();
 
 	stop_music();
@@ -215,7 +215,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 						t_stationary_adventure_object* object
 							= dynamic_cast<t_stationary_adventure_object*>(&map->get_adv_object(id));
 
-						if (object != 0)
+						if (object != NULL)
 						{
 							t_qualified_adv_object_type type = object->get_type();
 							i32                         subtype = object->get_major_subtype();

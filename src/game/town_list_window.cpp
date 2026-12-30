@@ -36,9 +36,9 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 		m_bitmaps = g_town_list_bitmaps.get();
 		m_marker = g_town_marker.get();
 	}
-	m_map = 0;
-	m_towns = 0;
-	m_scrollbar = 0;
+	m_map = NULL;
+	m_towns = NULL;
+	m_scrollbar = NULL;
 	m_first_visible = 0;
 	m_selected = -1;
 	m_team = -1;
@@ -59,7 +59,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	{
 		t_item item;
 
-		item.town = 0;
+		item.town = NULL;
 		item.button = new t_button(point + town_point, this);
 		item.picture = new t_buffer_window(t_screen_point(0, 0), item.button);
 		item.map = new t_micro_map_window(point + map_point, this);
@@ -81,14 +81,14 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 
 t_town_list_window::~t_town_list_window()
 {
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		m_towns->detach(this);
 }
 
 void t_town_list_window::attach(t_scrollbar* scrollbar)
 {
 	m_scrollbar = scrollbar;
-	if (scrollbar == 0)
+	if (scrollbar == NULL)
 		return;
 	scrollbar->set_handler(bound_handler(*this, &t_town_list_window::scroll_list));
 	set_scrollbar();
@@ -96,7 +96,7 @@ void t_town_list_window::attach(t_scrollbar* scrollbar)
 
 void t_town_list_window::detach()
 {
-	m_towns = 0;
+	m_towns = NULL;
 }
 
 void t_town_list_window::inserted(i32 index)
@@ -125,7 +125,7 @@ void t_town_list_window::set_town_list(t_town_list* towns, i32 team)
 {
 	if (towns == m_towns)
 		return;
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		m_towns->detach(this);
 	towns->attach(this);
 	m_towns = towns;
@@ -140,7 +140,7 @@ void t_town_list_window::set_town_list(t_town_list* towns, i32 team)
 
 void t_town_list_window::select_town(t_town* town)
 {
-	if (m_towns == 0 || m_towns->empty())
+	if (m_towns == NULL || m_towns->empty())
 		return;
 	if (m_selected >= 0 && (*m_towns)[m_selected].get() == town)
 		return;
@@ -183,7 +183,7 @@ void t_town_list_window::update()
 	t_item& first_item = m_items[i];
 	i32     index = 0;
 
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		count = m_towns->size() - m_first_visible;
 	if (count > m_items.size())
 		count = m_items.size();
@@ -214,10 +214,10 @@ void t_town_list_window::update()
 	{
 		t_item& item = m_items[i];
 
-		item.town = 0;
+		item.town = NULL;
 		item.button->set_visible(false);
 		item.picture->set_visible(false);
-		item.map->set_renderer(0);
+		item.map->set_renderer(NULL);
 		item.map->set_visible(false);
 		item.built->set_visible(false);
 		i++;
@@ -227,7 +227,7 @@ void t_town_list_window::update()
 
 void t_town_list_window::double_click(t_button* button, i32 index)
 {
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		return;
 	if (index + m_first_visible >= m_towns->size())
 		return;
@@ -236,7 +236,7 @@ void t_town_list_window::double_click(t_button* button, i32 index)
 
 void t_town_list_window::select(t_button* button, i32 index)
 {
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		return;
 	if (index + m_first_visible >= m_towns->size())
 		return;
@@ -248,9 +248,9 @@ void t_town_list_window::set_scrollbar()
 {
 	i32 maximum;
 
-	if (m_scrollbar == 0)
+	if (m_scrollbar == NULL)
 		return;
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		maximum = 0;
 	else
 	{
@@ -318,13 +318,13 @@ bool t_town_list_window::key_down(t_key_event event)
 void t_town_list_window::move_selection_and_select(i32 distance, bool wrap)
 {
 	move_selection(distance, wrap);
-	select(0, m_selected - m_first_visible);
+	select(NULL, m_selected - m_first_visible);
 }
 
 t_town* t_town_list_window::move_selection(i32 distance, bool wrap)
 {
 	if (!m_towns || m_towns->empty())
-		return 0;
+		return NULL;
 
 	i32 index = m_selected + distance;
 
@@ -352,6 +352,6 @@ t_town* t_town_list_window::move_selection(i32 distance, bool wrap)
 void t_town_list_window::on_visibility_change()
 {
 	t_window::on_visibility_change();
-	if (m_scrollbar != 0)
-		m_scrollbar->set_visible(is_visible() && m_towns != 0 && m_towns->size() > m_items.size());
+	if (m_scrollbar != NULL)
+		m_scrollbar->set_visible(is_visible() && m_towns != NULL && m_towns->size() > m_items.size());
 }

@@ -17,6 +17,7 @@
 #include "creature_array_window.h"
 #include "creature_icon_window.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "footprint.h"
@@ -96,7 +97,7 @@ t_owned_adv_object* t_dialog_caravan_creation::t_location_ptr::operator->()
 t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map* map, t_town_window* town_window,
                                                      t_adventure_frame* frame, t_town* town)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(frame), m_image(t_adv_object_list_image::k_mode_large),
-	  m_map(map), m_town_window(town_window), m_town(town), m_path_finder(*map)
+	  m_map(map), m_town_window(town_window), m_town(town), m_town_path_finder(*map)
 {
 }
 
@@ -145,7 +146,7 @@ bool t_dialog_caravan_creation::init_dialog()
 
 		t_army* army = m_town_window->get_trading_army(m_town).get();
 
-		if (army == 0 || army->get_owner_number() != player_number)
+		if (army == NULL || army->get_owner_number() != player_number)
 		{
 			ok_dialog(k_caravan_no_owned_troops, true, "", true);
 			return false;
@@ -191,9 +192,9 @@ bool t_dialog_caravan_creation::init_dialog()
 		t_shared_ptr<t_adventure_path_finder> finder(new t_adventure_path_finder(*m_map));
 
 		m_origin_path_finders.push_back(finder);
-		m_unreachable_origins.push_back(!setup_pathfinder(*location, *finder));
+		m_origin_is_enclosed.push_back(!setup_pathfinder(*location, *finder));
 	}
-	m_is_enclosed = !setup_pathfinder(m_town, m_path_finder);
+	m_town_is_enclosed = !setup_pathfinder(m_town, m_town_path_finder);
 	m_bitmaps = k_bitmaps.get();
 
 	t_help_block const& help = get_help_block("caravan_create");
@@ -344,18 +345,18 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_caravan_window->set_change_handler(
 		bound_handler(*this, &t_dialog_caravan_creation::caravan_creature_array_changed));
 	layer = m_bitmaps->find("garrison");
-	m_garrison_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_upper,
+	m_garrison_window = new t_creature_array_window(layer->get_rect().top_left(), NULL, t_creature_array_window::k_layout_upper,
                                                  0, background, m_frame, true);
 	m_garrison_window->link_selection(m_caravan_window);
 
 	t_screen_point point = layer->get_rect().top_left();
 
 	point.y += m_garrison_window->get_frame_height();
-	m_visiting_window = new t_creature_array_window(point, 0, t_creature_array_window::k_layout_lower, 0, background,
+	m_visiting_window = new t_creature_array_window(point, NULL, t_creature_array_window::k_layout_lower, 0, background,
                                                  m_frame, true);
 	m_visiting_window->link_selection(m_caravan_window);
 	m_visiting_window->move_before(m_garrison_window);
-	m_single_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_single,
+	m_single_window = new t_creature_array_window(layer->get_rect().top_left(), NULL, t_creature_array_window::k_layout_single,
                                                0, background, m_frame, true);
 	m_single_window->link_selection(m_caravan_window);
 
@@ -375,7 +376,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_buy_button->set_right_click_text(replacer(item->help));
 	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	layer = m_bitmaps->find("buy_portrait");
-	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, 0, false);
+	m_buy_portrait = new t_creature_icon_window(layer->get_rect(), background, NULL, false);
 	layer = m_bitmaps->find("location_1");
 
 	t_screen_rect         location_rect = layer->get_rect();
@@ -593,7 +594,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 	bool changed = false;
 	i32  position = m_visible_locations[0].index;
 
-	for (i32 type = 0; type < k_location_type_count; type++)
+	for (t_location_type type = k_to_town; type < k_location_type_count; enum_incr(type))
 	{
 		std::vector<t_location_ptr>::iterator i;
 
@@ -611,7 +612,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			std::vector<t_location_ptr>::iterator previous = i - 1; // stays valid when i is erased
 
 			m_locations[type].erase(i);
-			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get
+			// Retail bug: the flag in m_origin_is_enclosed stays, so that the places behind it get
 			// the answer of the one before them.
 #if HOMM4_FIX_BUGS
 			if (type == k_to_town)
@@ -756,7 +757,7 @@ void t_dialog_caravan_creation::cancel_split_mode()
 // the caravan has to go around one.
 t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_travel_time_from_origin(i32 index, i32& days)
 {
-	if (m_unreachable_origins[index])
+	if (m_origin_is_enclosed[index])
 		return k_unreachable;
 
 	t_adventure_path_finder&     finder = *m_origin_path_finders[index];
@@ -764,7 +765,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 	t_adv_map_point              position = m_town->get_position();
 	t_map_point_2d               point;
 	t_map_point_2d               size = footprint.get_size();
-	t_adventure_path_data const* best = 0;
+	t_adventure_path_data const* best = NULL;
 
 	for (point.row = 0; point.row < size.row; point.row++)
 	{
@@ -774,12 +775,12 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 			{
 				t_adventure_path_data const& data = finder.get_data(point + position);
 
-				if (data.is_reached && (best == 0 || best->move_cost > data.move_cost))
+				if (data.is_reached && (best == NULL || best->move_cost > data.move_cost))
 					best = &data;
 			}
 		}
 	}
-	if (best == 0)
+	if (best == NULL)
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
@@ -792,7 +793,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_travel_time_to_destination(i32  index,
                                                                                                        i32& days)
 {
-	if (m_is_enclosed)
+	if (m_town_is_enclosed)
 		return k_unreachable;
 
 	t_adventure_object*          destination = m_locations[k_from_town][index];
@@ -800,7 +801,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 	t_adv_map_point              position = destination->get_position();
 	t_map_point_2d               point;
 	t_map_point_2d               size = footprint.get_size();
-	t_adventure_path_data const* best = 0;
+	t_adventure_path_data const* best = NULL;
 
 	for (point.row = 0; point.row < size.row; point.row++)
 	{
@@ -808,14 +809,14 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		{
 			if (footprint.is_trigger_cell(point))
 			{
-				t_adventure_path_data const& data = m_path_finder.get_data(point + position);
+				t_adventure_path_data const& data = m_town_path_finder.get_data(point + position);
 
-				if (data.is_reached && (best == 0 || best->move_cost > data.move_cost))
+				if (data.is_reached && (best == NULL || best->move_cost > data.move_cost))
 					best = &data;
 			}
 		}
 	}
-	if (best == 0)
+	if (best == NULL)
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
@@ -827,7 +828,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 
 void t_dialog_caravan_creation::show_location(i32 index, bool visible)
 {
-	if (m_visible_locations[index].button != 0)
+	if (m_visible_locations[index].button != NULL)
 	{
 		m_visible_locations[index].button->set_visible(visible);
 		m_visible_locations[index].map->set_visible(visible);
@@ -851,10 +852,10 @@ bool t_dialog_caravan_creation::remerge_caravan()
 	else
 	{
 		window = m_single_window;
-		other_window = 0;
+		other_window = NULL;
 	}
 	window->merge(m_caravan_window, true, true, true);
-	if (other_window != 0)
+	if (other_window != NULL)
 		other_window->merge(m_caravan_window, true, true, true);
 	if (m_caravan.empty())
 		return true;
@@ -862,20 +863,20 @@ bool t_dialog_caravan_creation::remerge_caravan()
 	t_creature_array* army = window->get_army();
 	t_creature_array* other_army;
 
-	if (other_window != 0)
+	if (other_window != NULL)
 		other_army = other_window->get_army();
 	else
-		other_army = 0;
+		other_army = NULL;
 
 	army->consolidate();
-	if (other_army != 0)
+	if (other_army != NULL)
 		other_army->consolidate();
 	window->merge(m_caravan_window, true, true, true);
-	if (other_window != 0)
+	if (other_window != NULL)
 		other_window->merge(m_caravan_window, true, true, true);
 	if (m_caravan.empty())
 		return true;
-	if (other_window != 0)
+	if (other_window != NULL)
 	{
 		window->merge(other_window, true, true, true);
 		army->consolidate();
@@ -944,7 +945,7 @@ void t_dialog_caravan_creation::set_location_type(t_location_type type)
 	if (count <= k_visible_count)
 	{
 		m_scrollbar->set_visible(false);
-		scroll(0, 0);
+		scroll(NULL, 0);
 	}
 	else
 	{
@@ -958,7 +959,7 @@ void t_dialog_caravan_creation::set_location_type(t_location_type type)
 		else
 			position = m_selection[m_location_type];
 		m_scrollbar->set_position(position);
-		scroll(0, position);
+		scroll(NULL, position);
 	}
 	m_from_town_button->set_pressed(m_location_type == k_from_town);
 	m_to_town_button->set_pressed(m_location_type == k_to_town);
@@ -1000,7 +1001,7 @@ bool t_dialog_caravan_creation::unselect()
 			return false;
 	}
 	cancel_split_mode();
-	if (m_visiting_army.get() != 0)
+	if (m_visiting_army.get() != NULL)
 	{
 		t_adventure_frame* frame = m_map->get_map_window()->get_frame();
 		t_town*            town;
@@ -1015,14 +1016,14 @@ bool t_dialog_caravan_creation::unselect()
 			town = location.town;
 		}
 
-		t_army* army = frame->create_army(town, m_visiting_army, m_new_army);
+		t_army* army = frame->create_army(town, m_visiting_army, m_temporary_army);
 
 		m_town_window->set_trading_army(town, army);
 		frame->update_army(m_visiting_army);
 	}
-	m_visiting_window->set_army(0);
-	m_visiting_army = 0;
-	m_new_army = 0;
+	m_visiting_window->set_army(NULL);
+	m_visiting_army = NULL;
+	m_temporary_army = NULL;
 	return true;
 }
 
@@ -1132,24 +1133,24 @@ void t_dialog_caravan_creation::update_text_and_creators()
 
 		// An empty army waits beside the town for creatures that shall leave it. unselect takes it
 		// off the map again if none came.
-		if (m_visiting_army.get() == 0 && player->can_create_army())
+		if (m_visiting_army.get() == NULL && player->can_create_army())
 		{
 			t_adv_map_point point;
 
-			m_new_army = new t_army;
-			m_new_army->set_owner(m_map->get_local_player_number());
-			if (origin->find_adjacent_space(point, *m_new_army))
+			m_temporary_army = new t_army;
+			m_temporary_army->set_owner(m_map->get_local_player_number());
+			if (origin->find_adjacent_space(point, *m_temporary_army))
 			{
-				m_visiting_army = m_new_army;
+				m_visiting_army = m_temporary_army;
 				m_visiting_army->place(*m_map, point);
 			}
 			else
 			{
-				m_new_army = 0;
+				m_temporary_army = NULL;
 			}
 		}
 
-		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;
+		bool has_two_armies = m_visiting_army.get() != NULL && origin->get_owner_number() == player_number;
 		m_visiting_window->set_army(m_visiting_army);
 		m_garrison_window->set_army(&origin->get_garrison());
 		if (!has_two_armies)
@@ -1188,12 +1189,12 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		m_text->set_visible(true);
 		// check_bonus_buildings wakes the heroes, too, but without a window it does not say so.
 		resurrect_heroes(*origin, k_text_resurrect_heroes, this);
-		if (m_visiting_army.get() != 0)
+		if (m_visiting_army.get() != NULL)
 		{
 			resurrect_heroes(*m_visiting_army, k_text_resurrect_heroes, this);
 			m_visiting_army->visit_town(origin);
 		}
-		origin->check_bonus_buildings(m_visiting_army, 0, true);
+		origin->check_bonus_buildings(m_visiting_army, NULL, true);
 		m_visiting_window->update();
 		m_garrison_window->update();
 		m_single_window->update();
@@ -1349,7 +1350,7 @@ bool t_dialog_caravan_creation::key_down(t_key_event event)
 			{
 				if (m_visible_locations[i].index == index)
 				{
-					location_clicked(0, i);
+					location_clicked(NULL, i);
 					break;
 				}
 			}

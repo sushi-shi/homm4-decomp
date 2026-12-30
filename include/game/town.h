@@ -34,6 +34,11 @@ extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 i32 const k_dwelling_count = 8; // of a town, two for each level of creatures
 
+i32 const k_village_hall_gold = 500; // of a day
+i32 const k_town_hall_gold = 750;
+i32 const k_city_hall_gold = 1000;
+i32 const k_grail_gold = 3000;
+
 // The population of a dwelling is counted in parts of a creature: seven days of
 // growth, each in percent.
 i32 const k_population_scale = 700;
@@ -76,7 +81,7 @@ public:
 	bool  can_buy(t_town_building building) const;
 	void  check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison);
 	void  create_building(t_town_building building);
-	void  create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
+	void  create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& potential_spells,
                      t_adventure_map& map);
 	void  display_growth_breakdown_window(t_creature_type type, t_window* window);
 	void  display_growth_breakdown_window(t_town_building building, t_window* window);
@@ -89,7 +94,7 @@ public:
 	i32                   get_growth(t_town_building building) const;
 	i32                   get_last_treasury_bonus() const
 	{
-		return m_treasury_income >> 8;
+		return m_last_treasury_bonus >> 8;
 	}
 	t_counted_ptr<t_army> get_last_visiting_army() const
 	{
@@ -117,7 +122,7 @@ public:
 	}
 	std::vector<t_town_prisoner>& get_prisoner_list()
 	{
-		return m_prisoners;
+		return m_prisoner_list;
 	}
 	std::string                      get_requirements_text(t_town_building building) const;
 	std::vector<t_skill_type> const& get_school_skills() const
@@ -210,22 +215,22 @@ private:
 	struct t_temp_read_from_map_data
 	{
 		std::bitset<k_spell_count> required_spells;
-		std::bitset<k_spell_count> allowed_spells;
+		std::bitset<k_spell_count> potential_spells;
 		t_skill_set                allowed_skills;
 		t_skill_set                required_skills;
 	};
 
 	void remove_mage_guilds();
 
-	t_owned_ptr<t_ai_town_data_cache>      m_ai_data_cache;
+	t_owned_ptr<t_ai_town_data_cache>      m_ai_town_data_cache;
 	u8                          m_building_delay; // in days, until the town can build again
 	t_counted_ptr<t_army>                  m_last_visiting_army;
-	u32                          m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
+	u32                          m_last_treasury_bonus; // paid on the last new day, in parts of 256 of a gold piece
 	u8                          m_mana_vortex_delay;
 	i32                                   m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
 	i32                                    m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                        m_portal_creature;
-	std::vector<t_town_prisoner>           m_prisoners;
+	std::vector<t_town_prisoner>           m_prisoner_list;
 	i32                                    m_single_use_id; // of the academy, the grove or the arena
 	std::vector<t_guild_spell>             m_spells;
 	std::vector<t_skill_type>              m_school_skills;

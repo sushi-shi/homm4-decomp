@@ -58,13 +58,11 @@ struct t_combat_escape_data
                  t_ownable_garrisonable_adv_object const* garrison);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+
+	// Ours, not proven: the names of the two functions.
 	t_adv_map_point const& get_position(i32 index) const
 	{
 		return positions[index];
-	}
-	u32 const& get_town_id(i32 index) const
-	{
-		return town_ids[index];
 	}
 	std::string const& get_town_name(i32 index) const
 	{

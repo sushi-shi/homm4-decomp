@@ -31,7 +31,7 @@ inline bool operator<(t_attack_angle const& left, t_attack_angle const& right)
 class t_attack_angle_list : public std::vector<t_attack_angle>
 {
 public:
-	t_attack_angle const* get_closest() const; // 0 if the list is empty
+	t_attack_angle const* get_closest() const; // NULL if the list is empty
 	t_attack_angle const* get_farthest() const;
 };
 

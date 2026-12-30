@@ -13,7 +13,7 @@ void ok_dialog(std::string const& text, t_screen_point point, std::string const&
 {
 	point = t_window::get_main_window()->to_client(point);
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 	dialog->add_ok_button();
 	dialog->set_text(text);
@@ -46,7 +46,7 @@ bool yes_no_dialog(std::string const& text, t_screen_point point, bool has_defau
 {
 	point = t_window::get_main_window()->to_client(point);
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 	dialog->add_cancel_button();
 	dialog->set_text(text);

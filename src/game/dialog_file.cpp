@@ -127,12 +127,12 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		file_button.button->set_released_image(window);
 
 		window = new t_window(name_rect, k_invisible, file_button.button);
-		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, name_rect, window);
+		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, name_rect, window);
 		file_button.selected_name = new t_text_window(get_font(name_rect.height()), name_rect - name_rect.top_left(),
                                                 blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_name->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		set_help(file_button.selected_name, menu_help, "load_game");
-		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, time_rect, window);
+		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, time_rect, window);
 		file_button.selected_time = new t_text_window(get_font(time_rect.height()), time_rect - time_rect.top_left(),
                                                 blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_time->set_drop_shadow(true, t_pixel_24(0, 0, 0));
@@ -238,14 +238,14 @@ void t_dialog_file::file_selected(t_button* button, i32 number)
 class t_directory_changer
 {
 public:
-	explicit t_directory_changer(char const* path, bool* succeeded = 0)
+	explicit t_directory_changer(char const* path, bool* succeeded = NULL)
 	{
 		_getcwd(m_old_path, sizeof(m_old_path));
 		m_old_path[sizeof(m_old_path) - 1] = 0;
 
 		bool result = _chdir(path) == 0;
 
-		if (succeeded != 0)
+		if (succeeded != NULL)
 			*succeeded = result;
 	}
 	~t_directory_changer()
@@ -267,7 +267,7 @@ void t_dialog_file::double_click(t_button* button, i32 number)
 
 	if (data.is_directory)
 	{
-		t_directory_changer changer(m_directory.c_str());
+		t_directory_changer changer(m_folder.c_str());
 
 		read_directory(data.name);
 	}
@@ -294,9 +294,9 @@ void t_dialog_file::read_directory(std::string const& path)
 	_finddata_t         find_data;
 	i32                handle;
 
-	m_directory = get_current_folder();
-	if (m_directory[m_directory.length() - 1] != '\\')
-		m_directory += '\\';
+	m_folder = get_current_folder();
+	if (m_folder[m_folder.length() - 1] != '\\')
+		m_folder += '\\';
 	handle = _findfirst("*.*", &find_data);
 	m_files.clear();
 	if (handle != -1)
@@ -315,9 +315,9 @@ void t_dialog_file::read_directory(std::string const& path)
 
 			char* extension = strrchr(find_data.name, '.');
 
-			if (extension == 0 || stricmp(extension, ".h4s") != 0)
+			if (extension == NULL || stricmp(extension, ".h4s") != 0)
 				continue;
-			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
+			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == NULL)
 				continue;
 			try
 			{
@@ -327,7 +327,7 @@ void t_dialog_file::read_directory(std::string const& path)
 				data.name = find_data.name;
 				data.name = data.name.substr(0, extension - find_data.name);
 				data.time = find_data.time_write;
-				if (read(stream, header, 0))
+				if (read(stream, header, NULL))
 				{
 					data.header = header;
 					m_files.push_back(data);
@@ -349,10 +349,9 @@ void t_dialog_file::read_directory(std::string const& path)
 	m_selected_file = 0;
 	std::sort(m_files.begin(), m_files.end());
 	m_scrollbar->set_position(0);
-	file_scroll(0, 0);
+	file_scroll(NULL, 0);
 }
 
-static i32 const k_oldest_version = 12;
 static i32 const k_current_version = 58;
 static char const k_signature[] = "H4_SAVE_GAME";
 
@@ -367,14 +366,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (memcmp(signature, k_signature, sizeof(signature)) != 0)
 		return false;
 	header.version = get<i32>(stream);
-	if (header.version < k_oldest_version || header.version > k_current_version)
+	if (header.version < k_oldest_saved_game_version || header.version > k_current_version)
 		return false;
-	if (header.version >= 57)
+	if (header.version >= k_saved_game_version_with_expansion)
 		header.expansion = get<i32>(stream);
 	else
 		header.expansion = 0;
 	header.random_seed = get<i32>(stream);
-	if (header.version >= 30)
+	if (header.version >= k_saved_game_version_with_campaign)
 	{
 		if (!header.campaign.read(stream))
 			return false;
@@ -389,7 +388,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.campaign = file_name;
 		header.scenario_number = 0;
 	}
-	if (header.version >= 31)
+	if (header.version >= k_saved_game_version_with_multi_scenario)
 		header.is_multi_scenario = get<u8>(stream) != 0;
 	else
 		header.is_multi_scenario = false;
@@ -401,29 +400,29 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	header.map_difficulty = static_cast<t_difficulty>(get<u8>(stream));
 	if (!read_string16(stream, header.description))
 		return false;
-	if (header.version < 22)
-		header.difficulty = k_difficulty_novice;
-	else if (header.version < 29)
+	if (header.version < k_saved_game_version_with_difficulty)
+		header.player_difficulty = k_difficulty_novice;
+	else if (header.version < k_saved_game_version_with_valid_difficulty)
 	{
-		header.difficulty = static_cast<t_difficulty>(get<u8>(stream));
-		header.difficulty = k_difficulty_novice;
+		header.player_difficulty = static_cast<t_difficulty>(get<u8>(stream));
+		header.player_difficulty = k_difficulty_novice;
 	}
 	else
-		header.difficulty = static_cast<t_difficulty>(get<u8>(stream));
-	if (header.version < 23)
+		header.player_difficulty = static_cast<t_difficulty>(get<u8>(stream));
+	if (header.version < k_saved_game_version_with_turn_limit)
 		header.turn_duration = 0;
-	else if (header.version < 51)
+	else if (header.version < k_saved_game_version_with_turn_duration)
 	{
 		header.turn_duration = get<u8>(stream);
 		header.turn_duration = 0;
 	}
 	else
 		header.turn_duration = get<u32>(stream);
-	if (header.version < 33)
+	if (header.version < k_saved_game_version_with_guards_can_move)
 		header.guards_can_move = true;
 	else
 		header.guards_can_move = get<u8>(stream) != 0;
-	if (header.version < 48)
+	if (header.version < k_saved_game_version_with_players)
 	{
 		header.is_network_game = false;
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
@@ -444,7 +443,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.is_eliminated[color] = get<bool>(stream);
 	}
-	if (header.version < 49)
+	if (header.version < k_saved_game_version_with_teams)
 	{
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.alignments[color] = k_town_none;
@@ -468,7 +467,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.loss_condition = loss_condition;
 		header.victory_condition = victory_condition;
 	}
-	if (header.version < 56)
+	if (header.version < k_saved_game_version_with_password)
 		header.is_password_protected = false;
 	else
 		header.is_password_protected = get<bool>(stream);
@@ -493,7 +492,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put(stream, header.terrain_random_seed);
 	put<u8>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
-	put<u8>(stream, header.difficulty);
+	put<u8>(stream, header.player_difficulty);
 	put<u32>(stream, header.turn_duration);
 	put<u8>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);

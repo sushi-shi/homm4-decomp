@@ -29,7 +29,7 @@ namespace
 {
 enum t_combat_cinematic_result
 {
-	k_cinematic_unused,
+	k_cinematic_unused, // Unused: its row has the film of a captured town once more
 	k_cinematic_lose_battle,
 	k_cinematic_capture_town,
 	k_cinematic_surrender,
@@ -74,7 +74,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 		intro_name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
 	// the parent keeps it
-	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
+	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, k_full_volume, bink_info_array[result].loops, false, 0);
 }
 }
 
@@ -84,7 +84,7 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
                                                  t_creature_array* losses, t_combat_result result, bool in_town,
                                                  t_counted_ptr<t_creature_stack> (&leaders)[2],
                                                  t_combat_escape_data const& escape_data)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL)
 {
 	m_window = window;
 	m_result = result;
@@ -184,11 +184,11 @@ void t_combat_results_dialog::create_icons()
 		winner = true;
 	layer = m_bitmaps->find("winner_portrait");
 	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
-	if (m_leaders[winner] != 0)
+	if (m_leaders[winner] != NULL)
 		set_creature(portrait, m_leaders[winner], k_large_portrait_size, true);
 	layer = m_bitmaps->find("loser_portrait");
 	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
-	if (m_leaders[!winner] != 0)
+	if (m_leaders[!winner] != NULL)
 		set_creature(portrait, m_leaders[!winner], k_large_portrait_size, true);
 	layer = m_bitmaps->find("winner_frame");
 	window = new t_bitmap_layer_window(layer, origin, this);
@@ -247,7 +247,7 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		count++;
 		replacer.add_hero(hero);
@@ -267,7 +267,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	std::string               victor_text;
 	t_screen_point            position(0, 0);
 	t_screen_rect             rect;
-	t_bitmap_layer*           layer = 0;
+	t_bitmap_layer*           layer = NULL;
 	bool                      won;
 	t_combat_cinematic_result cinematic;
 	// Ours, not proven.

@@ -156,10 +156,8 @@ inline bool operator!=(t_qualified_adv_object_type const& left, t_qualified_adv_
 	return !(left == right);
 }
 
-bool operator<(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
+// The source has the operators <, <= and >= as well, and they are not declared here.
 bool operator>(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
-bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
-bool operator>=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
 
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type);
 bool write(std::streambuf& stream, t_qualified_adv_object_type const& type);

@@ -2,6 +2,7 @@
 
 #include "luck_object.h"
 
+#include "adv_fountain.h"
 #include "adventure_frame.h"
 #include "adventure_sounds.h"
 #include "ai_value.h"
@@ -22,10 +23,6 @@
 #include "streambuf_operators.h"
 
 static i32 const k_version = 1;
-
-// The numbers of two of the six fountains.
-static i32 const k_fountain_of_fortune_subtype = 4;
-static i32 const k_fountain_of_youth_subtype = 5;
 
 namespace
 {
@@ -77,13 +74,13 @@ namespace
 	t_register_object<t_luck_object> const k_dolphin_school_registration(2, k_adv_object_dolphin_school);
 	t_register_object<t_luck_object> const k_faerie_ring_registration(1, k_adv_object_faerie_ring);
 	t_register_object<t_luck_object> const k_fountain_of_fortune_registration(1, k_adv_object_fountain,
-                                                                           k_fountain_of_fortune_subtype);
+                                                                           k_fountain_of_fortune);
 	t_register_object<t_luck_object> const k_rainbow_registration(2, k_adv_object_rainbow);
 	// Retail bug: the texts of the Buoy and of the Idol of Fortune promise luck and morale. The
 	// Buoy gives morale alone, and the idol one of the two.
 	t_register_object<t_morale_object> const k_buoy_registration(1, k_adv_object_buoy);
 	t_register_object<t_morale_object> const k_fountain_of_youth_registration(1, k_adv_object_fountain,
-                                                                           k_fountain_of_youth_subtype);
+                                                                           k_fountain_of_youth);
 	t_object_registration<t_adv_blattner_stone> const k_blattner_stone_registration(k_adv_object_blattner_stone);
 	t_object_registration<t_adv_idol_of_fortune> const k_idol_of_fortune_registration(k_adv_object_idol_of_fortune);
 }
@@ -122,7 +119,7 @@ void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point,
 		return;
 
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (has_effect)
 	{
@@ -147,7 +144,7 @@ void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point,
 
 bool t_luck_object::visited(t_army const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	t_creature_array const& creatures = army->get_creatures();

@@ -25,7 +25,7 @@ public:
 	virtual void on_towns_changed();
 
 protected:
-	t_adventure_frame* m_frame; // 0 after the frame has closed
+	t_adventure_frame* m_frame; // NULL after the frame has closed
 };
 
 #endif

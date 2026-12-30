@@ -14,14 +14,14 @@
 #include "handler.h"
 #include "missile_type.h"
 
-static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");
+static t_external_string const k_combat_action_mana_leech_ability("combat_action.mana_leech_ability");
 
 // The enemy with the least resistance, and of these the nearest one.
 static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat_creature& creature)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               result = 0;
+	t_combat_creature*               result = NULL;
 	i32                              result_resistance;
 	i32                              result_distance;
 
@@ -43,7 +43,7 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 		i32 resistance = target->get_magic_resistance(k_spell_mana_leech);
 		i32 distance = creature.get_edge_distance(*target);
 
-		if (result != 0)
+		if (result != NULL)
 		{
 			if (resistance > result_resistance)
 				continue;
@@ -72,7 +72,7 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               result = 0;
+	t_combat_creature*               result = NULL;
 	float                            result_ratio;
 	i32                              result_distance;
 
@@ -92,7 +92,7 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 		float ratio = static_cast<float>(recipient->get_spell_points()) / recipient->get_maximum_spell_points();
 		i32   distance = creature.get_edge_distance(*recipient);
 
-		if (result != 0)
+		if (result != NULL)
 		{
 			if (ratio > result_ratio)
 				continue;
@@ -110,7 +110,7 @@ static void receive_mana(t_counted_ptr<t_combat_creature> creature, t_map_point_
 {
 	t_battlefield& battlefield = creature->get_battlefield();
 
-	t_map_point_2d     map_point = position >> 4;
+	t_map_point_2d     map_point = position >> k_subcell_shift;
 	t_combat_creature* recipient = battlefield.get_creature(map_point);
 
 	recipient->change_spell_points(amount);
@@ -130,7 +130,7 @@ static void leech_impact(t_counted_ptr<t_combat_creature> target, t_map_point_2d
 
 	t_combat_creature* recipient = find_leech_recipient(battlefield, *creature);
 
-	if (recipient == 0)
+	if (recipient == NULL)
 	{
 		battlefield.update_state();
 		return;
@@ -175,11 +175,11 @@ bool begin_mana_leech(t_battlefield& battlefield)
 
 	t_combat_creature* target = find_leech_target(battlefield, *creature);
 
-	if (target == 0)
+	if (target == NULL)
 		return false;
 
 	t_handler_1<t_combat_creature&> end_handler;
-	t_combat_action_message         message(*creature, k_text_mana_leech, k_combat_action_message_priority_2);
+	t_combat_action_message         message(*creature, k_combat_action_mana_leech_ability, k_combat_action_message_priority_normal);
 
 	handler = add_2nd_argument(add_3rd_argument(function_3_handler(execute_leech), message), target);
 	end_handler = discard_argument<t_combat_creature&>(bound_handler(battlefield, &t_battlefield::update_state));

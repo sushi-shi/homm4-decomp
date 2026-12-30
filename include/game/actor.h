@@ -77,7 +77,7 @@ private:
 	i32                            m_frame_count;
 	t_screen_point                 m_frame_offset;
 	t_direction                    m_direction;
-	i32                            m_frame_time; // when the action began
+	i32                            m_frame_time; // from which the frames count: the last change of action or direction
 };
 
 #endif

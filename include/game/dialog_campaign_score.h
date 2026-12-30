@@ -46,7 +46,7 @@ private:
 	std::vector<t_line_display>  m_displays;
 	t_button*                    m_close_button;
 	std::string                  m_player_name;
-	t_scrollbar*                 m_scrollbar; // 0 if all lines fit
+	t_scrollbar*                 m_scrollbar; // NULL if all lines fit
 	i32                          m_average;
 	i32                          m_position;  // the first line that is shown
 };

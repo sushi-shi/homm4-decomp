@@ -318,7 +318,7 @@ void t_thieves_guild_window::ok_clicked(t_button* button)
 void t_thieves_guild_window::close_dialog()
 {
 	if (is_open())
-		ok_clicked(0);
+		ok_clicked(NULL);
 }
 
 static void close_bars(t_window_list& bars)
@@ -332,7 +332,7 @@ static void close_bars(t_window_list& bars)
 
 void t_thieves_guild_window::on_armies_changed()
 {
-	if (!is_open() || m_frame == 0)
+	if (!is_open() || m_frame == NULL)
 		return;
 	close_bars(m_army_bars);
 	close_bars(m_income_bars);
@@ -342,7 +342,7 @@ void t_thieves_guild_window::on_armies_changed()
 
 void t_thieves_guild_window::on_towns_changed()
 {
-	if (!is_open() || m_frame == 0)
+	if (!is_open() || m_frame == NULL)
 		return;
 	close_bars(m_town_bars);
 	close_bars(m_income_bars);

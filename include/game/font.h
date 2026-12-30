@@ -46,7 +46,7 @@ class t_font
 {
 public:
 	t_font();
-	t_font(i32 first_character, i32 height, i32 unknown_10, i32 base_line, i32 character_count);
+	t_font(i32 first_character, i32 height, i32 max_character_width, i32 base_line, i32 character_count);
 	virtual ~t_font();
 
 	void draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point, char const* text, u16 color,
@@ -104,7 +104,7 @@ protected:
 	i32            m_base_line; // Never read: so many rows of a letter stand above the line
 	i32            m_first_character;
 	i32            m_height;
-	i32            m_unknown_10; // Never read: grows with the height, 11 for 10 and 40 for 36
+	i32            m_max_character_width; // Never read
 	i32            m_character_count;
 	t_font_bitmap* m_characters;
 };

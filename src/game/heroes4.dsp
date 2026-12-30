@@ -3276,6 +3276,10 @@ SOURCE=..\..\include\game\army_mover.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\army_scriptable_event.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\artifact.h
 # End Source File
 # Begin Source File
@@ -3521,6 +3525,10 @@ SOURCE=..\..\include\game\cached_grail_data_source.h
 # Begin Source File
 
 SOURCE=..\..\include\game\cached_ptr.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\calendar.h
 # End Source File
 # Begin Source File
 
@@ -4380,6 +4388,10 @@ SOURCE=..\..\include\game\format_string.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\full_terrain_type.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\function_handler.h
 # End Source File
 # Begin Source File
@@ -4389,6 +4401,10 @@ SOURCE=..\..\include\game\game_application.h
 # Begin Source File
 
 SOURCE=..\..\include\game\game_time.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\garrison_scriptable_event.h
 # End Source File
 # Begin Source File
 
@@ -4605,6 +4621,10 @@ SOURCE=..\..\include\game\map_segment_overlay.h
 # Begin Source File
 
 SOURCE=..\..\include\game\map_size.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\map_version.h
 # End Source File
 # Begin Source File
 
@@ -5132,6 +5152,10 @@ SOURCE=..\..\include\game\saved_game_header.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\saved_game_version.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\scale_bitmap.h
 # End Source File
 # Begin Source File
@@ -5157,6 +5181,10 @@ SOURCE=..\..\include\game\scenario_info_window.h
 # Begin Source File
 
 SOURCE=..\..\include\game\school_of_magic.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\school_subtype.h
 # End Source File
 # Begin Source File
 
@@ -5708,6 +5736,10 @@ SOURCE=..\..\include\game\threat_footprint.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\tile_height.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\tile_size.h
 # End Source File
 # Begin Source File
@@ -5769,6 +5801,10 @@ SOURCE=..\..\include\game\town_properties.h
 # Begin Source File
 
 SOURCE=..\..\include\game\town_school_skills.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\town_scriptable_event.h
 # End Source File
 # Begin Source File
 

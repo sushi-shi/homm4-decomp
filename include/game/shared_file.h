@@ -35,7 +35,7 @@ public:
 	}
 	std::string get_filename() const
 	{
-		return m_name;
+		return m_filename;
 	}
 	void lock()
 	{
@@ -47,7 +47,7 @@ public:
 	}
 
 protected:
-	std::string                  m_name;
+	std::string                  m_filename;
 	t_data_lock                  m_data_lock;
 	t_owned_ptr<t_abstract_file> m_file;
 	t_derived_file_systems       m_file_system;

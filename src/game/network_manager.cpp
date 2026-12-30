@@ -29,9 +29,11 @@ t_network_message_processor_registration::~t_network_message_processor_registrat
 	get_network_manager()->remove_message_processor(m_processor);
 }
 
+static i32 const k_max_payload = 0x1400; // in bytes: the greatest piece of a message that is sent at once
+
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(0), m_is_connected(false),
-	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(0x1400), m_is_suspended(false)
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(0), m_handler(NULL), m_is_connected(false),
+	  m_host_search_finished(true), m_host_search_operation(0), m_local_player_id(0), m_max_payload(k_max_payload), m_messages_suspended(false)
 {
 }
 
@@ -43,33 +45,33 @@ t_network_manager::~t_network_manager()
 void t_network_manager::set_accepting_players(bool accepting_players)
 {
 	m_accepts_players = accepting_players;
-	if (!accepting_players && m_peer.get() != 0)
+	if (!accepting_players && m_peer.get() != NULL)
 	{
-		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
+		t_owned_ptr<t_network_application_description> description(m_peer->get_application_description());
 
-		if (description.get() == 0)
+		if (description.get() == NULL)
 			return;
 
 		t_network_application_data* data = description->get_application_data();
 
-		if (data != 0)
+		if (data != NULL)
 		{
 			data->is_started = true;
-			m_peer->set_session_description(*description);
+			m_peer->set_application_description(*description);
 		}
 	}
 }
 
 bool t_network_manager::is_active() const
 {
-	return m_peer.get() != 0;
+	return m_peer.get() != NULL;
 }
 
 bool t_network_manager::create_peer(t_notification_handler* handler)
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		m_peer.reset();
-	if (handler == 0)
+	if (handler == NULL)
 		m_handler = this;
 	else
 		m_handler = handler;
@@ -91,7 +93,7 @@ bool t_network_manager::create_peer(t_notification_handler* handler)
 bool t_network_manager::start_host(std::string const& player_name, t_network_application_description const& description,
                                    t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 	m_peer->set_player_name(player_name);
 	return m_peer->host(description, address);
 }
@@ -99,22 +101,22 @@ bool t_network_manager::start_host(std::string const& player_name, t_network_app
 bool t_network_manager::start_join(std::string const& player_name, t_network_application_description const& description,
                                    t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 	m_peer->set_player_name(player_name);
-	return m_peer->connect(description, address, &m_operation);
+	return m_peer->connect(description, address, &m_async_operation);
 }
 
 bool t_network_manager::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                              bool returns_at_once)
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return false;
 	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
 }
 
 long __stdcall t_network_manager::DirectPlayMessageHandler(void* context, unsigned long message_id, void* message)
 {
-	if (context != 0)
+	if (context != NULL)
 		return static_cast<t_network_manager*>(context)->handle_message(message_id, message);
 	return E_POINTER;
 }
@@ -166,11 +168,11 @@ i32 t_network_manager::handle_message(u32 message_id, void* message)
 		break;
 
 	case DPN_MSGID_ASYNC_OP_COMPLETE:
-		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
+		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search_operation)
 		{
 			// Never read: neither the member nor the message.
 			m_host_search_finished = true;
-			m_host_search = 0;
+			m_host_search_operation = 0;
 			add_message(new t_network_message(k_message_host_search_finished));
 		}
 		break;
@@ -212,7 +214,7 @@ void t_network_manager::create_player(u32 player_id)
 
 void t_network_manager::destroy_player(u32 player_id, u32 reason)
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return;
 	m_peer->remove_player(player_id);
 
@@ -318,7 +320,7 @@ void t_network_manager::add_message(t_counted_ptr<t_network_message> message)
 
 	t_data_locker locker(m_lock);
 
-	m_messages.push_back(message);
+	m_pending_messages.push_back(message);
 }
 
 void t_network_manager::on_idle()
@@ -327,7 +329,7 @@ void t_network_manager::on_idle()
 	t_counted_ptr<t_network_manager> this_manager = this;
 	t_counted_ptr<t_network_message> message;
 
-	if (s_is_running || m_is_suspended)
+	if (s_is_running || m_messages_suspended)
 		return;
 
 	t_flag_guard guard(s_is_running);
@@ -335,10 +337,10 @@ void t_network_manager::on_idle()
 	{
 		t_data_locker locker(m_lock);
 
-		if (m_messages.empty())
+		if (m_pending_messages.empty())
 			return;
-		message = m_messages.front();
-		m_messages.pop_front();
+		message = m_pending_messages.front();
+		m_pending_messages.pop_front();
 	}
 
 	t_processor_list           processors = m_processors;
@@ -349,7 +351,7 @@ void t_network_manager::on_idle()
 	{
 		t_network_message_processor* processor = *position;
 
-		if (processor->process_message(message) || m_is_suspended)
+		if (processor->process_message(message) || m_messages_suspended)
 			break;
 		position++;
 		// The processor can have removed others.
@@ -386,14 +388,14 @@ void t_network_manager::disconnect()
 	m_local_player_id = 0;
 	m_accepts_players = false;
 	if (m_handler != this)
-		m_handler = 0;
+		m_handler = NULL;
 	m_peer.reset();
 }
 
 void t_network_manager::terminate()
 {
-	if (m_peer.get() != 0 && m_peer->cancel_async_operation(m_operation))
-		m_operation = 0;
+	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_async_operation))
+		m_async_operation = 0;
 	clear_pending_messages();
 	m_processors.clear();
 	disconnect();
@@ -411,11 +413,11 @@ bool t_network_manager::get_player_name(u32 player_id, std::string& result) cons
 
 bool t_network_manager::enumerate_hosts(t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 
-	bool result = m_peer->enumerate_hosts(address, &m_operation);
+	bool result = m_peer->enumerate_hosts(address, &m_async_operation);
 
-	m_host_search = m_operation;
+	m_host_search_operation = m_async_operation;
 	m_host_search_finished = !result;
 	return result;
 }
@@ -427,14 +429,14 @@ t_network_peer* t_network_manager::get_peer() const
 
 u32 t_network_manager::get_host_player_id() const
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		return m_peer->get_host_player_id();
 	return 0;
 }
 
 bool t_network_manager::get_local_ip_address(std::string& result) const
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return false;
 
 	char        name[256];
@@ -445,7 +447,7 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 	{
 		hostent* host = gethostbyname(name);
 
-		if (host != 0)
+		if (host != NULL)
 			address.sin_addr = *reinterpret_cast<in_addr*>(host->h_addr_list[0]);
 	}
 	if (address.sin_addr.s_addr == 0)
@@ -476,13 +478,13 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 
 void t_network_manager::kick_player(u32 player_id)
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		m_peer->destroy_peer(player_id);
 }
 
 void t_network_manager::suspend_messages(bool suspended)
 {
-	m_is_suspended = suspended;
+	m_messages_suspended = suspended;
 }
 
 void t_network_message_processor::message_processed()

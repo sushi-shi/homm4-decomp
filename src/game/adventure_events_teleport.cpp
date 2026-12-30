@@ -20,17 +20,17 @@ t_adventure_event_teleport::t_adventure_event_teleport(t_adventure_object* objec
                                                        t_level_map_point_2d to)
 	: t_adventure_event_base(k_adventure_event_teleport)
 {
-	m_object_id = object->get_global_id();
+	m_global_id = object->get_global_id();
 	m_from = from;
 	m_to = to;
 }
 
 void t_adventure_event_teleport::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 
 	t_level_map_point_2d position = army->get_position(); // Unused
@@ -42,17 +42,17 @@ void t_adventure_event_teleport::execute_event(t_adventure_map* map, t_saved_gam
 
 void t_adventure_event_teleport::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 	army->teleport(m_from);
 }
 
 bool t_adventure_event_teleport::read(std::streambuf& stream, i32 version)
 {
-	if (version >= 30)
+	if (version >= k_saved_game_version_with_bridges_in_events)
 		stream >> m_from;
 	else
 	{

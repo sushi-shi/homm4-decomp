@@ -34,7 +34,7 @@ t_memory_buffer::t_memory_buffer(i32 block_size)
 // Takes the blocks only: what the other has not flushed stays behind.
 t_memory_buffer::t_memory_buffer(t_memory_buffer* other)
 {
-	if (other != 0)
+	if (other != NULL)
 	{
 		t_block_list::const_iterator i;
 

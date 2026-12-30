@@ -1,10 +1,13 @@
-// The commands of the menu bar that are no cheats, and the two menus.
+// The resources of the game: the icon, the cursor, the two menus, and the commands of the menu bar
+// that are no cheats.
 #ifndef MENU_COMMANDS_H
 #define MENU_COMMANDS_H
 
 #include "fixed_ints.h"
 
+i32 const k_game_icon = 107;
 i32 const k_menu_with_cheats = 109;
+i32 const k_game_cursor = 132;
 i32 const k_menu_without_cheats = 133;
 
 enum t_menu_command

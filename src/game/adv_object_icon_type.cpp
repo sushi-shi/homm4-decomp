@@ -12,7 +12,7 @@ namespace
 	struct t_adv_object_type_info
 	{
 		t_adv_object_type_info()
-			: icon_type(k_adv_object_icon_none), subtype_icon_types(0)
+			: icon_type(k_adv_object_icon_none), subtype_icon_types(NULL)
 		{
 		}
 
@@ -79,7 +79,7 @@ t_adv_object_icon_type get_icon_type(t_qualified_adv_object_type const& type)
 	static t_adv_object_type_info_table& type_info_table = get_adv_object_type_info_table();
 	t_adv_object_type_info const&        info = type_info_table[type.get()];
 
-	if (info.subtype_icon_types == 0)
+	if (info.subtype_icon_types == NULL)
 		return info.icon_type;
 	return info.subtype_icon_types[type.major_subtype()];
 }

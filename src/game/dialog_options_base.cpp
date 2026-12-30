@@ -198,7 +198,7 @@ t_toggle_button* t_dialog_options_base::add_checkbox(std::string const& name, t_
 	rect = m_bitmaps->find(name + "_text")->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	if (help != 0)
+	if (help != NULL)
 	{
 		set_help(button, *help, name);
 		set_help(window, *help, name);

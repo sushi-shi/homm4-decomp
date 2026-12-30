@@ -78,11 +78,11 @@ t_adv_altar::t_adv_altar(t_skill_type skill)
 void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                    t_adventure_frame* frame)
 {
-	assert(army != 0);
+	assert(army != NULL);
 
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 	if (player->is_computer())
 	{
@@ -105,7 +105,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -168,14 +168,14 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 {
 	t_skill_type best_skill = k_skill_none;
 	float        best_value = 0.0f;
-	t_hero*      best_hero = 0;
+	t_hero*      best_hero = NULL;
 	i32          i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = army[i].get_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 
 		t_skill_mastery mastery = hero->get_skill(m_skill);
@@ -213,7 +213,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 			}
 		}
 	}
-	if (best_hero != 0)
+	if (best_hero != NULL)
 	{
 		best_hero->learn_skill(t_skill(best_skill, enum_add(best_hero->get_skill(best_skill), 1)));
 		best_hero->update_class();
@@ -248,7 +248,7 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 
 		t_skill_mastery mastery = hero->get_skill(m_skill);

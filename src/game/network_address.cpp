@@ -10,7 +10,7 @@
 
 t_network_address::t_network_address()
 {
-	m_address = 0;
+	m_address = NULL;
 	m_is_owner = false;
 }
 
@@ -22,7 +22,7 @@ t_network_address::t_network_address(t_network_address const& other)
 
 t_network_address::t_network_address(t_network_protocol protocol)
 {
-	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Address, 0, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Address,
+	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Address, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Address,
                                    reinterpret_cast<void**>(&m_address));
 
 	if (FAILED(result))
@@ -52,10 +52,10 @@ t_network_address::~t_network_address()
 
 void t_network_address::release()
 {
-	if (m_address != 0 && m_is_owner)
+	if (m_address != NULL && m_is_owner)
 	{
 		m_address->Release();
-		m_address = 0;
+		m_address = NULL;
 	}
 }
 
@@ -66,7 +66,7 @@ void t_network_address::set(IDirectPlay8Address* address, bool adds_reference)
 {
 	release();
 	m_address = address;
-	if (adds_reference && address != 0)
+	if (adds_reference && address != NULL)
 		address->AddRef();
 }
 

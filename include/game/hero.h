@@ -149,14 +149,14 @@ public:
 	}
 	void add_diploma(i32 university, i32 index, t_skill const& skill)
 	{
-		m_diplomas[university].skills[index] = skill;
+		m_university_diplomas[university].skills[index] = skill;
 	}
 	// With a player and a map the hero may choose skills for the levels that it reaches.
-	void add_experience(i32 experience, t_adventure_map const* map = 0, t_player* player = 0,
-                     t_adventure_frame* frame = 0)
+	void add_experience(i32 experience, t_adventure_map const* map = NULL, t_player* player = NULL,
+                     t_adventure_frame* frame = NULL)
 	{
 		m_experience += experience;
-		if (frame != 0 && player != 0 && map != 0)
+		if (frame != NULL && player != NULL && map != NULL)
 			check_level(*map, frame, player);
 	}
 	i32         add_experience_level(); // returns the experience that the hero got for it
@@ -188,7 +188,7 @@ public:
 	}
 	t_hero_class get_class() const
 	{
-		return m_class;
+		return m_hero_class;
 	}
 	std::string get_class_description() const;
 	std::string get_class_name() const;
@@ -204,7 +204,7 @@ public:
 	i32  get_hit_points(i32 level) const;
 	bool in_spellbook(t_spell spell) const
 	{
-		return m_known_spells[spell];
+		return m_spellbook[spell];
 	}
 	i32 get_level() const
 	{
@@ -219,13 +219,13 @@ public:
 	{
 		return m_nobility_priority;
 	}
-	t_university_diploma const* get_diploma(i32 university) const // 0 if the hero has learned nothing there
+	t_university_diploma const* get_diploma(i32 university) const // NULL if the hero has learned nothing there
 	{
 		t_university_diploma_array::const_iterator diploma;
 
-		diploma = m_diplomas.find(university);
-		if (diploma == m_diplomas.end())
-			return 0;
+		diploma = m_university_diplomas.find(university);
+		if (diploma == m_university_diplomas.end())
+			return NULL;
 		return &diploma->second;
 	}
 	t_counted_ptr<t_abstract_town> get_nobility_town() const // that the hero governs
@@ -321,7 +321,7 @@ public:
 	void visit_town(t_abstract_town* town, t_creature_array const& army);
 	bool was_named_by_map() const
 	{
-		return m_was_named_by_map;
+		return m_named_by_map;
 	}
 
 protected:
@@ -362,20 +362,20 @@ private:
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears
 	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_hero_scriptable_event_count];
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > m_continuous_events;
-	std::string                                             m_model_name; // without a file of this name: like others of the town
-	std::string                                             m_ranged_model_name;
-	bool                                                    m_is_dead;
+	std::string                                             m_custom_model_name; // without a file of this name: like others of the town
+	std::string                                             m_custom_ranged_model_name;
+	bool                                                    m_dead;
 	std::set<i32>                                           m_eluded_armies;
 	i32                                                     m_experience;
 	t_gender                                                m_gender;
-	t_hero_class                                            m_class;
-	t_artifact                                              m_class_ability;
+	t_hero_class                                            m_hero_class;
+	t_artifact                                              m_hero_class_ability;
 	bool                                                    m_is_imprisoned;
 	i32                                                     m_last_toughness_offer; // the level at which the hero could last choose that skill
 	i32                                                     m_level;
 	bool                                                    m_max_experience_flag; // the player knows about it
 	std::string                                             m_name;
-	bool                                                    m_was_named_by_map;
+	bool                                                    m_named_by_map;
 	i32                                                     m_nobility_priority;
 	t_counted_ptr<t_abstract_town>                          m_nobility_town;
 	u32                                            m_nobility_town_id;                // while a saved game is read
@@ -383,13 +383,13 @@ private:
 	i32                                                     m_portrait_id;
 	std::bitset<k_spell_count>                              m_scroll_spells; // of the scrolls that the hero wears
 	t_skill_mastery                                         m_skills[k_skill_type_count];
-	std::bitset<k_spell_count>                              m_known_spells;
+	std::bitset<k_spell_count>                              m_spellbook;
 	i32                                                     m_spell_points;
 	i32                                                     m_summoning_points;
 	i32                                                     m_sphinx_count;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >      m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
-	t_university_diploma_array                               m_diplomas;
+	t_university_diploma_array                               m_university_diplomas;
 	bool                                                     m_uses_spellcaster_model;
 	std::vector<bool>                                        m_visited; // by the numbers of the single use objects
 	// The spell points that wells have given today, in percent of the maximum.

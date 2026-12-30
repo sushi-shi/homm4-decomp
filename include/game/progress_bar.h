@@ -21,8 +21,8 @@ protected:
 
 	t_bitmap_layer_window*       m_bar;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	i32                          m_width;      // of the full bar
-	u32                m_paint_time; // when the bar was last painted
+	i32                          m_width; // of the full bar
+	u32                m_last_paint_time;
 };
 
 #endif

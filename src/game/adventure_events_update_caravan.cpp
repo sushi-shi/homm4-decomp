@@ -10,16 +10,11 @@
 #include "tile_size.h"
 #include "town.h"
 
-namespace
-{
-	i32 const k_block_size = 200;
-}
-
 t_adventure_event_update_caravan::t_adventure_event_update_caravan()
 	: t_adventure_event_base(k_adventure_event_update_caravan)
 {
-	m_new_state = new t_memory_buffer_counted(k_block_size);
-	m_old_state = new t_memory_buffer_counted(k_block_size);
+	m_new_state = new t_memory_buffer_counted(k_caravan_block_size);
+	m_old_state = new t_memory_buffer_counted(k_caravan_block_size);
 }
 
 t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan* caravan,
@@ -27,7 +22,7 @@ t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan* ca
                                                                    u16 old_version)
 	: t_adventure_event_base(k_adventure_event_update_caravan)
 {
-	m_new_state = new t_memory_buffer_counted(k_block_size);
+	m_new_state = new t_memory_buffer_counted(k_caravan_block_size);
 	m_old_state = old_state->clone();
 	m_old_version = old_version;
 	m_caravan_id = caravan->get_id();
@@ -84,9 +79,9 @@ void t_adventure_event_update_caravan::undo_event(t_adventure_map* map, t_saved_
 
 bool t_adventure_event_update_caravan::is_unchanged() const
 {
-	if (m_new_state.get() == 0)
-		return m_old_state.get() == 0;
-	if (m_old_state.get() == 0)
+	if (m_new_state.get() == NULL)
+		return m_old_state.get() == NULL;
+	if (m_old_state.get() == NULL)
 		return false;
 	return *m_old_state == *m_new_state;
 }

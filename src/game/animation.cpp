@@ -5,6 +5,13 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
+namespace
+{
+	i32 const k_version_with_base_point = 2;
+	i32 const k_version = k_version_with_base_point;
+	i32 const k_greatest_version = 10; // a greater number is the delay of a file without a version
+}
+
 char const t_resource_traits<t_animation_24>::prefix[] = "animation";
 char const t_resource_traits<t_animation_24>::extension[] = "psd";
 
@@ -17,8 +24,8 @@ t_animation_24::t_animation_24()
 	m_base_point.y = 0;
 }
 
-// The first files have no version, but the delay in its place, and end behind it. A delay is
-// greater than 10. Retail bug: the delay of such a file is lost, it becomes 0.
+// The first files have no version, but the delay in its place, and end behind it.
+// Retail bug: the delay of such a file is lost, it becomes 0.
 bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
 	if (!t_bitmap_group_24::read(stream, handler))
@@ -26,7 +33,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 
 	i32 version = get<u16>(stream);
 
-	if (version > 10)
+	if (version > k_greatest_version)
 	{
 		version = 0;
 		m_frame_delay = version;
@@ -52,7 +59,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 			::read(stream, m_frame_order.begin(), count * sizeof(i32));
 		}
 	}
-	if (version < 2)
+	if (version < k_version_with_base_point)
 	{
 		m_x_is_valid = false;
 		m_y_is_valid = false;
@@ -73,7 +80,7 @@ bool t_animation_24::write(std::streambuf& stream) const
 {
 	if (!t_bitmap_group_24::write(stream))
 		return false;
-	put<u16>(stream, 2);
+	put<u16>(stream, k_version);
 	put<u16>(stream, m_frame_delay);
 	put<i32>(stream, m_frame_order.size());
 	::write(stream, m_frame_order.begin(), m_frame_order.size() * sizeof(i32));

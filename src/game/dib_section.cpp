@@ -28,9 +28,9 @@ void construct_dib_section(i32 width, i32 height, u32 pixel_size, HBITMAP& handl
 	header.biClrUsed = 0;
 	header.biClrImportant = 0;
 
-	t_client_dc dc(0);
+	t_client_dc dc(NULL);
 
-	handle = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &data_ptr, 0, 0);
+	handle = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &data_ptr, NULL, 0);
 
 	i32 bytes_per_line = width * pixel_size;
 
@@ -61,9 +61,9 @@ void construct_dib_section16(i32 width, i32 height, i32 red_mask, i32 green_mask
 	header.bV4GreenMask = green_mask;
 	header.bV4BlueMask = blue_mask;
 
-	t_client_dc dc(0);
+	t_client_dc dc(NULL);
 
-	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, 0, 0);
+	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, NULL, 0);
 
 	i32 bytes_per_line = width * sizeof(u16) + 3;
 

@@ -20,7 +20,7 @@ class t_stationary_combat_object : public t_abstract_combat_object, public t_idl
 {
 public:
 	t_stationary_combat_object(t_battlefield& battlefield) // for a saved game
-		: t_abstract_combat_object(&battlefield), t_idle_processor(1, 20), m_battlefield(battlefield), m_id(0)
+		: t_abstract_combat_object(&battlefield), t_idle_processor(1, k_minimum_idle_delay), m_battlefield(battlefield), m_id(0)
 	{
 	}
 	t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& cache, bool has_id);
@@ -83,7 +83,7 @@ protected:
 	i32                                   m_frame;
 	t_cached_ptr<t_compound_object_model> m_model;
 	std::string                           m_model_name;
-	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow
+	t_counted_ptr<t_compound_object>      m_compound_object; // NULL for one that stands alone, such as a shadow
 	t_counted_ptr<t_object_segment>       m_segment;
 	u32                         m_id; // names it for the other player of a network game
 };

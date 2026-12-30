@@ -26,7 +26,8 @@ namespace
 	t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
 }
 
-static i32 const k_version = 6;
+static i32 const k_version_with_base_version = 6; // the part of the base class has a version of its own
+static i32 const k_version = k_version_with_base_version;
 
 i32 t_adv_garrison::get_version() const
 {
@@ -37,8 +38,7 @@ bool t_adv_garrison::read(std::streambuf& stream, t_qualified_adv_object_type co
 {
 	if (version < 1)
 		return true;
-	// From 6 on the part of the base class has a version of its own.
-	if (version < 6)
+	if (version < k_version_with_base_version)
 		return read_version(stream, type, version - 1);
 	return t_ownable_garrisonable_adv_object::read(stream, type);
 }
@@ -66,7 +66,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 		{
 			t_counted_ptr<t_combat_context> context;
 
-			context = new t_combat_context_adv_object(army, this, point, 0, this);
+			context = new t_combat_context_adv_object(army, this, point, NULL, this);
 			run_combat(*context, false, false);
 			return;
 		}
@@ -77,18 +77,18 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 		t_creature_array* creatures;
 		t_player*         army_owner;
 
-		if (army != 0)
+		if (army != NULL)
 			army_owner = army->get_owner();
 		else
-			army_owner = 0;
-		if (army != 0)
+			army_owner = NULL;
+		if (army != NULL)
 			creatures = &army->get_creatures();
 		else
-			creatures = 0;
+			creatures = NULL;
 
-		t_script_context_hero context(map.get(), 0, creatures, army_owner, &get_garrison(), get_owner(), 0);
+		t_script_context_hero context(map.get(), NULL, creatures, army_owner, &get_garrison(), get_owner(), NULL);
 
-		execute_hero_script(k_hero_event_win_combat, context, 0);
+		execute_hero_script(k_hero_event_win_combat, context, NULL);
 		if (map->is_game_over())
 			return;
 		if (!empty())
@@ -125,7 +125,7 @@ void t_adv_garrison::visit(t_army* army, t_adventure_frame* frame)
 		return;
 	if (!same_team(army->get_owner(), get_owner()))
 		set_owner(army->get_owner_number());
-	if (army->get_owner() == 0 || army->get_owner()->is_computer())
+	if (army->get_owner() == NULL || army->get_owner()->is_computer())
 		return;
 	run_garrison_dialog(army);
 }
@@ -148,7 +148,7 @@ void t_adv_garrison::left_double_click(t_mouse_event const& event, t_adventure_f
 {
 	if (m_map->get_local_player_number() != get_owner_number())
 		return;
-	run_garrison_dialog(0);
+	run_garrison_dialog(NULL);
 }
 
 void t_adv_garrison::right_click(t_mouse_event const& event, t_adventure_frame* frame)
@@ -173,7 +173,7 @@ bool t_adv_garrison::is_triggered_by(t_creature_array const& army) const
 
 	t_army const* moving_army = army.get_army();
 
-	if (moving_army == 0)
+	if (moving_army == NULL)
 		return true;
 
 	t_adv_map_point destination = moving_army->get_destination();

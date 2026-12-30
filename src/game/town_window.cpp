@@ -384,7 +384,7 @@ t_screen_point t_layout_cache_data::get_unscaled_origin(std::string const& name)
 
 t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_bitmap_group*   result = 0;
+	t_bitmap_group*   result = NULL;
 	t_bitmap_group_24 group;
 
 	if (group.read(stream, handler))
@@ -429,9 +429,9 @@ t_army* t_visiting_army_selector::choose_visiting_army(t_town* town)
 {
 	m_map = town->get_map();
 	m_town = town;
-	m_army = 0;
+	m_army = NULL;
 	if (!same_team(m_town->get_owner(), &m_map->get_local_player()))
-		return 0;
+		return NULL;
 
 	t_adv_map_point point;
 
@@ -443,14 +443,14 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
                                                            t_adv_map_point const& point, bool& stop)
 {
 	t_adventure_tile const& tile = m_map->get_adv_tile(trigger_point);
-	i32 const*              object = tile.triggers_begin(trigger_point.on_bridge);
+	i32 const*              trigger = tile.triggers_begin(trigger_point.on_bridge);
 	i32 const*              end = tile.triggers_end(trigger_point.on_bridge);
 
-	for (; object != end; object++)
+	for (; trigger != end; trigger++)
 	{
-		t_army* army = dynamic_cast<t_army*>(&m_map->get_adv_object(*object));
+		t_army* army = dynamic_cast<t_army*>(&m_map->get_adv_object(*trigger));
 
-		if (army == 0)
+		if (army == NULL)
 			continue;
 		if (army->is_boat())
 			continue;
@@ -539,7 +539,7 @@ inline t_adjusted_animation_cache get_highlight_animation(t_town_type type, t_to
 }
 
 t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* frame)
-	: t_window(k_opaque, frame), t_adventure_frame_listener(frame), m_town(0)
+	: t_window(k_opaque, frame), t_adventure_frame_listener(frame), m_town(NULL)
 {
 	t_progress_bar_dialog*      dialog;
 	t_progress_handler*         handler;
@@ -579,34 +579,34 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	}
 	handler->increment_maximum(interface_cache->get_load_cost());
 	handler->increment_maximum(get_load_time(town));
-	m_bitmaps = interface_cache->get(handler);
+	m_interface_bitmaps = interface_cache->get(handler);
 
 	t_screen_point position;
 
-	layer = m_bitmaps->find("background");
+	layer = m_interface_bitmaps->find("background");
 
 	t_screen_point origin = layer->get_rect().top_left();
 
-	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
-	layer = m_bitmaps->find("border");
+	m_interface_window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
+	layer = m_interface_bitmaps->find("border");
 	border = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	create_buttons();
-	m_material_display.init(m_bitmaps, &town->get_map()->get_local_player(), origin, m_background);
+	m_material_display.init(m_interface_bitmaps, &town->get_map()->get_local_player(), origin, m_interface_window);
 
 	t_screen_rect rect;
 	t_screen_rect frame_rect;
 
-	rect = m_bitmaps->find("town_name")->get_rect();
-	m_name_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
-	m_name_window->set_justification(k_justify_center);
-	m_name_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	rect = m_interface_bitmaps->find("town_name")->get_rect();
+	m_town_name_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_town_name_window->set_justification(k_justify_center);
+	m_town_name_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_scrollbar* scrollbar;
 
-	rect = m_bitmaps->find("scrollbar")->get_rect() - origin;
-	scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background, 0, 0, true);
-	rect = m_bitmaps->find("town_list")->get_rect() - origin;
-	m_town_list = new t_town_list_window(rect, m_background, false);
+	rect = m_interface_bitmaps->find("scrollbar")->get_rect() - origin;
+	scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_interface_window, 0, 0, true);
+	rect = m_interface_bitmaps->find("town_list")->get_rect() - origin;
+	m_town_list = new t_town_list_window(rect, m_interface_window, false);
 	m_town_list->set_select_handler(bound_handler(*this, &t_town_window::set_town));
 	m_town_list->set_map(*town->get_map());
 
@@ -618,7 +618,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	scrollbar->set_page_size(rect.height() / frame_rect.height());
 	create_creature_detail();
 	set_detail_mode(true);
-	rect = m_bitmaps->get_rect();
+	rect = m_interface_bitmaps->get_rect();
 	init(rect);
 	set_visible(false);
 	set_new_town(town, handler);
@@ -635,11 +635,11 @@ t_town_window::~t_town_window()
 {
 	get_network_manager()->remove_message_processor(this);
 	delete m_animator;
-	if (g_cheats_window != 0)
+	if (g_cheats_window != NULL)
 	{
 		if (g_cheats_window->is_open())
 			g_cheats_window->close();
-		g_cheats_window = 0;
+		g_cheats_window = NULL;
 	}
 }
 
@@ -657,55 +657,55 @@ void t_town_window::create_buttons()
 	t_bitmap_layer const*  layer;
 	t_button*              button;
 
-	layer = m_bitmaps->find("ok_button");
+	layer = m_interface_bitmaps->find("ok_button");
 	position = layer->get_rect().top_left();
-	button = new t_button(g_ok_button.get(), position - origin, m_background, "");
+	button = new t_button(g_ok_button.get(), position - origin, m_interface_window, "");
 	button->set_click_handler(bound_handler(*this, &t_town_window::close_click));
 	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, shared_help, "ok");
 
-	button = create_button(m_bitmaps, "menu_button", m_background, origin);
+	button = create_button(m_interface_bitmaps, "menu_button", m_interface_window, origin);
 	button->set_click_handler(bound_handler(*this, &t_town_window::town_menu));
 	set_help(button, help, "main_menu");
 
-	button = create_button(m_bitmaps, "creature_stats_button", m_background, origin);
-	if (button != 0)
+	button = create_button(m_interface_bitmaps, "creature_stats_button", m_interface_window, origin);
+	if (button != NULL)
 	{
 		button->set_click_handler(bound_handler(*this, &t_town_window::show_text_detail));
 		set_help(button, help, "stats_button");
 	}
-	button = create_button(m_bitmaps, "creature_skills_button", m_background, origin);
-	if (button != 0)
+	button = create_button(m_interface_bitmaps, "creature_skills_button", m_interface_window, origin);
+	if (button != NULL)
 	{
 		button->set_click_handler(bound_handler(*this, &t_town_window::show_icon_detail));
 		set_help(button, help, "skills_button");
 	}
 
-	position = m_bitmaps->find("move_up_released")->get_rect().top_left() - origin;
-	m_move_up_button = new t_button(k_move_up_button.get(), position, m_background, "");
+	position = m_interface_bitmaps->find("move_up_released")->get_rect().top_left() - origin;
+	m_move_up_button = new t_button(k_move_up_button.get(), position, m_interface_window, "");
 	handler = bound_handler(*this, &t_town_window::move_up_click);
 	m_move_up_button->set_click_handler(handler);
 	m_move_up_button->add_hotkey(t_key_event(k_key_up));
 	set_help(m_move_up_button, shared_help, "move_adjacent_to_garrison");
 
-	position = m_bitmaps->find("move_down_released")->get_rect().top_left() - origin;
-	m_move_down_button = new t_button(k_move_garrison_down_button.get(), position, m_background, "");
+	position = m_interface_bitmaps->find("move_down_released")->get_rect().top_left() - origin;
+	m_move_down_button = new t_button(k_move_garrison_down_button.get(), position, m_interface_window, "");
 	handler = bound_handler(*this, &t_town_window::move_down_click);
 	m_move_down_button->set_click_handler(handler);
 	m_move_down_button->add_hotkey(t_key_event(k_key_down));
 	set_help(m_move_down_button, shared_help, "move_garrison_to_adjacent");
 
-	layer = m_bitmaps->find("lord_portrait");
+	layer = m_interface_bitmaps->find("lord_portrait");
 	position = layer->get_rect().top_left();
 	m_lord_button = new t_button(position, this);
 	m_lord_button->set_click_handler(
 		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord)));
 	m_lord_button->add_hotkey(t_key_event(k_hot_key_lordship.c_str()[0]));
-	m_lord_portrait = new t_bitmap_layer_window(0, t_screen_point(0, 0), m_lord_button);
+	m_lord_portrait = new t_bitmap_layer_window(NULL, t_screen_point(0, 0), m_lord_button);
 	m_lord_button->set_released_image(m_lord_portrait);
 	set_help(m_lord_button, help, "governer");
 
-	layer = m_bitmaps->find("lord_border");
+	layer = m_interface_bitmaps->find("lord_border");
 	m_lord_border = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	create_dwelling_icons();
 }
@@ -716,7 +716,7 @@ void t_town_window::create_building_image(t_town_building building, i32 height)
 	t_town_type              type = m_town->get_type();
 	t_building_traits const& traits = get_traits(type, building);
 
-	if (traits.layer_name == 0)
+	if (traits.layer_name == NULL)
 		return;
 
 	std::string shadow_name(traits.layer_name);
@@ -727,7 +727,7 @@ void t_town_window::create_building_image(t_town_building building, i32 height)
 	t_bitmap_layer const* highlight = m_highlight_bitmaps->find(traits.layer_name);
 	t_bitmap_layer const* shadow = m_layout->find(shadow_name);
 
-	if (layer == 0)
+	if (layer == NULL)
 	{
 		fatal_error(format_string("Could not find layer %s", traits.layer_name));
 		return;
@@ -735,7 +735,7 @@ void t_town_window::create_building_image(t_town_building building, i32 height)
 
 	t_screen_rect rect = layer->get_rect();
 
-	if (highlight != 0)
+	if (highlight != NULL)
 		rect = get_extent(rect, highlight->get_rect());
 
 	t_screen_point position = rect.top_left();
@@ -747,16 +747,16 @@ void t_town_window::create_building_image(t_town_building building, i32 height)
 	m_building_images[building] = new t_blended_bitmap_window(layer, -position, button, true, k_opaque_alpha);
 	button->set_released_image(m_building_images[building]);
 	button->set_help_balloon_text(traits.name);
-	if (shadow != 0)
+	if (shadow != NULL)
 	{
-		m_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true, k_opaque_alpha);
-		m_shadows[building]->set_visible(false);
-		m_shadows[building]->move_to_back();
+		m_building_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true, k_opaque_alpha);
+		m_building_shadows[building]->set_visible(false);
+		m_building_shadows[building]->move_to_back();
 	}
-	if (highlight != 0)
+	if (highlight != NULL)
 	{
-		m_highlights[building] = new t_bitmap_layer_window(highlight, -position, button);
-		button->set_highlighted_image(m_highlights[building]);
+		m_building_highlights[building] = new t_bitmap_layer_window(highlight, -position, button);
+		button->set_highlighted_image(m_building_highlights[building]);
 	}
 }
 
@@ -768,14 +768,14 @@ void t_town_window::create_building_windows()
 
 	for (i = 0; i < k_town_building_count; i++)
 	{
-		if (m_building_buttons[i] == 0)
+		if (m_building_buttons[i] == NULL)
 			continue;
 		m_building_buttons[i]->close();
-		if (m_shadows[i] != 0)
-			m_shadows[i]->close();
-		m_animations[i] = 0;
-		m_building_buttons[i] = 0;
-		m_shadows[i] = 0;
+		if (m_building_shadows[i] != NULL)
+			m_building_shadows[i]->close();
+		m_building_animations[i] = NULL;
+		m_building_buttons[i] = NULL;
+		m_building_shadows[i] = NULL;
 	}
 
 	t_town_drawing_order const& order = get_drawing_order(type);
@@ -787,7 +787,7 @@ void t_town_window::create_building_windows()
 
 	for (i = 0; i < k_town_building_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
+		if (m_building_buttons[i] != NULL)
 		{
 			m_building_buttons[i]->set_click_handler(add_2nd_argument(
 				bound_handler(*this, &t_town_window::describe_building), static_cast<t_town_building>(i)));
@@ -797,28 +797,28 @@ void t_town_window::create_building_windows()
 	}
 	for (i = k_building_village_hall; i <= k_building_city_hall; i++)
 	{
-		if (m_building_buttons[i] != 0)
+		if (m_building_buttons[i] != NULL)
 			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::buy_building));
 	}
 	m_building_buttons[k_building_tavern]->set_click_handler(bound_handler(*this, &t_town_window::hire_hero));
-	if (m_building_buttons[k_building_shipyard] != 0)
+	if (m_building_buttons[k_building_shipyard] != NULL)
 	{
 		handler = bound_handler(*this, &t_town_window::build_ship);
 		m_building_buttons[k_building_shipyard]->set_click_handler(handler);
 	}
 	for (i = 0; i < k_mage_guild_count; i++)
 	{
-		if (m_building_buttons[k_building_mage_guild_1 + i] != 0)
+		if (m_building_buttons[k_building_mage_guild_1 + i] != NULL)
 			m_building_buttons[k_building_mage_guild_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
 	for (i = 0; i < k_library_count; i++)
 	{
-		if (m_building_buttons[k_building_library_1 + i] != 0)
+		if (m_building_buttons[k_building_library_1 + i] != NULL)
 			m_building_buttons[k_building_library_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
 	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
 	{
-		if (m_building_buttons[i] != 0)
+		if (m_building_buttons[i] != NULL)
 		{
 			t_creature_type creature = get_traits(type, static_cast<t_town_building>(i)).creature;
 
@@ -826,31 +826,31 @@ void t_town_window::create_building_windows()
 				add_2nd_argument(bound_handler(*this, &t_town_window::buy_creatures), creature));
 		}
 	}
-	if (m_building_buttons[k_building_blacksmith] != 0)
+	if (m_building_buttons[k_building_blacksmith] != NULL)
 		m_building_buttons[k_building_blacksmith]->set_click_handler(bound_handler(*this, &t_town_window::blacksmith));
-	if (m_building_buttons[k_building_creature_portal] != 0)
+	if (m_building_buttons[k_building_creature_portal] != NULL)
 		m_building_buttons[k_building_creature_portal]->set_click_handler(
 			bound_handler(*this, &t_town_window::creature_portal_click));
 	for (i = k_building_fort; i <= k_building_castle; i++)
 	{
-		if (m_building_buttons[i] != 0)
+		if (m_building_buttons[i] != NULL)
 			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::castle));
 	}
-	if (m_building_buttons[k_building_prison] != 0)
+	if (m_building_buttons[k_building_prison] != NULL)
 		m_building_buttons[k_building_prison]->set_click_handler(bound_handler(*this, &t_town_window::prison));
-	if (m_building_buttons[k_building_skeleton_transformer] != 0)
+	if (m_building_buttons[k_building_skeleton_transformer] != NULL)
 		m_building_buttons[k_building_skeleton_transformer]->set_click_handler(
 			bound_handler(*this, &t_town_window::skeleton_transformer));
-	if (m_building_buttons[k_building_seminary] != 0)
+	if (m_building_buttons[k_building_seminary] != NULL)
 		m_building_buttons[k_building_seminary]->set_click_handler(bound_handler(*this, &t_town_window::seminary));
-	if (m_building_buttons[k_building_university] != 0)
+	if (m_building_buttons[k_building_university] != NULL)
 		m_building_buttons[k_building_university]->set_click_handler(bound_handler(*this, &t_town_window::university));
-	if (m_building_buttons[k_building_treasury] != 0)
+	if (m_building_buttons[k_building_treasury] != NULL)
 		m_building_buttons[k_building_treasury]->set_click_handler(
 			bound_handler(*this, &t_town_window::describe_treasury));
-	if (m_building_buttons[k_building_mana_vortex] != 0)
+	if (m_building_buttons[k_building_mana_vortex] != NULL)
 		m_building_buttons[k_building_mana_vortex]->set_click_handler(bound_handler(*this, &t_town_window::mana_vortex));
-	if (m_building_buttons[k_building_caravan] != 0)
+	if (m_building_buttons[k_building_caravan] != NULL)
 		m_building_buttons[k_building_caravan]->set_click_handler(
 			discard_argument<t_button*>(bound_handler(*this, &t_town_window::display_caravan_window)));
 }
@@ -871,16 +871,16 @@ void t_town_window::create_buildings()
 	{
 		t_button* button = m_building_buttons[i];
 
-		if (button == 0)
+		if (button == NULL)
 			continue;
 		if (m_visible_buildings[i])
 			fade_in(static_cast<t_town_building>(i), true);
 		else
 		{
-			t_blended_bitmap_window* shadow = m_shadows[i];
+			t_blended_bitmap_window* shadow = m_building_shadows[i];
 
 			button->set_visible(false);
-			if (shadow != 0)
+			if (shadow != NULL)
 				shadow->set_visible(false);
 		}
 	}
@@ -893,47 +893,47 @@ void t_town_window::create_creature_detail()
 	t_screen_point        icon_origin;
 	t_bitmap_layer const* layer;
 
-	layer = m_bitmaps->find("statistics_scroll");
-	if (layer == 0)
-		m_text_detail = 0;
+	layer = m_interface_bitmaps->find("statistics_scroll");
+	if (layer == NULL)
+		m_text_detail = NULL;
 	else
 	{
-		m_text_detail = new t_bitmap_layer_window(layer, -origin, m_background);
+		m_text_detail = new t_bitmap_layer_window(layer, -origin, m_interface_window);
 		text_origin = layer->get_rect().top_left();
 
 		t_help_block const&    help = get_help_block("shared");
 		t_bitmap_layer_window* icon;
 
-		layer = m_bitmaps->find("health_icon");
+		layer = m_interface_bitmaps->find("health_icon");
 		icon = new t_bitmap_layer_window(layer, -text_origin, m_text_detail);
 		set_help(icon, help, "hit_points");
-		layer = m_bitmaps->find("damage_icon");
+		layer = m_interface_bitmaps->find("damage_icon");
 		icon = new t_bitmap_layer_window(layer, -text_origin, m_text_detail);
 		set_help(icon, help, "damage");
-		layer = m_bitmaps->find("move_icon");
+		layer = m_interface_bitmaps->find("move_icon");
 		icon = new t_bitmap_layer_window(layer, -text_origin, m_text_detail);
 		set_help(icon, help, "movement");
-		layer = m_bitmaps->find("mana_icon");
+		layer = m_interface_bitmaps->find("mana_icon");
 		icon = new t_bitmap_layer_window(layer, -text_origin, m_text_detail);
 		set_help(icon, help, "spell_points");
 	}
-	layer = m_bitmaps->find("skill_icon_background");
-	if (layer == 0)
-		m_icon_detail = 0;
+	layer = m_interface_bitmaps->find("skill_icon_background");
+	if (layer == NULL)
+		m_icon_detail = NULL;
 	else
 	{
-		m_icon_detail = new t_bitmap_layer_window(layer, -origin, m_background);
+		m_icon_detail = new t_bitmap_layer_window(layer, -origin, m_interface_window);
 		icon_origin = layer->get_rect().top_left();
 	}
-	m_creature_detail.create(m_bitmaps, m_text_detail, text_origin, m_icon_detail, icon_origin);
+	m_creature_detail.create(m_interface_bitmaps, m_text_detail, text_origin, m_icon_detail, icon_origin);
 }
 
 void t_town_window::set_detail_mode(bool shows_text)
 {
 	m_shows_text_detail = shows_text;
-	if (m_text_detail != 0)
+	if (m_text_detail != NULL)
 		m_text_detail->set_visible(shows_text);
-	if (m_icon_detail != 0)
+	if (m_icon_detail != NULL)
 		m_icon_detail->set_visible(!shows_text);
 }
 
@@ -953,32 +953,32 @@ void t_town_window::close_garrison_window()
 
 	m_visiting_armies[m_town] = army;
 	m_town->set_visiting_army(army);
-	m_army = 0;
-	if (m_garrison_window != 0)
+	m_army = NULL;
+	if (m_garrison_window != NULL)
 	{
 		m_garrison_window->close();
-		m_garrison_window = 0;
+		m_garrison_window = NULL;
 	}
-	if (m_army_window != 0)
+	if (m_visiting_army_window != NULL)
 	{
-		m_army_window->close();
-		m_army_window = 0;
+		m_visiting_army_window->close();
+		m_visiting_army_window = NULL;
 	}
 	if (m_divide_button)
 	{
 		m_divide_button->close();
-		m_divide_button = 0;
+		m_divide_button = NULL;
 	}
-	if (m_border)
+	if (m_single_border)
 	{
-		m_border->close();
-		m_border = 0;
+		m_single_border->close();
+		m_single_border = NULL;
 	}
 }
 
 t_screen_point t_town_window::get_interface_origin() const
 {
-	return to_client(m_background->get_screen_rect().top_left());
+	return to_client(m_interface_window->get_screen_rect().top_left());
 }
 
 // Builds the rows of troops at the bottom of the town screen. Without a visiting army the
@@ -994,29 +994,29 @@ void t_town_window::create_garrison_window()
 	t_handler                         handler;
 	t_adventure_map*                  map = m_town->get_map();
 	t_screen_point                    origin = get_interface_origin();
-	t_bitmap_layer const*             display_layer = m_bitmaps->find("army_display");
+	t_bitmap_layer const*             display_layer = m_interface_bitmaps->find("army_display");
 	i32                               player_number = map->get_local_player_number();
 	bool                              is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
 	t_creature_array_window::t_layout layout;
 
 	setup_temp_army();
-	if (m_army == 0)
+	if (m_army == NULL)
 	{
 		layout = t_creature_array_window::k_layout_single;
 
-		t_bitmap_layer const* layer = m_bitmaps->find("single_border");
+		t_bitmap_layer const* layer = m_interface_bitmaps->find("single_border");
 
-		m_border = new t_bitmap_layer_window(layer, -origin, m_background);
-		rect = m_bitmaps->find("single_split_button")->get_rect() - origin;
-		m_divide_button = new t_toggle_button(g_divide_single_button.get(), rect.top_left(), m_background, false, "");
+		m_single_border = new t_bitmap_layer_window(layer, -origin, m_interface_window);
+		rect = m_interface_bitmaps->find("single_split_button")->get_rect() - origin;
+		m_divide_button = new t_toggle_button(g_divide_single_button.get(), rect.top_left(), m_interface_window, false, "");
 	}
 	else
 	{
 		layout = t_creature_array_window::k_layout_upper;
 		if (m_army->get_owner_number() != player_number)
 			is_foreign = true;
-		rect = m_bitmaps->find("split_button")->get_rect() - origin;
-		m_divide_button = new t_toggle_button(g_divide_button.get(), rect.top_left(), m_background, false, "");
+		rect = m_interface_bitmaps->find("split_button")->get_rect() - origin;
+		m_divide_button = new t_toggle_button(g_divide_button.get(), rect.top_left(), m_interface_window, false, "");
 	}
 
 	t_help_block const& help = get_help_block("town_screen");
@@ -1026,7 +1026,7 @@ void t_town_window::create_garrison_window()
 	m_divide_button->add_hotkey(t_key_event(k_hot_key_split_creatures.c_str()[0]));
 	rect = display_layer->get_rect() - origin;
 	handler = bound_handler(*this, &t_town_window::set_dwelling_icons);
-	m_garrison_window = new t_creature_array_window(rect.top_left(), &m_town->get_garrison(), layout, 0, m_background,
+	m_garrison_window = new t_creature_array_window(rect.top_left(), &m_town->get_garrison(), layout, 0, m_interface_window,
                                                  m_frame, true);
 	m_garrison_window->set_select_handler(bound_handler(m_creature_detail, &t_creature_detail_display::select_creature));
 	m_garrison_window->select_first();
@@ -1037,45 +1037,45 @@ void t_town_window::create_garrison_window()
 	else
 		clear_foreign_creature_array_window_controls(m_garrison_window);
 
-	t_screen_rect  garrison_rect = m_background->to_client(m_garrison_window->get_screen_rect());
+	t_screen_rect  garrison_rect = m_interface_window->to_client(m_garrison_window->get_screen_rect());
 	t_screen_point position;
 
 	position.x = garrison_rect.left;
 	position.y = garrison_rect.top + m_garrison_window->get_frame_height();
-	m_move_up_button->set_visible(m_army != 0);
-	m_move_down_button->set_visible(m_army != 0);
-	if (m_army == 0)
+	m_move_up_button->set_visible(m_army != NULL);
+	m_move_down_button->set_visible(m_army != NULL);
+	if (m_army == NULL)
 	{
 		rect += t_screen_point(0, (rect.bottom - position.y) / 2);
 		m_garrison_window->move(rect);
 		return;
 	}
-	m_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower,
-                                             0, m_background, m_frame, true);
-	m_army_window->move_before(m_garrison_window);
-	m_army_window->set_select_handler(bound_handler(m_creature_detail, &t_creature_detail_display::select_creature));
-	m_army_window->set_change_handler(handler);
-	m_army_window->set_double_click_handler(bound_handler(*this, &t_town_window::creature_double_click));
+	m_visiting_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower,
+	                                            0, m_interface_window, m_frame, true);
+	m_visiting_army_window->move_before(m_garrison_window);
+	m_visiting_army_window->set_select_handler(bound_handler(m_creature_detail, &t_creature_detail_display::select_creature));
+	m_visiting_army_window->set_change_handler(handler);
+	m_visiting_army_window->set_double_click_handler(bound_handler(*this, &t_town_window::creature_double_click));
 	if (is_foreign)
 	{
-		setup_foreign_creature_array_window_controls(*map, m_army_window);
+		setup_foreign_creature_array_window_controls(*map, m_visiting_army_window);
 		m_move_up_button->enable(m_army->get_owner_number() == player_number && m_frame->can_act());
 		m_move_down_button->enable(m_town->get_owner_number() == player_number && m_frame->can_act());
 	}
 	else
 	{
-		clear_foreign_creature_array_window_controls(m_army_window);
+		clear_foreign_creature_array_window_controls(m_visiting_army_window);
 		m_move_up_button->enable(true);
 		m_move_down_button->enable(true);
 	}
-	m_garrison_window->link_selection(m_army_window);
+	m_garrison_window->link_selection(m_visiting_army_window);
 	if (m_garrison_window->get_selected_slot() < 0)
 	{
-		m_army_window->select_first();
-		m_army_is_selected = true;
+		m_visiting_army_window->select_first();
+		m_is_army_selected = true;
 	}
 	else
-		m_army_is_selected = false;
+		m_is_army_selected = false;
 }
 
 void t_town_window::close_click(t_button* button)
@@ -1089,7 +1089,7 @@ void t_town_window::close_click(t_button* button)
 
 void t_town_window::creature_double_click(t_creature_array_window* window, i32 slot)
 {
-	if (m_army.get() != 0 || m_garrison_window->get_army() != 0)
+	if (m_army.get() != NULL || m_garrison_window->get_army() != NULL)
 	{
 		t_army_dialog_town* dialog = new t_army_dialog_town(m_town, m_army, m_frame, window->get_army(), m_town, slot);
 
@@ -1102,7 +1102,7 @@ void t_town_window::creature_double_click(t_creature_array_window* window, i32 s
 // its key. So the arrow down ends the program in a town whose owner has eight armies elsewhere.
 void t_town_window::move_down_click(t_button* button)
 {
-	assert(m_garrison_window != 0);
+	assert(m_garrison_window != NULL);
 
 #if HOMM4_FIX_BUGS
 	if (m_army == 0)
@@ -1111,18 +1111,18 @@ void t_town_window::move_down_click(t_button* button)
 	t_army* army = m_army;
 	bool    is_foreign = army->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
-	if (m_army_window != 0)
-		m_army_window->merge(m_garrison_window, true, !is_foreign, !is_foreign);
+	if (m_visiting_army_window != NULL)
+		m_visiting_army_window->merge(m_garrison_window, true, !is_foreign, !is_foreign);
 }
 
 void t_town_window::move_up_click(t_button* button)
 {
-	assert(m_garrison_window != 0);
+	assert(m_garrison_window != NULL);
 
 	bool is_foreign = m_town->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
-	if (m_army_window != 0)
-		m_garrison_window->merge(m_army_window, true, !is_foreign, !is_foreign);
+	if (m_visiting_army_window != NULL)
+		m_garrison_window->merge(m_visiting_army_window, true, !is_foreign, !is_foreign);
 }
 
 static t_external_string const k_text_no_room("no_room.town");
@@ -1209,19 +1209,19 @@ void t_town_window::build_all()
 	}
 	m_town_list->update();
 	set_dwelling_icons();
-	if (m_army != 0)
+	if (m_army != NULL)
 		m_army->get_creatures().learn_spells(m_town);
 	m_town->check_bonus_buildings(m_army, this, true);
 	if (m_garrison_window)
 		m_garrison_window->update();
-	if (m_army_window)
-		m_army_window->update();
+	if (m_visiting_army_window)
+		m_visiting_army_window->update();
 	update_nobility_display();
 }
 
 void t_town_window::menu_buy_building()
 {
-	buy_building(0);
+	buy_building(NULL);
 }
 
 void t_town_window::divide_clicked(t_button* button)
@@ -1229,8 +1229,8 @@ void t_town_window::divide_clicked(t_button* button)
 	if (button->is_pressed())
 	{
 		m_garrison_window->set_divide_mode(bound_handler(*this, &t_town_window::cancel_divide_mode));
-		if (m_army_window != 0)
-			m_army_window->set_divide_mode(bound_handler(*this, &t_town_window::cancel_divide_mode));
+		if (m_visiting_army_window != NULL)
+			m_visiting_army_window->set_divide_mode(bound_handler(*this, &t_town_window::cancel_divide_mode));
 	}
 	else
 		cancel_divide_mode();
@@ -1240,8 +1240,8 @@ void t_town_window::cancel_divide_mode()
 {
 	m_divide_button->set_pressed(false);
 	m_garrison_window->cancel_divide_mode();
-	if (m_army_window != 0)
-		m_army_window->cancel_divide_mode();
+	if (m_visiting_army_window != NULL)
+		m_visiting_army_window->cancel_divide_mode();
 }
 
 static t_external_string const k_text_purchase_building("town_purchase_building.misc");
@@ -1273,48 +1273,48 @@ void t_town_window::town_menu(t_button* button)
 
 	handler = bound_handler(*this, &t_town_window::menu_buy_building);
 	menu->add_item(k_text_purchase_building, handler);
-	handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::castle), 0);
+	handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::castle), NULL);
 	menu->add_item(k_text_hire_creature, handler);
 	if (m_town->has(k_building_tavern))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::hire_hero), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::hire_hero), NULL);
 		menu->add_item(k_text_hire_hero, handler);
 	}
 	if (m_town->has(k_building_mage_guild_1))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::mage_guild), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::mage_guild), NULL);
 		menu->add_item(k_text_mage_guild, handler);
 	}
 	if (m_town->has(k_building_blacksmith))
 	{
 		text = replace_keywords(k_text_use_blacksmith, "%blacksmith",
                           get_traits(m_town->get_type(), k_building_blacksmith).name);
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::blacksmith), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::blacksmith), NULL);
 		menu->add_item(text, handler);
 	}
 	if (m_town->has(k_building_prison))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::prison), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::prison), NULL);
 		menu->add_item(k_text_prison, handler);
 	}
 	if (m_town->has(k_building_skeleton_transformer))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::skeleton_transformer), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::skeleton_transformer), NULL);
 		menu->add_item(k_text_skeleton_transformer, handler);
 	}
 	if (m_town->has(k_building_seminary))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::seminary), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::seminary), NULL);
 		menu->add_item(k_text_seminary, handler);
 	}
 	if (m_town->has(k_building_university))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::university), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::university), NULL);
 		menu->add_item(k_text_university, handler);
 	}
 	if (m_town->has(k_building_shipyard))
 	{
-		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::build_ship), 0);
+		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::build_ship), NULL);
 		menu->add_item(k_text_build_ship, handler);
 	}
 	if (m_town->has(k_building_caravan))
@@ -1392,14 +1392,14 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 		}
 	}
 
-	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window); // the parent keeps it
+	t_animated_window* animated_window = new t_animated_window(animation, origin, k_normal_animation_speed, window); // the parent keeps it
 
 	return window;
 }
 
 bool t_town_window::add_animation(t_town_building building)
 {
-	if (m_animations[building] != 0)
+	if (m_building_animations[building] != NULL)
 		return false;
 
 	t_scaled_animation_cache  cache;
@@ -1414,7 +1414,7 @@ bool t_town_window::add_animation(t_town_building building)
 		return false;
 	cache.set_origin(origin);
 	animation = cache.get();
-	if (animation == 0)
+	if (animation == NULL)
 		return false;
 
 	t_button*                button = m_building_buttons[building];
@@ -1424,13 +1424,13 @@ bool t_town_window::add_animation(t_town_building building)
 
 	position = m_backdrop_window->to_client(position);
 	window = create_animation_window(&cache, button, m_building_images[building], -position);
-	m_animations[building] = window;
+	m_building_animations[building] = window;
 	if (window != m_building_images[building])
 		button->set_released_image(window);
 	t_adjusted_animation_cache highlight_cache = get_highlight_animation(type, building);
-	window = create_animation_window(&highlight_cache, button, m_highlights[building], -position);
+	window = create_animation_window(&highlight_cache, button, m_building_highlights[building], -position);
 	m_highlight_animations[building] = window;
-	if (window != m_highlights[building])
+	if (window != m_building_highlights[building])
 		button->set_highlighted_image(window);
 	return true;
 }
@@ -1444,7 +1444,7 @@ void t_town_window::buy_building(t_button* button)
 		return;
 	get_adventure_sound(k_adventure_sound_town_build)->play(get_sound_volume());
 	m_town->buy_building(building);
-	if (m_army != 0)
+	if (m_army != NULL)
 		m_army->get_creatures().learn_spells(m_town);
 	fade_in(building, false);
 	m_material_display.update();
@@ -1452,8 +1452,8 @@ void t_town_window::buy_building(t_button* button)
 	set_dwelling_icons();
 	m_town->check_bonus_buildings(m_army, this, true);
 	m_garrison_window->update();
-	if (m_army_window != 0)
-		m_army_window->update();
+	if (m_visiting_army_window != NULL)
+		m_visiting_army_window->update();
 	update_nobility_display();
 }
 
@@ -1467,25 +1467,25 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 	else
 		m_building_images[building]->set_alpha(0);
 	m_building_buttons[building]->set_visible(true);
-	if (m_shadows[building] != 0)
+	if (m_building_shadows[building] != NULL)
 	{
 		if (at_once)
-			m_shadows[building]->set_alpha(k_opaque_alpha);
+			m_building_shadows[building]->set_alpha(k_opaque_alpha);
 		else
-			m_shadows[building]->set_alpha(0);
-		m_shadows[building]->set_visible(true);
+			m_building_shadows[building]->set_alpha(0);
+		m_building_shadows[building]->set_visible(true);
 	}
 	m_appearing_buildings.insert(building);
 	for (i = k_building_village_hall; i < k_town_building_count; enum_incr(i))
 	{
 		if (get_replaced_buildings(building).test(i) && m_visible_buildings[i])
 		{
-			t_blended_bitmap_window* shadow = m_shadows[i];
+			t_blended_bitmap_window* shadow = m_building_shadows[i];
 
 			if (at_once)
 			{
 				m_building_buttons[i]->set_visible(false);
-				if (shadow != 0)
+				if (shadow != NULL)
 					shadow->set_visible(false);
 			}
 			else
@@ -1495,7 +1495,7 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 				continue;
 			m_appearing_buildings.erase(i);
 			m_building_buttons[i]->set_visible(false);
-			if (shadow != 0)
+			if (shadow != NULL)
 				shadow->set_visible(false);
 		}
 	}
@@ -1518,8 +1518,8 @@ void t_town_window::do_fade()
 			t_blended_bitmap_window* shadow;
 
 			image->set_alpha(image->get_alpha() + 1);
-			shadow = m_shadows[building];
-			if (shadow != 0)
+			shadow = m_building_shadows[building];
+			if (shadow != NULL)
 				shadow->set_alpha(shadow->get_alpha() + 1);
 		}
 		if (image->get_alpha() == k_opaque_alpha && !animation_added)
@@ -1537,8 +1537,8 @@ void t_town_window::do_fade()
 		t_blended_bitmap_window* shadow;
 
 		image->set_alpha(image->get_alpha() - 1);
-		shadow = m_shadows[building];
-		if (shadow != 0)
+		shadow = m_building_shadows[building];
+		if (shadow != NULL)
 			shadow->set_alpha(shadow->get_alpha() - 1);
 		// Retail bug: the building is gone after the first step, because the test
 		// is the wrong way round.
@@ -1550,7 +1550,7 @@ void t_town_window::do_fade()
 		{
 			m_vanishing_buildings.erase(building);
 			m_building_buttons[building]->set_visible(false);
-			if (shadow != 0)
+			if (shadow != NULL)
 				shadow->set_visible(false);
 		}
 	}
@@ -1560,7 +1560,7 @@ i32 t_town_window::get_recruitment_discount() const
 {
 	i32 result = m_town->get_garrison().get_recruitment_discount();
 
-	if (m_army != 0)
+	if (m_army != NULL)
 	{
 		i32 army_discount = m_army->get_creatures().get_recruitment_discount();
 
@@ -1668,7 +1668,7 @@ void t_town_window::hire_hero(t_button* button)
 
 void t_town_window::setup_temp_army()
 {
-	if (m_army != 0)
+	if (m_army != NULL)
 		return;
 	if (!m_town->get_map()->get_local_player().can_create_army())
 		return;
@@ -1687,7 +1687,7 @@ void t_town_window::create_army()
 {
 	t_army* army = m_frame->create_army(m_town, m_army.get(), m_temporary_army.get());
 
-	if (army != 0)
+	if (army != NULL)
 		m_army = army;
 	m_town->set_visiting_army(army);
 }
@@ -1721,7 +1721,7 @@ i32 t_town_window::get_load_time(t_town* town)
 	t_terrain_type terrain = town->get_terrain();
 	i32            result = 0;
 
-	if (m_town != 0)
+	if (m_town != NULL)
 	{
 		old_type = m_town->get_type();
 		old_terrain = m_town->get_terrain();
@@ -1736,7 +1736,7 @@ i32 t_town_window::get_load_time(t_town* town)
 void t_town_window::enter_town()
 {
 	m_town->visit_town(m_town);
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		m_army->visit_town(m_town);
 	update_nobility_display();
 	check_for_grail();
@@ -1759,7 +1759,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 	t_town_type    type = town->get_type();
 	t_terrain_type terrain = town->get_terrain();
 
-	if (m_town != 0)
+	if (m_town != NULL)
 	{
 		old_type = m_town->get_type();
 		old_terrain = m_town->get_terrain();
@@ -1770,7 +1770,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 
 		if (i != m_visiting_armies.end())
 			m_army = i->second;
-		if (m_army == 0)
+		if (m_army == NULL)
 		{
 			t_visiting_army_selector selector;
 
@@ -1778,10 +1778,10 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		}
 		m_frame->select_town(town, false);
 	}
-	if (m_town == 0 || town->get_type() != m_town->get_type())
+	if (m_town == NULL || town->get_type() != m_town->get_type())
 		set_town_music(town->get_type());
 	m_town = town;
-	m_name_window->set_text(town->get_name());
+	m_town_name_window->set_text(town->get_name());
 	create_garrison_window();
 	set_dwelling_icons();
 	if (old_type != type)
@@ -1799,11 +1799,11 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		t_screen_point           origin;
 
 		layer_ptr++;
-		town_image = m_bitmaps->find("town_image");
+		town_image = m_interface_bitmaps->find("town_image");
 		origin.y = town_image->get_rect().bottom - layer->get_height();
 		origin.x = 0;
 
-		if (m_backdrop_window != 0)
+		if (m_backdrop_window != NULL)
 			m_backdrop_window->set_bitmap(layer, false);
 		else
 		{
@@ -1867,32 +1867,32 @@ void t_town_window::create_dwelling_icons()
 	text_rect = text_layer->get_rect() - inset_layer->get_rect().top_left();
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
-		layer = m_bitmaps->find(format_string("dwelling_%i", i + 1));
-		if (layer == 0)
+		layer = m_interface_bitmaps->find(format_string("dwelling_%i", i + 1));
+		if (layer == NULL)
 			continue;
 
 		t_dwelling_icon& icon = m_dwelling_icons[i];
 
 		position = layer->get_rect().top_left() - origin;
-		icon.button = new t_button(position, m_background);
+		icon.button = new t_button(position, m_interface_window);
 		icon.portrait
 			= new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), icon.button, true);
 		icon.button->set_released_image(icon.portrait);
 	}
-	layer = m_bitmaps->find("creature_portrait_rings");
-	if (layer != 0)
+	layer = m_interface_bitmaps->find("creature_portrait_rings");
+	if (layer != NULL)
 	{
 		// The parent keeps it.
-		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background);
+		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_interface_window);
 	}
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
 		t_dwelling_icon& icon = m_dwelling_icons[i];
 
-		if (icon.portrait == 0)
+		if (icon.portrait == NULL)
 			continue;
-		position = m_background->to_client(icon.button->get_screen_rect().top_left());
-		icon.inset = new t_bitmap_layer_window(inset_layer, position - portrait_origin, m_background);
+		position = m_interface_window->to_client(icon.button->get_screen_rect().top_left());
+		icon.inset = new t_bitmap_layer_window(inset_layer, position - portrait_origin, m_interface_window);
 		icon.inset->set_visible(false);
 		icon.text = new t_text_window(get_font(text_rect.height()), text_rect, icon.inset, "", t_pixel_24(0, 0, 0));
 		icon.text->set_justification(k_justify_center);
@@ -1904,7 +1904,7 @@ static t_external_string const k_text_purchase_creature("purchase_creature.town"
 
 static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, i32 growth, i32 population)
 {
-	if (icon.portrait == 0)
+	if (icon.portrait == NULL)
 		return;
 	icon.creature = type;
 	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
@@ -1931,7 +1931,7 @@ void t_town_window::set_dwelling_icons()
 	{
 		t_dwelling_icon& icon = m_dwelling_icons[i];
 
-		if (icon.portrait == 0)
+		if (icon.portrait == NULL)
 			continue;
 		icon.button->set_visible(false);
 		icon.inset->set_visible(false);
@@ -1944,7 +1944,7 @@ void t_town_window::set_dwelling_icons()
 		t_building_traits const& traits = get_traits(type, building);
 		t_dwelling_icon&         icon = m_dwelling_icons[next_icon++];
 
-		if (icon.portrait == 0)
+		if (icon.portrait == NULL)
 			continue;
 		add_creature_icon(icon, traits.creature, m_town->get_growth(building), m_town->get_population(traits.creature));
 		icon.button->set_click_handler(
@@ -1958,7 +1958,7 @@ void t_town_window::set_dwelling_icons()
 
 	t_dwelling_icon& icon = m_dwelling_icons[k_dwelling_icon_count - 1];
 
-	if (icon.portrait == 0)
+	if (icon.portrait == NULL)
 		return;
 	add_creature_icon(icon, m_town->get_portal_creature(), m_town->get_growth(k_building_creature_portal),
                    m_town->get_portal_population());
@@ -1986,7 +1986,7 @@ static t_external_string const k_text_no_armies_for_blacksmith("no_armies_for_bl
 
 void t_town_window::blacksmith(t_button* button)
 {
-	if (m_garrison_window->get_army()->empty() && (m_army_window == 0 || m_army_window->get_army()->empty()))
+	if (m_garrison_window->get_army()->empty() && (m_visiting_army_window == NULL || m_visiting_army_window->get_army()->empty()))
 	{
 		ok_dialog(k_text_no_armies_for_blacksmith, false);
 		return;
@@ -2055,9 +2055,9 @@ void t_town_window::skeleton_transformer(t_button* button)
 void t_town_window::on_close()
 {
 	stop_listening();
-	if (g_cheats_window != 0 && g_cheats_window->is_open())
+	if (g_cheats_window != NULL && g_cheats_window->is_open())
 		g_cheats_window->close();
-	g_cheats_window = 0;
+	g_cheats_window = NULL;
 }
 
 // Retail bug: a freed hero goes into the garrison, and nothing draws the garrison anew. The hero
@@ -2089,7 +2089,7 @@ void t_town_window::seminary(t_button* button)
 	window->run_modal();
 	m_material_display.update();
 	m_town->learn_spells(m_town);
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		m_army->learn_spells(m_town);
 	update_nobility_display();
 }
@@ -2103,7 +2103,7 @@ void t_town_window::university(t_button* button)
 	window->run_modal();
 	m_material_display.update();
 	m_town->learn_spells(m_town);
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		m_army->learn_spells(m_town);
 	update_nobility_display();
 }
@@ -2125,7 +2125,7 @@ void t_town_window::build_ship(t_button* button)
 	t_adv_map_point               point;
 	t_player&                     player = m_town->get_map()->get_current_player();
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	cost[k_gold] = k_ship_gold_cost;
 	cost[k_wood] = k_ship_wood_cost;
 	if (!m_frame->can_act())
@@ -2165,8 +2165,8 @@ void t_town_window::update_creature_windows()
 {
 	if (m_garrison_window)
 		m_garrison_window->update();
-	if (m_army_window)
-		m_army_window->update();
+	if (m_visiting_army_window)
+		m_visiting_army_window->update();
 }
 
 void t_town_window::describe_building(t_button* button, t_town_building building)
@@ -2254,7 +2254,7 @@ void t_town_window::mana_vortex(t_button* button)
 
 		t_hero* hero = m_town->get_garrison()[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
@@ -2268,7 +2268,7 @@ void t_town_window::mana_vortex(t_button* button)
 			garrison_creatures.swap(stack, i);
 		}
 	}
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -2277,7 +2277,7 @@ void t_town_window::mana_vortex(t_button* button)
 
 			t_hero* hero = m_army->get_creatures()[i].get_hero();
 
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			has_heroes = true;
 			if (hero->get_spell_points() >= hero->get_maximum_spell_points() * 2)
@@ -2318,7 +2318,7 @@ void t_town_window::mana_vortex(t_button* button)
 	t_counted_ptr<t_dialog_mana_vortex> window;
 
 	window = new t_dialog_mana_vortex(this, m_frame);
-	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_town_mana_vortex_initial,
+	window->init_dialog(&garrison_creatures, m_army.get() != NULL ? &army_creatures : NULL, traits.name, k_town_mana_vortex_initial,
                      k_town_mana_vortex_accepted);
 	if (window->run_modal() != 0)
 	{
@@ -2340,29 +2340,29 @@ void t_town_window::check_for_grail()
 	if (!m_frame->can_act() || m_town->get_owner_number() != m_town->get_map()->get_local_player_number())
 		return;
 
-	t_artifact const* artifact = 0;
-	t_creature_stack* holder = 0;
+	t_artifact const* artifact = NULL;
+	t_creature_stack* holder = NULL;
 	bool              in_backpack;
 	i32               slot;
 	t_creature_array* armies[2];
 	i32               i;
 
 	armies[0] = m_town;
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		armies[1] = &m_army->get_creatures();
 	else
-		armies[1] = 0;
-	for (i = 0; artifact == 0 && i < ELEMENTS_OF(armies); i++)
+		armies[1] = NULL;
+	for (i = 0; artifact == NULL && i < ELEMENTS_OF(armies); i++)
 	{
-		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
+		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
 			continue;
-		for (i32 j = 0; artifact == 0 && j < t_creature_array::k_size; j++)
+		for (i32 j = 0; artifact == NULL && j < t_creature_array::k_size; j++)
 		{
 			t_creature_stack& stack = (*armies[i])[j];
 			i32               count = stack.get_backpack_count();
 			i32               k;
 
-			for (k = 0; artifact == 0 && k < count; k++)
+			for (k = 0; artifact == NULL && k < count; k++)
 			{
 				t_artifact const& backpack_artifact = stack.get_backpack_slot(k);
 
@@ -2374,7 +2374,7 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_hero_count;
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == NULL && worn_slot < k_artifact_slot_hero_count;
         enum_incr(worn_slot))
 			{
 				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
@@ -2389,16 +2389,16 @@ void t_town_window::check_for_grail()
 			}
 		}
 	}
-	if (artifact != 0)
+	if (artifact != NULL)
 	{
 		t_hero_keyword_replacer replacer;
 
 		replacer.add_artifact(*artifact);
 		replacer.add_keyword("%building_name", get_traits(m_town->get_type(), k_building_grail).name);
 
-		bool was_asked = m_grail_towns.find(m_town) != m_grail_towns.end();
+		bool was_asked = m_checked_for_grail.find(m_town) != m_checked_for_grail.end();
 
-		m_grail_towns.insert(m_town);
+		m_checked_for_grail.insert(m_town);
 		if (m_town->has(k_building_grail))
 		{
 			if (!was_asked)
@@ -2429,8 +2429,8 @@ void t_town_window::check_for_grail()
 				{
 					t_hero* hero = holder->get_hero();
 
-					assert(hero != 0);
-					if (hero != 0)
+					assert(hero != NULL);
+					if (hero != NULL)
 						hero->remove(t_artifact_slot(slot));
 				}
 			}
@@ -2444,7 +2444,7 @@ void t_town_window::update_nobility_display()
 {
 	t_hero* hero = m_town->get_best_nobility_hero();
 
-	if (hero == 0 || hero->get_skill(k_skill_nobility) == k_mastery_none)
+	if (hero == NULL || hero->get_skill(k_skill_nobility) == k_mastery_none)
 	{
 		m_lord_border->set_visible(false);
 		m_lord_button->set_visible(false);
@@ -2488,19 +2488,19 @@ void t_town_window::choose_lord()
 	i32                  i;
 
 	armies[0] = m_town;
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		armies[1] = &m_army->get_creatures();
 	else
-		armies[1] = 0;
+		armies[1] = NULL;
 	for (i = 0; i < ELEMENTS_OF(armies); i++)
 	{
-		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_owner_number())
+		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_owner_number())
 			continue;
 		for (i32 j = 0; j < t_creature_array::k_size; j++)
 		{
 			t_hero* hero = (*armies[i])[j].get_hero();
 
-			if (hero != 0 && hero->get_skill_power(k_skill_nobility) > 0 && !hero->is_dead())
+			if (hero != NULL && hero->get_skill_power(k_skill_nobility) > 0 && !hero->is_dead())
 				heroes.push_back(hero);
 		}
 	}
@@ -2638,7 +2638,7 @@ static bool has_creatures(t_creature_array_window* window)
 
 bool t_town_window::key_down(t_key_event event)
 {
-	assert(m_town != 0);
+	assert(m_town != NULL);
 #if HOMM4_FIX_BUGS
 	// While a creature hangs on the mouse the window takes no key, as its buttons take no click.
 	// The place that the creature came from stays free for it.
@@ -2649,25 +2649,25 @@ bool t_town_window::key_down(t_key_event event)
 	{
 		t_counted_ptr<t_chat_processor> processor = m_frame->get_chat_processor();
 
-		if (processor != 0)
+		if (processor != NULL)
 		{
-			if (m_chat_window == 0)
+			if (m_chat_window == NULL)
 				m_chat_window = new t_chat_window(this, processor);
 			else
 			{
 				m_chat_window->close();
-				m_chat_window = 0;
+				m_chat_window = NULL;
 			}
 		}
 		return true;
 	}
 	if (event.check_key_event(k_key_tab))
 	{
-		if (g_cheats_window != 0 && g_cheats_window->is_open())
+		if (g_cheats_window != NULL && g_cheats_window->is_open())
 			g_cheats_window->close();
 		if (!m_frame->get_map()->is_network())
 		{
-			g_cheats_window = 0;
+			g_cheats_window = NULL;
 			g_cheats_window = new t_dialog_cheat(this, m_frame->get_map());
 		}
 		return true;
@@ -2680,12 +2680,12 @@ bool t_town_window::key_down(t_key_event event)
 	if (event.check_key_event(k_hot_key_hire_hero.c_str()[0]))
 	{
 		if (m_town->has(k_building_tavern))
-			hire_hero(0);
+			hire_hero(NULL);
 		return true;
 	}
 	if (event.check_key_event(k_hot_key_recruit_creature.c_str()[0]))
 	{
-		castle(0);
+		castle(NULL);
 		return true;
 	}
 	if (event.check_key_event(k_hot_key_view_caravan.c_str()[0], k_shift_modifier))
@@ -2695,7 +2695,7 @@ bool t_town_window::key_down(t_key_event event)
 	}
 	if (event.check_key_event(k_hot_key_mage_guild.c_str()[0]))
 	{
-		mage_guild(0);
+		mage_guild(NULL);
 		return true;
 	}
 	if (event.check_key_event(k_hot_key_marketplace.c_str()[0]))
@@ -2714,10 +2714,10 @@ bool t_town_window::key_down(t_key_event event)
 		t_adventure_map* map = m_frame->get_map();
 		i32              player_number = map->get_local_player_number();
 
-		if (m_army_window && m_army_window->get_army()
-      && m_army_window->get_army()->get_owner_number() == player_number
+		if (m_visiting_army_window && m_visiting_army_window->get_army()
+      && m_visiting_army_window->get_army()->get_owner_number() == player_number
       && m_town->get_owner_number() == player_number)
-			m_army_window->swap(m_garrison_window);
+			m_visiting_army_window->swap(m_garrison_window);
 		return true;
 	}
 	if (event.code == k_key_right || event.code == k_keypad_6)
@@ -2742,18 +2742,18 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_window->select_first_valid(0, false);
 			}
 #else
-			if (m_army_window != 0 && m_army_is_selected)
+			if (m_visiting_army_window != NULL && m_is_army_selected)
 			{
-				if (m_army_window->select_next())
+				if (m_visiting_army_window->select_next())
 				{
-					m_army_is_selected = false;
+					m_is_army_selected = false;
 					m_garrison_window->select_first_valid(0, false);
 				}
 			}
-			else if (m_garrison_window->select_next() && m_army_window != 0)
+			else if (m_garrison_window->select_next() && m_visiting_army_window != NULL)
 			{
-				m_army_is_selected = true;
-				m_army_window->select_first_valid(0, false);
+				m_is_army_selected = true;
+				m_visiting_army_window->select_first_valid(0, false);
 			}
 #endif
 		}
@@ -2779,18 +2779,18 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
 #else
-			if (m_army_window != 0 && m_army_is_selected)
+			if (m_visiting_army_window != NULL && m_is_army_selected)
 			{
-				if (m_army_window->select_prev())
+				if (m_visiting_army_window->select_prev())
 				{
-					m_army_is_selected = false;
+					m_is_army_selected = false;
 					m_garrison_window->select_first_valid(t_creature_array::k_size - 1, true);
 				}
 			}
-			else if (m_garrison_window->select_prev() && m_army_window != 0)
+			else if (m_garrison_window->select_prev() && m_visiting_army_window != NULL)
 			{
-				m_army_is_selected = true;
-				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+				m_is_army_selected = true;
+				m_visiting_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
 #endif
 		}
@@ -2809,7 +2809,7 @@ bool t_town_window::local_player_owns_town() const
 
 void t_town_window::trigger_temporary_army_events()
 {
-	if (m_army.get() != 0)
+	if (m_army.get() != NULL)
 		m_army->trigger_events();
 
 	std::map<t_town*, t_counted_ptr<t_army> >::iterator i;
@@ -2818,7 +2818,7 @@ void t_town_window::trigger_temporary_army_events()
 	{
 		if (m_town->get_map()->is_game_over())
 			break;
-		if (i->second.get() != 0 && !i->second->empty())
+		if (i->second.get() != NULL && !i->second->empty())
 			i->second->trigger_events();
 	}
 }
@@ -2830,7 +2830,7 @@ void t_town_window::update_materials()
 
 bool t_town_window::process_message(t_counted_ptr<t_network_message> message)
 {
-	if (message->get_type() == k_message_chat && m_chat_window == 0)
+	if (message->get_type() == k_message_chat && m_chat_window == NULL)
 		get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume());
 	return false;
 }
@@ -2857,7 +2857,7 @@ void t_town_window::on_towns_changed()
 	if (is_open())
 	{
 		m_town_list->update();
-		if (m_town != 0 && m_town->get_information_level() < k_mastery_grandmaster)
+		if (m_town != NULL && m_town->get_information_level() < k_mastery_grandmaster)
 			close_with_dialogs();
 	}
 }
@@ -2865,5 +2865,5 @@ void t_town_window::on_towns_changed()
 void t_town_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

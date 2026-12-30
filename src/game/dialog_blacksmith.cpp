@@ -54,12 +54,12 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	m_total_cost = 0;
 	for (i = 0; i < k_item_count; i++)
 	{
-		m_items[i].m_count_window = 0;
+		m_items[i].m_count_window = NULL;
 		m_items[i].m_is_used = false;
 	}
 	for (i = 0; i < k_potion_count; i++)
 	{
-		m_potions[i].m_count_window = 0;
+		m_potions[i].m_count_window = NULL;
 		m_potions[i].m_is_used = false;
 	}
 	m_selected_slot = -1;
@@ -153,7 +153,7 @@ void t_dialog_blacksmith::create_creature_windows()
 
 	point = rect.top_left();
 	point.y += rect.height() / 2;
-	assert(m_army != 0);
+	assert(m_army != NULL);
 	m_creature_window = new t_creature_array_window(rect.top_left(), &m_army->get_creatures(), layout, 0, this, m_frame,
                                                  true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_dialog_blacksmith::hero_select));
@@ -161,9 +161,9 @@ void t_dialog_blacksmith::create_creature_windows()
 	point.y -= m_creature_window->get_height() / 2;
 	m_creature_window->move(point);
 
-	m_portrait = 0;
+	m_portrait = NULL;
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
+	m_portrait = new t_bitmap_layer_window(NULL, rect.top_left(), this);
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
@@ -195,7 +195,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	t_button_cache cache(file_name);
 
 	bitmaps = cache.get();
-	if (bitmaps.get() == 0)
+	if (bitmaps.get() == NULL)
 	{
 		sprintf(file_name, "dialog.blacksmith.%s", get_keyword(artifact.get_icon()));
 		cache = t_button_cache(file_name);
@@ -213,7 +213,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	t_screen_rect                icon_rect = m_item_bitmaps->find(icon_name)->get_rect();
 	t_cached_ptr<t_bitmap_layer> icon = get_artifact_spell_icon(artifact, icon_rect.height());
 
-	if (icon.get() != 0)
+	if (icon.get() != NULL)
 	{
 		icon_rect = parent->to_screen(icon_rect);
 		icon_rect = item->m_button->to_client(icon_rect);
@@ -315,10 +315,10 @@ void t_dialog_blacksmith::hero_select(t_creature_array_window* window, i32 slot)
 
 void t_dialog_blacksmith::show_current_creature()
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 	if (stack->get_number() == 0)
 		return;
@@ -328,25 +328,25 @@ void t_dialog_blacksmith::show_current_creature()
 
 t_creature_stack* t_dialog_blacksmith::get_selected_creature()
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 	t_creature_array* army = m_creature_window->get_army();
 
 	if (m_creature_window->get_selected_slot() < 0)
-		return 0;
+		return NULL;
 	stack = &(*army)[m_creature_window->get_selected_slot()];
 	return stack;
 }
 
 void t_dialog_blacksmith::buy_click(t_button* button)
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 	i32               i = 0;
 	i32               j;
 
 	if (m_total_cost > m_gold)
 		return;
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 
 	for (i = 0; i < k_item_count; i++)
@@ -384,7 +384,7 @@ bool t_dialog_blacksmith::check_buy_button_disable()
 		return true;
 	}
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 	{
 		m_buy_button->enable(false);
 		return true;
@@ -418,7 +418,7 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 
 	t_counted_ptr<t_window> reference(this);
 
-	m_frame->run_army_dialog(m_army, 0, slot, false, bound_handler(*this, &t_dialog_blacksmith::enemy_attack_handler));
+	m_frame->run_army_dialog(m_army, NULL, slot, false, bound_handler(*this, &t_dialog_blacksmith::enemy_attack_handler));
 	if (!is_open())
 	{
 		m_frame->check_for_event_triggers();
@@ -454,7 +454,7 @@ void t_dialog_blacksmith::close_dialog()
 {
 	if (!is_open())
 		return;
-	close_click(0);
+	close_click(NULL);
 }
 
 void t_dialog_blacksmith::on_materials_changed()

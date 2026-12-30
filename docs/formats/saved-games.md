@@ -188,7 +188,7 @@ whole map from an image in the form of a saved game (`net_map_replace`, `net_map
 | Class and `write` | Member | What follows |
 | --- | --- | --- |
 | `t_player` | `m_battle_score`, `m_battles_won`, `m_quests_completed` | the score at the end counts only what came after the last loading |
-| `t_adventure_map` | `m_is_cheater` | who has cheated is an honest player again |
+| `t_adventure_map` | `m_cheater` | who has cheated is an honest player again |
 | `t_army` | `m_sleeping` | sleeping armies are awake |
 | `t_army` | `m_trigger_location`, where the army has set off the events last | `read` takes `m_position` for it, but only `place` sets that, afterwards. So closing the window of the army sets off a placed event or a quest gate under it once more |
 | `t_adv_dwelling` | `m_visited` | a right click no longer tells how many creatures wait there |

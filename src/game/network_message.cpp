@@ -16,7 +16,7 @@ t_network_message::t_network_message(t_network_message_type type)
 	put(*this, type);
 }
 
-i32 t_network_message::get_type()
+t_network_message_type t_network_message::get_type()
 {
 	return get<t_network_message_type>(*this);
 }

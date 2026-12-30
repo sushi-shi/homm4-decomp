@@ -33,7 +33,7 @@ protected:
 	void           name_finished(t_text_edit_window* window);
 	void           ok_clicked(t_button* button);
 
-	t_counted_ptr<t_text_edit_window> m_name_window; // 0 for a cheater
+	t_counted_ptr<t_text_edit_window> m_name_window; // NULL for a cheater
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;
 	t_cached_ptr<t_bitmap_group>      m_difficulty_icons;
 	t_adventure_map const*            m_map;

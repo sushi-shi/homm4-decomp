@@ -15,6 +15,7 @@
 #include "dialog_campaign.h"
 #include "difficulty.h"
 #include "directory_changer.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_portrait.h"
@@ -43,10 +44,9 @@
 extern t_bitmap_group_cache const k_new_map_bitmaps("dialog.new_game");
 t_bitmap_group_cache g_difficulty_icons("difficulty_icons");
 static t_bitmap_group_cache const k_map_type_icons("icons.map_type");
-extern t_external_string const k_map_needs_second_addition("x2_required_error");
+extern t_external_string const k_text_x2_required_error("x2_required_error");
 
 static i32 const k_line_count = 10;
-static i32 const k_drop_shadow_size = 5;
 
 namespace
 {
@@ -93,12 +93,12 @@ private:
 
 t_campaign_file_header* t_subfolder_info::get_file_header_ptr()
 {
-	return 0;
+	return NULL;
 }
 
 t_campaign_file_header const* t_subfolder_info::get_file_header_ptr() const
 {
-	return 0;
+	return NULL;
 }
 
 std::string const& t_subfolder_info::get_file_name() const
@@ -135,7 +135,7 @@ t_campaign_file_info::t_campaign_file_info(std::string const& file_name, t_count
 	: m_file_name(file_name)
 	, m_header(header)
 {
-	assert(m_header.get() != 0);
+	assert(m_header.get() != NULL);
 }
 
 t_campaign_file_header* t_campaign_file_info::get_file_header_ptr()
@@ -182,7 +182,7 @@ t_map_header const& get_map_header(t_new_map_file_info const& info)
 {
 	t_campaign_file_header const* header = info.get_file_header_ptr();
 
-	assert(header != 0);
+	assert(header != NULL);
 	assert(header->get_map_count() >= 1);
 	return header->get_map_header(0);
 }
@@ -231,8 +231,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		i32 left_value = get_map_header(*left).difficulty;
-		i32 right_value = get_map_header(*right).difficulty;
+		t_difficulty left_value = get_map_header(*left).difficulty;
+		t_difficulty right_value = get_map_header(*right).difficulty;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -316,24 +316,24 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 	t_string_vector         missing_campaigns; // Unused: the game constructs it
 
 	if (!check_carryin_data(header))
-		return 0;
+		return NULL;
 	if (header.is_multi_scenario())
 	{
 		t_campaign_file_ref                                  file(file_name);
 		t_counted_ptr<t_multi_scenario_campaign_file_header> campaign_header
-			= create_multi_scenario_campaign_file_header(file, 0);
+			= create_multi_scenario_campaign_file_header(file, NULL);
 
-		if (campaign_header.get() == 0)
+		if (campaign_header.get() == NULL)
 		{
 			file_open_failure(file);
-			return 0;
+			return NULL;
 		}
 
 		t_counted_ptr<t_multi_scenario_dialog> scenario_dialog
-			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, 0);
+			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, NULL);
 
 		if (scenario_dialog->run_modal() == 0)
-			return 0;
+			return NULL;
 		dialog->close();
 		paint_windows();
 
@@ -343,7 +343,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		{
 			if (!do_campaign_position_choice_dialog(campaign_header->get_position_choice(),
                                            campaign_header->get_map_header(0), setups))
-				return 0;
+				return NULL;
 		}
 		else
 			create_default_player_setup_vector(campaign_header->get_map_header(0)).swap(setups);
@@ -357,7 +357,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 
 		options_dialog = new t_new_map_options_dialog(t_window::get_main_window(), header.get_map_header(0));
 		if (options_dialog->run_modal() == 0)
-			return 0;
+			return NULL;
 		dialog->close();
 		paint_windows();
 
@@ -456,7 +456,7 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 
 	t_screen_rect name_rect(name_x, 0, width - 8, rect.height());
 
-	t_window* window = new t_blend_window(t_pixel_24(0, 0, 200), 8, window_rect, m_highlighted_window.get());
+	t_window* window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, window_rect, m_highlighted_window.get());
 
 	t_pixel_24 black(0, 0, 0);
 	t_pixel_24 white(255, 255, 255);
@@ -506,8 +506,8 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 	m_highlighted_line.allies->set_drop_shadow(true, black);
 	m_highlighted_line.allies->set_center_vertical();
 	m_highlighted_line.allies->set_center_horizontal();
-	m_map_type_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
-	m_difficulty_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
+	m_map_type_window = new t_bitmap_layer_window(NULL, t_screen_point(0, point.y), parent);
+	m_difficulty_window = new t_bitmap_layer_window(NULL, t_screen_point(0, point.y), parent);
 }
 
 void t_new_map_item::clicked(t_button* button)
@@ -588,8 +588,8 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 		m_highlighted_line.humans->set_text("");
 		m_normal_line.allies->set_text("");
 		m_highlighted_line.allies->set_text("");
-		m_difficulty_window->set_bitmap(0, false);
-		m_map_type_window->set_bitmap(0, false);
+		m_difficulty_window->set_bitmap(NULL, false);
+		m_map_type_window->set_bitmap(NULL, false);
 		m_map_type_window->set_help_balloon_text("");
 		m_map_type_window->set_right_click_text("");
 	}
@@ -670,8 +670,8 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	m_sort_order = k_sort_order_count;
 	rect = m_bitmaps->get_rect();
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
-	rect.right += k_drop_shadow_size;
-	rect.bottom += k_drop_shadow_size;
+	rect.right += k_drop_shadow_distance;
+	rect.bottom += k_drop_shadow_distance;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	m_column_width = m_bitmaps->find("column_width")->get_width();
@@ -863,7 +863,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				else
 				{
 					extension = strrchr(data.name, '.');
-					if (extension == 0 || stricmp(extension, ".h4c") != 0)
+					if (extension == NULL || stricmp(extension, ".h4c") != 0)
 						continue;
 
 					// Retail bug: a map that breaks off inside its header throws a
@@ -873,7 +873,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 
 					try
 					{
-						header = create_campaign_file_header(std::string(data.name), 0);
+						header = create_campaign_file_header(std::string(data.name), NULL);
 					}
 					catch (...)
 					{
@@ -882,7 +882,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);
 #endif
 
-					if (header.get() != 0)
+					if (header.get() != NULL)
 						files.push_back(new t_campaign_file_info(data.name, header));
 				}
 			} while (_findnext(handle, &data) == 0);
@@ -899,7 +899,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	m_scrollbar->set_position(m_top_line);
 	m_items[0].set_highlighted(true);
 	m_last_sort_order = k_sort_order_count;
-	sort_maps(0, m_sort_order);
+	sort_maps(NULL, m_sort_order);
 	for (i32 i = 0; i < m_folder_entries.size(); i++)
 	{
 		if (!m_folder_entries[i]->is_folder())
@@ -1069,9 +1069,9 @@ void t_new_map_dialog::file_double_clicked(i32 line)
 	{
 		std::string old_folder = get_current_folder();
 
-		_chdir(m_folder.c_str());
+		chdir(m_folder.c_str());
 		read_directory(m_folder_entries[index]->get_name());
-		_chdir(old_folder.c_str());
+		chdir(old_folder.c_str());
 		return;
 	}
 
@@ -1079,16 +1079,16 @@ void t_new_map_dialog::file_double_clicked(i32 line)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
-			ok_dialog(k_map_needs_addition);
+		if (expansion == k_gathering_storm)
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 	set_visible(false);
 	if (!m_only_select)
 	{
-		if ((m_adventure_map = do_adventure_map_dialogs(this)) == 0)
+		if ((m_adventure_map = do_adventure_map_dialogs(this)) == NULL)
 		{
 			set_visible(true);
 			return;
@@ -1110,16 +1110,16 @@ void t_new_map_dialog::begin(t_button* button)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
-			ok_dialog(k_map_needs_addition);
+		if (expansion == k_gathering_storm)
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 	set_visible(false);
 	if (!m_only_select)
 	{
-		if ((m_adventure_map = do_adventure_map_dialogs(this)) == 0)
+		if ((m_adventure_map = do_adventure_map_dialogs(this)) == NULL)
 		{
 			set_visible(true);
 			return;

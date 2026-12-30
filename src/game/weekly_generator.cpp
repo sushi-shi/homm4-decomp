@@ -95,16 +95,16 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		}
 		set_owner(army->get_owner_number());
 	}
-	if (get_owner() == 0)
+	if (get_owner() == NULL)
 		return;
 	if (m_days_left == 0)
 		get_owner()->gain(m_production.material, m_production.amount);
-	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+	if (army->get_owner() != NULL && !army->get_owner()->is_computer())
 	{
 		std::string     text;
 		std::string     name = get_name();
 		std::string     title; // Unused
-		t_basic_dialog* dialog = new t_basic_dialog(0);
+		t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 		frame->update();
 		if (is_ally(army->get_owner(), get_owner()))

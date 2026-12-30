@@ -14,55 +14,13 @@
 #include "adv_map_point.h"
 #include "direction.h"
 #include "enum_operators.h"
+#include "full_terrain_type.h"
 #include "screen_point.h"
 #include "shroud_transition_map.h"
-#include "terrain.h"
 #include "tile_size.h"
 #include "transition_coordinates.h"
 
 using transition_calculator_details::t_abstract_terrain_map;
-
-// A terrain with its variant.
-class t_full_terrain_type
-{
-public:
-	t_full_terrain_type()
-	{
-	}
-	t_full_terrain_type(t_terrain_type type, i32 subtype)
-		: m_type(type), m_subtype(subtype)
-	{
-		assert(m_type >= 0 && m_type < k_terrain_count);
-		assert(m_subtype >= 0 && m_subtype < get_terrain_subtype_count(m_type));
-	}
-
-	i32 get_subtype() const
-	{
-		return m_subtype;
-	}
-	t_terrain_type get_type() const
-	{
-		return m_type;
-	}
-	operator t_terrain_type() const
-	{
-		return m_type;
-	}
-
-private:
-	t_terrain_type m_type;
-	i32            m_subtype;
-};
-
-inline bool operator==(t_full_terrain_type const& left, t_full_terrain_type const& right)
-{
-	return left.get_type() == right.get_type() && left.get_subtype() == right.get_subtype();
-}
-
-inline bool operator!=(t_full_terrain_type const& left, t_full_terrain_type const& right)
-{
-	return !(left == right);
-}
 
 namespace
 {
@@ -193,7 +151,7 @@ i32 choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 {
 	typedef std::bitset<k_terrain_count> t_terrain_set;
 
-	static t_terrain_set const k_water_terrains = (t_terrain_set(1) << k_terrain_water)
+	static t_terrain_set const water_terrains = (t_terrain_set(1) << k_terrain_water)
 	                                              | (t_terrain_set(1) << k_terrain_swamp)
 	                                              | (t_terrain_set(1) << k_terrain_river)
 	                                              | (t_terrain_set(1) << k_terrain_lava)
@@ -205,9 +163,9 @@ i32 choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 			return select_land_to_water_set();
 		return select_water_to_land_set();
 	}
-	if (k_water_terrains[center])
+	if (water_terrains[center])
 		return select_land_to_water_set();
-	if (k_water_terrains[neighbor])
+	if (water_terrains[neighbor])
 		return select_water_to_land_set();
 	return select_land_set();
 }
@@ -465,7 +423,7 @@ t_abstract_tile const* t_terrain_transition_traits_base::get_tile(t_abstract_ter
 t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_level_map_point_2d const& point,
                                                    t_direction direction)
 {
-	assert(map.map != 0);
+	assert(map.map != NULL);
 	assert(direction >= 0 && direction < k_direction_count);
 
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
@@ -927,7 +885,7 @@ bool t_shroud_transition_calculator::t_impl::set_transitions(t_abstract_adventur
 
 	t_shroud_transition_map const* transition_map = map.get_const_shroud_transition_map_ptr(team);
 
-	if (transition_map == 0)
+	if (transition_map == NULL)
 		return false;
 	m_tile = t_shroud_tile(&map.get_const_tile(point), team);
 

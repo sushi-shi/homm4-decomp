@@ -93,12 +93,12 @@ t_combat_creature* t_battlefield_cell::get_creature() const
 	{
 		t_combat_creature* creature = dynamic_cast<t_combat_creature*>(position->get());
 
-		if (creature == 0)
+		if (creature == NULL)
 			continue;
 		if (creature->get_number() != 0)
 			return creature;
 	}
-	return 0;
+	return NULL;
 }
 
 t_stationary_combat_object* t_battlefield_cell::get_obstacle() const
@@ -109,10 +109,10 @@ t_stationary_combat_object* t_battlefield_cell::get_obstacle() const
 	{
 		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(position->get());
 
-		if (object != 0)
+		if (object != NULL)
 			return object;
 	}
-	return 0;
+	return NULL;
 }
 
 t_stationary_combat_object* t_battlefield_cell::get_obstacle(t_obstacle_type type) const
@@ -123,10 +123,10 @@ t_stationary_combat_object* t_battlefield_cell::get_obstacle(t_obstacle_type typ
 	{
 		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(position->get());
 
-		if (object != 0 && object->get_obstacle_type() == type)
+		if (object != NULL && object->get_obstacle_type() == type)
 			return object;
 	}
-	return 0;
+	return NULL;
 }
 
 t_abstract_combat_object* t_battlefield_cell::get_attackable_object() const
@@ -137,10 +137,10 @@ t_abstract_combat_object* t_battlefield_cell::get_attackable_object() const
 	{
 		t_abstract_combat_object* object = position->get();
 
-		if (object->get_attackable_object() != 0 && object->can_be_attacked())
+		if (object->get_attackable_object() != NULL && object->can_be_attacked())
 			return object;
 	}
-	return 0;
+	return NULL;
 }
 
 void t_battlefield_cell::remove(t_abstract_combat_object* object)

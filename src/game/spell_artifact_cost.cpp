@@ -51,13 +51,13 @@ void initialize()
 	while (row != table->end())
 	{
 		std::string name = (*row)[0];
-		i32*        costs = 0;
+		i32*        costs = NULL;
 
 		if (string_insensitive_compare(name, k_scroll_name) == 0)
 			costs = g_scroll_costs;
 		else if (string_insensitive_compare(name, k_parchment_name) == 0)
 			costs = g_parchment_costs;
-		if (costs != 0)
+		if (costs != NULL)
 		{
 			i32 level = atoi((*row)[1].c_str());
 

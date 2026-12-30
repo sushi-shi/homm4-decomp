@@ -9,7 +9,7 @@ i32 t_script_numeric_variable::evaluate(t_expression_context_global const& conte
 {
 	i32 value;
 
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 	if (!context.adventure_map->get_numeric_script_variable(get_name(), value))
 		return 0;
 	return value;
@@ -19,7 +19,7 @@ bool t_script_boolean_variable::evaluate(t_expression_context_global const& cont
 {
 	bool value;
 
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 	if (!context.adventure_map->get_boolean_script_variable(get_name(), value))
 		return false;
 	return value;

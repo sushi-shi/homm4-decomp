@@ -27,7 +27,7 @@ struct t_final_scores
 	t_player*       human_player;
 	i32             hero_score;
 	i32             map_difficulty_percent;
-	float           explored_fraction; // 1 for all of the map
+	float           percent_explored; // 1 for all of the map
 	i32             player_difficulty_percent;
 	i32             quest_score;
 	i32             quests_completed;

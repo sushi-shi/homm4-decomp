@@ -8,7 +8,7 @@
 bool t_script_conditional_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	m_condition_ptr = t_abstract_script_boolean_expression::reconstruct_from_map(stream, version);
-	if (m_condition_ptr.get() == 0)
+	if (m_condition_ptr.get() == NULL)
 		return false;
 	return t_script_branch_action::read_from_map(stream, version);
 }
@@ -18,7 +18,7 @@ bool t_script_conditional_action::read(std::streambuf& stream, i32 version)
 	if (!t_script_branch_action::read(stream, version))
 		return false;
 	m_condition_ptr = t_abstract_script_boolean_expression::reconstruct(stream, version);
-	return m_condition_ptr.get() != 0;
+	return m_condition_ptr.get() != NULL;
 }
 
 bool t_script_conditional_action::write(std::streambuf& stream) const

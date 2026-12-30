@@ -42,23 +42,23 @@ std::vector<std::string> t_network_setup::t_player_panel::g_color_frames;
 
 t_network_setup::t_player_panel::t_player_panel()
 {
-	m_color_window = 0;
-	m_alignment_down_button = 0;
+	m_color_window = NULL;
+	m_alignment_down_button = NULL;
 	m_alignment = 0;
-	m_alignment_window = 0;
-	m_alignment_up_button = 0;
-	m_human_button = 0;
-	m_ready_button = 0;
-	m_is_taken = false;
+	m_alignment_window = NULL;
+	m_alignment_up_button = NULL;
+	m_human_button = NULL;
+	m_ready_button = NULL;
+	m_is_human = false;
 	m_can_be_human = false;
 	m_is_local = false;
 	m_is_ready = false;
 	m_is_visible = true;
 	m_network_id = 0;
-	m_name_window = 0;
-	m_name_background = 0;
-	m_team_color_window = 0;
-	m_team_window = 0;
+	m_name_window = NULL;
+	m_name_background = NULL;
+	m_team_color_window = NULL;
+	m_team_window = NULL;
 }
 
 void t_network_setup::t_player_panel::set_name_dimmed(bool dimmed)
@@ -71,9 +71,9 @@ bool t_network_setup::t_player_panel::can_be_human() const
 	return m_can_be_human;
 }
 
-bool t_network_setup::t_player_panel::is_taken() const
+bool t_network_setup::t_player_panel::is_human() const
 {
-	return m_is_taken;
+	return m_is_human;
 }
 
 bool t_network_setup::t_player_panel::is_ready() const
@@ -85,7 +85,7 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 {
 	setup.name = m_name_window->get_text();
 	setup.color = m_color;
-	setup.is_human = m_is_taken;
+	setup.is_human = m_is_human;
 	setup.alignment = t_town_type(m_alignments[m_alignment]);
 	setup.network_id = m_network_id;
 }
@@ -164,7 +164,7 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 {
 	put(stream, m_network_id);
 	put(stream, m_can_be_human);
-	put(stream, m_is_taken);
+	put(stream, m_is_human);
 	put(stream, m_is_ready);
 	write_string16(stream, m_name_window->get_text());
 	put(stream, m_color);
@@ -190,8 +190,8 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	set_network_id(network_id);
 	stream >> m_can_be_human;
 	set_can_be_human(m_can_be_human);
-	stream >> m_is_taken;
-	set_taken(m_is_taken);
+	stream >> m_is_human;
+	set_human(m_is_human);
 	stream >> m_is_ready;
 	set_ready(m_is_ready);
 	m_ready_button->set_locked(true);
@@ -313,7 +313,7 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 void t_network_setup::t_player_panel::reset()
 {
 	m_alignment = 0;
-	m_is_taken = false;
+	m_is_human = false;
 	m_is_local = false;
 	m_can_be_human = false;
 	m_is_visible = true;
@@ -448,10 +448,10 @@ void t_network_setup::t_player_panel::set_network_id(u32 id)
 
 static t_external_string const k_text_computer("multiplayer_host_computer");
 
-void t_network_setup::t_player_panel::set_taken(bool taken)
+void t_network_setup::t_player_panel::set_human(bool is_human)
 {
-	m_is_taken = taken;
-	if (!taken)
+	m_is_human = is_human;
+	if (!is_human)
 	{
 		m_name_window->set_text(k_text_computer);
 		m_network_id = 0;
@@ -465,14 +465,14 @@ void t_network_setup::t_player_panel::set_taken(bool taken)
 		m_name_window->set_text(name);
 	}
 
-	bool can_change = m_is_local && taken;
+	bool can_change = m_is_local && is_human;
 
-	::set_pressed(m_human_button, taken);
-	m_human_button->set_locked(!m_is_local && taken);
+	::set_pressed(m_human_button, is_human);
+	m_human_button->set_locked(!m_is_local && is_human);
 	m_ready_button->set_locked(!m_is_local);
-	m_ready_button->set_visible(taken);
+	m_ready_button->set_visible(is_human);
 	show_alignment_buttons(can_change);
-	m_name_window->enable(m_is_local && taken);
+	m_name_window->enable(m_is_local && is_human);
 }
 
 void t_network_setup::t_player_panel::set_visible(bool visible)
@@ -481,6 +481,7 @@ void t_network_setup::t_player_panel::set_visible(bool visible)
 	m_window->set_visible(visible);
 }
 
+// Ours, not proven: the last line, which is the body of set_name_dimmed().
 void t_network_setup::t_player_panel::set_ready(bool ready)
 {
 	m_is_ready = ready;

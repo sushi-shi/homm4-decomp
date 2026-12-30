@@ -62,6 +62,9 @@ on which some of these errors show themselves on the first or second day.
   arrived. Let a flying defender fly onto a tower of its town. (read)
 - **Advanced Pathfinding is worth no more than Basic in combat.** A step on swamp, snow or sand costs the hero 1.25 with both, and
   one through brush there 1.75, where Advanced should make it 1 and 1.5. On the map it does. (read)
+- **The window of a creature in combat always has the neutral pictures for morale and luck.** The numbers beside them are right, but
+  the game never tells the two pictures what they are to show. The window of an army on the map does. Right-click a creature in a
+  fight that has good or bad morale. (read)
 - **Resurrection promises one creature too many.** If the spell is strong enough for all the dead, the line of help counts one more:
   "Resurrect 6" for 5 dead ones, and 5 come back. Hold the mouse over a few dead creatures with the spell of a strong hero.
   (read)

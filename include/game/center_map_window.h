@@ -29,7 +29,7 @@ protected:
 
 	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
 	t_shared_ptr<t_dib_section<u16> > m_back_buffer;
-	bool                                         m_is_dragging;
+	bool                                         m_dragging;
 };
 
 #endif

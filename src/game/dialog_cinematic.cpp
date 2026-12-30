@@ -26,7 +26,7 @@ static t_bitmap_group_cache k_logo_1280("dialog.win_lose.logo_1280");
 t_cinematic_window::t_cinematic_window(t_window* parent)
 	: t_window(parent->get_client_rect(), k_invisible, parent)
 {
-	m_bink_window = 0;
+	m_bink_window = NULL;
 	m_input.reset(new t_override_input);
 
 	t_handler handler = bound_handler(*this, &t_cinematic_window::cancel);
@@ -107,7 +107,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 	layer = bitmaps->find("animation");
 	m_bink_origin = layer->get_rect().top_left();
 	m_bink_window
-		= new t_bink_window(m_bink_origin, name, loop_name, parent, 100, !loop_name.empty(), selects_sound_track, sound_track);
+		= new t_bink_window(m_bink_origin, name, loop_name, parent, k_full_volume, !loop_name.empty(), selects_sound_track, sound_track);
 
 	t_handler_1<t_window*> handler = bound_handler(*this, &t_cinematic_window::end);
 

@@ -98,7 +98,7 @@ t_mouse_window* t_spell_displacement::get_cursor(i32 direction)
 	end_point = m_cursors[direction]->find("end_point")->get_rect().top_left();
 	point = end_point - animation->get_rect().size() / 2;
 
-	t_window*      window = new t_animated_window(animation, point, 100, cursor.window);
+	t_window*      window = new t_animated_window(animation, point, k_normal_animation_speed, cursor.window);
 	t_screen_point offset; // Unused
 
 	point = cursor.bitmap_window->get_screen_rect().top_left();
@@ -127,8 +127,8 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 
 	if (steps < abs(direction.row))
 		steps = abs(direction.row);
-	steps <<= 4;
-	direction <<= 4;
+	steps <<= k_subcell_shift;
+	direction <<= k_subcell_shift;
 	result = start;
 	for (i = 0; i < k_max_displacement; i++)
 	{
@@ -143,7 +143,7 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 		result = cell;
 	}
 
-	t_map_point_3d position(result << 4, 0);
+	t_map_point_3d position(result << k_subcell_shift, 0);
 
 	position.height = battlefield.compute_terrain_height_under_object(creature, position);
 	return position;
@@ -168,7 +168,7 @@ void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> targ
 		t_map_point_2d                         position;
 		t_handler                              handler;
 		i32                                    angle = get_angle(m_direction);
-		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 		t_counted_ptr<t_spell_actor_animation> animation;
 
 		play_sound();
@@ -210,7 +210,7 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 
 	m_battlefield.select_target(target);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (target == 0)
+	if (target == NULL)
 		return cursor;
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
 	if (::can_cast(*m_caster, m_spell, *target, &help_text))
@@ -229,9 +229,9 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 {
 	t_combat_creature* target = m_battlefield.creature_hit_test(point);
 
-	if (target == 0)
+	if (target == NULL)
 		return false;
-	if (!::can_cast(*m_caster, m_spell, *target, 0))
+	if (!::can_cast(*m_caster, m_spell, *target, NULL))
 		return false;
 
 	t_map_point_3d position = target->get_footprint_center();

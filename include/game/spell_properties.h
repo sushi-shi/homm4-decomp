@@ -9,6 +9,8 @@
 #include "spell.h"
 #include "town_type.h"
 
+i32 const k_spell_level_count = 5; // from 1; a mage guild has a building for each
+
 // What is true for a spell, as bits. All but one are marks in the table of the spells.
 i32 const k_spell_property_adventure = 0x1; // can be cast on the adventure map
 i32 const k_spell_property_affects_elementals = 0x2;

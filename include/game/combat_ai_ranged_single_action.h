@@ -23,7 +23,7 @@ private:
 
 protected:
 	t_counted_ptr<t_combat_creature> m_target;
-	i32                              m_range_factor;
+	i32                              m_range_factor; // Never read
 };
 
 #endif

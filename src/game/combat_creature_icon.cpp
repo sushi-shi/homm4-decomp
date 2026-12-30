@@ -5,13 +5,13 @@
 #include "dialog_combat_creature.h"
 
 t_combat_creature_icon::t_combat_creature_icon(t_screen_rect const& rect, t_window* parent, t_combat_window* combat_window)
-	: t_creature_icon_window(rect, parent, 0, false), m_combat_window(combat_window)
+	: t_creature_icon_window(rect, parent, NULL, false), m_combat_window(combat_window)
 {
 }
 
 void t_combat_creature_icon::right_button_up(t_mouse_event const& event)
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		return;
 
 	t_screen_point point;
@@ -31,6 +31,6 @@ void t_combat_creature_icon::set_creature(t_combat_creature const* creature, boo
 
 void t_combat_creature_icon::clear_creature()
 {
-	m_creature = 0;
+	m_creature = NULL;
 	t_creature_icon_window::clear_creature();
 }

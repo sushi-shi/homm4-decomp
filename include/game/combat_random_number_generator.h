@@ -70,20 +70,20 @@ public:
 	t_combat_random_number_generator(i32 seed, t_battlefield const* battlefield);
 
 	// 0 to 32767. The ids are those of two creatures, 0 for none, or a row and a column.
-	i32 operator()(i32 id_1, i32 id_2, i32 purpose);
+	i32 operator()(i32 id_1, i32 id_2, t_combat_random_purpose purpose);
 	// 0 to count - 1
 	template <class t_number>
-	t_number operator()(t_number count, i32 id_1, i32 id_2, i32 purpose)
+	t_number operator()(t_number count, i32 id_1, i32 id_2, t_combat_random_purpose purpose)
 	{
 		return (*this)(id_1, id_2, purpose) % count;
 	}
 	// Both limits are possible results.
 	template <class t_number>
-	t_number operator()(t_number minimum, t_number maximum, i32 id_1, i32 id_2, i32 purpose)
+	t_number operator()(t_number minimum, t_number maximum, i32 id_1, i32 id_2, t_combat_random_purpose purpose)
 	{
 		return (*this)(id_1, id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
-	double operator()(double maximum, i32 id_1, i32 id_2, i32 purpose); // 0 to the maximum, both possible
+	double operator()(double maximum, i32 id_1, i32 id_2, t_combat_random_purpose purpose); // 0 to the maximum, both possible
 
 	i32 get_seed() const
 	{
@@ -94,16 +94,16 @@ public:
 private:
 	struct t_key
 	{
-		t_key(u32 new_id_1, u32 new_id_2, i32 new_purpose)
+		t_key(u32 new_id_1, u32 new_id_2, t_combat_random_purpose new_purpose)
 			: id_2(new_id_2), purpose(new_purpose), id_1(new_id_1)
 		{
 		}
 
 		bool operator<(t_key const& other) const;
 
-		u32 id_2;
-		i32          purpose;
-		u32 id_1;
+		u32            id_2;
+		t_combat_random_purpose purpose;
+		u32            id_1;
 	};
 
 	typedef std::map<t_key, i32> t_counts;

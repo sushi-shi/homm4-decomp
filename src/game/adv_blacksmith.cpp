@@ -17,6 +17,7 @@
 #include "dialog_blacksmith.h"
 #include "elements_of.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "hero_keyword_replacer.h"
 #include "hero_portrait.h"
@@ -174,7 +175,7 @@ void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, i32>& opt
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		for (j = 0; j < k_potion_count; j++)
 		{
@@ -305,12 +306,12 @@ void t_adv_blacksmith::create_items_list()
 t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 	: t_adv_blacksmith_base(model_name)
 {
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
-		ok_dialog(k_map_needs_addition);
+		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
-	m_allowed_spells.set();
+	m_potential_spells.set();
 }
 
 bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -322,7 +323,7 @@ bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handle
 	switch (version)
 	{
 		case 1:
-			if (!::read(stream, m_allowed_spells))
+			if (!::read(stream, m_potential_spells))
 				return false;
 			if (!::read(stream, m_required_spells))
 				return false;
@@ -360,7 +361,7 @@ void t_adv_conservatory::create_items_list()
 			continue;
 		if (!is_teachable(spell))
 			continue;
-		if (!m_allowed_spells[spell])
+		if (!m_potential_spells[spell])
 			continue;
 		spells[get_spell_level(spell) - 1].set(spell);
 	}
@@ -441,12 +442,12 @@ void t_adv_conservatory::create_items_list()
 t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_name)
 	: t_stationary_adventure_object(model_name), m_alignment(k_town_life), m_linkage_data(true)
 {
-	if (get_installed_expansion() < 2)
+	if (get_installed_expansion() < k_winds_of_war)
 	{
-		ok_dialog(k_map_needs_second_addition);
+		ok_dialog(k_text_x2_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
-	m_allowed_spells.set();
+	m_potential_spells.set();
 }
 
 bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -461,7 +462,7 @@ bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress
 			m_linkage_data.reset();
 			break;
 		case 2:
-			if (!::read(stream, m_allowed_spells))
+			if (!::read(stream, m_potential_spells))
 				return false;
 			if (!::read(stream, m_required_spells))
 				return false;
@@ -507,7 +508,7 @@ void t_adv_random_conservatory::place(t_adventure_map& map, t_adv_map_point cons
 {
 	t_adv_conservatory* conservatory = new t_adv_conservatory(k_conservatory_model_names[m_alignment]);
 
-	conservatory->set_allowed_spells(m_allowed_spells);
+	conservatory->set_potential_spells(m_potential_spells);
 	conservatory->set_required_spells(m_required_spells);
 	conservatory->place(map, point);
 }

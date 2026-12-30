@@ -34,7 +34,7 @@ void t_combat_action_message_displayer::erase_action_message()
 	{
 		t_combat_window* window = m_battlefield.get_combat_window();
 
-		if (window != 0)
+		if (window != NULL)
 			window->end_displayed_creature_action(*this);
 		m_is_displayed = false;
 	}

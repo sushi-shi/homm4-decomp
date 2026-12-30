@@ -10,6 +10,12 @@
 #include <map>
 #include <utility>
 
+namespace
+{
+	i32 const k_version_with_owners = 2; // before, the name of one
+	i32 const k_version = k_version_with_owners;
+}
+
 // How often each owner uses the sequence.
 typedef std::map<std::string, i32, t_string_insensitive_less> t_owner_map;
 
@@ -84,7 +90,7 @@ bool t_actor_sequence_24::read(std::streambuf& stream)
 	{
 		i32 version = get<u16>(stream);
 
-		if (version < 2)
+		if (version < k_version_with_owners)
 		{
 			std::string name;
 
@@ -151,7 +157,7 @@ bool t_actor_sequence_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<u16>(stream, 2);
+		put<u16>(stream, k_version);
 		if (!t_image_sequence_24::write(stream))
 			return false;
 

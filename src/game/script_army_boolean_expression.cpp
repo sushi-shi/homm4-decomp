@@ -40,14 +40,14 @@ bool t_script_army_has_alignment::write(std::streambuf& stream) const
 
 bool t_script_army_has_alignment::evaluate(t_expression_context_hero const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
 bool t_script_army_has_alignment::evaluate(t_expression_context_town const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -60,7 +60,7 @@ bool t_script_army_has_alignment::evaluate(t_expression_context_object const& co
 
 bool t_script_army_has_alignment::evaluate(t_expression_context_army const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -73,7 +73,7 @@ bool t_script_army_has_alignment::evaluate(t_expression_context_global const& co
 
 bool t_script_army_has_alignment::do_evaluate(t_creature_array const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -104,14 +104,14 @@ bool t_script_army_has_hero::write(std::streambuf& stream) const
 
 bool t_script_army_has_hero::evaluate(t_expression_context_hero const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
 bool t_script_army_has_hero::evaluate(t_expression_context_town const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -124,7 +124,7 @@ bool t_script_army_has_hero::evaluate(t_expression_context_object const& context
 
 bool t_script_army_has_hero::evaluate(t_expression_context_army const& context) const
 {
-	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array const* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -137,13 +137,13 @@ bool t_script_army_has_hero::evaluate(t_expression_context_global const& context
 
 bool t_script_army_has_hero::do_evaluate(t_creature_array const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_hero();
 
-		if (hero != 0 && string_insensitive_compare(hero->get_name(false), get_hero_name()) == 0)
+		if (hero != NULL && string_insensitive_compare(hero->get_name(false), get_hero_name()) == 0)
 			return true;
 	}
 	return false;

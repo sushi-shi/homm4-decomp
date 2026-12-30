@@ -28,7 +28,7 @@ protected:
 	i32              m_movement; // of a day, at sea too
 	t_adv_map_point  m_position;
 	t_adventure_map* m_map;
-	i32              m_player_number;
+	i32              m_owner_number;
 };
 
 #endif

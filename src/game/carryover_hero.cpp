@@ -68,7 +68,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_carryover_data* data = map.build_carry_out_data().get();
 
-	if (data == 0)
+	if (data == NULL)
 		return;
 
 	i32                                  player_number = map.get_player_number(m_owner_color);
@@ -77,8 +77,8 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 
 	if (!m_name.empty())
 	{
-		hero_data = m_data;
-		m_data = 0;
+		hero_data = m_carryover_data;
+		m_carryover_data = NULL;
 	}
 	else if (player_number < 0)
 		return;
@@ -86,7 +86,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 		hero_data = data->retrieve_most_powerful_hero_for_human();
 	else
 		hero_data = data->retrieve_most_powerful_hero(m_owner_color);
-	if (hero_data.get() == 0)
+	if (hero_data.get() == NULL)
 		return;
 	strip_invalid_artifacts(*hero_data, *data, is_human ? map.get_carry_in_artifacts() : t_artifact_set(),
                          m_owner_color);
@@ -130,9 +130,9 @@ bool t_carryover_hero::preplacement(t_adventure_map& map, i32 pass)
 
 	t_carryover_data* data = map.build_carry_out_data().get();
 
-	if (data == 0)
+	if (data == NULL)
 		return false;
-	m_data = data->retrieve_named_hero(m_name);
+	m_carryover_data = data->retrieve_named_hero(m_name);
 	return false;
 }
 

@@ -7,8 +7,10 @@
 #include "combat_actor_model_cache.h"
 #include "options.h"
 
+static i32 const k_first_delay = 50; // in milliseconds; the constructors replace it at once
+
 t_cloud_animation::t_cloud_animation(t_battlefield& battlefield, t_combat_actor& actor)
-	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
+	: t_counted_idle_processor(k_first_delay), t_counted_animation(battlefield), m_actor(actor)
 {
 	set_delay(100000 / (m_actor.get_frames_per_second() * get_combat_animation_speed()));
 	m_battlefield.preload(actor, k_combat_actor_action_walk, k_direction_northeast);
@@ -87,7 +89,7 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 
 	position -= t_map_point_2d(half_size, half_size);
 	if (battlefield.off_map(*actor, get_cell(position)))
-		return 0;
+		return NULL;
 	battlefield.place_object(actor, position);
 
 	t_cloud_animation* animation = new t_cloud_animation(battlefield, *actor);
@@ -113,7 +115,7 @@ namespace
 }
 
 t_boulder_animation::t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor)
-	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
+	: t_counted_idle_processor(k_first_delay), t_counted_animation(battlefield), m_actor(actor)
 {
 	set_delay(100000 / (m_actor.get_frames_per_second() * get_combat_animation_speed()));
 }

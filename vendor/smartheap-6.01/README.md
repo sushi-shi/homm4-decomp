@@ -23,6 +23,8 @@ library.
 
 - Every comment and every declaration is ours. The names of the functions are
   nearly all the maker's, which the DLLs of other versions show.
+- The campaign editor is linked with the library, too, and with its part for
+  programs with MFC. What stands under `SHI_MFC` belongs to that.
 - `Dropped:` stands above a function that the original's linker left out,
   because nothing calls it. `Dropped here:` names more of them.
 - The original's library was compiled with Visual C++ 5.0, and so it is in the

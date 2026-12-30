@@ -31,7 +31,7 @@ bool t_os_file::open(char const* name, char const* mode)
 
 	close();
 	file_name = name;
-	assert(name != 0 && mode != 0);
+	assert(name != NULL && mode != NULL);
 #if HOMM4_FIX_BUGS
 	access = 0;
 #endif
@@ -41,14 +41,14 @@ bool t_os_file::open(char const* name, char const* mode)
 		access = GENERIC_WRITE;
 	share_mode = FILE_SHARE_READ | FILE_SHARE_WRITE;
 	attributes.bInheritHandle = FALSE;
-	attributes.lpSecurityDescriptor = 0;
+	attributes.lpSecurityDescriptor = NULL;
 	attributes.nLength = sizeof(attributes);
 	if (strstr(mode, "w+"))
 		creation = OPEN_ALWAYS;
 	else
 		creation = OPEN_EXISTING;
 	flags = FILE_ATTRIBUTE_NORMAL | FILE_FLAG_RANDOM_ACCESS;
-	template_file = 0;
+	template_file = NULL;
 	handle = CreateFile(file_name, access, share_mode, &attributes, creation, flags, template_file);
 	if (handle == INVALID_HANDLE_VALUE)
 		return false;
@@ -76,7 +76,7 @@ bool t_os_file::close()
 i32 t_os_file::filesize()
 {
 	HANDLE handle = m_handle;
-	DWORD  result = GetFileSize(handle, 0);
+	DWORD  result = GetFileSize(handle, NULL);
 
 	if (result == INVALID_FILE_SIZE)
 		return -1;
@@ -88,7 +88,7 @@ i32 t_os_file::seek(i32 offset, i32 origin)
 {
 	HANDLE handle = m_handle;
 	LONG   distance = offset;
-	PLONG  high_distance = 0;
+	PLONG  high_distance = NULL;
 	DWORD  method;
 	DWORD  result;
 
@@ -119,7 +119,7 @@ u32 t_os_file::read(void* data, u32 size, u32 count)
 	LPVOID       buffer = data;
 	DWORD        byte_count = size * count;
 	DWORD        bytes_read = 0;
-	LPOVERLAPPED overlapped = 0;
+	LPOVERLAPPED overlapped = NULL;
 	BOOL         result; // Never read: the caller gets the number of bytes
 
 	result = ReadFile(handle, buffer, byte_count, &bytes_read, overlapped);
@@ -132,7 +132,7 @@ u32 t_os_file::write(void const* data, u32 size, u32 count)
 	LPCVOID      buffer = data;
 	DWORD        byte_count = size * count;
 	DWORD        bytes_written = 0;
-	LPOVERLAPPED overlapped = 0;
+	LPOVERLAPPED overlapped = NULL;
 	BOOL         result; // Never read: the caller gets the number of bytes
 
 	result = WriteFile(handle, buffer, byte_count, &bytes_written, overlapped);

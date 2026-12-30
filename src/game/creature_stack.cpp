@@ -24,7 +24,14 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
+// The versions of a stack in a saved game, for creatures and heroes alike, by what came with them.
+// hero.cpp has those of a hero.
+i32 const k_version_with_timed_bonuses = 6;
+i32 const k_version_with_more_bonuses = 7; // before, only the first ones of t_stat_type
+i32 const k_version_with_active_spells = 13;
+i32 const k_version_with_exact_movement = 18; // before, a whole number
 i32 const k_version = 23;
+i32 const k_old_bonus_count = 8; // before k_version_with_more_bonuses
 
 struct t_terrain_mastery
 {
@@ -109,6 +116,10 @@ t_abstract_creature::~t_abstract_creature()
 {
 }
 
+// In cells: from here on a shot has half of its effect.
+static i32 const k_far_range = 40;
+static i32 const k_far_short_range = 20; // of a creature with short range, which has a quarter from k_far_range on
+
 i32 t_abstract_creature::get_range_effect(i32 range, bool is_obscured) const
 {
 	i32 result;
@@ -117,14 +128,14 @@ i32 t_abstract_creature::get_range_effect(i32 range, bool is_obscured) const
 		result = 1;
 	else if (has_ability(k_ability_short_range))
 	{
-		if (range >= 40)
+		if (range >= k_far_range)
 			result = 4;
-		else if (range >= 20)
+		else if (range >= k_far_short_range)
 			result = 2;
 		else
 			result = 1;
 	}
-	else if (range >= 40)
+	else if (range >= k_far_range)
 		result = 2;
 	else
 		result = 1;
@@ -163,7 +174,7 @@ bool t_abstract_creature::can_cast_spells() const
 {
 	if (get_spell_points() > 0)
 		return true;
-	if (get_hero() == 0)
+	if (get_hero() == NULL)
 		return false;
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
@@ -253,7 +264,7 @@ float t_creature_stack::get_adventure_movement_modifier(float bonus, float multi
 {
 	float movement = get_raw_adventure_movement();
 
-	if (get_hero() != 0 && movement < hero_movement)
+	if (get_hero() != NULL && movement < hero_movement)
 		multiplier *= hero_movement / movement;
 	return multiplier + bonus / movement;
 }
@@ -289,7 +300,7 @@ i32 get_terrain_cost(t_terrain_type terrain)
 		i32 i;
 
 		for (i = 0; i < k_terrain_count; i++)
-			s_costs[i] = 100;
+			s_costs[i] = k_basic_terrain_cost;
 		s_costs_initialized = true;
 		for (i = 0; i < k_terrain_cost_count; i++)
 			s_costs[k_terrain_costs[i].terrain] = k_terrain_costs[i].cost;
@@ -356,7 +367,7 @@ bool t_creature_stack::can_add(t_creature_stack const& stack) const
 
 t_creature const* t_creature_stack::get_const_creature() const
 {
-	return 0;
+	return NULL;
 }
 
 bool t_creature_stack::can_cast(t_spell spell) const
@@ -440,7 +451,7 @@ float t_creature_stack::ai_get_average_defense() const
 
 t_hero const* t_creature_stack::get_const_hero() const
 {
-	return 0;
+	return NULL;
 }
 
 i32 t_creature_stack::get_hit_points() const
@@ -606,7 +617,7 @@ i32 t_creature_stack::get_luck(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		i32 bonus = get_luck_bonus(*hero);
@@ -630,7 +641,7 @@ i32 t_creature_stack::get_morale(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		i32 bonus = get_morale_bonus(*hero);
@@ -928,14 +939,14 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, i32& version)
 	version = get<u16>(stream);
 	if (version > k_version)
 		return false;
-	if (version >= 7)
+	if (version >= k_version_with_more_bonuses)
 		::read(stream, m_bonuses, sizeof(m_bonuses));
 	else
 	{
 		memset(m_bonuses, 0, sizeof(m_bonuses));
-		::read(stream, m_bonuses, 8 * sizeof(i32));
+		::read(stream, m_bonuses, k_old_bonus_count * sizeof(i32));
 	}
-	if (version < 18)
+	if (version < k_version_with_exact_movement)
 		set_raw_adventure_movement(get<i32>(stream));
 	else
 		set_raw_adventure_movement(get<float>(stream));
@@ -951,7 +962,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, i32& version)
 		m_temporary_bonuses.push_back(bonus);
 	}
 	m_timed_bonuses.clear();
-	if (version >= 6)
+	if (version >= k_version_with_timed_bonuses)
 	{
 		t_timed_bonus timed_bonus;
 
@@ -972,7 +983,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, i32& version)
 		if (!m_backpack.back().read(stream))
 			return false;
 	}
-	if (version >= 13 && !::read(stream, m_active_spells))
+	if (version >= k_version_with_active_spells && !::read(stream, m_active_spells))
 		return false;
 	return true;
 }
@@ -1067,18 +1078,18 @@ i32 t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 // What nobody takes goes to the list.
 void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	t_creature_stack* target = 0;
-	t_creature_stack* creatures = 0;
-	t_hero*           dead_hero = 0;
+	t_creature_stack* target = NULL;
+	t_creature_stack* creatures = NULL;
+	t_hero*           dead_hero = NULL;
 
-	for (i32 i = 0; i < t_creature_array::k_size && target == 0; i++)
+	for (i32 i = 0; i < t_creature_array::k_size && target == NULL; i++)
 	{
 		if (&army[i] == this)
 			continue;
 
 		t_hero* hero = army[i].get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			if (hero->is_dead())
 				dead_hero = hero;
@@ -1088,9 +1099,9 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 		else if (army[i].get_number() > 0)
 			creatures = &army[i];
 	}
-	if (target == 0)
+	if (target == NULL)
 	{
-		if (dead_hero == 0)
+		if (dead_hero == NULL)
 			target = creatures;
 		else
 			target = dead_hero;
@@ -1100,7 +1111,7 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 		t_artifact artifact = remove_backpack(0);
 
 		assert(artifact.get_icon() != k_artifact_none);
-		if (target == 0 || !target->add(artifact, true))
+		if (target == NULL || !target->add(artifact, true))
 			artifacts.push_back(artifact);
 	}
 }

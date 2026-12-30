@@ -52,7 +52,7 @@ void read_combat_grid_colors()
 			continue;
 		}
 
-		t_combat_grid_colors* colors = 0;
+		t_combat_grid_colors* colors = NULL;
 
 		if (string_insensitive_compare(keyword, k_bridge_keyword) == 0)
 			colors = &g_bridge_colors;
@@ -63,7 +63,7 @@ void read_combat_grid_colors()
 			if (terrain < k_terrain_colors_count && terrain >= 0)
 				colors = &g_terrain_colors[terrain];
 		}
-		if (colors == 0)
+		if (colors == NULL)
 		{
 			row++;
 			continue;

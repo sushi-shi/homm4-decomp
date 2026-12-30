@@ -39,10 +39,10 @@ public:
 template <class t_type>
 inline t_default_body_ref<t_type>::~t_default_body_ref()
 {
-	if (m_body != 0 && --m_body->count == 0)
+	if (m_body != NULL && --m_body->count == 0)
 	{
 		delete m_body;
-		m_body = 0;
+		m_body = NULL;
 	}
 }
 
@@ -54,6 +54,7 @@ class t_copy_on_write_ptr
 public:
 	t_copy_on_write_ptr();
 	t_copy_on_write_ptr(t_copy_on_write_ptr const& other);
+	explicit t_copy_on_write_ptr(t_type const& value);
 	~t_copy_on_write_ptr();
 
 	t_type const* get() const
@@ -82,6 +83,12 @@ public:
 	t_type const* operator->() const
 	{
 		return get();
+	}
+	void reset(); // to the default value
+	void reset(t_type const& value);
+	void swap(t_copy_on_write_ptr& other)
+	{
+		std::swap(m_body, other.m_body);
 	}
 
 private:
@@ -140,7 +147,7 @@ inline t_type* t_copy_on_write_ptr<t_type>::get()
 template <class t_type>
 inline copy_on_write_ptr_details::t_body<t_type>* t_copy_on_write_ptr<t_type>::get_default_body()
 {
-	if (g_default_body_ref.m_body == 0)
+	if (g_default_body_ref.m_body == NULL)
 		g_default_body_ref.m_body = new t_body;
 	return g_default_body_ref.m_body;
 }
@@ -152,6 +159,38 @@ inline void t_copy_on_write_ptr<t_type>::split()
 
 	m_body->count--;
 	m_body = new_body;
+}
+
+template <class t_type>
+inline void t_copy_on_write_ptr<t_type>::reset()
+{
+	t_body* new_body = get_default_body();
+
+	new_body->count++;
+	if (--m_body->count == 0)
+		delete m_body;
+	m_body = new_body;
+}
+
+template <class t_type>
+inline t_copy_on_write_ptr<t_type>::t_copy_on_write_ptr(t_type const& value)
+	: m_body(new t_body(value))
+{
+}
+
+// The value that others share is not copied first.
+template <class t_type>
+inline void t_copy_on_write_ptr<t_type>::reset(t_type const& value)
+{
+	if (m_body->count > 1)
+	{
+		t_body* new_body = new t_body(value);
+
+		m_body->count--;
+		m_body = new_body;
+	}
+	else
+		m_body->value = value;
 }
 
 #endif

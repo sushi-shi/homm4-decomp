@@ -49,7 +49,7 @@ inline t_dib_section<u16>::t_dib_section(i32 width, i32 height)
 	i32   pitch;
 
 	construct_dib_section(width, height, sizeof(u16), m_handle, data_ptr, pitch);
-	if (m_handle == 0)
+	if (m_handle == NULL)
 		throw t_constructor_failure<t_dib_section<u16> >("");
 	init(width, height, pitch, static_cast<u16*>(data_ptr));
 }
@@ -60,7 +60,7 @@ inline t_dib_section<u16>::t_dib_section(i32 width, i32 height, i32 red_mask, i3
 	i32   pitch;
 
 	construct_dib_section16(width, height, red_mask, green_mask, blue_mask, m_handle, data_ptr, pitch);
-	if (m_handle == 0)
+	if (m_handle == NULL)
 		throw t_constructor_failure<t_dib_section<u16> >("");
 	init(width, height, pitch, static_cast<u16*>(data_ptr));
 }

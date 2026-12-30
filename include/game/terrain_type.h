@@ -3,6 +3,8 @@
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 
+#include "fixed_ints.h"
+
 enum t_terrain_type
 {
 	k_terrain_water,
@@ -26,5 +28,7 @@ enum t_terrain_type
 	k_terrain_special_combat, // Field of Glory
 	k_terrain_count
 };
+
+i32 const k_basic_terrain_count = k_terrain_subterranean + 1; // get_basic_terrain() gives one of these
 
 #endif

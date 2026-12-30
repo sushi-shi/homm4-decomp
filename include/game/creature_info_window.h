@@ -34,7 +34,7 @@ public:
 		return m_army;
 	}
 	i32                     get_frame_height() const;
-	t_creature_stack const* get_selected_army(); // the selected stack, or 0
+	t_creature_stack const* get_selected_army(); // the selected stack, or NULL
 	void                    select_creature(i32 slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);

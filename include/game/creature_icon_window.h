@@ -14,7 +14,7 @@ class t_bitmap_layer_cache_window;
 class t_creature_icon_window : public t_window
 {
 public:
-	// The creature may be 0.
+	// The creature may be NULL.
 	t_creature_icon_window(t_screen_rect const& rect, t_window* parent, t_abstract_creature const* creature, bool as_living);
 
 	void clear_creature();

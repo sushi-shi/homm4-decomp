@@ -5,6 +5,17 @@
 #include "fixed_ints.h"
 #include "owned_adv_object.h"
 
+// The subtypes of the object on the map. The last two are a t_luck_object and a t_morale_object.
+enum t_fountain_type
+{
+	k_fountain_of_strength,
+	k_spring_of_speed,
+	k_fountain_of_vigor,
+	k_pool_of_power,
+	k_fountain_of_fortune,
+	k_fountain_of_youth
+};
+
 class t_adv_fountain : public t_stationary_adventure_object
 {
 public:

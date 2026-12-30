@@ -66,7 +66,7 @@ double t_spell_martyr::get_cancel_weight(t_combat_creature const&) const
 
 bool t_spell_martyr::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature>, i32, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*m_client, k_spell_martyr_client, message);
 	m_battlefield.start_animation(*m_target, k_spell_martyr, message);
@@ -101,7 +101,7 @@ t_mouse_window* t_spell_martyr::mouse_move(t_screen_point const& point, std::str
 
 	m_battlefield.select_target(creature);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (creature == 0)
+	if (creature == NULL)
 		return cursor;
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
 	if (!::can_cast(*m_caster, m_spell, *creature, &help_text))
@@ -122,9 +122,9 @@ bool t_spell_martyr::left_click(t_screen_point const& point)
 {
 	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 
-	if (creature == 0)
+	if (creature == NULL)
 		return false;
-	if (!::can_cast(*m_caster, m_spell, *creature, 0))
+	if (!::can_cast(*m_caster, m_spell, *creature, NULL))
 		return false;
 	if (m_is_choosing_martyr)
 	{
@@ -169,17 +169,17 @@ t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_coun
 	m_is_permanent = is_permanent;
 }
 
-static t_external_string const k_text_martyr_protector("combat_action.martyr_protector_effect");
+static t_external_string const k_combat_action_martyr_protector_effect("combat_action.martyr_protector_effect");
 
 void t_martyr_action::operator()()
 {
 	if (m_martyr->get_number() > 0)
 	{
 		t_battlefield&          battlefield = m_martyr->get_battlefield();
-		t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_martyr, k_combat_action_martyr_protector_effect, k_combat_action_message_priority_normal);
 
 		battlefield.start_animation(*m_martyr, k_spell_martyr, message);
-		m_martyr->add_damage(m_damage, 0, false, m_is_permanent, message);
+		m_martyr->add_damage(m_damage, NULL, false, m_is_permanent, message);
 		m_martyr->check_flinch(message);
 		m_martyr->apply_damage(battlefield, true);
 	}

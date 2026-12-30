@@ -30,7 +30,7 @@ bool t_actor::has_action(t_adv_actor_action_id action) const
 
 void t_actor::set_action(t_adv_actor_action_id action)
 {
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_set_action_event(this, action);
 
 	t_adv_actor_model const& model = get_model();

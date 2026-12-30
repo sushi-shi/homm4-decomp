@@ -14,7 +14,7 @@ t_combat_context_army::t_combat_context_army()
 }
 
 t_combat_context_army::t_combat_context_army(t_army* attacker, t_army* defender, t_adv_map_point const& origin)
-	: t_combat_context_adv_object(attacker, defender, defender->get_position(), 0, 0)
+	: t_combat_context_adv_object(attacker, defender, defender->get_position(), NULL, NULL)
 {
 	m_defending_army = defender;
 	m_is_restored = false;
@@ -36,7 +36,7 @@ void t_combat_context_army::on_combat_end(t_combat_result result)
 		t_adventure_map*        map = m_defender->get_map();
 		t_adventure_map_window* window = map->get_map_window();
 
-		if (window->get_object_mover() == 0)
+		if (window->get_object_mover() == NULL)
 			window->move_enemy_army(m_defending_army, m_origin);
 	}
 }

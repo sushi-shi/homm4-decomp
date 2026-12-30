@@ -9,6 +9,9 @@
 #include "screen_point.h"
 #include "window.h"
 
+i32 const k_text_duration = 3000; // of a text that rises above a place, if no speed says otherwise
+i32 const k_text_drift_delay = 100;
+
 // All times are in milliseconds.
 class t_timed_window : public t_window, public t_idle_processor
 {

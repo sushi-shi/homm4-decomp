@@ -9,6 +9,7 @@
 #include "campaign_file_ref.h"
 #include "difficulty.h"
 #include "player_color.h"
+#include "saved_game_version.h"
 #include "town_type.h"
 
 class t_progress_handler;
@@ -32,7 +33,7 @@ struct t_saved_game_header
 	bool                is_multi_scenario;            // from 31
 	bool                is_password_protected;        // from 56
 	bool                is_present[k_max_players];    // from 48
-	t_difficulty        difficulty;                   // from 29
+	t_difficulty        player_difficulty;            // from 29
 	i32                 random_seed;                  // where the random numbers of the game go on
 	i32                 size;                         // rows, and columns
 	i32                 teams[k_max_players];         // from 49, else 1

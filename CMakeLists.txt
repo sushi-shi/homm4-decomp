@@ -1,10 +1,12 @@
 # Heroes of Might and Magic IV Complete 3.0: heroes4.exe, built with Visual
 # C++ 6.0 SP5 like the original, or as C++17 with Clang and the library of
-# Visual C++ 6.0. README.md, "Build", has the details.
+# Visual C++ 6.0, and, if you have the original, its campaign_editor.exe,
+# built with Visual C++ 6.0 alone. README.md, "Build", has the details.
 #
 # Linux (Wine; cmake/vc6-wine.cmake is selected on a non-Windows host):
 #   cmake -G Ninja -S . -B build -DHOMM4_MSVC_DIR=... -DHOMM4_DIRECTX_DIR=...
 #   cmake --build build
+#   (the targets are Heroes4 and, with -DHOMM4_EDITOR_EXE=..., CampaignEditor)
 # Windows (from a Visual C++ 6.0 command prompt with the DirectX 8.0 SDK):
 #   cmake -G Ninja -S . -B build
 #   cmake --build build
@@ -40,10 +42,20 @@ endif()
 
 set(HOMM4_GAME_EXE "$ENV{HOMM4_GAME_EXE}" CACHE FILEPATH
     "Your heroes4.exe, for its pictures; empty for grey ones")
+set(HOMM4_EDITOR_EXE "$ENV{HOMM4_EDITOR_EXE}" CACHE FILEPATH
+    "Your campaign_editor.exe, for its pictures and for Objective Toolkit; empty for no campaign editor")
 set(HOMM4_RETAIL_DIR "${CMAKE_BINARY_DIR}/retail")
-option(HOMM4_LINK_MAP "Write heroes4.map beside the program" OFF)
+option(HOMM4_LINK_MAP "Write a map of the linker beside each program" OFF)
 option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" OFF)
 add_compile_definitions("HOMM4_FIX_BUGS=$<BOOL:${HOMM4_FIX_BUGS}>")
 
 include(cmake/heroes4.cmake)
 add_subdirectory(src)
+if(HOMM4_CXX17)
+  # docs/campaign-editor.md, "With Clang", says what is missing.
+  message(STATUS "No campaign editor: it is built with Visual C++ 6.0 only")
+elseif(HOMM4_EDITOR_EXE)
+  add_subdirectory(src/campaign_editor)
+else()
+  message(STATUS "No campaign editor: set HOMM4_EDITOR_EXE to your campaign_editor.exe, which has two libraries that it needs")
+endif()

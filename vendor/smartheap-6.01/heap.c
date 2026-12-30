@@ -97,8 +97,10 @@ t_free _shi_freeFns[PAGE_KINDS] = {
 	shi_freeNothing,
 };
 
-/* Nothing refers to it, in the DLL of the same version neither. */
+#ifndef SHI_MFC
+/* Nothing refers to it. */
 int shi_heapUnused = 1;
+#endif
 
 /* Gives the pages without blocks back to Windows. */
 unsigned long __stdcall MemPoolShrink(t_pool* pool)

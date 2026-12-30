@@ -62,9 +62,9 @@ private:
 t_adventure_object::t_adventure_object()
 {
 	m_global_id = 0;
-	m_map = 0;
+	m_map = NULL;
 	m_map_id = -1;
-	m_is_floating = false;
+	m_floating = false;
 	m_move_count = 0;
 	m_event_recordable = true;
 }
@@ -76,7 +76,7 @@ t_adventure_object::~t_adventure_object()
 
 std::auto_ptr<t_abstract_adv_object> t_adventure_object::clone() const
 {
-	return std::auto_ptr<t_abstract_adv_object>(0);
+	return std::auto_ptr<t_abstract_adv_object>(NULL);
 }
 
 void t_adventure_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
@@ -115,9 +115,9 @@ bool t_adventure_object::is_ramp() const
 
 void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	assert(&map != 0);
+	assert(&map != NULL);
 	update_state();
-	m_is_floating = false;
+	m_floating = false;
 	m_map = &map;
 	m_position = point;
 	if (m_global_id == 0)
@@ -127,7 +127,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 	{
 		i32                              team = owner->get_team();
 		t_vector_set<t_visibility_point> changes;
@@ -146,13 +146,13 @@ bool t_adventure_object::preplacement(t_adventure_map& map, i32 pass)
 
 void t_adventure_object::destroy()
 {
-	if (m_map != 0 && m_map_id >= 0)
+	if (m_map != NULL && m_map_id >= 0)
 		m_map->remove_object(this);
 }
 
 void t_adventure_object::on_adventure_map_destruction()
 {
-	m_map = 0;
+	m_map = NULL;
 }
 
 void t_adventure_object::on_removed()
@@ -162,9 +162,9 @@ void t_adventure_object::on_removed()
 
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 	{
-		assert(m_map != 0);
+		assert(m_map != NULL);
 
 		i32                              team = owner->get_team();
 		t_vector_set<t_visibility_point> changes;
@@ -218,9 +218,9 @@ void t_adventure_object::move(t_adv_map_point const& point)
 
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 	{
-		assert(m_map != 0);
+		assert(m_map != NULL);
 
 		i32                              team = owner->get_team();
 		t_map_point_2d                   size = get_footprint().get_size();
@@ -293,7 +293,7 @@ bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
 bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
                                               t_adv_map_point& result) const
 {
-	if (m_map == 0)
+	if (m_map == NULL)
 		return false;
 
 	static t_map_point_2d const* offsets = get_direction_offsets();
@@ -324,7 +324,7 @@ bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&
 					continue;
 				if (m_map->is_ramp_open(m_position + point, direction))
 					adjacent_position.on_bridge = !adjacent_position.on_bridge;
-				if (m_map->get_trigger_object(adjacent_position, static_cast<t_direction>((direction - 4) & 7), 0) == 0)
+				if (m_map->get_trigger_object(adjacent_position, static_cast<t_direction>((direction - 4) & 7), NULL) == NULL)
 					continue;
 
 				bool found = false;
@@ -416,7 +416,7 @@ void t_find_nearby_space_scanner::pathfinder_callback(t_adventure_path_point con
 
 bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const
 {
-	if (m_map == 0)
+	if (m_map == NULL)
 		return false;
 
 	t_adventure_path_finder                 finder(*m_map);
@@ -442,8 +442,8 @@ t_bitmap_cursor const& t_adventure_object::get_cursor(t_adventure_map_window con
 
 t_adventure_map_window* t_adventure_object::get_map_window() const
 {
-	if (m_map == 0)
-		return 0;
+	if (m_map == NULL)
+		return NULL;
 	return m_map->get_map_window();
 }
 
@@ -451,8 +451,8 @@ t_adventure_frame* t_adventure_object::get_adventure_frame() const
 {
 	t_adventure_map_window* window = get_map_window();
 
-	if (window == 0)
-		return 0;
+	if (window == NULL)
+		return NULL;
 	return window->get_frame();
 }
 
@@ -468,17 +468,17 @@ t_adventure_map* t_adventure_object::get_map() const
 
 void t_adventure_object::float_object()
 {
-	if (m_is_floating)
+	if (m_floating)
 		return;
-	m_is_floating = true;
+	m_floating = true;
 	m_map->float_object(m_map_id);
 }
 
 void t_adventure_object::sink_object()
 {
-	if (!m_is_floating)
+	if (!m_floating)
 		return;
-	m_is_floating = false;
+	m_floating = false;
 	m_map->sink_object(m_map_id);
 }
 
@@ -506,10 +506,10 @@ bool t_adventure_object::uses_bridge_heights() const
 // 3 * 2 + 1 = 7, that of the cells 3 and 4 is 3 * 2 + 2 = 8.
 void t_adventure_object::mark_visibility(i32 level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
-	assert(get_owner() != 0);
+	assert(get_owner() != NULL);
 	if (!is_on_map() || m_position.level != level)
 		return;
-	assert(m_map != 0);
+	assert(m_map != NULL);
 
 	i32 scouting_range = get_scouting_range();
 
@@ -614,7 +614,7 @@ void t_adventure_object::on_owner_changed(i32 new_player_number, i32 old_player_
 	{
 		t_adventure_map* map = get_map();
 
-		assert(map != 0);
+		assert(map != NULL);
 
 		i32 old_team;
 		i32 new_team;
@@ -661,11 +661,11 @@ void t_adventure_object::on_scouting_range_changed(i32 new_range, i32 old_range)
 	{
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 		{
 			t_adventure_map* map = get_map();
 
-			assert(map != 0);
+			assert(map != NULL);
 
 			i32                              team = owner->get_team();
 			t_map_point_2d                   size = get_footprint().get_size();
@@ -802,7 +802,7 @@ t_skill_mastery t_adventure_object::get_information_level() const
 		{
 			t_hero const* hero = army[j].get_hero();
 
-			if (hero == 0 || hero->is_dead())
+			if (hero == NULL || hero->is_dead())
 				continue;
 			if (hero->compute_scouting_range() < army_distance)
 				continue;

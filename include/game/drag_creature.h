@@ -31,7 +31,7 @@ public:
 	virtual t_window*        get_drag_source() const;
 	t_creature_array_window* get_source_window() const
 	{
-		return m_source;
+		return m_source_window;
 	}
 	i32 get_slot() const
 	{
@@ -48,7 +48,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>           m_rings;
 	t_cached_ptr<t_bitmap_layer>           m_portrait;
 	t_counted_ptr<t_creature_stack>        m_stack;
-	t_counted_ptr<t_creature_array_window> m_source;
+	t_counted_ptr<t_creature_array_window> m_source_window;
 	i32                                    m_slot;
 	i32                                    m_transfer_charge;
 };

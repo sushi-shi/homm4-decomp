@@ -45,9 +45,9 @@ t_adv_subterranean_gate::~t_adv_subterranean_gate()
 void t_adv_subterranean_gate::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                                t_adventure_frame* frame)
 {
-	if (army->get_owner() == 0)
+	if (army->get_owner() == NULL)
 		return;
-	if (m_exit.get() != 0)
+	if (m_exit.get() != NULL)
 		teleport_army(*m_exit, army, frame, true, get_text("initial"));
 	else
 		ok_dialog(get_text("denied"), true, get_name());
@@ -111,7 +111,7 @@ void t_adv_subterranean_gate::calculate_pairs(t_adventure_map* map)
 	pairs.reserve(square(gates.size() / 2));
 	for (upper = gates.begin(); upper != gates.end(); upper++)
 	{
-		(*upper)->m_exit = 0;
+		(*upper)->m_exit = NULL;
 		if ((*upper)->get_position().level != 0)
 			continue;
 		for (lower = gates.begin(); lower != gates.end(); lower++)
@@ -127,7 +127,7 @@ void t_adv_subterranean_gate::calculate_pairs(t_adventure_map* map)
 
 	for (pair = pairs.begin(); pair != pairs.end(); pair++)
 	{
-		if (pair->upper->m_exit.get() == 0 && pair->lower->m_exit.get() == 0)
+		if (pair->upper->m_exit.get() == NULL && pair->lower->m_exit.get() == NULL)
 		{
 			pair->upper->m_exit = pair->lower;
 			pair->lower->m_exit = pair->upper;
@@ -139,10 +139,10 @@ void t_adv_subterranean_gate::destroy()
 {
 	m_map->remove_subterranean_gate(this);
 	t_gateway_base::destroy();
-	if (m_exit.get() != 0)
+	if (m_exit.get() != NULL)
 	{
 		assert(m_exit->m_exit.get() == this);
-		m_exit->m_exit = 0;
+		m_exit->m_exit = NULL;
 	}
 }
 
@@ -153,7 +153,7 @@ i32 t_adv_subterranean_gate::get_version() const
 
 void t_adv_subterranean_gate::on_adventure_map_destruction()
 {
-	m_exit = 0;
+	m_exit = NULL;
 	t_gateway_base::on_adventure_map_destruction();
 }
 
@@ -166,7 +166,7 @@ void t_adv_subterranean_gate::place(t_adventure_map& map, t_adv_map_point const&
 void t_adv_subterranean_gate::pathing_destination_query(t_adventure_path_point const& point,
                                                         t_adventure_path_finder&      finder) const
 {
-	if (m_exit.get() != 0)
+	if (m_exit.get() != NULL)
 	{
 		t_adv_map_point space;
 
@@ -192,13 +192,13 @@ bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_objec
 void t_adv_subterranean_gate::read_postplacement(t_adventure_map& map)
 {
 	if (m_exit_id == 0)
-		m_exit = 0;
+		m_exit = NULL;
 	else
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_exit_id);
 
 		m_exit = dynamic_cast<t_adv_subterranean_gate*>(object);
-		assert(m_exit.get() == 0 || m_exit->m_exit_id == get_global_id());
+		assert(m_exit.get() == NULL || m_exit->m_exit_id == get_global_id());
 	}
 }
 
@@ -206,7 +206,7 @@ bool t_adv_subterranean_gate::write(std::streambuf& stream) const
 {
 	if (!t_gateway_base::write(stream))
 		return false;
-	if (m_exit.get() == 0)
+	if (m_exit.get() == NULL)
 		write_adventure_global_id(stream, 0);
 	else
 		write_adventure_global_id(stream, m_exit->get_global_id());

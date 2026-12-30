@@ -29,7 +29,7 @@ void show_learned_spells(t_window* window, t_hero* hero, t_skill const& skill, s
 	for (i = 0; i < spells.size(); i++)
 	{
 		dialog->add_spell(spells[i], false);
-		replacer.add_spell(hero, spells[i], 0);
+		replacer.add_spell(hero, spells[i], NULL);
 	}
 	replacer.add_keyword("%skill_name", get_name(skill));
 	text = replacer(k_text_learned_spells);

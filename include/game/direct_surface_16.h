@@ -32,7 +32,7 @@ public:
 private:
 	i32                  m_width;
 	i32                  m_height;
-	IDirectDrawSurface7* m_surface; // 0 if Direct Draw made none
+	IDirectDrawSurface7* m_surface; // NULL if Direct Draw made none
 };
 
 // Lets the upper left part of a surface be drawn on like a bitmap. The surface

@@ -39,9 +39,9 @@ void t_script_build_building::execute(t_script_context_hero const& context,
 void t_script_build_building::execute(t_script_context_town const& context,
                                       t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_town* town = context.object != 0 ? context.object->get_town() : context.town;
+	t_town* town = context.object != NULL ? context.object->get_town() : context.town;
 
-	if (town == 0)
+	if (town == NULL)
 	{
 		assert(false);
 		return;

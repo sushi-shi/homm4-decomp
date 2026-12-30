@@ -24,9 +24,9 @@ i64 t_color_sum::get_delta() const
 
 	for (i32 i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
-		i64 value = m_sum[i];
+		i64 sum = m_sum[i];
 
-		total += value * value;
+		total += sum * sum;
 	}
 	return total / m_count;
 }
@@ -58,9 +58,9 @@ t_color_sum& t_color_sum::operator-=(t_color_count const& right)
 	m_count -= right.m_count;
 	for (i32 i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
-		i32 value = right.m_color[i];
+		i32 color = right.m_color[i];
 
-		m_sum[i] -= value * right.m_count;
+		m_sum[i] -= color * right.m_count;
 	}
 	m_variance = 0;
 	return *this;

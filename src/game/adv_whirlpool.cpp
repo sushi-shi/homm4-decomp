@@ -87,7 +87,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero != NULL && !hero->is_dead())
 		{
 			i32 hit_points = hero->get_hit_points() - hero->get_wounds();
 			i32 wounds = hero->get_wounds() + (hit_points + k_loss_divisor - 1) / k_loss_divisor;
@@ -101,7 +101,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 		{
 			t_creature const* creature = creatures[i].get_const_creature();
 
-			if (creature == 0)
+			if (creature == NULL)
 				continue;
 
 			t_creature_type type = creatures[i].get_creature_type();
@@ -149,7 +149,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 			i32               slot = j - 1;
 			t_creature const* creature = creatures[slot].get_const_creature();
 
-			if (creature == 0)
+			if (creature == NULL)
 				continue;
 			if (creatures[slot].get_creature_type() != amounts[i].type)
 				continue;

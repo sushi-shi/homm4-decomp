@@ -9,6 +9,7 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "hero.h"
+#include "map_version.h"
 #include "ownable_event.h"
 #include "player.h"
 #include "replace_keywords.h"
@@ -24,8 +25,16 @@ t_external_string const k_named_object_balloon_help("named_object_balloon_help")
 
 // read_map_data takes nothing older. What the functions below have for older
 // versions is never reached.
-static i32 const k_oldest_map_version = 6;
-static i32 const k_map_version = 8;
+static i32 const k_oldest_map_version = k_oldest_abstract_town_map_version;
+static i32 const k_map_version = k_abstract_town_map_version_with_ai_importance;
+
+// What t_abstract_town reads of a town in a saved game, by the versions of t_town that brought it.
+static i32 const k_version_with_events = 5;
+static i32 const k_version_with_event_versions = 9;
+static i32 const k_version_with_custom_name_flag = 10;
+static i32 const k_version_with_patrol = 14; // and with the place of the garrison
+static i32 const k_version_with_ai_importance = 16;
+static i32 const k_version_with_creature_array_version = 19;
 
 namespace
 {
@@ -36,7 +45,7 @@ bool read_old_built_in_event(std::streambuf& stream, i32 script_version, t_ownab
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_script(script);
 	return true;
@@ -56,7 +65,7 @@ bool read_old_timed_event(std::streambuf& stream, i32 script_version, t_ownable_
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_first_occurrence(first_occurrence);
 	event.set_recurrence_interval(recurrence_interval);
@@ -167,7 +176,7 @@ i32 t_abstract_town::get_magic_dampener_bonus() const
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 		return owner->get_magic_dampener_bonus();
 	return has(k_building_magic_dampener) ? 10 : 0;
 }
@@ -176,7 +185,7 @@ i32 t_abstract_town::get_nobility_bonus() const
 {
 	t_hero* hero = get_best_nobility_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 		return hero->get_skill_power(k_skill_nobility);
 	return 0;
 }
@@ -187,7 +196,7 @@ t_hero* t_abstract_town::get_best_nobility_hero() const
 {
 	i32                               best_power = 0;
 	i32                               best_priority = std::numeric_limits<i32>::min();
-	t_hero*                           result = 0;
+	t_hero*                           result = NULL;
 	std::set<t_hero*>::const_iterator i;
 
 	for (i = m_nobility_heroes.begin(); i != m_nobility_heroes.end(); i++)
@@ -255,7 +264,7 @@ bool t_abstract_town::gets_global_grail_effects(t_town_type town_type) const
 
 	t_player* owner = get_owner();
 
-	if (owner != 0 && owner->gets_global_grail_effects(town_type))
+	if (owner != NULL && owner->gets_global_grail_effects(town_type))
 		return true;
 	return false;
 }
@@ -280,21 +289,21 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	t_owned_adv_object::read(stream, type, version);
 	m_buildings = get_bitset<k_town_building_count>(stream);
 	m_legal_buildings = get_bitset<k_town_building_count>(stream);
-	if (version < 14)
+	if (version < k_version_with_patrol)
 		t_creature_array::read_version(stream, 0);
-	else if (version < 19)
+	else if (version < k_version_with_creature_array_version)
 		t_creature_array::read_version(stream, 1);
 	else
 		t_creature_array::read(stream);
 	read_string16(stream, m_name);
 	get_towndwelling_count(); // Unused: its assert tests the number
-	if (version < 10)
+	if (version < k_version_with_custom_name_flag)
 		m_name_is_custom = !m_name.empty();
 	else
 		m_name_is_custom = get<bool>(stream);
 	m_type = get<t_town_type>(stream);
 	read_events(stream, version);
-	if (version < 16)
+	if (version < k_version_with_ai_importance)
 		m_ai_importance = 0;
 	else
 		m_ai_importance = get<u8>(stream);
@@ -308,16 +317,16 @@ bool t_abstract_town::read_events(std::streambuf& stream, i32 version)
 	t_town_scriptable_event event_type;
 	i32                     script_version = 0;
 
-	if (version < 5)
+	if (version < k_version_with_events)
 		return true;
-	if (version > 5)
+	if (version > k_version_with_events)
 		script_version = get<u16>(stream);
 	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 		bool                                    succeeded;
 
-		if (version < 9)
+		if (version < k_version_with_event_versions)
 			succeeded = read_old_built_in_event(stream, script_version, *event);
 		else
 			succeeded = event->read(stream, script_version);
@@ -337,7 +346,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, i32 version)
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
 		bool                                 succeeded;
 
-		if (version < 9)
+		if (version < k_version_with_event_versions)
 			succeeded = read_old_timed_event(stream, script_version, *event);
 		else
 			succeeded = event->read(stream, script_version);
@@ -345,7 +354,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, i32 version)
 		count--;
 	}
 	count = get<u16>(stream);
-	if (version < 9)
+	if (version < k_version_with_event_versions)
 	{
 		// The triggerable and the continuous events stand in one list. The test of the version
 		// there is always true: read_old_timed_event asks for script_version in its place. No
@@ -368,7 +377,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, i32 version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-			if (script.get() == 0)
+			if (script.get() == NULL)
 				return false;
 			if (is_continuous)
 			{
@@ -492,7 +501,7 @@ bool t_abstract_town::preplacement(t_adventure_map& map, i32 pass)
 
 bool t_abstract_town::read_ai_importance_from_map(std::streambuf& stream, i32 version)
 {
-	if (version < 8)
+	if (version < k_abstract_town_map_version_with_ai_importance)
 		m_ai_importance = 0;
 	else
 		m_ai_importance = get<u8>(stream);
@@ -501,7 +510,7 @@ bool t_abstract_town::read_ai_importance_from_map(std::streambuf& stream, i32 ve
 
 bool t_abstract_town::read_buildings_from_map(std::streambuf& stream, i32 version, bool& is_custom)
 {
-	if (version < 3)
+	if (version < k_abstract_town_map_version_with_buildings)
 	{
 		is_custom = false;
 		m_buildings.reset();
@@ -544,7 +553,7 @@ bool t_abstract_town::read_built_in_events_from_map(std::streambuf& stream, i32 
 
 bool t_abstract_town::read_garrison_from_map(std::streambuf& stream, i32 version, bool& is_custom)
 {
-	if (version < 2)
+	if (version < k_abstract_town_map_version_with_garrison)
 	{
 		is_custom = false;
 		return true;
@@ -555,7 +564,7 @@ bool t_abstract_town::read_garrison_from_map(std::streambuf& stream, i32 version
 
 bool t_abstract_town::read_name_from_map(std::streambuf& stream, i32 version)
 {
-	if (version < 2)
+	if (version < k_abstract_town_map_version_with_garrison)
 	{
 		m_name = std::string();
 		m_name_is_custom = false;
@@ -569,17 +578,17 @@ bool t_abstract_town::read_name_from_map(std::streambuf& stream, i32 version)
 
 bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, i32 version)
 {
-	i32 color;
+	t_player_color color;
 
-	if (version >= 1)
+	if (version >= k_abstract_town_map_version_with_owner)
 	{
-		color = get<u8>(stream);
+		color = static_cast<t_player_color>(get<u8>(stream));
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_player_color(t_player_color(color));
+	set_player_color(color);
 	return true;
 }
 
@@ -646,7 +655,7 @@ bool t_abstract_town::read_continuous_events_from_map(std::streambuf& stream, i3
 bool t_abstract_town::read_school_skills_from_map(std::streambuf& stream, i32 version, bool& is_custom,
                                                   t_skill_set& allowed_skills, t_skill_set& required_skills)
 {
-	if (version < 7)
+	if (version < k_abstract_town_map_version_with_school_skills)
 	{
 		is_custom = false;
 		return true;
@@ -676,7 +685,7 @@ void t_abstract_town::set_owner(i32 player_number)
 
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 			owner->force_garrison_visits();
 	}
 	t_owned_adv_object::set_owner(player_number);

@@ -36,7 +36,7 @@ private:
 template <class t_type>
 t_shared_array<t_type>::t_shared_array()
 {
-	set(0);
+	set(NULL);
 }
 
 template <class t_type>
@@ -55,20 +55,20 @@ t_shared_array<t_type>::t_shared_array(t_shared_array const& other)
 template <class t_type>
 t_shared_array<t_type>::~t_shared_array()
 {
-	if (get() != 0)
+	if (get() != NULL)
 	{
 		if (m_next == this)
 		{
 			t_type* ptr = get();
 
-			set(0);
+			set(NULL);
 			delete[] ptr;
 		}
 		else
 		{
 			m_previous->m_next = m_next;
 			m_next->m_previous = m_previous;
-			set(0);
+			set(NULL);
 		}
 	}
 }
@@ -83,7 +83,7 @@ t_shared_array<t_type>& t_shared_array<t_type>::operator=(t_shared_array const& 
 template <class t_type>
 t_shared_array<t_type>& t_shared_array<t_type>::operator=(t_type* ptr)
 {
-	if (get() == 0)
+	if (get() == NULL)
 		construct(ptr);
 	else
 	{
@@ -118,7 +118,7 @@ t_type& t_shared_array<t_type>::operator[](i32 index) const
 template <class t_type>
 void t_shared_array<t_type>::add_link(t_shared_ptr_base const& other) const
 {
-	if (get() != 0)
+	if (get() != NULL)
 	{
 		m_previous = &other;
 		m_next = other.m_next;
@@ -132,7 +132,7 @@ void t_shared_array<t_type>::assign(t_type* ptr, t_shared_ptr_base const& other)
 {
 	if (this == &other)
 		return;
-	if (get() == 0)
+	if (get() == NULL)
 	{
 		set(ptr);
 		add_link(other);

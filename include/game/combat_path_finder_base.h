@@ -15,8 +15,6 @@ class t_battlefield;
 class t_combat_footprint;
 class t_combat_object_base;
 
-i32 const k_step_cost = 100; // of a step on good ground; a diagonal one costs half more
-
 // What stands on a cell.
 struct t_combat_path_blockage
 {

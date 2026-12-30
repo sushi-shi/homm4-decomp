@@ -13,6 +13,7 @@
 #include "configuration.h"
 #include "adventure_sounds.h"
 #include "difficulty.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -83,13 +84,13 @@ namespace
 		{
 			m_double_click_handler = handler;
 		}
-		void set_value(i32 value)
+		void set_index(i32 index)
 		{
-			m_value = value;
+			m_index = index;
 		}
 
 	private:
-		i32              m_value;
+		i32              m_index;
 		t_handler_1<i32> m_click_handler;
 		t_handler_1<i32> m_double_click_handler;
 		bool             m_is_pressed;
@@ -116,7 +117,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
-			return left.players < right.players;
+			return left.player_count < right.player_count;
 		}
 	};
 
@@ -142,7 +143,7 @@ namespace
 	{
 		init(rect);
 		m_is_pressed = false;
-		m_value = 0;
+		m_index = 0;
 	}
 
 	bool t_simple_hidden_button::is_contained(t_screen_point point) const
@@ -154,7 +155,7 @@ namespace
 
 	void t_simple_hidden_button::left_double_click(t_mouse_event const& event)
 	{
-		m_double_click_handler(m_value);
+		m_double_click_handler(m_index);
 	}
 
 	void t_simple_hidden_button::left_button_down(t_mouse_event const& event)
@@ -171,7 +172,7 @@ namespace
 		if (m_is_pressed)
 		{
 			m_is_pressed = false;
-			m_click_handler(m_value);
+			m_click_handler(m_index);
 		}
 	}
 }
@@ -180,9 +181,9 @@ inline t_server_info::t_server_info() // expansion is not set
 {
 	static i32 next_id = 1;
 
-	players = 0;
+	player_count = 0;
 	ping = 0;
-	map_difficulty = 0;
+	map_difficulty = k_difficulty_novice;
 	id = next_id;
 	next_id++;
 	has_password = false;
@@ -199,12 +200,12 @@ static inline bool is_same_session(GUID const& left, GUID const& right)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)
 {
-	m_row_positions.resize(k_row_array_size);
+	m_selection_positions.resize(k_row_array_size);
 	m_server_ids.resize(k_row_array_size);
 	m_difficulty_windows.resize(k_row_array_size);
 	m_map_name_windows.resize(k_row_array_size);
 	m_ping_windows.resize(k_row_array_size);
-	m_player_windows.resize(k_row_array_size);
+	m_player_count_windows.resize(k_row_array_size);
 	m_server_name_windows.resize(k_row_array_size);
 	m_is_tcp_ip = false;
 	m_selected_id = 0;
@@ -238,7 +239,7 @@ void t_network_join::difficulty_clicked(t_button* button)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::map_name_clicked(i32 id)
+void t_network_join::map_name_clicked(i32 index)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_map_name());
 	scrollbar_move(m_scrollbar, 1);
@@ -252,14 +253,14 @@ void t_network_join::players_clicked(t_button* button)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::ping_clicked(i32 id)
+void t_network_join::ping_clicked(i32 index)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_ping());
 	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::server_name_clicked(i32 id)
+void t_network_join::server_name_clicked(i32 index)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_server_name());
 	scrollbar_move(m_scrollbar, 1);
@@ -332,7 +333,7 @@ void t_network_join::specific_ip_clicked(t_button* button)
 // an address, in which nothing has set the number of the addition that the map needs.
 void t_network_join::enumerate_servers()
 {
-	if (m_address.get() == 0)
+	if (m_address.get() == NULL)
 		return;
 	m_servers.clear();
 #if HOMM4_FIX_BUGS
@@ -370,14 +371,14 @@ void t_network_join::join_clicked(t_button* button)
 
 	if (server.expansion > get_installed_expansion())
 	{
-		if (server.expansion == 1)
-			ok_dialog(k_map_needs_addition);
+		if (server.expansion == k_gathering_storm)
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 
-	std::string name = m_name_edit->get_text();
+	std::string name = m_player_name_edit->get_text();
 
 	if (name.size() != 0)
 	{
@@ -387,7 +388,7 @@ void t_network_join::join_clicked(t_button* button)
 	if (name.size() == 0 || name[0] == 0)
 	{
 		ok_dialog(k_text_valid_player_name);
-		m_name_edit->begin_edit();
+		m_player_name_edit->begin_edit();
 		return;
 	}
 	get_network_manager()->terminate();
@@ -425,7 +426,7 @@ void t_network_join::select_server(i32 row)
 	i32 old_id = m_selected_id;
 
 #endif
-	m_selection->move(m_row_positions[row]);
+	m_selection->move(m_selection_positions[row]);
 	m_selected_id = m_server_ids[row];
 	show_servers(m_first_server);
 	if (m_selected_id > 0)
@@ -449,14 +450,14 @@ void t_network_join::select_server(i32 row)
 void t_network_join::server_double_clicked(i32 row)
 {
 	if (m_selected_id > 0)
-		join_clicked(0);
+		join_clicked(NULL);
 }
 
 void t_network_join::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	show_servers(position);
 	if (m_selected_row > 0 && m_selected_row <= k_visible_row_count)
-		m_selection->move(m_row_positions[m_selected_row]);
+		m_selection->move(m_selection_positions[m_selected_row]);
 }
 
 t_screen_point t_network_join::find_location(std::string const& name) const
@@ -509,12 +510,12 @@ void t_network_join::show_server(t_server_info const& server, i32 row)
 	m_difficulty_windows[row]->set_frame(k_difficulty_icon_names[server.map_difficulty]);
 	m_map_name_windows[row]->set_text(server.map_name);
 	m_ping_windows[row]->set_text(format_string("%i", server.ping));
-	m_player_windows[row]->set_text(format_string("%i", server.players));
+	m_player_count_windows[row]->set_text(format_string("%i", server.player_count));
 	m_server_name_windows[row]->set_text(server.server_name);
 	m_difficulty_windows[row]->set_visible(true);
 	m_map_name_windows[row]->set_visible(true);
 	m_ping_windows[row]->set_visible(true);
-	m_player_windows[row]->set_visible(true);
+	m_player_count_windows[row]->set_visible(true);
 	m_server_name_windows[row]->set_visible(true);
 	if (m_selected_id > 0 && server.id == m_selected_id)
 	{
@@ -522,8 +523,8 @@ void t_network_join::show_server(t_server_info const& server, i32 row)
 		m_map_name_windows[row]->set_drop_shadow(true, m_selected_shadow_color);
 		m_ping_windows[row]->set_color(m_selected_text_color);
 		m_ping_windows[row]->set_drop_shadow(true, m_selected_shadow_color);
-		m_player_windows[row]->set_color(m_selected_text_color);
-		m_player_windows[row]->set_drop_shadow(true, m_selected_shadow_color);
+		m_player_count_windows[row]->set_color(m_selected_text_color);
+		m_player_count_windows[row]->set_drop_shadow(true, m_selected_shadow_color);
 		m_server_name_windows[row]->set_color(m_selected_text_color);
 		m_server_name_windows[row]->set_drop_shadow(true, m_selected_shadow_color);
 		m_selected_row = row;
@@ -535,8 +536,8 @@ void t_network_join::show_server(t_server_info const& server, i32 row)
 		m_map_name_windows[row]->set_drop_shadow(true, m_shadow_color);
 		m_ping_windows[row]->set_color(m_text_color);
 		m_ping_windows[row]->set_drop_shadow(true, m_shadow_color);
-		m_player_windows[row]->set_color(m_text_color);
-		m_player_windows[row]->set_drop_shadow(true, m_shadow_color);
+		m_player_count_windows[row]->set_color(m_text_color);
+		m_player_count_windows[row]->set_drop_shadow(true, m_shadow_color);
 		m_server_name_windows[row]->set_color(m_text_color);
 		m_server_name_windows[row]->set_drop_shadow(true, m_shadow_color);
 	}
@@ -550,7 +551,7 @@ void t_network_join::clear_servers()
 		m_difficulty_windows[row]->set_visible(false);
 		m_map_name_windows[row]->set_visible(false);
 		m_ping_windows[row]->set_visible(false);
-		m_player_windows[row]->set_visible(false);
+		m_player_count_windows[row]->set_visible(false);
 		m_server_name_windows[row]->set_visible(false);
 	}
 }
@@ -624,38 +625,38 @@ void t_network_join::create_buttons()
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(1);
-	m_row_positions[1] = rect.top_left();
+	area->set_index(1);
+	m_selection_positions[1] = rect.top_left();
 	rect = m_bitmaps->find("Select_2")->get_rect() + offset;
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(2);
-	m_row_positions[2] = rect.top_left();
+	area->set_index(2);
+	m_selection_positions[2] = rect.top_left();
 	rect = m_bitmaps->find("Select_3")->get_rect() + offset;
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(3);
-	m_row_positions[3] = rect.top_left();
+	area->set_index(3);
+	m_selection_positions[3] = rect.top_left();
 	rect = m_bitmaps->find("Select_4")->get_rect() + offset;
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(4);
-	m_row_positions[4] = rect.top_left();
+	area->set_index(4);
+	m_selection_positions[4] = rect.top_left();
 	rect = m_bitmaps->find("Select_5")->get_rect() + offset;
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(5);
-	m_row_positions[5] = rect.top_left();
+	area->set_index(5);
+	m_selection_positions[5] = rect.top_left();
 	rect = m_bitmaps->find("Select_6")->get_rect() + offset;
 	area = new t_simple_hidden_button(rect, this);
 	area->set_click_handler(bound_handler(*this, &t_network_join::select_server));
 	area->set_double_click_handler(bound_handler(*this, &t_network_join::server_double_clicked));
-	area->set_value(6);
-	m_row_positions[6] = rect.top_left();
+	area->set_index(6);
+	m_selection_positions[6] = rect.top_left();
 
 	t_handler_2<t_scrollbar*, i32> handler;
 	t_screen_rect                  scrollbar_rect = find_rect("Scrollbar");
@@ -711,9 +712,9 @@ void t_network_join::create_text()
 
 	get_config_value(k_player_name_value, player_name);
 	rect = m_bitmaps->find("player.name.input")->get_rect();
-	m_name_edit = new t_text_edit_window(get_font(rect.height()), rect, this, player_name, m_text_color);
-	m_name_edit->set_drop_shadow(true, m_shadow_color);
-	set_help(m_name_edit, help, "player_name");
+	m_player_name_edit = new t_text_edit_window(get_font(rect.height()), rect, this, player_name, m_text_color);
+	m_player_name_edit->set_drop_shadow(true, m_shadow_color);
+	set_help(m_player_name_edit, help, "player_name");
 	m_password_background = new t_bitmap_layer_window(m_bitmaps->find("Password_Input"), t_screen_point(), this);
 	rect = m_bitmaps->find("password.text")->get_rect() - m_password_background->get_screen_rect().top_left() + offset;
 	m_password_label = new t_text_window(get_font(rect.height()), rect, m_password_background, k_text_password, m_text_color);
@@ -779,7 +780,7 @@ void t_network_join::create_server_rows()
 		window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window->set_center_horizontal();
 		window->set_visible(false);
-		m_player_windows[i] = window;
+		m_player_count_windows[i] = window;
 	}
 	prefix = "Difficulty_";
 	for (i = 1; i <= k_visible_row_count; i++)
@@ -821,7 +822,7 @@ void t_network_join::update_servers()
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 
 	t_network_peer::t_host_list const&          hosts = peer->get_hosts();
@@ -842,7 +843,7 @@ void t_network_join::update_servers()
 		{
 			t_server_info const& listed = m_servers[i];
 
-			if (is_same_session(listed.session_id, host->id))
+			if (is_same_session(listed.session_id, host->session_id))
 			{
 				is_known = true;
 				break;
@@ -852,14 +853,14 @@ void t_network_join::update_servers()
 		{
 			t_server_info server;
 
-			server.players = host->player_count;
+			server.player_count = host->player_count;
 			server.has_password = host->has_password;
 			server.ping = host->ping;
 			server.map_difficulty = host->map_difficulty;
 			server.map_name = host->map_name;
-			server.server_name = host->name;
+			server.server_name = host->session_name;
 			server.address = host->address;
-			server.session_id = host->id;
+			server.session_id = host->session_id;
 			server.description = host->map_description;
 			server.expansion = host->expansion;
 			m_servers.push_back(server);

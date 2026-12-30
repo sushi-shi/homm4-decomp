@@ -25,7 +25,7 @@ t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t
                                                    t_counted_ptr<t_memory_buffer_counted> old_state, bool has_new_model)
 	: t_adventure_event_base(k_adventure_event_update)
 {
-	m_object_id = object->get_global_id();
+	m_global_id = object->get_global_id();
 	m_old_state = old_state->clone();
 	m_new_state = t_adventure_event_functions::create_state_cahce_buffer(object);
 	m_position = position;
@@ -34,9 +34,9 @@ t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t
 
 void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
-	if (object == 0)
+	if (object == NULL)
 		return;
 	t_adventure_event_functions::read_object_from_state_cache(object, m_new_state);
 	if (m_has_new_model)
@@ -47,18 +47,18 @@ void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_
 
 void t_adventure_event_update::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
-	if (object == 0)
+	if (object == NULL)
 		return;
 	t_adventure_event_functions::read_object_from_state_cache(object, m_old_state);
 }
 
 bool t_adventure_event_update::is_unchanged() const
 {
-	if (m_old_state.get() == 0)
-		return m_new_state.get() == 0;
-	if (m_new_state.get() == 0)
+	if (m_old_state.get() == NULL)
+		return m_new_state.get() == NULL;
+	if (m_new_state.get() == NULL)
 		return false;
 	return *m_old_state == *m_new_state;
 }
@@ -77,7 +77,7 @@ bool t_adventure_event_update::read(std::streambuf& stream, i32 version)
 
 	if (has_new_state != 0)
 		m_new_state->read(stream);
-	if (version < 55)
+	if (version < k_saved_game_version_with_new_model_flag)
 		m_has_new_model = true;
 	else
 		m_has_new_model = get<bool>(stream);
@@ -86,14 +86,14 @@ bool t_adventure_event_update::read(std::streambuf& stream, i32 version)
 
 bool t_adventure_event_update::write(std::streambuf& stream)
 {
-	if (m_old_state.get() != 0)
+	if (m_old_state.get() != NULL)
 	{
 		put<u32>(stream, 1);
 		m_old_state->write(stream);
 	}
 	else
 		put<u32>(stream, 0);
-	if (m_new_state.get() != 0)
+	if (m_new_state.get() != NULL)
 	{
 		put<u32>(stream, 1);
 		m_new_state->write(stream);

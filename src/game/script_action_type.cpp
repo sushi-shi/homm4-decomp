@@ -118,17 +118,17 @@ std::string const& get_keyword(t_script_action_type type)
 {
 	assert(type >= 0 && type < k_script_action_type_count);
 
-	static t_keyword_table& s_table = get_keyword_table();
+	static t_keyword_table& k_keyword_table = get_keyword_table();
 
-	return s_table[type];
+	return k_keyword_table[type];
 }
 
 t_script_action_type get_script_action_type(std::string const& keyword)
 {
-	static t_type_map const&   s_map = get_type_map();
-	t_type_map::const_iterator type = s_map.find(keyword);
+	static t_type_map const&   k_type_map = get_type_map();
+	t_type_map::const_iterator type = k_type_map.find(keyword);
 
-	if (type == s_map.end())
+	if (type == k_type_map.end())
 		return static_cast<t_script_action_type>(-1);
 	return type->second;
 }
@@ -165,10 +165,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_garrison_and_enemy,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_hero_or_army_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_hero_or_army_contexts, ELEMENTS_OF(k_hero_or_army_contexts));
 
-		return k_hero_or_army_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_decrease_cur_spell_points:
 	case k_script_decrease_damage:
@@ -203,10 +203,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_garrison_and_enemy,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_hero_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_hero_contexts, ELEMENTS_OF(k_hero_contexts));
 
-		return k_hero_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_build_building:
 	case k_script_decrease_population:
@@ -218,10 +218,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_town_and_enemy,
 			k_script_context_town_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_town_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_town_contexts, ELEMENTS_OF(k_town_contexts));
 
-		return k_town_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_change_owner:
 	{
@@ -235,10 +235,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_garrison,
 			k_script_context_garrison_and_enemy,
 		};
-		static std::bitset<k_script_context_count> const k_owner_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_owner_contexts, ELEMENTS_OF(k_owner_contexts));
 
-		return k_owner_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_give_creatures:
 	case k_script_increase_cur_movement:
@@ -261,10 +261,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_garrison_and_enemy,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_army_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_army_contexts, ELEMENTS_OF(k_army_contexts));
 
-		return k_army_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_combat:
 	{
@@ -281,10 +281,10 @@ bool available(t_script_action_type type, t_script_context context)
 			k_script_context_garrison,
 			k_script_context_garrison_and_visitor,
 		};
-		static std::bitset<k_script_context_count> const k_combat_contexts_mask =
+		static std::bitset<k_script_context_count> const k_context_mask =
 		    build_script_context_mask(k_combat_contexts, ELEMENTS_OF(k_combat_contexts));
 
-		return k_combat_contexts_mask[context];
+		return k_context_mask[context];
 	}
 	case k_script_remove_this_adv_object:
 		return context == k_script_context_adv_object;

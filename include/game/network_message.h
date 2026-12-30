@@ -85,9 +85,9 @@ public:
 	t_network_message(void const* data, i32 size); // one that has arrived
 	t_network_message(t_network_message_type type);
 
-	i32           get_type(); // reads it from the message
-	u32 get_sender_id() const; // the number of the computer
-	void          set_sender_id(u32 sender_id);
+	t_network_message_type get_type(); // reads it from the message
+	u32          get_sender_id() const; // the number of the computer
+	void                   set_sender_id(u32 sender_id);
 
 private:
 	u32 m_sender_id;

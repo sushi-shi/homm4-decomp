@@ -12,9 +12,9 @@ class t_combat_path_finder : public t_combat_path_finder_base
 public:
 	t_combat_path_finder(t_combat_creature const& creature, bool ignores_targets);
 
-	void set_teleporting(bool value)
+	void set_teleporting(bool is_teleporting)
 	{
-		m_is_teleporting = value;
+		m_is_teleporting = is_teleporting;
 	}
 
 protected:

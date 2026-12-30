@@ -8,6 +8,17 @@
 #include "screen_point.h"
 #include "streambuf_operators.h"
 
+namespace
+{
+	i32 const k_version_with_footprint_size = 1;
+	i32 const k_version_with_height = 2;
+	i32 const k_version_with_walk_lengths = 3;
+	i32 const k_version_with_offset = 4;
+	i32 const k_version_with_key_frames = 5;
+	i32 const k_version_with_missile_origins = 6;
+	i32 const k_version = k_version_with_missile_origins;
+}
+
 char const t_resource_traits<t_combat_actor_model_definition>::prefix[] = "combat_actor";
 char const t_resource_traits<t_combat_actor_model_definition>::extension[] = "cac";
 
@@ -51,18 +62,18 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 	{
 		i32 version = get<u16>(stream);
 
-		if (version < 0 || version > 6)
+		if (version < 0 || version > k_version)
 			return false;
 
 		i32 footprint_size = get<u8>(stream);
 
-		if (version < 1)
+		if (version < k_version_with_footprint_size)
 			footprint_size = 0;
 		definition.set_footprint_size(footprint_size);
 
 		i32 height;
 
-		if (version >= 2)
+		if (version >= k_version_with_height)
 			height = get<u8>(stream);
 		else
 			height = 0;
@@ -71,7 +82,7 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		i32 walk_length;
 		i32 postwalk_length;
 
-		if (version >= 3)
+		if (version >= k_version_with_walk_lengths)
 		{
 			prewalk_length = get<u16>(stream);
 			walk_length = get<u16>(stream);
@@ -91,7 +102,7 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		t_map_point_3d missile_origin;
 		t_direction    direction;
 
-		if (version >= 6)
+		if (version >= k_version_with_missile_origins)
 		{
 			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
@@ -119,7 +130,7 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 			i32 frames_per_second = get<u8>(stream);
 			i32 key_frame = 0;
 
-			if (version >= 5)
+			if (version >= k_version_with_key_frames)
 				key_frame = get<u8>(stream);
 
 			std::string sequence_names[k_direction_count];
@@ -141,7 +152,7 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 
 		t_screen_point offset(0, 0);
 
-		if (version >= 4)
+		if (version >= k_version_with_offset)
 			stream >> offset;
 		definition.set_offset(offset);
 	}
@@ -157,7 +168,7 @@ bool write(std::streambuf& stream, t_combat_actor_model_definition const& defini
 {
 	try
 	{
-		put<u16>(stream, 6);
+		put<u16>(stream, k_version);
 		put<u8>(stream, definition.get_footprint_size());
 		put<u8>(stream, definition.get_height());
 		put<u16>(stream, definition.get_prewalk_length());

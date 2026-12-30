@@ -12,7 +12,7 @@ struct t_signal::t_data
 t_signal::t_signal()
 	: m_data(new t_data)
 {
-	m_data->m_event = CreateEvent(0, FALSE, FALSE, 0);
+	m_data->m_event = CreateEvent(NULL, FALSE, FALSE, NULL);
 }
 
 t_signal::~t_signal()
@@ -45,7 +45,7 @@ bool t_signal::wait_for_message(i32 milliseconds)
 {
 	MSG message;
 
-	if (PeekMessage(&message, 0, 0, 0, PM_NOREMOVE))
+	if (PeekMessage(&message, NULL, 0, 0, PM_NOREMOVE))
 		return false;
 
 	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLEVENTS);

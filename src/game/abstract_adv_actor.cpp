@@ -13,7 +13,7 @@
 #include "owned_ptr.h"
 #include "tile_size.h"
 
-static t_animation_cache g_highlight_animation("highlight_ring");
+static t_animation_cache g_highlight_ring("highlight_ring");
 
 namespace
 {
@@ -65,7 +65,7 @@ private:
 };
 
 t_highlight_subimage::t_highlight_subimage()
-	: m_animation(g_highlight_animation.get()), m_base_point(get_base_point(*m_animation)), m_time_offset(pick_time_offset())
+	: m_animation(g_highlight_ring.get()), m_base_point(get_base_point(*m_animation)), m_time_offset(pick_time_offset())
 {
 }
 
@@ -80,7 +80,7 @@ void t_highlight_subimage::draw_to(i32 frame_num, t_screen_rect const& rect, t_a
                                    t_screen_point const& point, i32 opacity) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	t_screen_point        offset = get_offset() - m_base_point;
 	t_screen_rect         clip_rect = rect - offset;
@@ -96,7 +96,7 @@ void t_highlight_subimage::draw_to(i32 frame_num, t_screen_rect const& rect, t_a
 void t_highlight_subimage::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	m_animation->get_frame(frame_num)->draw_to(bitmap, point + get_offset() - m_base_point);
 }
@@ -119,7 +119,7 @@ t_screen_rect t_highlight_subimage::get_rect() const
 t_screen_rect t_highlight_subimage::get_rect(i32 frame_num) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->get_rect() + get_offset() - m_base_point;
 }
@@ -127,7 +127,7 @@ t_screen_rect t_highlight_subimage::get_rect(i32 frame_num) const
 bool t_highlight_subimage::hit_test(i32 frame_num, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->contains(point - get_offset() + m_base_point);
 }
@@ -161,16 +161,16 @@ public:
 	t_impl& operator=(t_impl const& other);
 
 	t_player_color                    m_flag_color;
-	t_owned_ptr<t_adv_object_flag>    m_flag; // 0 without an owner
+	t_owned_ptr<t_adv_object_flag>    m_flag; // NULL without an owner
 	t_owned_ptr<t_highlight_subimage> m_highlight;
 };
 
 t_impl::t_impl(t_impl const& other)
 	: m_flag_color(other.m_flag_color)
 {
-	if (other.m_flag.get() != 0)
+	if (other.m_flag.get() != NULL)
 		m_flag.reset(new t_adv_object_flag(*other.m_flag));
-	if (other.m_highlight.get() != 0)
+	if (other.m_highlight.get() != NULL)
 		m_highlight.reset(new t_highlight_subimage(*other.m_highlight));
 }
 
@@ -180,9 +180,9 @@ t_impl& t_impl::operator=(t_impl const& other)
 	t_owned_ptr<t_adv_object_flag>    flag;
 	t_owned_ptr<t_highlight_subimage> highlight;
 
-	if (other.m_flag.get() != 0)
+	if (other.m_flag.get() != NULL)
 		flag.reset(new t_adv_object_flag(*other.m_flag));
-	if (other.m_highlight.get() != 0)
+	if (other.m_highlight.get() != NULL)
 		highlight.reset(new t_highlight_subimage(*other.m_highlight));
 	m_flag_color = other.m_flag_color;
 	m_flag.swap(flag);
@@ -225,12 +225,12 @@ bool t_abstract_adv_actor::animates() const
 
 	t_adv_object_flag const* flag = m_impl->m_flag.get();
 
-	if (flag != 0 && flag->get_frame_count() > 1)
+	if (flag != NULL && flag->get_frame_count() > 1)
 		return true;
 
 	t_highlight_subimage const* highlight = m_impl->m_highlight.get();
 
-	return highlight != 0 && highlight->get_frame_count() > 1;
+	return highlight != NULL && highlight->get_frame_count() > 1;
 }
 
 namespace
@@ -265,7 +265,7 @@ void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_screen_rec
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 		{
@@ -280,7 +280,7 @@ void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_screen_rec
 		return;
 	}
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, opacity);
 }
 
@@ -289,7 +289,7 @@ void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_abstract_b
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 		{
@@ -304,7 +304,7 @@ void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_abstract_b
 		return;
 	}
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 	draw_subimage_helper(*this, *impl.m_flag, time, destination, point);
 }
 
@@ -313,10 +313,10 @@ void t_abstract_adv_actor::draw_to(u32 time, t_screen_rect const& clip, t_abstra
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 		draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, k_opaque_alpha);
 	do_draw_to(time, clip, destination, point, k_opaque_alpha);
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 		draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, k_opaque_alpha);
 }
 
@@ -325,10 +325,10 @@ void t_abstract_adv_actor::draw_to(u32 time, t_abstract_bitmap<u16>& destination
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 		draw_subimage_helper(*this, *impl.m_highlight, time, destination, point);
 	do_draw_to(time, destination, point);
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 		draw_subimage_helper(*this, *impl.m_flag, time, destination, point);
 }
 
@@ -338,10 +338,10 @@ void t_abstract_adv_actor::enable_highlight(bool enable)
 
 	if (enable)
 	{
-		if (impl.m_highlight.get() == 0)
+		if (impl.m_highlight.get() == NULL)
 			impl.m_highlight.reset(new t_highlight_subimage);
 	}
-	else if (impl.m_highlight.get() != 0)
+	else if (impl.m_highlight.get() != NULL)
 		impl.m_highlight.reset();
 }
 
@@ -360,12 +360,12 @@ t_screen_rect t_abstract_adv_actor::get_rect() const
 	t_screen_rect            result = do_get_rect();
 	t_adv_object_flag const* flag = m_impl->m_flag.get();
 
-	if (flag != 0)
+	if (flag != NULL)
 		result = get_extent(result, flag->get_rect() + get_frame_offset());
 
 	t_highlight_subimage const* highlight = m_impl->m_highlight.get();
 
-	if (highlight != 0)
+	if (highlight != NULL)
 		result = get_extent(result, highlight->get_rect() + get_frame_offset());
 	return result;
 }
@@ -375,7 +375,7 @@ t_screen_rect t_abstract_adv_actor::get_rect(u32 time) const
 	t_screen_rect            result = do_get_rect(time);
 	t_adv_object_flag const* flag = m_impl->m_flag.get();
 
-	if (flag != 0)
+	if (flag != NULL)
 	{
 		i32 frame = flag->compute_frame(time);
 
@@ -384,7 +384,7 @@ t_screen_rect t_abstract_adv_actor::get_rect(u32 time) const
 
 	t_highlight_subimage const* highlight = m_impl->m_highlight.get();
 
-	if (highlight != 0)
+	if (highlight != NULL)
 	{
 		i32 frame = highlight->compute_frame(time);
 
@@ -397,7 +397,7 @@ i32 t_abstract_adv_actor::get_subimage_count() const
 {
 	t_impl const& impl = *m_impl;
 
-	return (impl.m_highlight.get() != 0) + (impl.m_flag.get() != 0) + 1;
+	return (impl.m_highlight.get() != NULL) + (impl.m_flag.get() != NULL) + 1;
 }
 
 i32 t_abstract_adv_actor::get_subimage_depth_offset(i32 subimage) const
@@ -410,7 +410,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 			return impl.m_highlight->get_rect() + get_frame_offset();
@@ -419,7 +419,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage) const
 	if (subimage == 0)
 		return do_get_rect();
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 	return impl.m_flag->get_rect() + get_frame_offset();
 }
 
@@ -427,7 +427,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage, u32 time) co
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 		{
@@ -441,7 +441,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage, u32 time) co
 	if (subimage == 0)
 		return do_get_rect(time);
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 
 	t_adv_object_flag const& flag = *impl.m_flag;
 	i32                      frame = flag.compute_frame(time);
@@ -457,7 +457,7 @@ bool t_abstract_adv_actor::hit_test(u32 time, t_screen_point const& point) const
 	t_impl const&            impl = *m_impl;
 	t_adv_object_flag const* flag = impl.m_flag.get();
 
-	if (flag != 0)
+	if (flag != NULL)
 	{
 		i32 frame = flag->compute_frame(time);
 
@@ -467,7 +467,7 @@ bool t_abstract_adv_actor::hit_test(u32 time, t_screen_point const& point) const
 
 	t_highlight_subimage const* highlight = impl.m_highlight.get();
 
-	if (highlight == 0)
+	if (highlight == NULL)
 		return false;
 
 	i32 frame = highlight->compute_frame(time);
@@ -477,7 +477,7 @@ bool t_abstract_adv_actor::hit_test(u32 time, t_screen_point const& point) const
 
 bool t_abstract_adv_actor::is_highlighted() const
 {
-	return m_impl->m_highlight.get() != 0;
+	return m_impl->m_highlight.get() != NULL;
 }
 
 bool t_abstract_adv_actor::needs_redrawing(u32 old_time, u32 new_time) const
@@ -488,19 +488,19 @@ bool t_abstract_adv_actor::needs_redrawing(u32 old_time, u32 new_time) const
 	t_impl const&            impl = *m_impl;
 	t_adv_object_flag const* flag = impl.m_flag.get();
 
-	if (flag != 0 && flag->compute_frame(old_time) != flag->compute_frame(new_time))
+	if (flag != NULL && flag->compute_frame(old_time) != flag->compute_frame(new_time))
 		return true;
 
 	t_highlight_subimage const* highlight = impl.m_highlight.get();
 
-	return highlight != 0 && highlight->compute_frame(old_time) != highlight->compute_frame(new_time);
+	return highlight != NULL && highlight->compute_frame(old_time) != highlight->compute_frame(new_time);
 }
 
 bool t_abstract_adv_actor::subimage_animates(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 			return impl.m_highlight->get_frame_count() > 1;
@@ -509,7 +509,7 @@ bool t_abstract_adv_actor::subimage_animates(i32 subimage) const
 	if (subimage == 0)
 		return do_animates();
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 	return impl.m_flag->get_frame_count() > 1;
 }
 
@@ -523,7 +523,7 @@ bool t_abstract_adv_actor::subimage_needs_redrawing(i32 subimage, u32 old_time, 
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 		{
@@ -536,7 +536,7 @@ bool t_abstract_adv_actor::subimage_needs_redrawing(i32 subimage, u32 old_time, 
 	if (subimage == 0)
 		return do_needs_redrawing(old_time, new_time);
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 
 	t_adv_object_flag const& flag = *impl.m_flag;
 
@@ -556,7 +556,7 @@ void t_abstract_adv_actor::on_model_changed()
 
 	if (impl.m_flag_color != k_player_gray)
 	{
-		assert(impl.m_flag.get() != 0);
+		assert(impl.m_flag.get() != NULL);
 
 		t_adv_actor_model const& model = get_model();
 		i32                      depth = -model.get_footprint_size();
@@ -591,7 +591,7 @@ bool t_abstract_adv_actor::visible_through_obstacles(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
-	if (impl.m_highlight.get() != 0)
+	if (impl.m_highlight.get() != NULL)
 	{
 		if (subimage == 0)
 			return false;
@@ -600,7 +600,7 @@ bool t_abstract_adv_actor::visible_through_obstacles(i32 subimage) const
 	if (subimage == 0)
 		return do_visible_through_obstacles();
 	assert(subimage == 1);
-	assert(impl.m_flag.get() != 0);
+	assert(impl.m_flag.get() != NULL);
 	return false;
 }
 

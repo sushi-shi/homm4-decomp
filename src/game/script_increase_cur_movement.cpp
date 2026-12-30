@@ -30,14 +30,14 @@ void t_script_increase_cur_movement::add_icons(t_basic_dialog* dialog, t_counted
 {
 	t_increase_movement_execution_context const* context = dynamic_cast<t_increase_movement_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_movement(get_adjustment());
 }
 
 void t_script_increase_cur_movement::do_action(t_creature_array*                                 army,
                                                t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_increase_movement_execution_context(army != 0);
-	if (army != 0)
+	execution = new t_increase_movement_execution_context(army != NULL);
+	if (army != NULL)
 		army->change_movement(get_adjustment());
 }

@@ -9,7 +9,7 @@ namespace
 {
 	// A number that no artifact has. The first version added the name with its article,
 	// the second m_is_combined.
-	i32 const k_version_article = 10000;
+	i32 const k_version_with_article = 10000;
 	i32 const k_version = 10001;
 }
 
@@ -22,7 +22,7 @@ bool t_artifact::read(std::streambuf& stream)
 {
 	i32 version = get<i16>(stream);
 
-	if (version < k_version_article)
+	if (version < k_version_with_article)
 	{
 		m_icon = t_artifact_type(version);
 		version = 0;
@@ -54,7 +54,7 @@ bool t_artifact::read(std::streambuf& stream)
 	}
 	read_string16(stream, m_help_text);
 	read_string16(stream, m_name);
-	if (version >= k_version_article)
+	if (version >= k_version_with_article)
 		read_string16(stream, m_name_with_article);
 	else
 		m_name_with_article = m_name;

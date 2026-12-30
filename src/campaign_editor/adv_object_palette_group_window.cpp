@@ -1,0 +1,136 @@
+#include "stdafx.h"
+
+#include "adv_object_palette_group_window.h"
+
+#include <memory>
+#include <stdexcept>
+#include <utility>
+
+#include "adv_object_palette.h"
+#include "adv_object_palette_window.h"
+#include "constructor_failure.h"
+
+t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*                       parent,
+                                                                     t_adv_object_palette_group& group)
+	: m_group(group)
+{
+	if (!Create(parent, WS_CHILD | WS_VISIBLE | SEC_OBS_VERT | SEC_OBS_ANIMATESCROLL, SEC_DEFAULT_ID))
+		throw t_constructor_failure<t_adv_object_palette_group_window>();
+	ModifyStyleEx(0, WS_EX_CLIENTEDGE);
+	m_font.CreateStockObject(DEFAULT_GUI_FONT);
+	insert_palettes();
+
+	i32 bar = AfxGetApp()->GetProfileInt("adv_object_palette", "bar", 0);
+
+	if (GetBarCount() <= bar)
+		bar = 0;
+	if (GetBarCount() != 0)
+		ActivateBar(bar);
+	m_group.add_viewer(this);
+}
+
+t_adv_object_palette_group_window::~t_adv_object_palette_group_window()
+{
+	on_clearing(m_group);
+	m_group.remove_viewer(this);
+}
+
+// Ours, not proven: compare end() on the left.
+t_editor_adv_object const* t_adv_object_palette_group_window::get_selected_object() const
+{
+	t_window_map::const_iterator window = m_windows.find(&GetActiveBar());
+
+	if (m_windows.end() == window)
+		return NULL;
+	return window->second->get_selected_object();
+}
+
+void t_adv_object_palette_group_window::on_clearing(t_adv_object_palette_group& group)
+{
+	for (i32 count = GetBarCount(); count != 0; count--)
+		RemoveBar(0);
+	m_windows.clear();
+}
+
+void t_adv_object_palette_group_window::on_moving_palette(t_adv_object_palette_group& group, i32 old_index,
+                                                          i32 new_index)
+{
+	on_removing_palette(group, old_index);
+}
+
+void t_adv_object_palette_group_window::on_palette_inserted(t_adv_object_palette_group& group, i32 index)
+{
+	t_adv_object_palette&                     palette = m_group.get_palette(index);
+	t_shared_ptr<t_adv_object_palette_window> window(new t_adv_object_palette_window(this, palette));
+	SECBar*                                   bar;
+
+	window->ModifyStyleEx(WS_EX_CLIENTEDGE, 0);
+	if (index == GetBarCount())
+		bar = AddBar(window.get(), palette.get_name().c_str(), TRUE);
+	else
+		bar = InsertBar(index, window.get(), palette.get_name().c_str(), TRUE);
+	if (bar == NULL)
+		throw std::runtime_error("");
+	try
+	{
+		bar->SetFont(&m_font);
+		m_windows.insert(std::make_pair(bar, window));
+		if (GetBarCount() == 1)
+			ActivateBar(0);
+	}
+	catch (...)
+	{
+		RemoveBar(index);
+		throw;
+	}
+}
+
+void t_adv_object_palette_group_window::on_palette_moved(t_adv_object_palette_group& group, i32 old_index,
+                                                         i32 new_index)
+{
+	on_palette_inserted(group, new_index);
+}
+
+void t_adv_object_palette_group_window::on_removing_palette(t_adv_object_palette_group& group, i32 index)
+{
+	SECBar* bar = GetBarPtr(index);
+
+	RemoveBar(index);
+	m_windows.erase(bar);
+}
+
+BOOL t_adv_object_palette_group_window::OnChangeBar(i32 index)
+{
+	AfxGetApp()->WriteProfileInt("adv_object_palette", "bar", index);
+	return SECShortcutBar::OnChangeBar(index);
+}
+
+void t_adv_object_palette_group_window::insert_palettes()
+{
+	i32 count = m_group.get_palette_count();
+
+	for (i32 i = 0; i < count; i++)
+	{
+		t_adv_object_palette&                     palette = m_group.get_palette(i);
+		t_shared_ptr<t_adv_object_palette_window> window(new t_adv_object_palette_window(this, palette));
+
+		window->ModifyStyleEx(WS_EX_CLIENTEDGE, 0);
+
+		SECBar* bar = AddBar(window.get(), palette.get_name().c_str());
+
+		if (bar == NULL)
+			throw t_constructor_failure<t_adv_object_palette_group_window>("");
+		try
+		{
+			bar->SetFont(&m_font);
+			m_windows.insert(std::make_pair(bar, window));
+		}
+		catch (...)
+		{
+			RemoveBar(i);
+			throw;
+		}
+	}
+	if (GetBarCount() > 0)
+		ActivateBar(0);
+}

@@ -12,7 +12,7 @@ class t_direct_sound_wrapper_base : public t_counted_object
 public:
 	virtual ~t_direct_sound_wrapper_base();
 
-	// Both return 0 if there is none.
+	// Both return NULL if there is none.
 	virtual IDirectSound* const get_directsound_ptr();
 	virtual _DIG_DRIVER* const  get_miles_digitial_driver();
 };

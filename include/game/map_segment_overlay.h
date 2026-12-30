@@ -3,7 +3,6 @@
 #define MAP_SEGMENT_OVERLAY_H
 
 #include <assert.h>
-#include <cassert>
 #include <vector>
 
 #include "fixed_ints.h"

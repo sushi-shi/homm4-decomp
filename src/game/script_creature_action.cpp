@@ -97,17 +97,17 @@ void t_script_give_creatures::add_icons(t_basic_dialog*                         
 {
 	t_add_creature_action_context const* context = dynamic_cast<t_add_creature_action_context const*>(execution.get());
 
-	if (context != 0 && context->has_army())
+	if (context != NULL && context->has_army())
 		dialog->add_creature(get_creature_type(), get_quantity(), false);
 }
 
 void t_script_give_creatures::do_action(t_creature_array*                                 army,
                                         t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_counted_ptr<t_add_creature_action_context> context = new t_add_creature_action_context(army != 0);
+	t_counted_ptr<t_add_creature_action_context> context = new t_add_creature_action_context(army != NULL);
 
 	execution = context.get();
-	if (army == 0)
+	if (army == NULL)
 		return;
 
 	bool can_add = false;
@@ -124,12 +124,12 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 		army->add(get_creature_type(), get_quantity());
 	else
 	{
-		if (army->get_owner() != 0 && army->get_owner()->is_computer())
+		if (army->get_owner() != NULL && army->get_owner()->is_computer())
 			return;
 
 		t_counted_object* object = dynamic_cast<t_counted_object*>(army);
 
-		if (object != 0)
+		if (object != NULL)
 			context->set_army(object);
 		else
 		{
@@ -139,9 +139,9 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 
 			t_adventure_frame* frame = army->get_adventure_frame();
 
-			if (frame != 0)
+			if (frame != NULL)
 			{
-				if (frame->get_map_window() != 0)
+				if (frame->get_map_window() != NULL)
 					frame->get_map_window()->halt_movement();
 				run_full_army_dialog(army->get_owner(), frame, *army, creatures);
 			}
@@ -153,11 +153,11 @@ void t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execu
 {
 	t_add_creature_action_context const* context = dynamic_cast<t_add_creature_action_context const*>(execution.get());
 
-	if (context != 0 && context->get_army() != 0)
+	if (context != NULL && context->get_army() != NULL)
 	{
 		t_creature_array* army = dynamic_cast<t_creature_array*>(context->get_army().get());
 
-		if (army != 0)
+		if (army != NULL)
 		{
 			t_creature_array creatures;
 
@@ -165,9 +165,9 @@ void t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execu
 
 			t_adventure_frame* frame = army->get_adventure_frame();
 
-			if (frame != 0)
+			if (frame != NULL)
 			{
-				if (frame->get_map_window() != 0)
+				if (frame->get_map_window() != NULL)
 					frame->get_map_window()->halt_movement();
 				run_full_army_dialog(army->get_owner(), frame, *army, creatures);
 			}
@@ -178,7 +178,7 @@ void t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execu
 void t_script_take_creatures::do_action(t_creature_array*                                 army,
                                         t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (army == 0)
+	if (army == NULL)
 	{
 		execution = new t_remove_creature_action_context(0);
 		return;
@@ -191,7 +191,7 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 		t_creature_stack& stack = (*army)[i];
 		t_creature*       creature = stack.get_creature();
 
-		if (creature != 0 && creature->can_add(get_creature_type()))
+		if (creature != NULL && creature->can_add(get_creature_type()))
 		{
 			i32 number = creature->get_number();
 
@@ -225,6 +225,6 @@ void t_script_take_creatures::add_icons(t_basic_dialog*                         
 {
 	t_remove_creature_action_context const* context = dynamic_cast<t_remove_creature_action_context const*>(execution.get());
 
-	if (context != 0 && context->get_quantity() > 0)
+	if (context != NULL && context->get_quantity() > 0)
 		dialog->add_creature(get_creature_type(), -context->get_quantity(), false);
 }

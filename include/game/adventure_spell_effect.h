@@ -57,15 +57,15 @@ public:
 
 private:
 	virtual t_map_point_2d get_size() const;
-	virtual bool           is_cell_flat(t_map_point_2d const& cell) const;
-	virtual bool           is_cell_impassable(t_map_point_2d const& cell) const;
-	virtual bool           is_left_edge_trigger(t_map_point_2d const& cell) const;
-	virtual bool           is_right_edge_trigger(t_map_point_2d const& cell) const;
-	virtual bool           is_trigger_cell(t_map_point_2d const& cell) const;
+	virtual bool           is_cell_flat(t_map_point_2d const& point) const;
+	virtual bool           is_cell_impassable(t_map_point_2d const& point) const;
+	virtual bool           is_left_edge_trigger(t_map_point_2d const& point) const;
+	virtual bool           is_right_edge_trigger(t_map_point_2d const& point) const;
+	virtual bool           is_trigger_cell(t_map_point_2d const& point) const;
 
 	bool                      m_done;
 	t_adventure_object const& m_object;
-	bool                      m_is_underlay; // drawn below the objects
+	bool                      m_underlay; // drawn below the objects
 };
 
 class t_adventure_animation_spell_effect : public t_adventure_spell_effect, private t_idle_processor

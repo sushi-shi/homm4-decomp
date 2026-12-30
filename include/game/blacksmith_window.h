@@ -78,7 +78,7 @@ protected:
 	t_blacksmith_item_struct     m_arms[k_maximum_arms];
 	t_blacksmith_item_struct     m_potions[k_maximum_potions];
 	t_army const*                m_army;
-	t_creature_array_window*     m_town_window;
+	t_creature_array_window*     m_garrison_window;
 	t_creature_array_window*     m_army_window;
 	t_creature_array_window*     m_selected_window;
 	t_bitmap_layer_window*       m_portrait;

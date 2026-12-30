@@ -2,7 +2,7 @@
 #include "timed_callback.h"
 
 t_timed_callback::t_timed_callback()
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 }
 

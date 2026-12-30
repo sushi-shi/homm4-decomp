@@ -5,7 +5,7 @@
 
 cmake/vc6-wine.cmake writes one script for each tool into the build directory, which calls this file with
 
-    VC6WINE_MSVC_DIR      the folder of Visual C++ with bin/, include/ and lib/
+    VC6WINE_MSVC_DIR      the folder of Visual C++ with bin/, include/ and lib/, and mfc/ for the campaign editor
     VC6WINE_DIRECTX_DIR   the folder of the DirectX SDK with include/ and lib/, which comes first
 
 The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`), also
@@ -129,7 +129,7 @@ def main() -> int:
     expected, given = outputs(arguments), arguments
     environment = {"WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=", **os.environ,
                    "INCLUDE": f"{windows(directx)}\\include;{windows(msvc)}\\include",
-                   "LIB": f"{windows(directx)}\\lib;{windows(msvc)}\\lib"}
+                   "LIB": f"{windows(directx)}\\lib;{windows(msvc)}\\lib;{windows(msvc)}\\mfc\\LIB"}
     with tempfile.TemporaryDirectory(prefix="vc6wine-") as scratch:
         arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
         if sum(map(len, arguments)) > LONGEST:

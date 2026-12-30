@@ -11,7 +11,7 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 	: t_drag_object(t_screen_point(0, 0))
 {
 	m_stack = stack;
-	m_source = source;
+	m_source_window = source;
 	m_slot = slot;
 	m_use_split_dialog = use_split_dialog;
 	m_transfer_charge = transfer_charge;
@@ -30,21 +30,21 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 
 t_drag_creature::~t_drag_creature()
 {
-	if (m_source != 0 && !m_use_split_dialog)
+	if (m_source_window != NULL && !m_use_split_dialog)
 	{
-		m_source->add(m_stack, m_slot, 0, m_transfer_charge);
-		m_source->update();
+		m_source_window->add(m_stack, m_slot, 0, m_transfer_charge);
+		m_source_window->update();
 	}
 }
 
 t_window* t_drag_creature::get_drag_source() const
 {
-	return m_source;
+	return m_source_window;
 }
 
 void t_drag_creature::accepted(t_window* window)
 {
-	m_source = 0;
+	m_source_window = NULL;
 	m_stack = new t_creature_stack;
 	close();
 }
@@ -58,7 +58,7 @@ void t_drag_creature::swap(t_counted_ptr<t_creature_stack>& stack, i32 transfer_
 	m_transfer_charge = transfer_charge;
 	if (m_use_split_dialog)
 	{
-		m_source->clear_slot(m_slot);
+		m_source_window->clear_slot(m_slot);
 		m_use_split_dialog = false;
 	}
 }

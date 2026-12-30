@@ -1,0 +1,423 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+
+# The campaign editor. It is linked with MFC, and with Objective Toolkit out of your campaign_editor.exe.
+set(CAMPAIGN_EDITOR_CUT ot701.lib sfl103.lib)
+include("${PROJECT_SOURCE_DIR}/cmake/campaign_editor.cmake")
+
+set(HEROES4_INCLUDES
+  "${PROJECT_SOURCE_DIR}/include/campaign_editor"
+  "${PROJECT_SOURCE_DIR}/src/campaign_editor"
+  "${PROJECT_SOURCE_DIR}/include/game"
+  "${PROJECT_SOURCE_DIR}/include"
+  "${PROJECT_SOURCE_DIR}/vendor/zlib-1.1.3"
+  "${PROJECT_SOURCE_DIR}/vendor/bink-1.0j/include"
+  "${PROJECT_SOURCE_DIR}/vendor/miles-6.1c/include"
+)
+
+add_library(editor_haw32m STATIC)
+heroes4_compile(editor_haw32m FLAGS /Ox /Gy /MT
+  SOURCES
+    ../../vendor/smartheap-6.01/shnew.cpp
+    ../../vendor/smartheap-6.01/shmalloc.c
+    ../../vendor/smartheap-6.01/defpool.c
+    ../../vendor/smartheap-6.01/heap.c
+    ../../vendor/smartheap-6.01/info.c
+    ../../vendor/smartheap-6.01/shnewhnd.cpp
+    ../../vendor/smartheap-6.01/check.c
+    ../../vendor/smartheap-6.01/syswin32.c
+    ../../vendor/smartheap-6.01/pool.c
+    ../../vendor/smartheap-6.01/task.c
+    ../../vendor/smartheap-6.01/error.c
+    ../../vendor/smartheap-6.01/region.c
+    ../../vendor/smartheap-6.01/iowinapi.c
+    ../../vendor/smartheap-6.01/shmaljmp.c
+    ../../vendor/smartheap-6.01/defflags.c
+    ../../vendor/smartheap-6.01/defsizfs.c
+    ../../vendor/smartheap-6.01/defpagsz.c
+)
+
+heroes4_compile(editor_haw32m FLAGS /Ox /Gy /MT /DSHI_MFC
+  SOURCES
+    ../../vendor/smartheap-6.01/heap.c
+    ../../vendor/smartheap-6.01/syswin32.c
+)
+heroes4_compiler(editor_haw32m HOMM4_MSVC5_DIR msvc5.0-rtm)
+heroes4_mfc(editor_haw32m)
+heroes4_library(editor_haw32m haw32m)
+
+add_library(editor_htmlhelp STATIC)
+heroes4_compile(editor_htmlhelp FLAGS /O1 /Oy- /MT
+  SOURCES
+    ../../vendor/htmlhelp/htmlhelp.cpp
+)
+heroes4_compiler(editor_htmlhelp HOMM4_MSVC5_DIR msvc5.0-rtm)
+heroes4_mfc(editor_htmlhelp)
+heroes4_library(editor_htmlhelp htmlhelp)
+
+add_library(editor_shmfc STATIC)
+heroes4_compile(editor_shmfc FLAGS /Ox /Gy /MT /DSHI_MFC
+  SOURCES
+    ../../vendor/smartheap-6.01/shi_new.cpp
+)
+heroes4_compiler(editor_shmfc HOMM4_MSVC5_DIR msvc5.0-rtm)
+heroes4_mfc(editor_shmfc)
+heroes4_library(editor_shmfc shmfc)
+
+add_library(editor_zlib STATIC)
+heroes4_compile(editor_zlib FLAGS /O2 /MT /Gr /TC
+  SOURCES
+    ../../vendor/zlib-1.1.3/deflate.c
+    ../../vendor/zlib-1.1.3/crc32.c
+    ../../vendor/zlib-1.1.3/inflate.c
+    ../../vendor/zlib-1.1.3/zutil.c
+    ../../vendor/zlib-1.1.3/adler32.c
+    ../../vendor/zlib-1.1.3/trees.c
+    ../../vendor/zlib-1.1.3/infblock.c
+    ../../vendor/zlib-1.1.3/infcodes.c
+    ../../vendor/zlib-1.1.3/inftrees.c
+    ../../vendor/zlib-1.1.3/infutil.c
+    ../../vendor/zlib-1.1.3/inffast.c
+)
+heroes4_compiler(editor_zlib HOMM4_MSVC_SP3_DIR msvc6-sp3)
+heroes4_mfc(editor_zlib)
+heroes4_library(editor_zlib zlib)
+
+# The sources in the order in which the original was linked.
+add_executable(CampaignEditor)
+heroes4_again(unit_1000 stdafx.cpp)
+heroes4_compile(CampaignEditor FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Gr
+  SOURCES
+    ${CMAKE_CURRENT_BINARY_DIR}/again/unit_1000.cpp
+    ../game/abstract_adv_actor.cpp
+    ../game/abstract_adv_object.cpp
+    ../game/abstract_adventure_map.cpp
+    ../game/abstract_bitmap.cpp
+    ../game/abstract_file.cpp
+    ../game/abstract_resource_cache.cpp
+    abstract_scriptable_army_traits.cpp
+    abstract_scriptable_hero_traits.cpp
+    ../game/abstract_stationary_adv_object.cpp
+    ../game/abstract_tile.cpp
+    ../game/actor_sequence.cpp
+    ../game/actor_sequence_cache.cpp
+    ../game/adv_actor_action.cpp
+    ../game/adv_actor_model.cpp
+    ../game/adv_actor_model_cache.cpp
+    ../game/adv_actor_model_definition.cpp
+    ../game/adv_object_flag.cpp
+    adv_object_listing_window_base.cpp
+    adv_object_menu.cpp
+    ../game/adv_object_model.cpp
+    ../game/adv_object_model_cache.cpp
+    adv_object_palette.cpp
+    adv_object_palette_group.cpp
+    adv_object_palette_group_window.cpp
+    adv_object_palette_metagroup.cpp
+    adv_object_palette_metagroup_page.cpp
+    adv_object_palette_metagroup_window.cpp
+    adv_object_palette_window.cpp
+    ../game/adv_object_strings.cpp
+    ../game/adv_object_type.cpp
+    ai_data_property_page.cpp
+    ../game/alignment_relationship.cpp
+    ../game/animation.cpp
+    army_troops_dialog.cpp
+    ../game/artifact_ai_importance_map.cpp
+    artifact_backpack_dialog.cpp
+    ../game/artifact_keyword.cpp
+    artifact_list_dialog.cpp
+    ../game/artifact_properties.cpp
+    ../game/artifact_set.cpp
+    artifact_slot.cpp
+    bad_type_dialog.cpp
+    ../game/bitmap_group.cpp
+    ../game/bitmap_group_cache.cpp
+    ../game/bitmap_layer.cpp
+    ../game/bitmap_layer_cache.cpp
+    ../game/bitmap_pool.cpp
+    ../game/bool_array.cpp
+    ../game/building_traits.cpp
+    built_in_event_list_dialog.cpp
+    ../game/cache_base.cpp
+    campaign_doc.cpp
+    campaign_editor.cpp
+    campaign_editor_strings.cpp
+    ../game/campaign_position_choice.cpp
+    campaign_view.cpp
+    capitalize.cpp
+    child_frame.cpp
+    ../game/circle_calculator.cpp
+    ../game/clip_list.cpp
+    ../game/color_count.cpp
+    ../game/color_cube.cpp
+    ../game/color_sum.cpp
+    complex_scriptable_event_category.cpp
+    ../game/compressed_filter.cpp
+    compute_crc.cpp
+    ../game/conservatory_spell_counts.cpp
+    ../game/convert_16_bit.cpp
+    convert_newlines.cpp
+    create_default_army.cpp
+    create_editor_artifact.cpp
+    create_object_thumbnail.cpp
+    create_script_action.cpp
+    create_script_expression.cpp
+    ../game/creature_traits.cpp
+    ../game/creature_type.cpp
+    ../game/data_lock.cpp
+    ../game/debug_message.cpp
+    ../game/default_heroes.cpp
+    ../game/default_obelisk_rewards.cpp
+    dialog_template_data.cpp
+    ../game/dib_section.cpp
+    ../game/direction.cpp
+    disabled_check_listbox.cpp
+    discrete_event_properties_effects_page.cpp
+    discrete_event_properties_sheet.cpp
+    dock_bar.cpp
+    docking_frame.cpp
+    drag_listbox.cpp
+    ../game/draw_adventure_tile.cpp
+    ../game/draw_terrain.cpp
+    edit_adv_object.cpp
+    edit_adv_object_palette_dialog.cpp
+    edit_adv_spell_artifact.cpp
+    edit_adventure_map.cpp
+    edit_army.cpp
+    edit_campaign_properties.cpp
+    edit_carryover_hero.cpp
+    edit_conservatory.cpp
+    edit_creature_stack.cpp
+    edit_deletion_marker.cpp
+    edit_garrisoned_adv_object.cpp
+    edit_gateway.cpp
+    edit_global_event.cpp
+    edit_hero.cpp
+    edit_linked_object.cpp
+    edit_obelisk.cpp
+    edit_obelisk_marker.cpp
+    edit_ownable_adv_object.cpp
+    edit_ownable_event.cpp
+    edit_ownable_scriptable_stationary_adv_object.cpp
+    edit_placed_event_trigger.cpp
+    edit_prison.cpp
+    edit_quest_site.cpp
+    edit_random_altar.cpp
+    edit_random_dwelling.cpp
+    edit_random_monster.cpp
+    edit_school.cpp
+    edit_shrine.cpp
+    edit_sign.cpp
+    edit_town.cpp
+    editor_abstract_scriptable_army.cpp
+    editor_abstract_scriptable_hero.cpp
+    editor_adv_actor.cpp
+    editor_adv_artifact.cpp
+    editor_adv_object.cpp
+    editor_adv_object_io.cpp
+    editor_adv_object_type_factory.cpp
+    editor_adv_object_visitor.cpp
+    editor_adv_spell_artifact.cpp
+    editor_adventure_map.cpp
+    editor_army.cpp
+    editor_army_stack.cpp
+    editor_army_stack_equivalent.cpp
+    editor_army_troops.cpp
+    editor_artifact.cpp
+    editor_building_traits.cpp
+    editor_campaign.cpp
+    editor_carryover_hero.cpp
+    editor_clipboard.cpp
+    editor_coliseum.cpp
+    editor_conservatory.cpp
+    editor_continuous_event.cpp
+    editor_creature_dwelling.cpp
+    editor_creature_stack.cpp
+    editor_deletion_marker.cpp
+    editor_discrete_event.cpp
+    editor_garrisoned_adv_object.cpp
+    editor_gateway.cpp
+    editor_global_event.cpp
+    editor_hero.cpp
+    editor_hero_attribute.cpp
+    editor_lighthouse.cpp
+    editor_linked_object.cpp
+    editor_named_event.cpp
+    editor_obelisk.cpp
+    editor_obelisk_data.cpp
+    editor_obelisk_marker.cpp
+    editor_obelisk_reward.cpp
+    editor_outpost.cpp
+    editor_ownable_adv_object.cpp
+    editor_ownable_event.cpp
+    editor_ownable_garrisoned_adv_object.cpp
+    editor_ownable_scriptable_stationary_adv_object.cpp
+    editor_ownable_scriptable_stationary_adv_object_events_page.cpp
+    editor_ownable_stationary_adv_object.cpp
+    editor_patroller.cpp
+    editor_placed_event_trigger.cpp
+    editor_player_name.cpp
+    editor_prison.cpp
+    editor_quest_origin_site.cpp
+    editor_random_altar.cpp
+    editor_random_monster.cpp
+    editor_random_temple.cpp
+    editor_rock_terrain_wall.cpp
+    editor_scenario_cut_scene_info.cpp
+    editor_school_of_magic.cpp
+    editor_script_action_factory.cpp
+    editor_script_action_io.cpp
+    editor_script_action_subtypes.cpp
+    editor_script_crawler.cpp
+    editor_script_event.cpp
+    editor_script_expression_factory.cpp
+    editor_script_expression_subtypes.cpp
+    editor_script_target_names.cpp
+    editor_shipyard.cpp
+    editor_shrine.cpp
+    editor_sign.cpp
+    editor_stationary_adv_object.cpp
+    editor_system_adv_object.cpp
+    editor_team_list.cpp
+    editor_timed_event.cpp
+    editor_town.cpp
+    editor_triggerable_event.cpp
+    editor_weekly_material_generator.cpp
+    editor_windmill.cpp
+    elevation_tool_options_dialog.cpp
+    enter_string.cpp
+    ../game/enum_map.cpp
+    eraser_tool_options_dialog.cpp
+    escape_sequences.cpp
+    expansion_version_visitor.cpp
+    ../game/external_resource.cpp
+    ../game/external_string.cpp
+    fixed_size_control_bar.cpp
+    fixed_size_docking_frame.cpp
+    focus_rect_static.cpp
+    ../game/footprint.cpp
+    ../game/format_string.cpp
+    ../game/game_time.cpp
+    get_editor_army_stack_description.cpp
+    ../game/hero_class_properties.cpp
+    ../game/hero_portrait.cpp
+    ../game/hue_pixel.cpp
+    ../game/idle_processor.cpp
+    ../game/image_sequence.cpp
+    ../game/isometric_map.cpp
+    ../game/keyword_replacer.cpp
+    ../game/link_type.cpp
+    linked_object_link_pane.cpp
+    listbox_with_delete_handler.cpp
+    main_frame.cpp
+    ../game/map_renderer.cpp
+    map_sizes.cpp
+    map_window.cpp
+    ../game/material_names.cpp
+    ../game/memory_buffer.cpp
+    ../game/memory_manager.cpp
+    ../game/metatile_map.cpp
+    ../game/metatile_texture.cpp
+    ../game/metatile_texture_cache.cpp
+    mfc_control_item_insert_failure.cpp
+    mfc_file_buffer.cpp
+    ../game/mini_map_renderer.cpp
+    mini_map_window.cpp
+    minimization_noticer.cpp
+    ../game/missile_type.cpp
+    named_event_list_dialog.cpp
+    new_campaign_dialog.cpp
+    obelisk_color_names.cpp
+    ../game/obelisk_reward_type.cpp
+    object_thumbnail_cache.cpp
+    obstacle_brush_customize_page.cpp
+    ../game/obstacle_brush_layer_colors.cpp
+    ../game/obstacle_brush_layer_map.cpp
+    obstacle_brush_layer_window.cpp
+    obstacle_brush_properties_dialog.cpp
+    obstacle_paint_brush.cpp
+    obstacle_paint_brush_layer.cpp
+    obstacle_paint_brush_layer_entry.cpp
+    obstacle_paint_brush_list.cpp
+    obstacle_tool_options_dialog.cpp
+    ../game/os_file.cpp
+    ../game/overlay_adv_object_image.cpp
+    ownable_event_properties_general_page.cpp
+    ownable_owner_pane.cpp
+    ../game/palette_creator.cpp
+    patrol_info_pane.cpp
+    ../game/player_color.cpp
+    portrait_control.cpp
+    portrait_ids.cpp
+    ../game/profile.cpp
+    ../game/progress_handler.cpp
+    prompt_for_file_name.cpp
+    ../game/random.cpp
+    ../game/random_monster_experience.cpp
+    random_town_building_traits.cpp
+    ../game/resource_dir.cpp
+    ../game/resource_file.cpp
+    ../game/resource_file_dir.cpp
+    rock_terrain.cpp
+    ../game/scale_bitmap.cpp
+    ../game/scenario_cut_scene_id.cpp
+    ../game/script_action_type.cpp
+    script_event_properties_script_page.cpp
+    script_event_properties_sheet.cpp
+    ../game/script_expression_type.cpp
+    ../game/script_target_type.cpp
+    select_skill.cpp
+    select_spell.cpp
+    ../game/shared_file.cpp
+    ../game/signal.cpp
+    ../game/simple_adv_object_image.cpp
+    ../game/skill.cpp
+    ../game/skill_properties.cpp
+    ../game/skill_set.cpp
+    ../game/sorted_clip_list.cpp
+    ../game/spell_ai_importance_map.cpp
+    ../game/spell_properties.cpp
+    ../game/spell_set.cpp
+    ../game/standard_c_file.cpp
+    stdafx.cpp
+    ../game/streambuf_operators.cpp
+    string_import_export.cpp
+    ../game/string_insensitive_compare.cpp
+    ../game/string_table.cpp
+    ../game/string_vector.cpp
+    ../game/strip_resource_name.cpp
+    ../game/table.cpp
+    temporary_file.cpp
+    ../game/terrain.cpp
+    terrain_tool_options_dialog.cpp
+    text_tag.cpp
+    timed_event_list_dialog.cpp
+    ../game/town_properties.cpp
+    ../game/town_school_skills.cpp
+    ../game/town_type.cpp
+    ../game/town_type_set.cpp
+    ../game/transition_calculator.cpp
+    ../game/transition_coordinates.cpp
+    ../game/transition_mask.cpp
+    ../game/transitions.cpp
+    ../game/underlay_adv_object_image.cpp
+    ../game/version.cpp
+    untraced_object.cpp
+)
+
+heroes4_compile(CampaignEditor FLAGS /O2 /MT /DNDEBUG
+  SOURCES
+    untraced_object.cpp
+)
+heroes4_mfc(CampaignEditor)
+
+heroes4_resources(CampaignEditor campaign_editor.rc)
+heroes4_link(CampaignEditor
+  OPTIONS /subsystem:windows /incremental:no /opt:ref
+  LIBRARIES
+    editor_zlib
+    winmm.lib
+    editor_htmlhelp
+    editor_shmfc
+    editor_haw32m
+)

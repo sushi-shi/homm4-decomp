@@ -44,10 +44,10 @@ t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_scr
 // Never read.
 t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
-static t_external_string const    k_not_enough_slots("not_enough_slots.castle_window");
-static t_external_string const    k_not_enough_creatures("not_enough_creatures.castle_window");
-static t_external_string const    k_weekly_growth("weekly_growth.castle_window");
-static t_external_string const    k_creatures_recruited("creatures_recruited.castle_window");
+static t_external_string const    k_text_not_enough_slots("not_enough_slots.castle_window");
+static t_external_string const    k_text_not_enough_creatures("not_enough_creatures.castle_window");
+static t_external_string const    k_text_weekly_growth("weekly_growth.castle_window");
+static t_external_string const    k_text_creatures_recruited("creatures_recruited.castle_window");
 
 t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, i32 discount)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(town_window->get_adventure_frame())
@@ -179,7 +179,7 @@ void t_castle_window::material_update()
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (m_material_texts[i] == 0)
+		if (m_material_texts[i] == NULL)
 			continue;
 		m_material_texts[i]->set_text(
 			abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
@@ -300,7 +300,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 	{
 		rect = m_bitmaps->find(format_string("resource_%d", i + 1))->get_rect();
 		rect += origin;
-		window.m_cost_icons[i] = new t_bitmap_layer_window(0, rect.top_left(), this);
+		window.m_cost_icons[i] = new t_bitmap_layer_window(NULL, rect.top_left(), this);
 		rect = m_bitmaps->find(format_string("resource_%d_text", i + 1))->get_rect();
 		rect += origin;
 		window.m_cost_texts[i] = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
@@ -386,10 +386,10 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 			window.m_ability_icons[i]->set_ability(k_ability_none);
 	}
 
-	i32 count = 0;
-	i32 material;
+	i32        count = 0;
+	t_material material;
 
-	for (material = 0; material < k_material_count; material++)
+	for (material = k_gold; material < k_material_count; enum_incr(material))
 	{
 		i32 cost = traits.cost[material];
 
@@ -420,7 +420,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 
 	if (growth < 1)
 		growth = 1;
-	text = replace_keywords(k_weekly_growth, "%number", format_string("%i", growth));
+	text = replace_keywords(k_text_weekly_growth, "%number", format_string("%i", growth));
 	window.m_growth_text->set_text(text);
 }
 
@@ -593,12 +593,12 @@ void t_castle_window::purchase_all_click(t_button* button)
 	}
 	if (!has_creatures)
 	{
-		ok_dialog(k_not_enough_creatures, false);
+		ok_dialog(k_text_not_enough_creatures, false);
 		return;
 	}
 	if (!has_space)
 	{
-		ok_dialog(k_not_enough_slots, false);
+		ok_dialog(k_text_not_enough_slots, false);
 		return;
 	}
 	if (!has_bought)
@@ -608,9 +608,9 @@ void t_castle_window::purchase_all_click(t_button* button)
 	}
 
 	t_screen_point  point = get_mouse_screen_position();
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
-	dialog->set_text(k_creatures_recruited);
+	dialog->set_text(k_text_creatures_recruited);
 	for (i = 0; i < types.size(); i++)
 		dialog->add_creature(types[i], counts[i], false);
 	dialog->add_ok_button();
@@ -627,5 +627,5 @@ void t_castle_window::close_click(t_button* button)
 void t_castle_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

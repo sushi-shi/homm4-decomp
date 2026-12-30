@@ -44,7 +44,7 @@ std::string t_dialog_load_game::get_full_name() const
 {
 	if (m_selected_file >= m_files.size())
 		return "";
-	return m_directory + m_files[m_selected_file].name + ".h4s";
+	return m_folder + m_files[m_selected_file].name + ".h4s";
 }
 
 t_saved_game_header const& t_dialog_load_game::get_header() const

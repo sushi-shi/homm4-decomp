@@ -18,7 +18,7 @@ class t_material_display
 {
 public:
 	t_material_display()
-		: m_player(0)
+		: m_player(NULL)
 	{
 		m_is_visible = true;
 		m_visible_materials.set();

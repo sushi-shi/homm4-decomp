@@ -1,13 +1,13 @@
 # Heroes of Might and Magic IV Complete, engine branch
 
-The C++ source of Heroes IV Complete 3.0 with small improvements. The game
-plays the same as the original and uses the same maps, saved games and network
-messages. Compared with the
+The C++ source of Heroes IV Complete 3.0 and of its campaign editor, which also
+makes the maps, with small improvements. The game plays the same as the original
+and uses the same maps, saved games and network messages. Compared with the
 [original source](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0),
 this branch can fix some of the original bugs when you turn on
 [`HOMM4_FIX_BUGS`](docs/optional-fixes.md).
 
-It is a 32-bit Windows program. You need your own copy of the game for the
+Both are 32-bit Windows programs. You need your own copy of the game for the
 maps, graphics and sound.
 
 ## Reading the source
@@ -16,7 +16,8 @@ maps, graphics and sound.
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export |
+| [src/campaign_editor](src/campaign_editor), [include/campaign_editor](include/campaign_editor) | The campaign editor. It also compiles many files of the game |
+| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export. For the editor HTML Help and the resources of Objective Toolkit, both reconstructed |
 | [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
 - [Errors in the original game](docs/bugs.md) and [the ones this branch can fix](docs/optional-fixes.md)
@@ -56,6 +57,24 @@ are grey.
 nix run .#cxx17 -- /path/to/heroes4.exe
 ```
 
+The campaign editor is built with Visual C++ 6.0 only, alone or together with
+the game:
+
+```sh
+nix run . -- /path/to/campaign_editor.exe
+nix run . -- /path/to/heroes4.exe /path/to/campaign_editor.exe
+```
+
+It is written to `build/src/campaign_editor/campaign_editor.exe`. It cannot be
+built without the original, the English one of GOG: the editor was linked with
+Objective Toolkit, a library that is not published, and the build takes that
+library out of your file, with the pictures. The editor's sources also read
+the library's headers. They belong to its maker, so they are not in this
+repository: the build fetches them from public repositories and checks that
+they are the right ones. The Clang build has no editor yet. It compiles every
+file that the editor shares with the game; the windows of MFC still need
+[a few changes](docs/campaign-editor.md#with-clang) for it.
+
 The first run downloads Visual C++ 6.0. If Nix says that `nix-command` or
 `flakes` is disabled, add `--extra-experimental-features 'nix-command flakes'`
 after `nix`.
@@ -63,9 +82,9 @@ after `nix`.
 ## Run
 
 Rename the `heroes4.exe` in your game folder, copy the built one there and
-start it. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
-`Mp3dec.asi` from the folder `Data` to the game folder. The game does not ask
-for its CD.
+start it. The campaign editor belongs in the same folder. If Windows misses a
+DLL, copy `binkw32.dll`, `Mss32.dll` and `Mp3dec.asi` from the folder `Data` to
+the game folder. The game does not ask for its CD.
 
 On Linux, start the game in a virtual desktop of Wine:
 
@@ -80,7 +99,8 @@ Visual C++ Redistributable. On Linux, Wine has its own version.
 
 ## Build without Nix
 
-You need CMake 3.20 or newer, Ninja, Python 3.11 or newer and two archives of
+You need CMake 3.20 or newer, Ninja, Python 3.11 or newer, git for the headers of
+the campaign editor, and two archives of
 the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5):
 Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. `nix develop` opens a shell that
 has all of this, with the two variables set.
@@ -106,9 +126,11 @@ DirectX SDK in front on `INCLUDE` and `LIB`, and leave out the two variables.
 
 | Option | Meaning |
 | --- | --- |
-| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
+| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your `heroes4.exe`. |
+| `-DHOMM4_EDITOR_EXE=...` | Build the campaign editor, with what it needs of your `campaign_editor.exe`. Visual C++ 6.0 only. |
+| `-DHOMM4_EDITOR_HEADERS=...` | Take the headers of Objective Toolkit from this folder. `tools/editor_headers.py --out` makes one; without the option the build fetches them. |
 | `-DHOMM4_FIX_BUGS=ON` | Fix [these bugs](docs/optional-fixes.md). |
-| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
+| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` or `campaign_editor.map` beside the program. |
 
 The Clang build uses the C++17 language with the standard library of
 Visual C++ 6.0, so newer library headers are not available. It checks at
@@ -125,7 +147,8 @@ python3 tools/retail_inputs.py /path/to/heroes4.exe
 
 In Visual C++ 6.0 with the DirectX 8.0 SDK, open
 [src/heroes4.dsw](src/heroes4.dsw) and choose `Win32 Release`. The project
-files were not tried in Developer Studio yet.
+files were not tried in Developer Studio yet. The campaign editor builds only
+with CMake.
 
 ## Contributing
 

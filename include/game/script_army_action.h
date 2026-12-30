@@ -14,14 +14,14 @@ protected:
 	virtual void execute(t_script_context_hero const&                      context,
                       t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
-		t_creature_array* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+		t_creature_array* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 		do_action(army, execution);
 	}
 	virtual void execute(t_script_context_town const&                      context,
                       t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
-		t_creature_array* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
+		t_creature_array* army = select_army_by_target(get_target(), context.army, NULL, context.other_army);
 
 		do_action(army, execution);
 	}
@@ -33,7 +33,7 @@ protected:
 	virtual void execute(t_script_context_army const&                      context,
                       t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
-		t_creature_array* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
+		t_creature_array* army = select_army_by_target(get_target(), NULL, context.army, context.other_army);
 
 		do_action(army, execution);
 	}

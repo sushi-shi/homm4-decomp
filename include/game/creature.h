@@ -28,7 +28,7 @@ public:
 	virtual t_creature const*                  get_const_creature() const;
 	virtual t_creature_type                    get_creature_type() const
 	{
-		return m_type;
+		return m_creature_type;
 	}
 	virtual i32                          get_damage_high() const;
 	virtual i32                          get_damage_low() const;
@@ -74,7 +74,7 @@ protected:
 	virtual i32 get_luck_bonus(t_hero const& hero) const;
 	virtual i32 get_morale_bonus(t_hero const& hero) const;
 
-	t_creature_type m_type;
+	t_creature_type m_creature_type;
 	i32             m_number;
 	i32             m_fraction; // of a creature that has grown, in 256ths
 };

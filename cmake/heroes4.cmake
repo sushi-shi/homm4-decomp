@@ -1,5 +1,9 @@
 # The functions that src/CMakeLists.txt and src/game/CMakeLists.txt call. Those two files list every source with its own flags, in
 # the order in which the original was linked.
+#
+# The variables HEROES4_... that the functions read are the game's here. cmake/campaign_editor.cmake sets those of the campaign editor.
+
+set(HEROES4_PROGRAM heroes4)
 
 # What the build takes out of heroes4.exe: the pictures of the resource script.
 set(HEROES4_PICTURES "${HOMM4_RETAIL_DIR}/heroes4.ico" "${HOMM4_RETAIL_DIR}/hand.cur")
@@ -75,6 +79,10 @@ foreach(_heroes4_library IN LISTS HEROES4_MADE_LIBRARIES)
   list(APPEND _heroes4_libraries "${HEROES4_FILE_${_heroes4_library}}")
 endforeach()
 add_custom_target(heroes4_libraries DEPENDS ${HEROES4_PICTURES} ${_heroes4_libraries})
+set(HEROES4_INPUTS heroes4_libraries)
+set(HEROES4_INPUT_FILES ${_heroes4_libraries})
+set(HEROES4_RESOURCES ${HEROES4_PICTURES})
+set(HEROES4_RESOURCE_FOLDERS "${HOMM4_RETAIL_DIR}")
 
 # heroes4_compile(<target> FLAGS <flag>... SOURCES <file>...)
 #
@@ -114,20 +122,24 @@ function(heroes4_resources target script)
     add_custom_command(OUTPUT "${res}"
       COMMAND "${Python3_EXECUTABLE}" "${helper}" --rc "${HOMM4_LLVM_RC}" --sdk "${HOMM4_SDK}" --pictures "${HOMM4_RETAIL_DIR}"
               --input "${rc}" --output "${res}"
-      DEPENDS "${rc}" "${helper}" ${HEROES4_PICTURES} VERBATIM)
+      DEPENDS "${rc}" "${helper}" ${HEROES4_RESOURCES} VERBATIM)
     set_source_files_properties("${res}" PROPERTIES EXTERNAL_OBJECT TRUE)
     target_sources(${target} PRIVATE "${res}")
   else()
     target_sources(${target} PRIVATE "${script}")
-    set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "/i;${HOMM4_RETAIL_DIR}" OBJECT_DEPENDS "${HEROES4_PICTURES}")
+    set(options "")
+    foreach(folder IN LISTS HEROES4_RESOURCE_FOLDERS)
+      list(APPEND options /i "${folder}")
+    endforeach()
+    set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "${options}" OBJECT_DEPENDS "${HEROES4_RESOURCES}")
   endif()
 endfunction()
 
 # heroes4_link(<target> OPTIONS <option>... LIBRARIES <file or target>...)
 function(heroes4_link target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "OPTIONS;LIBRARIES")
-  set_target_properties(${target} PROPERTIES OUTPUT_NAME heroes4 LINKER_LANGUAGE CXX)
-  add_dependencies(${target} heroes4_libraries)
+  set_target_properties(${target} PROPERTIES OUTPUT_NAME ${HEROES4_PROGRAM} LINKER_LANGUAGE CXX)
+  add_dependencies(${target} ${HEROES4_INPUTS})
   if(HOMM4_CXX17)
     target_sources(${target} PRIVATE $<TARGET_OBJECTS:Win32Runtime> "${HOMM4_SDK}/lib/wincrt0.obj")
     target_link_libraries(${target} PRIVATE "${HOMM4_SDK}/lib/vcruntime140.lib")
@@ -139,8 +151,11 @@ function(heroes4_link target)
     target_link_libraries(${target} PRIVATE "${library}")
   endforeach()
   target_link_options(${target} PRIVATE ${arg_OPTIONS})
-  set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${_heroes4_libraries})
+  set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${HEROES4_INPUT_FILES})
+  if(HEROES4_CUT)
+    target_link_options(${target} PRIVATE "/libpath:${HEROES4_CUT}")
+  endif()
   if(HOMM4_LINK_MAP)
-    target_link_options(${target} PRIVATE "/map:$<TARGET_FILE_DIR:${target}>/heroes4.map")
+    target_link_options(${target} PRIVATE "/map:$<TARGET_FILE_DIR:${target}>/${HEROES4_PROGRAM}.map")
   endif()
 endfunction()

@@ -1,6 +1,7 @@
 #include "precompiled.h"
 
 #include "day_scroll_window.h"
+#include "calendar.h"
 
 #include "clickable_text.h"
 #include "external_string.h"
@@ -15,9 +16,9 @@ static t_external_string const k_text_date("date.adventure_frame");
 
 std::string get_day_text(i32 day)
 {
-	i32 day_of_week = day % 7 + 1;
-	i32 week = day / 7 % 4 + 1;
-	i32 month = day / 28 + 1;
+	i32 day_of_week = day % k_days_in_week + 1;
+	i32 week = day / k_days_in_week % k_weeks_in_month + 1;
+	i32 month = day / k_days_in_month + 1;
 
 	std::string text = replace_keywords(k_text_date, "%day", format_string("%i", day_of_week), "%week",
                                      format_string("%i", week), "%month", format_string("%i", month));

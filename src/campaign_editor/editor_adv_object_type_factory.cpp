@@ -1,0 +1,195 @@
+// Which class of the editor stands for a type of the map: the table that the factories of the
+// classes enter themselves into, and the look into it.
+//
+// A type has a factory, and below it one for each major subtype that has a class of its own, and
+// below that one for each minor subtype. The most exact one that is there makes the object.
+
+#include "editor_adv_object_type_factory.h"
+
+#include <map>
+#include <utility>
+
+#include "adv_object_model.h"
+#include "editor_stationary_adv_object.h"
+
+typedef t_abstract_editor_adv_object_type_factory const* t_factory_ptr;
+
+// The entry of a minor subtype, and the first part of the other two.
+struct t_factory_entry
+{
+	t_factory_entry(t_abstract_editor_adv_object_type_factory const& factory)
+		: m_factory(&factory)
+	{
+	}
+
+	void set(t_abstract_editor_adv_object_type_factory const& factory)
+	{
+		m_factory = &factory;
+	}
+
+	t_factory_ptr m_factory;
+};
+
+struct t_major_subtype_entry : public t_factory_entry
+{
+	t_major_subtype_entry(t_abstract_editor_adv_object_type_factory const& factory)
+		: t_factory_entry(factory)
+	{
+	}
+
+	t_factory_entry const* find(i32 minor_subtype) const
+	{
+		std::map<i32, t_factory_entry>::const_iterator entry = m_minor_subtypes.find(minor_subtype);
+
+		if (entry == m_minor_subtypes.end())
+			return NULL;
+		return &entry->second;
+	}
+
+	t_factory_entry const* get_entry(i32 minor_subtype) const
+	{
+		t_factory_entry const* entry = find(minor_subtype);
+
+		if (entry == NULL)
+			return this;
+		return entry;
+	}
+
+	std::map<i32, t_factory_entry> m_minor_subtypes;
+};
+
+struct t_type_entry : public t_factory_entry
+{
+	t_type_entry(t_abstract_editor_adv_object_type_factory const& factory)
+		: t_factory_entry(factory)
+	{
+	}
+
+	t_major_subtype_entry& add(i32 major_subtype, t_abstract_editor_adv_object_type_factory const& factory);
+
+	t_major_subtype_entry const* find(i32 major_subtype) const
+	{
+		std::map<i32, t_major_subtype_entry>::const_iterator entry = m_major_subtypes.find(major_subtype);
+
+		if (entry == m_major_subtypes.end())
+			return NULL;
+		return &entry->second;
+	}
+
+	std::map<i32, t_major_subtype_entry> m_major_subtypes;
+};
+
+class t_type_table : public std::map<t_adv_object_type, t_type_entry>
+{
+};
+
+// How many entries there are, and the table that they share.
+namespace
+{
+	i32           g_entry_count = 0;
+	t_type_table* g_type_table = NULL;
+
+	// The factory of all types that have no class of their own.
+	inline t_abstract_editor_adv_object_type_factory const& get_default_factory()
+	{
+		static t_editor_adv_object_type_factory<t_editor_stationary_adv_object> factory;
+
+		return factory;
+	}
+}
+
+t_major_subtype_entry& t_type_entry::add(i32 major_subtype, t_abstract_editor_adv_object_type_factory const& factory)
+{
+	std::map<i32, t_major_subtype_entry>::iterator entry = m_major_subtypes.find(major_subtype);
+
+	if (entry == m_major_subtypes.end())
+		entry = m_major_subtypes.insert(std::make_pair(major_subtype, t_major_subtype_entry(factory))).first;
+	else
+		entry->second.set(factory);
+	return entry->second;
+}
+
+t_type_entry& add_type(t_adv_object_type type, t_abstract_editor_adv_object_type_factory const& factory)
+{
+	t_type_table::iterator entry = g_type_table->find(type);
+
+	if (entry == g_type_table->end())
+		entry = g_type_table->insert(std::make_pair(type, t_type_entry(factory))).first;
+	else
+		entry->second.set(factory);
+	return entry->second;
+}
+
+namespace
+{
+	// The entry of a type that has classes for its major subtypes.
+	t_type_entry& get_type_entry(t_adv_object_type type)
+	{
+		t_type_table::iterator entry = g_type_table->find(type);
+
+		if (entry == g_type_table->end())
+			entry = g_type_table->insert(std::make_pair(type, t_type_entry(get_default_factory()))).first;
+		return entry->second;
+	}
+}
+
+t_editor_adv_object_type_entry::t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory,
+                                                               t_adv_object_type type)
+{
+	if (g_entry_count++ == 0)
+		g_type_table = new t_type_table;
+	add_type(type, factory);
+}
+
+t_editor_adv_object_type_entry::t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory,
+                                                               t_adv_object_type type, i32 major_subtype)
+{
+	if (g_entry_count++ == 0)
+		g_type_table = new t_type_table;
+	get_type_entry(type).add(major_subtype, factory);
+}
+
+t_editor_adv_object_type_entry::~t_editor_adv_object_type_entry()
+{
+	if (--g_entry_count == 0)
+	{
+		delete g_type_table;
+		g_type_table = NULL;
+	}
+}
+
+// The table is not there before the first class has entered itself.
+static t_type_entry const* find_type_entry(t_qualified_adv_object_type const& type)
+{
+	if (g_type_table == NULL)
+		return NULL;
+
+	t_type_table::const_iterator entry = g_type_table->find(type.get());
+
+	if (entry == g_type_table->end())
+		return NULL;
+	return &entry->second;
+}
+
+static t_abstract_editor_adv_object_type_factory const& find_factory(t_qualified_adv_object_type const& type)
+{
+	t_type_entry const* type_entry = find_type_entry(type);
+
+	if (type_entry == NULL)
+		return get_default_factory();
+
+	t_factory_entry const*       entry;
+	t_major_subtype_entry const* major_entry = type_entry->find(type.major_subtype());
+
+	if (major_entry != NULL)
+		entry = major_entry->get_entry(type.minor_subtype());
+	else
+		entry = type_entry;
+	return *entry->m_factory;
+}
+
+std::auto_ptr<t_editor_stationary_adv_object> create_editor_adv_object(t_qualified_adv_object_type const& type,
+                                                                       t_resource_cache<t_adv_object_model> const& model)
+{
+	return find_factory(type).create(model);
+}

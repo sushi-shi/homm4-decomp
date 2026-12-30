@@ -1,0 +1,222 @@
+#include "stdafx.h"
+
+#include "disabled_check_listbox.h"
+
+#include <afxres.h>
+
+#include "minimum_maximum.h"
+#include "resource.h"
+
+namespace
+{
+	i32 const k_windows_95_major_version = 4;
+
+	// BS_AUTO3STATE cycles through three states. The third, BST_INDETERMINATE,
+	// marks an item as disabled.
+	i32 const k_check_state_count = BST_INDETERMINATE + 1;
+
+	// The size of one check box, as MFC's _AFX_CHECKLIST_STATE has it.
+	struct t_check_size : public CSize
+	{
+		~t_check_size()
+		{
+		}
+	};
+
+	// The size of one of the three check boxes of MFC's bitmap.
+	//
+	// Retail bug: nothing sets `size_loaded`, so the bitmap is loaded for every item that is drawn.
+	CSize const& get_check_size()
+	{
+		static t_check_size size;
+		static bool         size_loaded;
+
+		if (!size_loaded)
+		{
+			CBitmap bitmap;
+
+			if (LOBYTE(GetVersion()) >= k_windows_95_major_version)
+				bitmap.LoadBitmap(AFX_IDB_CHECKLISTBOX_95);
+			else
+				bitmap.LoadBitmap(AFX_IDB_CHECKLISTBOX_NT);
+
+			BITMAP bm;
+
+			bitmap.GetObject(sizeof(BITMAP), &bm);
+			size.cx = bm.bmWidth / k_check_state_count;
+			size.cy = bm.bmHeight;
+		}
+		return size;
+	}
+
+	// Draws a check box at the left of an item, in the middle of its height.
+	void draw_check_icon(CDC* dc, CRect const& rect, i32 height, HICON icon, CSize const& size)
+	{
+		DrawIconEx(dc->GetSafeHdc(), rect.left + 1, rect.top + maximum(0, (height - size.cy) / 2),
+			icon, size.cx, size.cy, 0, NULL, DI_NORMAL);
+	}
+
+	// The small icon for a state of a check box, loaded when it is first asked for.
+	//
+	// DrawItem has the body; that it was a function of its own is ours, not proven.
+	HICON get_check_icon(i32 check)
+	{
+		static HICON icons[k_check_state_count];
+
+		if (icons[check] == NULL)
+		{
+			i32  width = GetSystemMetrics(SM_CXSMICON);
+			i32  height = GetSystemMetrics(SM_CYSMICON);
+			UINT id;
+
+			switch (check)
+			{
+			case BST_UNCHECKED:
+				id = IDI_CHECK_LISTBOX_UNCHECKED;
+				break;
+			case BST_CHECKED:
+				id = IDI_CHECK_LISTBOX_CHECKED;
+				break;
+			case BST_INDETERMINATE:
+				id = IDI_CHECK_LISTBOX_DISABLED;
+				break;
+			}
+
+			HICON icon = static_cast<HICON>(LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id),
+			                                           IMAGE_ICON, width, height, 0));
+
+			icons[check] = icon;
+		}
+		return icons[check];
+	}
+}
+
+t_disabled_check_listbox::t_disabled_check_listbox()
+{
+	SetCheckStyle(BS_AUTO3STATE);
+}
+
+// Draws the whole item, its check box too: MFC's PreDrawItem and DrawItem in one, with an icon in
+// the place of the check box.
+void t_disabled_check_listbox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
+{
+	// Never read: DrawIconEx uses the check size. Loading a new icon fetches both metrics again.
+	static i32 icon_width = GetSystemMetrics(SM_CXSMICON);
+	static i32 icon_height = GetSystemMetrics(SM_CYSMICON);
+
+	CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC);
+
+	if (static_cast<LONG>(lpDrawItemStruct->itemID) >= 0 &&
+		(lpDrawItemStruct->itemAction & (ODA_DRAWENTIRE | ODA_SELECT)))
+	{
+		bool fDisabled = !IsWindowEnabled() || !IsEnabled(lpDrawItemStruct->itemID);
+		CRect rectItem = lpDrawItemStruct->rcItem;
+		i32 cyItem = GetItemHeight(lpDrawItemStruct->itemID);
+
+		COLORREF newBkColor = GetSysColor(COLOR_WINDOW);
+		COLORREF oldBkColor = pDC->SetBkColor(newBkColor);
+
+		CBrush brush(newBkColor);
+		pDC->FillRect(rectItem, &brush);
+
+		CSize const& sizeCheck = get_check_size();
+		i32 nCheck = GetCheck(lpDrawItemStruct->itemID);
+		HICON hIcon = get_check_icon(nCheck);
+
+		draw_check_icon(pDC, rectItem, cyItem, hIcon, sizeCheck);
+		rectItem.left = rectItem.left + sizeCheck.cx + 2;
+
+		COLORREF newTextColor = fDisabled ?
+			RGB(0x80, 0x80, 0x80) : GetSysColor(COLOR_WINDOWTEXT);
+		if (newTextColor == newBkColor)
+			newTextColor = RGB(0xC0, 0xC0, 0xC0);
+		COLORREF oldTextColor = pDC->SetTextColor(newTextColor);
+
+		if (!fDisabled && ((lpDrawItemStruct->itemState & ODS_SELECTED) != 0))
+		{
+			pDC->SetTextColor(GetSysColor(COLOR_HIGHLIGHTTEXT));
+			pDC->SetBkColor(GetSysColor(COLOR_HIGHLIGHT));
+		}
+
+		CString strText;
+		GetText(lpDrawItemStruct->itemID, strText);
+
+		if (m_cyText == 0)
+			CalcMinimumItemHeight();
+
+		pDC->ExtTextOut(rectItem.left,
+			rectItem.top + maximum(0, (cyItem - m_cyText) / 2),
+			ETO_OPAQUE, &rectItem, strText, strText.GetLength(), NULL);
+
+		pDC->SetTextColor(oldTextColor);
+		pDC->SetBkColor(oldBkColor);
+	}
+
+	if ((lpDrawItemStruct->itemAction & ODA_FOCUS) != 0)
+	{
+		CRect rectItem = lpDrawItemStruct->rcItem;
+
+		rectItem.left = rectItem.left + get_check_size().cx + 2;
+		pDC->DrawFocusRect(&rectItem);
+	}
+}
+
+// MFC's CCheckListBox would draw its own check box first: here DrawItem draws everything.
+BOOL t_disabled_check_listbox::OnChildNotify(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* pResult)
+{
+	if (message == WM_DRAWITEM)
+	{
+		DrawItem(reinterpret_cast<LPDRAWITEMSTRUCT>(lParam));
+		return TRUE;
+	}
+	return CCheckListBox::OnChildNotify(message, wParam, lParam, pResult);
+}
+
+i32 t_disabled_check_listbox::get_checked_count()
+{
+	i32 count = 0;
+
+	for (i32 i = 0; i < GetCount(); i++)
+	{
+		if (GetCheck(i) == BST_CHECKED)
+			count++;
+	}
+	return count;
+}
+
+i32 t_disabled_check_listbox::get_disabled_count()
+{
+	i32 count = 0;
+
+	for (i32 i = 0; i < GetCount(); i++)
+	{
+		if (GetCheck(i) == BST_INDETERMINATE)
+			count++;
+	}
+	return count;
+}
+
+bool t_disabled_check_listbox::is_checked(i32 index)
+{
+	return GetCheck(index) == BST_CHECKED;
+}
+
+bool t_disabled_check_listbox::is_disabled(i32 index)
+{
+	return GetCheck(index) == BST_INDETERMINATE;
+}
+
+void t_disabled_check_listbox::set_checked(i32 index)
+{
+	SetCheck(index, BST_CHECKED);
+}
+
+void t_disabled_check_listbox::set_disabled(i32 index)
+{
+	SetCheck(index, BST_INDETERMINATE);
+}
+
+void t_disabled_check_listbox::set_unchecked(i32 index)
+{
+	SetCheck(index, BST_UNCHECKED);
+}

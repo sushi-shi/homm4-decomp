@@ -12,6 +12,8 @@
 
 #include <vector>
 
+i32 const k_normal_animation_speed = 100;
+
 class t_animated_window : public t_bitmap_group_window, public t_idle_processor
 {
 public:

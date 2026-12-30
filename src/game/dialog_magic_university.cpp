@@ -18,7 +18,7 @@ void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> 
 
 	parent->get_client_rect().width();
 
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (text != "")
 		dialog->set_text(text);

@@ -7,6 +7,7 @@
 #include <windows.h>
 
 #include "fixed_ints.h"
+#include "difficulty.h"
 #include "network_address.h"
 
 struct t_network_host_info
@@ -14,14 +15,14 @@ struct t_network_host_info
 	t_network_address address;
 	bool              is_started; // nobody can join any more
 	std::string       map_description;
-	i32               map_difficulty;
-	GUID              id;
+	t_difficulty      map_difficulty;
+	GUID              session_id;
 	std::string       map_name;
 	bool              has_password;
 	u32     ping; // milliseconds for one way
 	i32               player_count;
-	std::string       name;
-	i32               expansion; // the addition to the game that the map needs
+	std::string       session_name;
+	i32               expansion; // the t_expansion_version that the map needs
 };
 
 #endif

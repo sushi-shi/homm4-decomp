@@ -32,6 +32,9 @@ namespace editor
 	std::unique_ptr<t_editor_artifact> choose_artifacts(i32& amount);
 	bool change_artifacts(std::unique_ptr<t_editor_artifact>& artifact, i32& amount);
 
+	// A hero's portrait for the control IDC_PORTRAIT, empty for -1.
+	dialogs::Image portrait_picture(i32 portrait_id);
+
 	// The radio buttons for the owner of a mine, a dwelling or an outpost.
 	class t_owner_pane : public dialogs::Dialog
 	{

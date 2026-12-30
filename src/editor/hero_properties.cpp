@@ -11,10 +11,8 @@
 #include <string>
 #include <vector>
 
-#include "abstract_bitmap.h"
 #include "artifact_properties.h"
 #include "artifact_slot.h"
-#include "bitmap_layer.h"
 #include "campaign_editor_strings.h"
 #include "default_heroes.h"
 #include "edit_object.h"
@@ -22,7 +20,6 @@
 #include "editor_layout.h"
 #include "events.h"
 #include "hero_class_properties.h"
-#include "hero_portrait.h"
 #include "portrait_ids.h"
 #include "replace_keywords.h"
 #include "skill_properties.h"
@@ -177,24 +174,10 @@ namespace editor
 				auto& spin = get<Spin>(IDC_PORTRAIT_SPIN);
 				bool custom = get<Button>(IDC_CUSTOM_PORTRAIT).check() && !m_portraits.empty();
 				i32 id = custom ? m_portraits[spin.position()] : -1;
-				Image picture;
 
 				spin.enable(custom);
 				m_hero.set_portrait_id(id);
-				if (id != -1)
-				{
-					i32 const side = 52;
-					t_memory_bitmap<u16> buffer(side, side);
-					auto image = get_hero_portrait(id, side);
-
-					if (image.get())
-					{
-						fill(buffer, buffer.get_rect(), 0);
-						image->draw_to(buffer);
-						picture = imageFrom15Bit(buffer.get_data_ptr(), side, side, buffer.get_pitch() / sizeof(u16));
-					}
-				}
-				get<Picture>(IDC_PORTRAIT).setImage(std::move(picture));
+				get<Picture>(IDC_PORTRAIT).setImage(portrait_picture(id));
 				default_text();
 			}
 

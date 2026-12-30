@@ -8,8 +8,10 @@
 #include <string>
 #include <utility>
 
+#include "abstract_bitmap.h"
 #include "artifact_properties.h"
 #include "artifact_slot.h"
+#include "bitmap_layer.h"
 #include "campaign_editor_strings.h"
 #include "capitalize.h"
 #include "creature_traits.h"
@@ -23,6 +25,7 @@
 #include "editor_ownable_adv_object.h"
 #include "editor_player_name.h"
 #include "get_editor_army_stack_description.h"
+#include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
@@ -95,6 +98,23 @@ namespace editor
 			return false;
 		m_object.set_owner(owner);
 		return true;
+	}
+
+	Image portrait_picture(i32 portrait_id)
+	{
+		i32 const side = 52;
+
+		if (portrait_id == -1)
+			return {};
+		auto portrait = get_hero_portrait(portrait_id, side);
+
+		if (!portrait.get())
+			return {};
+		t_memory_bitmap<u16> buffer(side, side);
+
+		fill(buffer, buffer.get_rect(), 0);
+		portrait->draw_to(buffer);
+		return imageFrom15Bit(buffer.get_data_ptr(), side, side, buffer.get_pitch() / sizeof(u16));
 	}
 
 	t_ai_page::t_ai_page(t_ai_importance current) : Page(IDD_AI_DATA_PROPERTY_PAGE), importance(current)

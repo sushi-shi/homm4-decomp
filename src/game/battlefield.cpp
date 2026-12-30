@@ -608,6 +608,16 @@ void t_battlefield::initialize(int seed)
 	m_sequence_loader.start();
 }
 
+// The rows of a siege, with the map turned so that they run across:
+//
+//     row 0                  +--------------+
+//                            |    castle    |  is_in_castle
+//     m_castle_inside_row    +--------------+  here the last object of the castle begins
+//                            |   its walls  |
+//     m_castle_row           +--------------+  the first row below all its objects
+//                            |     moat     |  from a citadel on: four rows, from an even one on
+//                            +--------------+
+//                            |     field    |
 VA(0x005617c0, 0x400)
 void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terrain_map& map, t_cached_ptr<t_combat_castle> castle,
                                    std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -838,6 +848,22 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 }
 
 // The outermost cells cannot be entered, and the corner at the top is cut off.
+//
+// The map has only the cells that the view shows. From one column to the next it goes to the lower
+// right, from one row to the next to the lower left, each time by half of a cell of 32 x 16 pixels.
+// So cells with the same sum of row and column lie beside each other, and what is cut off is a
+// strip along the whole upper edge:
+//
+//     row 37, column 0            row 0, column 37
+//               +------------------------+
+//               |       forbidden        |  row + column <= 54
+//               +------------------------+  y 144 of 1024
+//               |                        |
+//               |  row + 1    column + 1 |
+//               |      /        \        |
+//               |     v          v       |
+//               +------------------------+
+//     row 101, column 64          row 64, column 101
 VA(0x00562e90, 0x7a)
 void t_battlefield::set_forbidden_cells()
 {
@@ -1055,6 +1081,11 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those
 // between get the mean height.
+//
+//     column   0 1 2 3 4
+//     row 0    T m T m T     T  a vertex of the terrain map
+//         1    m x m x m     m  the mean of the two beside it or above and below it
+//         2    T m T m T     x  the mean of the four around it
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
@@ -1411,6 +1442,22 @@ void t_battlefield::set_current_frame_num(t_combat_actor& actor, int frame)
 
 // Goes from the cell below the point downward, to the right and to the left in turn, until the
 // point lies above the lower edge.
+//
+// The way down stays in the half of the first cell that has the point, 16 pixels wide. In it each
+// cell shows one of its halves, by turns the left and the right one:
+//
+//     |     / |
+//     |   / 1 |     1  the first cell, its left half
+//     | /     |
+//     | \     |
+//     |   \   |     2  one row on, its right half
+//     | 2   \ |
+//     |     / |
+//     |   / 3 |     3  one column on, its left half
+//     | /     |
+//     | \     |
+//
+// `distance` counts from the upper end of the lower edge, so it turns round with each cell.
 VA(0x00564540, 0x5f4)
 bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point, t_map_point_2d& result) const
 {
@@ -3764,6 +3811,13 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 // free the line is. Any obstacle obscures it. A castle wall or a closed gate, for a shooter
 // outside a tower, blocks a shot towards lower rows if the target is more than four steps
 // behind the wall, and one towards higher rows if the wall is more than four steps away.
+//
+//     towards lower rows     S . . . # # . . T .     the farthest place that is not blocked
+//                                    0 1 2 3 4
+//     towards higher rows    S . . # # . . . T .     the farthest wall that does not block
+//                            0 1 2 3 4
+//
+//     S the shooter, # the wall, T the target
 VA(0x0056ff60, 0x3e2)
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,
@@ -4397,6 +4451,16 @@ bool t_battlefield::enemy_adjacent(t_combat_creature const& creature) const
 	return !creatures.empty();
 }
 
+// Beside an enemy T a creature C goes freely only straight towards it and straight away from it.
+// Each of the other six steps (x) costs at least a quarter of a turn more. With several enemies a
+// step is free if one of them leaves it free.
+//
+//     x o x       o x x
+//     x C x       x C x
+//     x o x       x x o
+//       T               T
+//
+// Only an enemy that flies hinders a creature that flies.
 VA(0x00572370, 0x2be)
 void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position, bool* result) const
 {
@@ -6005,6 +6069,18 @@ static int const k_battlefield_version_with_sanctuary_limits = 6;
 static int const k_battlefield_version = k_battlefield_version_with_sanctuary_limits;
 static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
 
+// The ground in a saved combat. Only the cells that the map has are there, one row after the other,
+// each from get_row_start to get_row_end:
+//
+//     0         2        4                   8
+//     +---------+--------+----+----+----+----+----+----
+//     | version |  size  | te | su | fo | ng | te | ...
+//     +---------+--------+----+----+----+----+----+----
+//
+// te terrain, su its subtype, fo forbidden, ng no grid: a byte each. Before version 3 of the
+// combat there is no version of the cells, and the version 0 of them has no ng. The vertices come
+// behind, as the size, two bytes, and the height of each, two bytes too. That size is again the
+// one of the cells, one less than that of their own map.
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
 {
 	t_map_point_2d position;

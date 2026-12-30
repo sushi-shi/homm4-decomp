@@ -1501,11 +1501,11 @@ void t_adventure_map::clear_saved_combat()
 // The file of a saved game has its parts in this order:
 //
 //      header -> whose turn, day -> tiles -> heights of the corners -> artifacts, heroes in use
-//      -> players -> darkness of the teams -> events -> variables of the scripts
+//      -> players -> edges of the darkness for each team -> events -> variables of the scripts
 //      -> deletion markers -> obelisks -> what is allowed: artifacts, heroes, skills, spells
 //      -> texts for victory and defeat -> creatures of the month -> computer players
 //      -> cut scenes -> what is carried over -> defeated heroes
-//      -> objects -> caravans -> replay -> a combat that was going on
+//      -> objects -> caravans -> replay -> counters of objects and turns -> a combat going on
 //      -> victory -> treasures of the obelisks -> time of the turn
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,

@@ -13,9 +13,9 @@ The game:
 | --- | ---: | ---: | ---: | ---: | ---: |
 | functions | 10,365 | 9,373 | 645 | 347 | 992 |
 | classes | 1,713 | 1,650 | 2 | 61 | 63 |
-| enumerations | 158 | 116 | 3 | 39 | 42 |
-| values of enumerations | 2,629 | 6 | 1,534 | 1,089 | 2,623 |
-| constants and tables | 2,766 | 277 | 1,052 | 1,437 | 2,489 |
+| enumerations | 214 | 116 | 30 | 68 | 42 |
+| values of enumerations | 2,851 | 6 | 1,613 | 1,232 | 2,623 |
+| constants and tables | 2,827 | 277 | 1,052 | 1,498 | 2,477 |
 | global variables | 326 | 191 | 2 | 133 | 135 |
 | members | 5,041 | 33 | 837 | 4,171 | 5,008 |
 <!-- names:end -->
@@ -27,9 +27,9 @@ The campaign editor. "Proven" means its own type information, the game's map for
 | --- | ---: | ---: | ---: | ---: | ---: |
 | functions | 4,072 | 639 | 310 | 3,123 | 3,433 |
 | classes | 818 | 657 | 12 | 149 | 161 |
-| enumerations | 18 | 0 | 0 | 18 | 18 |
-| values of enumerations | 136 | 0 | 4 | 132 | 136 |
-| constants and tables | 752 | 0 | 466 | 286 | 752 |
+| enumerations | 17 | 0 | 0 | 17 | 17 |
+| values of enumerations | 138 | 0 | 4 | 134 | 133 |
+| constants and tables | 758 | 0 | 466 | 292 | 750 |
 | global variables | 38 | 0 | 1 | 37 | 38 |
 | members | 1,794 | 0 | 2 | 1,792 | 1,794 |
 <!-- names of the editor:end -->

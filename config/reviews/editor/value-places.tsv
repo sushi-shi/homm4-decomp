@@ -59,7 +59,6 @@ length of get_portrait_ids::portrait_ids[]	2	-	2	length	by sex, false and true
 length of t_adv_object_listing_window_base::OnToolTipText::tooltip_text	200	-	1	length	
 local -::digit_count::count	0	-	1	number	counter or start value
 local -::draw_tile::start	0	-	1	index	
-local -::get_button::button	0	-	1	named	k_no_player_button
 local -::get_equipped_artifact_count::count	0	-	1	number	counter or start value
 local -::get_object_count::result	0	-	1	number	counter or start value
 local -::get_stack_count::count	0	-	1	number	counter or start value
@@ -237,7 +236,6 @@ local t_multi_scenario_campaign_doc_body::export_text::index	0	-	1	number	counte
 local t_obstacle_brush_properties_dialog::enable_controls::count	1	-	2	amount	
 local t_obstacle_brush_properties_dialog::save_layer::fill_factor	100	-	1	amount	
 local t_obstacle_brush_properties_dialog::save_layer::outer_extension	0	-	1	amount	
-local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	named	t_obstacle_brush_layer_map::k_no_layer
 local t_obstacle_paint_brush::create_layer_map::total_width	1	-	1	geometry	
 local t_obstacle_paint_brush::read::count	0	-	1	number	counter or start value
 local t_obstacle_paint_brush_layer::paint::cell_count	0	-	1	number	counter or start value
@@ -251,27 +249,19 @@ member -::t_adjust_population_dialog_base::m_dwelling_number	0	-	1	index
 member -::t_adjustment_action_dialog::m_maximum	99	k_maximum_adjustment	0	named	names only, no bare number
 member -::t_adjustment_action_dialog::m_minimum	1	-	7	amount	
 member -::t_army_properties_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
-member -::t_cell::change_stamp	-1	-	1	named	k_no_stamp
-member -::t_cell::heap_index	-1	-	6	named	k_not_in_heap
 member -::t_cell::minimum	0	-	1	amount	
-member -::t_cell::stamp	-1	-	1	named	k_no_stamp
 member -::t_choose_position_page::m_portrait_index	0	-	2	number	counter or start value
 member -::t_creature_action_dialog_base::m_quantity	1	-	1	amount	
 member -::t_general_page::m_is_multiplayer	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
-member -::t_general_page::m_portrait_ids	-1	-	3	named	k_random_portrait
 member -::t_general_page::m_portrait_index	0	-	2	number	counter or start value
 member -::t_general_page::m_stack_count	0	-	3	amount	
 member -::t_hero_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
 member -::t_internal_player_info::m_object_count	0	-	1	number	counter or start value
 member -::t_internal_player_info::m_other_alignment_count	0	-	1	number	counter or start value
 member -::t_internal_player_info::m_town_count	0	-	1	number	counter or start value
-member -::t_limit::heap_index	-1	-	5	named	k_not_in_heap
 member -::t_limit::height	0	-	1	geometry	
-member -::t_mini_map_inner_window::m_map_id	-1	-	2	named	k_no_map
 member -::t_multi_scenario_body_impl::m_position	0	-	1	number	counter or start value
 member -::t_multi_scenario_body_impl::m_saved_position	0	-	1	index	
-member -::t_multi_scenario_campaign_window::m_map_id	-1	-	15	named	k_no_map
-member -::t_multi_scenario_campaign_window::m_map_id	0	-	1	named	k_only_map
 member -::t_numeric_literal_dialog::m_value	0	-	1	amount	
 member -::t_obelisk_page::m_needed_counts	1	-	1	amount	
 member -::t_object_info_array::m_count in editor_adventure_map.cpp	0	-	4	number	counter or start value
@@ -287,7 +277,6 @@ member -::t_strength_page_base::m_maximum	0	-	2	number	counter or start value
 member -::t_strength_page_base::m_maximum	1	-	1	number	counter or start value
 member -::t_strength_page_base::m_minimum	0	-	2	number	counter or start value
 member -::t_strength_page_base::m_minimum	1	-	1	number	counter or start value
-member -::t_tab_ctrl_base::m_selection	-1	-	6	named	k_no_tab
 member -::t_tab_ctrl_base::m_selection	0	-	1	index	
 member -::t_targeted_action_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
 member -::t_targeted_expression_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
@@ -324,11 +313,8 @@ member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	1	-	4	amount
 member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	2	-	3	amount	
 member t_adv_object_listing_window_base::t_impl::m_end_tool	0	-	2	index	
 member t_adv_object_listing_window_base::t_impl::m_first_tool	0	-	2	index	
-member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	named	t_adv_object_listing_window_base::k_no_selection
-member t_adv_object_palette_metagroup_page::m_selected_group	-1	-	2	named	t_adv_object_palette_metagroup_page::k_no_group
 member t_adv_object_palette_metagroup_page::m_selected_group	0	-	1	index	
 member t_basic_isometric_map::m_levels	1	-	5	amount	
-member t_campaign_position_choice::t_position::portrait	-1	-	3	named	k_no_portrait
 member t_dialog_template_data::t_impl::m_font_italic_and_charset	0	-	1	number	a plain template has no such field
 member t_dialog_template_data::t_impl::m_font_weight	0	-	1	amount	
 member t_editor_adv_object_type_registration::m_entry	0	k_adv_object_abandoned_mine k_magic_university_subtype k_wall_subtype	0	named	names only, no bare number
@@ -336,9 +322,6 @@ member t_editor_adv_object_type_registration::m_entry	4	k_adv_object_artifact k_
 member t_editor_adventure_tile::m_covering_object_count	0	-	1	number	counter or start value
 member t_editor_creature_stack::m_quantity	0	-	4	amount	0: no fixed number of creatures
 member t_editor_hero::m_class	-1	k_hero_class_none k_random_hero_class	0	named	names only; no class means a random one, so both -1 are meant
-member t_editor_hero::m_level	0	-	4	named	k_hero_level_from_skills
-member t_editor_hero::m_portrait_id	-1	-	4	named	k_random_portrait
-member t_editor_multi_scenario_campaign::t_impl::m_map_ids	-1	-	1	named	k_no_map
 member t_editor_multi_scenario_campaign::t_impl::m_map_ids	0	k_only_map	1	number	the 0 that insert_map() puts behind the last one is overwritten at once
 member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	-1	-	1	library	-1: no tab is chosen, as CTabCtrl::SetCurSel takes it; commctrl.h has no name
 member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	0	-	2	index	
@@ -351,13 +334,11 @@ member t_editor_script_adjust_population_base::m_adjustment	1	-	1	amount
 member t_editor_script_creature_action_base::m_quantity	1	-	1	amount	
 member t_editor_script_numeric_literal::m_value	0	-	2	amount	
 member t_editor_timed_event::m_first_occurrence	1	-	2	amount	
-member t_editor_timed_event::m_recurrence_interval	0	-	1	named	k_never_recurs
 member t_elevation_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
 member t_elevation_tool_options_dialog::m_max_distance	1	-	1	index	number of a size in the list of the tool
 member t_eraser_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
 member t_idle_processor::m_suspend_count	1	-	3	number	counter or start value
-member t_level_map_point_2d::level	0	-	12	partly	k_map_level_surface; the others are the only level of the cells that a brush of heights changes
-member t_level_map_point_2d::level	1	-	5	named	k_map_level_underground
+member t_level_map_point_2d::level	0	k_map_level_surface	11	check	k_map_level_surface is new; it was partly: k_map_level_surface; the others are the only level of the cells that a brush of heights changes
 member t_main_frame::m_find_index	0	-	1	amount	
 member t_main_frame::m_num_tool_bar_ids	0	-	1	number	counter or start value
 member t_map_point_2d::column	-1	-	10	geometry	
@@ -374,8 +355,6 @@ member t_map_point_2d::row	2	-	1	geometry
 member t_map_point_2d::row	4	k_tiles_per_metatile	1	geometry	the side of a brush of 4 by 4, one of four sizes; not the tiles of a metatile
 member t_map_point_2d::row	8	-	1	geometry	
 member t_map_point_2d::row	16	k_subtile_count	0	named	names only, no bare number
-member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
-member t_map_renderer::t_impl::m_view_level	1	-	1	named	k_map_level_underground
 member t_map_window::t_impl::m_change_stamp	0	-	2	number	counter or start value
 member t_map_window::t_impl::m_height_change	0	-	1	geometry	
 member t_map_window::t_impl::m_minimized_count	0	-	2	number	counter or start value
@@ -388,7 +367,6 @@ member t_obstacle_paint_brush_layer::m_outer_extension	0	-	2	number	counter or s
 member t_obstacle_paint_brush_layer::m_outer_extension	1	-	1	number	counter or start value
 member t_obstacle_paint_brush_layer::m_width	1	-	1	geometry	
 member t_obstacle_paint_brush_layer_entry::m_weight	100	-	2	number	counter or start value
-member t_patrol_info_pane::m_type	-1	-	2	named	t_patrol_info_pane::k_no_type
 member t_qualified_adv_object_type::m_major_subtype	0	k_town_life	3	number	0 where a type has no subtype; k_town_life is that of towns
 member t_screen_point::x	0	-	56	geometry	
 member t_screen_point::x	1	-	4	geometry	
@@ -409,12 +387,10 @@ member t_script_event_properties_sheet::m_ok_button_disable_count	0	-	3	number	c
 member t_single_scenario_campaign_doc_body::t_impl::m_position	0	-	1	number	counter or start value
 member t_single_scenario_campaign_doc_body::t_impl::m_saved_position	0	-	1	index	
 member t_static_vector::m_first	0	k_building_not_built	2	number	0 in every element
-member t_timed_event_properties_general_page::m_recurrence_interval	0	-	1	named	k_never_recurs
 parameter -::add_artifact_count(count)	1	-	1	amount	
 parameter -::add_type(type)	0	k_road_none k_rock_none	0	named	names only, no bare number
 parameter -::digit_count(number)	0	-	1	number	counter or start value
 parameter -::get_max_rise(direction)	1	-	1	arithmetic	
-parameter -::get_player(button)	0	-	1	named	k_no_player_button
 parameter -::has_diagonal_gap(mask)	80	-	1	number	bits of a mask
 parameter -::has_diagonal_gap(mask)	160	-	1	number	bits of a mask
 parameter -::has_diagonal_gap(mask)	240	-	2	number	bits of a mask
@@ -430,7 +406,6 @@ parameter -::quest_site_details::to_base_map_format_version(version)	1	-	1	versi
 parameter -::seers_hut_details::to_base_map_format_version(version)	1	-	1	version	
 parameter -::seers_hut_details::to_base_map_format_version(version)	2	-	1	version	
 parameter -::t_adjustment_action_dialog::t_adjustment_action_dialog<t_target>(minimum)	1	-	7	amount	
-parameter -::t_campaign_window::create_map_window(map_id)	0	-	1	named	k_only_map
 parameter -::t_file_io_failure::GetErrorMessage(help_context)	0	-	1	number	the end of a text, or its length
 parameter -::t_file_io_failure::GetErrorMessage(text)	0	-	1	number	the end of a text, or its length
 parameter -::t_indexed_heap::sift_down(index)	0	-	1	number	counter or start value
@@ -531,9 +506,6 @@ parameter CSpinButtonCtrl::SetRange32(nUpper)	100	-	1	amount
 parameter CString::GetBuffer(nMinBufLength)	30	-	1	number	the end of a text, or its length
 parameter CTabCtrl::SetCurSel(nItem)	-1	-	1	library	-1: takes the choice away; commctrl.h has no name, and MFC writes the bare number itself
 parameter CTabCtrl::SetCurSel(nItem)	0	-	1	index	
-parameter CToolTipCtrl::AddTool(nIDTool)	1	-	1	named	k_tool_tip_id
-parameter CToolTipCtrl::DelTool(nIDTool)	1	-	1	named	k_tool_tip_id
-parameter CToolTipCtrl::SetToolRect(nIDTool)	1	-	1	named	k_tool_tip_id
 parameter CWinApp::GetProfileIntA(nDefault)	0	-	3	number	
 parameter CWnd::Create(nID)	0	-	2	number	an id, or the range of all ids
 parameter CWnd::CreateEx(dwExStyle)	0	-	3	number	no flag, or whether a flag is set
@@ -572,7 +544,6 @@ parameter enum_incr(amount)	2	-	2	transport
 parameter enum_subtract(amount)	1	-	1	transport	
 parameter get_creature_name(count)	1	-	4	amount	
 parameter get_creature_name(count)	2	-	5	amount	
-parameter get_random_monster_experience_range(level)	3	-	1	named	k_random_monster_level
 parameter get_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
 parameter get_window_int(minimum)	0	-	4	amount	
 parameter get_window_int(minimum)	1	-	4	amount	
@@ -581,8 +552,6 @@ parameter insert_item(data) in ai_data_property_page.cpp	0	FALSE k_ai_importance
 parameter insert_item(data) in ai_data_property_page.cpp	1	TRUE k_ai_importance_high k_gender_male	0	named	names only, no bare number
 parameter insert_item(data) in army_troops_dialog.cpp	0	-	4	number	data of a line that nobody reads
 parameter insert_item(data) in timed_event_list_dialog.h	0	-	4	number	data of a line that nobody reads
-parameter is_valid_level(level)	0	-	1	named	k_hero_level_from_skills
-parameter is_valid_portrait_id(portrait_id)	-1	-	1	named	k_random_portrait
 parameter limit_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
 parameter limit_window_int(minimum)	0	-	4	amount	
 parameter limit_window_int(minimum)	1	-	6	amount	
@@ -611,7 +580,6 @@ parameter std::basic_string::basic_string<_E, _Tr, _A>(_P)	0	-	4	index	place in 
 parameter std::basic_string::basic_string<_E, _Tr, _A>(_P)	1	-	2	index	place in a text
 parameter std::bitset::bitset<_N>(_X)	1	-	6	arithmetic	
 parameter std::fill(_X)	0	-	3	number	
-parameter std::fpos::fpos<_St>(_O)	-1	-	5	named	std::_BADOFF, as the seekoff gives it that this one overrides
 parameter std::make_pair(_Y)	0	-	1	number	
 parameter t_abstract_adv_object::draw_shadow_to(time)	0	-	1	amount	
 parameter t_abstract_adv_object::draw_to(time) in create_object_thumbnail.cpp	0	-	1	amount	
@@ -621,12 +589,9 @@ parameter t_adv_object_listing_window_base::offset_selection(offset)	-1	-	3	arit
 parameter t_adv_object_listing_window_base::offset_selection(offset)	1	-	4	arithmetic	
 parameter t_adv_object_listing_window_base::t_impl::on_v_scroll(new_pos)	0	-	1	number	
 parameter t_adv_object_palette_metagroup_window::select_group(index)	0	-	2	amount	
-parameter t_campaign_doc_body::save_undo_state(map_id)	0	-	3	named	k_only_map
 parameter t_campaign_doc_body::set_num_levels(num_levels)	1	-	1	amount	
 parameter t_campaign_view::set_num_levels(num_levels)	1	-	1	amount	
 parameter t_campaign_view::set_num_levels(num_levels)	2	-	1	amount	
-parameter t_campaign_view_client::on_map_selected(map_id)	-1	-	1	named	k_no_map
-parameter t_campaign_view_client::on_view_level_changed(level)	0	-	1	named	k_map_level_surface
 parameter t_complex_scriptable_properties_events_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_discrete_event_properties_effects_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_edit_adv_object_palette_dialog::on_begin_drag(pResult)	0	-	1	number	answer to a message: handled
@@ -653,20 +618,17 @@ parameter t_isometric_map::t_isometric_map<t_type>(tile_height)	1	-	8	geometry
 parameter t_isometric_vertex_map::t_isometric_vertex_map<t_type>(value)	0	-	2	amount	
 parameter t_level_map_point_2d::t_level_map_point_2d(new_column)	0	-	1	geometry	
 parameter t_level_map_point_2d::t_level_map_point_2d(new_row)	0	-	1	geometry	
-parameter t_mini_map_renderer::t_mini_map_renderer(team)	-1	-	1	named	k_team_view_everything
 parameter t_named_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_ownable_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_ring_calculator::t_ring_calculator(inner_diameter)	0	-	1	number	counter or start value
 parameter t_road_tool_options_dialog::t_road_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
 parameter t_rock_terrain_tool_options_dialog::t_rock_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
 parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
-parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(subtype)	0	-	1	named	k_grass_dry
 parameter t_timed_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_vector_set::reserve(count)	2	-	1	amount	
 result -::do_compare()	0	-	20	number	two texts are equal
 result -::get_level()	1	-	1	amount	
 result -::get_max_rise()	0	-	1	amount	
-result -::limit()	0	-	1	named	k_hero_level_from_skills
 result -::quest_gate_details::to_base_map_format_version()	0	-	1	version	
 result -::quest_gate_details::to_base_map_format_version()	1	-	1	version	
 result -::quest_guard_details::to_base_map_format_version()	0	-	1	version	
@@ -707,19 +669,15 @@ result std::list::size()	0	-	10	amount
 result std::list::size()	1	-	3	amount	
 result std::map::size()	1	-	2	amount	
 result std::vector::size()	0	-	13	amount	
-result std::vector::size()	1	-	15	amount	
-result t_adv_object_listing_window_base::t_impl::hit_test()	-1	-	4	named	t_adv_object_listing_window_base::k_no_selection
+result std::vector::size()	1	k_column_skills	14	check	k_column_skills is new; it was amount
 result t_counted_set::erase()	0	-	1	amount	
 result t_counted_set::erase()	1	-	1	amount	
-result t_deflate_filter::close()	-1	EOF	5	named	EOF, for which its two callers ask
-result t_dialog_template_data::find_item()	-1	-	2	named	t_dialog_template_data::k_no_item
 result t_editor_global_continuous_event_traits::get_base_version()	0	-	1	version	
 result t_editor_global_continuous_event_traits::get_version()	0	-	1	version	
 result t_editor_global_placed_event_traits::get_version()	1	-	1	version	
 result t_editor_global_timed_event_traits::get_version()	0	-	1	version	
 result t_editor_global_triggerable_event_traits::get_base_version()	0	-	1	version	
 result t_editor_global_triggerable_event_traits::get_version()	0	-	1	version	
-result t_editor_multi_scenario_campaign::allocate_map_id()	-1	-	6	named	k_no_map
 result t_editor_ownable_built_in_event_traits::get_base_version()	0	-	1	version	
 result t_editor_ownable_built_in_event_traits::get_ownable_version()	0	-	1	version	
 result t_editor_ownable_built_in_event_traits::get_version()	0	-	1	version	
@@ -731,11 +689,9 @@ result t_editor_ownable_timed_event_traits::get_version()	0	-	1	version
 result t_editor_ownable_triggerable_event_traits::get_base_version()	0	-	1	version	
 result t_editor_ownable_triggerable_event_traits::get_ownable_version()	0	-	1	version	
 result t_editor_ownable_triggerable_event_traits::get_version()	0	-	1	version	
-result t_editor_school_base::get_minimum_allowed_skills()	1	k_hut_skill_count	2	named	k_institute_skill_count, k_hut_skill_count
 result t_main_frame::OnCreate()	-1	-	4	library	-1: failed; the OnCreate functions of MFC write the bare number themselves
 result t_main_frame::OnCreate()	0	-	1	number	answer to a message: handled
 result t_main_frame::on_tool_bar_window_notify()	0	-	1	number	answer to a message: handled
-result t_mfc_file_buffer::overflow()	0	-	1	named	traits_type::not_eof(), what the library gives for a missing character
 result t_mfc_file_buffer::sync()	-1	-	2	library	-1: failed. The library asks for the bare number itself, ostream::flush with pubsync() == -1
 result t_mfc_file_buffer::sync()	0	-	1	library	0: done. The library gives the bare number itself, streambuf::sync
 result t_vector_set::size()	0	-	6	amount	
@@ -801,7 +757,6 @@ variable -::s_elevation_brush_size	1	-	1	index	number of a size in the list of t
 variable -::s_elevation_brush_size	2	-	1	index	number of a size in the list of the tool
 variable -::s_max_elevation_distance	1	-	1	index	number of a size in the list of the tool
 variable -::s_max_elevation_distance	2	-	1	index	number of a size in the list of the tool
-variable -::s_terrain_subtype	0	-	2	named	k_grass_dry
 variable -::t_thumbnail_cache_data::s_count	0	-	3	number	counter or start value
 variable -::t_thumbnail_cache_data::s_unused_count	0	-	1	number	counter or start value
 variable get_hero_slots::k_slots	0	-	3	number	no slot, in a table of bits

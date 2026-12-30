@@ -4341,6 +4341,10 @@ SOURCE=..\..\include\game\estimate_outcome.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\event_player_type.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\expansion_version.h
 # End Source File
 # Begin Source File
@@ -4946,6 +4950,10 @@ SOURCE=..\..\include\game\path_arrow.h
 # Begin Source File
 
 SOURCE=..\..\include\game\path_search_type.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\patrol_radius.h
 # End Source File
 # Begin Source File
 

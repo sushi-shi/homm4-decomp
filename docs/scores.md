@@ -18,8 +18,9 @@ How much of the original program the source reproduces. `homm4 status update` wr
 
 - Functions exact: 23,711 / 23,711 (100.00%), 100.00% of the code by size
 - Not solved: 7 of them are exact only through a [flagged lever](cleanup/levers.md), source of ours that steers the compiler
+- Told to the compiler: 3 of them are exact only because a copy of it is told [how many names more stood in front](reference/names-in-front.md) of 3 sources
 - Linked executable: 16.10% of the file identical to the original at the same offsets (1,108,810 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-30 from 419f60261
-- Exact link: the same objects with [what only chance decided told to a copy of LINK](reference/exact-link.md). Recovered structure goes into the source and shortens its tables (483 choices among equal functions, 10 checksums, 449 blocks of sections moved inside their objects, 12 marks of the type information): no byte is wrong, linked 2026-12-30 from 419f60261
+- Exact link: the same objects with [what only chance decided told to a copy of LINK](reference/exact-link.md). Recovered structure goes into the source and shortens its tables (483 choices among equal functions, 7 checksums, 479 blocks of sections moved inside their objects, 21 marks of the type information): no byte is wrong, linked 2026-12-30 from 419f60261
 
 <details><summary>Details</summary>
 
@@ -95,6 +96,8 @@ link takes out of the original, stand outside the scores. `homm4 --image editor 
 | :---------------------- | --------------: | ---------------: |
 | Per-function best (MAX) | 14,301 / 14,301 |          100.00% |
 | Last build (CUR)        | 14,301 / 14,301 |          100.00% |
+
+- Told to the compiler: 2 of them are exact only because a copy of it is told [how many names more stood in front](reference/names-in-front.md) of 2 sources
 
 <!-- editor-match-score:end -->
 

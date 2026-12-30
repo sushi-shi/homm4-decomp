@@ -654,7 +654,7 @@ parameter t_isometric_map::t_isometric_map<t_type>(tile_height)	1	-	8	geometry
 parameter t_isometric_vertex_map::t_isometric_vertex_map<t_type>(value)	0	-	2	amount	
 parameter t_level_map_point_2d::t_level_map_point_2d(new_column)	0	-	1	geometry	
 parameter t_level_map_point_2d::t_level_map_point_2d(new_row)	0	-	1	geometry	
-parameter t_mini_map_renderer::t_mini_map_renderer(team)	-1	-	1	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+parameter t_mini_map_renderer::t_mini_map_renderer(team)	-1	-	1	named	k_team_view_everything
 parameter t_named_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_ownable_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
 parameter t_ring_calculator::t_ring_calculator(inner_diameter)	0	-	1	number	counter or start value

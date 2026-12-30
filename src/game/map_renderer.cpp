@@ -1934,7 +1934,8 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
                                t_abstract_adventure_map const& adventure_map)
 	: t_idle_processor(1, k_minimum_idle_delay), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
 	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(k_map_level_surface),
-	  m_view_pos(0, -k_max_tile_height), m_view_size(0, 0), m_origin(0, 0), m_team_view(-1), m_view_passability(false)
+	  m_view_pos(0, -k_max_tile_height), m_view_size(0, 0), m_origin(0, 0), m_team_view(k_team_view_everything),
+	  m_view_passability(false)
 {
 	m_internal_map_list = get_internal_map_list();
 

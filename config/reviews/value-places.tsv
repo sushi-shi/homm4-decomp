@@ -2718,7 +2718,7 @@ member t_adventure_event_spells_effect::m_army_id	0	-	3	no name	a global id, 0: 
 member t_adventure_frame::m_border_distance	0	-	1	amount	
 member t_adventure_frame::m_border_distance	5	-	1	amount	
 member t_adventure_frame::m_scroll_step	25	-	1	amount	
-member t_adventure_frame::m_team_view	-1	-	2	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_adventure_frame::m_team_view	-1	-	2	named	k_team_view_everything
 member t_adventure_frame::m_winning_team	-1	-	2	named	k_no_team
 member t_adventure_global_id_factory::m_counter	1	k_first_global_id	1	number	k_first_global_id is the same, but stands in adventure_map.cpp
 member t_adventure_global_id_factory::m_counter	2147483648	-	1	number	the first id of a game without a counter
@@ -3608,7 +3608,7 @@ member t_map_point_2d::row	85	-	9	geometry
 member t_map_point_2d::row	91	-	1	geometry	
 member t_map_point_3d::height	0	-	20	geometry	
 member t_map_renderer::t_impl::m_last_update_time	0	-	2	amount	
-member t_map_renderer::t_impl::m_team_view	-1	-	1	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_map_renderer::t_impl::m_team_view	-1	-	1	named	k_team_view_everything
 member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
 member t_material_amount::amount	0	-	1	number	
 member t_metatile_map::t_impl::m_metatiles_per_level	0	-	1	number	

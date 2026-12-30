@@ -183,7 +183,7 @@ void t_mini_map_inner_window::set_map(t_campaign_doc& document, int map_id, t_sc
 	m_document = &document;
 	m_map_id = map_id;
 	m_adventure_map = &document.get_campaign().get_map(map_id);
-	m_renderer.reset(new t_mini_map_renderer(*this, get_map(), -1));
+	m_renderer.reset(new t_mini_map_renderer(*this, get_map(), k_team_view_everything));
 	m_renderer->set_view_level(level);
 	m_renderer->set_viewport_rect(t_screen_rect(view_pos, view_size));
 

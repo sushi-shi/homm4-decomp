@@ -35,8 +35,11 @@ class t_shroud_transition_map;
 int const k_view_cell_shift = 5; // the size as a power of 2
 int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
 
-// The team for which nothing is drawn but the darkness. The frame of the game sets it while the
-// screen belongs to no player.
+// Two views that are no team's, for what is drawn. With the first nothing is hidden: the campaign
+// editor has it, and the game while a cheat takes the darkness away. With the second nothing is
+// drawn but the darkness: the frame of the game sets it while the screen belongs to no player. The
+// names are ours.
+int const k_team_view_everything = -1;
 int const k_team_view_nothing = k_max_players;
 
 class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex

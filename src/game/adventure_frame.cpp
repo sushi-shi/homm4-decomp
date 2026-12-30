@@ -736,7 +736,7 @@ void t_adventure_frame::initialize()
 
 	header.version = get_saved_game_version();
 	m_map->set_event_header(header);
-	m_team_view = -1;
+	m_team_view = k_team_view_everything;
 	m_selected_army = NULL;
 	m_selected_town = NULL;
 
@@ -3918,7 +3918,7 @@ bool t_adventure_frame::menu_click(int item)
 				if (get_enable_shroud())
 					set_team_view();
 				else
-					set_team_view(-1);
+					set_team_view(k_team_view_everything);
 				reset_pathfinder();
 			}
 			check_menu_item(k_cheat_shroud_fow, get_enable_shroud());

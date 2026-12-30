@@ -250,7 +250,7 @@ template <class t_base, class t_type>
 void t_basic_isometric_map<t_base, t_type>::set_levels(i32 levels, t_type const& value)
 {
 	m_levels = levels;
-	m_values.resize(m_cell_count * levels, value);
+	m_values.resize(this->m_cell_count * levels, value);
 }
 
 template <class t_base, class t_type>

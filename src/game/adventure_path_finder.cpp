@@ -728,6 +728,16 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 		return false;
+	// The area for a patrol radius of 2, with an m_area_radius of 3 and an m_area_size of 7:
+	//
+	//     e e e e e e e
+	//     e . . . . . e      S  the start, row and column 3 here
+	//     e . . . . . e      .  the cells inside
+	//     e . . S . . e      e  the edge
+	//     e . . . . . e
+	//     e . . . . . e
+	//     e e e e e e e
+	//
 	// The way may come to the edge of the area, but not go along it.
 	if (column == 0 || row == 0 || column == m_area_size - 1 || row == m_area_size - 1)
 	{
@@ -910,6 +920,9 @@ bool t_adventure_path::read(std::streambuf& stream)
 namespace
 {
 	// How the oldest saved games have a path.
+	//
+	// The first word is that of t_adventure_path_data but for bit 19, which is
+	// visible_enemy_can_attack here. There is no enemy_can_attack, and no step_count.
 	struct t_adventure_path_data_old
 	{
 		unsigned          is_reached : 1;

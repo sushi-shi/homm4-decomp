@@ -138,6 +138,24 @@ buttons of the game. The cheat menu, which the original shows with a
 command line argument, is not there yet, and the port reports it when it is
 asked for. The cheats that a player types work as they did.
 
+### The campaign editor
+
+The original editor is a program of MFC that compiles over 100 files of the game
+again. The engine branch has all of it. This branch takes the part without
+windows: the campaign and its maps, their objects, events and scripts, the
+palettes and brushes, and what reads and writes them. They stand in
+`src/campaign_editor` and `include/campaign_editor`, and every change of them
+comes from the engine.
+
+The rule: a file of these two folders goes if it, or a header of the editor
+that it reads, names MFC, Objective Toolkit, or a handle or a message of
+Windows. [tools/removed-paths.txt](../tools/removed-paths.txt) lists what goes
+by it, with the editor's resources, HTML Help and the tables that
+cut Objective Toolkit out of the original. A new file of the engine that needs
+neither belongs in the build, another one in the list. Most of these files
+read no common header. The few that read `stdafx.h`, which names MFC on the
+engine branch, get the game's `precompiled.h` through it here.
+
 ### Merging the engine branch
 
 `engine-complete-3.0` is still compiled by Visual C++ 6.0, and its fixes

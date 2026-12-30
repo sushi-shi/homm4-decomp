@@ -5,6 +5,17 @@
   homm4 enums --open             the rows without a verdict
   homm4 enums --write            the rows into config/reviews/enums.tsv; --image editor: config/reviews/editor/enums.tsv
 
+By value, over all enumerators, constants, macros and bare numbers (enum_values.py):
+
+  homm4 enums --by-value         each value with its names, and how often it stands as a bare number
+  homm4 enums --value N          the same for one value, with every place; may be given again
+  homm4 enums --duplicates       only the values that have names in two domains
+  homm4 enums --cross-file       the members, parameters, results, variables and arrays that get one value in two files or more, as a
+                                 bare number or by names of two domains
+  homm4 enums --mixed            of these the ones where a bare number stands and a name is there for it
+  homm4 enums --min-files N      so many files instead of two; with 1 also what stands in one file
+  ... --summary                  the counts alone; --json: everything
+
     build/shared/debt/ (scan.py)    every enumeration with its values --+
     names.py                        what proves the name of its type  --+--> config/reviews/enums.tsv
     the table as it was: verdict and why, written by hand --------------+
@@ -37,7 +48,7 @@ from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
-from homm4.cleanliness import debt, names, scan
+from homm4.cleanliness import debt, enum_values, names, scan
 from homm4.core import image, tables, tsv
 from homm4.core.project import ROOT
 
@@ -142,7 +153,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("name", nargs="*")
     parser.add_argument("--open", action="store_true")
     parser.add_argument("--write", action="store_true", help=f"write {TABLE.relative_to(ROOT)}")
+    by_value = parser.add_argument_group("by value")
+    by_value.add_argument("--by-value", action="store_true")
+    by_value.add_argument("--value", action="append", type=lambda text: int(text, 0), metavar="N")
+    for option in ("--duplicates", "--cross-file", "--mixed"):
+        by_value.add_argument(option, action="store_true")
+    by_value.add_argument("--min-files", type=int, metavar="N")
+    for option in ("--summary", "--json"):
+        by_value.add_argument(option, action="store_true")
     args = parser.parse_args(argv)
+    if args.by_value or args.value or args.duplicates or args.cross_file or args.mixed or args.min_files is not None:
+        return enum_values.run(args)
     blocks = every()
     rows, lines = reviewed(blocks)
     for wanted in args.name:

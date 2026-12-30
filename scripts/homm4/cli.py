@@ -32,7 +32,7 @@ GROUPS = (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
         ("debt",           "sema.debt",                "reconstruction debt, one row for each kind",      "build/shared/; --write-readme: docs/"),
         ("name-review",    "cleanliness.names",        "names that are ours and not the original's",      "build/shared/; --write: config/, docs/"),
-        ("enums",          "cleanliness.enums",        "every enumeration, its proof and its verdict",    "--write: config/reviews/"),
+        ("enums",          "cleanliness.enums",        "every enumeration; names and numbers by value",   "build/; --write: config/reviews/"),
         ("name-guess",     "cleanliness.name_guess",   "names that fit a variable's place in .bss",       "-"),
         ("defaults",       "cleanliness.defaults",     "calls that write out a default argument",         "--fix: src/, include/"),
         ("null-constants", "cleanliness.null_constants", "spell pointer zeros NULL, by target type",     "--fix: src/, include/"),

@@ -1844,9 +1844,9 @@ void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type typ
 
 			if (update_rock_terrain(copy, point, added_id, removed_id))
 				changed.insert(point);
-			if (added_id != -1)
+			if (added_id != k_no_object)
 				added.insert(added_id);
-			if (removed_id != -1)
+			if (removed_id != k_no_object)
 				removed.insert(removed_id);
 		}
 	}
@@ -1975,7 +1975,7 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 	{
 		int next;
 
-		for (int id = map.get_first_object_id(); id != -1; id = next)
+		for (int id = map.get_first_object_id(); id != k_no_object; id = next)
 		{
 			t_level_map_point_2d pos = map.get_object_pos(id);
 

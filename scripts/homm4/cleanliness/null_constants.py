@@ -12,7 +12,6 @@ A zero in an assert stays if the debug map has this text: `m_cache != 0` is how 
 from __future__ import annotations
 
 import argparse
-import ctypes
 import re
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -32,13 +31,6 @@ CASTS = {K.CSTYLE_CAST_EXPR, K.CXX_STATIC_CAST_EXPR, K.CXX_REINTERPRET_CAST_EXPR
 DECLS = {K.VAR_DECL, K.PARM_DECL, K.FIELD_DECL}
 FUNCTIONS = {K.FUNCTION_DECL, K.CXX_METHOD, K.FUNCTION_TEMPLATE, K.CONVERSION_FUNCTION}
 TOKEN = re.compile(rb"(?<!\w)(0|NULL)(?!\w)")
-
-
-def written(location: cindex.SourceLocation) -> tuple[str, int]:
-    """The offset in a source file, in bytes even when tabs or CRLFs precede it."""
-    file, offset = cindex.c_object_p(), ctypes.c_uint()
-    cindex.conf.lib.clang_getFileLocation(location, ctypes.byref(file), None, None, ctypes.byref(offset))
-    return (cindex.File(file).name if file else "", offset.value)
 
 
 def operand_type(value) -> str:
@@ -109,7 +101,7 @@ def sites(unit, files: dict[str, bytes]):
 
     def walk(cursor):
         if cursor.kind == K.INTEGER_LITERAL:
-            name, offset = written(cursor.location)
+            name, offset, *_ = clang.written(cursor.location)
             if name in files and TOKEN.match(files[name], offset):
                 conversions[name, offset].add(target(cursor, parents))
             return

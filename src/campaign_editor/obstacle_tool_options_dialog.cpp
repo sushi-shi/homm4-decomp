@@ -92,7 +92,7 @@ BOOL t_obstacle_tool_options_dialog::OnInitDialog()
 	CBitmap bitmap;
 
 	m_fill_button.SetIcon(static_cast<HICON>(
-		LoadImage(g_app.m_hInstance, MAKEINTRESOURCE(IDI_FILL_OBSTACLE_AREA), IMAGE_ICON, 0, 0, 0)));
+		LoadImage(g_app.m_hInstance, MAKEINTRESOURCE(IDI_FILL_OBSTACLE_AREA), IMAGE_ICON, 0, 0, LR_DEFAULTCOLOR)));
 	bitmap.LoadMappedBitmap(IDB_ERASE_OBSTACLE_AREA);
 	m_erase_button.SetBitmap(bitmap);
 	bitmap.Detach();

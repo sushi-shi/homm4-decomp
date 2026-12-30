@@ -308,12 +308,12 @@ public:
 inline void t_map_window::t_impl::on_removing_adv_object(int object_id)
 {
 	if (m_selected_object_id == object_id)
-		select_object(-1);
+		select_object(k_no_object);
 }
 
 inline void t_map_window::t_impl::on_undo_or_redo()
 {
-	m_selected_object_id = -1;
+	m_selected_object_id = k_no_object;
 
 	int num_levels = m_renderer->get_adventure_map().get_num_levels();
 
@@ -1318,11 +1318,11 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 	  m_is_mouse_inside(false),
 	  m_is_brush_shown(false),
 	  m_is_dragging(false),
-	  m_selected_object_id(-1),
+	  m_selected_object_id(k_no_object),
 	  m_stamp(0),
 	  m_change_stamp(0),
 	  m_tool_tip(new CToolTipCtrl),
-	  m_tool_tip_object_id(-1),
+	  m_tool_tip_object_id(k_no_object),
 	  m_is_mouse_on_map(false)
 {
 	CWaitCursor wait_cursor;
@@ -1386,10 +1386,10 @@ t_map_window::t_impl::~t_impl()
 VA(0x005e65c0, 0x29)
 void t_map_window::t_impl::clear_tool_tip()
 {
-	if (m_tool_tip_object_id != -1)
+	if (m_tool_tip_object_id != k_no_object)
 	{
 		m_tool_tip->DelTool(&m_window, 1);
-		m_tool_tip_object_id = -1;
+		m_tool_tip_object_id = k_no_object;
 	}
 }
 
@@ -1597,7 +1597,7 @@ void t_map_window::t_impl::paste(bool at_mouse, CPoint point)
 	}
 	if (!is_visible)
 	{
-		if (m_selected_object_id != -1)
+		if (m_selected_object_id != k_no_object)
 		{
 			pos = m_adventure_map.get_object_pos(m_selected_object_id);
 			for (int distance = 2; distance > 0; distance--)
@@ -2506,7 +2506,7 @@ void t_map_window::t_impl::on_mode_changed(t_map_window_mode old_mode, t_map_win
 		break;
 	case k_map_window_select:
 		clear_tool_tip();
-		select_object(-1);
+		select_object(k_no_object);
 		break;
 	}
 
@@ -2593,10 +2593,10 @@ void t_map_window::t_impl::select_object(int object_id)
 	{
 		CClientDC dc(&m_window);
 
-		if (m_selected_object_id != -1)
+		if (m_selected_object_id != k_no_object)
 			draw_selection(dc);
 		m_selected_object_id = object_id;
-		if (object_id != -1)
+		if (object_id != k_no_object)
 			draw_selection(dc);
 	}
 }
@@ -2606,7 +2606,7 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 {
 	if (object_id == m_tool_tip_object_id)
 		return;
-	if (object_id != -1)
+	if (object_id != k_no_object)
 	{
 		clear_tool_tip();
 
@@ -3399,7 +3399,7 @@ void t_map_window::OnSize(UINT nType, int cx, int cy)
 	else if (pos.y + size.y > map_size.y)
 		pos.y = map_size.y - size.y;
 	impl.m_client.on_view_resized(*this, pos, size);
-	if (impl.m_tool_tip_object_id != -1)
+	if (impl.m_tool_tip_object_id != k_no_object)
 		impl.m_tool_tip->SetToolRect(this, 1, &CRect(0, 0, cx, cy));
 }
 
@@ -3469,7 +3469,7 @@ void t_map_window::OnPaint()
 
 			t_dc_selection<CBitmap> selection(memory_dc, impl.m_back_buffer.get());
 
-			if (impl.m_selected_object_id != -1)
+			if (impl.m_selected_object_id != k_no_object)
 				impl.draw_selection(memory_dc);
 			if (impl.m_is_brush_shown)
 				impl.draw_brush(memory_dc, clip);
@@ -3516,7 +3516,7 @@ void t_map_window::OnPaint()
 			} while (i < data->rdh.nCount);
 			if (impl.m_is_brush_shown)
 				impl.draw_brush(memory_dc, clip);
-			if (impl.m_selected_object_id != -1)
+			if (impl.m_selected_object_id != k_no_object)
 				impl.draw_selection(memory_dc);
 		}
 		else
@@ -3754,7 +3754,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 		case k_map_window_select:
 		{
 			impl.select_object(impl.get_object_at(t_screen_point(point.x, point.y)));
-			if (impl.m_selected_object_id != -1)
+			if (impl.m_selected_object_id != k_no_object)
 			{
 				int                        object_id = impl.m_selected_object_id;
 				std::auto_ptr<t_drag_data> data(new t_drag_data);
@@ -3793,7 +3793,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 VA(0x005edd00, 0x25)
 void t_map_window::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
-	if (s_mode == k_map_window_select && m_impl->m_selected_object_id != -1)
+	if (s_mode == k_map_window_select && m_impl->m_selected_object_id != k_no_object)
 		m_impl->m_doc_body.edit_object(this, m_impl->m_map_id, m_impl->m_selected_object_id);
 }
 
@@ -3874,7 +3874,7 @@ void t_map_window::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		OnEditDelete();
 		break;
 	case VK_RETURN:
-		if (m_impl->m_selected_object_id != -1)
+		if (m_impl->m_selected_object_id != k_no_object)
 			m_impl->m_doc_body.edit_object(this, m_impl->m_map_id, m_impl->m_selected_object_id);
 		break;
 	}
@@ -3951,32 +3951,32 @@ void t_map_window::OnEditDelete()
 {
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selected_object_id != -1)
+	if (impl.m_selected_object_id != k_no_object)
 		impl.m_doc_body.remove_object(impl.m_map_id, impl.m_selected_object_id);
 }
 
 VA(0x005ee220, 0x1a)
 void t_map_window::OnEditProperties()
 {
-	if (m_impl->m_selected_object_id != -1)
+	if (m_impl->m_selected_object_id != k_no_object)
 		m_impl->m_doc_body.edit_object(this, m_impl->m_map_id, m_impl->m_selected_object_id);
 }
 
 VA(0x005ee240, 0x1c)
 void t_map_window::OnUpdateEditDelete(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(m_impl->m_selected_object_id != k_no_object);
 }
 
 void t_map_window::OnUpdateEditProperties(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(m_impl->m_selected_object_id != k_no_object);
 }
 
 VA(0x005ee260, 0x59)
 void t_map_window::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	if (m_impl->m_selected_object_id != -1)
+	if (m_impl->m_selected_object_id != k_no_object)
 		track_adv_object_menu(*GetTopLevelFrame(), point);
 }
 
@@ -4022,13 +4022,13 @@ void t_map_window::OnEditCopy()
 
 void t_map_window::OnUpdateEditCut(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != k_no_object);
 }
 
 VA(0x005ee3e0, 0x37)
 void t_map_window::OnUpdateEditCopy(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != k_no_object);
 }
 
 VA(0x005ee420, 0x2b)

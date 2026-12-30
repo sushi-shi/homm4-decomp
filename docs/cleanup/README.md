@@ -21,6 +21,7 @@ homm4 debt                          # one line for each kind
 homm4 debt town_window              # the same for some units
 homm4 debt --sites "goto"           # the places of a kind; KIND:DETAIL narrows it
 homm4 debt --write-readme           # the page of all kinds, docs/todos/reconstruction_debt.md
+homm4 enums --mixed                 # places that get a value by name in one file and as a bare number in another
 ```
 
 `homm4 build --fast` prints new places of three kinds at once: devices for the inliner, bare blocks, and comparisons

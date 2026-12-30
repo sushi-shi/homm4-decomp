@@ -16,7 +16,7 @@ void t_drag_listbox::DrawInsert(int nItem)
 VA(0x004dd1f0, 0xf9)
 void t_drag_listbox::Dropped(int nSrcIndex, CPoint pt)
 {
-	DrawInsert(-1);
+	DrawInsert(LB_ERR);
 	if (nSrcIndex == LB_ERR)
 		return;
 

@@ -237,7 +237,7 @@ local t_multi_scenario_campaign_doc_body::export_text::index	0	-	1	number	counte
 local t_obstacle_brush_properties_dialog::enable_controls::count	1	-	2	amount	
 local t_obstacle_brush_properties_dialog::save_layer::fill_factor	100	-	1	amount	
 local t_obstacle_brush_properties_dialog::save_layer::outer_extension	0	-	1	amount	
-local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	no name	-1: none yet
+local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	original	-1: no layer of the brush, as in the map of the layers. An enumerator in obstacle_brush_layer_map.h turns read 0x5e4ac0 of map_window (99.993); a constant holds there, but goes by its address into this function and four of the renderers
 local t_obstacle_paint_brush::create_layer_map::total_width	1	-	1	geometry	
 local t_obstacle_paint_brush::read::count	0	-	1	number	counter or start value
 local t_obstacle_paint_brush_layer::paint::cell_count	0	-	1	number	counter or start value

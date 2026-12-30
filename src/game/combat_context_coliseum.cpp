@@ -29,7 +29,7 @@ t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero,
 
 	t_player* player = army->get_owner();
 
-	m_defending_army = new t_creature_array_wrapper(coliseum->get_map(), -1, k_creature_array_wrapper_movement);
+	m_defending_army = new t_creature_array_wrapper(coliseum->get_map(), k_no_player_number, k_creature_array_wrapper_movement);
 	m_hero_army = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), k_creature_array_wrapper_movement);
 	m_opponent = coliseum->get_opponent(*hero, player != NULL && !player->is_computer());
 	if (m_opponent->get_creature_type() == k_creature_faerie_dragon)
@@ -184,7 +184,7 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 		if (m_army == NULL)
 			return false;
 	}
-	m_defending_army = new t_creature_array_wrapper(&map, -1, k_creature_array_wrapper_movement);
+	m_defending_army = new t_creature_array_wrapper(&map, k_no_player_number, k_creature_array_wrapper_movement);
 	m_hero_army = new t_creature_array_wrapper(&map, m_army->get_owner_number(), k_creature_array_wrapper_movement);
 	if (!m_defending_army->read(stream) || !m_hero_army->read(stream))
 		return false;

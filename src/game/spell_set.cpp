@@ -12,8 +12,14 @@ namespace
 	int const k_spell_count_version_0 = 184;
 	int const k_spell_count_version_1 = 186;
 
-	// Two effects came between the spells. The columns of both tables are the number of a spell in
-	// the old version, and the spell.
+	// The columns of the two tables below.
+	enum t_conversion_column
+	{
+		k_conversion_old_number, // of the spell in the old version
+		k_conversion_spell
+	};
+
+	// Two effects came between the spells.
 	static int k_version_0_conversion[][2] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
@@ -404,8 +410,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, in
 		old_spells = get_bitset<k_spell_count_version_0>(stream);
 		for (i = 0; i < k_version_0_conversion_count; i++)
 		{
-			if (old_spells[k_version_0_conversion[i][0]])
-				spells.set(k_version_0_conversion[i][1]);
+			if (old_spells[k_version_0_conversion[i][k_conversion_old_number]])
+				spells.set(k_version_0_conversion[i][k_conversion_spell]);
 		}
 		return true;
 	}
@@ -416,8 +422,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, in
 		old_spells = get_bitset<k_spell_count_version_1>(stream);
 		for (i = 0; i < k_version_1_conversion_count; i++)
 		{
-			if (old_spells[k_version_1_conversion[i][0]])
-				spells.set(k_version_1_conversion[i][1]);
+			if (old_spells[k_version_1_conversion[i][k_conversion_old_number]])
+				spells.set(k_version_1_conversion[i][k_conversion_spell]);
 		}
 		return true;
 	}

@@ -1,5 +1,12 @@
 // A stream in memory. What is written is kept in blocks of a fixed size; reading goes through the
 // blocks in order. Only what has been flushed is seen by the reading side.
+//
+//     writer --> m_put_buffer --flush--> m_blocks:  [ 0 ] - [ 1 ] - [ 2 ] - [ 3 ]
+//                                                             ^
+//     reader <-- m_get_buffer <---------copy----------- m_current_block
+//
+// write() puts out the number of the blocks and m_block_size, and then for each block its length
+// and its bytes. All these numbers have four bytes.
 #ifndef MEMORY_BUFFER_H
 #define MEMORY_BUFFER_H
 

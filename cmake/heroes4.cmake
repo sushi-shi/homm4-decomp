@@ -76,8 +76,9 @@ set(HEROES4_RESOURCE_FOLDERS "${HOMM4_RETAIL_DIR}")
 
 # What an object of the exact build depends on besides its source.
 if(HOMM4_EXACT)
-  set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv va.h build-times.tsv)
+  set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv names-in-front.tsv va.h build-times.tsv)
   list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/cmake/")
+  list(APPEND HEROES4_EXACT_INPUTS "${PROJECT_SOURCE_DIR}/tools/heroes4/names_in_front.py")
   # The sources of heroes4_exact_only() stand for vendors' files, and get functions without code (cmake/vc6-wine.py).
   set(HEROES4_DROPPED cmake/gamespy.tsv tools/heroes4/placeholders.py)
   list(TRANSFORM HEROES4_DROPPED PREPEND "${PROJECT_SOURCE_DIR}/")

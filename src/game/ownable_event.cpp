@@ -2,6 +2,7 @@
 
 #include "ownable_event.h"
 
+#include "event_player_type.h"
 #include "player.h"
 #include "streambuf_bitset.h"
 
@@ -84,10 +85,10 @@ bool t_ownable_event::read_from_map(std::streambuf& stream, int map_format_versi
 {
 	m_players = get_bitset<k_player_color_count>(stream);
 
-	std::bitset<2> player_types = get_bitset<2>(stream);
+	std::bitset<k_event_player_type_count> player_types = get_bitset<k_event_player_type_count>(stream);
 
-	m_human_players = player_types[0];
-	m_computer_players = player_types[1];
+	m_human_players = player_types[k_event_player_human];
+	m_computer_players = player_types[k_event_player_computer];
 	return true;
 }
 

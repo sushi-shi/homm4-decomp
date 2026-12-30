@@ -23,8 +23,9 @@ namespace
 {
 	int const k_days_until_full = 7;
 	int const k_version = 1;
+	int const k_mana_vortex_subtype = 5; // the last keyword of get_mana_recharger_properties()
 
-	t_object_registration<t_adv_mana_vortex> k_registration(k_adv_object_mana_recharger, 5);
+	t_object_registration<t_adv_mana_vortex> k_registration(k_adv_object_mana_recharger, k_mana_vortex_subtype);
 }
 
 t_adv_mana_vortex::t_adv_mana_vortex(std::string const& model_name)

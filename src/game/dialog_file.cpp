@@ -8,6 +8,7 @@
 #include "button_cache.h"
 #include "compressed_filter.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "interface_help.h"
 #include "key_code.h"
@@ -152,7 +153,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 
 void t_dialog_file::cancel_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -355,7 +356,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (header.version >= k_saved_game_version_with_expansion)
 		header.expansion = get<int>(stream);
 	else
-		header.expansion = 0;
+		header.expansion = k_original_game;
 	header.random_seed = get<int>(stream);
 	if (header.version >= k_saved_game_version_with_campaign)
 	{

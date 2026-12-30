@@ -12,6 +12,14 @@ t_override_input::t_override_input()
 	common_constructor();
 }
 
+// What can call the handler, as places of the flags.
+enum
+{
+	k_key_input,
+	k_mouse_input,
+	k_character_input
+};
+
 // Never called: only some of the input calls the handler.
 t_override_input::t_override_input(std::vector<bool> const& flags)
 {
@@ -19,11 +27,11 @@ t_override_input::t_override_input(std::vector<bool> const& flags)
 
 	int size = flags.size();
 
-	if (size > 0 && flags[0] != true)
+	if (size > k_key_input && flags[k_key_input] != true)
 		m_keys_call_handler = false;
-	if (size > 1 && flags[1] != true)
+	if (size > k_mouse_input && flags[k_mouse_input] != true)
 		m_mouse_calls_handler = false;
-	if (size > 2 && flags[2] != true)
+	if (size > k_character_input && flags[k_character_input] != true)
 		m_characters_call_handler = false;
 }
 

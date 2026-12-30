@@ -4,4 +4,7 @@
 
 extern char const* k_material_keyword[];
 
+// Instead of a t_material: none is chosen yet in the dialog.
+int const k_no_material = -1;
+
 #endif

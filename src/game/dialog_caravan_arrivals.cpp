@@ -283,7 +283,7 @@ void t_dialog_caravan_arrivals::scroll(t_scrollbar* scrollbar, int position)
 				m_visible_caravan_windows[i]->set_army(m_caravans[position + i].get());
 			else
 				m_visible_caravan_windows[i]->set_army(NULL);
-			m_visible_caravan_windows[i]->select_creature(-1);
+			m_visible_caravan_windows[i]->select_creature(t_creature_array::k_no_slot);
 		}
 	}
 }

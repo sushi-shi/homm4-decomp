@@ -172,9 +172,9 @@ void t_game::initialize()
 		long          result;
 		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
-		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, 0, KEY_READ, &key);
+		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, REG_OPTION_RESERVED, KEY_READ, &key);
 		if (result != ERROR_SUCCESS)
-			exit(1);
+			exit(EXIT_FAILURE);
 
 		size = 390;
 
@@ -182,11 +182,11 @@ void t_game::initialize()
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)
-			exit(1);
+			exit(EXIT_FAILURE);
 		if (type != REG_SZ)
-			exit(1);
+			exit(EXIT_FAILURE);
 		if (_chdir(buffer) != 0)
-			exit(1);
+			exit(EXIT_FAILURE);
 	}
 	else
 		_chdir("..");
@@ -256,7 +256,7 @@ void t_game::initialize()
 
 	t_screen_point desktop_size = get_desktop_size();
 
-	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), NULL);
+	s_window = new t_gray_window(t_screen_rect(0, 0, k_medium_resolution_width, k_medium_resolution_height), NULL);
 	m_window = s_window;
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
@@ -271,32 +271,32 @@ void t_game::initialize()
 	int full_screen;
 
 	if (!get_config_value("resolution", width))
-		width = 1024;
+		width = k_medium_resolution_width;
 	switch (width)
 	{
-	case 800:
-		height = 600;
+	case k_low_resolution_width:
+		height = k_low_resolution_height;
 		break;
-	case 1024:
-		height = 768;
+	case k_medium_resolution_width:
+		height = k_medium_resolution_height;
 		break;
-	case 1280:
-		height = 1024;
+	case k_high_resolution_width:
+		height = k_high_resolution_height;
 		break;
 	default:
-		width = 1024;
-		height = 768;
+		width = k_medium_resolution_width;
+		height = k_medium_resolution_height;
 		break;
 	}
-	if (width == 1280 && !g_game_graphics_modes[2].is_available)
+	if (width == k_high_resolution_width && !g_game_graphics_modes[k_high_resolution].is_available)
 	{
-		width = 1024;
-		height = 768;
+		width = k_medium_resolution_width;
+		height = k_medium_resolution_height;
 	}
-	if (width == 1024 && !g_game_graphics_modes[1].is_available)
+	if (width == k_medium_resolution_width && !g_game_graphics_modes[k_medium_resolution].is_available)
 	{
-		width = 800;
-		height = 600;
+		width = k_low_resolution_width;
+		height = k_low_resolution_height;
 	}
 	if (!get_config_value("full_screen", full_screen))
 		full_screen = 1;
@@ -312,7 +312,7 @@ void t_game::initialize()
 	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
 
 	window->init_bink(window, "3do_logo", std::string(), std::string(), k_cinematic_frame_logo, false, 0);
-	if (window->run_modal(true) != 0)
+	if (window->run_modal(true) != t_cinematic_window::k_result_cancel)
 	{
 		window = new t_cinematic_window(t_window::get_main_window());
 		window->init_bink(window, "nwc_logo", std::string(), std::string(), k_cinematic_frame_logo, false, 0);

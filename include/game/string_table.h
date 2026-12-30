@@ -15,6 +15,14 @@ class t_string_table_const_iterator;
 class t_string_table
 {
 public:
+	// What the game reads of a row. An entry has both.
+	enum t_column
+	{
+		k_column_key,
+		k_column_text,
+		k_column_count
+	};
+
 	t_string_table()
 	{
 	}
@@ -86,7 +94,8 @@ public:
 	{
 		t_string_vector const& row = m_table->m_table[m_table->m_index[m_index]];
 
-		return std::pair<std::string, std::string>(row[0], row[1]);
+		return std::pair<std::string, std::string>(row[t_string_table::k_column_key],
+		                                           row[t_string_table::k_column_text]);
 	}
 	class t_pointer
 	{

@@ -20,6 +20,7 @@
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
 #include "null_grail_data_source.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "replace_keywords.h"
 #include "skill_type.h"
@@ -29,8 +30,27 @@
 int const k_version_with_ai_importance = 3;
 int const k_version = k_version_with_ai_importance;
 
+namespace
+{
+	// What stands at a place of the army, in a map: the campaign editor writes these numbers.
+	enum
+	{
+		k_stack_type_none = -1,
+		k_stack_type_creatures,
+		k_stack_type_hero
+	};
+
+	// The same in a saved game.
+	enum
+	{
+		k_saved_stack_type_none,
+		k_saved_stack_type_creatures,
+		k_saved_stack_type_hero
+	};
+}
+
 t_creature_array::t_creature_array()
-	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
+	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(k_unlimited_patrol_radius)
 {
 	for (int i = 0; i < k_size; i++)
 		m_stacks[i] = new t_creature_stack;
@@ -96,7 +116,7 @@ int t_creature_array::find(t_hero const* hero) const
 		if (m_stacks[i] == hero)
 			return i;
 	}
-	return -1;
+	return k_no_slot;
 }
 
 int t_creature_array::find(t_creature_type type) const
@@ -106,7 +126,7 @@ int t_creature_array::find(t_creature_type type) const
 		if (m_stacks[i]->get_creature() != NULL && m_stacks[i]->get_creature()->get_creature_type() == type)
 			return i;
 	}
-	return -1;
+	return k_no_slot;
 }
 
 t_abstract_grail_data_source const& t_creature_array::get_grail_data() const
@@ -481,6 +501,8 @@ void t_creature_array::learn_spells(t_town const* town)
 // Retail bug: a dead hero counts for the mixture, too, also in combat.
 int t_creature_array::get_morale(t_town_type alignment) const
 {
+	// For each alignment in the army beside its own: 0 for the same one, -1 for a neighbor in the
+	// circle of magic, -2 between might and magic, -5 for the two that lie opposite.
 	static int k_adjustments[] = { 0, -1, -2, -5 };
 
 	bool present[k_town_type_count];
@@ -507,6 +529,20 @@ int t_creature_array::get_morale(t_town_type alignment) const
 	return result;
 }
 
+// The army in a saved game, with the bytes of each part:
+//
+//     2         7 stacks: 1, data     4     4        1       1
+//     +---------+------+--------------+-----+--------+-------+-----------+
+//     | version | kind |  its data    | row | column | level | on bridge |  ...
+//     +---------+------+--------------+-----+--------+-------+-----------+
+//
+//          1        1        1           4
+//          +--------+--------+-----------+------------+
+//     ...  | patrol | radius | formation | importance |
+//          +--------+--------+-----------+------------+
+//
+// The kind is k_saved_stack_type_none for an empty place, which has no data, or one of the two
+// behind it. The four numbers in the middle are the place where the army began.
 bool t_creature_array::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, k_version);
@@ -516,7 +552,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (creature != NULL)
 		{
-			put<unsigned char>(stream, 1);
+			put<unsigned char>(stream, k_saved_stack_type_creatures);
 			creature->write(stream);
 			continue;
 		}
@@ -525,11 +561,11 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (hero != NULL)
 		{
-			put<unsigned char>(stream, 2);
+			put<unsigned char>(stream, k_saved_stack_type_hero);
 			hero->write(stream);
 			continue;
 		}
-		put<unsigned char>(stream, 0);
+		put<unsigned char>(stream, k_saved_stack_type_none);
 	}
 	put<long>(stream, m_initial_location.row);
 	put<long>(stream, m_initial_location.column);
@@ -554,13 +590,13 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 
 		switch (get<unsigned char>(stream))
 		{
-		case 0:
+		case k_saved_stack_type_none:
 			m_stacks[i] = new t_creature_stack;
 			break;
-		case 1:
+		case k_saved_stack_type_creatures:
 			m_stacks[i] = new t_creature;
 			break;
-		case 2:
+		case k_saved_stack_type_hero:
 			m_stacks[i] = new t_hero;
 			break;
 		default:
@@ -625,13 +661,13 @@ namespace
 
 		switch (kind)
 		{
-		case -1:
+		case k_stack_type_none:
 			result = new t_creature_stack;
 			break;
-		case 0:
+		case k_stack_type_creatures:
 			result = new t_creature;
 			break;
-		case 1:
+		case k_stack_type_hero:
 			result = new t_hero;
 			break;
 		default:
@@ -705,7 +741,7 @@ int t_creature_array::get_experience_value() const
 	int result = 0;
 
 	for (int i = 0; i < k_size; i++)
-		result += m_stacks[i]->get_experience_value(-1);
+		result += m_stacks[i]->get_experience_value(k_whole_stack);
 	return result;
 }
 
@@ -1170,7 +1206,7 @@ void t_creature_array::set_patrol_type(t_patrol_type type)
 
 bool t_creature_array::is_in_patrol_radius(t_adv_map_point const& point) const
 {
-	if (m_patrol_radius != -1)
+	if (m_patrol_radius != k_unlimited_patrol_radius)
 	{
 		int rows = point.row - m_initial_location.row;
 		int columns = point.column - m_initial_location.column;
@@ -1501,7 +1537,7 @@ static int choose_slot(t_creature_array const& army, t_creature_type type, int c
 		if (army[slots[i]].can_add(type))
 			return slots[i];
 	}
-	return -1;
+	return t_creature_array::k_no_slot;
 }
 
 void add_start_creature(t_creature_array& army, t_town_type town, t_town_building building)

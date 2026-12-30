@@ -1,4 +1,6 @@
 // The game itself and its two additions.
+//
+// That is ours, not proven.
 #ifndef EXPANSION_VERSION_H
 #define EXPANSION_VERSION_H
 

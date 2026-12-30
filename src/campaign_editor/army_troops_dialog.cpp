@@ -88,7 +88,7 @@ void t_army_troops_listbox::Dropped(int nSrcIndex, CPoint pt)
 {
 	if (nSrcIndex != LB_ERR && !m_client.can_drag(*this, nSrcIndex))
 	{
-		DrawInsert(-1);
+		DrawInsert(LB_ERR);
 		return;
 	}
 	t_drag_listbox::Dropped(nSrcIndex, pt);

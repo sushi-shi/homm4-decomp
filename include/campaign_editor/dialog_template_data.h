@@ -41,12 +41,18 @@ private:
 class t_dialog_template_data
 {
 public:
+	// What find_item gives without such a control.
+	enum
+	{
+		k_no_item = -1
+	};
+
 	explicit t_dialog_template_data(UINT id);
 	~t_dialog_template_data();
 
 	// Writes the dialog as a template that CDialog::InitModalIndirect and CreateIndirect take.
 	void               create_template(t_dialog_template& result) const;
-	// The index of the control with this number, or -1.
+	// The index of the control with this number, or k_no_item.
 	static int         find_item(t_dialog_template_data const& data, int id);
 	int                get_item_count() const;
 	std::string const& get_item_text(int index) const;

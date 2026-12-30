@@ -325,8 +325,8 @@ void t_army_dialog::get_artifact_pile_position(t_adv_map_point& point, t_counted
 void t_army_dialog::update_scroll_buttons(int limits)
 {
 	assert(m_army_up_button && m_army_down_button);
-	m_army_up_button->set_visible(!(limits & 1));
-	m_army_down_button->set_visible(!(limits & 2));
+	m_army_up_button->set_visible(!(limits & t_army_list_window::k_shows_first_army));
+	m_army_down_button->set_visible(!(limits & t_army_list_window::k_shows_last_army));
 }
 
 void t_army_dialog::drop_graveyard_artifacts()

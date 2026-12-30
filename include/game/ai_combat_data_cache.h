@@ -10,6 +10,7 @@
 #include "attack_angle.h"
 #include "combat_creature_list.h"
 #include "combat_path_finder_base.h"
+#include "combat_side.h"
 #include "combat_terrain_map.h"
 #include "isometric_map.h"
 #include "owned_ptr.h"
@@ -63,7 +64,7 @@ public:
 	t_combat_terrain_map const&   get_terrain_map(int footprint_size);
 	double                        get_total_combat_value(bool defender)
 	{
-		if (m_total_combat_values[0] < 0.0)
+		if (m_total_combat_values[k_combat_side_attacker] < 0.0)
 			generate_total_combat_values();
 		return m_total_combat_values[defender];
 	}
@@ -149,7 +150,7 @@ private:
 	t_creature_effect_map                   m_unknown_12c; // Never read
 	int                                     m_unknown_13c[2]; // Never read: new_action sets these four to -1
 	int                                     m_unknown_144[2]; // Never read
-	int                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
+	int                                     m_losses_without_spells[k_combat_side_count]; // the dead of both sides if this side casts no spells and the other does
 	t_interference_map                      m_creature_interferes_with;
 	t_isometric_map<double>                 m_influence_map;
 	bool                                    m_influence_map_is_valid;
@@ -157,9 +158,9 @@ private:
 	t_owned_ptr<t_combat_path_blockage_map> m_blockage_map;
 	t_creature_number_map                   m_unknown_1a8; // Never read: new_action clears it
 	t_obstacle_map_map                      m_obstacle_maps; // by the size of the footprint
-	bool                                    m_retaliation_weight_reductions_are_valid[2][2]; // for each side, melee and ranged
+	bool                                    m_retaliation_weight_reductions_are_valid[k_combat_side_count][2]; // for each side, melee and ranged
 	t_terrain_map_map                       m_terrain_maps;
-	double                                  m_total_combat_values[2];
+	double                                  m_total_combat_values[k_combat_side_count];
 	t_turns_to_combat_map                   m_turns_to_combat; // Never read: new_action clears it
 };
 

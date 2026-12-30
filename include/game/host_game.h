@@ -21,10 +21,10 @@ extern t_external_string const k_text_valid_player_name;
 class t_host_game : public t_window
 {
 public:
-	// The results of the modal dialog, 0 after a cancel.
-	enum t_result
+	enum t_result // what run_modal() returns
 	{
-		k_result_new_game = 1,
+		k_result_cancel,
+		k_result_new_game,
 		k_result_load_game
 	};
 

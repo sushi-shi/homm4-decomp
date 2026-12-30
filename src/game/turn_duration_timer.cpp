@@ -8,6 +8,7 @@
 #include "army_mover.h"
 #include "format_string.h"
 #include "game_time.h"
+#include "screen_resolution.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 
@@ -24,7 +25,7 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	int           width = frame->get_parent()->get_width();
 	t_screen_rect rect;
 
-	if (width == 800)
+	if (width == k_low_resolution_width)
 		rect = t_screen_rect(t_screen_point(25, 25), t_screen_point(175, 175));
 	else
 		rect = t_screen_rect(t_screen_point(70, 25), t_screen_point(230, 200));

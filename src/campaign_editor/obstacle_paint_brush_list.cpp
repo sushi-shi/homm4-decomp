@@ -57,6 +57,14 @@ bool t_obstacle_paint_brush_list::read(std::streambuf& stream, t_adv_object_sour
 	return true;
 }
 
+// All versions stand in front, so the parts have none. The numbers are the bytes:
+//
+//   version of the list, brush, layer, entry   2 each
+//   version of the objects                     4
+//   count of the brushes                       4
+//     +- brush: name, description, count of the layers 2
+//          +- layer: extension 1, width 2, fill factor 1, count of the entries 4
+//               +- entry: object, weight 4
 bool t_obstacle_paint_brush_list::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, k_version);

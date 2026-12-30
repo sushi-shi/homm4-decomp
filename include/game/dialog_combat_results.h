@@ -6,6 +6,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
 
@@ -22,7 +23,7 @@ public:
 	// `defender` tells the side of the player who reads it. The armies, their losses and their
 	// leaders are those of the attacker and then of the defender.
 	t_combat_results_dialog(t_window* window, t_creature_array** armies, bool defender, t_creature_array* losses,
-	                        t_combat_result result, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
+	                        t_combat_result result, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[k_combat_side_count],
 	                        t_combat_escape_data const& escape_data);
 
 protected:
@@ -38,11 +39,11 @@ protected:
 	void           initialize(t_combat_escape_data const& escape_data);
 	void           ok_clicked(t_button* button);
 
-	t_creature_array*               m_armies[2];
+	t_creature_array*               m_armies[k_combat_side_count];
 	t_cached_ptr<t_bitmap_group>    m_creature_bitmaps; // only so they stay in memory
 	t_cached_ptr<t_bitmap_group>    m_unused_bitmaps;   // Unused
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
-	t_counted_ptr<t_creature_stack> m_leaders[2];
+	t_counted_ptr<t_creature_stack> m_leaders[k_combat_side_count];
 	t_creature_array*               m_losses;
 	t_window*                       m_window; // Never read
 	bool                            m_is_defender;

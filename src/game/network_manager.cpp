@@ -32,8 +32,9 @@ t_network_message_processor_registration::~t_network_message_processor_registrat
 static int const k_max_payload = 0x1400; // in bytes: the greatest piece of a message that is sent at once
 
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(0), m_handler(NULL), m_is_connected(false),
-	  m_host_search_finished(true), m_host_search_operation(0), m_local_player_id(0), m_max_payload(k_max_payload), m_messages_suspended(false)
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(k_no_async_operation), m_handler(NULL),
+	  m_is_connected(false), m_host_search_finished(true), m_host_search_operation(k_no_async_operation),
+	  m_local_player_id(k_no_network_player), m_max_payload(k_max_payload), m_messages_suspended(false)
 {
 }
 
@@ -172,7 +173,7 @@ long t_network_manager::handle_message(unsigned long message_id, void* message)
 		{
 			// Never read: neither the member nor the message.
 			m_host_search_finished = true;
-			m_host_search_operation = 0;
+			m_host_search_operation = k_no_async_operation;
 			add_message(new t_network_message(k_message_host_search_finished));
 		}
 		break;
@@ -382,7 +383,7 @@ void t_network_manager::remove_message_processor(t_network_message_processor* pr
 
 void t_network_manager::disconnect()
 {
-	m_local_player_id = 0;
+	m_local_player_id = k_no_network_player;
 	m_accepts_players = false;
 	if (m_handler != this)
 		m_handler = NULL;
@@ -392,7 +393,7 @@ void t_network_manager::disconnect()
 void t_network_manager::terminate()
 {
 	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_async_operation))
-		m_async_operation = 0;
+		m_async_operation = k_no_async_operation;
 	clear_pending_messages();
 	m_processors.clear();
 	disconnect();
@@ -428,7 +429,7 @@ unsigned long t_network_manager::get_host_player_id() const
 {
 	if (m_peer.get() != NULL)
 		return m_peer->get_host_player_id();
-	return 0;
+	return k_no_network_player;
 }
 
 bool t_network_manager::get_local_ip_address(std::string& result) const

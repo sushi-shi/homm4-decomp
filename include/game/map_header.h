@@ -17,6 +17,17 @@ class t_progress_handler;
 extern t_external_string const k_default_loss_condition;
 extern t_external_string const k_default_victory_condition;
 
+// What a map begins with in the newest version. The numbers are bytes, a text has its length in two
+// bytes in front of its letters, and what stands in brackets follows only if the flag is set:
+//
+//     2 version | 2 expansion | 2 size | 1 level_count | 4 terrain_random_seed | 1 player_count
+//     for each player:
+//         1 color | 1 can_be_human | 1 skipped | 1 version of the set, 0 | 1 alignments, a bit each
+//     text name | 1 difficulty | text description
+//     2 version of the teams, 0 | 1 number of teams | for each team: 1 its colors, a bit each
+//     1 flag [text loss_condition] | 1 flag [text victory_condition]
+//     1 standard_victory_condition | 1 flag [prologue] | 1 flag [epilogue]
+//     text carryover_description | 1 is_multiplayer
 class t_map_header
 {
 public:

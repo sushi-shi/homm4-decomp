@@ -331,6 +331,16 @@ void t_adv_object_palette_metagroup::remove_viewer(t_adv_object_palette_metagrou
 	m_viewers.erase(viewer);
 }
 
+// The file with the palettes. Each part begins with a version of its own and has its count in two
+// bytes in front of what it contains:
+//
+//   version | expansion | count
+//     +- group: version | name | count
+//     |    +- palette: version | name | count
+//     |    |    +- object, as a text with its length in front
+//     |    |    +- object
+//     |    +- palette ...
+//     +- group ...
 bool t_adv_object_palette_metagroup::write(std::streambuf& stream) const
 {
 	try

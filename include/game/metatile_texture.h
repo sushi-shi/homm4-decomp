@@ -4,6 +4,12 @@
 // its tiles is a diamond of 64 by 32 pixels. A tile keeps only the rows inside of the diamond,
 // column after column. A column is made of runs: the first is transparent and only its length is
 // stored, the next has a length and that many pixels, and so on in turns.
+//
+//     +---+---+-----------+---+---+-------+----
+//     | 2 | 5 | p p p p p | 1 | 3 | p p p | ...   two rows without, five with a pixel, ...
+//     +---+---+-----------+---+---+-------+----
+//
+// Each length is one byte and so is p, the index of a color in m_palette.
 #ifndef METATILE_TEXTURE_H
 #define METATILE_TEXTURE_H
 

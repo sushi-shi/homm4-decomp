@@ -186,7 +186,7 @@ void t_dialog_combat_creature::create_stats_icons()
 	set_help(window, creature_help, "blessed_spells");
 	for (int i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
 		rect += position;
 		rect += origin;

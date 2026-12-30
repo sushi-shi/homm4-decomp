@@ -10,6 +10,17 @@
 
 // An object that is larger than the thumbnail is drawn whole and then made smaller.
 //
+// The object stands in the middle of a picture that has the proportions of the thumbnail. The
+// larger side of the object gives that picture its size:
+//
+//   +-------------+
+//   |             |                       +-------+
+//   |#############|                       |       |
+//   |## object ###|  --- StretchBlt --->  |#######|
+//   |#############|                       |       |
+//   |             |                       +-------+
+//   +-------------+
+//
 // Computing both offsets in the point constructor is ours, not proven.
 std::auto_ptr<t_abstract_bitmap<unsigned short> > create_object_thumbnail(t_editor_adv_object const& object, bool is_selected,
                                                                           t_screen_point const& size)

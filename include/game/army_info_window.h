@@ -69,7 +69,7 @@ protected:
 	t_text_window*                       m_ranged_attack_text;
 	t_text_window*                       m_ranged_defense_text;
 	t_skill_mastery                      m_information_level;
-	int                                  m_selected; // the place of the creature, -1 for none
+	int                                  m_selected; // the place of the creature, or k_no_slot
 	t_text_window*                       m_shots_text;
 	t_text_window*                       m_spell_points_text;
 	t_text_window*                       m_speed_text;

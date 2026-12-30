@@ -179,7 +179,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		set_help(m_displays[i].town.get(), help, "current_town");
 	}
 	for (; i < k_display_count; i++)
-		m_displays[i].hero = -1;
+		m_displays[i].hero = k_no_hero;
 
 	t_screen_rect parent_rect = parent->get_client_rect();
 	t_screen_rect rect = m_bitmaps->get_rect();
@@ -197,7 +197,7 @@ void t_dialog_choose_lord::close_dialog()
 
 void t_dialog_choose_lord::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -237,7 +237,7 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 		replacer.add_keyword("%governer", lord->get_name(false));
 		ok_dialog(replacer(k_text_failed));
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
@@ -260,7 +260,7 @@ void t_dialog_choose_lord::update_display(int index)
 {
 	assert(index >= 0 && index < k_display_count);
 	assert(m_displays[index].hero == -1 || index < m_heroes.size());
-	if (m_displays[index].hero == -1)
+	if (m_displays[index].hero == k_no_hero)
 		return;
 	assert(m_displays[index].hero < m_heroes.size());
 	m_displays[index].town->set_visible(true);

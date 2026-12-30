@@ -40,10 +40,34 @@ exact build adds what the sources do not say:
 | --- | --- | --- |
 | Folders and clock | yours | those of the original build: `C:\Work\game`, December 2002 |
 | Lines | the files as they are | copies with empty lines, where [a table](../cmake/exact-lines.tsv) asks for them |
+| Names in front | counted as the files have them | for 3 files of the game and 2 files of the campaign editor [some more](#what-the-compiler-is-told), as [a table](../cmake/names-in-front.tsv) says |
 | Compiler | Visual C++ 6.0 SP5, the one of the game, for everything | also the older ones that the libraries came from: Visual C++ 6.0 SP3 for zlib, Visual C++ 5.0 for [SmartHeap](../vendor/smartheap-6.01/README.md). The one object of Miles gets the signature of its compiler |
 | GameSpy's library | left out | a few C files with its data, and its lost functions without code |
 | Linker | the linker of Visual C++, which reads the objects of the compiler | a copy of it, which reads copies of some objects: [four tables](#what-the-linker-is-told) are written into them |
 | Result | a game that runs | the original file |
+
+## What the compiler is told
+
+The compiler numbers every name that it reads, and the number of a variable
+can decide which of two equal loads or registers comes first. So the code of a
+few functions depends on how many names the headers in front of them have. The
+names of most headers are not known, so ours have another number of them than
+the original's had, and no source can say the right one.
+
+Two tables say it, [names-in-front.tsv](../cmake/names-in-front.tsv) for the
+game and [another one](../cmake/campaign_editor/names-in-front.tsv) for the
+campaign editor: a source, and how many names more the compiler has to count
+in front of it. The exact build compiles these sources with a copy of your
+`C1XX.DLL`, in the folder `vc6-wine/told` of the build. The copy has another
+number in its data, and 25 bytes of ours that add the same number to the
+count that comes out of the precompiled header
+([names_in_front.py](../tools/heroes4/names_in_front.py)). No name is declared
+for it, and the files of the compiler stay as they are.
+
+The usual build is told nothing. So these differ there from the original:
+3 functions of the game and 3 functions of the campaign editor.
+They have the same source, and a few instructions in them stand in another
+order or use another register. The game does the same with and without it.
 
 ## What the linker is told
 
@@ -93,8 +117,8 @@ says how the tables are made and what would shorten each.
 
 ## What else is ours
 
-Every function of the game compiles to the machine code of the original. A few
-things in the source are known to be ours, in both builds:
+Every function of the game compiles to the machine code of the original in the
+exact build. A few things in the source are known to be ours, in both builds:
 
 - **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
   They make no code, but without them the compiler writes other code for the

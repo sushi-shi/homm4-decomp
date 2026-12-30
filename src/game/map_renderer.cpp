@@ -1,12 +1,12 @@
 // Draws the adventure map: the ground, the objects, the darkness over what a team does not see, and
 // the frame around the map.
 //
-// The map is a square that stands on a corner. So the view, a rectangle, has an upper and a lower
-// margin with a zigzag border to the outermost tiles. The margins show the texture of the darkness.
+// The map is a square that stands on a corner, and its view cuts the outermost tiles in half. The
+// margins are what the ground leaves free above and below. They show the texture of the darkness.
 //
-//      +--------------+  top edge of the view
-//      |  /\  /\  /\  |  the border goes over the corners of the outermost tiles
-//      | /  \/  \/  \ |
+//      +----------------+  k_max_tile_height above the level ground
+//      |  __/\__        |  the border runs through the middle of the outermost tiles:
+//      |_/      \_______|  straight on level ground, and higher where they lie on a hill
 //
 #include "precompiled.h"
 
@@ -35,6 +35,7 @@
 #include "game_time.h"
 #include "idle_processor.h"
 #include "installed_expansion.h"
+#include "map_level.h"
 #include "metatile_map.h"
 #include "obstacle_brush_layer_colors.h"
 #include "obstacle_brush_layer_map.h"
@@ -424,8 +425,20 @@ namespace map_renderer_details
 		return m_map_renderers.size();
 	}
 
-	// The points with even numbers are corners of the outermost tiles; the others lie in
-	// the middle of their edges.
+	// The points with even numbers are the left and right corners of the outermost tiles, which the
+	// border cuts in half. The others lie in the middle of these tiles, at the mean height of the
+	// upper and the lower corner. The upper border of a map with six tiles on a side:
+	//
+	//     point     0     1     2     3     4     5     6
+	//                    /\          /\          /\
+	//                  /    \      /    \      /    \
+	//               +     *     +     *     +     *     +     y 0 of the map's view
+	//                  \    /      \    /      \    /
+	//                    \/          \/          \/
+	//     vertex  (3, 0)      (2, 1)      (1, 2)      (0, 3)
+	//     tile          (2, 0)      (1, 1)      (0, 2)
+	//
+	// The lower border is the same with (3, 3) added to each.
 	void t_internal_map_data::compute_margin_point_heights()
 	{
 		int size = m_adventure_map.get_size();
@@ -1200,7 +1213,7 @@ namespace
 		case k_passability_color_water:
 			return g_water_color;
 		default:
-			return 0;
+			return k_black;
 		}
 	}
 
@@ -1878,8 +1891,9 @@ void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_ter
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
                                t_abstract_adventure_map const& adventure_map)
 	: t_idle_processor(1, k_minimum_idle_delay), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
-	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(0), m_view_pos(0, -k_max_tile_height), m_view_size(0, 0),
-	  m_origin(0, 0), m_team_view(-1), m_view_passability(false)
+	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(k_map_level_surface),
+	  m_view_pos(0, -k_max_tile_height), m_view_size(0, 0), m_origin(0, 0), m_team_view(k_team_view_everything),
+	  m_view_passability(false)
 {
 	m_internal_map_list = get_internal_map_list();
 
@@ -2259,7 +2273,7 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() < 0)
 			return;
@@ -2317,7 +2331,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() <= 0)
 			return;
@@ -2331,7 +2345,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() <= 0)
 			return;
@@ -2447,7 +2461,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 
 		if (fill_rect.top < view_rect.bottom + height)
 			fill_rect.top = view_rect.bottom + height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.bottom = fill_rect.top;
 		if (rect.height() <= 0)
 			return;
@@ -2461,7 +2475,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() <= 0)
 			return;
@@ -2527,7 +2541,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() < 0)
 			return;
@@ -2758,7 +2772,7 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() < 0)
 			return;
@@ -3003,7 +3017,7 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() < 0)
 			return;
@@ -3061,7 +3075,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() <= 0)
 			return;
@@ -3075,7 +3089,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 
 		if (fill_rect.right > view_rect.left - width)
 			fill_rect.right = view_rect.left - width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.left = fill_rect.right;
 		if (rect.width() <= 0)
 			return;
@@ -3201,7 +3215,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 
 		if (fill_rect.bottom > view_rect.top - height)
 			fill_rect.bottom = view_rect.top - height;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.top = fill_rect.bottom;
 		if (rect.height() <= 0)
 			return;
@@ -3215,7 +3229,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 
 		if (fill_rect.left < view_rect.right + width)
 			fill_rect.left = view_rect.right + width;
-		fill(*m_back_buffer, fill_rect, 0);
+		fill(*m_back_buffer, fill_rect, k_black);
 		rect.right = fill_rect.left;
 		if (rect.width() <= 0)
 			return;
@@ -3969,7 +3983,8 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 	if (m_obstacle_brush_layer_map != NULL)
 	{
 		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
-		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
+		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1,
+		                                      t_obstacle_brush_layer_map::k_no_layer);
 
 		points.swap(get_differing_points(layers, no_layers));
 		m_obstacle_brush_layer_map = NULL;
@@ -4168,7 +4183,8 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 		points.swap(get_differing_points(old_layers, layers));
 	}
 	else
-		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)));
+		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1,
+		                                                              t_obstacle_brush_layer_map::k_no_layer)));
 	m_obstacle_brush_layer_map = new t_obstacle_brush_layer_map(layer_map);
 
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
@@ -4211,14 +4227,14 @@ t_map_renderer::~t_map_renderer()
 {
 }
 
-// The number of the object that is drawn at the point, or -1. In a margin, where there is no tile,
-// the darkness itself tells whether the team has seen anything there.
+// The number of the object that is drawn at the point, or k_no_object. In a margin, where there is
+// no tile, the darkness itself tells whether the team has seen anything there.
 int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_abstract_exclude_func const& is_excluded) const
 {
 	t_impl const& impl = *m_impl;
 
 	if (impl.m_team_view == k_team_view_nothing)
-		return -1;
+		return k_no_object;
 	if (impl.m_team_view >= 0)
 	{
 		t_tile_visibility visibility = k_tile_visible;
@@ -4247,13 +4263,13 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 				visibility = k_tile_unexplored;
 		}
 		if (visibility == k_tile_unexplored)
-			return -1;
+			return k_no_object;
 	}
 
 	t_screen_point cell_point = (impl.m_view_pos + point) >> k_view_cell_shift;
 
 	if (!impl.m_map.is_valid_view_cell(impl.m_view_level, cell_point))
-		return -1;
+		return k_no_object;
 
 	t_adventure_map_view_cell const& cell = impl.m_map.get_view_cell(impl.m_view_level, cell_point);
 
@@ -4278,7 +4294,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 		if (object.hit_test(impl.get_last_update_time(object_id, object), point - pos))
 			return object_id;
 	}
-	return -1;
+	return k_no_object;
 }
 
 // Never called: only the editor calls it. The point of the map that lies

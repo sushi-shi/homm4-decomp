@@ -137,6 +137,7 @@ adventure_path_finder	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@
 adventure_sounds	??4t_sound_cache@@QAEAAV0@ABV0@@Z
 adventure_spell	??_Gt_mire_targeter@?%c:\work\game\adventure_spell.cpp@@UAEPAXI@Z
 adventure_spell_effect	?draw_shadow_to@t_adventure_spell_effect@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z
+adventure_spell_effect	?get_rect@t_adventure_spell_effect@@$4PPPPPPPM@A@BE?AUt_screen_rect@@K@Z
 adventure_spell_effect	?get_subimage_depth_offset@t_adventure_spell_effect@@UBEHH@Z
 adventure_treasure_map	??0?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@ABV?$t_shared_ptr@V?$t_dib_section@G@@@@@Z
 adventure_treasure_map	?on_view_moved@t_adventure_treasure_map@@MAEXHABUt_screen_point@@0@Z
@@ -320,7 +321,6 @@ libcmt/a_cmp	_strncnt
 libcmt/frame	?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 libcmt/initcoll	___init_collate
 libcmt/rtti	??_G__non_rtti_object@@UAEPAXI@Z
-libcpmt/wiostrea	?flush@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEAAV12@XZ
 libcpmt/wlocale	??1?$moneypunct@G$00@std@@UAE@XZ
 libcpmt/wlocale	??1?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@UAE@XZ
 libcpmt/wlocale	?curr_symbol@?$_Mpunct@G@std@@QBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ

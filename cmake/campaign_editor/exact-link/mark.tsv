@@ -5,5 +5,6 @@
 # original: the value there, 5 with the mark and 1 without. This is the one table that changes data of an object: one number in
 # the copy that the linker reads.
 unit	name	original
-adv_actor_model_cache	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	1
-adv_actor_model_cache	??_R3t_cache_data@?%C:\Work\campaign_editor\adv_actor_model_cache.cpp146657238@@8	5
+abstract_adv_actor	??_R3?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@8	5
+abstract_adv_actor	??_R3?$t_abstract_resource_cache_data@Vt_animation@@@@8	1
+actor_sequence_cache	??_R3t_sequence_cache_data@?%C:\Work\campaign_editor\actor_sequence_cache.cpp63827865@@8	1

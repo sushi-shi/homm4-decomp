@@ -125,6 +125,11 @@ long t_combat_header_table::size() const
 }
 
 // Never called.
+//
+//     4       4     4      4      4        4       for each obstacle: 4, its name, its model
+//     +-------+-----+------+------+--------+-------+--------+------+-------+-----
+//     | month | day | year | hour | minute | count | length | name | model | ...
+//     +-------+-----+------+------+--------+-------+--------+------+-------+-----
 bool t_combat_header_table::write(std::streambuf& stream) const
 {
 	try

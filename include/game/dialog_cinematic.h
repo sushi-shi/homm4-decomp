@@ -28,6 +28,12 @@ enum t_cinematic_frame
 class t_cinematic_window : public t_window
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel, // by a key or a mouse button
+		k_result_end
+	};
+
 	t_cinematic_window(t_window* parent);
 
 	void cancel();

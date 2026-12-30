@@ -11,6 +11,7 @@
 #include "combat_ai.h"
 #include "combat_creature.h"
 #include "combat_creature_list.h"
+#include "combat_side.h"
 #include "combat_spell_registration.h"
 #include "combat_spell_single_target.h"
 #include "elements_of.h"
@@ -182,7 +183,7 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	bool                             defender = caster->get_controller();
-	double                           side_weights[2] = { 0.0, 0.0 };
+	double                           side_weights[k_combat_side_count] = { 0.0, 0.0 };
 
 	for (; iterator != end; iterator++)
 	{

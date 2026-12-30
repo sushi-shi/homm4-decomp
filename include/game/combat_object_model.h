@@ -24,7 +24,7 @@ public:
 	};
 
 	t_combat_object_model_root()
-		: m_height(0), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
+		: m_height(k_min_height), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
 	{
 		m_blocks_movement = false;
 		m_can_be_destroyed = false;
@@ -127,6 +127,15 @@ public:
 	{
 	}
 
+	// Version 2 of the properties in a file, with the bytes of each part:
+	//
+	//     2         1      1         1        1        1          5       2      string
+	//     +---------+------+---------+--------+--------+----------+-------+------+---------+
+	//     | version | rows | columns | height | frames | underlay | flags | type | keyword |
+	//     +---------+------+---------+--------+--------+----------+-------+------+---------+
+	//
+	// The frames are those of a second. The flags, a byte each: blocks movement, can be destroyed,
+	// can be summoned, hinders movement, obscures vision.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

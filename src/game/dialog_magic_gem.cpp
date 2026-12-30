@@ -190,13 +190,13 @@ void t_dialog_magic_gem::close_click(t_button* button)
 	std::string                   text = m_text;
 
 	give_hero_gem_bonus(m_hero, m_type, dialog);
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
 void t_dialog_magic_gem::cancel_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

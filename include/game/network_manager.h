@@ -21,6 +21,13 @@ class t_network_application_description;
 class t_network_message_processor;
 class t_network_peer;
 
+// The number of all players of a game, for send(). It is that of DirectPlay, whose header calls it
+// DPNID_ALL_PLAYERS_GROUP.
+unsigned long const k_all_network_players = 0;
+
+// The number of nobody, or of nobody yet: DirectPlay gives no player the number of all.
+unsigned long const k_no_network_player = 0;
+
 // Hears what happens to a connection.
 class t_notification_handler
 {

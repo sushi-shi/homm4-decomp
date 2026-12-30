@@ -314,7 +314,7 @@ static void read_traits()
 	t_cached_ptr<t_table> table = g_building_table.get();
 	std::string           keyword;
 	bool                  in_block = false;
-	int                   town = 0;
+	int                   town = k_town_life;
 	t_table::iterator     row = table->begin();
 
 	for (row++; row != table->end(); row++)

@@ -28,6 +28,13 @@ t_bitmap_group_cache k_teleporter_icons("icons.teleporter"); // Unused
 
 int const k_exits_shown = 3;
 
+// What run_modal() returns. Nobody asks for it, all callers take the exit.
+enum
+{
+	k_result_cancel,
+	k_result_ok
+};
+
 t_mini_map_marker_window::t_mini_map_marker_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
                                                    t_adventure_map_window* adventure_map_window, t_window* parent)
 	: t_window(k_opaque, parent), t_mini_map_renderer(adventure_map, adventure_map_window->get_frame()->get_team_view()),
@@ -106,13 +113,13 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_first_exit = 0;
 	if (exits.size() == 0)
 	{
-		m_selected_map = -1;
+		m_selected_map = k_no_exit;
 		return;
 	}
 	if (exits.size() == 1)
 	{
 		m_selected_map = selected;
-		m_modal_result = 1;
+		m_modal_result = k_result_ok;
 		return;
 	}
 	m_selected_map = 0;
@@ -258,8 +265,8 @@ void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, in
 	show_exits(m_first_exit);
 }
 
-// Retail bug: after a cancel this is -1 only while the first exits are shown. Otherwise it is the
-// exit before the first one shown, and the army is sent there.
+// Retail bug: after a cancel this is k_no_exit only while the first exits are shown. Otherwise it
+// is the exit before the first one shown, and the army is sent there.
 int t_dialog_teleporter_entrance::get_selected_exit()
 {
 	return m_first_exit + m_selected_map;
@@ -277,14 +284,14 @@ void t_dialog_teleporter_entrance::map_clicked(t_button* button, int index)
 
 void t_dialog_teleporter_entrance::ok_click(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
 void t_dialog_teleporter_entrance::close_click(t_button* button)
 {
-	m_selected_map = -1;
-	m_modal_result = 0;
+	m_selected_map = k_no_exit;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

@@ -101,7 +101,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_army(army)
 {
 	m_ring_bitmaps = g_creature_rings.get();
-	m_selected_slot = -1;
+	m_selected_slot = t_creature_array::k_no_slot;
 	m_scouting_level = scouting_level;
 
 	t_bitmap_layer const* ring_images[k_ring_rows][k_ring_columns];
@@ -203,7 +203,7 @@ void t_creature_info_window::update()
 			portrait.m_portrait->set_help_balloon_text("");
 		}
 		set_cursor(get_cursor(false));
-		select_creature(-1);
+		select_creature(t_creature_array::k_no_slot);
 		return;
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -255,7 +255,7 @@ void t_creature_info_window::update()
 	if (m_selected_slot >= 0)
 	{
 		if ((*m_army)[m_selected_slot].get_number() == 0)
-			select_creature(-1);
+			select_creature(t_creature_array::k_no_slot);
 	}
 }
 
@@ -296,7 +296,7 @@ void t_creature_info_window::select_first()
 			break;
 	}
 	if (i == t_creature_array::k_size)
-		i = -1;
+		i = t_creature_array::k_no_slot;
 	select_creature(i);
 }
 

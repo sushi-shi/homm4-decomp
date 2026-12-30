@@ -22,13 +22,13 @@ t_color_count* t_palette_creator::find(t_pixel_24 const& color, bool add)
 
 		t_color_count* current = m_table[hash][middle];
 
-		if (((current->m_color[0] << 16) | (current->m_color[1] << 8) | current->m_color[2]) < key)
+		if (((current->m_color[k_axis_red] << 16) | (current->m_color[k_axis_green] << 8) | current->m_color[k_axis_blue]) < key)
 			low = middle + 1;
 		else
 			high = middle;
 	}
-	if (low >= m_table[hash].size() || m_table[hash][low]->m_color[0] != color.red
-	    || m_table[hash][low]->m_color[1] != color.green || m_table[hash][low]->m_color[2] != color.blue)
+	if (low >= m_table[hash].size() || m_table[hash][low]->m_color[k_axis_red] != color.red
+	    || m_table[hash][low]->m_color[k_axis_green] != color.green || m_table[hash][low]->m_color[k_axis_blue] != color.blue)
 	{
 		if (!add)
 			return NULL;

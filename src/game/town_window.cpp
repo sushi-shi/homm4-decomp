@@ -74,6 +74,7 @@
 #include "replace_keywords.h"
 #include "scale_bitmap.h"
 #include "scaled_animation_cache.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "scrollbar.h"
 #include "seminary_window.h"
@@ -127,7 +128,6 @@ namespace
 
 	int const k_highlight_brightness = 384; // in parts of 256
 	int const k_mage_guild_count = 5;
-	int const k_library_count = 2;
 
 	// Begins the music of the town.
 	void set_town_music(t_town_type type)
@@ -567,13 +567,13 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_game_application::set_cursor_visible(false);
 	switch (frame->get_width())
 	{
-	case 1280:
+	case k_high_resolution_width:
 		interface_cache = &g_interface_1280;
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		interface_cache = &g_interface_1024;
 		break;
-	case 800:
+	case k_low_resolution_width:
 		interface_cache = &g_interface_800;
 		break;
 	}
@@ -1156,7 +1156,7 @@ void t_town_window::creature_portal_click(t_button* button)
 	if (!check_garrison_space(m_town, creature))
 		return;
 	dialog = new t_dialog_creature_portal(this, m_frame, m_town, funds, discount);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_dialog_creature_portal::k_result_cancel)
 	{
 		set_dwelling_icons();
 		return;
@@ -1587,7 +1587,7 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_recruit_dialog::k_result_cancel)
 		return;
 	m_town->hire_creatures(type, dialog->get_amount(), cost);
 	m_garrison_window->update();
@@ -1638,7 +1638,7 @@ void t_town_window::hire_hero(t_button* button)
 		gold = 0;
 	dialog = new t_hire_hero_dialog(costs, gold, *map, this, m_frame);
 	dialog->set_cursor(get_cursor(false));
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_hire_hero_dialog::k_result_cancel)
 		return;
 
 	t_default_hero hero = dialog->get_data();
@@ -1646,7 +1646,7 @@ void t_town_window::hire_hero(t_button* button)
 
 	player->spend(k_gold, costs[hero.hero_class]);
 	new_hero->learn_spells(m_town);
-	m_town->get_garrison().add(new_hero, -1);
+	m_town->get_garrison().add(new_hero, t_creature_array::k_any_slot);
 	m_garrison_window->select_creature(m_town->get_garrison().find(new_hero));
 	m_garrison_window->update();
 	m_material_display.update();
@@ -2119,7 +2119,7 @@ void t_town_window::build_ship(t_button* button)
 		{
 			text = k_text_buy_boat;
 			dialog->add_cancel_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			can_buy = true;
 		}
 		text = replace_keywords(text, cost);
@@ -2127,7 +2127,7 @@ void t_town_window::build_ship(t_button* button)
 	dialog->add_ok_button();
 	dialog->set_text(text);
 	dialog->open();
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 		return;
 	if (!can_buy)
 		return;
@@ -2152,7 +2152,7 @@ void t_town_window::describe_building(t_button* button, t_town_building building
 
 	dialog->set_text(traits.help_text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->set_title(traits.name);
 	dialog->open();
 	dialog->run_modal();
@@ -2168,7 +2168,7 @@ void t_town_window::describe_treasury(t_button* button)
 
 	dialog->set_text(text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->add_material(k_gold, m_town->get_last_treasury_bonus(), true, false);
 	dialog->set_title(traits.name);
 	dialog->open();
@@ -2296,7 +2296,7 @@ void t_town_window::mana_vortex(t_button* button)
 	window = new t_dialog_mana_vortex(this, m_frame);
 	window->init_dialog(&garrison_creatures, m_army.get() != NULL ? &army_creatures : NULL, traits.name, k_town_mana_vortex_initial,
 	                    k_town_mana_vortex_accepted);
-	if (window->run_modal() != 0)
+	if (window->run_modal() != t_dialog_mana_vortex::k_result_cancel)
 	{
 		m_town->use_up_mana_vortex();
 		update_creature_windows();
@@ -2320,14 +2320,14 @@ void t_town_window::check_for_grail()
 	t_creature_stack* holder = NULL;
 	bool              in_backpack;
 	int               slot;
-	t_creature_array* armies[2];
+	t_creature_array* armies[t_town::k_army_count];
 	int               i;
 
-	armies[0] = m_town;
+	armies[t_town::k_garrison] = m_town;
 	if (m_army.get() != NULL)
-		armies[1] = &m_army->get_creatures();
+		armies[t_town::k_visiting_army] = &m_army->get_creatures();
 	else
-		armies[1] = NULL;
+		armies[t_town::k_visiting_army] = NULL;
 	for (i = 0; artifact == NULL && i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
@@ -2393,9 +2393,9 @@ void t_town_window::check_for_grail()
 			dialog->set_text(replacer(k_grail_offer_text));
 			dialog->add_ok_button();
 			dialog->add_cancel_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->open();
-			if (dialog->run_modal() != 0)
+			if (dialog->run_modal() != t_basic_dialog::k_result_cancel)
 			{
 				m_town->create_building(k_building_grail);
 				fade_in(k_building_grail, false);
@@ -2460,14 +2460,14 @@ void t_town_window::choose_lord()
 	}
 
 	std::vector<t_hero*> heroes;
-	t_creature_array*    armies[2];
+	t_creature_array*    armies[t_town::k_army_count];
 	int                  i;
 
-	armies[0] = m_town;
+	armies[t_town::k_garrison] = m_town;
 	if (m_army.get() != NULL)
-		armies[1] = &m_army->get_creatures();
+		armies[t_town::k_visiting_army] = &m_army->get_creatures();
 	else
-		armies[1] = NULL;
+		armies[t_town::k_visiting_army] = NULL;
 	for (i = 0; i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_owner_number())
@@ -2488,7 +2488,7 @@ void t_town_window::choose_lord()
 
 	t_counted_ptr<t_dialog_choose_lord> dialog = new t_dialog_choose_lord(heroes, m_town, this);
 
-	if (dialog->run_modal() != 0)
+	if (dialog->run_modal() != t_dialog_choose_lord::k_result_cancel)
 		update_nobility_display();
 }
 

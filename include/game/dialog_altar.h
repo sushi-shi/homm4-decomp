@@ -22,6 +22,12 @@ class t_stationary_adventure_object;
 class t_dialog_altar : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_altar(t_adventure_frame* frame);
 
 	// Without a result type in the original too, so that it returns int.

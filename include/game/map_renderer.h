@@ -122,7 +122,7 @@ public:
 	static void set_obstacle_brush_layer_map(t_abstract_adventure_map const&   adventure_map,
 	                                         t_obstacle_brush_layer_map const& layer_map);
 
-	// The object that is drawn at the point of the window, or -1.
+	// The object that is drawn at the point of the window, or k_no_object.
 	int adv_object_hit_test(t_screen_point const& point) const;
 	template <class t_function>
 	int adv_object_hit_test(t_screen_point const& point, t_function is_excluded) const

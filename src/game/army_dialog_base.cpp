@@ -139,7 +139,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_selected_army = NULL;
 	m_selected_window = NULL;
 	m_backpack_offset = 0;
-	m_selected_slot = -1;
+	m_selected_slot = t_creature_array::k_no_slot;
 	m_is_army_active = false;
 	m_potions_are_hidden = false;
 
@@ -1138,7 +1138,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	if (hero != NULL)
 	{
 		for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
-			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, -1);
+			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, k_not_in_backpack);
 	}
 	highlight_artifact_slots();
 }
@@ -1581,7 +1581,7 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 	t_cached_grail_data_source        grail_data(m_selected_army->get_grail_data());
 
 	window = new t_spellbook_window(&stack, get_parent(), m_frame, grail_data, t_spellbook_window::k_open_all_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 	if (!m_frame->can_act())
 	{

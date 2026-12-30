@@ -30,7 +30,7 @@ std::streambuf::pos_type t_mfc_file_buffer::seekoff(off_type offset, std::ios_ba
                                                     std::ios_base::openmode which)
 {
 	if (sync() == -1)
-		return pos_type(-1);
+		return pos_type(std::_BADOFF);
 	if (gptr() < egptr())
 	{
 		if (direction == std::ios_base::cur)
@@ -59,7 +59,7 @@ std::streambuf::pos_type t_mfc_file_buffer::seekoff(off_type offset, std::ios_ba
 	catch (CFileException* exception)
 	{
 		exception->Delete();
-		return pos_type(-1);
+		return pos_type(std::_BADOFF);
 	}
 	return pos_type(offset);
 }
@@ -126,5 +126,5 @@ std::streambuf::int_type t_mfc_file_buffer::overflow(int_type character)
 		pbump(1);
 		return character;
 	}
-	return 0;
+	return traits_type::not_eof(character);
 }

@@ -33,6 +33,7 @@
 #include "draw_adventure_tile.h"
 #include "enum_operators.h"
 #include "footprint.h"
+#include "map_level.h"
 #include "obstacle_brush_layer_colors.h"
 #include "obstacle_brush_layer_map.h"
 #include "player_color.h"
@@ -395,7 +396,7 @@ namespace
 			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
 		}
 		else
-			color = 0;
+			color = k_black;
 		return color;
 	}
 
@@ -432,11 +433,11 @@ namespace
 		{
 			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
 			if (shroud_transition_map != NULL && transitions_to_unexplored(*shroud_transition_map, point))
-				color = alpha_blend16(color, 0, 5);
+				color = alpha_blend16(color, k_black, 5);
 		}
 		else
 		{
-			color = 0;
+			color = k_black;
 			if (shroud_transition_map != NULL && !shroud_transition_map->get_transitions(point).empty())
 				color = alpha_blend16(
 				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
@@ -529,7 +530,7 @@ public:
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client,
                                     t_abstract_adventure_map const& adventure_map, int team)
 	: m_renderer(renderer), m_client(client), m_map(adventure_map), m_map_data_map(get_map_data_map_ptr()),
-	  m_viewport_rect(0, 0, 0, 0), m_view_level(0), m_team_view(team)
+	  m_viewport_rect(0, 0, 0, 0), m_view_level(k_map_level_surface), m_team_view(team)
 {
 	m_map_data = m_map_data_map->find(&m_map);
 	if (m_map_data == m_map_data_map->end())
@@ -668,13 +669,24 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		}
 	}
 	else
-		fill(*m_back_buffer, rect, 0);
+		fill(*m_back_buffer, rect, k_black);
 }
 
 // The area of all tiles below the object, rounded up to whole points. A corner of a tile lies at
 //
 //     x = width * (column - row + map_size / 2) / map_size
 //     y = height * (row + column - map_size / 2) / map_size
+//
+// The corners of its footprint give the four sides of the rectangle:
+//
+//     +------+    top       the y of point
+//     | /\   |
+//     |/  \  |    left      the x of point + size.row
+//     |\   \ |
+//     | \   \|    right     the x of point + size.column
+//     |  \  /|
+//     |   \/ |
+//     +------+    bottom    the y of point + size
 t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) const
 {
 	int                          map_size = m_map.get_size();
@@ -744,7 +756,8 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 	if (m_obstacle_brush_layer_map != NULL)
 	{
 		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
-		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
+		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1,
+		                                      t_obstacle_brush_layer_map::k_no_layer);
 
 		points.swap(get_differing_points(layers, no_layers));
 		m_obstacle_brush_layer_map = NULL;
@@ -843,7 +856,8 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 		points.swap(get_differing_points(old_layers, layers));
 	}
 	else
-		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)));
+		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1,
+		                                                              t_obstacle_brush_layer_map::k_no_layer)));
 	m_obstacle_brush_layer_map = new t_obstacle_brush_layer_map(layer_map);
 
 	t_vector_set<t_mini_map_renderer*>::const_iterator renderer;

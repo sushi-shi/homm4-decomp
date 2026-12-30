@@ -83,7 +83,7 @@ namespace
 			}
 
 			HICON icon = static_cast<HICON>(LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id),
-			                                           IMAGE_ICON, width, height, 0));
+			                                           IMAGE_ICON, width, height, LR_DEFAULTCOLOR));
 
 			icons[check] = icon;
 		}

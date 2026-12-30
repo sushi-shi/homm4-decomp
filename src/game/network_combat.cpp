@@ -5,6 +5,7 @@
 #include "combat_context.h"
 #include "combat_escape_data.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "combat_window.h"
 #include "creature_array_wrapper.h"
 #include "game_application.h"
@@ -63,7 +64,7 @@ namespace
 		}
 
 	private:
-		t_creature_array_wrapper_ptr m_armies[2];
+		t_creature_array_wrapper_ptr m_armies[k_combat_side_count];
 		bool                         m_keeps_artifacts; // the answer of the other computer's context
 	};
 
@@ -103,7 +104,7 @@ namespace
 		if (is_defender)
 			m_defender = m_armies[is_defender].get();
 		else
-			m_attacker = m_armies[0].get();
+			m_attacker = m_armies[k_combat_side_attacker].get();
 		return m_armies[is_defender];
 	}
 
@@ -137,19 +138,29 @@ namespace
 	}
 }
 
+// What the message holds behind its type. The numbers are bytes:
+//
+//     13 location | 1 keeps_artifacts | the escape data
+//     for the attacker and then for the defender:
+//         1 player number | the army | 1 magic dampener, 0 to 100 | the grail data | 2 type of boat
+//     4 seed
+//     1 place     town:      1 castle level | 1 type of the town
+//                 garrison:  1 castle level
+//                 other:     nothing
+//     1 flag      the saved combat, if the flag is set
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
                        t_saved_combat const* saved_combat)
 {
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
 	t_network_message*               message = message_ptr;
-	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
+	t_creature_array*                armies[k_combat_side_count] = {context.get_attacker(), context.get_defender()};
 	int                              i;
 
 	*message << context.get_location();
 	put(*message, context.keeps_artifacts());
 	if (!escape_data.write(*message))
 		return false;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		t_creature_array* army = armies[i];
 		int               player_number = army->get_owner_number();
@@ -224,14 +235,14 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	if (!escape_data.read(stream))
 		return false;
 
-	t_persistant_grail_data_source grail_data[2];
-	int                            dampener_bonuses[2];
-	t_town_type                    boat_types[2];
+	t_persistant_grail_data_source grail_data[k_combat_side_count];
+	int                            dampener_bonuses[k_combat_side_count];
+	t_town_type                    boat_types[k_combat_side_count];
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		int                          player_number = get<signed char>(stream);
-		t_creature_array_wrapper_ptr army(context->create_army(i != 0, map, player_number));
+		t_creature_array_wrapper_ptr army(context->create_army(i != k_combat_side_attacker, map, player_number));
 
 		if (!army->read(stream))
 			return false;
@@ -284,7 +295,8 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		t_counted_ptr<t_combat_window> window;
 
 		window = new t_combat_window(context.get(), frame, dampener_bonuses, &escape_data, castle_level, town_type,
-		                             place == k_place_town, place == k_place_garrison, boat_types[0], boat_types[1], seed);
+		                             place == k_place_town, place == k_place_garrison, boat_types[k_combat_side_attacker],
+		                             boat_types[k_combat_side_defender], seed);
 		window->start();
 		window->run_modal();
 		t_game_application::set_cursor_visible(context->was_cursor_visible());
@@ -299,7 +311,7 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_results);
 	t_network_message*               message = message_ptr;
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		if (!armies[i]->write(*message))
 			return false;
@@ -324,9 +336,9 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 	t_adventure_map*                        map = context.get_adventure_map();
 	t_counted_ptr<t_creature_array_wrapper> army;
 	t_creature_array*                       losses = context.get_losses();
-	t_creature_array*                       armies[2] = {context.get_attacker(), context.get_defender()};
+	t_creature_array*                       armies[k_combat_side_count] = {context.get_attacker(), context.get_defender()};
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), k_creature_array_wrapper_movement);
 		if (!army->read(stream) || !losses[i].read(stream))

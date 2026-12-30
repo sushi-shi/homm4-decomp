@@ -89,7 +89,7 @@ namespace
 		{
 			if (version < 1)
 				return 0;
-			if (version < 2)
+			if (version < k_map_version_with_completion_script)
 				return 1;
 			return 2;
 		}

@@ -236,7 +236,7 @@ void t_obstacle_brush_layer_window::t_impl::on_change_weight()
 {
 	int index = m_window.get_selection();
 
-	if (index == -1)
+	if (index == k_no_selection)
 		return;
 
 	t_obstacle_paint_brush_layer_entry& entry = m_layer.get_entry(index);
@@ -260,7 +260,7 @@ void t_obstacle_brush_layer_window::t_impl::remove(int index)
 	m_pictures.erase(m_pictures.begin() + index);
 	m_selected_pictures.erase(m_selected_pictures.begin() + index);
 	if (m_window.get_selection() == index)
-		m_window.set_selection(-1);
+		m_window.set_selection(k_no_selection);
 	m_window.update_scroll_bar();
 	m_window.redraw();
 	m_window.update_tool_tips();

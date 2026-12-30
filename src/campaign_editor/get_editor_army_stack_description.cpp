@@ -11,6 +11,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "replace_keywords.h"
 
 namespace
@@ -31,7 +32,7 @@ namespace
 
 	int get_level(t_editor_hero const& hero)
 	{
-		if (hero.get_level() != 0)
+		if (hero.get_level() != k_hero_level_from_skills)
 			return hero.get_level();
 		if (hero.get_skills() != NULL)
 			return compute_default_experience_level(hero.get_class(), get_skills(*hero.get_skills()));
@@ -113,7 +114,7 @@ namespace
 
 		std::string name = hero.get_name();
 
-		if (name.empty() && hero.get_portrait_id() != -1)
+		if (name.empty() && hero.get_portrait_id() != k_random_portrait)
 			get_default_name(get_default_biography_id_from_portrait_id(hero.get_portrait_id())).swap(name);
 		if (!name.empty())
 			replace_keywords(k_named_hero_fmt_str, "%name", name, "%hero_class", description).swap(description);

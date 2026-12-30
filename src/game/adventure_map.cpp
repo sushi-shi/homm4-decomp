@@ -49,8 +49,8 @@
 #include "creature_traits.h"
 #include "dialog_password.h"
 #include "direction.h"
-#include "dialog_teleporter_entrance.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "flag_guard.h"
 #include "footprint.h"
@@ -105,15 +105,17 @@ t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {
-	unsigned int const k_first_global_id = 1;
-
 	int const k_gateway_type_count = 6;
+
+	// For what is not there.
+	int const k_no_saved_game_version = -1; // a new map
+	int const k_no_victory_timer = -1;      // no team has all towns
 
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
 
-	// To the cell on the other side of each of the two edges that a tile counts for itself.
+	// To the tile that counts a lower edge of this one: [0] the lower right, [1] the lower left.
 	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
 	struct t_object_position
@@ -433,7 +435,7 @@ namespace
 				if (creature == NULL)
 					continue;
 
-				int value = creature->get_experience_value(-1);
+				int value = creature->get_experience_value(k_whole_stack);
 
 				if (best_creature == NULL || value > best_value)
 				{
@@ -548,7 +550,7 @@ t_adventure_map::~t_adventure_map()
 {
 	int id = m_first_object_id;
 
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->on_adventure_map_destruction();
 		id = m_objects[id].next;
@@ -562,19 +564,19 @@ void t_adventure_map::initialize()
 {
 	m_replay_object_caches = new t_adventure_object_cache_manager;
 	m_replay_caravan_caches = new t_caravan_cache_manager;
-	m_winning_team = -1;
-	m_victory_timer = -1;
+	m_winning_team = k_no_team;
+	m_victory_timer = k_no_victory_timer;
 	m_cheater = false;
 	m_is_replay_map = false;
 	m_event_tick = 0;
 	m_is_neutral_turn = false;
 	m_danger_is_valid = false;
 	memset(m_spell_counts, 0, sizeof(m_spell_counts));
-	m_saved_game_version = -1;
+	m_saved_game_version = k_no_saved_game_version;
 	m_is_processing_new_day = false;
 	m_turn_time = 0;
 	m_password_protected = false;
-	m_expansion = 0;
+	m_expansion = k_original_game;
 	m_carry_out_data_stored = false;
 }
 
@@ -617,8 +619,8 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 
 	m_tiles.initialize(size, level_count, k_adventure_tile_height, t_adventure_tile());
 	m_map_window = NULL;
-	m_first_object_id = -1;
-	m_last_object_id = -1;
+	m_first_object_id = k_no_object;
+	m_last_object_id = k_no_object;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_recording_events = false;
@@ -739,16 +741,16 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 	else
 	{
 		assert(m_objects[number].object == NULL);
-		assert(m_objects[number].previous == -1);
+		assert(m_objects[number].previous == k_no_object);
 		m_first_free_node = m_objects[number].next;
 	}
 
-	m_objects[number].next = -1;
+	m_objects[number].next = k_no_object;
 	m_objects[number].previous = m_last_object_id;
 	m_objects[number].object = object;
-	if (m_first_object_id == -1)
+	if (m_first_object_id == k_no_object)
 		m_first_object_id = number;
-	if (m_last_object_id != -1)
+	if (m_last_object_id != k_no_object)
 		m_objects[m_last_object_id].next = number;
 	m_last_object_id = number;
 	on_object_placed(number);
@@ -770,7 +772,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 	unsigned int global_id = object->get_global_id();
 
 	assign_global_id(NULL, global_id);
-	assert(global_id != 0);
+	assert(global_id != k_no_global_id);
 	assert(m_global_ids[global_id].get() != object);
 	on_removing_object(number);
 	t_map_renderer::on_removing_adv_object(*this, number);
@@ -778,11 +780,11 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 
 	t_object_node& node = m_objects[number];
 
-	if (node.next == -1)
+	if (node.next == k_no_object)
 		m_last_object_id = node.previous;
 	else
 		m_objects[node.next].previous = node.previous;
-	if (node.previous == -1)
+	if (node.previous == k_no_object)
 		m_first_object_id = node.next;
 	else
 	{
@@ -790,7 +792,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 		m_objects[node.previous].next = node.next;
 	}
 	node.next = m_first_free_node;
-	node.previous = -1;
+	node.previous = k_no_object;
 	m_first_free_node = number;
 	t_map_renderer::on_adv_object_removed(*this, *object, position);
 	object->on_removed();
@@ -1261,6 +1263,14 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
+// The file of a map has its parts in this order:
+//
+//      header -> events: timed, triggerable, continuous, placed -> obelisks -> players
+//      -> what is allowed: artifacts, heroes, skills, spells -> cut scenes
+//      -> artifacts to carry over -> importance for the computer players
+//      -> objects -> tiles -> heights of the corners
+//
+// Files of older versions lack some of them.
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
                                     t_player_setup const* setups, t_difficulty difficulty, int turn_duration,
@@ -1332,7 +1342,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 			}
 		}
 	}
-	if (header.version >= 2)
+	if (header.version >= k_map_version_with_vertex_heights)
 		read_heights(stream, handler);
 	mark_lava_rivers(*this);
 
@@ -1344,11 +1354,11 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 		for (object = objects.begin(); object != end; ++object)
 		{
-			if (object->object->preplacement(*this, 0))
+			if (object->object->preplacement(*this, k_first_preplacement_pass))
 				waiting.push_back(object->object.get());
 		}
 
-		int pass = 1;
+		int pass = k_second_preplacement_pass;
 
 		while (!waiting.empty())
 		{
@@ -1373,7 +1383,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	int id;
 
-	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
+	for (id = get_first_object_id(); id != k_no_object; id = get_next_object_id(id))
 		get_adv_object(id).initialize(*this);
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
@@ -1383,7 +1393,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	m_standard_victory_condition = header.standard_victory_condition;
 	if (m_standard_victory_condition)
 	{
-		if (which_team_owns_all_towns() == -1)
+		if (which_team_owns_all_towns() == k_no_team)
 		{
 			bool has_opponent = false;
 
@@ -1422,6 +1432,16 @@ void t_adventure_map::clear_saved_combat()
 
 // Retail bug: m_cheater is not saved. After loading, the player has the full points and a name
 // again.
+//
+// The file of a saved game has its parts in this order:
+//
+//      header -> whose turn, day -> tiles -> heights of the corners -> artifacts, heroes in use
+//      -> players -> edges of the darkness for each team -> events -> variables of the scripts
+//      -> deletion markers -> obelisks -> what is allowed: artifacts, heroes, skills, spells
+//      -> texts for victory and defeat -> creatures of the month -> computer players
+//      -> cut scenes -> what is carried over -> defeated heroes
+//      -> objects -> caravans -> replay -> counters of objects and turns -> a combat going on
+//      -> victory -> treasures of the obelisks -> time of the turn
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
 {
@@ -1840,7 +1860,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
-					get_network_manager()->send(0, message);
+					get_network_manager()->send(k_all_network_players, message);
 					throw t_read_failure_no_message();
 				}
 				password = dialog->get_password();
@@ -1972,7 +1992,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	int object_id;
 
-	for (object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
@@ -2022,9 +2042,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	{
 		// Retail bug: the wrong way round. A new map has this victory while no team owns all towns.
 		// No released game that we have writes a version so old.
-		m_standard_victory_condition = which_team_owns_all_towns() != -1;
-		m_victory_timer = -1;
-		m_winning_team = -1;
+		m_standard_victory_condition = which_team_owns_all_towns() != k_no_team;
+		m_victory_timer = k_no_victory_timer;
+		m_winning_team = k_no_team;
 	}
 	else
 	{
@@ -2158,7 +2178,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 // That an "else" stands behind the first return is ours, not proven.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return;
 	else if (object != NULL)
 	{
@@ -2172,7 +2192,7 @@ void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int 
 
 t_adventure_object* t_adventure_map::get_adventure_object_with_gid(unsigned int const& global_id)
 {
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return NULL;
 	if (m_global_ids.find(global_id) == m_global_ids.end())
 		return NULL;
@@ -2572,6 +2592,24 @@ void t_adventure_map::post_trigger(t_army* army, t_adventure_object* object, t_a
 	}
 }
 
+// A step over a corner touches the four edges that meet there, and one that is blocked closes it.
+// For a step to the north, as it looks on the screen:
+//
+//            - 3 \    to    / + 3
+//                 \        /
+//                  \      /
+//                   \    /
+//                    \  /
+//                     \/
+//                     /\
+//                    /  \
+//                   /    \
+//                  /      \
+//                 /        \
+//            - 1 /   from   \ + 1
+//
+// The numbers are the steps clockwise from the direction of the step, seen from the cell that the
+// edge belongs to.
 bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const
 {
 	if (direction & 1)
@@ -2778,7 +2816,7 @@ void t_adventure_map::clear_selection()
 
 void t_adventure_map::display_selection(t_adventure_object* object)
 {
-	if (m_is_replay_map == true || object->get_map_id() == -1)
+	if (m_is_replay_map == true || object->get_map_id() == k_no_object)
 		return;
 
 	t_adventure_frame* frame = NULL;
@@ -2812,35 +2850,35 @@ int t_adventure_map::get_last_object_id() const
 
 int t_adventure_map::get_next_object_id(int object_id) const
 {
-	if (object_id == -1)
-		return -1;
+	if (object_id == k_no_object)
+		return k_no_object;
 	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
 
 t_abstract_adv_object& t_adventure_map::get_object(int object_id)
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 t_abstract_adv_object const& t_adventure_map::get_object(int object_id) const
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].object->get_position();
 }
 
 // Retail bug: it gives the next object, not the one before. Nobody calls it, so no player sees it.
 int t_adventure_map::get_prev_object_id(int object_id) const
 {
-	if (object_id == -1)
-		return -1;
+	if (object_id == k_no_object)
+		return k_no_object;
 	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
@@ -2877,7 +2915,7 @@ bool t_adventure_map::has_human_players(int team) const
 
 int t_adventure_map::which_team_owns_all_towns() const
 {
-	int  team = -1;
+	int  team = k_no_team;
 	bool only_computers = true;
 
 	for (int i = 0; i < m_players.size(); i++)
@@ -2886,15 +2924,15 @@ int t_adventure_map::which_team_owns_all_towns() const
 		{
 			int owner_team = m_players[i]->get_team();
 
-			if (team != -1 && team != owner_team)
-				return -1;
+			if (team != k_no_team && team != owner_team)
+				return k_no_team;
 			if (!m_players[i]->is_computer())
 				only_computers = false;
 			team = owner_team;
 		}
 	}
 	if (only_computers)
-		team = -1;
+		team = k_no_team;
 	return team;
 }
 
@@ -2944,6 +2982,17 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 
 		// The day goes on from material to material, so that they do not all bring
 		// one more on the same days.
+		//
+		//     day % 7    0  1  2  3  4  5  6
+		//     gold       6  0  1  2  3  4  5
+		//     wood       4  5  6  0  1  2  3
+		//     ore        1  2  3  4  5  6  0
+		//     crystal    4  5  6  0  1  2  3
+		//     sulfur     6  0  1  2  3  4  5
+		//     mercury    0  1  2  3  4  5  6
+		//     gems       0  1  2  3  4  5  6
+		//
+		// A day brings one more of a material if its number here is less than `days`.
 		day = (day - material + 6) % k_days_in_week;
 		if (day < days)
 			change++;
@@ -2961,19 +3010,19 @@ void t_adventure_map::process_new_day()
 
 	int id = m_first_object_id;
 
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->preprocess_new_day();
 		id = m_objects[id].next;
 	}
 	id = m_first_object_id;
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->process_new_day();
 		id = m_objects[id].next;
 	}
 	id = m_first_object_id;
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->update_state();
 		id = m_objects[id].next;
@@ -3049,6 +3098,8 @@ void t_adventure_map::do_new_month()
 // The last of these groups is that of the creatures of the sea.
 int const          k_water_group = k_town_type_count;
 unsigned int const k_group_count = k_town_type_count + 1;
+
+int const k_early_level_limit = 2; // no creature above it is chosen for the first change of the month
 
 // Chooses the creature whose armies appear at the start of the next month, by what was defeated.
 void t_adventure_map::choose_next_month_creature()
@@ -3182,7 +3233,7 @@ void t_adventure_map::choose_next_month_creature()
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
 						continue;
-					if (traits.level > 2 && day <= k_days_in_month)
+					if (traits.level > k_early_level_limit && day <= k_days_in_month)
 						continue;
 				}
 				else if (creature_counts[creature] == 0)
@@ -3197,7 +3248,7 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(creature);
 
-			if (traits.level == 1 && get_expansion() >= traits.expansion)
+			if (traits.level == k_lowest_creature_level && get_expansion() >= traits.expansion)
 				creatures.push_back(creature);
 		}
 	}
@@ -3624,6 +3675,8 @@ void t_adventure_map::calculate_ferry_groups_push(t_level_map_point_2d const& po
 	}
 }
 
+static int const k_no_ferry_group = -1; // not looked at yet
+
 // Gives the ferry its group. The points of the water around it come into the list.
 void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points,
                                                        t_bool_array& tested, int group_number, t_ferry_group& group,
@@ -3632,7 +3685,7 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 	t_ferry_group_map::iterator number = m_ferry_group_numbers.find(ferry);
 
 	assert(number != m_ferry_group_numbers.end());
-	if (number->second == -1)
+	if (number->second == k_no_ferry_group)
 	{
 		number->second = group_number;
 		group.push_back(ferry);
@@ -3661,7 +3714,7 @@ void t_adventure_map::calculate_ferry_groups() const
 
 	for (ferry = m_ferry_group_numbers.begin(); ferry != m_ferry_group_numbers.end(); ferry++)
 	{
-		ferry->second = -1;
+		ferry->second = k_no_ferry_group;
 
 		t_level_map_point_2d      position = ferry->first->get_position();
 		t_footprint const&        footprint = ferry->first->get_footprint();
@@ -3704,7 +3757,7 @@ void t_adventure_map::calculate_ferry_groups() const
 
 	for (ferry = m_ferry_group_numbers.begin(); ferry != m_ferry_group_numbers.end(); ferry++)
 	{
-		if (ferry->second != -1)
+		if (ferry->second != k_no_ferry_group)
 			continue;
 
 		t_ferry_group group;
@@ -4182,6 +4235,8 @@ std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& t_adventure_map::get
 	return m_subterranean_gates;
 }
 
+int const k_all_obelisk_colors = -1;
+
 // Never called.
 std::vector<t_adv_obelisk> t_adventure_map::get_obelisk_list(int color)
 {
@@ -4189,7 +4244,7 @@ std::vector<t_adv_obelisk> t_adventure_map::get_obelisk_list(int color)
 
 	for (int i = 0; i < m_obelisks.size(); i++)
 	{
-		if (color == -1)
+		if (color == k_all_obelisk_colors)
 			result.push_back(m_obelisks[i]);
 		else if (m_obelisks[i].get_major_subtype() == color)
 			result.push_back(m_obelisks[i]);
@@ -4271,7 +4326,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -4311,7 +4366,7 @@ void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -4352,7 +4407,7 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -4420,6 +4475,15 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 }
 
 // A boat needs land beside it, and a way from there over the water.
+//
+// What blocks a side of the boat closes the two corners beside it, too. Here the northeast is
+// blocked (#), and with it the north and the east (x):
+//
+//                N  x
+//          NW .        #  NE
+//       W .      boat      x  E
+//          SW .        .  SE
+//                S  .
 //
 // Retail bug: an "else" is missing behind the test of the edge. For a cell at the edge of the map
 // the game asks for the terrain of tiles that are not there, and what it finds in their place
@@ -5534,7 +5598,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 		put<unsigned long>(*message, event->get_event_type());
 		if (!event->write(*message))
 			return;
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 
@@ -5618,7 +5682,7 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 	unsigned int         global_id = object->get_global_id();
 	t_level_map_point_2d position = object->get_position();
 
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return false;
 
 	t_counted_ptr<t_adventure_event_base> event;
@@ -5699,7 +5763,7 @@ bool t_adventure_map::record_update_event(t_adventure_object* object, bool has_n
 	unsigned int         global_id = object->get_global_id();
 	t_level_map_point_2d position = object->get_position();
 
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return false;
 	if (m_replay_object_caches->is_empty(global_id))
 		return false;
@@ -5850,7 +5914,7 @@ void t_adventure_map::update_event_buffer()
 void t_adventure_map::start_event_record()
 {
 	m_recording_events = true;
-	for (int object_id = m_first_object_id; object_id != -1; object_id = m_objects[object_id].next)
+	for (int object_id = m_first_object_id; object_id != k_no_object; object_id = m_objects[object_id].next)
 		m_objects[object_id].object->on_event_record_start();
 }
 
@@ -5970,7 +6034,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 
 		while (count > 0)
 		{
-			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, NULL, NULL, -1);
+			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, NULL, NULL, k_no_player_number);
 
 			if (!caravan->read(stream, caravan_version))
 				return false;
@@ -6218,7 +6282,7 @@ int t_adventure_map::get_team_lighthouse_count(int player_number) const
 
 void t_adventure_map::begin_neutral_turn()
 {
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (int object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 
@@ -6262,7 +6326,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	get_ai().do_neutral_player();
 	if (is_game_over())
 		return;
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (int object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 
@@ -6278,7 +6342,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	process_new_day();
 	frame->net_send_hold_updates(false);
 	frame->set_day(get_day());
-	if (get_winning_team() != -1)
+	if (get_winning_team() != k_no_team)
 		decrement_victory_timer();
 }
 

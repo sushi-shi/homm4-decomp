@@ -16,6 +16,11 @@ class t_text_edit_window;
 class t_network_direct_connect : public t_window
 {
 public:
+	enum t_result // what run_modal() returns, 0 after a cancel
+	{
+		k_result_ok = 1
+	};
+
 	t_network_direct_connect(t_window* parent);
 
 	std::string const& get_ip_address() const;

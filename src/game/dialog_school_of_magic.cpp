@@ -259,7 +259,7 @@ void t_dialog_school_of_magic::hero_selection_change(t_creature_select_window* w
 
 void t_dialog_school_of_magic::close_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

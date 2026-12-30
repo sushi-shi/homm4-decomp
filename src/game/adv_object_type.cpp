@@ -1084,7 +1084,7 @@ int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& 
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
 	if (entry == m_subtype_map.end())
-		return -1;
+		return k_no_subtype;
 	return entry->second;
 }
 
@@ -1112,7 +1112,7 @@ int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) 
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
 	if (entry == m_subtype_map.end())
-		return -1;
+		return k_no_subtype;
 	return entry->second;
 }
 
@@ -1226,6 +1226,16 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 // Files name a type by its number and its keyword. If they do not fit, the keyword wins, unless
 // there is no such type in just this spelling. The same goes for the subtypes, but there the case
 // of the letters does not matter.
+//
+// The mine with the major subtype "sawmill" and the minor subtype "right":
+//
+//      +---+----+--------+---+-----------+---+---------+
+//      | 0 | 44 | "mine" | 1 | "sawmill" | 1 | "right" |
+//      +---+----+--------+---+-----------+---+---------+
+//    version    type      major subtype   minor subtype
+//
+// Each number has two bytes, and each word has its length in front, in two bytes as well. Where a
+// type has no subtypes, 0 and a word without letters stand in their place.
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {
 	t_adv_object_type type_num;

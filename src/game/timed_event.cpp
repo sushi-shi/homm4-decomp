@@ -18,7 +18,7 @@ bool t_timed_event::is_active_on_day(int day) const
 {
 	day++;
 	return day == get_first_occurrence()
-	    || (day > get_first_occurrence() && get_recurrence_interval() != 0
+	    || (day > get_first_occurrence() && get_recurrence_interval() != k_never_recurs
 	        && (day - get_first_occurrence()) % get_recurrence_interval() == 0);
 }
 

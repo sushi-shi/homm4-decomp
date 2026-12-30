@@ -21,11 +21,9 @@ int const k_label_depth = 10000;  // in front of all that stands on the battlefi
 
 namespace
 {
-	int const k_bitmap_count = 7;
-
 	struct t_bitmap_array
 	{
-		t_bitmap_group_cache caches[k_bitmap_count]; // by the color of the player
+		t_bitmap_group_cache caches[k_player_color_count]; // by the color of the player
 	};
 
 	typedef std::map<double, t_bitmap_array>       t_bitmap_array_map;
@@ -56,7 +54,7 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 	{
 		t_bitmap_array bitmaps;
 		std::string    name;
-		for (i = 0; i < k_bitmap_count; i++)
+		for (i = 0; i < k_player_color_count; i++)
 		{
 			name = "icons.combat_labels.";
 			name += k_player_color_keyword[i];

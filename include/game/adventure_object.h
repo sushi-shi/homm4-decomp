@@ -30,6 +30,12 @@ enum t_path_search_type;
 enum t_adv_object_icon_type;
 enum t_skill_mastery;
 
+// The passes of preplacement over a new map. The first asks every object, and those that say they
+// need more are asked again until none is left. A hero without a portrait waits for the second and
+// then takes one of the heroes that the others did not.
+int const k_first_preplacement_pass = 0;
+int const k_second_preplacement_pass = 1;
+
 class t_adventure_object : virtual public t_abstract_adv_object, virtual public t_adv_object_map_info,
                        public t_counted_object, public t_adventure_object_memory_cache_refrence
 {
@@ -103,7 +109,7 @@ public:
 		m_global_id = global_id;
 		t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(global_id);
 	}
-	int get_map_id() const // less than 0 if the object is not on the map
+	int get_map_id() const // k_no_object if the object is not on the map
 	{
 		return m_map_id;
 	}

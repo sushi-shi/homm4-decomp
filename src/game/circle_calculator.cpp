@@ -3,6 +3,16 @@
 #include "circle_calculator.h"
 
 // The points of an eighth of the circle, the nearest to its middle first.
+// Each stands for all points that the mirrors of the circle make of it, at most eight. Here every
+// point up to three rows and columns away has the number of its offset in the table:
+//
+//     11  8  7  6  7  8 11
+//      8  5  4  3  4  5  8
+//      7  4  2  1  2  4  7        the eighth of the table:   0
+//      6  3  1  0  1  3  6        `bigger` goes down and     1  2
+//      7  4  2  1  2  4  7        `smaller` to the right     3  4  5
+//      8  5  4  3  4  5  8                                   6  7  8 11
+//     11  8  7  6  7  8 11
 t_circle_calculator::t_offset const t_circle_calculator::k_offsets[] =
 {
 	{ 0, 0 }, { 1, 0 }, { 1, 1 }, { 2, 0 }, { 2, 1 }, { 2, 2 }, { 3, 0 }, { 3, 1 }, { 3, 2 }, { 4, 0 }, { 4, 1 }, { 3, 3 },
@@ -526,6 +536,18 @@ t_circle_calculator::t_offset const t_circle_calculator::k_offsets[] =
 	{ 101, 101 }, { 102, 100 }, { 102, 101 }, { 102, 102 },
 };
 
+// The offsets lie in the order of their distance from the middle, so those of a ring follow each
+// other: from k_start_points of the inner diameter to the one in front of k_stop_points of the
+// outer one. An edge that a point meets exactly belongs to the ring.
+//
+//     offset            0    1    2    3    4    5    6    7
+//     distance          0    1   1.4   2   2.2  2.8   3   3.2
+//     ring of 2 to 4         +---------+
+//     ring of 4 to 6                   +--------------+
+//
+//     diameter          0  1  2  3  4  5  6
+//     k_start_points    0  1  1  3  3  5  6     the first at half the diameter or farther
+//     k_stop_points     1  1  2  3  4  5  7     the first that is farther than half of it
 short const t_ring_calculator::k_start_points[] =
 {
 	0, 1, 1, 3, 3, 5, 6, 8, 9, 13, 13, 17, 19, 23, 24, 29, 31, 36, 39, 45, 47, 53, 56, 63, 65, 72, 76, 84, 88, 96, 100, 107, 113,

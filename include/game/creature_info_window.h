@@ -34,7 +34,7 @@ public:
 	}
 	int                     get_frame_height() const;
 	t_creature_stack const* get_selected_army(); // the selected stack, or NULL
-	void                    select_creature(int slot); // -1: none
+	void                    select_creature(int slot); // or t_creature_array::k_no_slot
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);
 	void                    set_highlight(int slot, bool highlight);

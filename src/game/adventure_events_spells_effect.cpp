@@ -32,7 +32,7 @@ namespace
 t_adventure_event_spells_effect::t_adventure_event_spells_effect()
 	: t_adventure_event_base(k_adventure_event_spells_effect)
 {
-	m_army_id = 0;
+	m_army_id = k_no_global_id;
 	m_effect = k_spell_effect_none;
 	m_run_modal = false;
 }
@@ -44,8 +44,8 @@ t_adventure_event_spells_effect::t_adventure_event_spells_effect(unsigned int ar
 	m_army_id = army_id;
 	m_effect = effect;
 	m_run_modal = run_modal;
-	assert(m_army_id != 0 && m_effect != k_spell_effect_none);
-	if (m_army_id == 0 || m_effect == k_spell_effect_none)
+	assert(m_army_id != k_no_global_id && m_effect != k_spell_effect_none);
+	if (m_army_id == k_no_global_id || m_effect == k_spell_effect_none)
 		m_is_valid = false;
 }
 

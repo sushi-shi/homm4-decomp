@@ -12,6 +12,8 @@
 #include "town_type.h"
 #include "two_way_facing.h"
 
+int const k_library_count = 2; // of a town, one for each of the two neighboring alignments
+
 struct t_building_traits
 {
 	char const*      layer_name; // the keyword of the building, NULL if the town does not have it

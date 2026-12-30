@@ -160,6 +160,16 @@ void t_play_combat_flight::on_idle()
 	}
 }
 
+// The flight goes in straight legs, and the first one ends at m_waypoint. That is the goal, as long
+// as neither the ground nor an object sticks out above the way there. Else it is the top of what
+// asks for the steepest climb, for an object above the middle of the cells that it takes. Objects
+// that the flight has passed do not count again.
+//
+//                           o m_waypoint
+//                       .  +-+   .
+//                   .      | |        .
+//               .    +-+   | |             .
+//     start o        | |   | |                  o m_end
 void t_play_combat_flight::compute_next_waypoint()
 {
 	t_map_point_3d              point;

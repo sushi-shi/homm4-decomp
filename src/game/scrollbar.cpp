@@ -146,6 +146,18 @@ void t_scrollbar::set_limits(int min_value, int max_value)
 	set_position(m_position);
 }
 
+// The thumb of an upright bar. The values from m_min_value to m_max_value are spread over the space
+// that its upper edge has; drag() goes the same way back. Both take the nearest pixel or value.
+//
+//      +----+   up button
+//      +----+   m_rect.top       the upper edge for m_min_value
+//      |    |    ^
+//      |    |    | space
+//      |    |    v
+//      |####|                    the upper edge for m_max_value
+//      |####|   thumb
+//      +----+   m_rect.bottom
+//      +----+   down button
 void t_scrollbar::set_position(int position)
 {
 	int old_position = m_position;

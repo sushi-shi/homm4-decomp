@@ -75,7 +75,7 @@ public:
 	t_creature_array* get_army();
 	t_handler_2<t_drag_drop_validate_data const&, bool&> get_drag_validate_handler() const;
 	int get_frame_height() const;
-	int get_selected_slot() const; // below 0 without a selection
+	int get_selected_slot() const; // k_no_slot without a selection
 	bool get_allow_drags() const;
 	int  get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const;
 	int  get_transfer_charge(int slot) const;

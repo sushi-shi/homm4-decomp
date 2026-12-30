@@ -34,7 +34,7 @@
 namespace
 {
 
-int g_old_music_volume = 0; // before the dialog has made the music quieter
+int g_old_music_volume = k_loudest; // before the dialog has made the music quieter
 
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
 char const* k_map_size_icon_names[] = {"small", "medium", "large", "x_large"};
@@ -188,7 +188,7 @@ void t_scenario_dialog::begin_clicked(t_button* button)
 	if (m_voice_over)
 		m_voice_over->fade_out(true);
 	close();
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 }
 
 void t_scenario_dialog::cancel_clicked(t_button* button)
@@ -313,13 +313,13 @@ void t_scenario_dialog::create_icons()
 		int size;
 
 		if (map_header.size <= k_small_map_size)
-			size = 0;
+			size = k_map_size_small;
 		else if (map_header.size <= k_medium_map_size)
-			size = 1;
+			size = k_map_size_medium;
 		else if (map_header.size <= k_large_map_size)
-			size = 2;
+			size = k_map_size_large;
 		else
-			size = 3;
+			size = k_map_size_extra_large;
 		point = m_bitmaps->find("map_size")->get_rect().top_left();
 		layer = m_map_size_icons->find(k_map_size_icon_names[size]);
 		window = new t_bitmap_layer_window(layer, point, this);
@@ -529,7 +529,7 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 		if (m_is_paused)
 		{
 			if (m_voice_over && !m_voice_over->is_playing())
-				m_voice_over->play(0, false, false);
+				m_voice_over->play(k_loudest, false, false);
 			if (!m_voice_text->is_active())
 				m_voice_text->resume_idle_processing();
 			m_is_paused = false;
@@ -577,7 +577,7 @@ void t_scenario_dialog::play_voice_over_sound()
 		t_cached_ptr<t_sound> sound = cache.get();
 
 		if (sound->m_sound.get() != NULL)
-			m_voice_over = sound->play(0);
+			m_voice_over = sound->play(k_loudest);
 
 		t_abstract_sound* abstract_sound = sound->m_sound.get();
 

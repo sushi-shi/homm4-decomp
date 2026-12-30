@@ -148,7 +148,7 @@ int t_game_application::run()
 	initialize();
 	while (true)
 		process_message();
-	return 0;
+	return EXIT_SUCCESS;
 }
 
 void t_game_application::exit(int code)

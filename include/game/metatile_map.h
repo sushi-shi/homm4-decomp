@@ -101,7 +101,7 @@ public:
 
 private:
 	int            m_road_texture_nums[k_road_type_count - 1];
-	int            m_terrain_texture_nums[k_terrain_count][2];
+	int            m_terrain_texture_nums[k_terrain_count][k_terrain_subtype_max];
 	t_map_point_2d m_offset;
 };
 

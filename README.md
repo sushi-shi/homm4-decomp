@@ -1,22 +1,60 @@
 # Heroes of Might and Magic IV Complete
 
-The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
-both add-ons, The Gathering Storm and Winds of War, and of its campaign
+Heroes of Might and Magic IV is a turn-based strategy game by New World
+Computing from 2002. This is the C++ source of its Complete edition, which
+includes the add-ons The Gathering Storm and Winds of War, and of its campaign
 editor, which also makes the maps. It was reconstructed from the released
-programs. Every function of the game compiles to the machine code of the
-original, and the [exact build](docs/exact-build.md) gives `heroes4.exe` as
-the original linker wrote it, byte for byte. That page says what the exact
-build adds to the sources.
+Windows programs of version 3.0, the English ones that GOG sells.
 
-The campaign editor builds, runs and saves the same files as the original, and
-its exact build gives the original `campaign_editor.exe`. The
-[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0)
-is on the branch of the decompilation.
+Every function of the game compiles to the machine code of the original in the
+[exact build](docs/exact-build.md), which gives `heroes4.exe` as the original
+linker wrote it, byte for byte. That page says what this build adds to the
+sources and which few functions need it. The campaign editor builds, runs and
+saves the same files as the original, and
+its exact build gives the original `campaign_editor.exe`. The evidence for the
+source is on the
+[reconstruction's branch](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0).
+
+**To play the game on Linux, the Mac or in the browser, use
+[`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world), which
+is not finished yet.**
 
 You need your own copy of the game for the maps, graphics and sound.
 
 This branch is generated. To change something, see
 [Contributing](#contributing).
+
+## Branches
+
+```text
+decomp-complete-3.0
+    |
+    | export
+    v
+source-complete-3.0 (you are here)
+    |
+    | merge
+    v
+engine-complete-3.0
+    |
+    | merge
+    v
+new-world
+```
+
+An **export** generates the whole branch from the one above it, so nobody edits
+it by hand. A **merge** brings the new commits over.
+
+| Branch | Contents |
+| --- | --- |
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | The reconstruction of Complete 3.0, the English version that GOG sells, with its evidence and tools. Every function of the game and of the campaign editor is identical to the original. |
+| `source-complete-3.0` | The same source without the tools. Its exact build still gives the original programs. It is the repository's default branch. |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | The game and the campaign editor for Linux, the Mac and the browser. Not finished yet. |
+
+A change starts on the branch that owns it and follows the arrows from there.
+The page `docs/tooling/ripple.md` on the reconstruction's branch says how
+changes move between branches.
 
 ## Reading the source
 
@@ -50,7 +88,7 @@ are not known, so they are ours.
 
 ## Build
 
-On Linux with [Nix](https://nixos.org/download):
+On Linux with [Nix](https://nixos.org/download), in a clone of this repository:
 
 ```sh
 nix run . -- /path/to/heroes4.exe
@@ -149,8 +187,6 @@ that fits:
 
 | Branch | What to send there |
 | --- | --- |
-| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Corrections to this source, its comments and these pages. It also has the evidence behind each name and each function, and the tools that compare them with the original. |
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Corrections to this source, its comments and these pages |
 | [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
-| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux or the browser needs. |
-
-Each branch is merged into the next: decomp, this one, engine, new-world.
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux, the Mac or the browser needs, and larger changes to the source |

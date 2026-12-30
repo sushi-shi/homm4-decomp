@@ -15,6 +15,7 @@
 #include "artifact_properties.h"
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"
+#include "combat_side.h"
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "estimate_outcome.h"
@@ -79,7 +80,7 @@ namespace
 	enum
 	{
 		k_column_keyword,
-		k_column_creatures, // for each kind: the number at the start, the growth in a day and the creature
+		k_column_creatures, // for each kind those of t_bank_creature_column
 		k_columns_of_creature = 3,
 		k_creature_kinds = 3,
 		k_column_initial_materials = k_column_creatures + k_columns_of_creature * k_creature_kinds,
@@ -94,6 +95,15 @@ namespace
 		k_column_minors,
 		k_column_majors,
 		k_column_total
+	};
+
+	// What the table has for each kind of creature: the number at the start, the growth in a day
+	// and the creature.
+	enum t_bank_creature_column
+	{
+		k_creature_column_initial,
+		k_creature_column_per_day,
+		k_creature_column_keyword
 	};
 
 	struct t_bank_traits
@@ -153,17 +163,17 @@ namespace
 
 			for (i = 0; i < k_creature_kinds; i++)
 			{
-				creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
+				creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + k_creature_column_keyword]);
 
 				if (creature == k_creature_none)
 					continue;
 				traits.creatures.push_back(creature);
 
-				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
+				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature + k_creature_column_initial].c_str());
 
 				traits.initial_counts.push_back(number);
 
-				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str());
+				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + k_creature_column_per_day].c_str());
 
 				number = growth * k_creature_unit;
 				traits.growth.push_back(number);
@@ -287,10 +297,10 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 		dialog->add_creatures(*this, level < k_mastery_advanced);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
-		dialog->set_default_result(0);
+		dialog->set_default_result(t_basic_dialog::k_result_cancel);
 		dialog->set_title(get_name());
 		dialog->open(get_dialog_bottom(point));
-		if (dialog->run_modal() == 0)
+		if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 		{
 			if (!army->get_owner()->is_computer())
 				play_music(music);
@@ -326,7 +336,7 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 		std::string                   text;
 		int                           i;
 
-		replacer.add_creatures(losses[1], true); // those of the defender
+		replacer.add_creatures(losses[k_combat_side_defender], true); // those of the defender
 		replacer.add_artifacts(m_artifacts);
 		replacer.add_materials(m_materials);
 		for (i = 0; i < k_material_count; i++)

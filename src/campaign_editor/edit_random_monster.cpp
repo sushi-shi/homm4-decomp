@@ -368,7 +368,7 @@ namespace
 
 	void t_random_random_strength_page::get_experience_range(int& minimum, int& maximum) const
 	{
-		get_random_monster_experience_range(3, minimum, maximum);
+		get_random_monster_experience_range(k_random_monster_level, minimum, maximum);
 	}
 
 	bool t_random_random_strength_page::is_allowed(t_creature_type type) const

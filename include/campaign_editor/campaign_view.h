@@ -38,10 +38,10 @@ public:
 	virtual ~t_campaign_view();
 
 	t_campaign_doc* get_document() const;
-	int             get_map_id() const; // of the map that is shown, or -1
+	int             get_map_id() const; // of the map that is shown, or k_no_map
 	int             get_view_level() const;
 	t_screen_rect   get_view_rect() const;
-	int             get_selected_object_id() const; // -1 for none
+	int             get_selected_object_id() const; // k_no_object for none
 	void            move_view(t_screen_point const& pos);
 	virtual void    on_minimize();
 	virtual void    on_restore();

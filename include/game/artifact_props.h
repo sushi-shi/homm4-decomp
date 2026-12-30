@@ -488,7 +488,7 @@ namespace t_artifact_prop
 	protected:
 		std::vector<t_artifact_type> m_artifacts;
 		t_artifact_effect_list       m_effects;
-		int                          m_set;
+		int                          m_set; // a t_artifact_combination
 	};
 
 	class t_spell_list_effect : public t_artifact_effect

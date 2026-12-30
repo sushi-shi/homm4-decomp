@@ -25,6 +25,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "combat_random_number_generator.h"
+#include "combat_side.h"
 #include "creature_type.h"
 #include "difficulty.h"
 #include "direction.h"
@@ -180,6 +181,12 @@ public:
 	virtual void on_idle();
 
 	// The distance is the cost of the path. Each step beyond the fifth adds nearly three percent.
+	//
+	//     steps       5    6    7    8   10   15   20
+	//     percent   100  102  105  107  113  127  142
+	//
+	// Retail bug: the line begins at 99 percent, so that a way that costs 501 to 524 takes damage
+	// away. It has one or two steps over a corner where a straight one costs 125 or 175.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
 		if (distance > 5 * k_step_cost)
@@ -501,7 +508,8 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
-	// In which directions a creature cannot go from a cell without a fight.
+	// In which directions a step from the cell costs a creature at least a quarter of a turn more,
+	// because the cell is in the reach of an enemy. Straight towards the enemy and away is free.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
 	bool                                has_gate() const;
@@ -668,10 +676,10 @@ protected:
 	void                            update_retaliation();
 
 	t_counted_ptr<t_combat_creature>                     m_acting_creature;
-	t_creature_array*                                    m_armies[2];
+	t_creature_array*                                    m_armies[k_combat_side_count];
 	std::list<t_counted_ptr<t_attackable_obstacle> >     m_attackable_obstacles;
 	std::list<t_attack>                                  m_attacks;
-	bool                                                 m_auto_combat[2];
+	bool                                                 m_auto_combat[k_combat_side_count];
 	int                                                  m_base_height;
 	t_bitmap_cursor                                      m_blocked_cursor;
 	int                                                  m_castle_inside_row; // those above it lie in the castle
@@ -694,11 +702,11 @@ protected:
 	int                                                  m_distance;
 	std::list<t_counted_ptr<t_timed_window> >            m_drift_windows;
 	t_handler_1<t_combat_creature&>                      m_end_animation_handler;
-	bool                                                 m_used_town_gate[2];
+	bool                                                 m_used_town_gate[k_combat_side_count];
 	t_combat_creature_list                               m_escaped_creatures;
 	t_bitmap_cursor                                      m_fly_cursor;
 	t_counted_ptr<t_castle_gate>                         m_gate;
-	t_owned_ptr<t_cached_grail_data_source>              m_grail_data[2];
+	t_owned_ptr<t_cached_grail_data_source>              m_grail_data[k_combat_side_count];
 	bool                                                 m_action_is_announced;
 	std::string                                          m_help_text;
 	t_counted_ptr<t_window>                              m_creature_dialog;
@@ -710,26 +718,26 @@ protected:
 	t_counted_ptr<t_combat_creature>                     m_last_moused_creature;
 	bool                                                 m_last_side_is_defender;
 	t_owned_ptr<t_combat_random_number_generator>        m_random;
-	int                                 m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
+	int                                 m_magic_dampener_bonus[k_combat_side_count]; // in percent, for the attacker and the defender
 	t_bitmap_cursor                     m_melee_cursors[k_melee_cursor_count];
-	int                                 m_morale_changes[2];
+	int                                 m_morale_changes[k_combat_side_count];
 	t_counted_ptr<t_combat_area_shader> m_movement_shader;
 	t_timed_callback                    m_movement_shading_callback;
 	unsigned long                       m_next_battlefield_id;
 	unsigned long                       m_next_stationary_object_id;
 	t_bitmap_cursor                     m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // in the order of drawing, the farthest first
-	int                                                 m_original_hits[2];
+	int                                                 m_original_hits[k_combat_side_count];
 	std::list<t_handler>                                m_pending_actions; // wait until all animations have ended
-	t_player*                                           m_players[2];
+	t_player*                                           m_players[k_combat_side_count];
 	t_combat_escape_data const*                         m_escape_data;
-	bool                                                m_lost_remote_player[2];
+	bool                                                m_lost_remote_player[k_combat_side_count];
 	t_handler                                           m_resolve_attacks_handler;
-	bool                                                m_retreat_checked[2];
+	bool                                                m_retreat_checked[k_combat_side_count];
 	std::list<t_counted_animation*>                     m_animations;
 	int                                                 m_animation_count;
-	int                                                 m_sanctuary_speeds[2];
-	int                                                 m_sanctuary_turns[2]; // until when no new one can be cast, see sanctuary_cast
+	int                                                 m_sanctuary_speeds[k_combat_side_count];
+	int                                                 m_sanctuary_turns[k_combat_side_count]; // until when no new one can be cast, see sanctuary_cast
 	t_combat_creature_list                              m_selected_creatures;
 	t_sequence_loader                                   m_sequence_loader;
 	t_bitmap_cursor                                     m_shoot_cursor;

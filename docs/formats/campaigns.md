@@ -1,6 +1,6 @@
 # From one scenario to the next
 
-[File formats](README.md)
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md) | [Archives](archives.md)
 
 What a campaign takes along when a map is won, what it leaves behind, and where the game does otherwise than the player or the
 maker of the campaign would think. Read in the source; the numbers about the delivered campaigns are counted by a program over
@@ -18,6 +18,21 @@ their files. How the files look is in [Maps and campaigns](maps.md).
 6. After the last map the pool goes into `data/carryover.dat`, for campaigns that build on this one.
 
 A saved game holds both pools whole, that of the map and that for the next one. "Restart" gives the map its own pool again.
+
+```text
+ pool of the first map: empty, or from data/carryover.dat
+   |        |
+   |        +--- places of the map take heroes out --> heroes on the map
+   |                                                       |
+   | who gets no place                                     | the map is won: who goes along, with artifacts
+   v                                                       v
+ pool of the next map <------------------------------------+
+   |        |
+   |        +--- places of the map take heroes out --> ...
+   v
+  ...
+ pool after the last map ---> data/carryover.dat ---> pool of a campaign that builds on this one
+```
 
 ## What goes along
 
@@ -118,34 +133,81 @@ campaign>.h4d`. An entry, `t_cross_campaign_carryover::read`:
 | --- | --- |
 | `uint16` | version, 0 or 1 |
 | `bool` | from 1, else true: whether heroes and artifacts follow; if not, the campaign was only won |
-| pool | see below, without the scores |
+| pool | in blocks, see below, without the scores |
+
+```text
+ the archive     cross_campaign_carryover.internal.Masters of Magic.h4d        8,816 bytes, unpacked 29,171
+                 cross_campaign_carryover.internal.The Gathering Storm.h4d        23 bytes, unpacked      3
+
+ an entry        version(2)   something follows(1)   [ blocks(4)   size of a block(4)   blocks x ( length(4)  bytes ) ]
+
+ Masters ...     01 00   01   08 00 00 00   00 10 00 00   00 10 00 00  4,096 bytes   00 10 00 00  4,096 bytes ...
+ The Gath...     01 00   00
+```
+
+The first one has 3 + 8 + 8 x 4 + 29,128 bytes: seven blocks of 4,096 and one of 456. Put together, the blocks are the pool. Reader
+and writer are in [cross_campaign_carryover.cpp](../../src/game/cross_campaign_carryover.cpp) and
+[carryover_data.cpp](../../src/game/carryover_data.cpp).
 
 The pool, `t_carryover_data`, stands in saved games, too. Version 5:
 
 | Type | Meaning |
 | --- | --- |
 | `uint16` | version |
-| `uint16` n, n × artifact | the artifacts, each with an `uint8` for the color |
-| 6 × (`uint16` n, n × hero) | the heroes of the colors |
-| `uint16` n, n × hero | the heroes of the human player |
-| `uint16` n, n × 2 `int32` | from 3: score and, from 4, days of the maps |
+| `uint16` n, n x artifact | the artifacts, each with an `uint8` for the color |
+| 6 x (`uint16` n, n x hero) | the heroes of the colors |
+| `uint16` n, n x hero | the heroes of the human player |
+| `uint16` n, n x 2 `int32` | from 3: score and, from 4, days of the maps |
+
+```text
+ version(2)
+ n(2)    n x ( from 5: 0(2)  color(1)   artifact )
+ n(2)    n x hero       red          \
+ n(2)    n x hero       blue          |
+  ...                                 +---   six lists, by the color of who had them
+ n(2)    n x hero       teal         /
+ n(2)    n x hero       the human player, whatever the color
+ n(2)    n x ( score(4)   from 4: days(4) )
+```
+
+Each list of heroes is a heap: the first one is the strongest. Artifacts look as in [a saved game](saved-games.md#artifacts); an
+empty place has 4 bytes, `11 27 FF FF`.
 
 A hero, version 3, `t_hero_carryover_data::write`:
 
 | Type | Meaning |
 | --- | --- |
 | `uint16`, `int8` | version, alignment |
-| 14 × artifact | what is worn |
-| `uint16` n, n × artifact | backpack |
+| 14 x artifact | what is worn |
+| `uint16` n, n x artifact | backpack |
 | text, `int16` | biography and its number |
 | `uint32` | experience |
 | `uint8`, `int8` | class; 1 for a man |
 | text, `int8` | name, and whether a map gave it |
 | `uint16`, `bool` | portrait; whether shown as one who casts spells |
-| 36 × `int8` | skills, -1 for none |
+| 36 x `int8` | skills, -1 for none |
 | spell set | the spells the hero knows |
-| n × `int32` | the gains, one for each value |
+| n x `int32` | the gains, one for each of 16 values |
 | `uint8` | color |
+
+The pool above was written by the game of The Gathering Storm, in the version 4 and with heroes in the version 2, which have no color at
+their end. It begins with no artifacts and 16 heroes for red. The first of them takes 247 bytes:
+
+```text
+   0   04 00   00 00   10 00
+   6   02 00   02                       version 2, death
+   9   14 x 11 27 FF FF                 nothing worn
+  65   00 00                            empty backpack
+  67   26 00 "Self-proclaimed Master of Death Magic."   A9 00      biography, number 169
+ 109   19 B6 0A 00                      experience 701,977
+ 113   19   01                          dark lord, a man
+ 115   07 00 "Cadonis"   01             the name comes from a map
+ 125   32 00   01                       portrait 50, shown as one who casts spells
+ 128   FF 04 04 04 FF FF 04 ...         36 skills: -1 for none, 4 for grandmaster
+ 164   02 and 24 bytes                  spells
+ 189   16 x 4 bytes                     gains: luck, morale, attack ...
+ 253   the next hero
+```
 
 If the file cannot be written, the game asks whether to try again.
 

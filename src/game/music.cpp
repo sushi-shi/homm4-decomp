@@ -26,7 +26,7 @@ namespace
 	t_sound_pair g_playing_music;
 }
 
-static int g_music_volume = 0;
+static int g_music_volume = k_loudest;
 
 t_sound_cache get_music_playing()
 {

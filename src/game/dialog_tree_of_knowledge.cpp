@@ -190,7 +190,7 @@ void t_dialog_tree_of_knowledge::selection_change(t_creature_select_window* wind
 
 void t_dialog_tree_of_knowledge::buy_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
@@ -201,7 +201,7 @@ void t_dialog_tree_of_knowledge::buy_clicked(t_button* button)
 			hero->set_visited(*m_object, true);
 			m_selected_heroes.push_back(hero);
 			m_gained_experience.push_back(experience);
-			m_modal_result = 1;
+			m_modal_result = k_result_buy;
 		}
 	}
 	if (m_price_type == k_tree_of_knowledge_price_gold)
@@ -213,7 +213,7 @@ void t_dialog_tree_of_knowledge::buy_clicked(t_button* button)
 
 void t_dialog_tree_of_knowledge::close_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

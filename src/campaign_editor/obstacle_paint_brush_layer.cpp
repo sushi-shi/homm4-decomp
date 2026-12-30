@@ -192,6 +192,15 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 					cell_count = size.row * size.column;
 				}
 
+				// Where the obstacle can stand. All tiles that it covers must be allowed ones, and
+				// at least one of them free. With each free tile more the chance doubles. For an
+				// obstacle that covers four:
+				//
+				//   free tiles     1      2      3      4
+				//   weight        1/2     1      2      4
+				//
+				// As soon as one place has only free tiles, the others are forgotten, and from then
+				// on a place needs all of them free.
 				bool             fits_exactly = false;
 				t_candidate_list candidates;
 				double           total_weight = 0.0;

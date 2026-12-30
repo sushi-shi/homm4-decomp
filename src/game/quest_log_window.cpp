@@ -93,7 +93,7 @@ void t_quest_log_window::gather_data()
 		m_quests.push_back(entry);
 	}
 	// The keys that the player has: each tent of such a color.
-	for (int number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
+	for (int number = m_map->get_first_object_id(); number != k_no_object; number = m_map->get_next_object_id(number))
 	{
 		t_adventure_object* object = &m_map->get_adv_object(number);
 		assert(object != NULL);

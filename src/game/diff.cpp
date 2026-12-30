@@ -127,6 +127,17 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 	}
 }
 
+// Makes the new data out of the old data and the difference, which is a row of parts:
+//
+//     +---+-------+
+//     | 0 | count |                            as many bytes of the old data stay
+//     +---+-------+-----------+-------------
+//     | 1 | new_count | old_count | bytes      these new_count bytes replace old_count old ones
+//     +---+-----------+-----------+---------
+//     | 2 |                                    the end
+//     +---+
+//
+// The kind of a part is one byte and each count four.
 void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf& stream)
 {
 	int                 buffer_size = 0;

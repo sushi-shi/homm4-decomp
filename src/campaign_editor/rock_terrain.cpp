@@ -19,7 +19,7 @@
 namespace
 {
 	// A wall is named after the sides on which the rock ends. An end piece has
-	// the whole side and both of its corners free.
+	// both edges free that meet at its side (a side is a corner, see below).
 	enum t_wall_shape
 	{
 		k_wall_north_east,
@@ -42,6 +42,22 @@ namespace
 	// Each side has a bit for each end, in clockwise order.
 	// Bits:  7 6   5 4   3 2   1 0
 	// Side:   N     W     S     E
+	//
+	// On the screen a tile is a diamond that stands on a corner. So these four sides are its
+	// corners, and the ends of a side are the two edges that meet there. The tiles NE, SE, SW and
+	// NW lie behind the edges; N, E, S and W touch the tile at a corner only.
+	//
+	//               N
+	//        NW    / \    NE        bit    7  6   5  4   3  2   1  0
+	//             /   \             side   [ N ]  [ W ]  [ S ]  [ E ]
+	//         W  < tile >  E        end    NE NW  NW SW  SW SE  SE NE
+	//             \   /
+	//        SW    \ /    SE
+	//               S
+	//
+	// update_wall sets the bit of an end if the tile there has another kind of rock or none. If
+	// both ends of a side are of the own kind, but the tile at the corner is not, the side gets
+	// both bits. What lies outside of the map counts as the own kind.
 	int const k_side_count = k_direction_count / 2;
 	int const k_bits_per_side = 2;
 	int const k_mask_bits = k_side_count * k_bits_per_side;
@@ -57,6 +73,21 @@ namespace
 		unsigned             count;
 	};
 
+	// The masks that each wall fits. An open edge sets its bit on both of its sides, so many of
+	// these masks never come up. The others, with the tiles around that are different:
+	//
+	//   wall          mask           mask            mask
+	//   north_east     81  NE         c3  N, E
+	//   south_east     06  SE         0f  E, S        66  SE, NW
+	//   south_west     18  SW         3c  S, W        99  SW, NE
+	//   north_west     60  NW         f0  W, N
+	//   east           03  E         east_end         87  NE, SE
+	//   south          0c  S         south_end        1e  SE, SW
+	//   west           30  W         west_end         78  SW, NW
+	//   north          c0  N         north_end        e1  NW, NE
+	//
+	// N, E, S and W count only between two edges of the own kind. Every other mask that comes up,
+	// such as one of three open edges, fits both southern walls (get_wall_masks).
 	unsigned char const k_north_east_masks[] = {0x81, 0xc1, 0x42, 0x83, 0xc3};
 	unsigned char const k_south_east_masks[] = {0x09, 0x06, 0x46, 0x26, 0x66, 0x0e, 0x07, 0x27, 0x0f};
 	unsigned char const k_south_west_masks[] = {0x24, 0x18, 0x98, 0x38, 0x1c, 0x3c, 0x19, 0x99, 0x39};
@@ -92,7 +123,17 @@ namespace
 	};
 
 	// The order of the models is significant both for the shapes of the walls and for
-	// choosing a variation at random. The two southern corners have different numbers for stone.
+	// choosing a variation at random. The two southern edges have different numbers for stone.
+	//
+	// The number of a wall says on which side of the tile the rock ends. Those of the cavern:
+	//
+	//        07  06  05            .   11   .
+	//        08      04           12        10
+	//        01  02  03            .   09   .
+	//
+	//        one edge or corner       the ends
+	//
+	// For stone 01 is on the lower right and 03 on the lower left. The letters are the variations.
 	char const* const k_cavern_05[] = {
 		"Internal.Walls.Cavern.05",
 		"Internal.Walls.Cavern.05a",
@@ -472,7 +513,7 @@ namespace
 	{
 	public:
 		t_rock_terrain_updater(t_editor_adventure_map& map, t_level_map_point_2d const& point)
-			: m_map(map), m_point(point), m_added_id(-1), m_removed_id(-1),
+			: m_map(map), m_point(point), m_added_id(k_no_object), m_removed_id(k_no_object),
 			  m_tile(static_cast<t_editor_adventure_map const&>(map).get_tile(point)), m_type(m_tile.get_rock_terrain_type())
 		{
 		}
@@ -525,7 +566,7 @@ namespace
 				if (wall)
 					return id;
 			}
-			return -1;
+			return k_no_object;
 		}
 
 		void add_side(unsigned char open_ends)
@@ -558,9 +599,9 @@ namespace
 		m_mask = 0;
 		m_shift = 0;
 
-		// One pair of bits per side, starting on the east. An open corner
-		// exposes that end of the wall. A gap between matching corners
-		// exposes the whole side.
+		// One pair of bits per side, starting on the east. An open edge exposes
+		// its end of the side. An open tile across the corner, between two edges
+		// of the own kind, exposes the whole side.
 		for (t_direction direction = k_direction_east; direction < k_direction_count;)
 		{
 			if (get_neighbor_type(counter_clockwise(direction, 1)) != get_type())
@@ -609,7 +650,7 @@ namespace
 				}
 			}
 
-			if (m_removed_id != -1)
+			if (m_removed_id != k_no_object)
 				m_map.remove_object(m_removed_id);
 			if (object.get())
 				m_added_id = m_map.place_object(object, m_point);
@@ -628,7 +669,7 @@ namespace
 		else
 		{
 			m_removed_id = find_wall();
-			if (m_removed_id != -1)
+			if (m_removed_id != k_no_object)
 				m_map.remove_object(m_removed_id);
 
 			if (transition)
@@ -643,7 +684,7 @@ namespace
 	bool t_rock_terrain_updater::clear_wall()
 	{
 		m_removed_id = find_wall();
-		if (m_removed_id != -1)
+		if (m_removed_id != k_no_object)
 			m_map.remove_object(m_removed_id);
 
 		if (m_tile.has_rock_terrain_transition())

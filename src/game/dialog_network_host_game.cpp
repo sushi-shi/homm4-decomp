@@ -113,7 +113,7 @@ bool t_host_game::create_game_info()
 	m_game_info->m_max_players = m_max_players_scrollbar->get_position();
 	m_game_info->m_password = m_password_window->get_text();
 	if (m_hide_port)
-		m_game_info->m_port = 0;
+		m_game_info->m_port = k_no_port;
 	else
 	{
 		std::string text = m_port_window->get_text();
@@ -150,7 +150,7 @@ t_counted_ptr<t_network_game_info> t_host_game::get_game_info() const
 
 void t_host_game::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

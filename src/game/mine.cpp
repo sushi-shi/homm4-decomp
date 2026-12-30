@@ -38,10 +38,6 @@ namespace
 
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
 
-	// What a mine or a vein counts for the full length of the income bars in the thieves' guild.
-	int const k_gold_income = 1000;
-	int const k_material_income = 500;
-
 	static char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
 		                                                   "mine.sulfur", "mine.alchemists lab", "mine.gem" };
 	static char const* k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
@@ -147,7 +143,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 				dialog->add_ok_button();
 				dialog->set_title(get_name());
 				dialog->open(get_dialog_bottom(point));
-				if (dialog->run_modal() == 0)
+				if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 					return;
 			}
 			execute_script(k_garrison_event_begin_combat, army);
@@ -210,7 +206,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (!empty())
 			place_gravestone();
 		set_owner(owner_number);
-		if (owner_number == -1 || army->get_owner()->is_computer())
+		if (owner_number == k_no_player_number || army->get_owner()->is_computer())
 		{
 			// Unused: nothing runs a script with it.
 			t_script_context_hero context(get_map(), NULL, army, army != NULL ? army->get_owner() : NULL, this, get_owner(), NULL);
@@ -415,7 +411,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
 		dialog->open(get_dialog_bottom(point));
-		if (dialog->run_modal() == 0)
+		if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 			return;
 	}
 	else

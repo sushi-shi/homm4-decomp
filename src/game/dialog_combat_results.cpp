@@ -12,6 +12,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "combat_escape_data.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "creature_select_window.h"
 #include "external_string.h"
@@ -82,7 +83,7 @@ static t_external_string const k_the_army("the_army.combat");
 
 t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_array** armies, bool defender,
                                                  t_creature_array* losses, t_combat_result result, bool in_town,
-                                                 t_counted_ptr<t_creature_stack> (&leaders)[2],
+                                                 t_counted_ptr<t_creature_stack> (&leaders)[k_combat_side_count],
                                                  t_combat_escape_data const& escape_data)
 	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL)
 {
@@ -91,7 +92,7 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
 	m_is_defender = defender;
 	m_losses = losses;
 	m_in_town = in_town;
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_armies[i] = armies[i];
 		m_leaders[i] = leaders[i];

@@ -4,13 +4,10 @@
 # one, as in the original. docs/exact-build.md says what the exact link does with it. unit: the source file without its ending.
 # rva: the number, which is the place of the function in the original.
 rva	unit	name
+0x4b70	abstract_adv_actor	?subimage_is_underlay@t_abstract_adv_actor@@$4PPPPPPPM@A@BE_NH@Z
+0x4b70	placed_event_trigger	?is_visible_to@t_placed_event_base@@$4PPPPPPPM@A@BE_NH@Z
+0x1a810	academy	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@M@AEPAV1@XZ
 0x35560	actor	?is_actor@t_actor@@$4PPPPPPPM@A@BE_NXZ
 0x35560	adv_artifact_pile	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ
+0x97260	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@M@AEPAV1@XZ
 0x127af0	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
-0x23eab0	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
-0x23eac0	attackable_obstacle	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
-0x23eac0	attackable_obstacle	?get_defense_bonus@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
-0x23eac0	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
-0x23eac0	hero	?get_defense_basic@t_hero@@$4PPPPPPPM@A@BEM_N@Z
-0x23eb10	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
-0x23eb10	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z

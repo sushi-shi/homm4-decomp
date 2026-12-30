@@ -147,6 +147,18 @@ void t_clip_list::update_extent()
 		m_extent = ::get_extent(m_extent, *position++);
 }
 
+// Cuts a rectangle out. Each one that it overlaps gives way to at most four others:
+//
+//     +-----------------------+
+//     |           1           |
+//     +-------+-------+-------+
+//     |   2   |  cut  |   3   |
+//     +-------+-------+-------+
+//     |           4           |
+//     +-----------------------+
+//
+// They go to the front of the list in this order, so the last of them is the first there. The loop
+// is past that place and does not look at them again.
 bool t_clip_list::remove(t_screen_rect const& rect)
 {
 	if (!rect_overlap(rect, m_extent))

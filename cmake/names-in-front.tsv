@@ -1,0 +1,8 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# The exact build compiles these sources with a copy of the compiler that counts so many names more in front of them, since a few
+# functions depend on that count: docs/exact-build.md. No name is declared for it. unit: the source file without its ending.
+# turns: the functions that are not the original's without it, as in the usual build.
+unit	names	turns
+adventure_frame	25	?dig@t_adventure_frame@@IAEXXZ
+dialog_caravan_view	35	?init_dialog@t_dialog_caravan_view@@QAE_NPAVt_town@@@Z
+new_map_dialog	49	?set@t_new_map_item@@QAEXABVt_new_map_file_info@@@Z

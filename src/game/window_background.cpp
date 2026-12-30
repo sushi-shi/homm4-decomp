@@ -212,9 +212,9 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 void t_window_background::add_close_button(t_button* button, int result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_window_background::close_click_result), result));
-	if (result == 0)
+	if (result == k_result_cancel)
 		button->add_hotkey(t_key_event(k_key_escape));
-	else if (result == 1)
+	else if (result == k_result_ok)
 		button->add_hotkey(t_key_event(k_key_enter));
 }
 

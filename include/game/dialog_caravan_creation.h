@@ -37,6 +37,12 @@ class t_town_window;
 class t_dialog_caravan_creation : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	struct t_location_ptr // a town or a dwelling
 	{
 		t_location_ptr(t_counted_ptr<t_town> new_town)

@@ -363,7 +363,7 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 {
 	int id = adv_object_hit_test(point);
 
-	if (id == -1)
+	if (id == k_no_object)
 		return false;
 
 	t_adventure_object const& object = m_adventure_map->get_adv_object(id);
@@ -445,7 +445,7 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 {
 	int result = t_map_renderer::adv_object_hit_test(point);
 
-	if (result != -1)
+	if (result != k_no_object)
 		return result;
 
 	t_adv_map_point map_point;
@@ -453,12 +453,12 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
 	if (!tile_hit_test(point, map_point))
-		return -1;
+		return k_no_object;
 
 	t_adventure_tile const& tile = m_adventure_map->get_adv_tile(map_point);
 
 	if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
-		return -1;
+		return k_no_object;
 
 	int             count = tile.get_intersecting_object_count();
 	t_adv_map_point trigger_cell;
@@ -471,7 +471,7 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 		if (object.get_trigger_cell(trigger_cell) && !object.get_position().on_bridge)
 			return id;
 	}
-	return -1;
+	return k_no_object;
 }
 
 // If the army cannot come to the cell under the mouse, but the point meets the picture of an
@@ -495,7 +495,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 
 	int id = adv_object_hit_test(point);
 
-	if (id == -1)
+	if (id == k_no_object)
 		return false;
 
 	t_adventure_object& object = m_adventure_map->get_adv_object(id);
@@ -560,7 +560,7 @@ t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) con
 
 	int id = adv_object_hit_test(point);
 
-	if (id == -1)
+	if (id == k_no_object)
 		return NULL;
 	return &m_adventure_map->get_adv_object(id);
 }
@@ -760,7 +760,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		int team;
 
 		if (army->get_owner_number() < 0)
-			team = -1;
+			team = k_no_team;
 		else
 			team = army->get_owner()->get_team();
 		if (!enemy->is_visible_to(team))

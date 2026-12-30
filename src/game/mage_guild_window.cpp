@@ -17,6 +17,7 @@
 #include "interface_help.h"
 #include "portrait_size.h"
 #include "replace_keywords.h"
+#include "screen_resolution.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -28,7 +29,14 @@
 
 #include <algorithm>
 
-int const k_guild_column_count = 3; // the town's own alignment, then the two of the library
+// Whose alignment the spells of a column have: the town's own, or that of one of the libraries.
+enum t_guild_column
+{
+	k_guild_column_town,
+	k_guild_column_first_library,
+	k_guild_column_second_library,
+	k_guild_column_count
+};
 
 namespace
 {
@@ -79,11 +87,11 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_screen_point position(0, 0);
 
 	rect = get_parent()->get_client_rect();
-	if (rect.width() >= 1024)
+	if (rect.width() >= k_medium_resolution_width)
 	{
 		int index = town->get_type() * 2;
 
-		if (rect.width() > 1024)
+		if (rect.width() > k_medium_resolution_width)
 			index++;
 		assert(index < ELEMENTS_OF(k_backgrounds));
 		m_background_bitmaps = k_backgrounds[index].get();
@@ -281,6 +289,16 @@ void t_mage_guild_window::create_hero_icons()
 }
 
 // The place of a spell on the two pages of the index.
+//
+//     m_current_page   level   of the town   of its first library   others
+//           0            1        1 2 3            4 5               6 7
+//                        2        1 2 3            4 5               6 7
+//           1            3        1 2              3 4               5 6
+//                        4        1 2              3                 4
+//                        5        1                2                 3
+//
+// A number is the one in the name of a layer, level_1_frame_3 for the third spell of the town's own
+// alignment at level 1. 0 stands for no place.
 static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3] =
 {
 	{{1, 2, 3}, {4, 5, 0}, {6, 7, 0}},
@@ -321,11 +339,11 @@ void t_mage_guild_window::create_spell_icons()
 		level = get_spell_level(spell);
 		alignment = get_spell_alignment(spell);
 		if (alignment == m_town->get_type())
-			column = 0;
+			column = k_guild_column_town;
 		else if (alignment == m_town->get_library_type(k_building_library_1))
-			column = 1;
+			column = k_guild_column_first_library;
 		else
-			column = 2;
+			column = k_guild_column_second_library;
 		index = column_counts[level - 1][column]++;
 		position = k_spell_positions[level - 1][column][index];
 

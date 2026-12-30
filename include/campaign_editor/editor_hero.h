@@ -102,7 +102,7 @@ public:
 	{
 		return m_class;
 	}
-	int get_level() const // 0: what the skills are worth
+	int get_level() const // or k_hero_level_from_skills
 	{
 		return m_level;
 	}
@@ -110,7 +110,7 @@ public:
 	{
 		return m_name;
 	}
-	int get_portrait_id() const // -1: any
+	int get_portrait_id() const // or k_random_portrait
 	{
 		return m_portrait_id;
 	}

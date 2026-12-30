@@ -5,6 +5,9 @@
 #include "editor_discrete_event.h"
 #include "editor_named_event.h"
 
+// The interval of an event that happens only once.
+int const k_never_recurs = 0;
+
 class t_editor_timed_event : public t_editor_discrete_event, public t_editor_named_event
 {
 public:
@@ -41,7 +44,7 @@ public:
 
 private:
 	int m_first_occurrence;    // counted from 1
-	int m_recurrence_interval; // 0 if it happens only once
+	int m_recurrence_interval; // or k_never_recurs
 };
 
 inline bool operator==(t_editor_timed_event const& left, t_editor_timed_event const& right)

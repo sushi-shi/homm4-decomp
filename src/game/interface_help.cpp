@@ -10,6 +10,15 @@ static t_item_help const k_no_help("", "");
 
 namespace
 {
+	// The columns of the table: the window is the block, and the first text its balloon.
+	enum t_help_column
+	{
+		k_column_window,
+		k_column_item,
+		k_column_balloon_text,
+		k_column_right_click_text
+	};
+
 	class t_help_table : public std::map<std::string, t_counted_ptr<t_help_block>, t_string_insensitive_less>
 	{
 	public:
@@ -63,9 +72,9 @@ t_help_table::t_help_table()
 
 	for (++row; row != table->end(); ++row)
 	{
-		if ((*row)[0].empty())
+		if ((*row)[k_column_window].empty())
 			continue;
-		block_name = (*row)[0];
+		block_name = (*row)[k_column_window];
 
 		t_counted_ptr<t_help_block> block;
 		iterator                    entry = find(block_name);
@@ -77,15 +86,15 @@ t_help_table::t_help_table()
 			block = new t_help_block;
 			insert(value_type(block_name, block));
 		}
-		if (row->size() > 2)
-			name = (*row)[2];
+		if (row->size() > k_column_balloon_text)
+			name = (*row)[k_column_balloon_text];
 		else
 			name = "";
-		if (row->size() > 3)
-			help = (*row)[3];
+		if (row->size() > k_column_right_click_text)
+			help = (*row)[k_column_right_click_text];
 		else
 			help = std::string();
-		block->add((*row)[1], name, help);
+		block->add((*row)[k_column_item], name, help);
 	}
 }
 

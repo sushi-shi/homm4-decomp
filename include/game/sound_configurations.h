@@ -2,7 +2,10 @@
 #ifndef SOUND_CONFIGURATIONS_H
 #define SOUND_CONFIGURATIONS_H
 
-int const k_silent = -10000; // hundredths of a decibel, the DSBVOLUME_MIN of Direct Sound
+// The ends of a volume in hundredths of a decibel, the DSBVOLUME_MIN and
+// DSBVOLUME_MAX of DirectSound.
+int const k_silent = -10000;
+int const k_loudest = 0;
 
 int  get_sound_volume();
 void set_sound_volume(int volume);

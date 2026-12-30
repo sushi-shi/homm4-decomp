@@ -14,6 +14,7 @@
 #include "combat_context.h"
 #include "combat_header_table.h"
 #include "combat_obstruction_finder.h"
+#include "combat_side.h"
 #include "combat_start_position.h"
 #include "combat_window.h"
 #include "compound_object_model.h"
@@ -39,6 +40,14 @@ int const k_chance_beside_others = 200;
 
 namespace
 {
+
+// The columns of the table of the weights in front of those for the kinds of obstacles: the
+// section, which only its first row names, and the terrain or the obstacle that the row is for.
+enum t_weight_column
+{
+	k_column_section,
+	k_column_type
+};
 
 enum t_frequency_type
 {
@@ -118,7 +127,7 @@ inline t_frequency_type get_frequency(std::string const& keyword)
 
 static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_terrain_type terrain = get_terrain_type(row[1]);
+	t_terrain_type terrain = get_terrain_type(row[k_column_type]);
 
 	if (terrain == k_terrain_count)
 		return;
@@ -137,7 +146,7 @@ static void read_terrain_weights(t_string_vector const& row, t_obstacle_weightin
 
 static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_obstacle_type type = get_obstacle_type(row[1]);
+	t_obstacle_type type = get_obstacle_type(row[k_column_type]);
 
 	if (type == k_obstacle_none)
 		return;
@@ -156,7 +165,7 @@ static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighti
 
 static void read_overlap_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_obstacle_type type = get_obstacle_type(row[1]);
+	t_obstacle_type type = get_obstacle_type(row[k_column_type]);
 
 	if (type == k_obstacle_none)
 		return;
@@ -173,6 +182,12 @@ static void read_overlap_weights(t_string_vector const& row, t_obstacle_weightin
 	}
 }
 
+// Retail bug: the table spells some kinds otherwise than the list of keywords does, and a column or
+// a row with an unknown name is left out without a word. One of them is the column of the snow
+// logs. Their weights stay 0, so that none of the 25 logs and trunks for snow ever stands on a
+// battlefield. The rows of burnt logs, swamp logs and swamp shrubs in the last section are others.
+// They forbid these three to overlap with anything, so that they can now grow into what stands
+// there already, if it is a kind that they may stand beside.
 static void read_weights(t_obstacle_weighting* weights)
 {
 	t_pointer_cache<t_table> cache("combat_obstacles");
@@ -198,11 +213,11 @@ static void read_weights(t_obstacle_weighting* weights)
 	row++;
 	while (row != table->end())
 	{
-		if (!(*row)[0].empty())
+		if (!(*row)[k_column_section].empty())
 		{
 			for (i = 0; i < k_section_count; i++)
 			{
-				if (stricmp((*row)[0].c_str(), k_section_keywords[i]) == 0)
+				if (stricmp((*row)[k_column_section].c_str(), k_section_keywords[i]) == 0)
 				{
 					section = i;
 					break;
@@ -284,6 +299,21 @@ void t_combat_obstacle_placer::clear_rect(t_map_rect_2d const& rect)
 // back row of the loose formation, step by step what lies between the two, and the last place of
 // the square formation, which is farther behind. In a siege the defender stands in the castle, but
 // the ground in front of the gate has to be free.
+//
+// The side of the attacker, with the map turned so that the rows run across and the enemy is above.
+// The numbers are the first and the last row and column that are cleared:
+//
+//     column  48  52       61    67       76   81
+//     row 73  +--------------------------------+
+//             |         places 0 2 4 6         |
+//         79  +--------------------------------+
+//              \                              /     one column less on each side
+//               \                            /      with every row
+//         82     +--------------------------+
+//                 |      places 1 3 5     |
+//         88      +-----------------------+
+//                          |  6  |                  the last place of the square formation
+//         94               +-----+
 void t_combat_obstacle_placer::clear_start_positions()
 {
 	t_map_rect_2d rect;
@@ -291,9 +321,9 @@ void t_combat_obstacle_placer::clear_start_positions()
 	t_map_rect_2d step_rect;
 	t_map_rect_2d end;
 
-	for (int side = 0; side < 2; side++)
+	for (int side = 0; side < k_combat_side_count; side++)
 	{
-		if (m_is_siege && side == 1)
+		if (m_is_siege && side == k_combat_side_defender)
 			continue;
 
 		rect.top_left.row = k_combat_start_position[k_formation_loose][side][0].row - k_start_distance;
@@ -348,6 +378,13 @@ void t_combat_obstacle_placer::clear_start_positions()
 }
 
 // The way bends at random.
+// The middle of the line from the point to the next goes to one side, by up to a quarter of the
+// length of the line. Then each half does the same, until its ends lie beside each other:
+//
+//                  m
+//                / : \              m  the middle after the move
+//              /   :   \            :  at most a quarter of the line
+//     point  - - - - - - -  next
 void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point_2d const& end, int width)
 {
 	t_map_point_2d      point = start;
@@ -398,15 +435,15 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d start;
 	t_map_point_2d end;
 
-	start.row = k_combat_start_position[k_formation_loose][0][0].row;
-	start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-	                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+	start.row = k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].row;
+	start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].column,
+	                                          k_combat_start_position[k_formation_loose][k_combat_side_attacker][6].column, 0, 0,
 	                                          k_combat_random_path_start);
-	end.row = k_combat_start_position[k_formation_loose][1][0].row;
+	end.row = k_combat_start_position[k_formation_loose][k_combat_side_defender][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][1][0].column,
-	                                        k_combat_start_position[k_formation_loose][1][6].column, 0, 0,
+	end.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_defender][0].column,
+	                                        k_combat_start_position[k_formation_loose][k_combat_side_defender][6].column, 0, 0,
 	                                        k_combat_random_path_end);
 	cut_path(start, end, width);
 }
@@ -420,9 +457,9 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d start;
 		t_map_point_2d end;
 
-		start.row = k_combat_start_position[k_formation_loose][0][0].row;
-		start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-		                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+		start.row = k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].row;
+		start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].column,
+		                                          k_combat_start_position[k_formation_loose][k_combat_side_attacker][6].column, 0, 0,
 		                                          k_combat_random_gate_path_start);
 		end.row = m_castle_row + k_wide_path_size / 2;
 		end.column = m_battlefield.get_gate_position().column + k_wide_path_size / 2;
@@ -515,6 +552,18 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 	return result * terrain_weight;
 }
 
+// What changes around a new obstacle, here one of 4 x 4 cells:
+//
+//     a a a a a a a a a a     #  its cells: the overlap weights are added
+//     a c c c c c c c c a     a  and everything inside: the adjacent weights are added
+//     a c c c c c c c c a     c  and #: the chance of another obstacle rises from 20 to 200 in a
+//     a c c # # # # c c a        thousand
+//     a c c # # # # c c a
+//     a c c # # # # c c a     a goes 3 cells beyond the obstacle, c (rows + columns - 2) / 3 cells,
+//     a c c # # # # c c a     here 2. The cells that are examined next always go 2 beyond it.
+//     a c c c c c c c c a
+//     a c c c c c c c c a
+//     a a a a a a a a a a
 void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_point_2d const& position)
 {
 	double                                scale = m_battlefield.get_model_scale();

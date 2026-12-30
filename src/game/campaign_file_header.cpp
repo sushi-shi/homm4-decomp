@@ -651,6 +651,25 @@ bool t_multi_scenario_campaign_file_header::can_choose_position() const
 	return m_position_choice.is_enabled();
 }
 
+// A file with a single map or a campaign, in its newest version, with the bytes of each part:
+//
+//     10             4         1
+//     +--------------+---------+-------------+-----
+//     | "H4CAMPAIGN" | version | is campaign | the map, or this:
+//     +--------------+---------+-------------+-----
+//
+//     2         string   string        1, names   1           3 or more
+//     +---------+------+-------------+----------+-----------+-----------------+
+//     | version | name | description | carry in | carry out | position choice |  ...
+//     +---------+------+-------------+----------+-----------+-----------------+
+//
+//          2      4 a map
+//          +------+---------+-------+-------+-----
+//     ...  | maps | lengths | map 1 | map 2 | ...
+//          +------+---------+-------+-------+-----
+//
+// Each map is compressed for itself. The names behind "carry in" are there only if it is 1: those
+// of the campaigns that this one goes on from.
 t_counted_ptr<t_campaign_file_header> create_campaign_file_header(t_campaign_file_ref const& ref,
                                                                   t_progress_handler*        handler)
 {

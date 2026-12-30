@@ -190,6 +190,24 @@ namespace
 		return (color & g_alpha_16th_mask) >> 4;
 	}
 
+	// The light as a number of 17 bits. The step goes from 0, which is black, over 16, which leaves
+	// the color alone, to 32, which doubles it. In between a half, a fourth, an eighth and a
+	// sixteenth of the color are added or taken off, one for each bit of the distance from 16:
+	// step 21 is 16 + 4 + 1 and adds a fourth and a sixteenth, step 6 is 16 - 8 - 2 and takes off a
+	// half and an eighth.
+	//
+	//     16         11 10       9 8          0
+	//     +------------+----------+-----------+
+	//     |    step    | quarters |  rounded  |
+	//     +------------+----------+-----------+
+	//
+	// The quarters say how many pixels of a square of two by two get the next step (#), so that
+	// lights between two steps look smooth:
+	//
+	//     quarters     0       1       2       3
+	//     even row    . .     . .     . #     . #
+	//     odd row     . .     . #     # .     # #
+	//
 	// Ours, not proven: a `break` in every case, a `default` in every switch, and `!= 0`
 	// in the tests of the masks.
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
@@ -222,7 +240,7 @@ namespace
 			switch (light)
 			{
 			case 0:
-				return 0;
+				return k_black;
 				break;
 			case 1:
 				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
@@ -274,7 +292,7 @@ namespace
 			default:
 				break;
 			}
-			return 0;
+			return k_black;
 		}
 
 		int more;
@@ -333,6 +351,14 @@ namespace
 			break;
 		}
 
+		// The bit into which a color runs over is the lowest one of the next color. So the sum is
+		// made without the lowest bits (l), a color that ran over (o) gets all of its bits, and the
+		// lowest bits of the old color are put back. With five, six and five bits:
+		//
+		//     bit     16 15 14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+		//     color    .  R  R  R  R  R  G  G  G  G  G  G  B  B  B  B  B
+		//     l        .  .  .  .  .  #  .  .  .  .  .  #  .  .  .  .  #
+		//     o        #  .  .  .  .  #  .  .  .  .  .  #  .  .  .  .  .
 		int          low_bits = color & g_low_bit_mask;
 		unsigned int result = color & g_inverted_low_bit_mask;
 

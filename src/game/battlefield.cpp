@@ -57,6 +57,7 @@
 #include "combat_path_finder.h"
 #include "combat_reader.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "combat_sounds.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
@@ -110,6 +111,7 @@
 #include "streambuf_operators.h"
 #include "teleport_ability.h"
 #include "terrain.h"
+#include "terrain_subtype.h"
 #include "text_window.h"
 #include "threat_footprint.h"
 #include "timed_window.h"
@@ -411,8 +413,8 @@ t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defen
 	t_window* window = t_window::get_main_window();
 
 	m_view_size = compute_view_size_id(window->get_client_rect().bottom_right());
-	m_armies[0] = attacker;
-	m_armies[1] = defender;
+	m_armies[k_combat_side_attacker] = attacker;
+	m_armies[k_combat_side_defender] = defender;
 	initialize(seed);
 }
 
@@ -425,8 +427,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
-	m_armies[0] = context.get_attacker();
-	m_armies[1] = context.get_defender();
+	m_armies[k_combat_side_attacker] = context.get_attacker();
+	m_armies[k_combat_side_defender] = context.get_defender();
 	initialize(seed);
 	m_combat_window = window;
 	m_is_sea_battle = is_sea_battle;
@@ -450,7 +452,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 		town_type = k_town_none;
 	}
 	initialize_map(context, map, castle, preset_maps, town_type);
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
 		if (m_magic_dampener_bonus[i] < 0)
@@ -470,8 +472,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
-	m_armies[0] = context.get_attacker();
-	m_armies[1] = context.get_defender();
+	m_armies[k_combat_side_attacker] = context.get_attacker();
+	m_armies[k_combat_side_defender] = context.get_defender();
 	initialize(seed);
 	m_combat_window = window;
 	m_is_sea_battle = is_sea_battle;
@@ -488,7 +490,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 			castle = get_castle(castle_level, town_type);
 	}
 	initialize_map(context, map, castle, preset_maps, town_type);
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_magic_dampener_bonus[i] = magic_dampener_bonus[i];
 		if (m_magic_dampener_bonus[i] < 0)
@@ -512,7 +514,7 @@ void t_battlefield::initialize(int seed)
 	m_action_is_announced = false;
 	m_waits_for_remote_action = false;
 	m_is_dialog_delay = false;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		m_players[i] = m_armies[i]->get_owner();
 		m_auto_combat[i] = false;
@@ -563,7 +565,7 @@ void t_battlefield::initialize(int seed)
 	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), k_normal_animation_speed, m_spell_cursor);
 
 	m_animation_count = 0;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		t_abstract_grail_data_source const& source = m_armies[i]->get_grail_data();
 
@@ -572,6 +574,16 @@ void t_battlefield::initialize(int seed)
 	m_sequence_loader.start();
 }
 
+// The rows of a siege, with the map turned so that they run across:
+//
+//     row 0                  +--------------+
+//                            |    castle    |  is_in_castle
+//     m_castle_inside_row    +--------------+  here the last object of the castle begins
+//                            |   its walls  |
+//     m_castle_row           +--------------+  the first row below all its objects
+//                            |     moat     |  from a citadel on: four rows, from an even one on
+//                            +--------------+
+//                            |     field    |
 void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terrain_map& map, t_cached_ptr<t_combat_castle> castle,
                                    std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
                                    t_town_type town_type)
@@ -669,7 +681,7 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 		{
 			if (!battlefield.is_valid(point))
 				continue;
-			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, 0);
+			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, k_grass_dry);
 		}
 	}
 }
@@ -725,9 +737,9 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 	}
 }
 
-// What the map of a preset battlefield says of a cell: 1 can be entered or get an obstacle, 2 can
-// only be entered, -1 neither, and 0 says nothing. On a bridge the cells with 0 are those beside
-// it: they cannot be entered and may get obstacles, and those with 1 get none.
+// Two ships have a map each, in which the cells of the other one lie outside, and are left as they
+// are. The map of a bridge has the cells beside it outside: they cannot be entered and may get
+// obstacles, while the open ones get none.
 void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
 {
 	t_combat_window*  window = get_combat_window();
@@ -758,7 +770,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 			{
 				switch (*passability)
 				{
-				case 0:
+				case k_preset_cell_outside:
 					if (on_bridge)
 					{
 						cell->set_forbidden(true);
@@ -766,19 +778,19 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 						cell->set_obstacle_allowed(true);
 					}
 					break;
-				case -1:
+				case k_preset_cell_blocked:
 					cell->set_forbidden(true);
 					cell->set_no_grid(true);
 					cell->set_obstacle_allowed(false);
 					break;
-				case 1:
-					cell->set_terrain_type(k_terrain_grass, 0);
+				case k_preset_cell_open:
+					cell->set_terrain_type(k_terrain_grass, k_grass_dry);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(!on_bridge);
 					break;
-				case 2:
-					cell->set_terrain_type(k_terrain_grass, 0);
+				case k_preset_cell_no_obstacle:
+					cell->set_terrain_type(k_terrain_grass, k_grass_dry);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(false);
@@ -792,7 +804,24 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 	}
 }
 
-// The outermost cells cannot be entered, and the corner at the top is cut off.
+// The first and the last cell of each row cannot be entered, and neither can a strip along the
+// whole upper edge.
+//
+// The map has only the cells that the view shows. From one column to the next it goes to the lower
+// right, from one row to the next to the lower left, each time by half of a cell of 32 x 16 pixels.
+// So cells with the same sum of row and column lie beside each other, and a limit for the sum cuts
+// the strip off:
+//
+//     row 37, column 0            row 0, column 37
+//               +------------------------+
+//               |       forbidden        |  row + column <= 54
+//               +------------------------+  y 144 of 1024
+//               |                        |
+//               |  row + 1    column + 1 |
+//               |      /        \        |
+//               |     v          v       |
+//               +------------------------+
+//     row 101, column 64          row 64, column 101
 void t_battlefield::set_forbidden_cells()
 {
 	t_map_point_2d point;
@@ -1000,6 +1029,11 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those
 // between get the mean height.
+//
+//     column   0 1 2 3 4
+//     row 0    T m T m T     T  a vertex of the terrain map
+//         1    m x m x m     m  the mean of the two beside it or above and below it
+//         2    T m T m T     x  the mean of the four around it
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
 	int            size = m_cell_vertex_map.get_size();
@@ -1338,6 +1372,22 @@ void t_battlefield::set_current_frame_num(t_combat_actor& actor, int frame)
 
 // Goes from the cell below the point downward, to the right and to the left in turn, until the
 // point lies above the lower edge.
+//
+// The way down stays in the half of the first cell that has the point, 16 pixels wide. In it each
+// cell shows one of its halves, by turns the left and the right one:
+//
+//     |     / |
+//     |   / 1 |     1  the first cell, here its left half
+//     | /     |
+//     | \     |
+//     |   \   |     2  one row on, its right half
+//     | 2   \ |
+//     |     / |
+//     |   / 3 |     3  one column on, its left half
+//     | /     |
+//     | \     |
+//
+// `distance` counts from the upper end of the lower edge, so it turns round with each cell.
 bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point, t_map_point_2d& result) const
 {
 	static t_rational<int> const s_cell_width(32);
@@ -1647,7 +1697,8 @@ void t_battlefield::set_buttons()
 		m_combat_window->enable_all_buttons(false);
 		m_combat_window->show_cancel_spell_button(false);
 		if (m_state != k_combat_state_ended
-		    && ((m_combat_window->is_local(false) && m_auto_combat[0]) || (m_combat_window->is_local(true) && m_auto_combat[1])))
+		    && ((m_combat_window->is_local(false) && m_auto_combat[k_combat_side_attacker])
+		        || (m_combat_window->is_local(true) && m_auto_combat[k_combat_side_defender])))
 			m_combat_window->enable_auto_combat(true);
 		return;
 	}
@@ -3471,9 +3522,9 @@ void t_battlefield::select_next_creature()
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
 			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
-			if (m_used_town_gate[0])
+			if (m_used_town_gate[k_combat_side_attacker])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
-			else if (m_used_town_gate[1])
+			else if (m_used_town_gate[k_combat_side_defender])
 				m_combat_window->set_result(k_combat_result_defender_used_town_gate);
 			else if (!attacker_lives && !defender_lives)
 				m_combat_window->set_result(k_combat_result_both_lost);
@@ -3500,6 +3551,12 @@ void t_battlefield::select_next_creature()
 	} while (!set_acting(creature));
 }
 
+// Which of the target's attack angles lies nearest to the mouse.
+//
+// Retail bug: the height is halved here as in get_map_angle, where it has to be doubled, so the
+// angle of the mouse round the target is not its angle on the map. On the screen the mouse counts
+// as if it had a quarter of its height over the middle of the target: at 45 degrees above the right
+// it chooses a place at 14 degrees. Only straight above, below, left and right are right.
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
 {
 	t_attack_angle_list const& angles = target->get_attack_angles(*this);
@@ -3586,6 +3643,17 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 // free the line is. Any obstacle obscures it. A castle wall or a closed gate, for a shooter
 // outside a tower, blocks a shot towards lower rows if the target is more than four steps
 // behind the wall, and one towards higher rows if the wall is more than four steps away.
+//
+//     towards lower rows     S . . . # # . . T .     the farthest place that is not blocked
+//                                    0 1 2 3 4
+//     towards higher rows    S . . # # . . . T .     the farthest wall that does not block
+//                            0 1 2 3 4
+//
+//     S the shooter, # the wall, T the target
+//
+// own_step is the last step that still touches the shooter. In a footprint of 1 or 2 cells the
+// first step can lie outside already, and it would stay 0, so that no wall blocked a shot towards
+// higher rows. But no creature and no hero has a footprint of less than 3.
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,
                                                     t_combat_creature const* wanted) const
@@ -3818,6 +3886,16 @@ bool t_battlefield::can_shoot(t_combat_creature const& creature) const
 	return true;
 }
 
+// What the damage of a shot is divided by, or 0 if it cannot hit the target. It depends on the free
+// cells between the two:
+//
+//     cells           0         20         40
+//                     +----------+----------+--------->
+//     long range           1          1          1
+//     ordinary             1          1          2
+//     short range          1          2          4
+//
+// All are doubled if the view is obscured, but not for a siege machine.
 int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const
 {
 	if (!can_shoot(creature))
@@ -4186,6 +4264,16 @@ bool t_battlefield::enemy_adjacent(t_combat_creature const& creature) const
 	return !creatures.empty();
 }
 
+// In the reach of an enemy T a creature C goes freely only straight towards it or away from it.
+// Each of the other six steps (x) costs at least a quarter of a turn more. With several enemies a
+// step is free if one of them leaves it free.
+//
+//     x o x       o x x
+//     x C x       x C x
+//     x o x       x x o
+//       T               T
+//
+// Only an enemy that flies hinders a creature that flies.
 void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position, bool* result) const
 {
 	t_map_point_2d                         offset;
@@ -4263,9 +4351,9 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	else
 		defender = !is_local;
 	if (attacker)
-		m_auto_combat[0] = enabled;
+		m_auto_combat[k_combat_side_attacker] = enabled;
 	if (defender)
-		m_auto_combat[1] = enabled;
+		m_auto_combat[k_combat_side_defender] = enabled;
 	set_buttons();
 	if (enabled)
 	{
@@ -4383,12 +4471,12 @@ void t_battlefield::end_combat()
 	t_combat_context*                context = m_combat_window->get_context();
 	t_creature_array*                losses = context->get_losses();
 	t_player**                       players = get_players();
-	t_counted_ptr<t_creature_stack>  leaders[2];
+	t_counted_ptr<t_creature_stack>  leaders[k_combat_side_count];
 	bool                             keeps_artifacts = context->keeps_artifacts();
 	t_creature_array**               armies = get_armies();
 
-	leaders[0] = &m_armies[0]->get_leader();
-	leaders[1] = &m_armies[1]->get_leader();
+	leaders[k_combat_side_attacker] = &m_armies[k_combat_side_attacker]->get_leader();
+	leaders[k_combat_side_defender] = &m_armies[k_combat_side_defender]->get_leader();
 	stop_music();
 	// Retail bug: the wands of those who have left by Town Gate, in m_escaped_creatures, are not
 	// filled. A wand that was used before begins the next combat with what was left. The artifacts
@@ -4413,7 +4501,7 @@ void t_battlefield::end_combat()
 		creature->record_losses(losses);
 		creature->update_original_army(armies);
 	}
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		if (players[i] == NULL || players[i]->is_computer())
 			m_armies[i]->consolidate();
@@ -4456,7 +4544,7 @@ void t_battlefield::end_combat()
 		run_result_scripts(*context, losses, result);
 		if (!map->is_game_over())
 		{
-			for (int i = 0; i < 2; i++)
+			for (int i = 0; i < k_combat_side_count; i++)
 			{
 				for (int place = 0; place < t_creature_array::k_size; place++)
 					(*armies[i])[place].clear_temporary_bonuses();
@@ -4562,7 +4650,7 @@ void t_battlefield::choose_berserk_melee_action()
 	count = targets.size();
 
 	t_combat_creature_list::iterator position;
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_battlefield_id(),
+	int                              index = (*m_random)(count, k_no_battlefield_id, m_acting_creature->get_battlefield_id(),
 	                                                     k_combat_random_berserk_melee);
 
 	for (position = targets.begin(); position != targets.end(); position++)
@@ -4621,7 +4709,8 @@ void t_battlefield::choose_berserk_ranged_action()
 		return;
 	}
 
-	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_battlefield_id(), k_combat_random_berserk_ranged);
+	int index = (*m_random)(targets.size(), k_no_battlefield_id, m_acting_creature->get_battlefield_id(),
+	                        k_combat_random_berserk_ranged);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -5091,7 +5180,7 @@ void t_battlefield::initialize_morale()
 	t_combat_creature_list::iterator position = m_creatures.begin();
 	t_combat_creature_list::iterator stop = m_creatures.end();
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_original_hits[i] = 0;
 		m_morale_changes[i] = 0;
@@ -5108,22 +5197,22 @@ void t_battlefield::update_morale()
 {
 	t_combat_creature_list::iterator position = m_creatures.begin();
 	t_combat_creature_list::iterator stop = m_creatures.end();
-	int                              hits[2];
-	int                              losses[2];
+	int                              hits[k_combat_side_count];
+	int                              losses[k_combat_side_count];
 	int                              i;
 
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		hits[i] = 0;
 	for (; position != stop; position++)
 		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		losses[i] = 0;
 		if (hits[i] >= m_original_hits[i])
 			continue;
 		losses[i] = (hits[i] - m_original_hits[i]) * 10 / m_original_hits[i];
 	}
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		int change = losses[i] - losses[1 - i];
 
@@ -5699,6 +5788,18 @@ static int const k_battlefield_version_with_sanctuary_limits = 6;
 static int const k_battlefield_version = k_battlefield_version_with_sanctuary_limits;
 static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
 
+// The ground in a saved combat. Only the cells that the map has are there, one row after the other,
+// each from get_row_start to get_row_end:
+//
+//     0         2        4                   8
+//     +---------+--------+----+----+----+----+----+----
+//     | version |  size  | te | su | fo | ng | te | ...
+//     +---------+--------+----+----+----+----+----+----
+//
+// te terrain, su its subtype, fo forbidden, ng no grid: a byte each. Before version 3 of the
+// combat there is no version of the cells, and the version 0 of them has no ng. The vertices come
+// behind, as the size, two bytes, and the height of each, two bytes too. That size is again the
+// one of the cells, one less than that of their own map.
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
 {
 	t_map_point_2d position;
@@ -5757,6 +5858,10 @@ static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_bat
 // armies), version 5 the two counters for ids and the version of the objects, and version 6
 // the limits on Sanctuary. Without these a side that has a Sanctuary now may cast no new one
 // for three turns from here, and the other side is free.
+//
+// Retail bug: nobody calls mark_gate here. If somebody stands in the open gate of a castle, its
+// cells have lost their has_gate, which made the bridge count as grass. The moat costs a step no
+// more than grass, but quicksand on the bridge slows creatures down from now on.
 bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	int            version = get<unsigned short>(stream);
@@ -5844,17 +5949,17 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	if (version < k_battlefield_version_with_magic_dampener)
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 			m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
 	}
 	else
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 			m_magic_dampener_bonus[i] = get<unsigned char>(stream);
 	}
 	if (version < k_battlefield_version_with_sanctuary_limits)
 	{
-		bool                             has_sanctuary[2];
+		bool                             has_sanctuary[k_combat_side_count];
 		t_combat_creature_list::iterator position;
 
 		memset(has_sanctuary, 0, sizeof(has_sanctuary));
@@ -5863,7 +5968,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 			if ((*position)->is_active(k_spell_sanctuary))
 				has_sanctuary[(*position)->belongs_to_defender()] = true;
 		}
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 		{
 			if (has_sanctuary[i])
 			{
@@ -5879,7 +5984,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	else
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 		{
 			m_sanctuary_speeds[i] = get<int>(stream);
 			m_sanctuary_turns[i] = get<int>(stream);
@@ -6001,9 +6106,9 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	for (stationary_object = m_castle_objects.begin(); stationary_object != m_castle_objects.end(); ++stationary_object)
 		writer.write(*stationary_object);
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		put<unsigned char>(stream, m_magic_dampener_bonus[i]);
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		put<int>(stream, m_sanctuary_speeds[i]);
 		put<int>(stream, m_sanctuary_turns[i]);

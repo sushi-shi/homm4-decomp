@@ -53,7 +53,7 @@ void t_adventure_events_destroy_caravan::execute_event(t_adventure_map* map, t_s
 
 void t_adventure_events_destroy_caravan::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_counted_ptr<t_caravan> caravan = new t_caravan(map, -1, NULL, t_counted_ptr<t_town>(NULL), -1);
+	t_counted_ptr<t_caravan> caravan = new t_caravan(map, -1, NULL, t_counted_ptr<t_town>(NULL), k_no_player_number);
 
 	caravan->read(*m_caravan, m_caravan_version);
 	caravan->read_postplacement(*map);

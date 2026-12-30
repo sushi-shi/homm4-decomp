@@ -135,7 +135,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume());
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_dialog_beastmaster::k_result_close)
 	{
 		play_music(music);
 		return;

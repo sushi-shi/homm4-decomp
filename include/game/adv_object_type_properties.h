@@ -12,6 +12,8 @@
 
 typedef std::map<std::string, int, t_string_insensitive_less> t_adv_object_subtype_map;
 
+int const k_no_subtype = -1; // the type has none of that keyword
+
 class t_adv_object_minor_subtype_properties
 {
 public:
@@ -55,7 +57,7 @@ public:
 		assert(subtype >= 0 && subtype < m_subtype_count);
 		return m_subtypes[subtype];
 	}
-	int get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	int get_subtype_value(std::string const& keyword) const; // or k_no_subtype
 	int get_subtype_count() const
 	{
 		return m_subtype_count;
@@ -92,7 +94,7 @@ public:
 		assert(subtype >= 0 && subtype < m_subtype_count);
 		return m_subtypes[subtype];
 	}
-	int               get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	int               get_subtype_value(std::string const& keyword) const; // or k_no_subtype
 	t_adv_object_type get_type() const
 	{
 		return m_type;

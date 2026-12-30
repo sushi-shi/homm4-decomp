@@ -287,6 +287,15 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	scores.exploration_score = scores.percent_explored * 12.0f;
 	scores.map_difficulty_percent = k_map_difficulty_score_percentages[map_difficulty];
 
+	// The points for the time begin with the percent of the player's difficulty. The first periods
+	// add to them, the late ones take a part away. Then comes the percent of the map's difficulty.
+	//
+	//      period     0      1      2    3 .. 7    8     9    10   ..   20    21 and later
+	//              +------+------+-----+--------+-----+-----+-----+----+-----+-------------
+	//      points  | +250 | +100 | +50 |  same  | 95% | 90% | 85% | .. | 35% | 30%
+	//              +------+------+-----+--------+-----+-----+-----+----+-----+-------------
+	//
+	// A period has 1, 2, 4 or 6 weeks by the size of the map.
 	int          weeks = map.get_day() / k_days_in_week;
 	unsigned int period = weeks / k_weeks_per_period[map_size];
 

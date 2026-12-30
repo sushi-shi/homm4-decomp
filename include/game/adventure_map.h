@@ -88,6 +88,9 @@ enum k_spell_effects_event_id;
 
 extern t_external_string const k_text_password_incorrect;
 
+// The team of what no player owns, and that which wins or has all towns while none does.
+int const k_no_team = -1;
+
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
@@ -327,7 +330,7 @@ public:
 	{
 		return m_winning_team;
 	}
-	void set_winning_team(int team) // -1 for none
+	void set_winning_team(int team) // or k_no_team
 	{
 		m_winning_team = team;
 		m_victory_timer = 3;
@@ -368,7 +371,7 @@ public:
 	void add_magi_eye(t_adv_magi_eye& eye);
 	void add_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void add_obelisk(t_adv_obelisk& obelisk);
-	std::vector<t_adv_obelisk>                         get_obelisk_list(int color); // of all colors for -1
+	std::vector<t_adv_obelisk>                         get_obelisk_list(int color); // or k_all_obelisk_colors
 	void                                               add_shipyard(t_adv_shipyard& shipyard);
 	void                                               add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
 	std::vector<t_counted_ptr<t_adv_whirlpool> >       get_whirlpools();
@@ -481,7 +484,7 @@ public:
 	// Never called.
 	t_adventure_object const* get_object_by_global_id(unsigned int id) const
 	{
-		if (id == 0)
+		if (id == k_no_global_id)
 			return NULL;
 
 		t_global_id_map::const_iterator result = m_global_ids.find(id);
@@ -492,7 +495,7 @@ public:
 	}
 	t_adventure_object* get_object_by_global_id(unsigned int id)
 	{
-		if (id == 0)
+		if (id == k_no_global_id)
 			return NULL;
 
 		t_global_id_map::iterator result = m_global_ids.find(id);
@@ -815,7 +818,7 @@ private:
 	struct t_object_node
 	{
 		t_counted_ptr<t_adventure_object> object;
-		int                               next; // -1 for none; of a free node: the next free one
+		int                               next; // of a free node: the next free one
 		int                               previous;
 	};
 
@@ -924,7 +927,7 @@ private:
 	std::string                                     m_victory_condition_strings[k_max_players];
 	int m_victory_timer; // days until the team that has all towns wins
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
-	int                                          m_winning_team; // -1 for none
+	int                                          m_winning_team; // or k_no_team
 };
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const

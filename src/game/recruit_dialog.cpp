@@ -44,7 +44,7 @@ void t_recruit_dialog::add_ability_icons()
 {
 	for (int i = 0; i < k_ability_icon_count; i++)
 	{
-		t_screen_rect  rect = t_screen_rect(0, 0, 52, 52);
+		t_screen_rect  rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		t_screen_point origin = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
 
 		rect += origin;
@@ -165,7 +165,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 
 	for (int i = 0; i < k_material_count; i++)
 	{
-		if (cost[i] == 0 && i != 0)
+		if (cost[i] == 0 && i != k_gold)
 			continue;
 		layer = m_material_icons->find(k_material_keyword[i]);
 		point.x = (icon_rects[place].width() - layer->get_width()) / 2 + icon_rects[place].left;
@@ -193,7 +193,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 
 void t_recruit_dialog::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -381,7 +381,7 @@ void t_recruit_dialog::maximum_clicked(t_button* button)
 
 void t_recruit_dialog::purchase_clicked(t_button* button)
 {
-	m_modal_result = m_amount > 0;
+	m_modal_result = m_amount > 0 ? k_result_buy : k_result_cancel;
 	close();
 }
 
@@ -391,7 +391,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 
 	for (int i = 0; i < k_material_count; i++)
 	{
-		if (m_cost[i] == 0 && i != 0)
+		if (m_cost[i] == 0 && i != k_gold)
 			continue;
 		assert(place < texts.size());
 		texts[place]->set_color(t_pixel_24(0, 0, 0));

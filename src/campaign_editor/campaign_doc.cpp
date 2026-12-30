@@ -35,6 +35,7 @@
 #include "format_string.h"
 #include "hero_class_properties.h"
 #include "installed_expansion.h"
+#include "map_level.h"
 #include "map_sizes.h"
 #include "map_window.h"
 #include "mfc_file_buffer.h"
@@ -599,6 +600,14 @@ namespace
 			throw new t_campaign_file_save_failure();
 	}
 
+	// The file of a campaign. The head is not compressed, a map is:
+	//
+	//   0            10        14        15
+	//   +------------+---------+---------+--------------------------------------
+	//   | H4CAMPAIGN | version |    1    | campaign of several maps
+	//   +------------+---------+---------+--------------------------------------
+	//   | H4CAMPAIGN | version |    0    | one map
+	//   +------------+---------+---------+--------------------------------------
 	void save_campaign(std::streambuf& stream, t_editor_campaign& campaign, std::string const& name)
 	{
 		if (write(stream, k_signature, sizeof(k_signature) - 1) != sizeof(k_signature) - 1)
@@ -1760,9 +1769,9 @@ void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type typ
 
 			if (update_rock_terrain(copy, point, added_id, removed_id))
 				changed.insert(point);
-			if (added_id != -1)
+			if (added_id != k_no_object)
 				added.insert(added_id);
-			if (removed_id != -1)
+			if (removed_id != k_no_object)
 				removed.insert(removed_id);
 		}
 	}
@@ -1884,12 +1893,12 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 	{
 		int next;
 
-		for (int id = map.get_first_object_id(); id != -1; id = next)
+		for (int id = map.get_first_object_id(); id != k_no_object; id = next)
 		{
 			t_level_map_point_2d pos = map.get_object_pos(id);
 
 			next = map.get_next_object_id(id);
-			if (pos.level == 1)
+			if (pos.level == k_map_level_underground)
 			{
 				notify(impl.m_viewers, t_on_removing_adv_object(map_id, id));
 				std::auto_ptr<t_editor_adv_object> object(remove_map_object(map, id));
@@ -1899,7 +1908,7 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 		}
 		if (map.has_obstacle_area())
 		{
-			t_level_map_point_2d point(0, 0, 1);
+			t_level_map_point_2d point(0, 0, k_map_level_underground);
 
 			for (point.row = 0; !obstacle_area_changed && point.row < map.get_size(); ++point.row)
 			{
@@ -1985,6 +1994,17 @@ namespace
 
 // The map at the current position is in the campaign. Each undo or redo trades it
 // with the adjacent map in the history.
+//
+// After three changes, with the maps A to D in the order of time:
+//
+//                 in the campaign     history     position
+//                        D             A B C          3
+//   undo                 C             A B D          2
+//   undo                 B             A C D          1
+//   redo                 C             A B D          2
+//
+// So the maps in front of the position are older than the one in the campaign, the others newer. A
+// new change removes the newer ones.
 class t_single_scenario_campaign_doc_body::t_impl : private t_uncopyable
 {
 public:
@@ -2043,7 +2063,7 @@ void t_single_scenario_campaign_doc_body::import_text(std::istream& stream)
 		read_text_tag(stream, make_text_tag(k_begin_tag, tag));
 		copy.import_text(stream, tag);
 		read_text_tag(stream, make_text_tag(k_end_tag, tag));
-		save_undo_state(0, map);
+		save_undo_state(k_only_map, map);
 		map = copy;
 		get_document().SetModifiedFlag();
 	}
@@ -2060,7 +2080,7 @@ void t_single_scenario_campaign_doc_body::save(std::streambuf& stream, std::stri
 
 	if (!map.is_map_name_set())
 	{
-		save_undo_state(0, map);
+		save_undo_state(k_only_map, map);
 		map.set_map_name(name);
 	}
 	t_campaign_doc_body::save(stream, name);
@@ -2103,7 +2123,7 @@ void t_single_scenario_campaign_doc_body::redo()
 
 void t_single_scenario_campaign_doc_body::save_undo_state()
 {
-	save_undo_state(0, m_impl->m_campaign.get_map());
+	save_undo_state(k_only_map, m_impl->m_campaign.get_map());
 }
 
 void t_single_scenario_campaign_doc_body::save_undo_state(int map_id, t_editor_adventure_map const& adventure_map)
@@ -2769,7 +2789,7 @@ int t_multi_scenario_campaign_doc_body::create_map()
 		t_new_map_dialog dialog(AfxGetMainWnd(), options);
 
 		if (dialog.DoModal() != IDOK)
-			return -1;
+			return k_no_map;
 	}
 	int size = get_map_size(options.m_size);
 	int levels = options.m_two_level ? 2 : 1;
@@ -3007,7 +3027,7 @@ int t_multi_scenario_campaign_doc_body::import_map()
 	std::string path;
 
 	if (!impl.prompt_for_import(path))
-		return -1;
+		return k_no_map;
 	t_owned_ptr<t_editor_single_scenario_campaign> campaign;
 	t_campaign_doc& document = get_document();
 
@@ -3020,7 +3040,7 @@ int t_multi_scenario_campaign_doc_body::import_map()
 		if (!file)
 		{
 			document.ReportSaveLoadException(path.c_str(), &error, FALSE, AFX_IDP_FAILED_TO_OPEN_DOC);
-			return -1;
+			return k_no_map;
 		}
 		try
 		{
@@ -3033,7 +3053,7 @@ int t_multi_scenario_campaign_doc_body::import_map()
 		{
 			document.ReportSaveLoadException(path.c_str(), exception, FALSE, AFX_IDP_FAILED_TO_OPEN_DOC);
 			exception->Delete();
-			return -1;
+			return k_no_map;
 		}
 		document_file.done();
 	}

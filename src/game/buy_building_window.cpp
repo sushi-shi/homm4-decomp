@@ -80,6 +80,16 @@ namespace
 		int                 size;
 	};
 
+	// The buttons lie in five rows of four. In a row with fewer of them they move to its middle.
+	//
+	//      0 hall          1 fort          2 tavern        3 blacksmith
+	//      4 dwelling 1    5 dwelling 3    6 dwelling 5    7 dwelling 7
+	//      8 dwelling 2    9 dwelling 4   10 dwelling 6   11 dwelling 8
+	//     12 mage guild   13 library 1    14 library 2    15 *
+	//     16 caravan      17 shipyard     18 *            19 *
+	//
+	// * stands for a building that the other towns do not have there. A town of might has no guild
+	// and no library: 12 to 15 are its training grounds, arena, magic dampener and breeding pit.
 	t_button_map const k_common_buttons[] =
 	{
 		{k_building_village_hall,  0},
@@ -394,7 +404,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 
 void t_buy_building_window::close_click(t_button* button)
 {
-	m_modal_result = -1;
+	m_modal_result = k_building_none;
 	close();
 }
 
@@ -403,7 +413,7 @@ void t_buy_building_window::building_click(t_button* button, int building)
 	t_counted_ptr<t_buy_building_detail> dialog =
 		new t_buy_building_detail(m_town, t_town_building(building), this, m_frame);
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_buy_building_detail::k_result_cancel)
 		return;
 	if (!m_frame->can_act())
 	{
@@ -420,7 +430,7 @@ void t_buy_building_window::disabled_building_click(t_button* button, int buildi
 
 	dialog->set_text(k_text_disabled_building);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->open();
 	dialog->run_modal();
 }
@@ -432,7 +442,7 @@ void t_buy_building_window::describe_building(t_button* button, int building)
 
 	dialog->set_text(traits.help_text);
 	dialog->add_ok_button();
-	dialog->set_default_result(1);
+	dialog->set_default_result(t_basic_dialog::k_result_ok);
 	dialog->set_title(traits.name);
 	dialog->open();
 	dialog->run_modal();

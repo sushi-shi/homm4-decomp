@@ -22,10 +22,11 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "treasure_chest_window.h"
+#include "treasure_subtype.h"
 
 namespace
 {
-	t_object_registration<t_adv_treasure_chest> const k_registration(k_adv_object_treasure, 2);
+	t_object_registration<t_adv_treasure_chest> const k_registration(k_adv_object_treasure, k_treasure_chest_subtype);
 }
 
 t_adv_treasure_chest::t_adv_treasure_chest(std::string const& model_name)
@@ -134,7 +135,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			int result = window->run_modal();
 
 			play_music(music);
-			if (result == 0)
+			if (result == t_treasure_chest_window::k_result_gold)
 				player->gain(k_gold, m_gold);
 			else
 			{

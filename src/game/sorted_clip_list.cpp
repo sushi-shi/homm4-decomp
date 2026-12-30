@@ -132,6 +132,17 @@ bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int leve
 
 // Retail bug: the right and the bottom edge of a rectangle lie outside, so the areas do not touch,
 // and a rectangle that covers one of the lines between them belongs to no child.
+//
+//      left        + width - 1   + width        right
+//        |                   |   |                |
+//        +-------------------+   +----------------+   top
+//        |      top_left     |   |    top_right   |
+//        +-------------------+   +----------------+   + height - 1
+//        +-------------------+   +----------------+   + height
+//        |    bottom_left    |   |  bottom_right  |
+//        +-------------------+   +----------------+   bottom
+//
+// The column of pixels at width - 1 and the row at height - 1 lie in no child.
 bool t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect& top_left, t_screen_rect& top_right,
                                                       t_screen_rect& bottom_left, t_screen_rect& bottom_right,
                                                       t_screen_rect& area)
@@ -549,6 +560,16 @@ inline void t_sorted_clip_list::check_m_rects()
 }
 
 // Adds what is left of the rectangle to the list. Returns false if there is no overlap.
+//
+//      rect    +---------------------+
+//              |          1          |
+//              +-----+---------+-----+
+//              |  2  | overlap |  3  |
+//              +-----+---------+-----+
+//              |          4          |
+//              +---------------------+
+//
+// The pieces are added in this order, those without pixels are left out.
 inline bool t_sorted_clip_list::split_rect(t_screen_rect& hole, t_screen_rect& rect, std::list<t_screen_rect>& pieces)
 {
 	t_screen_rect overlap;

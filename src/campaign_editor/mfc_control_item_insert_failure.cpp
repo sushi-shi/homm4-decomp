@@ -38,7 +38,7 @@ int find_item(CComboBox const& box, DWORD data)
 		if (box.GetItemData(i) == data)
 			return i;
 	}
-	return -1;
+	return CB_ERR;
 }
 
 std::string get_item_text(CComboBox const& box, int index)
@@ -92,7 +92,7 @@ int find_item(CListBox const& box, DWORD data)
 		if (box.GetItemData(i) == data)
 			return i;
 	}
-	return -1;
+	return LB_ERR;
 }
 
 void select_item(CListBox& box, DWORD data)

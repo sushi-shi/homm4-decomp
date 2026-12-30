@@ -68,7 +68,7 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	m_creatures = new t_creature_info_window(point, army, m_information_level, t_creature_info_window::k_layout_single,
 	                                         m_background);
 	m_creatures->set_select_handler(bound_handler(*this, &t_army_info_window::army_select));
-	m_selected = -1;
+	m_selected = t_creature_array::k_no_slot;
 	m_creatures->select_first();
 
 	t_screen_rect parent_rect;
@@ -135,7 +135,7 @@ void t_army_info_window::create_icons()
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
 		position += origin;
 		rect += position;
@@ -293,7 +293,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 	if (m_selected == slot)
 		return;
 	m_selected = slot;
-	if (slot == -1)
+	if (slot == t_creature_array::k_no_slot)
 		return;
 
 	t_creature_stack const* stack = m_creatures->get_selected_army();
@@ -376,7 +376,7 @@ void t_army_info_window::open_army_click(t_button* button)
 	assert(army != NULL);
 	close();
 	if (army != NULL && army->is_on_map() && army->get_information_level() >= k_mastery_grandmaster)
-		m_frame->run_army_dialog(army, NULL, -1, true, t_handler());
+		m_frame->run_army_dialog(army, NULL, t_creature_array::k_no_slot, true, t_handler());
 }
 
 void t_army_info_window::open_town_click(t_button* button)
@@ -404,7 +404,8 @@ void t_army_info_window::open_garrison_click(t_button* button)
 			garrison->run_garrison_dialog(NULL);
 		else
 		{
-			t_counted_ptr<t_army_dialog_garrison> dialog = new t_army_dialog_garrison(garrison, NULL, m_frame, NULL, -1);
+			t_counted_ptr<t_army_dialog_garrison> dialog = new t_army_dialog_garrison(
+				garrison, NULL, m_frame, NULL, t_creature_array::k_no_slot);
 
 			dialog->run_modal();
 		}

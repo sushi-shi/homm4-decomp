@@ -14,7 +14,7 @@ public:
 	t_owned_adv_object(std::string const& model_name)
 		: t_stationary_adventure_object(model_name)
 	{
-		m_owner = -1;
+		m_owner = k_no_player_number;
 		m_initial_color = k_player_gray;
 		m_scouting_range = 0;
 	}

@@ -84,7 +84,7 @@ t_abstract_town::t_abstract_town(std::string const& model_name)
 {
 	visit_town(this);
 	m_type = k_town_neutral;
-	m_ai_importance = 0;
+	m_ai_importance = k_ai_importance_normal;
 	m_name_is_custom = false;
 	m_buildings.set(k_building_village_hall);
 	m_buildings.set(k_building_prison);
@@ -304,7 +304,7 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	m_type = get<t_town_type>(stream);
 	read_events(stream, version);
 	if (version < k_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<unsigned char>(stream);
 	return true;
@@ -502,7 +502,7 @@ bool t_abstract_town::preplacement(t_adventure_map& map, int pass)
 bool t_abstract_town::read_ai_importance_from_map(std::streambuf& stream, int version)
 {
 	if (version < k_abstract_town_map_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<unsigned char>(stream);
 	return true;

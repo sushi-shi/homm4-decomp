@@ -1,5 +1,15 @@
 // Read and write the objects of a saved combat. An object that several others
 // point to is stored once.
+// The first time it comes with its data, later only with its number:
+//
+//     4            2        its data
+//     +------------+--------+----------+
+//     |     n      |  type  |  ......  |     n one more than there have been objects: a new one
+//     +------------+--------+----------+
+//     |     n      |                         n less than that: the object with this number again
+//     +------------+
+//     |     0      |                         no object
+//     +------------+
 #ifndef COMBAT_READER_H
 #define COMBAT_READER_H
 

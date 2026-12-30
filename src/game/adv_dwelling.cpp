@@ -45,7 +45,7 @@ namespace
 	int const          k_version_with_finer_population = 5;
 	int const          k_version_with_creature_array_version = 6;
 	int const          k_version = k_version_with_creature_array_version;
-	int const          k_creature_level_count = 5;
+	int const          k_creature_level_limit = 5;
 	unsigned int const k_old_population_unit = 256; // of a creature
 
 	// The names of the models, by the creatures that live there.
@@ -126,7 +126,7 @@ namespace
 		"",
 	};
 
-	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static int g_guard_experience[k_creature_level_limit - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
 	t_object_registration<t_random_adv_dwelling> g_random_dwelling_registration(k_adv_object_random_creature_dwelling);
@@ -151,9 +151,9 @@ namespace
 	// Any creature of the level that has a dwelling.
 	t_creature_type pick_creature_type(int level)
 	{
-		assert(level > 0 && level <= k_creature_level_count);
+		assert(level > 0 && level <= k_creature_level_limit);
 
-		static std::vector<t_creature_type> creatures[k_creature_level_count];
+		static std::vector<t_creature_type> creatures[k_creature_level_limit];
 		static bool is_initialized = false;
 
 		if (!is_initialized)
@@ -170,7 +170,7 @@ namespace
 
 				int creature_level = get_traits(type).level;
 
-				assert(creature_level > 0 && creature_level <= k_creature_level_count);
+				assert(creature_level > 0 && creature_level <= k_creature_level_limit);
 				creatures[creature_level - 1].push_back(type);
 			}
 			is_initialized = true;
@@ -378,7 +378,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 			dialog->add_creatures(*this, approximate);
 			dialog->add_cancel_button();
 			dialog->add_ok_button();
-			dialog->set_default_result(0);
+			dialog->set_default_result(t_basic_dialog::k_result_cancel);
 			dialog->set_title(get_name());
 			dialog->open(get_dialog_bottom(point));
 
@@ -386,7 +386,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
-			if (dialog->run_modal() == 0)
+			if (dialog->run_modal() == t_basic_dialog::k_result_cancel)
 				return;
 			play_music(music);
 		}
@@ -471,7 +471,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 	t_player*                       player = get_owner();
 
 	dialog = new t_recruit_dialog(parent, frame, type, count, player->get_funds(), cost);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_recruit_dialog::k_result_cancel)
 		return;
 	count = dialog->get_amount();
 	if (count == 0)

@@ -2,6 +2,8 @@
 #ifndef INSTALLED_EXPANSION_H
 #define INSTALLED_EXPANSION_H
 
+#include "expansion_version.h"
+
 class t_external_string;
 
 // A t_expansion_version, and in this program always k_winds_of_war.

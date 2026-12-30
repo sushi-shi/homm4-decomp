@@ -19,6 +19,10 @@ enum t_hero_combat_model_type
 	k_hero_model_count
 };
 
+// In a map, for the level of a hero whose author has set none:
+// compute_default_experience_level() gives it.
+int const k_hero_level_from_skills = 0;
+
 // The level of a hero of that class who has these skills, at most 40.
 int                         compute_default_experience_level(t_hero_class hero_class, std::vector<t_skill> const& skills);
 t_town_type                 get_alignment(t_hero_class hero_class);

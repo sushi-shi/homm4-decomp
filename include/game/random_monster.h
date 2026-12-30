@@ -28,7 +28,7 @@ private:
 	int              m_maximum_strength; // in peasants; 0 for the range of the level
 	int              m_minimum_strength;
 	t_patrol_type    m_patrol_type;
-	int              m_patrol_radius; // -1 without a limit
+	int              m_patrol_radius; // or k_unlimited_patrol_radius
 };
 
 // Of any level.

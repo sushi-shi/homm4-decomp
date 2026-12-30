@@ -3,14 +3,14 @@
 # same code without them, but in another order. It needs one byte for the number of a line up to 127 and three from 128 on, and
 # one file more moves two functions. The source that this one was made from has more comments, and va.h in its precompiled header.
 file	line	insert
-include/game/abstract_adventure_map.h	110	18
+include/game/abstract_adventure_map.h	107	21
 include/game/abstract_bitmap.h	123	5
 include/game/abstract_tile.h	125	3
 include/game/adv_map_point.h	123	5
 include/game/adv_object_type.h	125	3
 include/game/adventure_frame.h	119	9
-include/game/adventure_map.h	121	7
-include/game/adventure_object.h	124	5
+include/game/adventure_map.h	120	8
+include/game/adventure_object.h	123	5
 include/game/adventure_sounds.h	122	6
 include/game/adventure_tile.h	118	10
 include/game/artifact.h	123	5
@@ -27,9 +27,9 @@ include/game/handler.h	123	5
 include/game/hero.h	121	7
 include/game/int_array.h	122	6
 include/game/isometric_map.h	125	3
-include/game/main_menu.h	125	4
+include/game/main_menu.h	124	4
 include/game/map_point_2d.h	126	2
-include/game/network_manager.h	123	6
+include/game/network_manager.h	121	7
 include/game/network_setup.h	126	2
 include/game/new_map_dialog.h	123	5
 include/game/owned_ptr.h	124	4
@@ -42,4 +42,4 @@ include/game/static_vector.h	123	5
 include/game/streambuf_operators.h	125	3
 include/game/window.h	127	2
 src/game/dialog_booty.cpp	125	7
-src/game/main_menu.cpp	118	11
+src/game/main_menu.cpp	118	10

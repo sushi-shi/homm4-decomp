@@ -18,6 +18,9 @@ namespace
 	};
 	char const k_missing_button_message[] = "";
 
+	// The first button is that for no player.
+	int const k_no_player_button = 0;
+
 	// The buttons stand in the order of the players, behind the one for no player.
 	//
 	// Ours, not proven: the two conversions and the local in get_button.
@@ -26,7 +29,7 @@ namespace
 		int button;
 
 		if (player == k_player_gray)
-			button = 0;
+			button = k_no_player_button;
 		else
 			button = player + 1;
 		return button;
@@ -34,7 +37,7 @@ namespace
 
 	inline t_player_color get_player(int button)
 	{
-		if (button == 0)
+		if (button == k_no_player_button)
 			return k_player_gray;
 		return static_cast<t_player_color>(button - 1);
 	}
@@ -54,7 +57,7 @@ t_ownable_owner_pane::t_ownable_owner_pane(CWnd* parent, t_player_color& owner, 
 	{
 		int item = t_dialog_template_data::find_item(data, k_player_button_ids[player]);
 
-		if (item == -1)
+		if (item == t_dialog_template_data::k_no_item)
 			throw std::runtime_error(k_missing_button_message);
 
 		std::string text;

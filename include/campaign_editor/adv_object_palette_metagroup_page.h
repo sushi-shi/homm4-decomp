@@ -69,6 +69,11 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	enum
+	{
+		k_no_group = -1 // is selected
+	};
+
 	void on_groups_changed();
 	void on_palettes_changed();
 
@@ -77,7 +82,7 @@ private:
 	t_dialog_template                               m_dialog_template;
 	t_owned_ptr<t_adv_object_palette_listbox>       m_palette_listbox;
 	t_owned_ptr<t_adv_object_palette_group_listbox> m_group_listbox;
-	int                                             m_selected_group; // -1 for none
+	int                                             m_selected_group; // or k_no_group
 };
 
 #endif

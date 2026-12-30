@@ -21,6 +21,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_window.h"
+#include "map_level.h"
 #include "mini_map_renderer.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
@@ -30,6 +31,7 @@
 #include "shared_ptr.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "tile_height.h"
 #include "tile_size.h"
 #include "toggle_button.h"
 
@@ -258,7 +260,7 @@ namespace
 	{
 		t_screen_point size = adventure_map.get_view_size();
 
-		return t_screen_rect(0, -255, size.x, size.y);
+		return t_screen_rect(0, -k_max_tile_height, size.x, size.y);
 	}
 
 	class t_compare_depth
@@ -345,6 +347,12 @@ namespace
 		// The upper left corner of the view stands here in the buffer. What would lie beyond its
 		// right or its lower edge continues at the opposite one, so only the new strips are
 		// drawn when the view moves.
+		//
+		//      +-------+----+
+		//      |   4   | 3  |    1 is the upper left piece of the view and begins at
+		//      +-------+----+    m_buffer_origin. 2 is what lies to its right, 3 what lies
+		//      |   2   | 1  |    below it, and 4 the rest.
+		//      +-------+----+
 		t_screen_point                                  m_buffer_origin;
 		t_owned_ptr<t_abstract_bitmap<unsigned short> > m_buffer;
 		t_scaled_adventure_map_drawer                   m_map_drawer;
@@ -357,6 +365,13 @@ namespace
 		t_screen_point                                  m_drag_point; // where the mouse was, on the screen
 	};
 
+	// The first is the closest look at the map, and each of the others shows four times as much as
+	// the one before it:
+	//
+	//                 pixels and rows drawn    a tile of 64 x 32 takes
+	//     k_zoom_4    every 2nd                32 x 16
+	//     k_zoom_2    every 4th                16 x 8
+	//     k_zoom_1    every 8th                 8 x 4
 	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
 		{ t_scaled_adventure_map_drawer::k_scale_2 },
 		{ t_scaled_adventure_map_drawer::k_scale_4 },
@@ -642,7 +657,7 @@ namespace
 		std::vector<int> object_ids;
 		int              object_id;
 
-		for (object_id = m_adventure_map.get_first_object_id(); object_id != -1;
+		for (object_id = m_adventure_map.get_first_object_id(); object_id != k_no_object;
 		     object_id = m_adventure_map.get_next_object_id(object_id))
 		{
 			t_adventure_object const& object = m_adventure_map.get_adv_object(object_id);
@@ -1179,7 +1194,7 @@ void t_view_world_dialog::t_impl::ok_clicked(t_button* button)
 
 void t_view_world_dialog::t_impl::view_level_clicked(t_button* button)
 {
-	int level = m_map_pane->get_view_level() == 0;
+	int level = m_map_pane->get_view_level() == k_map_level_surface;
 
 	m_surface_button->set_visible(level > 0);
 	m_underground_button->set_visible(level <= 0);

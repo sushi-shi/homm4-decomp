@@ -125,7 +125,7 @@ t_adventure_event_base::t_adventure_event_base(int type)
 {
 	m_event_type = type;
 	m_event_tick = 0;
-	m_global_id = 0;
+	m_global_id = k_no_global_id;
 	m_is_finished = false;
 	m_player_number = 0;
 	m_end_time = 0;

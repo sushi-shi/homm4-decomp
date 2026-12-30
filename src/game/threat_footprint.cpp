@@ -26,6 +26,19 @@ namespace
 	bool operator<(t_key const& left, t_key const& right);
 }
 
+// The creature stands in the middle of the square. It threatens the cells whose centers lie in the
+// circle that fills the square, and in the arc. Here the size is 7 and the direction southeast,
+// which is to the right:
+//
+//      arc 360            arc 200            arc 90
+//      . . # # # . .      . . . # # . .      . . . . . . .
+//      . # # # # # .      . . . # # # .      . . . . . # .
+//      # # # # # # #      . . . # # # #      . . . . # # #
+//      # # # # # # #      . . . # # # #      . . . . # # #
+//      # # # # # # #      . . . # # # #      . . . . # # #
+//      . # # # # # .      . . . # # # .      . . . . . # .
+//      . . # # # . .      . . . # # . .      . . . . . . .
+//
 // Retail bug: with an arc of 360 degrees the directions of the threatened cells never get a value.
 // It does no harm, because t_battlefield::add_threat() only counts along and does not look at them.
 t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)

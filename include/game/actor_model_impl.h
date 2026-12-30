@@ -134,6 +134,15 @@ t_abstract_cache<t_actor_sequence> t_actor_model<t_definition>::get_sequence_cac
 	if (!m_sequences[action_id][direction].is_valid())
 	{
 		std::string const& name = m_definition->get_sequence_name(action_id, direction);
+		// The place of a figure on the screen is the upper corner of its footprint. The offset
+		// brings the picture down to the middle, where the figure stands:
+		//
+		//         /\    <- the point
+		//        /  \
+		//       / @  \  <- y lower, half the height of the footprint
+		//       \    /
+		//        \  /
+		//         \/
 		int                y = get_definition().get_footprint_size() * t_definition::k_cell_height >> 1;
 		t_screen_point     offset(0, y);
 

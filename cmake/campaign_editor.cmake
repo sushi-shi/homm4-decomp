@@ -52,7 +52,8 @@ endif()
 
 if(HOMM4_EXACT)
   set(HEROES4_ENVIRONMENT "VC6WINE_PROGRAM=campaign_editor.exe" "VC6WINE_HEADERS=${_editor_headers}")
-  set(HEROES4_EXACT_INPUTS cmake/vc6-wine.py cmake/campaign_editor/exact-lines.tsv cmake/campaign_editor/build-times.tsv)
+  set(HEROES4_EXACT_INPUTS cmake/vc6-wine.py cmake/campaign_editor/exact-lines.tsv cmake/campaign_editor/names-in-front.tsv
+      cmake/campaign_editor/build-times.tsv tools/heroes4/names_in_front.py)
   file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/campaign_editor/exact-link/*.tsv")
   list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/")
   list(APPEND HEROES4_EXACT_LINK "${PROJECT_SOURCE_DIR}/cmake/vc6-wine.py" "${PROJECT_SOURCE_DIR}/cmake/campaign_editor/build-times.tsv"

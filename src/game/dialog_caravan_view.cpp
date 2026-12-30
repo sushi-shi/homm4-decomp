@@ -47,6 +47,9 @@ t_external_string const k_arrived_right_click("caravan_view.arrived_right_click"
 t_external_string const k_location_self("caravan_view.location_self");
 t_external_string const k_location_other("caravan_view.location_other");
 t_bitmap_group_cache const k_view_bitmaps("dialog.caravan_view");
+
+// For add_caravans_for_town: the caravans of all players.
+int const k_no_excluded_player = -1000;
 }
 
 t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map)
@@ -63,7 +66,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	if (town != NULL)
 	{
-		add_caravans_for_town(town, -1000);
+		add_caravans_for_town(town, k_no_excluded_player);
 		replacer.add_keyword("%town", town->get_name());
 	}
 	else
@@ -253,12 +256,12 @@ void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 
 void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, int slot, int index)
 {
-	if (slot == -1)
+	if (slot == t_creature_array::k_no_slot)
 		return;
 	for (int i = 0; i < k_visible_count; i++)
 	{
 		if (i != index && m_visible_caravans[i].creatures.get() != NULL)
-			m_visible_caravans[i].creatures->select_creature(-1);
+			m_visible_caravans[i].creatures->select_creature(t_creature_array::k_no_slot);
 	}
 }
 

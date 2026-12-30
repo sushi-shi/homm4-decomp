@@ -121,6 +121,24 @@ void t_adv_path_map::clear()
 static int const k_sector_margin = 2; // the enemies are marked so many cells beyond the sector on each side
 
 // The sector of a point. With mark_enemies the enemies that can reach it are marked first.
+//
+// The sectors stand in m_data level by level, first those of the ground and then those of the
+// bridges, and in a level row by row. For two levels of 3 by 3 sectors:
+//
+//      ground: level 0   level 1       bridges: level 0   level 1
+//          0  1  2       9 10 11           18 19 20       27 28 29
+//          3  4  5      12 13 14           21 22 23       30 31 32
+//          6  7  8      15 16 17           24 25 26       33 34 35
+//
+// An enemy marks the cells up to two away from it. So those that stand so far outside of the sector
+// are marked, too. The rows and columns are counted from the first cell of the sector:
+//
+//          -2  0            15 17
+//       -2  +------------------+
+//        0  |  +------------+  |
+//           |  | the sector |  |
+//       15  |  +------------+  |
+//       17  +------------------+
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
 {
 	int                               index = calculate_data_index(point);
@@ -203,6 +221,15 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 }
 
 // Marks the cells that an enemy reaches with one or two steps.
+//
+// A step over an edge costs 2 and one over a corner 3, and the search does not turn back. So each
+// cell gets the length of the shortest way from the enemy, where nothing is in the way:
+//
+//      6  5  4  5  6
+//      5  3  2  3  5
+//      4  2  0  2  4      0 is the cell of the enemy
+//      5  3  2  3  5
+//      6  5  4  5  6
 void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view,
                                           t_skill_mastery stealth)
 {
@@ -365,7 +392,7 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
 	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
-	int                                         team = owner != NULL ? owner->get_team() : -1;
+	int                                         team = owner != NULL ? owner->get_team() : k_no_team;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
 	int                                         level = point.level;
 	int                                         end_column = point.column + column_count;

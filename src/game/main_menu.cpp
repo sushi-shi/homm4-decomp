@@ -68,6 +68,7 @@
 #include "progress_handler.h"
 #include "replace_keywords.h"
 #include "saved_game_header.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "simple_dialog.h"
 // Ours, not proven: the header of t_sound, whose cache this file defines for its music. 55 of the
@@ -88,7 +89,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
 extern t_external_string const k_text_storm_intro_movie;
 extern t_external_string const k_text_wow_intro_movie;
 
-// The results of the dialog that waits for the connection, 0 after a cancel.
+// The results of the dialog that waits for the connection, besides k_result_cancel of its button.
 enum
 {
 	k_result_connected = 1,
@@ -217,6 +218,9 @@ t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_pl
 
 // The setups say who sits at which computer. A computer player is moved by the machine of the last
 // human player before it, or by that of the first human if there is none before it.
+//
+//     player     computer  human 1  computer  computer  human 2  computer
+//     machine    1         1        1         1         2        2
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
 	unsigned long         local_id = get_network_manager()->get_local_player_id();
@@ -225,7 +229,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 	int                   i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	unsigned long                                last_id = k_no_network_player;
 
 	for (i = 0; i < count; i++)
 	{
@@ -265,7 +269,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 	int i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	unsigned long                                last_id = k_no_network_player;
 
 	for (i = 0; i < count; i++)
 	{
@@ -359,7 +363,7 @@ void launch_gamespy_arcade()
 		ok_dialog(k_text_failed_gamespy);
 		return;
 	}
-	t_game_application::exit(0);
+	t_game_application::exit(EXIT_SUCCESS);
 }
 
 bool check_carryin_data(t_campaign_file_header& header)
@@ -558,7 +562,7 @@ void t_menu_button::mouse_move(t_mouse_event const& event)
 
 void t_menu_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
 {
-	m_menu->select(-1);
+	m_menu->select(t_main_menu::k_item_none);
 	t_button::mouse_leaving(old_window, new_window, event);
 }
 
@@ -619,7 +623,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 
 		int result = dialog->run_modal();
 
-		if (result == 0)
+		if (result == t_host_game::k_result_cancel)
 			return;
 		else
 			net_host(result == t_host_game::k_result_new_game);
@@ -669,15 +673,15 @@ void t_main_menu::set_resolution(int width)
 
 	switch (width)
 	{
-	case 800:
+	case k_low_resolution_width:
 		m_bitmaps = k_bitmaps_800.get();
 		m_background = k_bitmap_raw_800.get();
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		m_bitmaps = k_bitmaps_1024.get();
 		m_background = k_bitmap_raw_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bitmaps = k_bitmaps_1280.get();
 		m_background = k_bitmap_raw_1280.get();
 		break;
@@ -731,11 +735,11 @@ void t_main_menu::create_buttons(int width)
 	int           font_size;
 	t_screen_rect rect;
 
-	if (width == 800)
+	if (width == k_low_resolution_width)
 		font_size = 10;
-	else if (width == 1024)
+	else if (width == k_medium_resolution_width)
 		font_size = 12;
-	else if (width == 1280)
+	else if (width == k_high_resolution_width)
 		font_size = 14;
 
 	rect = m_bitmaps->find("copywright_text")->get_rect();
@@ -1249,7 +1253,7 @@ void launch_saved_game(t_counted_ptr<t_adventure_map> map)
 	t_adventure_frame* frame = new t_adventure_frame(map, t_window::get_main_window());
 
 	if (get_network_manager()->is_active())
-		frame->net_send_full_update(0, true);
+		frame->net_send_full_update(k_all_network_players, true);
 	frame->start_saved_game();
 }
 
@@ -1376,7 +1380,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 
 	switch (result)
 	{
-	case 0:
+	case t_basic_dialog::k_result_cancel:
 		terminate_network();
 		return;
 	case k_result_invalid_password:
@@ -1434,7 +1438,7 @@ void t_main_menu::host_game(bool is_lan)
 	t_counted_ptr<t_host_game> dialog = new t_host_game(this, is_lan);
 	int                        result = dialog->run_modal();
 
-	if (result == 0)
+	if (result == t_host_game::k_result_cancel)
 		return;
 	m_game_info = dialog->get_game_info();
 	m_game_info->m_is_lan = is_lan;
@@ -1630,24 +1634,24 @@ void t_main_menu::options_clicked(t_button* button)
 // Retail bug: the line for the options is the fourth, and this highlights the third.
 void t_main_menu::settings_clicked()
 {
-	t_item_locker                   locker(m_items, 2);
+	t_item_locker                   locker(m_items, k_item_multiplayer);
 	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
 
 	if (!dialog->run_modal())
 		return;
 	switch (dialog->get_resolution())
 	{
-	case 800:
-		::set_resolution(800, 600, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 800, 600));
+	case k_low_resolution_width:
+		::set_resolution(k_low_resolution_width, k_low_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_low_resolution_width, k_low_resolution_height));
 		break;
-	case 1024:
-		::set_resolution(1024, 768, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1024, 768));
+	case k_medium_resolution_width:
+		::set_resolution(k_medium_resolution_width, k_medium_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_medium_resolution_width, k_medium_resolution_height));
 		break;
-	case 1280:
-		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1280, 1024));
+	case k_high_resolution_width:
+		::set_resolution(k_high_resolution_width, k_high_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_high_resolution_width, k_high_resolution_height));
 		break;
 	}
 }
@@ -1696,7 +1700,7 @@ void t_main_menu::quit_clicked(t_button* button)
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
 	{
 		get_network_manager()->terminate();
-		t_game_application::exit(0);
+		t_game_application::exit(EXIT_SUCCESS);
 	}
 }
 
@@ -1753,7 +1757,7 @@ bool t_main_menu::net_async_disconnected(long reason)
 {
 	DEBUG_MESSAGE("net_async_disconnected\n");
 	if (m_message_dialog)
-		m_message_dialog->close_click_result(NULL, 0);
+		m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	return true;
 }
 
@@ -1836,7 +1840,7 @@ void t_main_menu::net_choose_password(t_network_message* message)
 
 	m_password_dialog = new t_dialog_password(true, color, NULL);
 
-	bool                             has_password = m_password_dialog->run_modal() != 0;
+	bool                             has_password = m_password_dialog->run_modal() != t_dialog_password::k_result_cancel;
 	t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_chosen);
 
 	put(*answer, static_cast<unsigned char>(color));
@@ -1854,16 +1858,16 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	int result = m_password_dialog->run_modal();
 
-	if (result == 0)
+	if (result == t_dialog_password::k_result_cancel)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
-		get_network_manager()->send(0, answer);
+		get_network_manager()->send(k_all_network_players, answer);
 		if (m_message_dialog)
-			m_message_dialog->close_click_result(NULL, 0);
+			m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	}
-	else if (result != -1)
+	else if (result != t_dialog_password::k_result_given_up)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_entered);
 
@@ -1878,9 +1882,9 @@ static t_external_string const k_text_password_entry_cancelled("password_entry_c
 void t_main_menu::net_password_cancelled(t_network_message* message)
 {
 	if (m_message_dialog)
-		m_message_dialog->close_click_result(NULL, 0);
+		m_message_dialog->close_click_result(NULL, t_basic_dialog::k_result_cancel);
 	if (m_password_dialog != NULL)
-		m_password_dialog->close_with_result(-1);
+		m_password_dialog->close_with_result(t_dialog_password::k_result_given_up);
 
 	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
 

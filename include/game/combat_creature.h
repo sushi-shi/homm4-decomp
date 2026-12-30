@@ -100,6 +100,12 @@ int const k_haste_movement = 900;
 int const k_breath_range = 9;    // in cells, beyond the range of its other attacks
 int const k_sanctuary_turns = 6; // that it lasts
 
+// The two ways in which a creature attacks and is attacked. The functions ask with a bool,
+// `ranged`, and that is the index of the arrays, too.
+int const k_melee_attack = 0;
+int const k_ranged_attack = 1;
+int const k_attack_type_count = 2;
+
 class t_combat_creature : public t_combat_actor,
 						  public t_abstract_combat_creature,
 						  public t_attackable_object,
@@ -418,7 +424,7 @@ private:
 	t_spell_list                            m_active_spells;
 	t_owned_ptr<t_combat_creature_ai_data>  m_ai_data;
 	t_counted_ptr<t_combat_ai_melee_action> m_ai_melee_action;
-	double                                  m_ai_retaliation_weight_reduction[2]; // for melee and for ranged attacks
+	double                                  m_ai_retaliation_weight_reduction[k_attack_type_count];
 	int                                     m_added_movement;
 	int                                     m_artifact_spell_cost; // a percentage, the least of the influences
 	t_battlefield&                          m_battlefield;
@@ -430,7 +436,7 @@ private:
 	t_spell                                 m_default_spell;
 	bool                                    m_defending;
 	int                                     m_defense_bonus;
-	float                                   m_defense_factors[2]; // of the stack when it came, for melee and for ranged attacks
+	float                                   m_defense_factors[k_attack_type_count]; // of the stack when it came
 	bool                                    m_got_bad_luck;
 	bool                                    m_got_bad_morale;
 	bool                                    m_got_good_luck;
@@ -582,7 +588,7 @@ inline t_counted_ptr<t_spell_effect_window> t_combat_creature::get_spell_animati
 inline int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell,
 	                                                      t_abstract_grail_data_source const& grail_data) const
 {
-	int power = get_spell_power(spell, grail_data, -1);
+	int power = get_spell_power(spell, grail_data, k_whole_stack);
 
 	return get_spell_damage(target, spell, power);
 }
@@ -805,18 +811,18 @@ struct t_combat_creature_ai_data
 
 	t_combat_creature*                closest_melee_target;
 	bool                              closest_melee_target_is_valid;
-	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 until it is asked for, as below
-	int                               damage_taken_limits[2];
+	int                               damage_done_limits[k_attack_type_count]; // below 0 until it is asked for, as below
+	int                               damage_taken_limits[k_attack_type_count];
 	bool                              is_nudged; // a friend asks it to make room
 	int                               approximate_losses;
 	int                               approximate_first_casualty_time;
 	int                               approximate_lifespan;
 	double                            melee_value_per_hit;
-	t_owned_ptr<t_combat_path_finder> path_finders[2];
+	t_owned_ptr<t_combat_path_finder> path_finders[2]; // by the bool `ignores_targets`
 	double                            ranged_value_per_hit;
 	double                            spellcasting_value_per_hit;
 	double                            tactics_value_per_hit;
-	double                            threat_type_weights[2];
+	double                            threat_type_weights[k_attack_type_count];
 	double                            value_per_hit;
 };
 

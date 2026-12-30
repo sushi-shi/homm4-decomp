@@ -10,6 +10,7 @@
 
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
+#include "terrain_subtype.h"
 
 enum t_skill_mastery;
 
@@ -107,7 +108,7 @@ class t_abstract_tile
 {
 public:
 	t_abstract_tile()
-		: m_terrain(k_terrain_water), m_terrain_subtype(0), m_road_type(k_road_none), m_rock_terrain_type(k_rock_none),
+		: m_terrain(k_terrain_water), m_terrain_subtype(k_water_shallow), m_road_type(k_road_none), m_rock_terrain_type(k_rock_none),
 		  m_has_rock_terrain_transition(false), m_visibility_data(compute_default_visibility_data())
 	{
 	}
@@ -212,6 +213,20 @@ private:
 	unsigned                               m_road_type : 2;
 	unsigned                               m_rock_terrain_type : 2;
 	unsigned                               m_has_rock_terrain_transition : 1;
+	// The five fields above and this one are one word:
+	//
+	//      31 29 28 26 25 23 22 20 19 17 16 14 13 11 10 9  8 7  6  5 4     0
+	//     +-----+-----+-----+-----+-----+-----+-----+--+----+----+--+-------+
+	//     |none |team5|team4|team3|team2|team1|team0|rt|rock|road|st|terrain|
+	//     +-----+-----+-----+-----+-----+-----+-----+--+----+----+--+-------+
+	//
+	// st is the subtype of the terrain and rt the transition of the rock. m_visibility_data begins
+	// at bit 11, with three bits for each team, and the last three for who has no team:
+	//
+	//     0  unexplored
+	//     1  explored
+	//     2  visible
+	//     3 to 7  visible, and the best scout who sees it has the mastery Basic to Grandmaster
 	unsigned                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info_ptr;
 };

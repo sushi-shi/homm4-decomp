@@ -76,7 +76,7 @@ int const k_transition_coordinates[][3] = {
 	{ 800, 448, 4 }, { -1, -1, -1 },
 };
 
-// The codes that the masks of a set exist for.
+// The codes that is_ocean_transition_code accepts. The list of the land follows.
 static int const k_ocean_transition_codes[] = {
 	33, 30, 300, 3000, 3300, 3102, 3023, 2310, 3, 1003, 2, 2000,
 	21, 330, 3003, 20, 200, 3103, 31, 210, 1000, 2010, 230, 1002,

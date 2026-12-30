@@ -3,6 +3,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "combat_context.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "external_string.h"
 #include "network_combat.h"
@@ -54,7 +55,7 @@ void t_combat_results_listener::set_default_results()
 	strip_artifacts(defender, m_artifacts);
 
 	t_creature_array* losses = m_context.get_losses();
-	t_creature_array& defender_losses = losses[1];
+	t_creature_array& defender_losses = losses[k_combat_side_defender];
 
 	defender_losses.clear();
 	defender.swap_creatures(defender_losses);
@@ -70,11 +71,11 @@ void t_combat_results_listener::apply_results()
 	m_results_applied = true;
 
 	t_creature_array* losses = m_context.get_losses();
-	t_creature_array* armies[2] = { m_context.get_attacker(), m_context.get_defender() };
-	t_player*         players[2];
+	t_creature_array* armies[k_combat_side_count] = { m_context.get_attacker(), m_context.get_defender() };
+	t_player*         players[k_combat_side_count];
 	int               i;
 
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		players[i] = armies[i]->get_owner();
 	post_process_apply_combat_results(armies, players, losses, m_result, m_context.get_location(), m_context.get_adventure_frame(),
 	                                  m_context.get_town());
@@ -84,7 +85,7 @@ void t_combat_results_listener::apply_results()
 
 	if (is_over)
 		return;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		for (int j = 0; j < t_creature_array::k_size; j++)
 			(*armies[i])[j].clear_temporary_bonuses();

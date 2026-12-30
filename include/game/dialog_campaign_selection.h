@@ -19,6 +19,11 @@ class t_button;
 class t_campaign_selection_dialog : public t_bitmap_layer_window
 {
 public:
+	enum t_result // what run_modal() returns, 0 after a cancel
+	{
+		k_result_begin = 1
+	};
+
 	t_campaign_selection_dialog(t_window* parent, t_expansion_version version);
 
 	t_standard_campaign_id get_campaign_id() const

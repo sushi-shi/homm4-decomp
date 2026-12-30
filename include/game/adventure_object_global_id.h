@@ -1,8 +1,12 @@
-// The numbers that a map gives its objects, in a saved game. 0 for no object.
+// The numbers that a map gives its objects, in a saved game.
 #ifndef ADVENTURE_OBJECT_GLOBAL_ID_H
 #define ADVENTURE_OBJECT_GLOBAL_ID_H
 
 #include <streambuf>
+
+// The map numbers its objects from the second of these on; the first stands for no object.
+unsigned int const k_no_global_id = 0;
+unsigned int const k_first_global_id = 1;
 
 class t_adventure_global_id_factory
 {

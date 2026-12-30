@@ -1,0 +1,7 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# The exact build compiles these sources with a copy of the compiler that counts so many names more in front of them, since a few
+# functions depend on that count: docs/exact-build.md. No name is declared for it. unit: the source file without its ending.
+# turns: the functions that are not the original's without it, as in the usual build.
+unit	names	turns
+editor_adventure_map	40	?import_text@t_editor_adventure_map@@QAEXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@K@Z ?read@t_editor_adventure_map@@AAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z
+map_renderer	20	?dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z

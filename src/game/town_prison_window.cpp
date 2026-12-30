@@ -39,6 +39,14 @@ static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertic
 
 int const k_ring_count = ELEMENTS_OF(k_ring_names);
 
+// The places of the names above.
+enum
+{
+	k_ring_top,
+	k_ring_middle,
+	k_ring_bottom
+};
+
 // Shows the heroes held in the town's prison. With no prisoner the constructor only says so and
 // closes the window again before anything is built. Otherwise one frame is made for each
 // prisoner up to the number the dialog has room for, a scrollbar only if there are more, and
@@ -67,7 +75,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 	m_hero_portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this);
 	rect = m_bitmaps->find("hero_flag")->get_rect();
 	m_hero_flag = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this);
-	rect = m_banners->find(k_player_color_keyword[0])->get_rect();
+	rect = m_banners->find(k_player_color_keyword[k_player_red])->get_rect();
 	m_hero_banner = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), m_hero_flag);
 	rect = m_bitmaps->find("hero_name")->get_rect();
 	m_hero_name = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
@@ -158,11 +166,11 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	for (i = 0; i < count; i++)
 	{
 		if (i == 0)
-			ring = 0;
+			ring = k_ring_top;
 		else if (i == count - 1)
-			ring = 2;
+			ring = k_ring_bottom;
 		else
-			ring = 1;
+			ring = k_ring_middle;
 
 		t_bitmap_layer* ring_layer = hero_rings[ring];
 

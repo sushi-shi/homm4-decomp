@@ -14,9 +14,28 @@
 #include "terrain.h"
 
 int const k_terrain_colors_count = k_terrain_subterranean + 1;
-// Behind the keyword and the alpha. Each has four columns: transparent or not, red, green and blue.
-int const k_odd_squares_column = 2;
-int const k_even_squares_column = 6;
+
+namespace
+{
+	// What the table has for the squares of each kind.
+	enum t_square_column
+	{
+		k_transparent_column,
+		k_red_column,
+		k_green_column,
+		k_blue_column,
+		k_square_column_count
+	};
+
+	// The columns of the table.
+	enum t_grid_color_column
+	{
+		k_terrain_column,
+		k_alpha_column,
+		k_odd_squares_column,
+		k_even_squares_column = k_odd_squares_column + k_square_column_count
+	};
+}
 
 static t_combat_grid_colors g_bridge_colors;
 static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
@@ -44,7 +63,7 @@ void read_combat_grid_colors()
 	row++;
 	while (row != table->end())
 	{
-		std::string keyword = (*row)[0];
+		std::string keyword = (*row)[k_terrain_column];
 
 		if (keyword.empty())
 		{
@@ -68,17 +87,17 @@ void read_combat_grid_colors()
 			row++;
 			continue;
 		}
-		colors->alpha = atoi((*row)[1].c_str());
-		for (unsigned int i = 0; i < 2; i++)
+		colors->alpha = atoi((*row)[k_alpha_column].c_str());
+		for (unsigned int i = 0; i < k_square_kind_count; i++)
 		{
 			t_combat_grid_color& color = colors->colors[i];
-			int                  column = i == 0 ? k_odd_squares_column : k_even_squares_column;
+			int                  column = i == k_odd_squares ? k_odd_squares_column : k_even_squares_column;
 
-			color.is_transparent = string_insensitive_compare((*row)[column], k_yes_keyword) == 0;
+			color.is_transparent = string_insensitive_compare((*row)[column + k_transparent_column], k_yes_keyword) == 0;
 
-			int red = atoi((*row)[column + 1].c_str());
-			int green = atoi((*row)[column + 2].c_str());
-			int blue = atoi((*row)[column + 3].c_str());
+			int red = atoi((*row)[column + k_red_column].c_str());
+			int green = atoi((*row)[column + k_green_column].c_str());
+			int blue = atoi((*row)[column + k_blue_column].c_str());
 
 			color.color = convert_to_16_bit(red, green, blue);
 		}
@@ -94,6 +113,6 @@ t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool 
 		return g_bridge_colors;
 	terrain = get_basic_terrain(terrain);
 	if (terrain < 0 || terrain >= ELEMENTS_OF(g_terrain_colors))
-		return g_terrain_colors[0];
+		return g_terrain_colors[k_terrain_water];
 	return g_terrain_colors[terrain];
 }

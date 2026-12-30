@@ -42,6 +42,12 @@ public:
 	}
 
 private:
+	//       15      11 10               2 1       0
+	//      +----------+------------------+---------+
+	//      | mask set |   id of a mask   | visible |
+	//      +----------+------------------+---------+
+	//
+	// The set is 5 to 9 if the team sees more of the neighbor than of the tile, else 0 to 4.
 	unsigned short m_visibility : 2;
 	unsigned short m_id : 9;
 	unsigned short m_mask_set : 5;

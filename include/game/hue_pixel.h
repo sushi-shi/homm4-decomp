@@ -25,6 +25,15 @@ public:
 	}
 
 protected:
+	// On the circle of the hues each color stays at its highest or lowest value for a third of the
+	// way and goes from one to the other on a sixth. The highest is m_brightness, and the more
+	// saturation, the farther below it lies the lowest:
+	//
+	//     m_hue    0         128       256       384       512       640       768
+	//              red       yellow    green     cyan      blue      magenta   red
+	//     red      | highest | falls   | lowest  | lowest  | rises   | highest |
+	//     green    | rises   | highest | highest | falls   | lowest  | lowest  |
+	//     blue     | lowest  | lowest  | rises   | highest | highest | falls   |
 	unsigned char m_brightness;
 	short         m_hue;                 // 0 is red, 256 is green and 512 is blue, in a circle of 768
 	unsigned char m_saturation;

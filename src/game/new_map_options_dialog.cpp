@@ -50,6 +50,7 @@ DATA_AT(0x00ac0670) extern t_external_string const k_text_player("Player.new_gam
 DATA_AT(0x00ac0658) extern t_external_string const k_text_begin("begin");
 
 static int const k_turn_duration_unlimited = 10;
+static int const k_no_team_number = -1; // of a team that no line has yet. The name is ours.
 
 VA(0x007be9f0, 0x861)
 t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_header const& header)
@@ -449,7 +450,7 @@ void t_new_map_options_dialog::set_controls()
 	int team_count = 0;
 
 	for (i = 0; i < k_max_players; i++)
-		m_team_numbers[i] = -1;
+		m_team_numbers[i] = k_no_team_number;
 	for (i = 0; i < count; i++)
 	{
 		color = m_player_setup[i].color;

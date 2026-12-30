@@ -3642,7 +3642,7 @@ member t_network_setup::t_player_panel::m_alignment	0	-	6	index	first choice in 
 member t_network_setup::t_player_panel::m_network_id	0	-	2	no name	0: no player of DirectPlay
 member t_new_map_dialog::m_selected_item	0	-	1	index	first of a list
 member t_new_map_dialog::m_top_line	0	-	3	index	first line
-member t_new_map_options_dialog::m_team_numbers	-1	-	1	no name	-1: team has no number yet
+member t_new_map_options_dialog::m_team_numbers	-1	-	1	named	k_no_team_number
 member t_obelisk_marker::m_radius	0	-	1	amount	
 member t_obelisk_reward_artifact::m_count	1	-	2	amount	
 member t_obelisk_reward_material::m_amount	1	-	1	amount	

@@ -26,6 +26,13 @@ namespace
 
 	int const k_secondary_skill_count = 3; // of each primary skill
 
+	// The columns of the tables in set_requirements().
+	enum t_skill_family_column
+	{
+		k_family_primary,
+		k_family_secondary // k_secondary_skill_count of them
+	};
+
 	// A skill at one mastery.
 	struct t_skill_properties
 	{
@@ -264,13 +271,13 @@ VA(0x00853f00, 0x415)
 static void set_requirements()
 {
 	// Each primary skill with its secondary skills.
-	t_skill_type const k_secular_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_secular_skills[][k_family_secondary + k_secondary_skill_count] = {
 		{ k_skill_tactics, k_skill_offense, k_skill_defense, k_skill_leadership },
 		{ k_skill_toughness, k_skill_combat, k_skill_archery, k_skill_resistance },
 		{ k_skill_scouting, k_skill_pathfinding, k_skill_seamanship, k_skill_stealth },
 		{ k_skill_nobility, k_skill_estates, k_skill_mining, k_skill_diplomacy },
 	};
-	t_skill_type const k_magic_skills[][k_secondary_skill_count + 1] = {
+	t_skill_type const k_magic_skills[][k_family_secondary + k_secondary_skill_count] = {
 		{ k_skill_life, k_skill_healing, k_skill_spirit, k_skill_resurrection },
 		{ k_skill_order, k_skill_enchantment, k_skill_mind, k_skill_charm },
 		{ k_skill_death, k_skill_black, k_skill_demonology, k_skill_necromancy },
@@ -280,9 +287,9 @@ static void set_requirements()
 	int                i;
 
 	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
-		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
+		set_secular_requirements(k_secular_skills[i][k_family_primary], k_secular_skills[i] + k_family_secondary);
 	for (i = 0; i < ELEMENTS_OF(k_magic_skills); i++)
-		set_magic_requirements(k_magic_skills[i][0], k_magic_skills[i] + 1);
+		set_magic_requirements(k_magic_skills[i][k_family_primary], k_magic_skills[i] + k_family_secondary);
 
 	// Stealth alone needs the same mastery of its primary skill.
 	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; mastery = t_skill_mastery(mastery + 1))

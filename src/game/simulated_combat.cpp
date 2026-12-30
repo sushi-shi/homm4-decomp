@@ -15,6 +15,7 @@
 #include "combat_action_message.h"
 #include "combat_creature.h"
 #include "combat_path.h"
+#include "combat_side.h"
 #include "combat_start_position.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -414,7 +415,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 	m_magic_dampener[0] = attacker_magic_dampener;
 	m_magic_dampener[1] = defender_magic_dampener;
 	m_keeps_artifacts = false;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		t_abstract_grail_data_source const& grail_data = m_armies[i]->get_grail_data();
 
@@ -456,7 +457,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** pla
 	m_spellcasting_enabled[0] = true;
 	m_spellcasting_enabled[1] = true;
 	m_keeps_artifacts = false;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		m_armies[i] = armies[i];
 		m_players[i] = players[i];
@@ -1080,7 +1081,7 @@ void t_simulated_combat::initialize()
 	m_result = k_combat_result_none;
 	m_turns = 1;
 	memset(m_has_casters, 0, sizeof(m_has_casters));
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		m_offense[i] = 1.0;
 		m_defense[i] = 1.0;
@@ -1185,7 +1186,7 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 
 		if (map == NULL)
 			map = m_armies[1]->get_map();
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < k_combat_side_count; i++)
 		{
 			if (m_players[i] != NULL)
 				player_numbers[i] = map->get_player_number(m_players[i]->get_color());
@@ -1233,7 +1234,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 		creature->record_losses(m_losses);
 		creature->update_original_army(m_armies);
 	}
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		if (m_players[i] == NULL || m_players[i]->is_computer())
 			m_armies[i]->consolidate();
@@ -1244,7 +1245,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 VA(0x008489f0, 0x83)
 void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army)
 {
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		for (int j = 0; j < t_creature_array::k_size; j++)
 			(*m_armies[i])[j].clear_temporary_bonuses();
@@ -1319,7 +1320,7 @@ void t_simulated_combat::update_attacking_force()
 		if (!creature->belongs_to_defender())
 			creature->update_original_army(m_armies);
 	}
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		if (m_players[i] == NULL)
 			m_armies[i]->consolidate();

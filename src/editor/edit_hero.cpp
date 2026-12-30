@@ -791,7 +791,7 @@ namespace
 
 		bool is_modified() const { return m_modified; }
 		// Retail bug: the level that the skills are worth stays in its field until a skill changes. And if the player never
-		// opens this page, the hero keeps the skills of the old class.
+		// opens this page, a hero with custom skills keeps those of the old class.
 		void set_hero_class(t_hero_class hero_class)
 		{
 			m_hero_class = hero_class;

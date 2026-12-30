@@ -1100,8 +1100,8 @@ namespace editor
 	// Pastes at the mouse or, if that is not on the map, beside the selected object or in the middle of
 	// the window.
 	//
-	// Retail bug: an object whose model has another type now is not pasted, and nothing says why. In a palette there is a
-	// question.
+	// Retail bug: an object whose model has another type now comes back as a new one of that type, without its own settings,
+	// and nothing says so. In a palette there is a question.
 	void t_editor_window::paste(bool at_mouse)
 	{
 		auto object = paste_from_clipboard(k_adv_object_source_paste_test);

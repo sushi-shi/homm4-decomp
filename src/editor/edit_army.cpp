@@ -87,6 +87,8 @@ namespace
 		onSelect(IDC_SHIP_ALIGNMENT, &t_general_page::on_ship_alignment_changed);
 	}
 
+	// Retail bug: on opening the page, an empty stack list disables OK even on a ship. Changing to a ship with the same empty
+	// list enables OK.
 	void t_general_page::onInit()
 	{
 		m_modified = false;

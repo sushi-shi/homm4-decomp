@@ -160,8 +160,7 @@ std::unique_ptr<t_editor_campaign> editor::read_campaign(std::streambuf& stream,
 	});
 }
 
-// Retail bug: a scenario that was saved between versions 21 and 22 gets no new transitions of its ground here, as it does
-// when it is opened.
+// Retail bug: a scenario in a file of version 21 gets no new transitions of its ground here, as it does when it is opened.
 std::unique_ptr<t_editor_single_scenario_campaign> editor::read_scenario(std::streambuf& stream, std::string const& name)
 {
 	return checked([&] {

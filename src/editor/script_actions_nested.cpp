@@ -181,7 +181,8 @@ namespace
 	private:
 		Combo& box() const { return get<Combo>(IDC_VARIABLE_NAME); }
 
-		// The name is in the lists of the other dialogs from now on, also when this one is cancelled.
+		// Retail bug: the name is in the lists for variables from now on, even if this dialog is cancelled. It goes again when
+		// the properties of the object or the map close, unless a script uses it.
 		bool add_name(std::string const& name)
 		{
 			auto const& names = t_traits::get_names(m_place.context);

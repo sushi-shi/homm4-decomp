@@ -37,7 +37,7 @@ namespace
 {
 
 DATA_AT(0x00ab82e8)
-int g_old_music_volume = 0; // before the dialog has made the music quieter
+int g_old_music_volume = k_loudest; // before the dialog has made the music quieter
 
 DATA_AT(0x00a659fc)
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
@@ -569,7 +569,7 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 		if (m_is_paused)
 		{
 			if (m_voice_over && !m_voice_over->is_playing())
-				m_voice_over->play(0, false, false);
+				m_voice_over->play(k_loudest, false, false);
 			if (!m_voice_text->is_active())
 				m_voice_text->resume_idle_processing();
 			m_is_paused = false;
@@ -619,7 +619,7 @@ void t_scenario_dialog::play_voice_over_sound()
 		t_cached_ptr<t_sound> sound = cache.get();
 
 		if (sound->m_sound.get() != NULL)
-			m_voice_over = sound->play(0);
+			m_voice_over = sound->play(k_loudest);
 
 		t_abstract_sound* abstract_sound = sound->m_sound.get();
 

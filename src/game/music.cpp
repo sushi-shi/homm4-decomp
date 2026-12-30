@@ -29,7 +29,7 @@ namespace
 }
 
 DATA_AT(0x00ac00d8)
-static int g_music_volume = 0;
+static int g_music_volume = k_loudest;
 
 VA(0x007a41b0, 0x25)
 t_sound_cache get_music_playing()

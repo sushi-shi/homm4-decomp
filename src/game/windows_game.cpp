@@ -820,6 +820,9 @@ static void handle_size(int type, int width, int height)
 }
 
 int const k_windows_key_count = 256;
+// The keys that count as characters, from the blank on. The names are ours.
+int const k_first_character_key = ' ';
+int const k_last_character_key = 127;
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is
 // asked. So on the number pad minus counts as the point, the point as the slash, and the slash as
@@ -834,7 +837,7 @@ static t_key_code translate_key_code(int windows_key)
 
 	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
-	if (windows_key >= 32 && windows_key <= 127)
+	if (windows_key >= k_first_character_key && windows_key <= k_last_character_key)
 		return static_cast<t_key_code>(windows_key);
 	if (!is_initialized)
 	{

@@ -1,5 +1,5 @@
 # Written by `homm4 --image editor link-diff --write --image build/editor/link/exact`; do not edit. The linked program against the original, at the same file offsets.
-# linked: 2026-12-30 from 5b229c56c with changes
+# linked: 2026-12-30 from 179dc2d50
 # same    equal bytes, of `bytes`
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
 # beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.

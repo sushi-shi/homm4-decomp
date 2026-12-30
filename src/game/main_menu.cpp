@@ -708,7 +708,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 
 		int result = dialog->run_modal();
 
-		if (result == 0)
+		if (result == t_host_game::k_result_cancel)
 			return;
 		else
 			net_host(result == t_host_game::k_result_new_game);
@@ -1560,7 +1560,7 @@ void t_main_menu::host_game(bool is_lan)
 	t_counted_ptr<t_host_game> dialog = new t_host_game(this, is_lan);
 	int                        result = dialog->run_modal();
 
-	if (result == 0)
+	if (result == t_host_game::k_result_cancel)
 		return;
 	m_game_info = dialog->get_game_info();
 	m_game_info->m_is_lan = is_lan;

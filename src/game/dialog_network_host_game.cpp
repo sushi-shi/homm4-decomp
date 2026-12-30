@@ -170,7 +170,7 @@ t_counted_ptr<t_network_game_info> t_host_game::get_game_info() const
 // Evidence: the Mac version has it at this place (0x61f180).
 void t_host_game::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

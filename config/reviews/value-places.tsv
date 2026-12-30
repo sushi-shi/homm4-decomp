@@ -1700,7 +1700,7 @@ local t_adventure_ai::select_wandering_destination::direction_choices	0	-	1	numb
 local t_adventure_ai::select_wandering_destination::direction_choices	1	-	1	number	a count
 local t_adventure_ai::select_wandering_destination::greatest_count	0	-	1	number	
 local t_adventure_ai::select_wandering_destination::i in adventure_ai.cpp#2	0	-	1	number	
-local t_adventure_ai::select_wandering_destination::patrol_radius	-1	-	1	no name	the radius of a patrol, -1: it does not patrol
+local t_adventure_ai::select_wandering_destination::patrol_radius	-1	-	1	named	k_unlimited_patrol_radius
 local t_adventure_ai::trim_path::i	-1	-	1	number	-1: nothing found yet
 local t_adventure_enemy_marker::mark_enemy::column	1	-	1	geometry	
 local t_adventure_enemy_marker::mark_enemy::direction	1	-	2	arithmetic	the lowest bit of a direction: along a side of the cells or across
@@ -2760,8 +2760,8 @@ member t_adventure_path_data::step_count	-1	-	4	number	-1: no way there
 member t_adventure_path_data::step_count	0	-	3	amount	
 member t_adventure_path_data::step_count	1	-	2	amount	
 member t_adventure_path_data::step_count	2	-	1	amount	
-member t_adventure_path_finder::m_area_radius	-1	-	1	number	-1: no patrol
-member t_adventure_path_finder::m_area_size	-1	-	1	number	-1: no patrol
+member t_adventure_path_finder::m_area_radius	-1	-	1	number	not worked out yet: initialize() makes it from the radius of the patrol
+member t_adventure_path_finder::m_area_size	-1	-	1	number	not worked out yet: initialize() makes it from the radius of the patrol
 member t_adventure_tile::m_ai_shipyard_id	-1	-	2	no name	-1: no shipyard; k_no_object stands in the editor alone
 member t_adventure_tile::m_block_count	0	-	1	number	
 member t_adventure_tile::m_bridge_count	0	-	1	number	
@@ -2881,7 +2881,7 @@ member t_campaign_position_choice::t_position::portrait	-1	-	1	named	k_no_portra
 member t_caravan::m_arrival_day	-1	-	5	number	no day: only the town counts for the search
 member t_caravan::m_id	0	-	2	named	k_no_caravan_id
 member t_caravan::m_owner_number	-1	-	5	no name	the number of no player; k_player_none is a color and does not fit
-member t_carryover_hero::m_patrol_radius	-1	-	1	no name	a radius without a limit; only the editor has a name, k_unlimited_patrol_radius, in a header of its own
+member t_carryover_hero::m_patrol_radius	-1	-	1	named	k_unlimited_patrol_radius
 member t_castle_window::m_creature_count	0	-	1	amount	
 member t_char_ptr_pair::value	0	k_ability_3_headed_attack k_ai_spell_blessing k_artifact_adamantine_armor k_artifact_item k_artifact_slot_bow k_bank_pirate_islands k_combat_actor_action_block k_creature_air_elemental k_frequency_never k_mastery_basic k_missile_armageddon k_obstacle_autumn_tree k_skill_tactics k_spell_acid	57	transport	hero_portrait.cpp: group of images, in the order of the towns; the table names no kind
 member t_char_ptr_pair::value	1	k_ability_aging k_ai_spell_curse k_artifact_adamantine_shield k_artifact_slot_feet k_artifact_treasure k_bank_dragon_city k_combat_actor_action_cast_spell k_creature_archangel k_frequency_rare k_mastery_advanced k_missile_arrow k_obstacle_black_rock k_skill_toughness k_spell_aging	57	transport	hero_portrait.cpp: group of images, in the order of the towns; the table names no kind
@@ -3372,9 +3372,9 @@ member t_creature::m_fraction	0	-	4	number	1/256 of a creature
 member t_creature::m_fraction	255	-	1	arithmetic	low byte, 1/256 of a creature
 member t_creature::m_number	0	-	1	number	creatures
 member t_creature::m_number	1	-	3	number	creatures
-member t_creature_array::m_patrol_radius	-1	-	5	no name	-1: without a limit
+member t_creature_array::m_patrol_radius	-1	-	5	named	k_unlimited_patrol_radius
 member t_creature_array::m_patrol_radius	3	k_guard_radius	2	coincidence	greatest radius of the danger that the game shows; k_guard_radius is that of a guard
-member t_creature_array::m_patrol_type	-1	-	1	no name	mistake of the game (noted there): -1 is the radius without a limit, no kind of patrol has it
+member t_creature_array::m_patrol_type	-1	-	1	named	k_unlimited_patrol_radius, a mistake of the game that is noted there: it asks the kind of the patrol
 member t_creature_array_window::m_selected_slot	-1	-	8	no name	-1: no slot chosen
 member t_creature_array_window::m_selected_slot	0	-	2	index	first slot
 member t_creature_array_window::m_transfer_cost	0	-	26	amount	movement for a transfer
@@ -3820,7 +3820,7 @@ member t_qualified_adv_object_type::m_minor_subtype	0	-	4	transport	default of a
 member t_quest_log_window::m_first_quest	0	-	1	index	first of a list
 member t_random_monster_base::m_maximum_strength	0	-	1	number	
 member t_random_monster_base::m_minimum_strength	0	-	1	number	
-member t_random_monster_base::m_patrol_radius	-1	-	1	no name	radius without a limit
+member t_random_monster_base::m_patrol_radius	-1	-	1	named	k_unlimited_patrol_radius
 member t_rational::m_denominator	1	-	1	number	
 member t_rational::m_numerator	0	-	1	number	
 member t_rational::m_numerator	2	-	2	number	

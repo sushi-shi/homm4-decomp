@@ -12,6 +12,7 @@
 #include "hero.h"
 #include "hero_events.h"
 #include "object_registration.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "streambuf_operators.h"
 
@@ -55,8 +56,8 @@ namespace
 
 VA(0x005beb70, 0x25a)
 t_carryover_hero::t_carryover_hero(std::string const& model_name)
-	: t_stationary_adventure_object(model_name), m_owner_color(k_player_gray), m_patrol_radius(-1),
-	  m_patrol_type(k_patrol_none)
+	: t_stationary_adventure_object(model_name), m_owner_color(k_player_gray),
+	  m_patrol_radius(k_unlimited_patrol_radius), m_patrol_type(k_patrol_none)
 {
 	std::fill_n(m_built_in_events, ELEMENTS_OF(m_built_in_events),
 	            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));

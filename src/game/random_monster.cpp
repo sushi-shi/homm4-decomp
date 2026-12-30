@@ -10,6 +10,7 @@
 #include "enum_operators.h"
 #include "map_version.h"
 #include "object_registration.h"
+#include "patrol_radius.h"
 #include "random.h"
 #include "random_monster_experience.h"
 #include "streambuf_operators.h"
@@ -95,7 +96,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 VA(0x007f3460, 0x150)
 t_random_monster_base::t_random_monster_base(std::string const& model_name)
 	: t_stationary_adventure_object(model_name), m_linkage_data(true), m_maximum_strength(0), m_minimum_strength(0),
-	  m_patrol_type(k_patrol_none), m_patrol_radius(-1)
+	  m_patrol_type(k_patrol_none), m_patrol_radius(k_unlimited_patrol_radius)
 {
 }
 

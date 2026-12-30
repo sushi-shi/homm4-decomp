@@ -7,6 +7,7 @@
 #include "editor_patroller.h"
 #include "format_string.h"
 #include "mfc_control_item_insert_failure.h"
+#include "patrol_radius.h"
 #include "resource.h"
 
 namespace

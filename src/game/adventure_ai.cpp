@@ -49,6 +49,7 @@
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_ptr.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "player_color.h"
 #include "production_option.h"
@@ -114,7 +115,7 @@ namespace
 
 bool is_fixed_army(t_creature_array const& army)
 {
-	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
+	return army.get_patrol_radius() != k_unlimited_patrol_radius || army.get_importance() != k_ai_importance_normal;
 }
 
 void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
@@ -989,7 +990,8 @@ void t_adventure_ai::calculate_threat()
 		// patrol and not its radius.
 		if (army.get() == m_current_army
 		    || (owner != NULL && (owner->get_team() == m_current_player->get_team() || owner->is_eliminated()))
-		    || army->empty() || army->is_graveyard() || (owner == NULL && army->get_patrol_type() == -1))
+		    || army->empty() || army->is_graveyard()
+		    || (owner == NULL && army->get_patrol_type() == k_unlimited_patrol_radius))
 			continue;
 
 		std::list<t_adv_map_point> const& points = get_cache().get_danger_points(&m_map, army);
@@ -2282,7 +2284,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 			direction = new_direction;
 	} while (is_changed && tries++ < 2);
 
-	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
+	int chance = army.get_patrol_radius() == k_unlimited_patrol_radius ? 3 : 2;
 
 	// Now and then it stays where it is.
 	if (target == k_wander_free_cell && random(0, chance) == 0)
@@ -2365,7 +2367,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 		int patrol_radius = army.get_patrol_radius();
 
-		if (patrol_radius != -1)
+		if (patrol_radius != k_unlimited_patrol_radius)
 		{
 			patrol_radius *= patrol_radius;
 

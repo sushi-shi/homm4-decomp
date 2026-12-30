@@ -20,6 +20,7 @@
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
 #include "null_grail_data_source.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "replace_keywords.h"
 #include "skill_type.h"
@@ -52,7 +53,7 @@ namespace
 
 VA(0x0063f3c0, 0x1bd)
 t_creature_array::t_creature_array()
-	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
+	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(k_unlimited_patrol_radius)
 {
 	for (int i = 0; i < k_size; i++)
 		m_stacks[i] = new t_creature_stack;
@@ -1273,7 +1274,7 @@ void t_creature_array::set_patrol_type(t_patrol_type type)
 VA(0x00642110, 0x45)
 bool t_creature_array::is_in_patrol_radius(t_adv_map_point const& point) const
 {
-	if (m_patrol_radius != -1)
+	if (m_patrol_radius != k_unlimited_patrol_radius)
 	{
 		int rows = point.row - m_initial_location.row;
 		int columns = point.column - m_initial_location.column;

@@ -30,7 +30,7 @@ private:
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::string                                              m_name; // empty for the most powerful hero that is left
 	t_player_color                                           m_owner_color;
-	int                                                      m_patrol_radius; // -1 without a limit
+	int                                                      m_patrol_radius; // or k_unlimited_patrol_radius
 	t_patrol_type                                            m_patrol_type;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;

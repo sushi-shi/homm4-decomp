@@ -243,7 +243,7 @@ private:
 protected:
 	t_adv_map_point m_initial_location;
 	t_patrol_type   m_patrol_type;
-	signed char     m_patrol_radius; // -1 without a limit
+	signed char     m_patrol_radius; // or k_unlimited_patrol_radius
 }; // SIZE(t_creature_array, 0x50)
 
 // Evidence: adventure_ai and ai_town_data_cache of the debug build have the functions of this list

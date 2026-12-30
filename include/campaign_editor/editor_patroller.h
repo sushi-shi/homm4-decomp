@@ -15,12 +15,11 @@
 //   guard                  .   .   3   3   3   4   5   .   .    .   .
 //   wander                 oo  .   3   3   3   4   5   6  ...  40   .
 //
-// The number below is the radius that the editor takes, oo no limit, and a dot an error. The slider
-// has the place 41 for no limit.
+// The number below is the radius that the editor takes, oo k_unlimited_patrol_radius, and a dot an
+// error. The slider has the place 41 for no limit.
 int const k_min_patrol_radius = 3;
 int const k_max_guard_radius = 5;
 int const k_max_wander_radius = 40;
-int const k_unlimited_patrol_radius = -1;
 int const k_default_guard_radius = 5;
 
 class t_editor_patrol_info
@@ -39,7 +38,7 @@ public:
 	{
 	}
 
-	int get_radius() const // -1 without a limit, only for one who wanders
+	int get_radius() const // k_unlimited_patrol_radius only for one who wanders
 	{
 		return m_radius;
 	}

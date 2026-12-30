@@ -36,6 +36,7 @@
 #include "map_version.h"
 #include "options.h"
 #include "path_search_type.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "random.h"
 #include "respawn_point.h"
@@ -1170,7 +1171,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		else
 		{
 			set_patrol_type(k_patrol_none);
-			set_patrol_radius(-1);
+			set_patrol_radius(k_unlimited_patrol_radius);
 		}
 	}
 	if (version >= k_army_map_version_with_events)

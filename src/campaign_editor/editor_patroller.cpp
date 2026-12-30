@@ -2,6 +2,7 @@
 
 #include "editor_patroller.h"
 
+#include "patrol_radius.h"
 #include "streambuf_operators.h"
 
 VA(0x00582160, 0xf8)

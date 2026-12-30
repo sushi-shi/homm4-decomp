@@ -77,6 +77,10 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   army, and when one of two heroes moves, the army loses what the other one gives until that one has moved, too. A creature that a
   mantis holds can stay held after the mantis has gone. Save with two heroes who have Tactics, load, move one, and look at the
   attack of a creature. (read, `0x005F97A0`, `0x005F12F0`)
+- **A charge can weaken the blow a little.** Champions and dark champions do more damage after a way of more than five steps: 2%
+  more after six, 13% after ten. But the count begins one percent too low. If the way costs only a little more than five steps,
+  the blow does 1% less damage than without a charge. It takes one or two steps over a corner on rough ground, or for champions
+  through the bushes of a meadow. (read and computed, `0x005EE380`)
 - **A Fire Shield asks the wrong side for its protection from Chaos.** Who strikes a creature with a fire shield takes a quarter of the
   damage back, and an eighth with Chaos Ward. The game looks whether the owner of the shield has the ward, and not the one who
   strikes. Let titans strike efreet hand to hand: they have Chaos Ward and take the full quarter. (read, `0x00553440`)

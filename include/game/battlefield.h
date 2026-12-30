@@ -203,6 +203,9 @@ public:
 	//
 	//     steps       5    6    7    8   10   15   20
 	//     percent   100  102  105  107  113  127  142
+	//
+	// Retail bug: the line begins at 99 percent, so that a way that costs 501 to 524 takes damage
+	// away. It has one or two steps over a corner where a straight one costs 125 or 175.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
 		if (distance > 5 * k_step_cost)

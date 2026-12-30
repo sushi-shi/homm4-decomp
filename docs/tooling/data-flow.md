@@ -202,6 +202,7 @@ name and each number goes, and join the answers of all units:
  src/  include/ --- enum_sites, with libclang --> shared/values/UNIT.HASH.json
                                                              |
                                                              +--> enum_values --> gen/enums/names.tsv  places.tsv  numbers.tsv
+ reviews/value-places.tsv, for its verdicts -----------------+--> enums --write --> reviews/value-places.tsv
 ```
 
 Lists of places, such as the output of `homm4 debt --sites`, are made when somebody needs them and are not kept.

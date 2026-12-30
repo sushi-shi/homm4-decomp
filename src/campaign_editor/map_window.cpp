@@ -553,6 +553,14 @@ namespace
 	double const k_tile_side = k_adventure_tile_width / sqrt(2.0);
 	double const k_max_slope = 16.0 / k_tile_side;
 	// How much higher one corner of a tile may be than the next, and than the one across.
+	//
+	//            top
+	//           /   \          from left to top, or along any other edge:     16
+	//       left --- right     from left to right, or from top to bottom:     22
+	//           \   /
+	//           bottom
+	//
+	// The slope is the same. An edge is 45 long and the way across 64.
 	int const k_max_side_rise = static_cast<int>(k_tile_side * k_max_slope);
 	int const k_max_opposite_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
@@ -580,6 +588,16 @@ namespace
 	{
 	};
 
+	// What is dragged, in the order of the bytes. Behind the object each kind of window has a part
+	// of its own:
+	//
+	//   map window              object | name of t_map_window | point | process | map
+	//   palette                 object | name of t_adv_object_palette | process | palette
+	//   layer of a brush        object | name of t_obstacle_paint_brush_layer | process | layer
+	//   list of the models      object
+	//
+	// The last part is a pointer, so it only counts in the process that wrote it. A map window that
+	// finds another name than its own holds the object in the middle.
 	VA(0x005e4900, 0x1ba)
 	bool write(std::streambuf& stream, t_drag_data const& data)
 	{
@@ -684,6 +702,16 @@ namespace
 	}
 
 	// The ground of a tile whose upper left corner on the screen is given.
+	//
+	// Only its outline is drawn: of each column the first and the last pixel (o), and nothing of
+	// what is between them (.). A corner with a height stands that much higher than here:
+	//
+	//          +0              +32              +64
+	//    pos +0 +---------------o---------------+    top
+	//           |       o       .       o       |
+	//       +16 o       .       .       .       o    left and right
+	//           |       o       .       o       |
+	//       +32 +---------------o---------------+    bottom
 	VA(0x005e4fb0, 0x16f)
 	void draw_tile(CDC& dc, t_screen_point const& pos, t_screen_rect const& clip, t_quad<int> const& heights)
 	{
@@ -729,6 +757,16 @@ namespace
 	}
 
 	// How much of a change of the height arrives at a corner, by its distance from the center.
+	//
+	// The table has one bell for all brushes. The corners of a small brush take longer steps in it:
+	//
+	//   place in the table           0       4       8      12      16
+	//   weight                       1     0.61    0.14    0.01     0
+	//   corners from the center
+	//     brush 0                    0               1               2
+	//     brush 1                    0       1       2       3       4
+	//     brush 2                    0       2       4       6       8
+	//     brush 3                    0       4       8      12      16
 	VA(0x005e5120, 0xbf)
 	double get_gauss_weight(int brush_size, t_map_point_2d const& offset)
 	{
@@ -786,6 +824,21 @@ namespace
 	}
 
 	// One of the two tiles beside an edge has an object on it. The ground has to stay flat there.
+	//
+	// The edge starts at the corner @ and goes in an even direction. k_offsets has the tiles on
+	// both sides of it, as what to add to the row and the column of the corner:
+	//
+	//     +---------------------------+
+	//     |  6  \               /  0  |
+	//     |       \   -1,-1   /       |
+	//     |         \       /         |
+	//     |   0,-1      @      -1,0   |
+	//     |         /       \         |
+	//     |       /    0,0    \       |
+	//     |  4  /               \  2  |
+	//     +---------------------------+
+	//
+	// An odd direction goes across a tile and not along an edge.
 	VA(0x005e5260, 0x18c)
 	bool is_blocked_beside(t_editor_adventure_map const& adventure_map, t_level_map_point_2d const& point, int direction)
 	{
@@ -1341,6 +1394,13 @@ void t_map_window::t_impl::clear_tool_tip()
 }
 
 // The brush stays where it is until the mouse is well inside another tile.
+//
+// Along each axis, in sixteenths of a tile from the first tile of the brush. In a brush of several
+// tiles the mouse holds the middle of the square:
+//
+//             -8          0                 16         24
+//   ----------+-----------+=================+-----------+----------
+//     moves       stays      the brush's tile   stays      moves
 VA(0x005e65f0, 0x13b)
 t_map_point_2d t_map_window::t_impl::get_brush_pos(t_screen_point const& point) const
 {
@@ -1763,6 +1823,20 @@ namespace
 		                   vertices.bottom.get_height());
 	}
 
+	// From the first tile of a brush to another one, in pixels. The next row lies 32 to the left
+	// and 16 down, the next column 32 to the right and 16 down. A brush of 2 by 2 tiles, with the
+	// row and the column of each:
+	//
+	//     +-----------------------+
+	//     |          / \          |
+	//     |        / 0,0 \        |
+	//     |      / \     / \      |
+	//     |    / 1,0 \ / 0,1 \    |
+	//     |    \     / \     /    |
+	//     |      \ / 1,1 \ /      |
+	//     |        \     /        |
+	//     |          \ /          |
+	//     +-----------------------+
 	inline t_screen_point get_tile_offset(t_map_point_2d const& offset)
 	{
 		return t_screen_point((offset.column - offset.row) * k_adventure_tile_width / 2,
@@ -2551,6 +2625,20 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 }
 
 // Finds how high and how low each corner in the reach of the tool may go.
+//
+// The ground outside of the reach stays as it is. So a corner at the edge can be only one step
+// (get_max_rise) higher or lower than its neighbors outside. A cut through the ground:
+//
+//    255 +               +-----------+
+//        |              /   maximum   \              each corner further in may be
+//        |             /               \             one step higher or lower
+//        |  ----------+                 +----------   the ground outside
+//        |             \               /
+//        |              \   minimum   /
+//      0 +               +-----------+
+//                     |<--- reach --->|
+//
+// Along a tile that has to stay flat there is no step.
 //
 // FLAGGED FOR CLEANUP (accepted for 100%): the two loops at the end do the same in two shapes, one
 // with `continue` and one with a nested test. In one shape only the order of the frame differs. See

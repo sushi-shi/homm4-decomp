@@ -5138,7 +5138,7 @@ constant	-::k_hot_key_split_creatures	src/game/dialog_garrison.cpp	-	keep	the ho
 constant	-::k_text_campaign	src/game/dialog_high_score.cpp	key: campaign.high_score	keep	the text "campaign.high_score"
 constant	-::k_text_confirm_reset	src/game/dialog_high_score.cpp	key: confirm_reset.high_score	keep	the text "confirm_reset.high_score"
 constant	-::k_text_days	src/game/dialog_high_score.cpp	key: days.high_score	keep	the text "days.high_score"
-constant	-::k_text_next	src/game/dialog_high_score.cpp	key: next.high_score	keep	the text "next.high_score"
+constant	-::k_text_next	src/game/dialog_high_score.cpp	key: next.high_score	unresolved	says what it holds, but its place in .bss does not fit this spelling beside that of k_text_title: `homm4 name-guess` has the window. Settled by a form for the whole group that puts the neighbors in order, too
 constant	-::k_text_reset	src/game/dialog_high_score.cpp	key: reset.high_score	keep	the text "reset.high_score"
 constant	-::k_text_score	src/game/dialog_high_score.cpp	key: score.high_score	keep	the text "score.high_score"
 constant	-::k_text_standard	src/game/dialog_high_score.cpp	key: standard.high_score	keep	the text "standard.high_score"

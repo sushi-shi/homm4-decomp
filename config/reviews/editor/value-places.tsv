@@ -1,0 +1,809 @@
+# Written by `homm4 --image editor enums --write`: every place that gets a bare number, or one value by names of two domains,
+# docs/cleanup/enums-constants.md. Only `verdict` and `why` are written by hand, and the command keeps them.
+# Empty: nobody has decided. `check`: another name or one more bare number came after the verdict.
+place	value	names	bare	verdict	why
+column {5} of -::k_button_infos	150	-	2	geometry	
+column {6} of -::k_button_infos	450	-	2	geometry	
+enumeration t_spell	0	-	1	number	start of the loop over all spells
+index of -::k_cavern_01	0	-	1	length	sizeof of the first element
+index of -::k_cavern_02	0	-	1	length	sizeof of the first element
+index of -::k_cavern_03	0	-	1	length	sizeof of the first element
+index of -::k_cavern_04	0	-	1	length	sizeof of the first element
+index of -::k_cavern_05	0	-	1	length	sizeof of the first element
+index of -::k_cavern_06	0	-	1	length	sizeof of the first element
+index of -::k_cavern_07	0	-	1	length	sizeof of the first element
+index of -::k_cavern_08	0	-	1	length	sizeof of the first element
+index of -::k_cavern_09	0	-	1	length	sizeof of the first element
+index of -::k_cavern_10	0	-	1	length	sizeof of the first element
+index of -::k_cavern_11	0	-	1	length	sizeof of the first element
+index of -::k_cavern_12	0	-	1	length	sizeof of the first element
+index of -::k_stone_01	0	-	1	length	sizeof of the first element
+index of -::k_stone_02	0	-	1	length	sizeof of the first element
+index of -::k_stone_03	0	-	1	length	sizeof of the first element
+index of -::k_stone_04	0	-	1	length	sizeof of the first element
+index of -::k_stone_05	0	-	1	length	sizeof of the first element
+index of -::k_stone_06	0	-	1	length	sizeof of the first element
+index of -::k_stone_07	0	-	1	length	sizeof of the first element
+index of -::k_stone_08	0	-	1	length	sizeof of the first element
+index of -::k_stone_09	0	-	1	length	sizeof of the first element
+index of -::k_stone_10	0	-	1	length	sizeof of the first element
+index of -::k_stone_11	0	-	1	length	sizeof of the first element
+index of -::k_stone_12	0	-	1	length	sizeof of the first element
+index of -::t_artifacts_page::read_button_texts::text	0	-	1	index	
+index of -::t_display_text_dialog::allowed_actions::k_types	0	-	1	length	sizeof of the first element
+index of -::t_general_page::m_portrait_ids[]	0	-	2	index	
+index of -::t_model_lists::m_lists	0	-	1	index	
+index of -::t_model_lists::m_lists	1	-	1	index	
+index of -::t_teams_page::m_number_teams_buttons	0	-	2	index	
+index of -::t_teams_page::m_number_teams_buttons	1	-	1	index	
+index of -::t_teams_page::m_number_teams_buttons	2	-	1	index	
+index of -::t_teams_page::m_number_teams_buttons	3	-	1	index	
+index of -::t_teams_page::m_number_teams_buttons	4	-	1	index	
+index of -::t_teams_page::m_team_buttons	0	-	8	index	
+index of -::t_teams_page::m_team_buttons	1	-	6	index	
+index of -::t_teams_page::m_team_buttons	2	-	6	index	
+index of -::t_teams_page::m_team_buttons	3	-	6	index	
+index of -::t_teams_page::m_team_buttons	4	-	6	index	
+index of get_description::k_names in editor_script_action_subtypes.cpp	0	-	1	length	sizeof of the first element
+index of get_description::k_names in editor_script_expression_subtypes.cpp	0	-	1	length	sizeof of the first element
+index of get_description::k_names in editor_script_expression_subtypes.cpp#2	0	-	1	length	sizeof of the first element
+index of k_escape_sequences	0	-	1	length	sizeof of the first element
+index of prompt_for_file_name::file_name	0	-	1	index	
+index of std::basic_string::c_str()	0	-	1	index	
+index of t_adv_object_listing_window_base::OnPaint::size	0	-	1	index	
+index of t_army_troops_dialog::split_button_text::text	0	-	1	index	
+index of t_editor_army_troops::m_stacks	0	-	1	index	
+index of translate_text::key	0	-	1	index	
+length of -::t_allowed_heroes_page::update_controls::counts[]	2	-	1	length	by sex, false and true
+length of get_portrait_ids::portrait_ids[]	2	-	2	length	by sex, false and true
+length of t_adv_object_listing_window_base::OnToolTipText::tooltip_text	200	-	1	length	
+local -::digit_count::count	0	-	1	number	counter or start value
+local -::draw_tile::start	0	-	1	index	
+local -::get_button::button	0	-	1	no name	the button for no player
+local -::get_equipped_artifact_count::count	0	-	1	number	counter or start value
+local -::get_object_count::result	0	-	1	number	counter or start value
+local -::get_stack_count::count	0	-	1	number	counter or start value
+local -::move_to_point::dx	0	-	1	geometry	
+local -::move_to_point::dy	0	-	1	geometry	
+local -::register_adv_object_clipboard_format::format	0	-	1	number	
+local -::t_allowed_heroes_page::update_controls::counts	1	-	1	number	counter or start value
+local -::t_artifact_ai_importance_page::select::i	0	-	1	number	counter or start value
+local -::t_artifacts_page::fill_slot_list::artifact_tab_stop	70	-	1	geometry	
+local -::t_choose_position_page::validate::count	0	-	1	number	counter or start value
+local -::t_combat_dialog::OnInitDialog::index	0	-	1	number	counter or start value
+local -::t_cross_campaign_carryover_page::OnInitDialog::position	0	-	1	number	counter or start value
+local -::t_editor_adventure_map_impl::read_player_data::count	0	-	1	number	counter or start value
+local -::t_item::t_item::size	0	-	1	amount	
+local -::t_marker_properties_dialog::OnOK::radius	0	-	1	amount	
+local -::t_material_reward_dialog::OnInitDialog::index	0	-	1	amount	
+local -::t_obelisk_page::OnInitDialog::index	0	-	1	amount	
+local -::t_obelisk_page::on_color_selected::index	0	-	1	amount	
+local -::t_obelisk_page::select_color::index	0	-	1	number	counter or start value
+local -::t_obelisk_page::t_obelisk_page::reward_id	1	-	1	number	counter or start value
+local -::t_player_page::OnInitDialog::i	6	k_max_players k_town_type_count	0	named	names only, no bare number
+local -::t_player_page::update_controls::count	0	-	1	number	counter or start value
+local -::t_player_page::update_controls::count	1	-	1	number	counter or start value
+local -::t_random_altar_properties_dialog::on_skill_checked::checked_count	0	-	1	number	counter or start value
+local -::t_random_altar_properties_dialog::on_skill_checked::checked_count	1	-	1	number	counter or start value
+local -::t_random_town_skills_page::update_controls::allowed_life_count	0	-	1	number	counter or start value
+local -::t_random_town_skills_page::update_controls::allowed_order_count	0	-	1	number	counter or start value
+local -::t_random_town_skills_page::update_controls::required_life_count	0	-	1	number	counter or start value
+local -::t_random_town_skills_page::update_controls::required_order_count	0	-	1	number	counter or start value
+local -::t_skills_page::get_primary_skill_count::result	0	-	1	number	counter or start value
+local -::t_spells_page::read_potential_spell::potential_count	0	-	1	number	counter or start value
+local -::t_spells_page::read_required_spell::required_count	0	-	1	number	counter or start value
+local -::t_spells_page::show_spells::potential_count	0	-	1	number	counter or start value
+local -::t_spells_page::show_spells::required_count	0	-	1	number	counter or start value
+local -::t_spells_pane::get_potential_spell_count::result	0	-	1	number	counter or start value
+local -::t_spells_pane::get_required_spell_count::result	0	-	1	number	counter or start value
+local -::t_strength_page_base::get_configurations::maximum_count	1	-	2	amount	
+local -::t_strength_page_base::get_configurations::minimum_count	1	-	2	amount	
+local -::t_teams_page::update_controls::team_count	0	-	2	amount	
+local -::t_teams_page::update_controls::team_count	1	-	1	amount	
+local -::t_town_skills_page::update_controls::allowed_count	0	-	1	number	counter or start value
+local -::t_town_skills_page::update_controls::required_count	0	-	1	number	counter or start value
+local add_carriage_returns::start	0	-	1	number	counter or start value
+local add_escape_sequences::start	0	-	1	number	counter or start value
+local create_editor_artifact::new_amount	1	-	1	amount	
+local find_mnemonic::pos	0	-	1	number	counter or start value
+local get_description::count in editor_script_action_subtypes.cpp	0	-	1	amount	
+local get_description::count in editor_script_action_subtypes.cpp#2	0	-	1	number	counter or start value
+local get_description::i in editor_script_action_subtypes.cpp	0	-	1	number	counter or start value
+local get_portrait_ids::male	0	-	1	number	counter or start value
+local get_portrait_ids::male	2	-	1	number	counter or start value
+local read::radius	1	-	2	amount	
+local read_old_timed_event::first_occurrence	1	-	1	amount	
+local read_old_timed_event::version	0	-	1	version	
+local remove_carriage_returns::start	0	-	1	number	counter or start value
+local remove_escape_sequences::start	0	-	1	number	counter or start value
+local t_adv_object_listing_window_base::OnSize::num_visible_rows	1	-	2	number	counter or start value
+local t_adv_object_listing_window_base::OnSize::old_num_visible_rows	1	-	2	number	counter or start value
+local t_adv_object_listing_window_base::OnSize::pos in adv_object_listing_window_base.cpp	0	-	1	number	counter or start value
+local t_adv_object_listing_window_base::OnSize::pos in adv_object_listing_window_base.cpp#2	0	-	1	number	counter or start value
+local t_adv_object_listing_window_base::t_impl::on_drag_over::num_rows	0	-	1	number	counter or start value
+local t_adv_object_listing_window_base::t_impl::on_v_scroll::num_visible_rows	1	-	2	number	counter or start value
+local t_adv_object_listing_window_base::t_impl::on_v_scroll::pos	0	-	2	number	counter or start value
+local t_adv_object_palette_group_window::on_clearing::count	0	-	1	number	counter or start value
+local t_adv_object_palette_group_window::t_adv_object_palette_group_window::bar	0	-	1	index	
+local t_adv_object_palette_metagroup_window::t_adv_object_palette_metagroup_window::selection	0	-	1	index	
+local t_campaign_doc::OnNewDocument::levels	1	-	1	amount	
+local t_campaign_doc::OnNewDocument::levels	2	-	1	amount	
+local t_disabled_check_listbox::DrawItem::newTextColor	128	-	1	number	part of a color
+local t_disabled_check_listbox::DrawItem::newTextColor	192	-	1	number	part of a color
+local t_disabled_check_listbox::get_checked_count::count	0	-	1	number	counter or start value
+local t_disabled_check_listbox::get_disabled_count::count	0	-	1	number	counter or start value
+local t_discrete_event_properties_effects_page::OnInitDialog::digit_count	0	-	1	number	counter or start value
+local t_discrete_event_properties_effects_page::OnInitDialog::rest	0	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::border	0	-	3	number	counter or start value
+local t_dock_bar::CalcFixedLayout::border	1	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::border	2	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::fixed_count	0	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::horizontal_border	0	-	3	number	counter or start value
+local t_dock_bar::CalcFixedLayout::i	-1	-	1	no name	-1: none yet
+local t_dock_bar::CalcFixedLayout::index	0	-	2	number	counter or start value
+local t_dock_bar::CalcFixedLayout::max_horizontal_border	0	-	2	number	counter or start value
+local t_dock_bar::CalcFixedLayout::max_vertical_border	0	-	2	number	counter or start value
+local t_dock_bar::CalcFixedLayout::mode in dock_bar.cpp	0	-	1	number	no flag, or whether a flag is set
+local t_dock_bar::CalcFixedLayout::mode in dock_bar.cpp#2	0	-	1	number	no flag, or whether a flag is set
+local t_dock_bar::CalcFixedLayout::mode in dock_bar.cpp#3	0	-	1	number	no flag, or whether a flag is set
+local t_dock_bar::CalcFixedLayout::offset	0	-	3	number	counter or start value
+local t_dock_bar::CalcFixedLayout::offset	2	-	2	number	counter or start value
+local t_dock_bar::CalcFixedLayout::resizable_count	0	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::row_height	0	-	3	geometry	
+local t_dock_bar::CalcFixedLayout::row_length	0	-	2	geometry	
+local t_dock_bar::CalcFixedLayout::total_count	0	-	2	number	counter or start value
+local t_dock_bar::CalcFixedLayout::total_horizontal_border	0	-	1	number	counter or start value
+local t_dock_bar::CalcFixedLayout::total_vertical_border	0	-	1	number	counter or start value
+local t_edit_adv_object_palette_dialog::OnInitDialog::item	-1	-	1	no name	-1: no such control or line
+local t_editor_adv_spell_artifact::read::version	0	-	1	version	
+local t_editor_army::read::version	1	-	1	version	
+local t_editor_army::t_impl::t_impl::summary_only	0	-	1	no name	whether only the first stack follows, one byte of the file
+local t_editor_army::t_impl::t_impl::summary_only	1	-	1	no name	whether only the first stack follows, one byte of the file
+local t_editor_army_troops::read_stack::version	0	-	1	version	
+local t_editor_carryover_hero::read::version	1	-	1	version	
+local t_editor_carryover_hero::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_conservatory::read::version	0	-	1	version	
+local t_editor_creature_dwelling::read::version	1	-	1	version	
+local t_editor_creature_dwelling::read::version	2	k_dwelling_map_version_with_events k_version	0	named	names only; the newest version is that of the last change
+local t_editor_creature_stack::read::quantity	0	-	1	amount	
+local t_editor_creature_stack::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_deletion_marker::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_garrisoned_adv_object::read_continuous_events::count	0	-	1	number	counter or start value
+local t_editor_garrisoned_adv_object::read_timed_events::count	0	-	1	number	counter or start value
+local t_editor_garrisoned_adv_object::read_triggerable_events::count	0	-	1	number	counter or start value
+local t_editor_gateway::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_hero::t_editor_hero::version	1	-	3	version	
+local t_editor_hero::t_editor_hero::version	8	k_hero_map_version_with_events k_oldest_version	0	named	names only; the newest version is that of the last change
+local t_editor_lighthouse::read::version	1	-	1	version	
+local t_editor_lighthouse::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign::version	3	k_campaign_version k_campaign_version_with_position_choice	0	named	names only; the newest version is that of the last change
+local t_editor_multi_scenario_campaign::write::i	0	-	1	number	counter or start value
+local t_editor_obelisk_data::read::count	0	-	1	number	counter or start value
+local t_editor_obelisk_marker::read::version	0	-	1	version	
+local t_editor_outpost::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_ownable_garrisoned_adv_object::read::garrison_version	0	-	1	version	
+local t_editor_ownable_garrisoned_adv_object::read::garrison_version	1	-	1	version	
+local t_editor_ownable_garrisoned_adv_object::read::version	2	k_garrison_map_version_with_garrison k_version	0	named	names only; the newest version is that of the last change
+local t_editor_placed_event_trigger::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_prison::read::version	0	-	1	version	
+local t_editor_random_altar::read::version	0	-	1	version	
+local t_editor_random_conservatory::read::version	0	-	1	version	
+local t_editor_random_conservatory::read::version	2	k_random_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_random_creature_dwelling::read::version	0	-	1	version	
+local t_editor_random_creature_dwelling::read::version	1	-	1	version	
+local t_editor_random_creature_dwelling::read::version	3	k_random_dwelling_map_version_with_events k_random_version	0	named	names only; the newest version is that of the last change
+local t_editor_random_monster_base::read::maximum_strength	0	-	1	amount	
+local t_editor_random_monster_base::read::minimum_strength	0	-	1	amount	
+local t_editor_random_monster_base::read::version	0	-	1	version	
+local t_editor_random_monster_base::read::version	4	k_random_monster_map_version_with_strength k_version	0	named	names only; the newest version is that of the last change
+local t_editor_random_shrine::read::version	0	-	1	version	
+local t_editor_random_shrine::read::version	3	k_random_shrine_map_version_with_link k_random_version	0	named	names only; the newest version is that of the last change
+local t_editor_random_temple::read::version	0	-	1	version	
+local t_editor_random_town::read::version	7	k_random_town_map_version_with_link k_random_town_version	0	named	names only; the newest version is that of the last change
+local t_editor_school_base::read::version	0	-	1	version	
+local t_editor_school_base::read::version	1	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_seers_hut::read::version	1	-	1	version	
+local t_editor_seers_hut::read::version	2	k_map_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_shipyard::read::version	1	-	1	version	
+local t_editor_shipyard::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_shrine::read::version	0	-	1	version	
+local t_editor_shrine::read::version	2	k_shrine_map_version_with_spell_set_version k_version	0	named	names only; the newest version is that of the last change
+local t_editor_sign::read::version	0	-	1	version	
+local t_editor_team_list::read::count	0	-	1	number	counter or start value
+local t_editor_town::read::version	4	k_town_map_version_with_spells k_town_version	0	named	names only; the newest version is that of the last change
+local t_editor_town_base::t_data::read_triggerable_and_continuous_events::event_version	0	-	1	version	
+local t_editor_weekly_material_generator_base::read::version	1	-	1	version	
+local t_editor_weekly_material_generator_base::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
+local t_editor_windmill::read::version	1	-	1	version	
+local t_editor_windmill::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
+local t_linked_object_link_pane::apply::index in linked_object_link_pane.cpp	0	-	1	amount	
+local t_linked_object_link_pane::apply::index in linked_object_link_pane.cpp#2	0	-	1	amount	
+local t_main_frame::OnCreate::i	0	-	1	number	counter or start value
+local t_main_frame::on_tool_bar_window_notify::index	0	-	1	number	counter or start value
+local t_map_window::OnHScroll::new_x	0	-	3	geometry	
+local t_map_window::OnPaint::i	0	-	2	number	counter or start value
+local t_map_window::t_impl::begin_elevation_drag::minimum	0	-	1	amount	
+local t_map_window::t_impl::compute_height_change::result	0	-	1	number	counter or start value
+local t_map_window::t_impl::find_best_height::maximum	0	-	1	number	counter or start value
+local t_map_window::t_impl::find_best_height::minimum	0	-	1	number	counter or start value
+local t_mini_dock_frame_window::Create::style	4096	CBRS_ALIGN_LEFT MFS_BLOCKSYSMENU	0	named	names only, no bare number
+local t_mini_dock_frame_window::Create::style	8192	CBRS_ALIGN_TOP FWS_SNAPTOBARS	0	named	names only, no bare number
+local t_mini_dock_frame_window::OnNcLButtonDblClk::index	1	-	1	number	counter or start value
+local t_mini_dock_frame_window::OnNcLButtonDown::index in dock_bar.cpp	1	-	1	number	counter or start value
+local t_mini_dock_frame_window::OnNcLButtonDown::index in dock_bar.cpp#2	1	-	1	number	counter or start value
+local t_multi_scenario_campaign_doc_body::create_map::levels	1	-	1	amount	
+local t_multi_scenario_campaign_doc_body::create_map::levels	2	-	1	amount	
+local t_multi_scenario_campaign_doc_body::export_text::index	0	-	1	number	counter or start value
+local t_obstacle_brush_properties_dialog::enable_controls::count	1	-	2	amount	
+local t_obstacle_brush_properties_dialog::save_layer::fill_factor	100	-	1	amount	
+local t_obstacle_brush_properties_dialog::save_layer::outer_extension	0	-	1	amount	
+local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	no name	-1: none yet
+local t_obstacle_paint_brush::create_layer_map::total_width	1	-	1	geometry	
+local t_obstacle_paint_brush::read::count	0	-	1	number	counter or start value
+local t_obstacle_paint_brush_layer::paint::cell_count	0	-	1	number	counter or start value
+local t_obstacle_paint_brush_layer::paint::covered_count	0	-	1	number	counter or start value
+local t_obstacle_paint_brush_layer::paint::entry_number	0	-	2	number	counter or start value
+local t_obstacle_paint_brush_layer::paint::total_entry_weight	0	-	2	number	counter or start value
+local t_obstacle_paint_brush_layer::read::count	0	-	1	number	counter or start value
+local t_obstacle_paint_brush_list::read::count	0	-	1	number	counter or start value
+member -::t_adjust_population_dialog_base::m_adjustment	1	-	1	amount	
+member -::t_adjust_population_dialog_base::m_dwelling_number	0	-	1	index	
+member -::t_adjustment_action_dialog::m_maximum	99	k_maximum_adjustment	0	named	names only, no bare number
+member -::t_adjustment_action_dialog::m_minimum	1	-	7	amount	
+member -::t_army_properties_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
+member -::t_cell::change_stamp	-1	-	1	no name	-1: no stamp yet
+member -::t_cell::heap_index	-1	-	6	no name	-1: not in the heap
+member -::t_cell::minimum	0	-	1	amount	
+member -::t_cell::stamp	-1	-	1	no name	-1: no stamp yet
+member -::t_choose_position_page::m_portrait_index	0	-	2	number	counter or start value
+member -::t_creature_action_dialog_base::m_quantity	1	-	1	amount	
+member -::t_general_page::m_is_multiplayer	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
+member -::t_general_page::m_portrait_ids	-1	-	3	no name	-1: any portrait
+member -::t_general_page::m_portrait_index	0	-	2	number	counter or start value
+member -::t_general_page::m_stack_count	0	-	3	amount	
+member -::t_hero_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
+member -::t_internal_player_info::m_object_count	0	-	1	number	counter or start value
+member -::t_internal_player_info::m_other_alignment_count	0	-	1	number	counter or start value
+member -::t_internal_player_info::m_town_count	0	-	1	number	counter or start value
+member -::t_limit::heap_index	-1	-	5	no name	-1: not in the heap
+member -::t_limit::height	0	-	1	geometry	
+member -::t_mini_map_inner_window::m_map_id	-1	-	2	no name	-1: no map
+member -::t_multi_scenario_body_impl::m_position	0	-	1	number	counter or start value
+member -::t_multi_scenario_body_impl::m_saved_position	0	-	1	index	
+member -::t_multi_scenario_campaign_window::m_map_id	-1	-	15	no name	-1: no map
+member -::t_multi_scenario_campaign_window::m_map_id	0	-	1	number	an id, or the range of all ids
+member -::t_numeric_literal_dialog::m_value	0	-	1	amount	
+member -::t_obelisk_page::m_needed_counts	1	-	1	amount	
+member -::t_object_info_array::m_count in editor_adventure_map.cpp	0	-	4	number	counter or start value
+member -::t_obstacle_area::m_tile_count	0	-	3	number	counter or start value
+member -::t_player_page::m_human_check	0	FALSE	1	number	BOOL to bool, `!= 0` in the whole editor
+member -::t_player_page::m_max_level_check	0	FALSE	1	number	BOOL to bool, `!= 0` in the whole editor
+member -::t_properties_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
+member -::t_random_number_dialog::m_max	0	-	1	amount	
+member -::t_random_number_dialog::m_min	0	-	1	amount	
+member -::t_rock_terrain_updater::m_mask	0	-	1	number	bits of a mask
+member -::t_rock_terrain_updater::m_shift	0	-	1	number	counter or start value
+member -::t_strength_page_base::m_maximum	0	-	2	number	counter or start value
+member -::t_strength_page_base::m_maximum	1	-	1	number	counter or start value
+member -::t_strength_page_base::m_minimum	0	-	2	number	counter or start value
+member -::t_strength_page_base::m_minimum	1	-	1	number	counter or start value
+member -::t_tab_ctrl_base::m_selection	-1	-	6	no name	-1: nothing is chosen
+member -::t_tab_ctrl_base::m_selection	0	-	1	index	
+member -::t_targeted_action_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
+member -::t_targeted_expression_dialog::m_target	0	-	1	number	the first value of whichever enumeration the template gets
+member -::t_thumbnail_cache_data::m_reference_count	0	-	3	number	counter or start value
+member -::t_town_sheet_base::m_ok_button_disable_count	0	-	4	number	counter or start value
+member -::t_vertex_map::t_blocks::count_per_level	0	-	1	number	counter or start value
+member -::t_vertex_map::t_blocks::count_per_row	0	-	1	geometry	
+member ::tagDRAWITEMSTRUCT::itemAction	0	-	1	number	no flag, or whether a flag is set
+member ::tagDRAWITEMSTRUCT::itemState	0	-	3	number	no flag, or whether a flag is set
+member ::tagPOINT::x	-3	-	1	geometry	
+member ::tagPOINT::x	-2	-	4	geometry	
+member ::tagPOINT::x	-1	-	2	geometry	
+member ::tagPOINT::x	0	-	2	geometry	
+member ::tagPOINT::y	-3	-	1	geometry	
+member ::tagPOINT::y	-2	-	4	geometry	
+member ::tagPOINT::y	-1	-	2	geometry	
+member ::tagPOINT::y	0	-	2	geometry	
+member ::tagSCROLLINFO::nMin	0	-	4	amount	
+member ::tagSCROLLINFO::nPage	1	-	2	number	counter or start value
+member ::tagSCROLLINFO::nPos	0	-	1	number	counter or start value
+member ::tagSIZE::cx	0	-	2	number	counter or start value
+member ::tagSIZE::cy	0	-	2	number	counter or start value
+member AFX_MSGMAP_ENTRY::nID	0	-	2	number	an id, or the range of all ids
+member AFX_MSGMAP_ENTRY::nID	1	k_tab_control_id k_tab_ctrl_id	0	named	names only, no bare number
+member AFX_MSGMAP_ENTRY::nLastID	0	-	1	number	an id, or the range of all ids
+member AFX_MSGMAP_ENTRY::nLastID	1	k_tab_control_id k_tab_ctrl_id	0	named	names only, no bare number
+member AFX_MSGMAP_ENTRY::nLastID	65535	-	1	number	an id, or the range of all ids
+member CCheckListBox::m_cyText	0	-	1	number	counter or start value
+member CControlBar::m_dwStyle	0	-	2	number	no flag, or whether a flag is set
+member CDockContext::m_dwOverDockStyle	0	-	1	number	no flag, or whether a flag is set
+member SECDockContext::m_nPosDockingRow	-1	-	1	no name	-1: no row, as the toolkit wants it
+member polymorphic_copy_on_write_ptr_details::t_body::count	1	-	2	amount	
+member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	1	-	4	amount	
+member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	2	-	3	amount	
+member t_abstract_adventure_map::t_params::size	76	-	1	original	k_small_map_size fits, but its header moves import_text (0x54be90) to 99.97
+member t_adv_object_listing_window_base::t_impl::m_end_tool	0	-	2	index	
+member t_adv_object_listing_window_base::t_impl::m_first_tool	0	-	2	index	
+member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	no name	-1: nothing is chosen
+member t_adv_object_palette_metagroup_page::m_selected_group	-1	-	2	no name	-1: no group is chosen
+member t_adv_object_palette_metagroup_page::m_selected_group	0	-	1	index	
+member t_basic_isometric_map::m_levels	1	-	5	amount	
+member t_campaign_position_choice::t_position::portrait	-1	-	3	no name	-1: any portrait
+member t_dialog_template_data::t_impl::m_font_italic_and_charset	0	-	1	number	a plain template has no such field
+member t_dialog_template_data::t_impl::m_font_weight	0	-	1	amount	
+member t_editor_adv_object_type_registration::m_entry	0	k_adv_object_abandoned_mine k_magic_university_subtype k_wall_subtype	0	named	names only, no bare number
+member t_editor_adv_object_type_registration::m_entry	4	k_adv_object_artifact k_library_subtype	0	named	names only, no bare number
+member t_editor_adventure_tile::m_covering_object_count	0	-	1	number	counter or start value
+member t_editor_creature_stack::m_quantity	0	-	4	amount	0: no fixed number of creatures
+member t_editor_hero::m_class	-1	k_hero_class_none k_random_hero_class	0	named	names only; no class means a random one, so both -1 are meant
+member t_editor_hero::m_level	0	-	4	no name	0: the hero has no level of its own
+member t_editor_hero::m_portrait_id	-1	-	4	no name	-1: any portrait
+member t_editor_multi_scenario_campaign::t_impl::m_map_ids	-1	-	1	no name	-1: no map
+member t_editor_multi_scenario_campaign::t_impl::m_map_ids	0	-	2	number	an id, or the range of all ids
+member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	-1	-	1	no name	-1: no map
+member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	0	-	2	index	
+member t_editor_obelisk_marker::m_radius	0	-	3	amount	
+member t_editor_obelisk_reward::m_amount	1	-	3	amount	
+member t_editor_obelisk_reward::m_amount	3000	-	1	amount	
+member t_editor_random_monster_base::m_maximum_strength	0	-	3	amount	
+member t_editor_random_monster_base::m_minimum_strength	0	-	3	amount	
+member t_editor_script_adjust_population_base::m_adjustment	1	-	1	amount	
+member t_editor_script_creature_action_base::m_quantity	1	-	1	amount	
+member t_editor_script_numeric_literal::m_value	0	-	2	amount	
+member t_editor_timed_event::m_first_occurrence	1	-	2	amount	
+member t_editor_timed_event::m_recurrence_interval	0	-	1	no name	0: the event comes only once
+member t_elevation_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
+member t_elevation_tool_options_dialog::m_max_distance	1	-	1	index	number of a size in the list of the tool
+member t_eraser_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
+member t_idle_processor::m_suspend_count	1	-	3	number	counter or start value
+member t_level_map_point_2d::level	0	-	12	no name	level of the map: 0 the ground, 1 below it
+member t_level_map_point_2d::level	1	-	5	no name	level of the map: 0 the ground, 1 below it
+member t_main_frame::m_find_index	0	-	1	amount	
+member t_main_frame::m_num_tool_bar_ids	0	-	1	number	counter or start value
+member t_map_point_2d::column	-1	-	10	geometry	
+member t_map_point_2d::column	0	-	17	geometry	
+member t_map_point_2d::column	1	-	19	geometry	
+member t_map_point_2d::column	2	-	1	geometry	
+member t_map_point_2d::column	4	k_tiles_per_metatile	1	coincidence	size of a brush, not the tiles of a metatile
+member t_map_point_2d::column	8	-	1	geometry	
+member t_map_point_2d::column	16	k_subtile_count	0	named	names only, no bare number
+member t_map_point_2d::row	-1	-	11	geometry	
+member t_map_point_2d::row	0	-	24	geometry	
+member t_map_point_2d::row	1	-	13	geometry	
+member t_map_point_2d::row	2	-	1	geometry	
+member t_map_point_2d::row	4	k_tiles_per_metatile	1	coincidence	size of a brush, not the tiles of a metatile
+member t_map_point_2d::row	8	-	1	geometry	
+member t_map_point_2d::row	16	k_subtile_count	0	named	names only, no bare number
+member t_map_renderer::t_impl::m_view_level	0	-	3	no name	level of the map: 0 the ground, 1 below it
+member t_map_renderer::t_impl::m_view_level	1	-	1	no name	level of the map: 0 the ground, 1 below it
+member t_map_window::t_impl::m_change_stamp	0	-	2	number	counter or start value
+member t_map_window::t_impl::m_height_change	0	-	1	geometry	
+member t_map_window::t_impl::m_minimized_count	0	-	2	number	counter or start value
+member t_map_window::t_impl::m_stamp	0	-	1	number	counter or start value
+member t_material_range::minimum	0	-	1	amount	
+member t_new_campaign_dialog::m_multi_scenario	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
+member t_obstacle_brush_properties_dialog::m_layer_index	0	-	1	number	counter or start value
+member t_obstacle_paint_brush_layer::m_fill_factor	100	-	1	amount	
+member t_obstacle_paint_brush_layer::m_outer_extension	0	-	2	number	counter or start value
+member t_obstacle_paint_brush_layer::m_outer_extension	1	-	1	number	counter or start value
+member t_obstacle_paint_brush_layer::m_width	1	-	1	geometry	
+member t_obstacle_paint_brush_layer_entry::m_weight	100	-	2	number	counter or start value
+member t_patrol_info_pane::m_type	-1	-	2	no name	-1: no button of the radio group, for DDX_Radio
+member t_qualified_adv_object_type::m_major_subtype	0	k_town_life	3	number	0 where a type has no subtype; k_town_life is that of towns
+member t_screen_point::x	0	-	56	geometry	
+member t_screen_point::x	1	-	4	geometry	
+member t_screen_point::x	4	-	1	geometry	
+member t_screen_point::x	52	-	1	geometry	
+member t_screen_point::x	56	-	1	geometry	
+member t_screen_point::x	60	-	2	geometry	
+member t_screen_point::y	0	-	46	geometry	
+member t_screen_point::y	1	-	3	geometry	
+member t_screen_point::y	4	-	1	geometry	
+member t_screen_point::y	10	-	1	geometry	
+member t_screen_point::y	52	-	1	geometry	
+member t_screen_point::y	56	-	1	geometry	
+member t_screen_point::y	60	-	1	geometry	
+member t_screen_rect::left	0	-	56	geometry	
+member t_screen_rect::top	0	-	42	geometry	
+member t_script_event_properties_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
+member t_single_scenario_campaign_doc_body::t_impl::m_position	0	-	1	number	counter or start value
+member t_single_scenario_campaign_doc_body::t_impl::m_saved_position	0	-	1	index	
+member t_static_vector::m_first	0	k_building_not_built	2	number	0 in every element
+member t_timed_event_properties_general_page::m_recurrence_interval	0	-	1	no name	0: the event comes only once
+parameter -::add_artifact_count(count)	1	-	1	amount	
+parameter -::add_type(type)	0	k_road_none k_rock_none	0	named	names only, no bare number
+parameter -::digit_count(number)	0	-	1	number	counter or start value
+parameter -::get_max_rise(direction)	1	-	1	arithmetic	
+parameter -::get_player(button)	0	-	1	no name	the button for no player
+parameter -::has_diagonal_gap(mask)	80	-	1	number	bits of a mask
+parameter -::has_diagonal_gap(mask)	160	-	1	number	bits of a mask
+parameter -::has_diagonal_gap(mask)	240	-	2	number	bits of a mask
+parameter -::is_blocked_beside(direction)	1	-	1	arithmetic	
+parameter -::keep_in_range(minimum)	0	-	1	amount	
+parameter -::keep_in_range(minimum)	1	-	1	amount	
+parameter -::limit(minimum)	0	-	4	amount	
+parameter -::limit(minimum)	1	-	1	amount	
+parameter -::quest_gate_details::to_base_map_format_version(version)	1	-	1	version	
+parameter -::quest_guard_details::to_base_map_format_version(version)	1	-	1	version	
+parameter -::quest_guard_details::to_base_map_format_version(version)	2	-	1	version	
+parameter -::quest_site_details::to_base_map_format_version(version)	1	-	1	version	
+parameter -::seers_hut_details::to_base_map_format_version(version)	1	-	1	version	
+parameter -::seers_hut_details::to_base_map_format_version(version)	2	-	1	version	
+parameter -::t_adjustment_action_dialog::t_adjustment_action_dialog<t_target>(minimum)	1	-	7	amount	
+parameter -::t_campaign_window::create_map_window(map_id)	0	-	1	number	an id, or the range of all ids
+parameter -::t_file_io_failure::GetErrorMessage(help_context)	0	-	1	number	the end of a text, or its length
+parameter -::t_file_io_failure::GetErrorMessage(text)	0	-	1	number	the end of a text, or its length
+parameter -::t_indexed_heap::sift_down(index)	0	-	1	number	counter or start value
+parameter -::t_obstacle_area::set_num_levels(num_levels)	1	-	1	amount	
+parameter -::t_player_filtered_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter -::write_binary(value)	0	-	1	transport	
+parameter ::BeginDeferWindowPos(nNumWindows)	3	-	1	amount	
+parameter ::DrawIconEx(istepIfAniCur)	0	-	1	number	no flag, or whether a flag is set
+parameter ::GetMessageA(wMsgFilterMax)	0	-	1	number	no flag, or whether a flag is set
+parameter ::GetMessageA(wMsgFilterMin)	0	-	1	number	no flag, or whether a flag is set
+parameter ::GetTempFileNameA(uUnique)	0	-	1	number	
+parameter ::HtmlHelpA(data)	0	-	1	number	the end of a text, or its length
+parameter ::LoadImageA(#3)	0	-	1	geometry	
+parameter ::LoadImageA(#4)	0	-	1	geometry	
+parameter ::MessageBeep(uType)	-1	-	2	no name	-1: the simple beep of Windows
+parameter ::MultiByteToWideChar(cchWideChar)	0	-	1	amount	
+parameter ::WideCharToMultiByte(cchMultiByte)	0	-	1	amount	
+parameter ::WideCharToMultiByte(dwFlags)	0	-	2	number	no flag, or whether a flag is set
+parameter ::_itoa(#2)	10	-	4	number	
+parameter ::crc32(crc)	0	-	3	number	
+parameter ::crc32(len)	0	-	3	number	
+parameter ::memset(#1)	0	-	16	number	what memset fills with
+parameter CBitmap::CreateBitmap(nBitcount)	1	-	2	number	a black and white picture
+parameter CBitmap::CreateBitmap(nPlanes)	1	-	2	number	a black and white picture
+parameter CComboBox::GetItemData(nIndex)	0	-	1	index	
+parameter CComboBox::SelectString(nStartAfter)	-1	-	1	no name	-1: search from the top
+parameter CComboBox::SetCurSel(nSelect)	-1	-	1	no name	-1: no line, or behind the last; Windows has no name
+parameter CComboBox::SetCurSel(nSelect)	0	-	13	index	first line of the list
+parameter CComboBox::SetCurSel(nSelect)	1	-	1	index	
+parameter CControlBar::CalcDynamicLayout(nLength)	-1	-	4	no name	-1: no length given
+parameter CControlBar::CalcDynamicLayout(nMode)	0	-	1	number	no flag, or whether a flag is set
+parameter CDC::BitBlt(x)	0	-	12	geometry	
+parameter CDC::BitBlt(xSrc)	0	-	16	geometry	
+parameter CDC::BitBlt(y)	0	-	12	geometry	
+parameter CDC::BitBlt(ySrc)	0	-	16	geometry	
+parameter CDC::ExtTextOutA(y)	0	-	1	geometry	
+parameter CDC::FillSolidRect(cx)	-1	-	1	geometry	
+parameter CDC::FillSolidRect(cx)	1	-	1	geometry	
+parameter CDC::FillSolidRect(cy)	-1	-	1	geometry	
+parameter CDC::FillSolidRect(cy)	1	-	3	geometry	
+parameter CDC::FillSolidRect(x)	0	-	5	geometry	
+parameter CDC::FillSolidRect(y)	0	-	3	geometry	
+parameter CDC::FillSolidRect(y)	1	-	2	geometry	
+parameter CDC::GetPixel(x)	0	-	1	geometry	
+parameter CDC::GetPixel(y)	0	-	1	geometry	
+parameter CDC::PatBlt(x)	0	-	4	geometry	
+parameter CDC::PatBlt(y)	0	-	4	geometry	
+parameter CDC::ScrollDC(dx)	0	-	1	geometry	
+parameter CDC::StretchBlt(x)	0	-	2	geometry	
+parameter CDC::StretchBlt(xSrc)	0	-	2	geometry	
+parameter CDC::StretchBlt(y)	0	-	2	geometry	
+parameter CDC::StretchBlt(ySrc)	0	-	2	geometry	
+parameter CEdit::LimitText(nChars)	4	k_digit_count	0	named	names only, no bare number
+parameter CEdit::LimitText(nChars)	5	k_quantity_digits k_script_number_digits	0	named	names only, no bare number
+parameter CEdit::SetLimitText(nMax)	2	-	5	amount	
+parameter CImageList::Create(nGrow)	0	-	1	amount	
+parameter CListBox::GetItemData(nIndex)	0	-	1	index	
+parameter CListBox::InsertString(nIndex)	-1	-	1	no name	-1: no line, or behind the last; Windows has no name
+parameter CListBox::SetCurSel(nSelect)	-1	-	3	no name	-1: no line, or behind the last; Windows has no name
+parameter CListBox::SetCurSel(nSelect)	0	-	7	index	first line of the list
+parameter CListBox::SetTabStops(nTabStops)	1	-	1	amount	
+parameter CListCtrl::InsertColumn(nCol)	0	-	1	index	
+parameter CListCtrl::InsertColumn(nSubItem)	0	-	1	index	
+parameter CMiniFrameWnd::CreateEx(dwExStyle)	0	-	1	number	no flag, or whether a flag is set
+parameter CPen::CPen(nWidth)	1	-	3	geometry	
+parameter CPoint::CPoint(initX)	0	-	2	geometry	
+parameter CPoint::CPoint(initY)	0	-	2	geometry	
+parameter CRect::CRect(b)	0	-	13	geometry	
+parameter CRect::CRect(b)	32767	-	1	geometry	
+parameter CRect::CRect(l)	0	-	19	geometry	
+parameter CRect::CRect(r)	0	-	12	geometry	
+parameter CRect::CRect(r)	32767	-	1	geometry	
+parameter CRect::CRect(t)	0	-	19	geometry	
+parameter CRect::OffsetRect(x)	0	-	2	geometry	
+parameter CRect::OffsetRect(y)	0	-	2	geometry	
+parameter CRgn::CreateRectRgn(x1)	0	-	2	geometry	
+parameter CRgn::CreateRectRgn(x2)	0	-	2	geometry	
+parameter CRgn::CreateRectRgn(y1)	0	-	2	geometry	
+parameter CRgn::CreateRectRgn(y2)	0	-	2	geometry	
+parameter CRgn::GetRegionData(nCount)	0	-	2	amount	
+parameter CSize::CSize(initCX)	0	-	3	geometry	
+parameter CSize::CSize(initCX)	1	-	2	geometry	
+parameter CSize::CSize(initCX)	2	-	1	geometry	
+parameter CSize::CSize(initCY)	0	-	3	geometry	
+parameter CSize::CSize(initCY)	1	-	2	geometry	
+parameter CSize::CSize(initCY)	2	-	1	geometry	
+parameter CSliderCtrl::SetRange(nMin)	0	-	2	index	
+parameter CSpinButtonCtrl::GetAccel(nAccel)	1	-	2	amount	
+parameter CSpinButtonCtrl::SetAccel(nAccel)	1	-	2	amount	
+parameter CSpinButtonCtrl::SetPos(nPos)	0	-	1	index	
+parameter CSpinButtonCtrl::SetRange(nLower)	0	-	11	amount	
+parameter CSpinButtonCtrl::SetRange(nLower)	1	-	9	amount	
+parameter CSpinButtonCtrl::SetRange(nUpper)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
+parameter CSpinButtonCtrl::SetRange(nUpper)	32767	SHRT_MAX UD_MAXVAL k_maximum_quantity	0	named	names only, no bare number
+parameter CSpinButtonCtrl::SetRange32(nLower)	0	-	1	amount	
+parameter CSpinButtonCtrl::SetRange32(nLower)	1	-	2	amount	
+parameter CSpinButtonCtrl::SetRange32(nUpper)	100	-	1	amount	
+parameter CString::GetBuffer(nMinBufLength)	30	-	1	number	the end of a text, or its length
+parameter CTabCtrl::SetCurSel(nItem)	-1	-	1	no name	-1: no line, or behind the last; Windows has no name
+parameter CTabCtrl::SetCurSel(nItem)	0	-	1	index	
+parameter CToolTipCtrl::AddTool(nIDTool)	1	-	1	no name	id of the only tool tip
+parameter CToolTipCtrl::DelTool(nIDTool)	1	-	1	no name	id of the only tool tip
+parameter CToolTipCtrl::SetToolRect(nIDTool)	1	-	1	no name	id of the only tool tip
+parameter CWinApp::GetProfileIntA(nDefault)	0	-	3	number	
+parameter CWnd::Create(nID)	0	-	2	number	an id, or the range of all ids
+parameter CWnd::CreateEx(dwExStyle)	0	-	3	number	no flag, or whether a flag is set
+parameter CWnd::CreateEx(dwExStyle)	512	WS_EX_CLIENTEDGE k_extended_style	0	named	names only, no bare number
+parameter CWnd::CreateEx(nID)	0	-	6	number	an id, or the range of all ids
+parameter CWnd::ModifyStyle(dwRemove)	0	-	2	number	no flag, or whether a flag is set
+parameter CWnd::ModifyStyleEx(dwAdd)	0	-	2	number	no flag, or whether a flag is set
+parameter CWnd::ModifyStyleEx(dwRemove)	0	-	1	number	no flag, or whether a flag is set
+parameter CWnd::MoveWindow(x)	0	-	3	geometry	
+parameter CWnd::MoveWindow(y)	0	-	3	geometry	
+parameter CWnd::RepositionBars(nIDFirst)	0	-	3	number	an id, or the range of all ids
+parameter CWnd::RepositionBars(nIDLast)	65535	-	3	number	an id, or the range of all ids
+parameter CWnd::SetScrollPos(nPos)	0	-	1	index	
+parameter CWnd::SetWindowPos(cx)	0	-	2	geometry	
+parameter CWnd::SetWindowPos(cy)	0	-	2	geometry	
+parameter CWnd::SetWindowPos(nFlags)	0	-	5	number	no flag, or whether a flag is set
+parameter CWnd::SetWindowPos(x)	0	-	2	geometry	
+parameter CWnd::SetWindowPos(y)	0	-	2	geometry	
+parameter SECControlBar::CalcDynamicLayout(nLength)	-1	-	4	no name	-1: no length given
+parameter SECDockBar::AddClientEdge(x1)	0	-	2	geometry	
+parameter SECDockBar::AddClientEdge(y1)	0	-	2	geometry	
+parameter SECDockBar::AddSplitter(x1)	0	-	2	geometry	
+parameter SECDockBar::AddSplitter(y1)	0	-	2	geometry	
+parameter SECMDIFrameWnd::DockControlBarEx(nCol)	0	-	1	index	
+parameter SECMDIFrameWnd::DockControlBarEx(nCol)	1	-	1	index	
+parameter SECMDIFrameWnd::DockControlBarEx(nHeight)	245	-	1	geometry	
+parameter SECMDIFrameWnd::DockControlBarEx(nRow)	0	-	1	index	
+parameter SECShortcutBar::ActivateBar(nIndex)	0	-	2	index	
+parameter SECShortcutBar::RemoveBar(iIndex)	0	-	1	index	
+parameter SECToolBarManager::SetMenuInfo(nCount)	2	-	1	amount	
+parameter clockwise(steps)	1	-	3	arithmetic	
+parameter counter_clockwise(steps)	1	-	2	arithmetic	
+parameter enter_number(minimum)	1	-	2	amount	
+parameter enum_add(amount)	1	-	2	transport	
+parameter enum_incr(amount)	2	-	2	transport	
+parameter enum_subtract(amount)	1	-	1	transport	
+parameter get_creature_name(count)	1	-	4	amount	
+parameter get_creature_name(count)	2	-	5	amount	
+parameter get_random_monster_experience_range(level)	3	-	1	amount	highest level of a random monster; the game has the same 3
+parameter get_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
+parameter get_window_int(minimum)	0	-	4	amount	
+parameter get_window_int(minimum)	1	-	4	amount	
+parameter insert_item(data) in ai_data_property_page.cpp	-1	k_gender_unknown k_random_hero_class k_scenario_cut_scene_voice_over_none k_town_none	0	named	names only, no bare number
+parameter insert_item(data) in ai_data_property_page.cpp	0	FALSE k_ai_importance_normal k_gender_female	12	transport	
+parameter insert_item(data) in ai_data_property_page.cpp	1	TRUE k_ai_importance_high k_gender_male	0	named	names only, no bare number
+parameter insert_item(data) in army_troops_dialog.cpp	0	-	4	number	data of a line that nobody reads
+parameter insert_item(data) in timed_event_list_dialog.h	0	-	4	number	data of a line that nobody reads
+parameter is_valid_level(level)	0	-	1	no name	0: the hero has no level of its own
+parameter is_valid_portrait_id(portrait_id)	-1	-	1	no name	-1: any portrait
+parameter limit_window_int(maximum)	9999	k_maximum_adjustment k_maximum_quantity	0	named	names only, no bare number
+parameter limit_window_int(minimum)	0	-	4	amount	
+parameter limit_window_int(minimum)	1	-	6	amount	
+parameter maximum(left)	0	-	2	transport	
+parameter operator*(factor) in adv_object_listing_window_base.cpp	2	-	6	arithmetic	
+parameter operator/(divisor) in adv_object_listing_window_base.cpp	2	-	5	arithmetic	
+parameter operator/(divisor) in draw_terrain.h	2	-	5	arithmetic	
+parameter operator/(divisor) in draw_terrain.h	4	k_block_size k_tiles_per_metatile	0	named	names only, no bare number
+parameter put(value)	0	k_adv_object_kind_stationary k_artifact_map_version k_brush_file_version k_link_version k_overlay_image k_skill_set_version k_spell_map_version k_town_type_set_version k_version	2	transport	
+parameter put(value)	1	k_adv_object_kind_army k_footprint_version k_map_version k_underlay_image k_version	3	transport	
+parameter put(value)	2	k_map_version k_random_version k_spell_set_version k_version	0	transport	
+parameter put(value)	3	k_adv_object_version k_campaign_version k_random_version k_version	0	transport	
+parameter put(value)	4	k_town_version k_version	0	transport	
+parameter put(value)	9	k_adv_actor_action_count k_version	0	transport	
+parameter read_version(version)	0	-	3	version	
+parameter sec_reposition_window(flags)	0	-	7	number	no flag, or whether a flag is set
+parameter select_item(data)	0	FALSE k_ai_importance_normal k_event_category_built_in k_map_event_category_timed k_spell_building_mage_guild	1	index	
+parameter select_item(data)	1	TRUE k_ai_importance_high	2	amount	
+parameter set_window_int(value)	1	-	3	amount	
+parameter std::advance(_N)	-1	-	1	arithmetic	
+parameter std::basic_streambuf::pbump(_N)	1	-	4	number	
+parameter std::basic_streambuf::pubseekoff(_O)	0	-	6	arithmetic	
+parameter std::basic_string::append(_M)	2	-	1	number	the end of a text, or its length
+parameter std::basic_string::append(_P)	0	-	2	index	
+parameter std::basic_string::basic_string<_E, _Tr, _A>(_P)	0	-	4	index	place in a text
+parameter std::basic_string::basic_string<_E, _Tr, _A>(_P)	1	-	2	index	place in a text
+parameter std::bitset::bitset<_N>(_X)	1	-	6	arithmetic	
+parameter std::fill(_X)	0	-	3	number	
+parameter std::fpos::fpos<_St>(_O)	-1	-	5	no name	-1: a stream buffer failed; the library has no name to share
+parameter std::make_pair(_Y)	0	-	1	number	
+parameter t_abstract_adv_object::draw_shadow_to(time)	0	-	1	amount	
+parameter t_abstract_adv_object::draw_to(time) in create_object_thumbnail.cpp	0	-	1	amount	
+parameter t_abstract_adv_object::draw_to(time) in map_window.cpp	0	-	1	amount	
+parameter t_abstract_adventure_map::get_row_start(row)	0	-	1	geometry	
+parameter t_adv_object_listing_window_base::offset_selection(offset)	-1	-	3	arithmetic	
+parameter t_adv_object_listing_window_base::offset_selection(offset)	1	-	4	arithmetic	
+parameter t_adv_object_listing_window_base::t_impl::on_v_scroll(new_pos)	0	-	1	number	
+parameter t_adv_object_palette_metagroup_window::select_group(index)	0	-	2	amount	
+parameter t_campaign_doc_body::save_undo_state(map_id)	0	-	3	number	an id, or the range of all ids
+parameter t_campaign_doc_body::set_num_levels(num_levels)	1	-	1	amount	
+parameter t_campaign_view::set_num_levels(num_levels)	1	-	1	amount	
+parameter t_campaign_view::set_num_levels(num_levels)	2	-	1	amount	
+parameter t_campaign_view_client::on_map_selected(map_id)	-1	-	1	no name	-1: no map
+parameter t_campaign_view_client::on_view_level_changed(level)	0	-	1	no name	level of the map: 0 the ground, 1 below it
+parameter t_complex_scriptable_properties_events_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter t_discrete_event_properties_effects_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter t_edit_adv_object_palette_dialog::on_begin_drag(pResult)	0	-	1	number	answer to a message: handled
+parameter t_edit_adv_object_palette_dialog::on_model_double_clicked(pResult)	0	-	1	number	answer to a message: handled
+parameter t_editor_army_events::t_editor_army_events(version)	0	-	2	version	
+parameter t_editor_army_troops::set_stack(slot)	0	-	2	index	
+parameter t_editor_continuous_event::t_editor_continuous_event(version)	0	-	1	version	
+parameter t_editor_discrete_event::t_editor_discrete_event(version)	0	-	3	version	
+parameter t_editor_garrisoned_adv_object::read(version)	0	-	1	version	
+parameter t_editor_global_placed_event_base::t_editor_global_placed_event_base(version)	1	-	1	version	
+parameter t_editor_global_player_filtered_event::read(version)	0	-	2	version	
+parameter t_editor_hero_events::t_editor_hero_events(version)	0	-	2	version	
+parameter t_editor_named_event::read(version)	0	-	4	version	
+parameter t_editor_ownable_scriptable_stationary_adv_object::t_state::t_state(version)	1	-	1	version	
+parameter t_editor_quest_origin_site::t_state::read(version)	1	-	1	version	
+parameter t_editor_quest_site::t_state::read(version)	1	-	1	version	
+parameter t_editor_quest_site::t_state::read(version)	2	-	1	version	
+parameter t_editor_script_action::get_description(indent)	0	-	1	amount	
+parameter t_editor_script_adjustment_action_base::t_editor_script_adjustment_action_base<t_target, t_amount>(minimum)	1	-	7	amount	
+parameter t_editor_script_display_text::t_editor_script_display_text(version)	1	-	1	version	
+parameter t_editor_script_event::t_editor_script_event(version)	0	-	2	version	
+parameter t_editor_timed_event::t_editor_timed_event(version)	0	-	1	version	
+parameter t_isometric_map::t_isometric_map<t_type>(tile_height)	1	-	8	geometry	
+parameter t_isometric_vertex_map::t_isometric_vertex_map<t_type>(value)	0	-	2	amount	
+parameter t_level_map_point_2d::t_level_map_point_2d(new_column)	0	-	1	geometry	
+parameter t_level_map_point_2d::t_level_map_point_2d(new_row)	0	-	1	geometry	
+parameter t_mini_map_renderer::t_mini_map_renderer(team)	-1	-	1	no name	-1: no team, so the whole map is seen
+parameter t_named_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter t_ownable_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter t_ring_calculator::t_ring_calculator(inner_diameter)	0	-	1	number	counter or start value
+parameter t_road_tool_options_dialog::t_road_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
+parameter t_rock_terrain_tool_options_dialog::t_rock_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
+parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(brush_size)	1	-	1	index	number of a size in the list of the tool
+parameter t_terrain_tool_options_dialog::t_terrain_tool_options_dialog(subtype)	0	-	1	no name	subtype of a terrain, numbered for each terrain
+parameter t_timed_event_properties_general_page::OnCommand(lParam)	0	-	1	number	whether a message comes from a control
+parameter t_vector_set::reserve(count)	2	-	1	amount	
+result -::do_compare()	0	-	20	number	two texts are equal
+result -::get_level()	1	-	1	amount	
+result -::get_max_rise()	0	-	1	amount	
+result -::limit()	0	-	1	no name	0: the hero has no level of its own
+result -::quest_gate_details::to_base_map_format_version()	0	-	1	version	
+result -::quest_gate_details::to_base_map_format_version()	1	-	1	version	
+result -::quest_guard_details::to_base_map_format_version()	0	-	1	version	
+result -::quest_guard_details::to_base_map_format_version()	1	-	1	version	
+result -::quest_guard_details::to_base_map_format_version()	2	-	1	version	
+result -::quest_site_details::to_base_map_format_version()	0	-	1	version	
+result -::quest_site_details::to_base_map_format_version()	1	-	1	version	
+result -::seers_hut_details::to_base_map_format_version()	0	-	1	version	
+result -::seers_hut_details::to_base_map_format_version()	1	-	1	version	
+result -::seers_hut_details::to_base_map_format_version()	2	-	1	version	
+result -::t_obelisk_page::get_unused_reward_id()	1	-	1	number	the first id
+result -::t_tab_ctrl_base::insert_item()	-1	-	1	no name	-1: no such control or line
+result ::GetTempFileNameA()	0	-	1	number	
+result ::atoi()	0	-	1	number	counter or start value
+result ::atoi()	1	-	5	number	counter or start value
+result ::memcmp()	0	-	3	number	
+result CComboBox::GetItemData()	1	TRUE k_spell_building_first_library	0	named	names only, no bare number
+result CFont::GetLogFont()	0	-	1	number	
+result CWinApp::Run()	-1	-	1	no name	-1: failed, as MFC wants it
+result CWnd::GetStyle()	0	-	7	number	no flag, or whether a flag is set
+result CWnd::GetUpdateRect()	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
+result CWnd::IsIconic()	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
+result CWnd::IsWindowEnabled()	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
+result CWnd::OnVKeyToItem()	-2	-	7	no name	-2: the list box does nothing more with the key; Windows has no name
+result SECControlBar::Create()	0	-	1	number	
+result SECMDIFrameWnd::OnCreate()	-1	-	1	no name	-1: failed, as MFC wants it
+result SECMDIFrameWnd::WindowProc()	0	-	4	number	answer to a message: handled
+result SECShortcutBar::GetBarCount()	0	-	1	amount	
+result SECShortcutBar::GetBarCount()	1	-	1	amount	
+result compute_default_experience_level()	1	-	1	amount	
+result find_item() in edit_creature_stack.cpp	0	-	1	index	
+result get()	0	k_brush_file_version k_version	25	transport	a byte of the file as bool
+result std::basic_streambuf::pubsync()	-1	-	8	no name	-1: a stream buffer failed; the library has no name to share
+result std::basic_streambuf::sgetn()	0	-	1	amount	
+result std::basic_streambuf::sputn()	0	-	1	amount	
+result std::bitset::count()	1	-	3	amount	
+result std::list::size()	0	-	10	amount	
+result std::list::size()	1	-	3	amount	
+result std::map::size()	1	-	2	amount	
+result std::vector::size()	0	-	13	amount	
+result std::vector::size()	1	-	15	amount	
+result t_adv_object_listing_window_base::t_impl::hit_test()	-1	-	4	no name	-1: no object under the mouse
+result t_counted_set::erase()	0	-	1	amount	
+result t_counted_set::erase()	1	-	1	amount	
+result t_deflate_filter::close()	-1	EOF	5	no name	-1: close failed; the two callers say EOF, as of fclose, which nothing proves
+result t_dialog_template_data::find_item()	-1	-	2	no name	-1: no such control or line
+result t_editor_global_continuous_event_traits::get_base_version()	0	-	1	version	
+result t_editor_global_continuous_event_traits::get_version()	0	-	1	version	
+result t_editor_global_placed_event_traits::get_version()	1	-	1	version	
+result t_editor_global_timed_event_traits::get_version()	0	-	1	version	
+result t_editor_global_triggerable_event_traits::get_base_version()	0	-	1	version	
+result t_editor_global_triggerable_event_traits::get_version()	0	-	1	version	
+result t_editor_multi_scenario_campaign::allocate_map_id()	-1	-	6	no name	-1: no map
+result t_editor_ownable_built_in_event_traits::get_base_version()	0	-	1	version	
+result t_editor_ownable_built_in_event_traits::get_ownable_version()	0	-	1	version	
+result t_editor_ownable_built_in_event_traits::get_version()	0	-	1	version	
+result t_editor_ownable_continuous_event_traits::get_ownable_version()	0	-	1	version	
+result t_editor_ownable_continuous_event_traits::get_version()	0	-	1	version	
+result t_editor_ownable_timed_event_traits::get_base_version()	0	-	1	version	
+result t_editor_ownable_timed_event_traits::get_ownable_version()	0	-	1	version	
+result t_editor_ownable_timed_event_traits::get_version()	0	-	1	version	
+result t_editor_ownable_triggerable_event_traits::get_base_version()	0	-	1	version	
+result t_editor_ownable_triggerable_event_traits::get_ownable_version()	0	-	1	version	
+result t_editor_ownable_triggerable_event_traits::get_version()	0	-	1	version	
+result t_editor_school_base::get_minimum_allowed_skills()	1	k_hut_skill_count	2	coincidence	at least one skill; not the one skill that a hut teaches
+result t_main_frame::OnCreate()	-1	-	4	no name	-1: failed, as MFC wants it
+result t_main_frame::OnCreate()	0	-	1	number	answer to a message: handled
+result t_main_frame::on_tool_bar_window_notify()	0	-	1	number	answer to a message: handled
+result t_mfc_file_buffer::overflow()	0	-	1	number	answer to a message: handled
+result t_mfc_file_buffer::sync()	-1	-	2	no name	-1: a stream buffer failed; the library has no name to share
+result t_mfc_file_buffer::sync()	0	-	1	number	answer to a message: handled
+result t_vector_set::size()	0	-	6	amount	
+result t_vector_set::size()	1	-	1	amount	
+variable -::g_entry_count	0	-	4	number	counter or start value
+variable -::g_window_count	0	-	3	number	counter or start value
+variable -::get_max_elevation_distance_value::k_distances	8	-	1	amount	
+variable -::get_max_elevation_distance_value::k_distances	16	-	1	amount	
+variable -::get_max_elevation_distance_value::k_distances	32	-	1	amount	
+variable -::get_max_elevation_distance_value::k_distances	64	-	2	amount	
+variable -::k_east_end_masks	135	-	1	number	bits of a mask, table
+variable -::k_east_masks	1	-	1	number	bits of a mask, table
+variable -::k_east_masks	2	-	1	number	bits of a mask, table
+variable -::k_east_masks	3	-	1	number	bits of a mask, table
+variable -::k_elevation_brush_sizes	2	-	1	amount	
+variable -::k_elevation_brush_sizes	4	-	1	amount	
+variable -::k_elevation_brush_sizes	8	-	1	amount	
+variable -::k_elevation_brush_sizes	16	-	1	amount	
+variable -::k_north_east_masks	66	-	1	number	bits of a mask, table
+variable -::k_north_east_masks	129	-	1	number	bits of a mask, table
+variable -::k_north_east_masks	131	-	1	number	bits of a mask, table
+variable -::k_north_east_masks	193	-	1	number	bits of a mask, table
+variable -::k_north_east_masks	195	-	1	number	bits of a mask, table
+variable -::k_north_end_masks	225	-	1	number	bits of a mask, table
+variable -::k_north_masks	64	-	1	number	bits of a mask, table
+variable -::k_north_masks	128	-	1	number	bits of a mask, table
+variable -::k_north_masks	192	-	1	number	bits of a mask, table
+variable -::k_north_west_masks	96	-	1	number	bits of a mask, table
+variable -::k_north_west_masks	112	-	1	number	bits of a mask, table
+variable -::k_north_west_masks	144	-	1	number	bits of a mask, table
+variable -::k_north_west_masks	224	-	1	number	bits of a mask, table
+variable -::k_north_west_masks	240	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	6	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	7	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	9	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	14	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	15	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	38	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	39	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	70	-	1	number	bits of a mask, table
+variable -::k_south_east_masks	102	-	1	number	bits of a mask, table
+variable -::k_south_end_masks	30	-	1	number	bits of a mask, table
+variable -::k_south_masks	4	-	1	number	bits of a mask, table
+variable -::k_south_masks	8	-	1	number	bits of a mask, table
+variable -::k_south_masks	12	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	24	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	25	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	28	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	36	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	56	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	57	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	60	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	152	-	1	number	bits of a mask, table
+variable -::k_south_west_masks	153	-	1	number	bits of a mask, table
+variable -::k_west_end_masks	120	-	1	number	bits of a mask, table
+variable -::k_west_masks	16	-	1	number	bits of a mask, table
+variable -::k_west_masks	32	-	1	number	bits of a mask, table
+variable -::k_west_masks	48	-	1	number	bits of a mask, table
+variable -::s_adv_object_clipboard_format	0	-	1	number	
+variable -::s_brush_size	1	-	1	index	number of a size in the list of the tool
+variable -::s_clipboard_format	0	-	1	number	
+variable -::s_elevation_brush_size	1	-	1	index	number of a size in the list of the tool
+variable -::s_elevation_brush_size	2	-	1	index	number of a size in the list of the tool
+variable -::s_max_elevation_distance	1	-	1	index	number of a size in the list of the tool
+variable -::s_max_elevation_distance	2	-	1	index	number of a size in the list of the tool
+variable -::s_terrain_subtype	0	-	2	no name	subtype of a terrain, numbered for each terrain
+variable -::t_thumbnail_cache_data::s_count	0	-	3	number	counter or start value
+variable -::t_thumbnail_cache_data::s_unused_count	0	-	1	number	counter or start value
+variable get_hero_slots::k_slots	0	-	3	number	no slot, in a table of bits
+variable t_adv_object_listing_window_base::OnToolTipText::tooltip_text	0	-	1	number	the end of a text, or its length

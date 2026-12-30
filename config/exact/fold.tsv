@@ -332,7 +332,6 @@ rva	unit	name
 0x39b3a0	metatile_texture_cache	??_G?$t_abstract_cache@Vt_metatile_texture@@@@UAEPAXI@Z
 0x39f700	mini_map_renderer	??1t_player_color_table_maintainer@?%c:\work\game\mini_map_renderer.cpp@@UAE@XZ
 0x3a1ee0	mini_map_renderer	?make_pair@std@@YA?AU?$pair@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@1@ABQBVt_abstract_adventure_map@@ABV?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@Z
-0x3a2260	mini_map_window	?paint@t_mini_map_window@@UAEXAAVt_paint_surface@@@Z
 0x3a24b0	mini_map_window	?on_rect_dirtied@t_mini_map_window@@MAEXABUt_screen_rect@@@Z
 0x3a5300	network_address	?get_address_list@t_network_address@@QBEPAPAUIDirectPlay8Address@@XZ
 0x3a67e0	network_combat	??_Gt_persistant_grail_data_source@@UAEPAXI@Z

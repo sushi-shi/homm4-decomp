@@ -122,7 +122,7 @@ themselves. It is the one place where a single plain change is enough: of 4,096 
 
 | in `precompiled.h` | `get_town_type_name`, `get_alignment_name` | `set_properties` | `read` 0x44caf0 | `get_flag_animation` | `basic_ios` in the game, 13,100 to 16,072 |
 | --- | --- | --- | --- | --- | ---: |
-| `<stddef.h> <string>`, as it is | no, no | yes | yes | yes | 13,660 |
+| `<stddef.h> <string>`, as it was | no, no | yes | yes | yes | 13,660 |
 | the same with `<map>`, or with `<vector>` | one of the two | yes | yes | yes | 13,660 |
 | **the same with `<map>` and `<vector>`, with or without `<list>`** | **yes, yes** | yes | yes | yes | 13,660 |
 | the same with `<list>`, `<map>`, `<set>`, `<vector>` | yes, yes | yes | no | yes | 13,660 |
@@ -131,7 +131,7 @@ themselves. It is the one place where a single plain change is enough: of 4,096 
 | the same with `<algorithm>`, `<map>` and `<vector>` | no, no | no | yes | no | 13,660 |
 | the same with `<algorithm>` or `<bitset>` alone | yes, yes | yes | yes | no | 13,660 |
 
-It is not in the source. Of the seven plain containers no single one and of the 21 pairs only `<map> <vector>` fits, but by the calculation one set in 57 does so by chance, and a
+It stands in the source as a [flagged lever](../cleanup/levers.md) since 30 December 2026, not as a finding. Of the seven plain containers no single one and of the 21 pairs only `<map> <vector>` fits, but by the calculation one set in 57 does so by chance, and a
 line in `town_properties` itself is as good an explanation. A second witness would settle it. Both programs were built and linked with the two on 30 December 2026: the editor
 has 14,300 of 14,301 functions exact and 2 bytes of its forced link are left instead of 10, the game keeps all functions and its image. The tables of the exact links are no witness:
 in the game they get shorter for 57 units and longer for 57. The order of the classes is none: over 62 pairs of the shared units the lists give 36 to 47, and `<algorithm>` is among the best.

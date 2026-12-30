@@ -16,6 +16,14 @@
 // front of <string>.
 #ifndef _DEBUG
 #include <string>
+// FLAGGED FOR CLEANUP (accepted for 100%): <map> and <vector>. The campaign editor reads this header
+// as text, and there get_town_type_name (0x647570) and get_alignment_name (0x6479c0) have the
+// original's frame only with 20 to 45 names more in front, counted modulo 64. These two bring 32 and
+// leave every other function of both programs as it is. Of seven containers alone and in pairs no
+// other choice does, but by the calculation one set of the library's headers in 57 fits by chance,
+// no second witness speaks for them, and one more include in town_properties itself would do as well.
+#include <map>
+#include <vector>
 #endif
 
 // Evidence: this one is ours, not the original's. Here its macros move the

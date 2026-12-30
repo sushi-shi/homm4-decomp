@@ -14531,6 +14531,8 @@ rva	size	kind	name	unit	evidence
 0x247180	0x36	function	?_Maklocstr@std@@YAPADPBDPAD@Z	-	body
 0x2471c0	0x79	function	_$E45	text_tag	body
 0x247550	0x20	function	_$E225	timed_event_list_dialog	body
+0x2479a0	0x14	function	_$E15	town_properties	referent
+0x247df0	0x14	function	_$E17	town_properties	referent
 0x247e10	0x20	function	_$E26	town_properties	body
 0x247e30	0x1bc	function	?get_possible_town_school_skills@@YIABVt_skill_set@@W4t_town_type@@@Z	-	body
 0x247ff0	0x1	function	_$E17	town_school_skills	referent
@@ -18608,6 +18610,8 @@ rva	size	kind	name	unit	evidence
 0x35cff0	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d008	0x0	data	??_R1A@?0A@A@?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d020	0x0	data	??_R1A@?0A@A@?$t_conversion_cache_data@Vt_actor_sequence_24@@Vt_actor_sequence@@@@8	-	referent
+0x35d038	0x0	data	??_R1A@?0A@A@t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
+0x35d050	0x0	data	??_R2t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
 0x35d080	0x0	data	??_R3t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
 0x35d090	0x0	data	??_R4t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@6B?$t_abstract_cache_data@Vt_actor_sequence@@@@@	-	referent
 0x35d0a8	0x0	data	??_R4?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@6Bt_abstract_resource_cache_base@@@	-	referent
@@ -18662,8 +18666,6 @@ rva	size	kind	name	unit	evidence
 0x35d4b0	0x0	data	??_R4?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@6Bt_abstract_resource_cache_base@@@	-	referent
 0x35d4c8	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d4e0	0x0	data	??_R1A@?0A@A@?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
-0x35d4f8	0x0	data	??_R1A@?0A@A@?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
-0x35d510	0x0	data	??_R2?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d538	0x0	data	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d548	0x0	data	??_R4?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@6B?$t_abstract_cache_data@Vt_adv_actor_model_definition@@@@@	-	referent
 0x35d560	0x0	data	??_R2?$t_abstract_cache_data@Vt_adv_actor_model@@@@8	-	referent
@@ -18671,8 +18673,6 @@ rva	size	kind	name	unit	evidence
 0x35d588	0x0	data	??_R4?$t_abstract_cache_data@Vt_adv_actor_model@@@@6B@	-	referent
 0x35d5a0	0x0	data	??_R4t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@6Bt_cache_base@@@	-	referent
 0x35d5b8	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_adv_actor_model@@@@8	-	referent
-0x35d5d0	0x0	data	??_R1A@?0A@A@t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
-0x35d5e8	0x0	data	??_R2t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
 0x35d608	0x0	data	??_R3t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
 0x35d618	0x0	data	??_R4t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@6B?$t_abstract_cache_data@Vt_adv_actor_model@@@@@	-	referent
 0x35d62c	0x0	data	??_R2?$t_abstract_cache@Vt_adv_actor_model_definition@@@@8	-	referent
@@ -30611,6 +30611,18 @@ rva	size	kind	name	unit	evidence
 0x415354	0x0	data	??_C@_0BH@CFAI@0123456789abcdefABCDEF?$AA@	-	referent
 0x415370	0x0	data	??_R0?AV?$numpunct@D@std@@@8	-	referent
 0x415390	0x0	data	??_C@_04FMFP@?$CFday?$AA@	-	referent
+0x415398	0x0	data	??_C@_0BA@DNHD@Stronghold?4town?$AA@	-	referent
+0x4153a8	0x0	data	??_C@_0O@JOC@Preserve?4town?$AA@	-	referent
+0x4153b8	0x0	data	??_C@_0M@OPCI@Asylum?4town?$AA@	-	referent
+0x4153c4	0x0	data	??_C@_0BA@ELND@Necropolis?4town?$AA@	-	referent
+0x4153d4	0x0	data	??_C@_0N@PKKC@Academy?4town?$AA@	-	referent
+0x4153e4	0x0	data	??_C@_0L@HONH@Haven?4town?$AA@	-	referent
+0x4153f0	0x0	data	??_C@_0L@CKLH@Might?4town?$AA@	-	referent
+0x4153fc	0x0	data	??_C@_0M@PLCK@Nature?4town?$AA@	-	referent
+0x415408	0x0	data	??_C@_0L@CHAP@Chaos?4town?$AA@	-	referent
+0x415414	0x0	data	??_C@_0L@PGMD@Death?4town?$AA@	-	referent
+0x415420	0x0	data	??_C@_0L@PF@Order?4town?$AA@	-	referent
+0x41542c	0x0	data	??_C@_09DLHA@Life?4town?$AA@	-	referent
 0x415438	0x0	data	_?is_first_call@?1??initialize_transition_ids@?%c:\work\campaign_editor\transition_calculator.cpp@@YIXXZ@4_NA	transition_calculator	referent
 0x415439	0x0	data	_?is_first_time@?1??get_terrain_evaluation_type_vector@?%c:\work\campaign_editor\transition_calculator.cpp@@YIABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ@4_NA	transition_calculator	referent
 0x41543c	0x0	data	_k_names	transitions	referent
@@ -32078,6 +32090,10 @@ rva	size	kind	name	unit	evidence
 0x4562b0	0x0	data	?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A	-	referent
 0x4562b4	0x0	data	?_Facsav@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@0PAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@A	-	referent
 0x4562b8	0x0	data	?_Facsav@?$_Tidyfac@V?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@0PAV?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@A	-	referent
+0x456300	0x0	data	_?$S14@?1??get_town_type_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z@4EA	town_properties	referent
+0x456340	0x0	data	_?names@?1??get_alignment_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z@4QBV23@B	town_properties	referent
+0x4563a0	0x0	data	_?$S16@?1??get_alignment_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z@4EA	town_properties	referent
+0x4563a8	0x0	data	_?names@?1??get_town_type_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z@4QBV23@B	town_properties	referent
 0x456408	0x0	data	_?s_order_skills@?1??get_possible_town_school_skills@@YIABVt_skill_set@@W4t_town_type@@@Z@4V2@A	town_school_skills	referent
 0x456410	0x0	data	_?$S14@?1??get_possible_town_school_skills@@YIABVt_skill_set@@W4t_town_type@@@Z@4EA	town_school_skills	referent
 0x456418	0x0	data	_?s_no_skills@?1??get_possible_town_school_skills@@YIABVt_skill_set@@W4t_town_type@@@Z@4V2@A	town_school_skills	referent

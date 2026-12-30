@@ -1223,7 +1223,8 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, three [flagged](../cleanup/levers.md) headers, `<stddef.h>` (below) and `<map>` with `<vector>` (for two functions of the
+[editor](../vc6/counters.md#which-headers-could-be-missing)), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks

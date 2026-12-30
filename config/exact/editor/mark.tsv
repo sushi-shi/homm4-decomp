@@ -2,6 +2,5 @@
 # The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
 # the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not.
 rva	unit	name	ours	original
-0x35c6a8	abstract_adv_actor	??_R3?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@8	1	5
-0x35ca18	abstract_adv_actor	??_R3?$t_abstract_resource_cache_data@Vt_animation@@@@8	5	1
-0x35d080	actor_sequence_cache	??_R3t_sequence_cache_data@?%C:\Work\campaign_editor\actor_sequence_cache.cpp63827865@@8	5	1
+0x35d538	adv_actor_model_cache	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	5	1
+0x35d608	adv_actor_model_cache	??_R3t_cache_data@?%C:\Work\campaign_editor\adv_actor_model_cache.cpp146657238@@8	1	5

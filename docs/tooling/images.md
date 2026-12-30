@@ -199,8 +199,9 @@ A function of a shared source that only the editor has, or that it compiled from
 `listbox_with_delete_handler` is the example: one source, one header, three functions.
 
 1. The object has a row in `config/retail/editor/link-order.tsv`; its name is the unit's name.
-2. The source goes to `src/campaign_editor/<unit>.cpp`, its header to `include/campaign_editor/`. Begin with
-   `#include "stdafx.h"` for MFC's headers, `<string>` and `va.h`. In `main_frame`, the global
+2. The source goes to `src/campaign_editor/<unit>.cpp`, its header to `include/campaign_editor/`. A source that needs MFC begins
+   with `#include "stdafx.h"`, for MFC's headers, `<string>` and `va.h`. One that needs none, as the editor's objects, events and
+   scripts, begins with `#include "va.h"`: [its numbers say so](../vc6/counters.md#a-unit-with-mfc-and-one-without). In `main_frame`, the global
    `bad_cast` constructors put `<typeinfo.h>` ahead of `stdafx.h`. Headers of the game are included by their bare names,
    `#include "handler.h"`: the compiler sees all four folders as one.
 3. A row in `config/units.editor.toml`, in the alphabet: `unit`, `source` and `flags = "editor_own_o2_ob2_mt_gx_gr"`. These are

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "obelisk_color_names.h"
 

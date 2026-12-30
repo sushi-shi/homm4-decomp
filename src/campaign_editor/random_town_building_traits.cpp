@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "random_town_building_traits.h"
 

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_scenario_cut_scene_info.h"
 

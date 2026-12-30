@@ -21,7 +21,8 @@ editor_o2_ob2_mt_gx_gr = [
   "/DNDEBUG",
   "/Gr",
 ]
-# The editor's own sources: the same flags, so no precompiled header for them either, though stdafx.h stands first in each.
+# The editor's own sources: the same flags, so no precompiled header for them either, though stdafx.h stands first in each that
+# needs MFC.
 # Proven twice: portrait_control has the original's order of functions and states only so, and the variables of
 # campaign_editor_strings stand in the order of a source without such a header (docs/matching/README.md, What .bss says).
 editor_own_o2_ob2_mt_gx_gr = [

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "adv_object_palette_group.h"
 

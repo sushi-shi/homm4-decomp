@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "obstacle_paint_brush_layer_entry.h"
 

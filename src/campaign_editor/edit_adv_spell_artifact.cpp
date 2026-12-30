@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "edit_adv_spell_artifact.h"
 

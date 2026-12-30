@@ -160,6 +160,14 @@ bool t_editor_town_base::t_data::write(std::streambuf& stream) const
 }
 
 // Before version 3 a map said nothing of the buildings.
+//
+// A town with buildings of its own has two sets of bits, one bit for each building:
+//
+//   built   legal   state of the building
+//     1       1     built
+//     0       1     not built
+//     0       0     disabled
+//     1       0     an error, and the town cannot be read
 VA(0x005b7500, 0x299)
 bool t_editor_town_base::t_data::read_buildings(std::streambuf& stream, int version)
 {

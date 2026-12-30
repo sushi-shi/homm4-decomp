@@ -44,9 +44,17 @@ extern t_external_string const k_player_income_text("player_income.text");
 static int const k_replay_shroud_block_size = 2000;
 static int const k_replay_terrain_block_size = 8000;
 
-// What a player starts with: the first table for the players, the second for the computer.
+// The tables of k_initial_budget, in the order of is_computer. The names are ours.
+enum
+{
+	k_human_budget,
+	k_computer_budget,
+	k_budget_count
+};
+
+// What a player starts with.
 DATA_AT(0x0098e9e8)
-static int const k_initial_budget[2][k_difficulty_count][k_material_count] =
+static int const k_initial_budget[k_budget_count][k_difficulty_count][k_material_count] =
 {
 	{
 		{ 20000, 20, 20, 10, 10, 10, 10 },
@@ -85,7 +93,7 @@ t_material_array get_initial_budget(t_difficulty difficulty)
 	int              i;
 
 	for (i = 0; i < k_material_count; i++)
-		result[i] = k_initial_budget[0][difficulty][i];
+		result[i] = k_initial_budget[k_human_budget][difficulty][i];
 	return result;
 }
 

@@ -880,7 +880,7 @@ index of k_combat_start_position[][]	5	-	2	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	6	-	6	index	place in the army, 0 to 6
 index of k_creature_cheats[]	0	k_creature_cheat_command	0	named	k_creature_cheat_command
 index of k_creature_cheats[]	1	k_creature_cheat_type	0	named	k_creature_cheat_type
-index of k_initial_budget	0	-	1	no name	0 the budget of the players, 1 that of the computer
+index of k_initial_budget	0	-	1	named	k_human_budget
 index of k_transition_coordinates[]	0	k_transition_column_left	0	named	k_transition_column_left
 index of k_transition_coordinates[]	2	k_transition_column_code	0	named	k_transition_column_code
 index of k_turn_minutes	0	-	1	index	row of the list, one by one

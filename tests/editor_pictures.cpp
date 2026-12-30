@@ -221,7 +221,7 @@ namespace
 					find("no words: " + quoted(*button));
 			if (auto const* combo = dynamic_cast<Combo const*>(control))
 			{
-				if (combo->isEnabled() && combo->count() == 0)
+				if (combo->isEnabled() && combo->count() == 0 && !combo->has(kTyped))
 					find("empty: " + quoted(*combo));
 				if (painter.textWidth(combo->text()) > combo->rect().width - 18 - kPadding)
 					find("cut: " + quoted(*combo));
@@ -306,10 +306,12 @@ namespace
 
 		if (file.empty())
 		{
-			file = "box-" + class_of(front);
+			std::string about = dialog.text();
+
 			for (auto const& [control, place] : shown)
 				if (control->kind() == Kind::Text && class_of(front) == "MessageBox")
-					file += "-" + slug(control->text());
+					about = control->text();
+			file = "box-" + class_of(front) + "-" + slug(about);
 		}
 		for (auto const& [control, place] : shown)
 			if (std::string const panel = control->kind() == Kind::Panel && control != &front ? name_of(control->id()) : ""; !panel.empty())

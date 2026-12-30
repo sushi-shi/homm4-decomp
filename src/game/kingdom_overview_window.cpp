@@ -457,6 +457,10 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic
 	// scale from 100 to 18000.
+	//
+	//     experience    100     366    1342    4914   18000
+	//                    |-------|-------|-------|-------|
+	//     bar          empty    1/4     1/2     3/4     full
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;

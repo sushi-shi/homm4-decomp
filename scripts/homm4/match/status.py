@@ -28,6 +28,7 @@ from concurrent.futures import ProcessPoolExecutor
 from homm4 import model
 from homm4.cleanliness import scan
 from homm4.compare import normalize, report
+from homm4.compile import cc
 from homm4.compile.claims import CLAIMS
 from homm4.core import image, tables, tsv
 from homm4.core.pe import Pe
@@ -92,7 +93,9 @@ def movements(units: list[str]) -> None:
         count = sum(tables.unit_of(function.rva) == unit for function in tables.functions())
         finished = sum(exact(row.max) and (rva not in before or not exact(before[rva].max)) for rva, row in rows.items())
         print(f"[build] {unit}: {sum(exact(row.max) for row in rows.values())}/{count} at MAX 100"
-              + (f", {finished} of them since the last banked scores" if finished else ""))
+              + (f", {finished} of them since the last banked scores" if finished else "")
+              + (f"; {len(page.told()[unit])} only because the compiler counts {cc.names_more(unit)} names more in front of it, "
+                 f"{cc.IN_FRONT.relative_to(ROOT)}" if cc.names_more(unit) else ""))
         for rva, new in rows.items():
             old, note = before.get(rva), ""
             if new.cur is None:
@@ -106,7 +109,8 @@ def movements(units: list[str]) -> None:
             elif not exact(new.cur):
                 fell = old is not None and old.cur is not None and new.cur < old.cur - EPS
                 print(f"[build]   {rva + base:#x} CUR {new.cur:.4f}  {new.name}  "
-                      + (f"[FELL from {old.cur:.4f}: a header or the compiler's state moved it]" if fell else "[MAX 100]"))
+                      + (f"[FELL from {old.cur:.4f}: a header or the compiler's state moved it; `{image.command()} names-in-front {unit}` "
+                         "shows whether it is the number of names]" if fell else "[MAX 100]"))
 
 
 def require_build() -> None:
@@ -126,6 +130,9 @@ def summary() -> int:
         print(f"  {unit:<20} {total.exact['max']:>4}/{total.count:<4}           {total.weighted['max']:>7.2f}%")
     print("  " + "-" * 52)
     print(f"  Overall: {overall_line(whole)}")
+    if units := page.told():
+        print(f"  {sum(map(len, units.values()))} of them are exact only because the compiler is told how many names stood in front of "
+              f"{len(units)} units: {cc.IN_FRONT.relative_to(ROOT)}")
     return 0
 
 

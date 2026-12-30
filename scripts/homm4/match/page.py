@@ -2,7 +2,7 @@
 
     config/match_baseline.tsv ----+
     config/link_state.tsv --------+--> docs/scores.md
-    config/exact/link_state.tsv -+
+    config/exact/*.tsv -----------+
     config/retail/*.tsv ----------+
     docs/cleanup/levers.md -------+
 
@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from homm4.cleanliness import levers
+from homm4.compile import cc
 from homm4.core import tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.match import link_state
@@ -126,6 +127,20 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
                      gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
+def told() -> dict[str, list[str]]:
+    """Unit -> its functions that are the original's only because the compiler counts more names in front (`homm4 names-in-front`)."""
+    return {row["unit"]: row["turns"].split(" ") for row in tsv.read(cc.IN_FRONT)} if cc.IN_FRONT.is_file() else {}
+
+
+def in_front() -> list[str]:
+    """The line about them."""
+    if not (units := told()):
+        return []
+    count = sum(map(len, units.values()))
+    return [f"- Told to the compiler: {count} of them {'is' if count == 1 else 'are'} exact only because a copy of it is told "
+            f"[how many names more stood in front](reference/names-in-front.md) of {len(units)} source{'s' * (len(units) > 1)}"]
+
+
 def exact_link(state: link_state.State | None) -> list[str]:
     """The line about `homm4 link --exact`, with its limits."""
     if state is None:
@@ -154,7 +169,7 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         f"- Functions exact: {whole.exact['max']:,} / {whole.count:,} ({percent(100.0 * whole.exact['max'] / whole.count)}%), "
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
         *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
-           "[flagged lever](cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
+           "[flagged lever](cleanup/levers.md), source of ours that steers the compiler"] if flagged else []), *in_front(),
         f"- Linked executable: {line}", *exact_link(link_state.read(link_state.EXACT)), "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",
@@ -194,5 +209,6 @@ def write_image(key: str, whole: Total) -> bool:
         f"[Last checkpoint](../config/match_baseline.{key}.tsv) for {whole.bytes:,} bytes of code.", "",
         *table("lrr", ("Score", "Functions exact", "Weighted by size"),
                *((title, f"{whole.exact[field]:,} / {whole.count:,}", f"{percent(whole.weighted[field])}%")
-                 for title, field in (("Per-function best (MAX)", "max"), ("Last build (CUR)", "cur")))), "", end])
+                 for title, field in (("Per-function best (MAX)", "max"), ("Last build (CUR)", "cur")))), "",
+        *(part for line in in_front() for part in (line, "")), end])
     return replace(PAGE, start, end, content)

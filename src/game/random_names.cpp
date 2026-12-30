@@ -15,6 +15,13 @@
 
 namespace
 {
+	// The columns of the table, which has no headings: a list, and a name that belongs to it.
+	enum t_random_name_column
+	{
+		k_column_list,
+		k_column_name
+	};
+
 	DATA_AT(0x00ac18b8)
 	t_pointer_cache<t_table> g_random_names_table("random_names");
 
@@ -81,8 +88,8 @@ t_string_vector const& get_random_name_list(int index)
 		{
 			for (int i = 0; i < k_type_string_count; i++)
 			{
-				if (string_insensitive_compare((*row)[0], k_type_strings[i].name) == 0)
-					s_lists[i].push_back((*row)[1]);
+				if (string_insensitive_compare((*row)[k_column_list], k_type_strings[i].name) == 0)
+					s_lists[i].push_back((*row)[k_column_name]);
 			}
 		}
 	}

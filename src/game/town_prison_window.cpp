@@ -43,6 +43,14 @@ static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertic
 
 int const k_ring_count = ELEMENTS_OF(k_ring_names);
 
+// The places of the names above. The names of the values are ours.
+enum
+{
+	k_ring_top,
+	k_ring_middle,
+	k_ring_bottom
+};
+
 // Shows the heroes held in the town's prison. With no prisoner the constructor only says so and
 // closes the window again before anything is built. Otherwise one frame is made for each
 // prisoner up to the number the dialog has room for, a scrollbar only if there are more, and
@@ -167,11 +175,11 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	for (i = 0; i < count; i++)
 	{
 		if (i == 0)
-			ring = 0;
+			ring = k_ring_top;
 		else if (i == count - 1)
-			ring = 2;
+			ring = k_ring_bottom;
 		else
-			ring = 1;
+			ring = k_ring_middle;
 
 		t_bitmap_layer* ring_layer = hero_rings[ring];
 

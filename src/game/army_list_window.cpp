@@ -18,8 +18,6 @@
 
 #include <math.h>
 
-static int const k_max_movement = 1500; // the bar is full with 15 cells
-
 DATA_AT(0x00a99ec0)
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
 
@@ -246,7 +244,7 @@ void t_army_list_window::update()
 		if (value < army->get_next_step_cost())
 			value = 0;
 		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", value / k_basic_terrain_cost));
-		set_bar_height(value, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
+		set_bar_height(value, k_full_bar_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
 		// The strength grows with the logarithm of the experience: the bar is empty

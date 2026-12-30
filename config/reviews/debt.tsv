@@ -569,7 +569,6 @@ bare number:in code	src/game/heroes4.cpp	size = 390;	The size of the buffer abov
 bare number:in code	src/game/hire_hero_dialog.cpp	int *lowest_cost = 0x7fff;	More than any hero costs.
 bare number:in code	src/game/idle_processor.cpp	delay -= 5;	In milliseconds: the timer of Windows comes late.
 bare number:in code	src/game/image_sequence.cpp	name += [67];	The length of the text in the line above it.
-bare number:in code	src/game/kingdom_overview_window.cpp	set_bar_height(value, 1500, *	The movement at which the bar is full.
 bare number:in code	src/game/luck_icon_window.cpp	if (size < 44)	The size of the larger pictures.
 bare number:in code	src/game/morale_icon_window.cpp	if (size < 44)	The size of the larger pictures.
 bare number:in code	src/game/spell_icon.cpp	if (size < 100)	Between the sizes of the two sets of pictures, 52 and 180.

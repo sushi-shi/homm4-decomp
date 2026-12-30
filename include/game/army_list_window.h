@@ -20,6 +20,10 @@ class t_bitmap_group_cache;
 class t_bitmap_layer;
 class t_scrollbar;
 
+// The bar for the movement of an army is full with 15 cells, here and in the kingdom overview. The
+// name is ours.
+int const k_full_bar_movement = 1500;
+
 class t_army_list_window : public t_window, public t_list_viewer
 {
 public:

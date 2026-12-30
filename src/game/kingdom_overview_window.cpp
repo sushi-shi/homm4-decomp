@@ -9,6 +9,7 @@
 #include "adventure_map_window.h"
 #include "army.h"
 #include "army_array.h"
+#include "army_list_window.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -453,7 +454,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_window* bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	t_window* image = new t_bitmap_layer_window(layer, origin, bar, false);
 
-	set_bar_height(value, 1500, bar, image, window);
+	set_bar_height(value, k_full_bar_movement, bar, image, window);
 
 	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic
 	// scale from 100 to 18000.

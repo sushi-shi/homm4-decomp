@@ -92,7 +92,8 @@ private:
     void paintGroup(const Control& group, const Area& area);
     void paintSymbol(const Control& symbol, const Area& area);
     // The text itself, of an edit or of a combo with an edit.
-    void paintTyped(Control& control, const Area& area, i32 limit, bool digits, std::function<void(std::string)> type);
+    void paintTyped(Control& control, const Area& area, i32 limit, bool digits, std::function<void(std::string)> type,
+                    const Combo* combo = nullptr);
     void paintEdit(Edit& edit, const Area& area);
     void paintSpin(Spin& spin, const Area& area);
     void paintCombo(Combo& combo, const Area& area);

@@ -930,8 +930,8 @@ void t_new_map_dialog::read_directory(std::string const& path)
 //     |                 |                                                         |
 //     | name            | size | difficulty | players | humans | allies | map type |
 //
-// Each `|` right of the name is a dividing line, and the columns behind them all have the width
-// m_column_width.
+// Each `|` between two columns is a dividing line, and the columns right of the name all have the
+// width m_column_width.
 VA(0x007b60b0, 0x4d2)
 void t_new_map_dialog::set_columns()
 {

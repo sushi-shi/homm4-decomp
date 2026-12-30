@@ -1,4 +1,4 @@
-// The choice of what a script does: the panel for an action, and the dialog around it.
+// The choice of what a script does: the panel for an action, and the dialog around it. The original's create_script_action.cpp.
 #include "precompiled.h"
 
 #include "scripts.h"
@@ -14,7 +14,7 @@
 namespace
 {
 	using namespace dialogs;
-	using editor::t_action_fields;
+	using editor::t_action_dialog;
 	using editor::t_action_set;
 	using editor::t_script_place;
 
@@ -77,30 +77,31 @@ namespace
 		&k_script_action_win_str,
 	};
 
-	std::unique_ptr<t_action_fields> make_fields(t_script_action_type type, t_script_place const& place,
-	                                             t_editor_script_action const* action)
+	std::unique_ptr<t_action_dialog> create_action_dialog(t_script_action_type type, t_script_place const& place,
+	                                                      t_editor_script_action const* action)
 	{
-		static auto const makers = [] {
-			editor::t_fields_makers all{};
+		static auto const factories = [] {
+			editor::t_action_dialog_table all{};
 
-			editor::add_simple_fields(all);
-			editor::add_nested_fields(all);
+			editor::add_simple_factories(all);
+			editor::add_nested_factories(all);
 			return all;
 		}();
 
-		assert(makers[type]);
-		return makers[type](place, action);
+		assert(factories[type]);
+		return factories[type](place, action);
 	}
 
-	class t_pane : public editor::t_action_pane
+	class t_action_pane : public editor::t_action_pane
 	{
 	public:
 		// nullptr for a new action.
-		t_pane(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action, t_action_set const& allowed)
+		t_action_pane(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action,
+		              t_action_set const& allowed)
 			: t_script_pane(IDD_SCRIPT_ACTION_PANE), m_place(place), m_type(type), m_allowed(allowed),
-			  m_fields(make_fields(type, place, action))
+			  m_dialog(create_action_dialog(type, place, action))
 		{
-			onSelect(IDC_ACTION_TYPE, &t_pane::change_type);
+			onSelect(IDC_ACTION_TYPE, &t_action_pane::on_type_changed);
 		}
 
 		void onInit() override
@@ -111,39 +112,39 @@ namespace
 				if (m_allowed[type] && available(type, m_place.where))
 					editor::add_choice(kinds, *k_action_names[type], type);
 			kinds.select(kinds.itemWith(m_type));
-			editor::place_panel(*this, IDC_PANE, *m_fields);
+			editor::place_panel(*this, IDC_PANE, *m_dialog);
 		}
 
-		bool apply() override { return m_fields->apply(); }
-		t_action_ptr value() const override { return m_fields->value(); }
+		bool apply() override { return m_dialog->apply(); }
+		t_action_ptr value() const override { return m_dialog->get_action(); }
 
 	private:
 		// Another kind begins anew. Nothing of the last one stays.
-		void change_type()
+		void on_type_changed()
 		{
 			auto type = m_type;
 
 			editor::take_choice(*this, IDC_ACTION_TYPE, type);
 			if (type == m_type)
 				return;
-			auto fields = make_fields(type, m_place, nullptr);
+			auto dialog = create_action_dialog(type, m_place, nullptr);
 
-			editor::place_panel(*this, m_fields->id(), *fields);
-			m_fields = std::move(fields);
+			editor::place_panel(*this, m_dialog->id(), *dialog);
+			m_dialog = std::move(dialog);
 			m_type = type;
 		}
 
 		t_script_place m_place;
 		t_script_action_type m_type;
 		t_action_set m_allowed;
-		std::unique_ptr<t_action_fields> m_fields;
+		std::unique_ptr<t_action_dialog> m_dialog;
 	};
 
-	class t_action_dialog : public Dialog
+	class t_create_action_dialog : public Dialog
 	{
 	public:
-		t_action_dialog(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action,
-		                t_action_set const& allowed)
+		t_create_action_dialog(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action,
+		                       t_action_set const& allowed)
 			: Dialog(IDD_CREATE_SCRIPT_ACTION), m_pane(place, type, action, allowed)
 		{
 			editor::translate_dialog(*this);
@@ -160,22 +161,22 @@ namespace
 		t_action_ptr value() const { return m_pane.value(); }
 
 	private:
-		t_pane m_pane;
+		t_action_pane m_pane;
 	};
 }
 
 namespace editor
 {
-	t_action_ptr create_action(t_script_place const& place, t_action_set const& allowed)
+	t_action_ptr create_script_action(t_script_place const& place, t_action_set const& allowed)
 	{
-		t_action_dialog dialog(place, k_script_no_op, nullptr, allowed);
+		t_create_action_dialog dialog(place, k_script_no_op, nullptr, allowed);
 
 		return dialog.run() == IDOK ? dialog.value() : nullptr;
 	}
 
 	bool edit_action(t_action_ptr& action, t_script_place const& place, t_action_set const& allowed)
 	{
-		t_action_dialog dialog(place, action->get_type(), action.get(), allowed);
+		t_create_action_dialog dialog(place, action->get_type(), action.get(), allowed);
 
 		if (dialog.run() != IDOK)
 			return false;
@@ -195,7 +196,7 @@ namespace editor
 	std::unique_ptr<t_action_pane> action_pane(t_editor_script_action const& action, t_script_context where,
 	                                          t_edit_script_context_info const& context)
 	{
-		return std::make_unique<t_pane>(t_script_place{ where, context }, action.get_type(), &action, t_action_set().set());
+		return std::make_unique<::t_action_pane>(t_script_place{ where, context }, action.get_type(), &action, t_action_set().set());
 	}
 
 	void refuse_action(std::string const& reason)

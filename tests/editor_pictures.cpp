@@ -26,6 +26,7 @@
 #include "editor_window.h"
 #include "platform/file.h"
 #include "platform/window.h"
+#include "prompt.h"
 #include "scripts.h"
 #include "splash_window.h"
 
@@ -418,7 +419,7 @@ namespace
 					steps.erase(steps.begin());
 				}
 				else
-					editor_test::check(++m_idle < 200, "A dialog waits, and nobody has a step for it.");
+					editor_test::check(++m_idle < 40, "A dialog waits, and nobody has a step for it.");
 			}
 			return actions;
 		}
@@ -479,6 +480,17 @@ namespace
 					event.key.down = down;
 					SDL_PushEvent(&event);
 				});
+		}
+		void type(char const* text)
+		{
+			then([text] {
+				SDL_Event event{};
+
+				event.type = SDL_EVENT_TEXT_INPUT;
+				event.text.windowID = system_window();
+				event.text.text = text;
+				SDL_PushEvent(&event);
+			});
 		}
 		void open_menu(char letter)
 		{
@@ -678,6 +690,46 @@ namespace
 		editor::edit_action(action, k_script_context_global, context);
 		studio.settle();
 	}
+}
+
+void editor_test::check_keys()
+{
+	t_studio studio({ 1240, 820 });
+	std::string text = "Gem";
+	auto shown = [&studio] { return studio.desktop().front()->control(IDC_ENTER_STRING_TEXT).text(); };
+
+	studio.press_key(SDLK_END, SDL_SCANCODE_END);
+	studio.type("s");
+	studio.then([&] { check(shown() == "Gems", "The edit has \"" + shown() + "\" after a letter."); });
+	// To the button behind it.
+	studio.press_key(SDLK_TAB, SDL_SCANCODE_TAB);
+	studio.type("x");
+	studio.then([&] {
+		check(!studio.desktop().front()->control(IDC_ENTER_STRING_TEXT).hasFocus(), "The Tab key stays in the edit.");
+		check(shown() == "Gems", "An edit without the focus takes letters: \"" + shown() + "\".");
+		press(*studio.desktop().front(), IDOK);
+	});
+	check(editor::enter_text(text, "Title", "Label", false) && text == "Gems", "The text was not taken.");
+
+	// An edit with its number at the right end. The click goes beside the number.
+	Dialog radius(IDD_OBELISK_MARKER_PROPERTIES);
+	auto& number = radius.get<Edit>(IDC_OBELISK_MARKER_RADIUS);
+
+	number.setText("7");
+	studio.then([&] { radius.control(IDOK).focus(); });
+	studio.click([&] {
+		Rect const place = studio.place_of(number);
+
+		return Rect{ place.x, place.y, 20, place.height };
+	});
+	studio.press_key(SDLK_END, SDL_SCANCODE_END);
+	for (char const* digit : { "1", "a", "2" })
+		studio.type(digit);
+	studio.then([&] {
+		check(number.hasFocus() && number.text() == "712", "The number is \"" + number.text() + "\" after two digits.");
+		radius.close(IDOK);
+	});
+	radius.run();
 }
 
 void editor_test::draw_main_window()

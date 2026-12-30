@@ -490,6 +490,9 @@ void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, b
     if (wanted && !memory.isTyping && !ImGui::IsAnyMouseDown() && !m_listOpen)
         ImGui::SetKeyboardFocusHere();
     const ImGuiID id = ImGui::GetID("##text");
+    // A key can take the focus elsewhere, or another dialog. Dear ImGui does not hear of that and would type on here.
+    if (!wanted && memory.isTyping && ImGui::GetActiveID() == id)
+        ImGui::ClearActiveID();
     if (changed)
         if (ImGuiInputTextState* state = ImGui::GetInputTextState(id))
             state->ReloadUserBufAndMoveToEnd();

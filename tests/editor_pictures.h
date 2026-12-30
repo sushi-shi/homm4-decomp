@@ -42,6 +42,8 @@ namespace editor_test
 		std::unique_ptr<dialogs::WindowPainter> m_camera;
 	};
 
+	// Types into a dialog with the keys of the system. It needs no folder for pictures.
+	void check_keys();
 	// The main window with a map, each menu, each tool and what stands beside the map.
 	void draw_main_window();
 }

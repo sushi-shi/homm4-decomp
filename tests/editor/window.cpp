@@ -906,5 +906,6 @@ namespace
 static editor_test::t_test const test("window", [] {
 	exercise_commands();
 	exercise_painter();
+	editor_test::check_keys();
 	editor_test::draw_main_window();
 });

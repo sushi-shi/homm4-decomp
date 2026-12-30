@@ -127,6 +127,7 @@ bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 }
 
 // Columns that stay keep their depth, the others get 0.
+//
 // Column 0 begins at x 0, and what lies left of that has negative numbers:
 //
 //     x         -64     -32      0       32      64

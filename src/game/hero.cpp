@@ -996,9 +996,9 @@ std::string t_hero::get_class_name() const
 	return ::get_class_name(get_class());
 }
 
-// The experience at which each level begins. The step to the next level is the last one times 1.2,
-// cut to whole hundreds, so the first steps grow a little slower than that. get_experience() adds
-// the entries when they are asked for.
+// The experience at which each level begins. The first three are given. From there on each step is
+// the one before it times 1.2, cut to whole hundreds. get_experience() adds the entries when they
+// are asked for.
 //
 //     index         0     1     2     3     4     5     6      7      8      9
 //     level         1     2     3     4     5     6     7      8      9      10

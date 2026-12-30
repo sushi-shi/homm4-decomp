@@ -609,8 +609,8 @@ int t_inferno::get_radius() const
 // A fireball in the middle and one on each of the four sides, so far out that they end at the
 // radius of the spell.
 //
-// Their middles in cells, by rows and columns. A fireball reaches 4 cells, so along both of them
-// the five end 7 cells from the target:
+// Their middles in cells, by rows and columns; north is up on the screen. A fireball reaches 4
+// cells, so along the rows and along the columns the five end 7 cells from the target:
 //
 //     column     -3        0       +3
 //     row -3    north             east

@@ -12,6 +12,8 @@
 //
 // ctest runs each as editor_<name> in a program of its own. They run without a window and write nothing into the
 // installation: platform::file_to_write names a file of the test's own.
+//
+// editor_pictures.h has a way to draw all dialogs that they open.
 #ifndef EDITOR_TEST_H
 #define EDITOR_TEST_H
 
@@ -23,6 +25,7 @@
 #include "dialogs/Script.h"
 #include "document.h"
 #include "editor_layout.h"
+#include "editor_pictures.h"
 #include "editor_window.h"
 
 namespace editor_test
@@ -37,6 +40,8 @@ namespace editor_test
 	void check(bool ok, std::string const& description);
 	// Turns the sheet to this page by its tab, as the player does. It is an error if the page in front refuses to go.
 	void turn_to(dialogs::Dialog& dialog, dialogs::Page& page);
+	// The name of the test on the command line.
+	std::string const& running();
 	// Turns the sheet to its page with this number, whose title has to be translated.
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id);
 
@@ -45,7 +50,7 @@ namespace editor_test
 	{
 		t_session();
 
-		dialogs::Script player;
+		t_filmed_script player;
 		dialogs::Desktop desktop;
 		editor::t_editor_window window;
 	};

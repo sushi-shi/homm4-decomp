@@ -279,3 +279,18 @@ files. The Linux tests use the dummy display and audio drivers.
 | `browser_editor` | in the build for the browser: uses the page in Chromium with a profile of its own and a local server |
 
 None of these tests writes into the installation.
+
+To look at the dialogs, name a folder and run the editor's tests one after
+another:
+
+```sh
+HOMM4_EDITOR_PICTURES=/some/folder ctest --preset linux -R editor_
+```
+
+The program's own painter then draws every dialog, page and message that the
+tests open, on the object, event or script that they open it on, and the main
+window with its menus, tools and palettes. No window appears. `index.tsv` in
+the folder says what each picture shows, and `findings.tsv` names captions
+that are cut, texts without a translation and controls in each other's way.
+A new dialog needs nothing but its test. `tests/editor_pictures.h` has the
+details.

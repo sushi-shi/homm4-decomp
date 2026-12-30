@@ -57,7 +57,8 @@ namespace
 	i32 const k_column_pane = 2;
 	i32 const k_level_pane = 3;
 
-	i32 const k_tool_bar_box_width = 140;
+	// The original's 150 pixels, for letters a third wider (dialogs/Resources.h).
+	i32 const k_tool_bar_box_width = 200;
 
 	// The commands that choose a player.
 	i32 const k_player_commands[k_player_color_count] = {

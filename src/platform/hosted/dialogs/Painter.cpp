@@ -781,8 +781,10 @@ private:
                 continue;
             }
             const std::string shortcut = tab < text.size() ? shortcutText(toUtf8(text.substr(tab + 1))) : std::string();
-            ImGui::PushStyleColor(ImGuiCol_Text, state.enabled ? ImU32{ color::Text } : ImU32{ color::TextOff });
-            if (ImGui::MenuItem(label.c_str(), shortcut.c_str(), state.checked, state.enabled))
+            // The second is the color of the shortcut.
+            for (const ImGuiCol part : { ImGuiCol_Text, ImGuiCol_TextDisabled })
+                ImGui::PushStyleColor(part, state.enabled ? ImU32{ color::Text } : ImU32{ color::TextOff });
+            if (ImGui::MenuItem(label.c_str(), shortcut.c_str(), state.checked && !state.isChoice, state.enabled))
                 m_controls->act(nullptr, [&desktop, command = item.command] {
                     if (desktop.contextMenu())
                         desktop.chooseFromContextMenu(command);
@@ -790,7 +792,9 @@ private:
                         desktop.mainWindow()->command(command);
                 });
             underline(caption, false);
-            ImGui::PopStyleColor();
+            if (state.checked && state.isChoice)
+                paintDot();
+            ImGui::PopStyleColor(2);
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 m_pointedCommand = item.command;
         }
@@ -800,6 +804,16 @@ private:
     {
         const i32 letter = mnemonicOf(text);
         return letter >= 'A' && letter <= 'Z' && ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_A + letter - 'A'), false);
+    }
+
+    // The mark of a choice, where the menu item drawn last would have a check mark.
+    static void paintDot()
+    {
+        const ImVec2 from = ImGui::GetItemRectMin();
+        const ImVec2 to = ImGui::GetItemRectMax();
+        const float side = scaled(kFontHeight);
+        ImGui::GetWindowDrawList()->AddCircleFilled({ std::floor(to.x - side / 2), std::floor((from.y + to.y) / 2) }, side / 5,
+                                                    ImGui::GetColorU32(ImGuiCol_Text));
     }
 
     // The line under the letter of the menu item drawn last.

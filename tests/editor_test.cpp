@@ -29,6 +29,8 @@ namespace
 
 		return all;
 	}
+
+	std::string g_running;
 }
 
 namespace editor_test
@@ -55,6 +57,11 @@ namespace editor_test
 		check(sheet.activePage() == &page, "The sheet did not turn to \"" + page.text() + "\".");
 		// The player sees the page before the step goes on.
 		dialogs::Desktop::current().refresh();
+	}
+
+	std::string const& running()
+	{
+		return g_running;
 	}
 
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id)
@@ -150,6 +157,7 @@ namespace editor_test
 i32 game_main(char const* name)
 {
 	std::cout << std::unitbuf;
+	g_running = name;
 	auto test = tests().find(name);
 
 	if (test == tests().end())

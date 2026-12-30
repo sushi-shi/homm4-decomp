@@ -399,8 +399,16 @@ void ControlPainter::paintPicture(Picture& picture, const Area& area)
 {
     if (picture.image().pixels.empty())
         fill(area, color::Off);
-    else
-        ImGui::GetWindowDrawList()->AddImage(texture(picture, picture.image(), picture.version()), area.from, area.to);
+    else {
+        // As large as there is room for, in the middle and in its own shape: the dialogs' pixels are square, and those
+        // that the original counted in were not (Resources.h).
+        const ImVec2 size(static_cast<float>(picture.image().width), static_cast<float>(picture.image().height));
+        const float grow = std::min(area.width() / size.x, area.height() / size.y);
+        const ImVec2 corner(std::floor((area.from.x + area.to.x - size.x * grow) / 2),
+                            std::floor((area.from.y + area.to.y - size.y * grow) / 2));
+        ImGui::GetWindowDrawList()->AddImage(texture(picture, picture.image(), picture.version()), corner,
+                                             { corner.x + size.x * grow, corner.y + size.y * grow });
+    }
     if (picture.has(kFrame))
         frame(area, color::Border);
 }
@@ -454,10 +462,24 @@ void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, b
     const bool frameless = control.has(kNoFrame);
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
                         { scaled(kPadding), lines ? scaled(3) : std::max(0.0f, (area.height() - scaled(kFontHeight)) / 2) });
+    const ImU32 ground = frameless ? ImU32{ color::Window } : usable && !readOnly ? ImU32{ color::Field } : ImU32{ color::Off };
+    const ImU32 border = frameless ? ImU32{ color::Window } : wanted ? ImU32{ color::Accent } : borderColor(usable);
+    // Dear ImGui writes from the left. So a text at the right end is in an edit of its own length there, with room for the
+    // next character beyond the area, where nothing shows:
+    //
+    //     area   |        123|
+    //     edit           |123  |
+    const bool right = control.has(kRightAligned) && !lines;
+    const float before = right ? std::floor(std::max(0.0f, area.width() - scaled(2 * kPadding) - widthOf(memory.typed))) : 0;
+    if (right) {
+        fill(area, ground, scaled(2));
+        frame(area, border, scaled(2));
+        if (touch("##before", { area.from, { area.from.x + before, area.to.y } }, usable).pressed)
+            act(m_window, [&control] { control.focus(); });
+    }
     ImGui::PushStyleColor(ImGuiCol_Text, textColor(usable));
-    ImGui::PushStyleColor(ImGuiCol_FrameBg, frameless ? ImU32{ color::Window } : usable && !readOnly ? ImU32{ color::Field }
-                                                                                 : ImU32{ color::Off });
-    ImGui::PushStyleColor(ImGuiCol_Border, frameless ? ImU32{ color::Window } : wanted ? ImU32{ color::Accent } : borderColor(usable));
+    ImGui::PushStyleColor(ImGuiCol_FrameBg, right ? 0 : ground);
+    ImGui::PushStyleColor(ImGuiCol_Border, right ? 0 : border);
     ImGui::BeginDisabled(!usable);
 
     // The library says where the focus is. Dear ImGui loses it to anything
@@ -468,6 +490,9 @@ void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, b
     if (wanted && !memory.isTyping && !ImGui::IsAnyMouseDown() && !m_listOpen)
         ImGui::SetKeyboardFocusHere();
     const ImGuiID id = ImGui::GetID("##text");
+    // A key can take the focus elsewhere, or another dialog. Dear ImGui does not hear of that and would type on here.
+    if (!wanted && memory.isTyping && ImGui::GetActiveID() == id)
+        ImGui::ClearActiveID();
     if (changed)
         if (ImGuiInputTextState* state = ImGui::GetInputTextState(id))
             state->ReloadUserBufAndMoveToEnd();
@@ -488,8 +513,14 @@ void ControlPainter::paintTyped(Control& control, const Area& area, i32 limit, b
         edited = ImGui::InputTextMultiline("##text", memory.typed.data(), memory.typed.capacity() + 1,
                                            { area.width(), area.height() }, flags, onTyping, &typing);
     } else {
-        ImGui::SetNextItemWidth(area.width());
+        ImGuiInputTextState* state = before > 0 ? ImGui::GetInputTextState(id) : nullptr;
+        if (state)
+            state->Scroll.x = 0;
+        ImGui::SetCursorScreenPos({ area.from.x + before, area.from.y });
+        ImGui::SetNextItemWidth(area.width() - before + (before > 0 ? scaled(kFontHeight) : 0));
+        ImGui::PushClipRect(area.from, area.to, true);
         edited = ImGui::InputText("##text", memory.typed.data(), memory.typed.capacity() + 1, flags, onTyping, &typing);
+        ImGui::PopClipRect();
     }
     memory.isTyping = ImGui::IsItemActive();
     if (memory.isTyping && memory.selects) {

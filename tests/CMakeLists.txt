@@ -71,10 +71,11 @@ if(HOMM4_BUILD_EDITOR AND HOMM4_DATA)
   add_test(NAME campaign_files COMMAND homm4_campaign_files)
   # Each file of tests/editor is a test (editor_test.h).
   file(GLOB editor_tests CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/editor/*.cpp")
-  add_executable(homm4_editor_tests editor_test.cpp ${editor_tests} $<TARGET_OBJECTS:platform_main>)
+  add_executable(homm4_editor_tests editor_test.cpp editor_pictures.cpp ${editor_tests} $<TARGET_OBJECTS:platform_main>)
   heroes4_game(homm4_editor_tests)
   target_include_directories(homm4_editor_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-  target_link_libraries(homm4_editor_tests PRIVATE CampaignWindow CampaignModel)
+  # SDL for the keys and the pointer of editor_pictures.cpp.
+  target_link_libraries(homm4_editor_tests PRIVATE CampaignWindow CampaignModel SDL3::SDL3)
   heroes4_program(homm4_editor_tests)
   foreach(file IN LISTS editor_tests)
     cmake_path(GET file STEM name)

@@ -705,7 +705,7 @@ namespace
 
 	void exercise_commands()
 	{
-		Script player;
+		editor_test::t_filmed_script player;
 		Desktop desktop(player, editor::layout);
 		editor::t_editor_window window;
 
@@ -905,4 +905,6 @@ namespace
 static editor_test::t_test const test("window", [] {
 	exercise_commands();
 	exercise_painter();
+	editor_test::check_keys();
+	editor_test::draw_main_window();
 });

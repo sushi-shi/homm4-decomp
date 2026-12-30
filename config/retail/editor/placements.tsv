@@ -13409,7 +13409,7 @@ rva	size	kind	name	unit	evidence
 0x20d1c0	0x20	function	_$E247	obstacle_paint_brush_layer	body
 0x20d1e0	0x13e	function	?equal_range@std@@YI?AU?$pair@PBUt_map_point_2d@@PBU1@@1@PBUt_map_point_2d@@0ABU3@U?$less@Ut_map_point_2d@@@1@@Z	-	body
 0x20d320	0x3f	function	_$E257	obstacle_paint_brush_layer	body
-0x20d770	0x20	function	_$E21	obstacle_paint_brush_layer_entry	body
+0x20d770	0x20	function	_$E219	obstacle_paint_brush_layer_entry	body
 0x20d790	0x15	function	_$E214	obstacle_paint_brush_list	body
 0x20d7b0	0x16	function	_$E230	obstacle_paint_brush_list	referent
 0x20d7d0	0xa	function	_$E228	obstacle_paint_brush_list	referent

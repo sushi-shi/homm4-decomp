@@ -1,14 +1,53 @@
 # Heroes of Might and Magic IV Complete, engine branch
 
 The C++ source of Heroes IV Complete 3.0 and of its campaign editor, which also
-makes the maps, with small improvements. The game plays the same as the original
-and uses the same maps, saved games and network messages. Compared with the
+makes the maps, with small improvements. The game plays the same as the
+original and uses the same maps, saved games and network messages. Compared
+with the
 [original source](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0),
-this branch can fix some of the original bugs when you turn on
-[`HOMM4_FIX_BUGS`](docs/optional-fixes.md).
+this branch
 
-Both are 32-bit Windows programs. You need your own copy of the game for the
-maps, graphics and sound.
+- also builds the game as C++17 with Clang,
+- names its integers by size ([Integer types](docs/integer-types.md)),
+- can fix some of the original bugs when you turn on
+  [`HOMM4_FIX_BUGS`](docs/optional-fixes.md).
+
+Both are still 32-bit Windows programs. For other systems, see
+[`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world).
+
+You need your own copy of the game for the maps, graphics and sound.
+
+## Branches
+
+```text
+decomp-complete-3.0
+    |
+    | export
+    v
+source-complete-3.0
+    |
+    | merge
+    v
+engine-complete-3.0 (you are here)
+    |
+    | merge
+    v
+new-world
+```
+
+An **export** generates the whole branch from the one above it, so nobody edits
+it by hand. A **merge** brings the new commits over.
+
+| Branch | Contents |
+| --- | --- |
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | The reconstruction of Complete 3.0, the English version that GOG sells, with its evidence and tools. Every function of the game and of the campaign editor is identical to the original. |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools. Its exact build still gives the original programs. It is the repository's default branch. |
+| `engine-complete-3.0` | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | The game and the campaign editor for Linux, the Mac and the browser. Not finished yet. |
+
+A change starts on the branch that owns it and follows the arrows from there.
+The page `docs/tooling/ripple.md` on the reconstruction's branch says how
+changes move between branches.
 
 ## Reading the source
 
@@ -41,6 +80,13 @@ original ones. Most names of headers, members, parameters and local variables
 are not known, so they are ours.
 
 ## Build
+
+A plain clone of the repository has the source branch, so name this one:
+
+```sh
+git clone --branch engine-complete-3.0 https://github.com/sushi-shi/homm4-decomp
+cd homm4-decomp
+```
 
 On Linux with [Nix](https://nixos.org/download):
 
@@ -158,10 +204,11 @@ becomes an enum must keep the numbers used in maps and saved games, and a
 rewritten combat loop must draw the same random numbers in the same order.
 
 Put a bug fix inside `#if HOMM4_FIX_BUGS` and add it to
-[the list](docs/optional-fixes.md). [AGENTS.md](AGENTS.md) has the rules.
+[the list](docs/optional-fixes.md). [AGENTS.md](AGENTS.md) has the rules. Open
+the pull request against this branch (`gh pr create --base engine-complete-3.0`).
 
 | Branch | What to send there |
 | --- | --- |
 | [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Mistakes in the reconstruction. They reach this branch from there. |
 | [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | Nothing. It is generated from the first branch. |
-| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux or the browser needs. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux, the Mac or the browser needs, and larger changes to the source |

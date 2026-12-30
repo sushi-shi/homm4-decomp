@@ -157,12 +157,16 @@ namespace
 		t_screen_point                   offset;
 	}; // SIZE(t_drag_data, 0x10)
 
+	// The names are ours.
+	int const k_no_stamp = -1;    // no change has touched the corner yet
+	int const k_not_in_heap = -1; // as an index of a heap
+
 	// A corner of a tile while the ground is changed. The values count only for the change that the
 	// two stamps name, so a new change does not have to clear the whole map.
 	struct t_cell
 	{
 		t_cell()
-			: stamp(-1)
+			: stamp(k_no_stamp)
 		{
 		}
 
@@ -174,7 +178,7 @@ namespace
 		int    minimum;
 		int    maximum;
 		double distance;   // from the center of the change
-		int    heap_index; // -1 if it is not in the heap
+		int    heap_index; // k_not_in_heap if it is in none
 		bool   is_open;    // its height is not final
 	}; // SIZE(t_cell, 0x30)
 
@@ -1179,7 +1183,7 @@ namespace
 	{
 		t_limit(int new_height);
 
-		int  heap_index; // -1 if it is not in the heap
+		int  heap_index; // k_not_in_heap if it is in none
 		int  height;
 		bool is_open; // the height is not final
 	}; // SIZE(t_limit, 0xc)
@@ -1470,7 +1474,7 @@ inline t_cell& t_map_window::t_impl::get_cell(t_editor_adventure_map const& adve
 		cell.original_height = adventure_map.get_tile_vertex(point).get_height();
 		cell.height = cell.original_height;
 		cell.new_height = cell.original_height;
-		cell.heap_index = -1;
+		cell.heap_index = k_not_in_heap;
 		cell.is_open = true;
 	}
 	return cell;
@@ -1544,7 +1548,7 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 				else
 					neighbor_cell.new_height = cell.height + max_rise;
 
-				if (neighbor_cell.heap_index == -1)
+				if (neighbor_cell.heap_index == k_not_in_heap)
 					heap.push(neighbor);
 				else
 					heap.update(neighbor);
@@ -1766,7 +1770,7 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 				else
 					neighbor_cell.new_height = cell.height + max_rise;
 
-				if (neighbor_cell.heap_index == -1)
+				if (neighbor_cell.heap_index == k_not_in_heap)
 					heap.push(neighbor);
 				else
 					heap.update(neighbor);
@@ -1955,14 +1959,14 @@ void t_map_window::t_impl::drag_elevation(int y)
 
 			if (height - neighbor_height <= max_rise)
 			{
-				if (neighbor_cell.heap_index == -1 && neighbor_cell.height != neighbor_cell.new_height)
+				if (neighbor_cell.heap_index == k_not_in_heap && neighbor_cell.height != neighbor_cell.new_height)
 					heap.push(neighbor);
 			}
 			else
 			{
 				neighbor_height = height - max_rise;
 				neighbor_cell.new_height = m_height_change < 0 ? -neighbor_height : neighbor_height;
-				if (neighbor_cell.heap_index == -1)
+				if (neighbor_cell.heap_index == k_not_in_heap)
 					heap.push(neighbor);
 				else
 					heap.update(neighbor);
@@ -2177,7 +2181,7 @@ t_cell& t_map_window::t_impl::get_elevation_cell(t_map_point_2d const& point)
 	if (cell.stamp != m_stamp)
 	{
 		cell.stamp = m_stamp;
-		cell.change_stamp = -1;
+		cell.change_stamp = k_no_stamp;
 		cell.original_height
 			= m_adventure_map.get_tile_vertex(t_level_map_point_2d(point, m_renderer->get_view_level())).get_height();
 		cell.distance = distance(point - m_elevation_center);
@@ -2188,7 +2192,7 @@ t_cell& t_map_window::t_impl::get_elevation_cell(t_map_point_2d const& point)
 		cell.height
 			= m_adventure_map.get_tile_vertex(t_level_map_point_2d(point, m_renderer->get_view_level())).get_height();
 		cell.new_height = cell.original_height;
-		cell.heap_index = -1;
+		cell.heap_index = k_not_in_heap;
 		cell.is_open = true;
 	}
 	return cell;
@@ -2789,12 +2793,12 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 			if (neighbor_limit.height > limit.height + max_rise)
 			{
 				neighbor_limit.height = limit.height + max_rise;
-				if (neighbor_limit.heap_index == -1)
+				if (neighbor_limit.heap_index == k_not_in_heap)
 					maximum_heap.push(neighbor);
 				else
 					maximum_heap.update(neighbor);
 			}
-			else if (neighbor_limit.heap_index == -1)
+			else if (neighbor_limit.heap_index == k_not_in_heap)
 				maximum_heap.push(neighbor);
 		}
 	} while (!maximum_heap.empty());
@@ -2829,12 +2833,12 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 				if (neighbor_limit.height < height)
 				{
 					neighbor_limit.height = height;
-					if (neighbor_limit.heap_index == -1)
+					if (neighbor_limit.heap_index == k_not_in_heap)
 						minimum_heap.push(neighbor);
 					else
 						minimum_heap.update(neighbor);
 				}
-				else if (neighbor_limit.heap_index == -1)
+				else if (neighbor_limit.heap_index == k_not_in_heap)
 					minimum_heap.push(neighbor);
 			}
 		}
@@ -2845,7 +2849,7 @@ namespace
 {
 	VA(0x005eb500, 0x16)
 	t_limit::t_limit(int new_height)
-		: heap_index(-1), height(new_height), is_open(true)
+		: heap_index(k_not_in_heap), height(new_height), is_open(true)
 	{
 	}
 

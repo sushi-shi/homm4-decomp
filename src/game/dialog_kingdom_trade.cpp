@@ -287,7 +287,7 @@ void t_dialog_kingdom_trade::max_clicked(t_button* button)
 
 void t_dialog_kingdom_trade::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

@@ -385,7 +385,7 @@ void t_dialog_marketplace::max_clicked(t_button* button)
 
 void t_dialog_marketplace::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 

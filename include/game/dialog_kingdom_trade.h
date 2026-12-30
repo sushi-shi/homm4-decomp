@@ -21,6 +21,11 @@ class t_text_window;
 class t_dialog_kingdom_trade : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_close
+	};
+
 	t_dialog_kingdom_trade(t_window* parent);
 
 	void init_dialog(std::string const& title, std::string const& text);

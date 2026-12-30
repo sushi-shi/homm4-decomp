@@ -6,6 +6,7 @@ that clang does not allow. No patch changes what a name means.
 """
 from __future__ import annotations
 
+import ctypes
 import os
 import re
 import shutil
@@ -236,8 +237,10 @@ def surroundings(*local: Path) -> list[bytes]:
             *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
 
 
-def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), *, assertions: bool = False) -> cindex.TranslationUnit:
-    """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
+def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), *, assertions: bool = False,
+          macros: bool = False) -> cindex.TranslationUnit:
+    """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk. With `macros` the
+    definitions and the uses of all macros stand in front of it."""
     changed = {path: new for path, text in texts.items() if (new := for_clang(text)) != text or path == source}
 
     def read() -> cindex.TranslationUnit:
@@ -245,7 +248,8 @@ def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), 
         if assertions:
             flags.remove("-DNDEBUG")
         return cindex.Index.create().parse(str(source), flags,
-                                           [(str(path), text.encode("latin-1")) for path, text in changed.items()])
+                                           [(str(path), text.encode("latin-1")) for path, text in changed.items()],
+                                           cindex.TranslationUnit.PARSE_DETAILED_PROCESSING_RECORD if macros else 0)
 
     unit = read()
     # VC6 keeps the variable of a loop until the end of the block. clang does not, and drops every statement that uses it later.
@@ -255,3 +259,47 @@ def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), 
         changed[source] = text
         unit = read()
     return unit
+
+
+def written(location: cindex.SourceLocation) -> tuple[str, int, int, int]:
+    """(file, offset in bytes, line, column) of a token as somebody wrote it. That of a macro's argument is its own and not the start of
+    the macro; what the macro supplies stands where the macro is used."""
+    file, line, column, offset = cindex.c_object_p(), ctypes.c_uint(), ctypes.c_uint(), ctypes.c_uint()
+    cindex.conf.lib.clang_getFileLocation(location, ctypes.byref(file), ctypes.byref(line), ctypes.byref(column), ctypes.byref(offset))
+    return cindex.File(file).name if file else "", offset.value, line.value, column.value
+
+
+#: The values of clang's CXUnaryOperatorKind.
+UNARY = {1: "post++", 2: "post--", 3: "++", 4: "--", 5: "&", 6: "*", 7: "+", 8: "-", 9: "~", 10: "!"}
+
+
+def unary(cursor: cindex.Cursor) -> str:
+    """The operator of a UNARY_OPERATOR."""
+    ask = cindex.conf.lib.clang_getCursorUnaryOperatorKind
+    ask.argtypes, ask.restype = [cindex.Cursor], ctypes.c_int
+    return UNARY.get(ask(cursor), "?")
+
+
+@cache
+def evaluator():
+    """The functions of clang that calculate an expression."""
+    lib = cindex.conf.lib
+    lib.clang_Cursor_Evaluate.argtypes, lib.clang_Cursor_Evaluate.restype = [cindex.Cursor], ctypes.c_void_p
+    for name, result in (("getKind", ctypes.c_int), ("getAsLongLong", ctypes.c_longlong), ("getAsDouble", ctypes.c_double),
+                         ("dispose", None)):
+        function = getattr(lib, f"clang_EvalResult_{name}")
+        function.argtypes, function.restype = [ctypes.c_void_p], result
+    return lib
+
+
+def evaluated(cursor: cindex.Cursor) -> int | float | None:
+    """The number that an expression or a constant is, if clang can tell."""
+    lib = evaluator()
+    if not (result := lib.clang_Cursor_Evaluate(cursor)):
+        return None
+    try:
+        kind = lib.clang_EvalResult_getKind(result)
+        return (lib.clang_EvalResult_getAsLongLong(result) if kind == 1 else
+                lib.clang_EvalResult_getAsDouble(result) if kind == 2 else None)
+    finally:
+        lib.clang_EvalResult_dispose(result)

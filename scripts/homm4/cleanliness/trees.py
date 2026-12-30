@@ -27,8 +27,6 @@ BINARY = {"Mul": "*", "Div": "/", "Rem": "%", "Add": "+", "Sub": "-", "Shl": "<<
           "GE": ">=", "EQ": "==", "NE": "!=", "And": "&", "Xor": "^", "Or": "|", "LAnd": "&&", "LOr": "||", "Assign": "=",
           "MulAssign": "*=", "DivAssign": "/=", "RemAssign": "%=", "AddAssign": "+=", "SubAssign": "-=", "ShlAssign": "<<=",
           "ShrAssign": ">>=", "AndAssign": "&=", "XorAssign": "^=", "OrAssign": "|=", "Comma": ",", "PtrMemD": ".*", "PtrMemI": "->*"}
-#: The values of clang's CXUnaryOperatorKind.
-UNARY = {1: "post++", 2: "post--", 3: "++", 4: "--", 5: "&", 6: "*", 7: "+", 8: "-", 9: "~", 10: "!"}
 OPPOSITE = {"==": "!=", "!=": "==", "<": "<=", "<=": "<"}
 CASTS = {K.CSTYLE_CAST_EXPR, K.CXX_STATIC_CAST_EXPR, K.CXX_REINTERPRET_CAST_EXPR, K.CXX_CONST_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR}
 SILENT = {K.TYPE_REF, K.TEMPLATE_REF, K.NAMESPACE_REF}
@@ -73,16 +71,8 @@ class Trees:
     def __init__(self, source: Path, files: dict[str, str], unsaved: str | None = None):
         self.files, self.names, self.params, self.found = files, {}, {}, []
         self.unit = clang.parse(source, scan.texts() | ({source: unsaved} if unsaved else {}))
-        self.unary = cindex.conf.lib.clang_getCursorUnaryOperatorKind
-        self.unary.argtypes, self.unary.restype = [cindex.Cursor], ctypes.c_int
         self.inlined = cindex.conf.lib.clang_Cursor_isFunctionInlined
         self.inlined.argtypes, self.inlined.restype = [cindex.Cursor], ctypes.c_uint
-        self.evaluate = cindex.conf.lib.clang_Cursor_Evaluate
-        self.evaluate.argtypes, self.evaluate.restype = [cindex.Cursor], ctypes.c_void_p
-        for name, result in (("getKind", ctypes.c_int), ("getAsLongLong", ctypes.c_longlong), ("getAsDouble", ctypes.c_double),
-                             ("dispose", None)):
-            function = getattr(cindex.conf.lib, f"clang_EvalResult_{name}")
-            function.argtypes, function.restype = [ctypes.c_void_p], result
         self.outside(self.unit.cursor)
 
     def outside(self, cursor) -> None:
@@ -112,16 +102,9 @@ class Trees:
             self.names[key] = "::".join(reversed(parts))
         return self.names[key]
 
-    def number(self, cursor) -> str:
-        lib, result = cindex.conf.lib, self.evaluate(cursor)
-        if not result:
-            return "?"
-        try:
-            kind = lib.clang_EvalResult_getKind(result)
-            return (str(lib.clang_EvalResult_getAsLongLong(result)) if kind == 1 else
-                    repr(lib.clang_EvalResult_getAsDouble(result)) if kind == 2 else "?")
-        finally:
-            lib.clang_EvalResult_dispose(result)
+    @staticmethod
+    def number(cursor) -> str:
+        return "?" if (value := clang.evaluated(cursor)) is None else repr(value)
 
     # expressions ------------------------------------------------------------------------------------------------------
 
@@ -173,7 +156,7 @@ class Trees:
         if kind in (K.BINARY_OPERATOR, K.COMPOUND_ASSIGNMENT_OPERATOR) and len(children) == 2:
             return self.binary(BINARY.get(cursor.binary_operator.name, "?"), children, line)
         if kind == K.UNARY_OPERATOR and len(children) == 1:
-            operator = UNARY.get(self.unary(cursor), "?")
+            operator = clang.unary(cursor)
             return negate(self.truth(children[0])) if operator == "!" else bare([operator, "", line, self.expression(children[0])])
         if kind == K.CONDITIONAL_OPERATOR and len(children) == 3:
             return ["?:", "", line, self.truth(children[0]), *map(self.expression, children[1:])]

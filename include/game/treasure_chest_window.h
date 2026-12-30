@@ -13,10 +13,15 @@ class t_adv_treasure_chest;
 class t_button;
 class t_toggle_button;
 
-// The modal result is 0 for the gold and 1 for the experience.
 class t_treasure_chest_window : public t_window
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_gold,
+		k_result_experience
+	};
+
 	t_treasure_chest_window(t_window* parent, t_adv_treasure_chest* chest);
 
 protected:

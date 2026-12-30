@@ -139,7 +139,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			int result = window->run_modal();
 
 			play_music(music);
-			if (result == 0)
+			if (result == t_treasure_chest_window::k_result_gold)
 				player->gain(k_gold, m_gold);
 			else
 			{

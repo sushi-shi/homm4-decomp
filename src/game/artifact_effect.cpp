@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string.h>
 
+#include "artifact_combination.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
 #include "artifact_props.h"
@@ -643,29 +644,29 @@ bool t_combined_effect::read(std::streambuf& stream)
 			{
 			case k_artifact_cloak_of_darkness:
 			case k_artifact_ring_of_light:
-				m_set = 0;
+				m_set = k_combination_light_and_darkness;
 				break;
 			case k_artifact_necklace_of_balance:
 			case k_artifact_flame_of_chaos:
 			case k_artifact_ice_scales:
-				m_set = 1;
+				m_set = k_combination_balance;
 				break;
 			case k_artifact_tiger_armor:
 			case k_artifact_tiger_helm:
 			case k_artifact_frost_hammer:
-				m_set = 2;
+				m_set = k_combination_tiger;
 				break;
 			case k_artifact_harmonic_chainmail:
 			case k_artifact_necklace_of_muses:
 			case k_artifact_aiffes_mandolin:
-				m_set = 3;
+				m_set = k_combination_music;
 				break;
 			case k_artifact_archmages_hat:
 			case k_artifact_staff_of_disruption:
 			case k_artifact_wayfaring_boots:
 			case k_artifact_ring_of_flares:
 			case k_artifact_angelfeather_cloak:
-				m_set = 4;
+				m_set = k_combination_archmage;
 				break;
 			}
 		}

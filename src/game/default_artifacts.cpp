@@ -6,6 +6,7 @@
 
 #include "alignment_relationship.h"
 #include "artifact.h"
+#include "artifact_combination.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
 #include "artifact_props.h"
@@ -699,31 +700,31 @@ static t_artifact_effect* get_combined_effect(int set)
 
 	switch (set)
 	{
-	case 0:
+	case k_combination_light_and_darkness:
 		artifacts.push_back(k_artifact_cloak_of_darkness);
 		artifacts.push_back(k_artifact_ring_of_light);
 		trait << get_cast_once_in_combat(k_spell_guardian_angel, k_artifact_target_owner, 1);
 		break;
-	case 1:
+	case k_combination_balance:
 		artifacts.push_back(k_artifact_necklace_of_balance);
 		artifacts.push_back(k_artifact_flame_of_chaos);
 		artifacts.push_back(k_artifact_ice_scales);
 		trait << get_spell_effect(k_spell_magic_mirror, k_artifact_target_owner);
 		break;
-	case 2:
+	case k_combination_tiger:
 		artifacts.push_back(k_artifact_tiger_armor);
 		artifacts.push_back(k_artifact_tiger_helm);
 		artifacts.push_back(k_artifact_frost_hammer);
 		trait << get_ability(k_ability_regeneration);
 		trait << get_spell_effect(k_spell_dragon_strength, k_artifact_target_owner);
 		break;
-	case 3:
+	case k_combination_music:
 		artifacts.push_back(k_artifact_harmonic_chainmail);
 		artifacts.push_back(k_artifact_necklace_of_muses);
 		artifacts.push_back(k_artifact_aiffes_mandolin);
 		trait << get_spell_attack(k_spell_song_of_peace, true, false, 100);
 		break;
-	case 4:
+	case k_combination_archmage:
 		artifacts.push_back(k_artifact_archmages_hat);
 		artifacts.push_back(k_artifact_staff_of_disruption);
 		artifacts.push_back(k_artifact_wayfaring_boots);
@@ -768,7 +769,7 @@ static t_artifact_trait<t_artifact_type> get_cloak_of_darkness()
 	add_spells(effect, k_town_death);
 	result << effect;
 	result << get_spell_effect(k_spell_protection_from_life, k_artifact_target_owner);
-	result << get_combined_effect(0);
+	result << get_combined_effect(k_combination_light_and_darkness);
 	return result;
 }
 
@@ -785,7 +786,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_light()
 	add_spells(effect, k_town_life);
 	result << effect;
 	result << get_spell_effect(k_spell_protection_from_death, k_artifact_target_owner);
-	result << get_combined_effect(0);
+	result << get_combined_effect(k_combination_light_and_darkness);
 	return result;
 }
 
@@ -797,7 +798,7 @@ static t_artifact_trait<t_artifact_type> get_tiger_armor()
 	result << get_defense(true, true, k_artifact_target_owner, 250);
 	result << get_speed(k_artifact_target_owner, 2);
 	result << get_combat_movement(k_artifact_target_owner, 600);
-	result << get_combined_effect(2);
+	result << get_combined_effect(k_combination_tiger);
 	return result;
 }
 
@@ -809,7 +810,7 @@ static t_artifact_trait<t_artifact_type> get_tiger_helm()
 	result << get_defense(true, true, k_artifact_target_owner, 50);
 	result << get_magic_weapon(5, 0, 1, true, true, k_damage_normal);
 	result << get_ability(k_ability_first_strike_immunity);
-	result << get_combined_effect(2);
+	result << get_combined_effect(k_combination_tiger);
 	return result;
 }
 
@@ -820,7 +821,7 @@ static t_artifact_trait<t_artifact_type> get_frost_hammer()
 
 	result << get_weapon(true, false, 250);
 	result << get_spell_effect(k_spell_freeze, k_artifact_target_owner);
-	result << get_combined_effect(2);
+	result << get_combined_effect(k_combination_tiger);
 	return result;
 }
 
@@ -834,7 +835,7 @@ static t_artifact_trait<t_artifact_type> get_necklace_of_balance()
 	add_spells(effect, k_town_order);
 	add_spells(effect, k_town_chaos);
 	result << effect;
-	result << get_combined_effect(1);
+	result << get_combined_effect(k_combination_balance);
 	return result;
 }
 
@@ -846,7 +847,7 @@ static t_artifact_trait<t_artifact_type> get_aiffes_mandolin()
 	result << get_scroll(k_spell_song_of_peace);
 	result << get_scroll(k_spell_mass_spiritual_fervor);
 	result << get_scroll(k_spell_evil_hour);
-	result << get_combined_effect(3);
+	result << get_combined_effect(k_combination_music);
 	return result;
 }
 
@@ -861,7 +862,7 @@ static t_artifact_trait<t_artifact_type> get_flame_of_chaos()
 	result << effect;
 	result << get_spell_effect(k_spell_protection_from_order, k_artifact_target_owner);
 	result << get_spell_effect(k_spell_cold_resistance, k_artifact_target_owner);
-	result << get_combined_effect(1);
+	result << get_combined_effect(k_combination_balance);
 	return result;
 }
 
@@ -876,7 +877,7 @@ static t_artifact_trait<t_artifact_type> get_ice_scales()
 	result << effect;
 	result << get_spell_effect(k_spell_protection_from_chaos, k_artifact_target_owner);
 	result << get_spell_effect(k_spell_fire_resistance, k_artifact_target_owner);
-	result << get_combined_effect(1);
+	result << get_combined_effect(k_combination_balance);
 	return result;
 }
 
@@ -887,7 +888,7 @@ static t_artifact_trait<t_artifact_type> get_staff_of_disruption()
 
 	result << get_mana(10, 0);
 	result << get_ability(k_ability_ignore_wards);
-	result << get_combined_effect(4);
+	result << get_combined_effect(k_combination_archmage);
 	return result;
 }
 
@@ -898,7 +899,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_flares()
 
 	result << get_mana(10, 0);
 	result << get_spell_cost_effect(k_artifact_target_owner, -2, 0);
-	result << get_combined_effect(4);
+	result << get_combined_effect(k_combination_archmage);
 	return result;
 }
 
@@ -1242,15 +1243,16 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_harmonic_chainmail,
 			get_defense(true, true, k_artifact_target_owner, 150))
 			<< get_spell_effect(k_spell_spiritual_fervor, k_artifact_target_owner)
-			<< get_combined_effect(3),
-		t_artifact_trait<t_artifact_type>(k_artifact_necklace_of_muses, get_mana(15, 5) << get_combined_effect(3)),
+			<< get_combined_effect(k_combination_music),
+		t_artifact_trait<t_artifact_type>(k_artifact_necklace_of_muses,
+			get_mana(15, 5) << get_combined_effect(k_combination_music)),
 		t_artifact_trait<t_artifact_type>(k_artifact_aiffes_mandolin, get_aiffes_mandolin()),
 		t_artifact_trait<t_artifact_type>(k_artifact_necklace_of_balance, get_necklace_of_balance()),
 		t_artifact_trait<t_artifact_type>(k_artifact_flame_of_chaos, get_flame_of_chaos()),
 		t_artifact_trait<t_artifact_type>(k_artifact_ice_scales, get_ice_scales()),
 		t_artifact_trait<t_artifact_type>(k_artifact_archmages_hat, get_mana(10, 2))
 			<< get_spell_effect(k_spell_blur, k_artifact_target_owner)
-			<< get_combined_effect(4),
+			<< get_combined_effect(k_combination_archmage),
 		t_artifact_trait<t_artifact_type>(k_artifact_staff_of_disruption, get_staff_of_disruption()),
 		t_artifact_trait<t_artifact_type>(k_artifact_wayfaring_boots, get_mana(10, 0))
 			<< get_movement(25, true, false)
@@ -1261,12 +1263,12 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_terrain(k_terrain_sand)
 			<< get_terrain(k_terrain_river)
 			<< get_terrain(k_terrain_ice)
-			<< get_combined_effect(4),
+			<< get_combined_effect(k_combination_archmage),
 		t_artifact_trait<t_artifact_type>(k_artifact_ring_of_flares, get_ring_of_flares()),
 		t_artifact_trait<t_artifact_type>(k_artifact_angelfeather_cloak, get_mana(10, 0))
 			<< get_spell_effect(k_spell_flight, k_artifact_target_owner)
 			<< get_cast_once_in_combat(k_spell_celestial_armor, k_artifact_target_owner, 300)
-			<< get_combined_effect(4)};
+			<< get_combined_effect(k_combination_archmage)};
 
 	count = ELEMENTS_OF(k_definitions);
 	return k_definitions;

@@ -132,6 +132,9 @@ impl<'a> Part<'a> for Zero {
 
 choice! {
     /// What an artifact does; `create_effect` at `0x005487e0`. A kind whose use nobody found has only its number.
+    ///
+    /// The name of 11 is wrong: it is the 50% more damage that the Angel's Blade promises against creatures of Death
+    /// (`k_artifact_effect_demon_slayer`), and no combat asks for it.
     pub enum Effect<'a> by u8, "an effect of an artifact" {
         0 "movement" => Movement(Movement),
         1 "aligned_bonus" => AlignedBonus(AlignedBonus),

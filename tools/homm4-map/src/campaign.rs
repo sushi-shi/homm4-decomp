@@ -223,20 +223,20 @@ pub struct PositionChoice<'a> {
 pub struct Position<'a> {
     /// Number of the portrait on its button. The game does not check it.
     pub portrait: i32,
-    /// The words beside the portrait.
+    /// The words that the button shows.
     pub portrait_text: Portrait<'a>,
 }
 
-/// Name and life of the hero on a portrait.
+/// The two texts of a button with a portrait.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Portrait<'a> {
-    /// Those that belong to the portrait.
+    /// The name of the hero whose portrait it is, for both.
     Usual,
     /// Written for this campaign; from version 1.
     Own {
-        /// The name.
+        /// The text for the mouse over the button.
         name: &'a [u8],
-        /// The story of the hero's life.
+        /// The text for a right click.
         biography: &'a [u8],
     },
 }

@@ -54,9 +54,10 @@ impl<'a> Battlefield<'a> {
 
 /// Which cells of a battlefield can be entered.
 ///
-/// A cell is one signed byte: -1 closes it, 0 opens it, 1 makes it open water and 2 closed water. Other values change
-/// nothing. Follows `t_battlefield_passablity_map::read` at `0x00584400`; the values are used by
-/// `t_battlefield::set_preset_passability_maps` at `0x00562c80`.
+/// A cell is one signed byte: -1 closes it to creatures and obstacles, 1 opens it to both, and 2 to creatures alone.
+/// 1 and 2 also make it grass. 0 and all other values change nothing. On a bridge a cell with 0 is closed to creatures
+/// and can get an obstacle, and one with 1 gets none. Follows `t_battlefield_passablity_map::read` at `0x00584400`; the
+/// values are used by `t_battlefield::set_preset_passability_maps` at `0x00562c80`.
 #[derive(Clone, Copy, Debug)]
 pub struct Passability<'a> {
     /// The first number; the game reads it and throws it away.

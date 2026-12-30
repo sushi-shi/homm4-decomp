@@ -334,7 +334,8 @@ pub enum Data<'a> {
     Town {
         /// For a random town, whose kind it has.
         linkage: Option<Linkage<'a>>,
-        /// The spells its mage guild can have, and those it has for sure; not for random towns.
+        /// The spells its mage guild has for sure, and those it can have beside them; not for random towns. A
+        /// conservatory has the two the other way round.
         spells: Option<[SpellSet<'a>; 2]>,
         /// The town.
         town: Town<'a>,
@@ -749,7 +750,8 @@ pub struct RandomMonster<'a> {
     pub events: Option<Events<'a>>,
     /// Whose kind it has.
     pub linkage: Linkage<'a>,
-    /// The least and the greatest number of creatures; nothing if the game chooses. From version 4.
+    /// The least and the greatest strength, as a number of peasants: the game takes other creatures that are together
+    /// worth the experience of so many. Nothing if the game chooses the strength, too. From version 4.
     pub count: Option<(i32, i32)>,
 }
 

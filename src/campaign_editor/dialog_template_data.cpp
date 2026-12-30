@@ -576,7 +576,7 @@ int t_dialog_template_data::find_item(t_dialog_template_data const& data, int id
 	for (int i = 0; true; i++)
 	{
 		if (i >= count)
-			return -1;
+			return k_no_item;
 		if (extended)
 		{
 			if (impl.m_items[i]->m_header.extended.id == id)

@@ -63,7 +63,7 @@ t_ownable_owner_pane::t_ownable_owner_pane(CWnd* parent, t_player_color& owner, 
 	{
 		int item = t_dialog_template_data::find_item(data, k_player_button_ids[player]);
 
-		if (item == -1)
+		if (item == t_dialog_template_data::k_no_item)
 			throw std::runtime_error(k_missing_button_message);
 
 		std::string text;

@@ -9,7 +9,7 @@ namespace dialogs {
 
 enum {
     kLineHeight = kCellHeight, // from one line of a text to the next
-    kRowHeight = 18,           // an item of a list, a tree or a table
+    kRowHeight = kLineHeight,  // an item of a list, a tree or a table: the dialogs have lists for just seven troops
     kComboHeight = 26,         // a closed combo
     kBoxSize = 14,             // the square of a check box
     kBoxGap = 5,               // between it and its text

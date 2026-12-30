@@ -3079,6 +3079,10 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 }
 
+// t_battlefield counts the actions from 1. The first one waits for an answer of its own. The name
+// is ours.
+static unsigned long const k_first_action_id = 1;
+
 VA(0x00634c80, 0x2eb)
 void t_combat_window::net_send_action_started(unsigned long action_id)
 {
@@ -3089,7 +3093,7 @@ void t_combat_window::net_send_action_started(unsigned long action_id)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_action_started);
 
 		put(*message, action_id);
-		if (action_id != 1 && is_local(m_battlefield->get_acting_creature()->get_controller()))
+		if (action_id != k_first_action_id && is_local(m_battlefield->get_acting_creature()->get_controller()))
 			put<long>(*message, m_battlefield->get_random().get_seed());
 		if (!get_network_manager()->send(get_remote_opponent_player_id(), message))
 			show_communications_failure();
@@ -3105,7 +3109,7 @@ void t_combat_window::net_action_started(t_network_message* message)
 {
 	unsigned long action_id = get<unsigned long>(*message);
 
-	if (action_id == 1)
+	if (action_id == k_first_action_id)
 		net_send_first_action_received();
 	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
@@ -3137,7 +3141,7 @@ void t_combat_window::net_send_first_action_received()
 
 void t_combat_window::net_first_action_received(t_network_message* message)
 {
-	m_battlefield->remote_action_started(1);
+	m_battlefield->remote_action_started(k_first_action_id);
 }
 
 VA(0x00635190, 0x25a)

@@ -1125,32 +1125,32 @@ enum	-::t_coliseum_type	src/game/adv_coliseum.cpp	-	keep	the subtypes of the obj
 enum	-::t_movement_booster_type	src/game/adv_move_booster.cpp	-	keep	the subtypes of the object "movement_booster"
 enum	-::t_pathfinder_type	src/game/adv_move_booster.cpp	-	keep	the subtypes of the object "pathfinder"
 enum	-::t_adv_object_image_type	src/game/adv_object_model.cpp	-	keep	the byte in front of a picture: which of the two classes of t_adv_object_image reads it
-enum	-::t_string_column	src/game/adv_object_strings.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_string_column	src/game/adv_object_strings.cpp	-	keep	the numbers of the columns of the table that the unit reads; the headings are "Major Type", "Minor Type", "Subtype", "Keyword" and "Text", and major_subtype() and minor_subtype() of the debug map are what the second and the third become
 enum	t_creature_cheat_column	src/game/adventure_frame.cpp	-	keep	the columns of k_creature_cheats
-enum	-::t_artifact_column	src/game/artifact_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_artifact_column	src/game/artifact_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	-::t_block_opacity	src/game/bitmap_layer.cpp	-	keep	two bits for each 32 pixels, which set_block_alpha() writes and the two draw() with a mask read
 enum	-::t_button_state	src/game/buy_building_window.cpp	-	keep	what set_button_state() of the map finds out
 enum	t_gate_state	src/game/castle_gate.cpp	-	keep	the index of k_damage_keyword, the words for how much of the gate is left
-enum	-::t_grid_color_column	src/game/combat_grid_colors.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_grid_color_column	src/game/combat_grid_colors.cpp	-	keep	the numbers of the columns of the table that the unit reads; its two rows of headings have the words
 enum	-::t_square_column	src/game/combat_grid_colors.cpp	-	keep	the four cells that the table has for each kind of squares
 enum	-::t_weight_column	src/game/combat_obstacle_placer.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	t_weight_section	src/game/combat_obstacle_placer.cpp	-	keep	the three sections of the table, in the order of k_section_keywords
-enum	-::t_ability_column	src/game/creature_ability_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_ability_column	src/game/creature_ability_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	-::t_bank_creature_column	src/game/creature_bank.cpp	-	keep	the three cells that the table creature_banks has for each creature
 enum	-::t_creature_column	src/game/creature_traits.cpp	-	keep	the numbers of the columns of the table that the unit reads
-enum	-::t_hero_column	src/game/default_heroes.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_hero_column	src/game/default_heroes.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	-::t_skill_weight_column	src/game/hero_class_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	-::t_layer_type	src/game/image_sequence.cpp	-	keep	What parse_layer_name finds in the name of a layer
-enum	-::t_help_column	src/game/interface_help.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_help_column	src/game/interface_help.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	t_guild_column	src/game/mage_guild_window.cpp	-	keep	whose magic a column of the guild shows; the second index of k_spell_positions
 enum	-::t_passability_color	src/game/map_renderer.cpp	-	keep	What draw_tile_passability shows in a quarter of the tile
 enum	-::t_combat_place	src/game/network_combat.cpp	-	keep	the number in the message for a town, a garrison or another place
 enum	t_color_channel	src/game/obstacle_brush_layer_colors.cpp	-	keep	red, green and blue as the index of the two colors
-enum	-::t_random_name_column	src/game/random_names.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_random_name_column	src/game/random_names.cpp	-	keep	the numbers of the columns of the table that the unit reads, which has no headings
 enum	t_artifact_points_column	src/game/score_computer.cpp	-	keep	the columns of k_artifact_points
-enum	-::t_skill_column	src/game/skill_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_skill_column	src/game/skill_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	-::t_skill_family_column	src/game/skill_properties.cpp	-	keep	the columns of k_secular_skills and k_magic_skills, one row for each primary skill
-enum	-::t_cost_column	src/game/spell_artifact_cost.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_cost_column	src/game/spell_artifact_cost.cpp	-	keep	the numbers of the columns of the table that the unit reads; its headings have the words
 enum	-::t_spell_column	src/game/spell_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	-::t_conversion_column	src/game/spell_set.cpp	-	keep	the columns of k_version_0_conversion and k_version_1_conversion
 enum	-::t_bridge_type	src/game/stationary_adventure_object.cpp	-	keep	the subtypes of the object "bridge"
@@ -3466,7 +3466,7 @@ enumerator	t_spellbook_window::t_open_mode::k_open_adventure_spells	include/game
 enumerator	t_spellbook_window::t_open_mode::k_open_all_spells	include/game/spellbook_window.h	-	keep	which spells the window offers when it opens: all, those for a combat, those for the adventure map
 enumerator	t_spellbook_window::t_open_mode::k_open_combat_spells	include/game/spellbook_window.h	-	keep	which spells the window offers when it opens: all, those for a combat, those for the adventure map
 enumerator	t_spellbook_window::t_result::k_result_cast	include/game/spellbook_window.h	text: cast	keep	cast_spell_click(), which keeps the spell
-enumerator	t_spellbook_window::t_result::k_result_close	include/game/spellbook_window.h	text: close	keep	close_click() and close_dialog(); the callers on the map, of an army and of the kingdom overview ask for it and cast nothing
+enumerator	t_spellbook_window::t_result::k_result_close	include/game/spellbook_window.h	text: close	keep	close_click() and close_dialog(); the callers on the map, in a combat, of an army and of the kingdom overview ask for 0 and cast nothing
 enumerator	t_spellbook_window::t_tab::k_tab_adventure	include/game/spellbook_window.h	text: adventure	keep	the tab with the button and the hot key of that name
 enumerator	t_spellbook_window::t_tab::k_tab_all	include/game/spellbook_window.h	text: all	keep	the tab with the button and the hot key of that name
 enumerator	t_spellbook_window::t_tab::k_tab_blessings	include/game/spellbook_window.h	text: blessings	keep	the tab with the button and the hot key of that name
@@ -4171,7 +4171,7 @@ constant	k_metatile_texture_full_size	include/game/metatile_texture.h	-	native	T
 constant	k_gold_income	include/game/mine.h	-	keep	what a gold mine or vein adds with add_to_total_income()
 constant	k_material_income	include/game/mine.h	-	keep	what any other mine or vein adds with add_to_total_income()
 constant	k_no_port	include/game/network_game_info.h	-	keep	t_host_game writes it when it hides the line for the port
-constant	k_all_network_players	include/game/network_manager.h	-	keep	send() gives its number to DirectPlay, whose header calls the 0 DPNID_ALL_PLAYERS_GROUP; the chat shows "everyone" for it
+constant	k_all_network_players	include/game/network_manager.h	-	keep	send() gives its number to DirectPlay, whose header calls the 0 DPNID_ALL_PLAYERS_GROUP; the chat has the text "multiplayer_chat_everyone" for it
 constant	k_no_network_player	include/game/network_manager.h	-	keep	t_network_manager and t_player have it before a player is there, and t_network_player_map leaves out a setup with it
 constant	k_no_async_operation	include/game/network_peer.h	-	keep	cancel_async_operation() does nothing for it; t_network_manager has it while no search or connection runs
 constant	k_unlimited_patrol_radius	include/game/patrol_radius.h	-	keep	is_in_patrol_radius() lets every point through for it; the slider of the editor gives it at its last place

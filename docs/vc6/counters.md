@@ -52,6 +52,9 @@ further the record of `t_marker` lies (`homm4 order --states` records these).
   enumeration, a prototype. So a function that asks for some names more says that some of those are missing, not which.
 - **The numbers can.** Few declarations move them, and nearly all of those leave something else in the object: an initializer, a guard, an
   instance of a template. The debug build of 2002 has them for the game's headers.
+- **A number is known up to its look-alikes.** The hash of the name takes the digits with the weights 1, 4 and 16 and a little, so `$S46`, `$S52` and
+  `$S58` have one place, and half of all numbers share theirs with the one 6 or 60 further. The 900 numbers of three digits have 163 places, the 90
+  of two have 42. So "9 fewer" and "51 more" are one answer, not two.
 - **The memory is like the names**, only finer.
 
 A control on a function of the game's: `get_town_type_name` of `town_properties` in the editor turns with the names alone. With 19 typedefs behind
@@ -102,6 +105,41 @@ none and keep it: `obstacle_paint_brush_list` by the table, `obstacle_paint_brus
 `map_sizes` because the initializer of `<string>` that the startup table has for it comes from nothing else. With that `t_editor_adventure_map::read` (0x54fdd0) is exact, and no function of these units changed otherwise. The order of the classes neither speaks
 for it nor against it: 104 of the 143 pairs that these units show stand right either way.
 
+## Numbers inside of a source
+
+A number that is spent behind the headers shows where the text of a source differs. Two witnesses give the original's numbers there: the initializers
+`_$E` of the map of 2002 (`homm4 debug-map --numbers UNIT`, "Ours are from the text of ..."), and the places of the guards in `.bss` of the editor.
+A completed class with one static member or an inline function with a static takes a number where it stands and leaves nothing else, so its
+**place in the source** shows there and nowhere in the code.
+
+`map_renderer` was solved so. Its guards, in the order of the text, and what each has:
+
+| Guard in | ours before | 2002 | the editor's `.bss` allows | now |
+| --- | ---: | ---: | --- | ---: |
+| `t_shroud_bitmap::init` | 39 | 39 | 39, 45, 51 | 39 |
+| constructor of `t_border_frame_layers` | 41 | 42 | 41 to 43, 46, 49 | 42 |
+| constructor of `t_margin_texture_layers` | 43 | 44 | 38, 40, 44, 50 | 44 |
+| `get_internal_map_list` | 47 | 48 | 47 to 51, 53 to 57 | 48 |
+| `compute_tile_passability_info`, only in Complete | 50 | | 49 to 51, 53, 55 to 59 | 50 |
+| `draw_tile_passability` | 51 | 50 | 48, 49, 51, 54, 55, 57 | 51 |
+| `dirty(t_screen_rect const&)` | 54 | 55 | 51, 53, 56, 62 | 54 |
+| `dirty(t_clip_list const&)` | 56 | 57 | 52, 53, 58, 64 | 56 |
+
+2002's numbers, with the one that Complete's new static takes, satisfy all eight. Ours spent number 49 on `get_shroud_texture()`, an inline function with a
+static, which stood among the functions that draw. It belongs directly behind the class that it returns, in front of the frame of the map, and there it stands
+now. **Open:** two numbers more between `draw_tile_passability` and `dirty`: a completed `std::map` or `std::set`, or two inline functions with a static,
+that nothing uses. With them all eight guards stand in the original's order.
+
+In `abstract_adventure_map` the editor's six known variables stand at their addresses with one shift alone, 1 more in front of
+`apply_height_map` (of 2,545 shifts tried 1, 1,107 and 1,161 do it). The headers that the unit shares with `draw_terrain`, `transitions`, `transition_mask`,
+`transition_calculator`, `draw_adventure_tile` and `metatile_map` do not hold it, since those have all numbers of 2002. So it is one completed
+`t_copy_on_write_ptr` or one inline static in the text of the unit, and nothing names it.
+
 **What the numbers of the windows say is not known.** The first object of the program asks for the Toolkit's library behind `<string>`, so the real `stdafx.h`
 read the Toolkit's headers, which we do not have. Each class of MFC's kind has one to three static members, so the guards of all units with
-`stdafx.h` have numbers that are some hundreds too low with us, and their names say nothing until that sum is known.
+`stdafx.h` have numbers that are too low with us by a sum that nobody knows.
+
+The windows cannot tell the sum either. For each of 2,700 sums the whole `.bss` of all units with `stdafx.h` was laid out and compared with the original's
+addresses. The best sum for the units that do not read our stand-in for the Toolkit's header is 183, and with the units shifted against each other at random a sum as
+good appears in 14 of 100 runs; for the units that read it in 90 of 100. Most of the guards there stand in functions whose names are ours. `main_frame` and `map_window` each
+get two more guards in order with 10 fewer or 50 more, one answer as said above, and no variable more at its address: by chance.

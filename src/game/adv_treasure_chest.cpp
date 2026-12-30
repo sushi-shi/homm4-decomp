@@ -22,11 +22,12 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "treasure_chest_window.h"
+#include "treasure_subtype.h"
 
 namespace
 {
 	DATA_AT(0x00a97f6c)
-	t_object_registration<t_adv_treasure_chest> const k_registration(k_adv_object_treasure, 2);
+	t_object_registration<t_adv_treasure_chest> const k_registration(k_adv_object_treasure, k_treasure_chest_subtype);
 }
 
 VA(0x004748c0, 0x118)

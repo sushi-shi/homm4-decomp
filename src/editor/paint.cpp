@@ -308,7 +308,7 @@ void editor::clear_obstacle_areas(t_document& document)
 			continue;
 		if (!saved)
 		{
-			document.remember();
+			document.remember_all();
 			saved = true;
 		}
 		map.erase_obstacle_area();

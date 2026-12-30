@@ -417,7 +417,7 @@ namespace editor
 	{
 		if (auto options = new_map_options(false))
 		{
-			m_document->insert(t_editor_adventure_map(options->size, options->levels));
+			m_document->add(t_editor_adventure_map(options->size, options->levels));
 			reset_view();
 		}
 	}
@@ -437,11 +437,7 @@ namespace editor
 	{
 		if (auto path = choose_file("Import Scenario", false))
 		{
-			auto campaign = open_campaign(*path);
-
-			if (campaign->get_map_count() != 1)
-				throw std::runtime_error("Choose a file with a single scenario.");
-			m_document->insert(campaign->get_map(campaign->get_map_id(0)));
+			m_document->add(open_scenario(*path)->get_map());
 			reset_view();
 		}
 	}

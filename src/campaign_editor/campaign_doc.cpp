@@ -35,6 +35,7 @@
 #include "format_string.h"
 #include "hero_class_properties.h"
 #include "installed_expansion.h"
+#include "map_level.h"
 #include "map_sizes.h"
 #include "map_window.h"
 #include "mfc_file_buffer.h"
@@ -1980,7 +1981,7 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 			t_level_map_point_2d pos = map.get_object_pos(id);
 
 			next = map.get_next_object_id(id);
-			if (pos.level == 1)
+			if (pos.level == k_map_level_underground)
 			{
 				notify(impl.m_viewers, t_on_removing_adv_object(map_id, id));
 				std::auto_ptr<t_editor_adv_object> object(remove_map_object(map, id));
@@ -1990,7 +1991,7 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 		}
 		if (map.has_obstacle_area())
 		{
-			t_level_map_point_2d point(0, 0, 1);
+			t_level_map_point_2d point(0, 0, k_map_level_underground);
 
 			for (point.row = 0; !obstacle_area_changed && point.row < map.get_size(); ++point.row)
 			{

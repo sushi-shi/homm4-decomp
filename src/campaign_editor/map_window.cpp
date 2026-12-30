@@ -30,6 +30,7 @@
 #include "idle_processor.h"
 #include "isometric_map.h"
 #include "main_frame.h"
+#include "map_level.h"
 #include "map_renderer.h"
 #include "mfc_dc_state.h"
 #include "mfc_dib_section.h"
@@ -3923,7 +3924,7 @@ void t_map_window::OnViewUnderground()
 	t_impl& impl = *m_impl;
 
 	if (impl.m_adventure_map.get_num_levels() > 1)
-		impl.m_client.on_view_level_changed(*this, impl.m_renderer->get_view_level() == 0);
+		impl.m_client.on_view_level_changed(*this, impl.m_renderer->get_view_level() == k_map_level_surface);
 }
 
 VA(0x005ee140, 0x3d)
@@ -3932,7 +3933,7 @@ void t_map_window::OnUpdateViewUnderground(CCmdUI* pCmdUI)
 	t_impl& impl = *m_impl;
 
 	pCmdUI->Enable(impl.m_adventure_map.get_num_levels() > 1);
-	pCmdUI->SetCheck(impl.m_renderer->get_view_level() != 0);
+	pCmdUI->SetCheck(impl.m_renderer->get_view_level() != k_map_level_surface);
 }
 
 VA(0x005ee180, 0x1d)

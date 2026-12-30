@@ -33,6 +33,7 @@
 #include "draw_adventure_tile.h"
 #include "enum_operators.h"
 #include "footprint.h"
+#include "map_level.h"
 #include "obstacle_brush_layer_colors.h"
 #include "obstacle_brush_layer_map.h"
 #include "player_color.h"
@@ -547,7 +548,7 @@ VA(0x007a0120, 0x22a)
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client,
                                     t_abstract_adventure_map const& adventure_map, int team)
 	: m_renderer(renderer), m_client(client), m_map(adventure_map), m_map_data_map(get_map_data_map_ptr()),
-	  m_viewport_rect(0, 0, 0, 0), m_view_level(0), m_team_view(team)
+	  m_viewport_rect(0, 0, 0, 0), m_view_level(k_map_level_surface), m_team_view(team)
 {
 	m_map_data = m_map_data_map->find(&m_map);
 	if (m_map_data == m_map_data_map->end())

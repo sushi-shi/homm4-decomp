@@ -44,6 +44,7 @@
 #include "format_string.h"
 #include "handler.h"
 #include "installed_expansion.h"
+#include "map_level.h"
 #include "mfc_control_item_insert_failure.h"
 #include "mfc_dc_state.h"
 #include "minimization_noticer.h"
@@ -1227,9 +1228,10 @@ void t_main_frame::on_add_second_level()
 		                   MB_OKCANCEL))
 		{
 		case IDOK:
-			if (m_view->get_view_level() == 1)
-				on_view_level_changed(*m_view, 0);
-			if (m_find_start_id != k_no_object && adventure_map.get_object_pos(m_find_start_id).level == 1)
+			if (m_view->get_view_level() == k_map_level_underground)
+				on_view_level_changed(*m_view, k_map_level_surface);
+			if (m_find_start_id != k_no_object
+			    && adventure_map.get_object_pos(m_find_start_id).level == k_map_level_underground)
 				m_find_start_id = k_no_object;
 			m_view->set_num_levels(1);
 			break;

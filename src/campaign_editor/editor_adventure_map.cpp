@@ -33,6 +33,7 @@
 #include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "isometric_map.h"
+#include "map_level.h"
 #include "map_size.h"
 #include "map_version.h"
 #include "owned_ptr.h"
@@ -439,7 +440,7 @@ namespace
 		{
 			t_level_map_point_2d point;
 
-			point.level = 1;
+			point.level = k_map_level_underground;
 			for (point.row = 0; point.row < m_tiles.get_size(); point.row++)
 			{
 				int const row_end = m_tiles.get_row_end(point.row);
@@ -2081,7 +2082,7 @@ t_editor_adventure_map::t_editor_adventure_map(int size, int num_levels)
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
-		t_terrain_type const terrain = point.level == 0 ? k_terrain_grass : k_terrain_subterranean;
+		t_terrain_type const terrain = point.level == k_map_level_surface ? k_terrain_grass : k_terrain_subterranean;
 		int const            map_size = get_size();
 
 		for (point.row = 0; point.row < map_size; point.row++)
@@ -3134,7 +3135,7 @@ void t_editor_adventure_map::set_num_levels(int num_levels)
 		t_level_map_point_2d point;
 		int const            size = get_size();
 
-		point.level = 1;
+		point.level = k_map_level_underground;
 		for (point.row = 0; point.row < size; point.row++)
 		{
 			int row_start = get_row_start(point.row);

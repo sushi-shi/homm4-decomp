@@ -21,6 +21,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_window.h"
+#include "map_level.h"
 #include "mini_map_renderer.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
@@ -1264,7 +1265,7 @@ void t_view_world_dialog::t_impl::ok_clicked(t_button* button)
 VA(0x00701800, 0x52)
 void t_view_world_dialog::t_impl::view_level_clicked(t_button* button)
 {
-	int level = m_map_pane->get_view_level() == 0;
+	int level = m_map_pane->get_view_level() == k_map_level_surface;
 
 	m_surface_button->set_visible(level > 0);
 	m_underground_button->set_visible(level <= 0);

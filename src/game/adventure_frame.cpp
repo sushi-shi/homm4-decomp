@@ -78,6 +78,7 @@
 #include "kingdom_overview_window.h"
 #include "main_menu.h"
 #include "main_window.h"
+#include "map_level.h"
 #include "memory_manager.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -2724,7 +2725,7 @@ void t_adventure_frame::update_buttons()
 			m_underground_button->enable(false);
 		}
 	}
-	else if (m_map_window->get_view_level() == 0)
+	else if (m_map_window->get_view_level() == k_map_level_surface)
 	{
 		if (m_surface_button)
 			m_surface_button->set_visible(false);
@@ -5373,7 +5374,7 @@ void t_adventure_frame::set_view_level(int level)
 			m_surface_button->set_visible(false);
 		return;
 	}
-	if (level == 1)
+	if (level == k_map_level_underground)
 	{
 		if (m_surface_button)
 		{
@@ -5876,7 +5877,7 @@ VA(0x004c6620, 0x9d)
 void t_adventure_frame::hide_player_info()
 {
 	set_team_view(k_team_view_nothing);
-	set_view_level(0);
+	set_view_level(k_map_level_surface);
 	assert(m_map_window != NULL);
 	m_map_window->move_view(t_screen_point(0, 0));
 	m_materials.set_visible(false);

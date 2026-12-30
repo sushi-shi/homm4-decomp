@@ -13,6 +13,7 @@
 #include "adventure_path_finder.h"
 #include "army.h"
 #include "creature_array.h"
+#include "map_level.h"
 #include "object_registration.h"
 #include "player.h"
 #include "simple_dialog.h"
@@ -118,11 +119,11 @@ void t_adv_subterranean_gate::calculate_pairs(t_adventure_map* map)
 	for (upper = gates.begin(); upper != gates.end(); upper++)
 	{
 		(*upper)->m_exit = NULL;
-		if ((*upper)->get_position().level != 0)
+		if ((*upper)->get_position().level != k_map_level_surface)
 			continue;
 		for (lower = gates.begin(); lower != gates.end(); lower++)
 		{
-			if ((*lower)->get_position().level != 1)
+			if ((*lower)->get_position().level != k_map_level_underground)
 				continue;
 			pairs.push_back(t_gate_pair(*upper, *lower));
 		}

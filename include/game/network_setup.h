@@ -38,6 +38,12 @@ struct t_saved_game_header;
 class t_network_setup : public t_window, public t_network_message_processor
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_back, // also if the player is excluded or the host has left
+		k_result_begin
+	};
+
 	// The line of the dialog that shows a player.
 	class t_player_panel
 	{

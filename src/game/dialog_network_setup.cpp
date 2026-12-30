@@ -200,7 +200,7 @@ void t_network_setup::initialize(t_window* parent)
 VA(0x006dd7b0, 0x282)
 void t_network_setup::begin(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 
 	t_network_peer* peer = get_network_manager()->get_peer();
 
@@ -254,7 +254,7 @@ void t_network_setup::on_close()
 {
 	t_window::on_close();
 	get_network_manager()->remove_message_processor(this);
-	if (m_modal_result != 0)
+	if (m_modal_result != k_result_back)
 		store_player_setup();
 }
 

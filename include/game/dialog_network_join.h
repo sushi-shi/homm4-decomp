@@ -48,6 +48,11 @@ struct t_server_info
 class t_network_join : public t_window, public t_network_message_processor
 {
 public:
+	enum t_result // what run_modal() returns, 0 without a game to join; the name is ours
+	{
+		k_result_join = 1
+	};
+
 	t_network_join(t_window* parent);
 
 	std::string const& get_password() const;

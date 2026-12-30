@@ -67,7 +67,7 @@ void t_network_direct_connect::ok_clicked(t_button* button)
 {
 	m_ip_address = m_ip_address_window->get_text();
 	set_config_value(k_ip_address_value_name.c_str(), m_ip_address);
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 

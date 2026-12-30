@@ -428,7 +428,7 @@ void t_network_join::join_clicked(t_button* button)
 	get_network_manager()->terminate();
 	set_config_value(k_player_name_value, name);
 	m_password = m_password_edit->get_text();
-	m_modal_result = 1;
+	m_modal_result = k_result_join;
 	close();
 }
 

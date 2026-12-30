@@ -257,7 +257,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		int                          player_number = get<signed char>(stream);
-		t_creature_array_wrapper_ptr army(context->create_army(i != 0, map, player_number));
+		t_creature_array_wrapper_ptr army(context->create_army(i != k_combat_side_attacker, map, player_number));
 
 		if (!army->read(stream))
 			return false;

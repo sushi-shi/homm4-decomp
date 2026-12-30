@@ -4607,16 +4607,20 @@ void supplement_army(t_town& town, t_creature_array& army, t_creature_array& oth
 VA(0x00489980, 0x198)
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender)
 {
-	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
+	t_creature_array*    armies[k_combat_side_count] = { const_cast<t_creature_array*>(attacker),
+	                                                     const_cast<t_creature_array*>(defender) };
 	t_combat_escape_data escape_data;
 
-	escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), NULL, NULL);
+	escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, armies[k_combat_side_defender]->get_position(),
+	                       NULL, NULL);
 
-	t_simulated_combat combat(*armies[0], armies[0]->get_owner(), attacker->get_magic_dampener_bonus(), *armies[1],
-	                          armies[1]->get_owner(), defender->get_magic_dampener_bonus(), *armies[0]->get_map(),
-	                          armies[1]->get_position(), NULL, escape_data);
+	t_simulated_combat combat(*armies[k_combat_side_attacker], armies[k_combat_side_attacker]->get_owner(),
+	                          attacker->get_magic_dampener_bonus(), *armies[k_combat_side_defender],
+	                          armies[k_combat_side_defender]->get_owner(), defender->get_magic_dampener_bonus(),
+	                          *armies[k_combat_side_attacker]->get_map(), armies[k_combat_side_defender]->get_position(), NULL,
+	                          escape_data);
 
-	set_combat_effectiveness(combat, *armies[0], *armies[1]);
+	set_combat_effectiveness(combat, *armies[k_combat_side_attacker], *armies[k_combat_side_defender]);
 	combat.run();
 	return combat.query_combat_value();
 }
@@ -4624,17 +4628,19 @@ float value_of_combat(t_creature_array const* attacker, t_creature_array const* 
 VA(0x00489b40, 0x1bc)
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker)
 {
-	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
+	t_creature_array*    armies[k_combat_side_count] = { const_cast<t_creature_array*>(attacker),
+	                                                     const_cast<t_creature_array*>(defender) };
 	t_adv_map_point      position = at_attacker ? attacker->get_position() : defender->get_position();
 	t_combat_escape_data escape_data;
 
-	escape_data.find_towns(armies[0]->get_map(), armies, position, NULL, NULL);
+	escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, position, NULL, NULL);
 
-	t_simulated_combat combat(*armies[0], armies[0]->get_owner(), attacker->get_magic_dampener_bonus(), *armies[1],
-	                          armies[1]->get_owner(), defender->get_magic_dampener_bonus(), *armies[0]->get_map(), position, NULL,
-	                          escape_data);
+	t_simulated_combat combat(*armies[k_combat_side_attacker], armies[k_combat_side_attacker]->get_owner(),
+	                          attacker->get_magic_dampener_bonus(), *armies[k_combat_side_defender],
+	                          armies[k_combat_side_defender]->get_owner(), defender->get_magic_dampener_bonus(),
+	                          *armies[k_combat_side_attacker]->get_map(), position, NULL, escape_data);
 
-	set_combat_effectiveness(combat, *armies[0], *armies[1]);
+	set_combat_effectiveness(combat, *armies[k_combat_side_attacker], *armies[k_combat_side_defender]);
 	combat.run();
 	return combat.query_value_drop();
 }

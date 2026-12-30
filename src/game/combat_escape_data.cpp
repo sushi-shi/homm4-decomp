@@ -194,8 +194,9 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 			town_ids[i + k_town_for_gate] = read_adventure_global_id(stream);
 		}
 	}
-	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents
-	    || town_gate_status[1] == k_town_gate_object_prevents)
+	if (retreat_status[k_combat_side_defender] == k_escape_object_prevents
+	    || surrender_status[k_combat_side_defender] == k_escape_object_prevents
+	    || town_gate_status[k_combat_side_defender] == k_town_gate_object_prevents)
 	{
 		if (!::read(stream, object_type))
 			return false;
@@ -244,8 +245,9 @@ bool t_combat_escape_data::write(std::streambuf& stream) const
 			write_adventure_global_id(stream, town_ids[i + k_town_for_gate]);
 		}
 	}
-	if (retreat_status[1] == k_escape_object_prevents || surrender_status[1] == k_escape_object_prevents
-	    || town_gate_status[1] == k_town_gate_object_prevents)
+	if (retreat_status[k_combat_side_defender] == k_escape_object_prevents
+	    || surrender_status[k_combat_side_defender] == k_escape_object_prevents
+	    || town_gate_status[k_combat_side_defender] == k_town_gate_object_prevents)
 	{
 		if (!::write(stream, object_type))
 			return false;

@@ -12,6 +12,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "combat_escape_data.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "creature_select_window.h"
 #include "external_string.h"

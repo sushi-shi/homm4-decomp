@@ -15,6 +15,7 @@
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"
 #include "combat_results_listener.h"
+#include "combat_side.h"
 #include "combat_window.h"
 #include "external_string.h"
 #include "network_combat.h"
@@ -108,7 +109,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	{
 		if (!m_is_remote)
 		{
-			t_creature_array* armies[2] = {m_context->get_attacker(), m_context->get_defender()};
+			t_creature_array* armies[k_combat_side_count] = {m_context->get_attacker(), m_context->get_defender()};
 
 			m_escape_data.find_towns(map, armies, m_context->get_location(), m_context->get_town(), m_context->get_garrison());
 		}

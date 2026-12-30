@@ -58,7 +58,7 @@ void t_combat_results_listener::set_default_results()
 	strip_artifacts(defender, m_artifacts);
 
 	t_creature_array* losses = m_context.get_losses();
-	t_creature_array& defender_losses = losses[1];
+	t_creature_array& defender_losses = losses[k_combat_side_defender];
 
 	defender_losses.clear();
 	defender.swap_creatures(defender_losses);
@@ -78,7 +78,7 @@ void t_combat_results_listener::apply_results()
 	m_results_applied = true;
 
 	t_creature_array* losses = m_context.get_losses();
-	t_creature_array* armies[2] = { m_context.get_attacker(), m_context.get_defender() };
+	t_creature_array* armies[k_combat_side_count] = { m_context.get_attacker(), m_context.get_defender() };
 	t_player*         players[k_combat_side_count];
 	int               i;
 

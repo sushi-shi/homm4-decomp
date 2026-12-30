@@ -37,8 +37,7 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 //     | version | size | tile height | width | height | last row | the one before | ...
 //     +---------+------+-------------+-------+--------+----------+----------------+-----
 //
-// Width and height are those of the view. A cell has one byte, whose meaning stands at
-// t_battlefield::set_preset_passability_maps.
+// Width and height are those of the view. A cell has one byte, a t_preset_cell.
 VA(0x00584400, 0x170)
 void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 {
@@ -48,7 +47,7 @@ void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 	t_screen_point view_size;
 
 	stream >> view_size;
-	initialize(size, tile_height, view_size, 0);
+	initialize(size, tile_height, view_size, k_preset_cell_outside);
 
 	t_map_point_2d point;
 

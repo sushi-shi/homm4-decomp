@@ -780,9 +780,9 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 	}
 }
 
-// What the map of a preset battlefield says of a cell: 1 can be entered or get an obstacle, 2 can
-// only be entered, -1 neither, and 0 says nothing. On a bridge the cells with 0 are those beside
-// it: they cannot be entered and may get obstacles, and those with 1 get none.
+// Two ships have a map each, in which the cells of the other one lie outside, and are left as they
+// are. The map of a bridge has the cells beside it outside: they cannot be entered and may get
+// obstacles, while the open ones get none.
 VA(0x00562c80, 0x204)
 void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
 {
@@ -814,7 +814,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 			{
 				switch (*passability)
 				{
-				case 0:
+				case k_preset_cell_outside:
 					if (on_bridge)
 					{
 						cell->set_forbidden(true);
@@ -822,18 +822,18 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 						cell->set_obstacle_allowed(true);
 					}
 					break;
-				case -1:
+				case k_preset_cell_blocked:
 					cell->set_forbidden(true);
 					cell->set_no_grid(true);
 					cell->set_obstacle_allowed(false);
 					break;
-				case 1:
+				case k_preset_cell_open:
 					cell->set_terrain_type(k_terrain_grass, 0);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(!on_bridge);
 					break;
-				case 2:
+				case k_preset_cell_no_obstacle:
 					cell->set_terrain_type(k_terrain_grass, 0);
 					cell->set_forbidden(false);
 					cell->set_no_grid(false);

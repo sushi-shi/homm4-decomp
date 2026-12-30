@@ -266,11 +266,11 @@ t_battlefield_preset_map::~t_battlefield_preset_map()
 // Dead in retail (never called): makes the map of an empty battlefield of this size.
 //
 // Evidence: size and all calls are those of the debug build.
-// Chosen for the match, not proven: the value of a cell. 0 is what t_battlefield passes over.
+// Chosen for the match, not proven: the value of a cell, which t_battlefield passes over.
 void t_battlefield_preset_map::initialize_passability_map(int size, int tile_height, t_screen_point const& view_size)
 {
 	m_passability_map = NULL;
-	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, 0);
+	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, k_preset_cell_outside);
 }
 
 // Dead in retail (never called).

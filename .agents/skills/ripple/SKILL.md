@@ -45,9 +45,8 @@ Before it, build the editor's objects with `homm4 --image editor build`: the
 generator takes the tables of the editor's libraries from them. The checks
 prove that a fresh clone of the generated tree builds the byte-exact game and
 the byte-exact campaign editor (`nix run .#exact`, each with the SHA-256 of
-`config/project.toml`) and that the usual build of each links. The exact
-editor fails until its forced link gives the original; do not take the check
-out to get an export through. On a failure the local source branch is put
+`config/project.toml`) and that the usual build of each links. Do not take a
+check out to get an export through. On a failure the local source branch is put
 back and the clone stays under `build/ripple/export-*/clone`: find the cause
 there, fix it in the decomp source or the generator (`scripts/homm4/clean`)
 on decomp, merge it and export again. Never commit to the source branch.

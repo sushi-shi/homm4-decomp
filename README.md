@@ -103,8 +103,9 @@ homm4 --image editor link-diff
 
 The result and the linker's map are in `build/editor/link/`. The editor uses your
 original executable for the two commercial Stingray libraries and binary resources.
-The [link guide](docs/tooling/images.md#linking-the-editor) explains the inputs and
-the [remaining differences](docs/todos/editor-image.md#the-link). The function scores
+The [link guide](docs/tooling/images.md#linking-the-editor) explains the inputs.
+`homm4 --image editor link --exact` gives the original file, byte for byte, with the
+[decisions LINK is told](config/exact/editor). The function scores
 above cover the compiled sources. They exclude Objective Toolkit and Foundation.
 
 ## Working on a function

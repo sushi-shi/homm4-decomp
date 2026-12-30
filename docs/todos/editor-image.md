@@ -113,19 +113,21 @@ does the Rich header with its 1,538 objects by compiler. What decides this is in
 [editor-libraries.md](../reference/editor-libraries.md#the-order-of-loading).
 The entire resource section agrees, including the 357 compiled resources and padding.
 
-The file still differs. Separate the remaining work into three measurements.
+The forced link, `homm4 --image editor link --exact`, gives the original file, all 4,513,792 bytes
+(SHA-256 `5deed9f1...ced56f`). It tells LINK what the tables of
+[config/exact/editor](../../config/exact/editor) hold: which copy of equal functions goes first, the order
+of sections where LINK's is chance, and the places of uninitialized variables. The stock link beside it
+tells LINK nothing and differs by these decisions alone.
 
-1. For the compiled sources check current function bytes and the functions the compiler
-   omitted from the expected object. Use `homm4 --image editor status functions --non-exact --cur`
-   and the unit's missing and extra reports.
-2. Use `homm4 --image editor link-diff UNIT` to distinguish changed object order,
-   different folds and different lengths. Check library selection and section order
-   against the program's layout before recording a linker decision. Keep one source
-   definition for each operation even when the linker folded several copies.
-3. Compare headers, exception data, addresses, imports and sections with
-   `homm4 --image editor link-diff --write`. Record the first difference that still
-   requires a linker decision. Compare every byte, including padding and resources,
-   before reporting an exact link.
+What is open there is to make the tables shorter from the source:
+
+1. `homm4 --image editor link-diff --shifts 0` names the causes of the stock link's differences:
+   order, thunks and folds.
+2. [The order of sections](order-of-sections.editor.md) lists each row of the order table with what
+   is known of its cause.
+3. The places of variables in `.bss` follow from the numbers the compiler gives to names
+   ([counters.md](../vc6/counters.md)). Which headers `stdafx.h` reads in which order is chosen, not
+   proven, and 24 bytes behind `editor_gateway` belong to a variable that ours lacks.
 
 ## Smaller things
 

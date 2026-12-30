@@ -11,24 +11,10 @@ namespaces).
 
 ## Where it stands
 
-The campaign document, map window and both halves of the script editor now have sources.
-Each row below records a separate VC6 comparison of one unit, including its call and data
-references and exception handling. The [shared units](editor-image.md) use the same source
+All 14,301 functions of the editor are exact in one build, and its forced link is the original
+file ([the link](editor-image.md#the-link)). Each function was compared with its call and data
+references and its exception handling. The [shared units](editor-image.md) use the same source
 files as the game.
-
-| Unit | Functions exact |
-| --- | ---: |
-| `editor_script_expression_subtypes` | 179 / 179 |
-| `editor_script_target_names` | 5 / 5 |
-| `editor_script_action_subtypes` | 269 / 269 |
-| `create_script_expression` | 782 / 782 |
-| `create_script_action` | 855 / 855 |
-| `campaign_doc` | 311 / 313 |
-| `rock_terrain` | 51 / 51 |
-| `map_window` | 233 / 238 |
-| `adv_object_listing_window_base` | 201 / 205 |
-| `edit_adventure_map` | 499 / 499 |
-| `map_renderer` | 221 / 221 |
 
 Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and
 `homm4 --image editor status functions --unit UNIT --non-exact --cur` after building a unit.
@@ -72,12 +58,9 @@ functions matched in the game with the vector set's range insertion and the bitm
    members of a dialog in `dialogs.tsv` there.
 3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
 
-The [current ledger](../../config/match_baseline.editor.tsv) and the missing-function
-reports take precedence over the historical groups below. The campaign document
-has two small library functions missing in its object. Check their actual owners
-in the editor link. The map window and palette controls still need instruction
-matches. See [the link](editor-image.md#the-link) and the
-[Stingray inputs](objective-toolkit.md) for the next steps.
+The [current ledger](../../config/match_baseline.editor.tsv) takes precedence over the
+historical groups below, which are the inventory of addresses. See [the link](editor-image.md#the-link)
+and the [Stingray inputs](objective-toolkit.md) for what is open.
 
 ## small own objects without templates
 

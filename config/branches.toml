@@ -55,8 +55,7 @@ name = "default build of the campaign editor"
 run = ["nix", "run", ".", "--", "{exe:editor-3_0}"]
 needs = "src/campaign_editor"
 
-# This one fails, and the export with it, until `homm4 --image editor link
-# --exact` gives the original.
+# It needs what `homm4 --image editor link --exact` gives here: the original.
 [[edge.check]]
 name = "byte-exact campaign editor"
 run = ["nix", "run", ".#exact", "--", "{exe:editor-3_0}"]

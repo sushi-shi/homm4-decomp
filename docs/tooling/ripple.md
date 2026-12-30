@@ -85,7 +85,7 @@ compiler variables cannot stand in for the flake's.
 | decomp -> source | `nix run .#exact -- heroes4.exe` writes `heroes4-gog.exe` with the digest of the original | the exact build of a fresh clone gives the original, byte for byte |
 | decomp -> source | `nix run . -- heroes4.exe` | the usual build, which tells LINK nothing, links |
 | decomp -> source | `nix run . -- campaign_editor.exe` | so does that of the campaign editor, with nothing of the game's executable |
-| decomp -> source | `nix run .#exact -- campaign_editor.exe` writes `campaign_editor.exe` with the digest of the original | the exact build gives the original editor, byte for byte. It fails, and the export with it, until `homm4 --image editor link --exact` does |
+| decomp -> source | `nix run .#exact -- campaign_editor.exe` writes `campaign_editor.exe` with the digest of the original | the exact build gives the original editor, byte for byte, as `homm4 --image editor link --exact` does here |
 | source -> engine | `nix run . -- heroes4.exe` | the engine builds with Visual C++ 6.0 |
 | source -> engine | `nix run . -- campaign_editor.exe` | so does its campaign editor, which only that compiler builds: Objective Toolkit is compiled code of Visual C++ 6.0 |
 | source -> engine | `nix run .#cxx17 -- heroes4.exe`, once the branch has it | and as C++17 |

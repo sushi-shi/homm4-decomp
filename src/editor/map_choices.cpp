@@ -16,12 +16,15 @@ namespace editor
 	{
 		using dialogs::CheckList;
 
-		void add_choice(CheckList& list, std::string const& name, i32 id, bool checked)
+		void set_choice(CheckList& list, i32 row, i32 id, bool checked)
 		{
-			i32 row = list.add(name);
-
 			list.setItemData(row, id);
 			list.setCheck(row, checked);
+		}
+
+		void add_choice(CheckList& list, std::string const& name, i32 id, bool checked)
+		{
+			set_choice(list, list.add(name), id, checked);
 		}
 
 		void fill_artifacts(CheckList& list, t_artifact_set const& artifacts)
@@ -103,10 +106,11 @@ namespace editor
 				auto const& allowed = m_map.get_allowed_heroes();
 				t_default_hero_list heroes;
 
+				// By class and gender, not by name as in the other lists.
 				for (i32 i = 0; i < k_hero_class_basic_count; ++i)
 					for (bool male : { false, true })
 						for (auto const& hero : heroes.get_unused(t_hero_class(i), male))
-							add_choice(m_list, hero.name, hero.portrait_id, allowed[hero.portrait_id]);
+							set_choice(m_list, m_list.insert(m_list.count(), hero.name), hero.portrait_id, allowed[hero.portrait_id]);
 				show_choices(m_map.get_allowed_heroes_customized());
 			}
 
@@ -267,13 +271,16 @@ namespace editor
 		};
 	}
 
-	void add_map_choices(t_map_pages& pages, t_editor_adventure_map& map, bool campaign)
+	std::unique_ptr<t_map_page> carryover_artifacts(t_editor_adventure_map& map)
+	{
+		return std::make_unique<t_carryover_artifacts>(map);
+	}
+
+	void add_map_choices(t_map_pages& pages, t_editor_adventure_map& map)
 	{
 		pages.emplace_back(std::make_unique<t_allowed_heroes>(map));
 		pages.emplace_back(std::make_unique<t_allowed_spells>(map));
 		pages.emplace_back(std::make_unique<t_allowed_skills>(map));
 		pages.emplace_back(std::make_unique<t_allowed_artifacts>(map));
-		if (campaign)
-			pages.emplace_back(std::make_unique<t_carryover_artifacts>(map));
 	}
 }

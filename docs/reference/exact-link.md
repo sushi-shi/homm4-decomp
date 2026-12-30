@@ -95,10 +95,11 @@ could show. It has no row and keeps its offset, also where another variable stan
 A row is needed for each variable whose offset differs, also for those that only make room. [The page](../todos/order-of-sections.editor.md#uninitialized-variables)
 lists by unit those that leave the order: these are the questions to the source.
 
-**Two things the kind does not hide.** It says so when more bytes stand between two objects than LINK's rule explains: the original has a
-variable there that ours lacks. The table then gives the section the original's length, so that the rest can be compared, and the page
-names the unit. And it leaves a section alone that does not begin at a multiple of its alignment there, since the original's variables
-have other types.
+**Two things the kind does not hide.** It says so when more bytes stand between two objects than LINK's rule explains: variables without a
+place stand in another order there and leave more room between them, or the original has one that ours lacks. The table then gives the
+section the original's length, so that the rest can be compared, and the page names the unit. And it leaves a section alone that does not
+begin at a multiple of its alignment there, since the original's variables have other types: that is how the count and the table of
+`editor_adv_object_type_factory` were found to be two variables and not a struct.
 
 The game needs no row: all its variables stand where the original has them. All but two of its units were compiled with a precompiled
 header, and there the order of `.bss` is that of the first use, which the source shows.

@@ -788,6 +788,10 @@ An object that reads the precompiled header with `/Yu` lists its uninitialized v
 
 Without `/Yu` all of them keep it, in every mode of optimization (measured with one table of each kind). So a gap in `.bss` of the
 campaign editor to which nothing refers, and which the game does not have, is a forgotten local static. `artifact_properties` has one.
+But look at the order of the known variables first: where LINK dropped the function that uses them, only their sum shows, and it follows from
+the names. In `direction` a guard in front of an array of points takes 8 bytes, behind it one. The guard's name is known, so the sum says
+whether the array's name comes behind it: `offsets` does, `s_offsets` does not. The campaign editors measure this twice, since those of
+May and June 2002 align a class of 8 bytes or more to 4 and all others to 8.
 
 Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
 the names. A namespace has a table of its own with 256 places, which stands at the place of the namespace's own name. The hash is

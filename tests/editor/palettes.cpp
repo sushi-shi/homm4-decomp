@@ -3,6 +3,7 @@
 
 #include "editor_test.h"
 
+#include <chrono>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
@@ -210,7 +211,8 @@ namespace
 		list.movePointer({ 40, list.client().height - 4 }, true);
 		list.onPaint(nothing);
 		check(list.scrollBar(Axis::Down).position == 0, "The list scrolled at once.");
-		sleep_for(700);
+		for (auto start = std::chrono::steady_clock::now(); std::chrono::steady_clock::now() - start < std::chrono::milliseconds(700);)
+			sleep_for(10);
 		list.onPaint(nothing);
 		check(list.scrollBar(Axis::Down).position == 2, "The list did not scroll by two rows.");
 		session.desktop.pressKey({ Key::Escape, 0 });

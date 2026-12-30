@@ -133,5 +133,5 @@ std::streambuf::int_type t_mfc_file_buffer::overflow(int_type character)
 		pbump(1);
 		return character;
 	}
-	return 0;
+	return traits_type::not_eof(character);
 }

@@ -333,7 +333,7 @@ def compiled(unit: str) -> list[Fault]:
     folder.mkdir(parents=True, exist_ok=True)
     out, untouched = folder / f"{unit}.obj", cc.BASE / f"{unit}.obj"
     try:
-        cc.compile_to(out, unit, cc.flags_of(unit))
+        cc.compile_to(out, unit, cc.flags_of(unit), more=cc.names_more(unit))
     except SystemExit as error:
         return [Fault("does not compile", str(error).splitlines()[-1])]
     original = class_order.originals()[unit]

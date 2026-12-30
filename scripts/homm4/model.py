@@ -123,7 +123,7 @@ def claims_of(source: Path) -> set[int]:
 def is_old(unit: str) -> bool:
     """Whether a fast build left the unit's table as it was before its sources changed."""
     record = cc.BASE / f"{unit}.obj.key"
-    return not record.is_file() or record.read_text() != cc.wanted(unit, cc.flags_of(unit))
+    return not record.is_file() or record.read_text() != cc.wanted(unit)
 
 
 def main(argv: list[str] | None = None) -> int:

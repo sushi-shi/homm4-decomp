@@ -58,18 +58,18 @@ def sites(compiler: str) -> str:
 
 
 @cache
-def overlay(compiler: str) -> tuple[Path, str]:
+def overlay(compiler: str, more: int = 0) -> tuple[Path, str]:
     """CL.EXE of the copied toolchain, and the key of what it was made from."""
-    folder = places.OUT / compiler / "memory"
+    folder = shim.folder_of(compiler, more, "memory")
     texts = shim.texts(compiler, "memory.c", DLL, sites=sites(compiler))
-    shim.make(folder, compiler, DLL, texts)
+    shim.make(folder, compiler, DLL, texts, more)
     return folder / "CL.EXE", shim.key(texts)
 
 
 def capture(unit: str) -> Path:
     """The folder with the requests of a unit, brought up to date with its object."""
-    folder, (cl, made_from) = OUT / unit, overlay(sources()[unit].compiler)
-    record, now = folder / "key", cc.wanted(unit, cc.flags_of(unit)) + made_from
+    folder, (cl, made_from) = OUT / unit, overlay(sources()[unit].compiler, cc.names_more(unit))
+    record, now = folder / "key", cc.wanted(unit) + made_from
     untouched = shim.direct(unit)
     if record.is_file() and record.read_text() == now:
         return folder

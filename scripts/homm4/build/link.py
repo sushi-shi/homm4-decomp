@@ -97,7 +97,7 @@ CAUSES = ("wrong name", "no function", "no data", "library")
 def stale() -> list[str]:
     """The units whose object is older than its sources."""
     return [unit for unit in sources()
-            if not (record := cc.BASE / f"{unit}.obj.key").is_file() or record.read_text() != cc.wanted(unit, cc.flags_of(unit))]
+            if not (record := cc.BASE / f"{unit}.obj.key").is_file() or record.read_text() != cc.wanted(unit)]
 
 
 def definitions() -> dict[str, set[str]]:

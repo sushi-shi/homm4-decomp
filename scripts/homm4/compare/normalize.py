@@ -358,6 +358,15 @@ class Comparison:
                        [(offset, kind, *self.their_place(theirs, place, raw)) for offset, kind, place, raw in theirs.fixups])
         return base.object, target.object
 
+    def exact(self) -> dict[int, bool]:
+        """The functions of the unit in the executable, and whether ours is the same: what objdiff gives 100."""
+        def bodies(side: coff.Coff) -> dict[str, tuple]:
+            return {symbol.name: (section.data, [(fixup.offset, fixup.kind, fixup.symbol.name) for fixup in section.relocations])
+                    for symbol in side.symbols if symbol.section > 0 and (section := side.sections[symbol.section - 1])}
+
+        ours, theirs = map(bodies, self.objects())
+        return {rva: ours.get(name) == theirs[name] for rva in self.theirs for name in [self.title(rva)]}
+
     def inventory(self) -> None:
         """Findings: names without an address, functions that only one side has."""
         proposals = defaultdict(lambda: defaultdict(int))

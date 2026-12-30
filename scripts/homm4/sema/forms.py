@@ -183,7 +183,8 @@ def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False,
         (files / name).write_text(text, "latin-1")
         wine.INSTEAD[name] = str(files / name)
     try:
-        cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)])
+        cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)],
+                      more=0 if debug else cc.names_more(unit))
     except SystemExit as error:
         return str(error) if all_errors else "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
     finally:
@@ -244,13 +245,8 @@ def against_2002(one: Target, texts: dict[str, str]) -> dict[str, str]:
 
 def exact(unit: str, object_: coff.Coff) -> dict[str, bool]:
     """The functions of the unit in Complete, and whether this object has their code."""
-    def bodies(side: coff.Coff) -> dict[str, tuple]:
-        return {symbol.name: (section.data, [(fixup.offset, fixup.kind, fixup.symbol.name) for fixup in section.relocations])
-                for symbol in side.symbols if symbol.section > 0 and (section := side.sections[symbol.section - 1])}
-
     comparison = normalize.of(unit, Pe(VIEW), object_)
-    ours, theirs = map(bodies, comparison.objects())
-    return {(name := comparison.title(rva)): ours.get(name) == theirs[name] for rva in comparison.theirs}
+    return {comparison.title(rva): same for rva, same in comparison.exact().items()}
 
 
 def against_complete(one: Target, texts: dict[str, str]) -> None:

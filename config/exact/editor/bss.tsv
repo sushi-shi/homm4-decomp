@@ -264,7 +264,6 @@ rva	unit	section	name	place	was
 0x434a50	creature_traits	.bss	-	0x52a0	0x52a3
 0x439dd8	dialog_template_data	.bss	_?table@?5??translate_text@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z@4ABVt_string_table@@B	0x4	0x0
 0x439dd4	dialog_template_data	.bss	_?$S218@?5??translate_text@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z@4EA	0x0	0x4
-0x439de0	direction	.bss	-	0x49	0x42
 0x439f02	disabled_check_listbox	.bss	_?size_loaded@?1??get_check_size@?%c:\work\campaign_editor\disabled_check_listbox.cpp@@YIABVCSize@@XZ@4_NA	0x12	0x11
 0x439f01	disabled_check_listbox	.bss	_?$S214@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4EA	0x11	0x12
 0x439f14	docking_frame	.bss	_?$S269@?1???0t_docking_frame@@QAE@PAVCWnd@@PBDI@Z@4EA	0x4	0x0
@@ -427,7 +426,6 @@ rva	unit	section	name	place	was
 0x448cc0	mini_map_window	.bss	_?$S304@?1??get_creation_info@@YI?AUt_creation_info@t_fixed_size_control_bar@@PAVCWnd@@I@Z@4EA	0x18	0x14
 0x448cc1	mini_map_window	.bss	_s_initializer	0x19	0x15
 0x448ca8	mini_map_window	.bss	-	0x1a	0x16
-0x448cc8	missile_type	.bss	-	0x41	0x3e
 0x448e78	obstacle_brush_customize_page	.bss	_k_tile_size	0x18	0x8
 0x448e68	obstacle_brush_customize_page	.bss	_k_brush_file_extension	0x8	0x10
 0x448eb9	obstacle_brush_layer_window	.bss	_?$S237@?1??get_image_size@t_obstacle_brush_layer_window@@UBE?AUt_screen_point@@XZ@4EA	0x31	0x18

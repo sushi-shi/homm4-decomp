@@ -67,7 +67,7 @@ among equal functions stays told, as in Heroes III.
 
 ## Uninitialized variables
 
-How the objects of Visual C++ 6.0 carry them, read from the 341 objects of the editor on 30 December 2026:
+How the objects of Visual C++ 6.0 carry them, read from all objects of the editor on 30 December 2026:
 
 - **The unit's own variables** stand in one section `.bss` that LINK always takes, if the unit has any: globals, statics, the static
   variables of its ordinary functions, and the guard `$S30` of one byte that says whether such a variable has been made. The section

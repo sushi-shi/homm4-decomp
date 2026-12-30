@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "constructor_failure.h"
+#include "expansion_version.h"
 #include "format_string.h"
 #include "game_time.h"
 #include "network_manager.h"
@@ -320,7 +321,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 		info.map_name = "Not selected";
 		info.is_started = false;
 		info.has_password = false;
-		info.expansion = 0;
+		info.expansion = k_original_game;
 	}
 	else
 	{

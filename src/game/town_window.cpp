@@ -2473,14 +2473,14 @@ void t_town_window::check_for_grail()
 	t_creature_stack* holder = NULL;
 	bool              in_backpack;
 	int               slot;
-	t_creature_array* armies[2];
+	t_creature_array* armies[t_town::k_army_count];
 	int               i;
 
-	armies[0] = m_town;
+	armies[t_town::k_garrison] = m_town;
 	if (m_army.get() != NULL)
-		armies[1] = &m_army->get_creatures();
+		armies[t_town::k_visiting_army] = &m_army->get_creatures();
 	else
-		armies[1] = NULL;
+		armies[t_town::k_visiting_army] = NULL;
 	for (i = 0; artifact == NULL && i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
@@ -2618,14 +2618,14 @@ void t_town_window::choose_lord()
 	}
 
 	std::vector<t_hero*> heroes;
-	t_creature_array*    armies[2];
+	t_creature_array*    armies[t_town::k_army_count];
 	int                  i;
 
-	armies[0] = m_town;
+	armies[t_town::k_garrison] = m_town;
 	if (m_army.get() != NULL)
-		armies[1] = &m_army->get_creatures();
+		armies[t_town::k_visiting_army] = &m_army->get_creatures();
 	else
-		armies[1] = NULL;
+		armies[t_town::k_visiting_army] = NULL;
 	for (i = 0; i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == NULL || armies[i]->get_owner_number() != m_town->get_owner_number())

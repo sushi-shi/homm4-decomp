@@ -67,6 +67,14 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 class t_town : public t_abstract_town
 {
 public:
+	// The two armies in a town, for what goes through both. The names are ours.
+	enum
+	{
+		k_garrison,
+		k_visiting_army,
+		k_army_count
+	};
+
 	t_town();
 	t_town(std::string const& model_name, t_qualified_adv_object_type const& type);
 	t_town(t_abstract_town* other); // takes the place of the other

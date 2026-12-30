@@ -1264,19 +1264,19 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 	std::vector<t_hero*> heroes;
 	bool                 is_visited = false;
 	bool                 is_shown = false;
-	t_creature_array*    arrays[2];
+	t_creature_array*    arrays[k_army_count];
 	int                  i;
 	t_hero*              hero;
 
 	if (visit_garrison)
-		arrays[0] = this;
+		arrays[k_garrison] = this;
 	else
-		arrays[0] = NULL;
+		arrays[k_garrison] = NULL;
 	if (army != NULL)
-		arrays[1] = &army->get_creatures();
+		arrays[k_visiting_army] = &army->get_creatures();
 	else
-		arrays[1] = NULL;
-	for (unsigned index = 0; index < 2; index++)
+		arrays[k_visiting_army] = NULL;
+	for (unsigned index = 0; index < k_army_count; index++)
 	{
 		if (arrays[index] != NULL)
 		{
@@ -1403,7 +1403,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 	t_qualified_adv_object_type type;
 	t_stat_type                 stat;
 	int                         amount;
-	t_creature_array*           arrays[2];
+	t_creature_array*           arrays[k_army_count];
 	int                         i;
 
 	if (building == k_building_rainbow)
@@ -1426,14 +1426,14 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		amount = 2;
 	}
 	if (visit_garrison)
-		arrays[0] = this;
+		arrays[k_garrison] = this;
 	else
-		arrays[0] = NULL;
+		arrays[k_garrison] = NULL;
 	if (army != NULL)
-		arrays[1] = &army->get_creatures();
+		arrays[k_visiting_army] = &army->get_creatures();
 	else
-		arrays[1] = NULL;
-	for (unsigned index = 0; index < 2; index++)
+		arrays[k_visiting_army] = NULL;
+	for (unsigned index = 0; index < k_army_count; index++)
 	{
 		if (arrays[index] != NULL)
 		{

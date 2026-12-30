@@ -342,8 +342,8 @@ VA(0x00529bf0, 0x32)
 void t_army_dialog::update_scroll_buttons(int limits)
 {
 	assert(m_army_up_button && m_army_down_button);
-	m_army_up_button->set_visible(!(limits & 1));
-	m_army_down_button->set_visible(!(limits & 2));
+	m_army_up_button->set_visible(!(limits & t_army_list_window::k_shows_first_army));
+	m_army_down_button->set_visible(!(limits & t_army_list_window::k_shows_last_army));
 }
 
 VA(0x00529c30, 0x17f)

@@ -105,14 +105,14 @@ void t_army_list_window::attach(t_scrollbar* scrollbar)
 VA(0x00541240, 0x176)
 void t_army_list_window::set_scrollbar()
 {
-	int limits; // 1: the first army is in sight, 2: the last
+	int limits;
 
 	if (m_first_visible == 0)
-		limits = 1;
+		limits = k_shows_first_army;
 	else
 		limits = 0;
 	if (m_first_visible == get_max_index())
-		limits |= 2;
+		limits |= k_shows_last_army;
 	m_limit_handler(limits);
 	if (m_scrollbar)
 	{

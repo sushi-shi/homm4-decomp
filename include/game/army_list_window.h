@@ -23,6 +23,13 @@ class t_scrollbar;
 class t_army_list_window : public t_window, public t_list_viewer
 {
 public:
+	// The bits that the limit handler gets. The names are ours.
+	enum
+	{
+		k_shows_first_army = 1,
+		k_shows_last_army = 2
+	};
+
 	t_army_list_window(t_screen_rect const& rect, t_window* parent, bool hide_empty_rings);
 	virtual ~t_army_list_window();
 

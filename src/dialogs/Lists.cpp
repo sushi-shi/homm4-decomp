@@ -244,6 +244,17 @@ void List::doubleClick()
         tell(Event::DoubleClick);
 }
 
+void List::drag(i32 from, i32 to)
+{
+    if (!isUsable() || !mayMove(from, to))
+        return;
+    Item item = std::move(at(from));
+    m_items.erase(m_items.begin() + from);
+    m_items.insert(m_items.begin() + to, std::move(item));
+    select(to);
+    tell(Event::Move, from, to);
+}
+
 bool CheckList::press(KeyPress press)
 {
     if (press.key != Key::Space)

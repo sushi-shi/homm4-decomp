@@ -115,6 +115,15 @@ public:
     void onSelect(i32 id, void (Self::*handler)()) { on(Event::Select, id, call(handler)); }
     template <class Self>
     void onCheck(i32 id, void (Self::*handler)()) { on(Event::Check, id, call(handler)); }
+    // The places that the item had and has.
+    template <class Self>
+    void onMove(i32 id, void (Self::*handler)(i32 from, i32 to))
+    {
+        on(Event::Move, id, [self = static_cast<Self*>(this), handler](i32 from, i32 to) {
+            (self->*handler)(from, to);
+            return true;
+        });
+    }
     template <class Self>
     void onFocusLost(i32 id, void (Self::*handler)()) { on(Event::FocusLost, id, call(handler)); }
     // Whether the spin may step.

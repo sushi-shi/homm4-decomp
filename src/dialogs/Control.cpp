@@ -111,7 +111,7 @@ bool Button::isTabStop() const
     if (kind() == Kind::PushButton)
         return !has(kNoTabStop);
     if (kind() == Kind::CheckBox)
-        return has(kTabStop);
+        return has(kTabStop) && !has(kReadOnly);
     const std::vector<Button*> all = group();
     const auto checked = std::find_if(all.begin(), all.end(),
                                       [](const Button* button) { return button->check() != 0 && button->isUsable(); });
@@ -131,7 +131,7 @@ bool Button::press(KeyPress press)
 
 void Button::click()
 {
-    if (!isUsable())
+    if (!isUsable() || has(kReadOnly))
         return;
     focus();
     // The control that lost the focus may have changed the dialog.

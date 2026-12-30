@@ -96,6 +96,16 @@ void step(Dialog& dialog, i32 id, i32 step)
     usable<Spin>(dialog, id).step(step);
 }
 
+void drag(Dialog& dialog, i32 id, i32 from, i32 to)
+{
+    List& list = usable<List>(dialog, id);
+    if (!list.mayMove(from, to))
+        throw std::logic_error("the player cannot drag item " + std::to_string(from) + " of control " + std::to_string(id)
+                               + " to " + std::to_string(to));
+    list.click(from);
+    list.drag(from, to);
+}
+
 Page& turnToPage(Dialog& sheet, i32 id)
 {
     const std::vector<Page*>& pages = dynamic_cast<Sheet&>(sheet).pages();

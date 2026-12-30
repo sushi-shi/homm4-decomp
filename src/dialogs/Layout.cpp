@@ -67,7 +67,7 @@ void check(const Dialog& dialog, std::vector<Misfit>& found)
         switch (control->kind()) {
         case Kind::Text:
             checkCaption(*control, control->text(), rect.width - (control->has(kFrame) ? 2 * kPadding : 0),
-                         rect.height, found);
+                         control->has(kOneLine) ? static_cast<i32>(kLineHeight) : rect.height, found);
             break;
         case Kind::PushButton:
             checkCaption(*control, control->text(), rect.width - 2 * kPadding, kLineHeight, found);

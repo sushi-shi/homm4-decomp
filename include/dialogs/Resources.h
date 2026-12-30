@@ -90,13 +90,16 @@ enum Style : u32 {
     kThreeStates = 1 << 10, // a check box, list or tree with a third state
     kDigits = 1 << 11,
     kLines = 1 << 12,       // an edit of several lines
-    kReadOnly = 1 << 13,
+    kReadOnly = 1 << 13,    // an edit, or a check box that only shows its state
     kEnterIsText = 1 << 14, // Enter begins a line; without it only Ctrl+Enter does
     kTyped = 1 << 15,       // a combo with an edit
     kSorted = 1 << 16,
     kColumns = 1 << 17,     // a list that runs down and then to the right
     kInsideEdit = 1 << 18,  // a spin at the right end of its edit, and in step with its number
     kTicks = 1 << 19,       // a slider with a mark for every value
+    kOneLine = 1 << 25,     // a text on one line in the middle of its height
+    kTallItems = 1 << 26,   // a list whose items are as high as their lines, each on a card of its own
+    kNoHeadings = 1 << 27,  // a table without a row of headings
     // Of a dialog.
     kInside = 1 << 20,      // a panel of another dialog
     kNoClose = 1 << 21,     // no close box in the title

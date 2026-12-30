@@ -9,7 +9,8 @@ enum {
     IDOK = 1,
     IDCANCEL = 2,
     IDYES = 6,
-    IDNO = 7
+    IDNO = 7,
+    IDCLOSE = 8
 };
 
 enum {

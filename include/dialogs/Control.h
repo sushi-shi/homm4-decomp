@@ -32,6 +32,7 @@ enum class Event : u8 {
     Step,        // a spin is about to move: its position and the step
     ColumnClick, // the heading of a table: its column
     Key,         // a key in the control: the key and its modifiers
+    Move,        // the player has dragged an item of a list: the place it had and the one it has
 };
 
 class Control {
@@ -181,6 +182,9 @@ public:
     void setLimit(i32 limit) { m_limit = limit; }
     i32 limit() const { return m_limit; }
     bool isReadOnly() const { return m_readOnly; }
+    void setReadOnly(bool readOnly) { m_readOnly = readOnly; }
+    // Lets only digits be typed, as kDigits does.
+    void setDigitsOnly(bool digits) { change(kDigits, digits); }
 
     bool takesFocus() const override { return true; }
     bool isTabStop() const override { return !has(kNoTabStop); }
@@ -331,17 +335,30 @@ public:
     i32 columnWidth() const { return m_columnWidth; }
     // How many items are in sight above one another.
     i32 rowsInSight() const;
+    // Lets the player drag an item to the place of another one, if mayMove(from, to) says yes:
+    //
+    //     1      1
+    //     2 -+   3
+    //     3  |   4
+    //     4 <+   2     mayMove(1, 3), then Event::Move with 1 and 3
+    //
+    // The list has the new order when it tells the dialog, with the item selected.
+    void setDrag(std::function<bool(i32 from, i32 to)> mayMove) { m_mayMove = std::move(mayMove); }
+    bool canDrag() const { return static_cast<bool>(m_mayMove); }
+    bool mayMove(i32 from, i32 to) const { return from != to && m_mayMove && m_mayMove(from, to); }
 
     bool press(KeyPress press) override;
 
     // The player's.
     virtual void click(i32 index) { choose(index); }
     void doubleClick();
+    void drag(i32 from, i32 to);
 
 private:
     i32 m_top = -1;
     u32 m_scrolls = 0;
     std::vector<i32> m_tabStops;
+    std::function<bool(i32 from, i32 to)> m_mayMove;
     i32 m_columnWidth = 200;
 };
 

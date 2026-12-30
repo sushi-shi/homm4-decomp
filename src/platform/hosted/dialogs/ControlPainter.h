@@ -56,6 +56,8 @@ private:
         // Whether the list of a combo was open, and the item it scrolled to.
         bool wasOpen = false;
         i32 scrolledTo = -1;
+        // The item of a list that the pointer holds, -1 for none.
+        i32 dragged = -1;
         SDL_Texture* texture = nullptr;
         u32 version = 0;
         // Of a canvas: where the pointer was, and the place in the thumb of
@@ -71,6 +73,7 @@ private:
         bool held = false;    // the button went down on it and is still down
         bool pressed = false; // the button has just gone down on it
         bool clicked = false; // and up again
+        bool released = false; // the button has just come up, wherever the pointer is now
         bool twice = false;
     };
 
@@ -94,6 +97,7 @@ private:
     void paintSpin(Spin& spin, const Area& area);
     void paintCombo(Combo& combo, const Area& area);
     void paintList(List& list, const Area& area);
+    void paintCard(const Area& area, const std::string& text, bool selected, bool hovered, bool usable);
     void paintTree(Tree& tree, const Area& area);
     void paintTabs(TabStrip& tabs, const Area& area);
     void paintTable(Table& table, const Area& area);

@@ -11,6 +11,9 @@
 namespace dialogs::paint {
 namespace {
 
+// Between the edge of a tall item and its text.
+enum { kCardMargin = 5 };
+
 Area shrunk(const Area& area, i32 by)
 {
     return { { area.from.x + scaled(by), area.from.y + scaled(by) }, { area.to.x - scaled(by), area.to.y - scaled(by) } };
@@ -255,6 +258,7 @@ ControlPainter::Touch ControlPainter::touch(const char* name, const Area& area, 
     touch.hovered = ImGui::IsItemHovered();
     touch.held = ImGui::IsItemActive();
     touch.pressed = ImGui::IsItemActivated();
+    touch.released = ImGui::IsItemDeactivated();
     touch.twice = touch.hovered && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left);
     return touch;
 }
@@ -355,7 +359,10 @@ void ControlPainter::paintText(Text& text, const Area& area)
     if (text.has(kClickable) && touch(text, area).pressed)
         act(m_window, [&text] { text.click(); });
     const float align = text.has(kCentered) ? 0.5f : text.has(kRightAligned) ? 1.0f : 0.0f;
-    drawLines(inside, text.text(), { textColor(text.isUsable()), align });
+    if (text.has(kOneLine))
+        drawCaption(inside, text.text(), { textColor(text.isUsable()), align });
+    else
+        drawLines(inside, text.text(), { textColor(text.isUsable()), align });
     if (text.isFocusShown())
         frame(area, color::Accent, scaled(2));
 }
@@ -596,26 +603,49 @@ void ControlPainter::paintCombo(Combo& combo, const Area& area)
     ImGui::EndPopup();
 }
 
+// The rows of a list. With kTallItems each item is a card, as high as its lines:
+//
+//     +-------------------+
+//     | If Gem is here    |
+//     |   Display text    |
+//     +-------------------+
+//     | Give 3 gems       |
+//     +-------------------+   the line shows where a dragged item goes
 void ControlPainter::paintList(List& list, const Area& area)
 {
     const float row = scaled(kRowHeight);
+    const bool tall = list.has(kTallItems);
     const i32 perColumn = list.has(kColumns) ? list.rowsInSight() : std::max(1, list.count());
     const i32 columns = (list.count() + perColumn - 1) / perColumn;
     const float columnWidth = list.has(kColumns) ? scaled(list.columnWidth()) : 0;
     const bool usable = list.isUsable();
     auto* checks = list.kind() == Kind::CheckList ? static_cast<CheckList*>(&list) : nullptr;
-    if (beginRows(list, area, { columnWidth * static_cast<float>(columns), row * static_cast<float>(std::min(perColumn, list.count())) })) {
+    // Where the tall items begin, and the last one ends.
+    std::vector<float> tops{ 0 };
+    for (i32 index = 0; tall && index < list.count(); ++index) {
+        const std::string& text = list.itemText(index);
+        const auto breaks = static_cast<i32>(std::count(text.begin(), text.end(), '\n'));
+        tops.push_back(tops.back() + scaled((breaks + 1) * kLineHeight + 2 * kCardMargin));
+    }
+    const float height = tall ? tops.back() : row * static_cast<float>(std::min(perColumn, list.count()));
+    if (beginRows(list, area, { columnWidth * static_cast<float>(columns), height })) {
         Memory& memory = remember(list);
         const ImVec2 start = ImGui::GetCursorScreenPos();
         const float width = columnWidth > 0 ? columnWidth : ImGui::GetContentRegionAvail().x;
         const auto lineOf = [&](i32 index) {
+            if (tall)
+                return Area{ { start.x, start.y + tops[static_cast<size_t>(index)] },
+                             { start.x + width, start.y + tops[static_cast<size_t>(index) + 1] } };
             const ImVec2 corner(start.x + width * static_cast<float>(index / perColumn),
                                 start.y + row * static_cast<float>(index % perColumn));
             return Area{ corner, { corner.x + width, corner.y + row } };
         };
+        if (tall)
+            fill(area, color::Off);
+        i32 released = -1;
         for (i32 index = 0; index < list.count(); ++index) {
             const Area line = lineOf(index);
-            if (!ImGui::IsRectVisible(line.from, line.to))
+            if (!ImGui::IsRectVisible(line.from, line.to) && index != memory.dragged)
                 continue;
             ImGui::PushID(index);
             const Area box = shrunk({ line.from, { line.from.x + row, line.to.y } }, (kRowHeight - kBoxSize) / 2);
@@ -623,30 +653,73 @@ void ControlPainter::paintList(List& list, const Area& area)
             const Touch boxTouch = checks ? this->touch("##box", box, usable) : Touch();
             const Touch item = this->touch("##item", padded(line, checks ? static_cast<i32>(kRowHeight) : 0, 0), usable);
             ImGui::PopID();
-            if (index == list.selected())
-                fill(line, color::Row);
-            else if (item.hovered && itemUsable)
-                fill(line, color::RowHovered);
-            if (checks)
-                paintBox(box, checks->check(index), itemUsable, boxTouch.hovered && itemUsable);
-            drawRowText(padded(line, checks ? kRowHeight + kPadding : static_cast<i32>(kPadding), 0), list.itemText(index),
-                        list.tabStops(), { textColor(itemUsable) });
+            if (tall)
+                paintCard(line, list.itemText(index), index == list.selected(), item.hovered && itemUsable, itemUsable);
+            else {
+                if (index == list.selected())
+                    fill(line, color::Row);
+                else if (item.hovered && itemUsable)
+                    fill(line, color::RowHovered);
+                if (checks)
+                    paintBox(box, checks->check(index), itemUsable, boxTouch.hovered && itemUsable);
+                drawRowText(padded(line, checks ? kRowHeight + kPadding : static_cast<i32>(kPadding), 0), list.itemText(index),
+                            list.tabStops(), { textColor(itemUsable) });
+            }
             if (boxTouch.clicked)
                 act(m_window, [checks, index] { checks->toggle(index); });
-            if (item.pressed)
+            if (item.pressed) {
                 act(m_window, [&list, index] { list.click(index); });
+                memory.dragged = list.canDrag() ? index : -1;
+            }
+            if (item.released && memory.dragged == index)
+                released = index;
             if (item.twice)
                 act(m_window, [&list] { list.doubleClick(); });
+        }
+        if (memory.dragged >= list.count())
+            memory.dragged = -1;
+        if (memory.dragged != -1) {
+            i32 over = 0;
+            while (over + 1 < list.count() && ImGui::GetIO().MousePos.y >= lineOf(over).to.y)
+                ++over;
+            if (list.mayMove(memory.dragged, over)) {
+                const float edge = over > memory.dragged ? lineOf(over).to.y : lineOf(over).from.y;
+                fill({ { start.x, edge - scaled(1) }, { start.x + width, edge + scaled(1) } }, color::Accent);
+                if (released != -1)
+                    act(m_window, [&list, released, over] { list.drag(released, over); });
+            }
+            if (released != -1)
+                memory.dragged = -1;
         }
         if (memory.scrolls != list.scrolls()) {
             memory.scrolls = list.scrolls();
             if (list.top() != -1)
-                ImGui::SetScrollY(row * static_cast<float>(list.top()));
+                ImGui::SetScrollY(tall ? tops[static_cast<size_t>(std::min(list.top(), list.count()))]
+                                       : row * static_cast<float>(list.top()));
             else if (list.selected() != -1)
                 showPart(lineOf(list.selected()));
         }
     }
     endRows();
+}
+
+void ControlPainter::paintCard(const Area& area, const std::string& text, bool selected, bool hovered, bool usable)
+{
+    const Area card = shrunk(area, 2);
+    fill(card, selected ? ImU32{ color::Row } : hovered ? ImU32{ color::RowHovered } : ImU32{ color::Field }, scaled(2));
+    frame(card, selected ? ImU32{ color::Accent } : borderColor(usable), scaled(2));
+    float top = area.from.y + scaled(kCardMargin);
+    size_t start = 0;
+    while (start <= text.size()) {
+        const size_t end = std::min(text.find('\n', start), text.size());
+        std::string line = text.substr(start, end - start);
+        if (!line.empty() && line.back() == '\r')
+            line.pop_back();
+        drawRowText({ { area.from.x + scaled(2 * kPadding), top }, { area.to.x - scaled(kPadding), top + scaled(kLineHeight) } },
+                    line, {}, { textColor(usable) });
+        top += scaled(kLineHeight);
+        start = end + 1;
+    }
 }
 
 void ControlPainter::paintTree(Tree& tree, const Area& area)
@@ -730,9 +803,10 @@ void ControlPainter::paintTable(Table& table, const Area& area)
 {
     const bool usable = table.isUsable();
     // The headings, and the rows below them.
-    const float headBottom = area.from.y + scaled(kRowHeight + 4);
+    const bool headed = !table.has(kNoHeadings);
+    const float headBottom = headed ? area.from.y + scaled(kRowHeight + 4) : area.from.y + g_scale;
     float x = area.from.x;
-    for (size_t column = 0; column < table.columns().size(); ++column) {
+    for (size_t column = 0; headed && column < table.columns().size(); ++column) {
         const bool last = column + 1 == table.columns().size();
         const Area head{ { x, area.from.y }, { last ? area.to.x : x + scaled(table.columns()[column].width), headBottom } };
         x = head.to.x;

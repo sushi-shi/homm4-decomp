@@ -103,7 +103,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 				switch (alpha_depth)
 				{
 				case 1:
-					if (data[source] == 0)
+					if (data[source] == k_transparent_pixel)
 						m_alpha[dest] = 0;
 					else
 						m_alpha[dest] = k_solid;

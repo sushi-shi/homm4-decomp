@@ -65,7 +65,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	switch (alpha_depth)
 	{
 	case 1:
-		alpha = *data != 0 ? k_opaque_alpha : 0;
+		alpha = *data != k_transparent_pixel ? k_opaque_alpha : 0;
 		break;
 	case k_alpha_bits:
 		if (alpha_shift == 0)
@@ -119,7 +119,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 			switch (alpha_depth)
 			{
 			case 1:
-				alpha = *data != 0 ? k_opaque_alpha : 0;
+				alpha = *data != k_transparent_pixel ? k_opaque_alpha : 0;
 				break;
 			case k_alpha_bits:
 				if (alpha_shift == 0)

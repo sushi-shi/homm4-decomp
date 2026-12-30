@@ -749,7 +749,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 VA(0x005928c0, 0x15)
 bool t_paletted_layer::data_contains(int offset) const
 {
-	return m_data[offset] != 0;
+	return m_data[offset] != k_transparent_pixel;
 }
 
 VA(0x005928e0, 0x1ae)
@@ -921,12 +921,12 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			{
 				if (alpha_depth > 0)
 				{
-					while (left < right && *source == 0)
+					while (left < right && *source == k_transparent_pixel)
 					{
 						left++;
 						source++;
 					}
-					while (left < right && source[right - left - 1] == 0)
+					while (left < right && source[right - left - 1] == k_transparent_pixel)
 						right--;
 					count = right - left;
 				}
@@ -1119,7 +1119,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 
 			while (count--)
 			{
-				if (*source != 0)
+				if (*source != k_transparent_pixel)
 					*dest_ptr = palette[*source];
 				source++;
 				dest_ptr++;
@@ -1194,7 +1194,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					offset += count;
 					while (count--)
 					{
-						if (*source != 0)
+						if (*source != k_transparent_pixel)
 							*dest_ptr = palette[*source];
 						source++;
 						dest_ptr++;
@@ -1434,7 +1434,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 
 			while (count--)
 			{
-				if (*source != 0)
+				if (*source != k_transparent_pixel)
 					*dest_ptr = alpha_blend16(*dest_ptr, palette[*source], opacity);
 				source++;
 				dest_ptr++;
@@ -1853,7 +1853,7 @@ namespace
 		{
 			while (count--)
 			{
-				if (*pixel != 0)
+				if (*pixel != k_transparent_pixel)
 					*dest = m_source.get_pixel(*dest, *pixel);
 				dest++;
 				pixel++;

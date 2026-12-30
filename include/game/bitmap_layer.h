@@ -36,6 +36,9 @@ struct t_bitmap_line
 
 int const k_opaque_alpha = 15; // an opacity of so much covers what is there
 int const k_alpha_bits = 4;    // of a pixel in a mask, two in a byte; a depth of 1 has no shades
+// A layer with one bit of transparency does not draw the pixels of this color of its table. The name
+// is ours.
+int const k_transparent_pixel = 0;
 
 class t_bitmap_layer
 {

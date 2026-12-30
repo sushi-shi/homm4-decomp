@@ -36,6 +36,17 @@ void t_drag_listbox::Dropped(int nSrcIndex, CPoint pt)
 	SetCurSel(index);
 }
 
+// Marks where the dragged item would go, with a bar on the border of the item under the mouse, four
+// pixels high. While C is dragged:
+//
+//     the mouse on B       on D
+//         A                 A
+//       =====               B
+//         B                 C
+//         C                 D
+//         D               =====
+//
+// Drawing it a second time takes it away again.
 VA(0x004dd2f0, 0x15b)
 void t_drag_listbox::DrawSingle(int nIndex)
 {

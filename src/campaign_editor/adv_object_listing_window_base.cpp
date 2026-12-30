@@ -182,6 +182,22 @@ public:
 
 	// The frame of a picture, its shadow, and the space around both.
 	//
+	//   x    0  1  2                 62 63    67 68
+	//   y  0 +-------------------------------------+
+	//      1 |  +--------------------+             |
+	//        |  |                    |             |
+	//      5 |  |                    |#####        |
+	//        |  |      60 by 60      |#####        |
+	//        |  |                    |#####        |
+	//     62 |  +--------------------+#####        |
+	//     63 |      #######################        |
+	//     67 |                                     |
+	//     68 +-------------------------------------+
+	//
+	// The frame is one pixel wide, the shadow (#) four, and it begins four pixels further in than
+	// the frame. The next cell begins at 68. The pictures of a brush are 60 by 70, with the weight
+	// below.
+	//
 	// Evidence: the code keeps the copies that operator* makes of them, which VC6 leaves out for
 	// constants that only this file knows. That they are members is our guess.
 	static t_screen_point const k_frame_size;

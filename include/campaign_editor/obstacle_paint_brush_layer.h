@@ -91,6 +91,14 @@ public:
 private:
 	unsigned short m_width; // in tiles
 	t_entry_list   m_entries;
+	// The tiles (o) that an obstacle may cover beside each tile (#) of the layer:
+	//
+	//   m_outer_extension   1            2
+	//                                  o o o
+	//                     o o o      o o o o o
+	//                     o # o      o o # o o
+	//                     o o o      o o o o o
+	//                                  o o o
 	unsigned char  m_outer_extension; // by how many tiles an obstacle may reach out of the layer
 	unsigned char  m_fill_factor;     // in percent
 }; // SIZE(t_obstacle_paint_brush_layer, 0x14)

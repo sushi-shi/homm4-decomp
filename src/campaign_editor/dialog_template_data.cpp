@@ -342,6 +342,21 @@ void t_item::write(std::vector<BYTE>& buffer, bool extended) const
 	std::copy(m_creation_data.begin(), m_creation_data.end(), std::back_inserter(buffer));
 }
 
+// A dialog in the resources:
+//
+//   header | menu | class | title | [font] || control || control || ...
+//   control:   header | class | text | size | data
+//
+// A control begins at a multiple of four bytes (||). The menu, the class and the text of a control
+// can be a text or a number:
+//
+//   +------+------+-----+------+          +------+--------+
+//   | 'a'  | 'b'  | ... |  0   |          | FFFF | number |
+//   +------+------+-----+------+          +------+--------+
+//
+// Letters and numbers have 16 bits. The font is only there with DS_SETFONT: its size, in an
+// extended dialog also the weight and one word for italics and the character set, and its name. The
+// size in front of the data of a control counts itself.
 struct t_dialog_template_data::t_impl
 {
 	bool is_extended() const

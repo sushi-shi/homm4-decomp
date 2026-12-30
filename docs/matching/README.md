@@ -795,6 +795,8 @@ that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the chara
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 Of two names with the same place the one declared later comes first.
+What moves the number in the name of a guard, and what the number of the scope in the name of a local static says about blocks, stands in
+[counters.md](../vc6/counters.md#the-number-of-the-scope).
 
 ### Names and scopes from the programs without `/Yu`
 

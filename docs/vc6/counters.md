@@ -97,8 +97,9 @@ on nothing but the number, and `k_tile_size` is proven. So eight bytes in front 
 | `campaign_doc`, `campaign_editor`, `child_frame`, `elevation_tool_options_dialog`, four of the `obstacle_*` windows | eight bytes behind the start | MFC |
 | `obstacle_paint_brush_list` | `k_tile_size` 0x848f10, eight bytes behind the start | MFC, though our text needs none |
 
-`stdafx.h` stood first in every source of the editor because we had put it there. 92 sources need nothing of MFC, and none of them reads it now. With
-that `t_editor_adventure_map::read` (0x54fdd0) is exact, and no function of the 92 units changed otherwise. The order of the classes neither speaks
+`stdafx.h` stood first in every source of the editor because we had put it there. 91 sources need nothing of MFC and do not read it now. Three more need
+none and keep it: `obstacle_paint_brush_list` by the table, `obstacle_paint_brush_layer_entry` because the other three sources of the brushes read it, and
+`map_sizes` because the initializer of `<string>` that the startup table has for it comes from nothing else. With that `t_editor_adventure_map::read` (0x54fdd0) is exact, and no function of these units changed otherwise. The order of the classes neither speaks
 for it nor against it: 104 of the 143 pairs that these units show stand right either way.
 
 **What the numbers of the windows say is not known.** The first object of the program asks for the Toolkit's library behind `<string>`, so the real `stdafx.h`

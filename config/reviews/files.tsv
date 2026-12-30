@@ -1363,7 +1363,7 @@ src/game/dib_section.cpp	1	0	-	60030a6cf37b14d6a43683e93699650aba6f614d8eb52411a
 src/game/diff.cpp	5	0	-	784eaff46046301fdffac624977a389df826d35728c7ed7442b5425caa42dc5b
 src/game/direct_paint_surface.cpp	5	0	-	f9dd5fadee60644956f128f2c2494bf915b6aac4b14c3698220f223423378f3e
 src/game/direct_surface_16.cpp	5	0	-	c3e186b659c5e2a8b94f9c9fbe6c50c6441af8a571f13fa579828feb9c9a0a5a
-src/game/direction.cpp	5	0	-	9648d95d824253691dd056a2e58e9fa8018be0cb258d64bc6815b46389720a37
+src/game/direction.cpp	5	0	-	8843ea60642da659721d072ecc495780aea903148bd11217d1515b1ca0644e67
 src/game/discrete_event.cpp	6	0	-	b27bc66b4f68f16225b927e13a36cb4477d2b09a9e9a6c75c38981fb695437b7
 src/game/drag_artifact.cpp	11	0	-	629288ff18f767d798490b1ed19d04779f3bc6af85323a322fd7dc66d9c4b0c3
 src/game/drag_creature.cpp	5	0	-	3a302f1c55315efedc22db42e3abd07d37f7527deb2fa24872ce67a837731d6d
@@ -1438,7 +1438,7 @@ src/game/micro_map_window.cpp	12	0		31ee28ce64ebbd3682a832aa92a125789ccf20513455
 src/game/mine.cpp	26	0	read twice	ca60e37a434b621e12c4dad200c5b2b3fa4ccc90f4e89b3ad68afcb31eb6124b
 src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; read twice	2fef203e5b5634d7d5a77940f1bdcc918c4303c69f7771a4a0ed2f6ca8cdbc92
 src/game/mini_map_window.cpp	13	0		5784c1b9326c5f3231c471cbea0532de91c005e2b312cb244363fc62a132c805
-src/game/missile_type.cpp	2	0	is_parabolic: 2002 has two missiles less, not known which	4516ddfecf2f17750b56933caa7caca57d099ffc3dc1e8489c7ce10708fb6449
+src/game/missile_type.cpp	2	0	is_parabolic: 2002 has two missiles less, not known which	bd3eb841c65a3327eb00b4214ef9554c056d7a1a6e61d5afc17c76e38582c784
 src/game/morale_icon_window.cpp	6	0		d224a6c120f1961b94581fec3a0f63985967f4eda207257977299e3e5d7d7d16
 src/game/mouse_window.cpp	5	0		1c2f76d6d11815bdeec44003650837417b10fc7f4751eb2c8ebb3b53eb648591
 src/game/move_missile.cpp	2	0		27bb3f5f2976e3d58e3ed6452520288763c9b6ec42bf5b459a5316fbcee8112e

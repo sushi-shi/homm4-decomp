@@ -3117,6 +3117,17 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 
 		// The day goes on from material to material, so that they do not all bring
 		// one more on the same days.
+		//
+		//     day % 7    0  1  2  3  4  5  6
+		//     gold       6  0  1  2  3  4  5
+		//     wood       4  5  6  0  1  2  3
+		//     ore        1  2  3  4  5  6  0
+		//     crystal    4  5  6  0  1  2  3
+		//     sulfur     6  0  1  2  3  4  5
+		//     mercury    0  1  2  3  4  5  6
+		//     gems       0  1  2  3  4  5  6
+		//
+		// A day brings one more of a material if its number here is less than `days`.
 		day = (day - material + 6) % k_days_in_week;
 		if (day < days)
 			change++;

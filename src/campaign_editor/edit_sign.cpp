@@ -20,9 +20,9 @@ namespace
 	public:
 		t_sign_properties_dialog(CWnd* parent, t_editor_sign& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -32,9 +32,9 @@ namespace
 
 	private:
 		CString           m_text;
-		t_dialog_template m_template;
+		t_dialog_template m_dialog_template;
 		t_editor_sign&    m_object;
-		bool              m_changed;
+		bool              m_modified;
 	};
 }
 
@@ -44,14 +44,14 @@ inline t_sign_properties_dialog::t_sign_properties_dialog(CWnd* parent, t_editor
 	std::string text = add_carriage_returns(object.get_text());
 
 	m_text = text.c_str();
-	m_changed = false;
+	m_modified = false;
 
 	t_dialog_template_data data(IDD_SIGN_PROPERTIES);
 
 	translate(data, "sign_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00532cf0, 0x16)
@@ -73,7 +73,7 @@ void t_sign_properties_dialog::OnOK()
 	if (m_object.get_text() != text)
 	{
 		m_object.set_text(text);
-		m_changed = true;
+		m_modified = true;
 	}
 }
 
@@ -82,5 +82,5 @@ bool edit_sign(CWnd* parent, t_editor_sign& object, t_edit_adv_object_context co
 {
 	t_sign_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

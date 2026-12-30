@@ -21,9 +21,9 @@ namespace
 		t_linked_object_properties_dialog(CWnd* parent, t_editor_linked_object& object,
 		                                  t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -32,8 +32,8 @@ namespace
 
 	private:
 		t_edit_adv_object_context const&       m_context;
-		t_dialog_template                      m_template;
-		bool                                   m_changed;
+		t_dialog_template                      m_dialog_template;
+		bool                                   m_modified;
 		t_editor_linked_object&                m_object;
 		t_owned_ptr<t_linked_object_link_pane> m_link_pane;
 	};
@@ -42,14 +42,14 @@ namespace
 VA(0x005278d0, 0x223)
 t_linked_object_properties_dialog::t_linked_object_properties_dialog(CWnd* parent, t_editor_linked_object& object,
                                                                      t_edit_adv_object_context const& context)
-	: m_context(context), m_changed(false), m_object(object)
+	: m_context(context), m_modified(false), m_object(object)
 {
 	t_dialog_template_data data(IDD_LINKED_OBJECT_PROPERTIES);
 
 	translate(data, "linked_object_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_linked_object_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00527b80, 0x92)
@@ -66,7 +66,7 @@ VA(0x00527c20, 0x15)
 void t_linked_object_properties_dialog::OnOK()
 {
 	CDialog::OnOK();
-	m_changed = m_link_pane->apply();
+	m_modified = m_link_pane->apply();
 }
 
 VA(0x00527c40, 0x99)
@@ -74,5 +74,5 @@ bool edit_linked_object(CWnd* parent, t_editor_linked_object& object, t_edit_adv
 {
 	t_linked_object_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

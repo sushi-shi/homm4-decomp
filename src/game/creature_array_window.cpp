@@ -487,7 +487,7 @@ void t_creature_array_window::cancel_divide_mode()
 	if (!m_in_divide_mode)
 		return;
 	m_in_divide_mode = false;
-	m_divide_mode_handler();
+	m_cancel_divide_mode_handler();
 	update();
 }
 
@@ -497,7 +497,7 @@ void t_creature_array_window::set_divide_mode(t_handler const& handler)
 	if (m_in_divide_mode)
 		return;
 	m_in_divide_mode = true;
-	m_divide_mode_handler = handler;
+	m_cancel_divide_mode_handler = handler;
 	update();
 }
 
@@ -693,9 +693,9 @@ void t_creature_array_window::double_click(int slot)
 }
 
 DATA_AT(0x00aafc98)
-static t_external_string const k_text_needs_movement_one("needs_movement.does.dialog");
+static t_external_string const k_text_needs_movement_does("needs_movement.does.dialog");
 DATA_AT(0x00aafc80)
-static t_external_string const k_text_needs_movement_many("needs_movement.do.dialog");
+static t_external_string const k_text_needs_movement_do("needs_movement.do.dialog");
 
 VA(0x00646380, 0x2f1)
 bool t_creature_array_window::check_transfer_cost(t_creature_stack const& stack, int slot, int cost)
@@ -708,9 +708,9 @@ bool t_creature_array_window::check_transfer_cost(t_creature_stack const& stack,
 		std::string name;
 
 		if (stack.get_number() == 1)
-			text = k_text_needs_movement_one;
+			text = k_text_needs_movement_does;
 		else
-			text = k_text_needs_movement_many;
+			text = k_text_needs_movement_do;
 		name = stack.get_name(true);
 		text = replace_keywords(text, "%the_creature", name, "%the_creatures", name);
 		show_popup_text(text, m_windows[slot].m_portrait);

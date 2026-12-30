@@ -37,7 +37,7 @@ private:
 	void fill_list();
 
 	t_artifact_vector& m_artifacts;
-	t_dialog_template  m_template;
+	t_dialog_template  m_dialog_template;
 	CListBox           m_artifact_list;
 	CButton            m_remove_button;
 	CButton            m_remove_all_button;

@@ -20,11 +20,11 @@ public:
 	template <class t_event>
 	t_timed_event_properties_general_page(UINT id, char const* table_name, t_event_properties_parent_sheet& sheet,
 	                                      t_event& event)
-		: t_base(id, table_name, sheet, event), m_event(event), m_changed(false)
+		: t_base(id, table_name, sheet, event), m_event(event), m_modified(false)
 	{
 	}
 
-	bool is_changed() const;
+	bool is_modified() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -40,7 +40,7 @@ private:
 	void on_recurrence_clicked();
 
 	t_editor_timed_event& m_event;
-	bool                  m_changed;
+	bool                  m_modified;
 	int                   m_first_occurrence;
 	int                   m_recurrence_interval; // 0 if it happens only once
 	bool                  m_recurs;
@@ -53,9 +53,9 @@ private:
 };
 
 template <class t_base>
-bool t_timed_event_properties_general_page<t_base>::is_changed() const
+bool t_timed_event_properties_general_page<t_base>::is_modified() const
 {
-	return t_base::is_changed() || m_changed;
+	return t_base::is_modified() || m_modified;
 }
 
 template <class t_base>
@@ -115,7 +115,7 @@ BOOL t_timed_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, LPA
 template <class t_base>
 BOOL t_timed_event_properties_general_page<t_base>::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_first_occurrence = m_event.get_first_occurrence();
 	m_recurrence_interval = m_event.get_recurrence_interval();
 	m_recurs = m_recurrence_interval > 0;
@@ -133,12 +133,12 @@ void t_timed_event_properties_general_page<t_base>::OnOK()
 	t_base::OnOK();
 	if (m_first_occurrence != m_event.get_first_occurrence())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_first_occurrence(m_first_occurrence);
 	}
 	if (m_recurrence_interval != m_event.get_recurrence_interval())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_recurrence_interval(m_recurrence_interval);
 	}
 }

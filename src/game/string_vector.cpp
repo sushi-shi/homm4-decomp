@@ -32,18 +32,18 @@ bool read(std::streambuf& stream, t_string_vector& result)
 }
 
 // Dead in retail (never called).
-bool write(std::streambuf& stream, t_string_vector const& value)
+bool write(std::streambuf& stream, t_string_vector const& strings)
 {
-	unsigned short count = value.size();
+	unsigned short count = strings.size();
 	unsigned short length;
 	int            i;
 
 	stream << count;
 	for (i = 0; i < count; i++)
 	{
-		length = value[i].length();
+		length = strings[i].length();
 		stream << length;
-		stream.sputn(value[i].begin(), length);
+		stream.sputn(strings[i].begin(), length);
 	}
 	return true;
 }
@@ -63,12 +63,12 @@ bool read(std::streambuf& stream, std::string& result)
 }
 
 // Dead in retail (never called).
-bool write(std::streambuf& stream, std::string const& value)
+bool write(std::streambuf& stream, std::string const& text)
 {
-	int length = value.length();
+	int length = text.length();
 
 	put(stream, length);
-	for (std::string::const_iterator character = value.begin(); character != value.end(); character++)
+	for (std::string::const_iterator character = text.begin(); character != text.end(); character++)
 		put(stream, *character);
 	return true;
 }

@@ -17,9 +17,9 @@ public:
 	                                      t_edit_script_context_info const& context);
 	~t_script_event_properties_script_page();
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_changed;
+		return m_modified;
 	}
 
 protected:
@@ -31,9 +31,9 @@ private:
 	t_script_context                  m_script_context;
 	t_edit_script_context_info const& m_context;
 	t_editor_script_event&            m_event;
-	bool                              m_changed;
+	bool                              m_modified;
 	t_owned_ptr<t_script_action_pane> m_script_pane;
-	t_dialog_template                 m_template;
+	t_dialog_template                 m_dialog_template;
 }; // SIZE(t_script_event_properties_script_page, 0xa4)
 
 #endif

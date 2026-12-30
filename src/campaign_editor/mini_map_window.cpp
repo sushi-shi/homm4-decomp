@@ -53,7 +53,7 @@ public:
 	}
 	void refresh()
 	{
-		update_obstacle_brush_layers();
+		update_obstacle_brush_layer_map();
 		t_mini_map_renderer::refresh(get_map());
 	}
 	void resize_view(t_screen_point const& pos, t_screen_point const& size)
@@ -129,7 +129,7 @@ private:
 		refresh();
 		UpdateWindow();
 	}
-	void update_obstacle_brush_layers();
+	void update_obstacle_brush_layer_map();
 
 	t_mini_map_window&               m_window;
 	t_mini_map_window_client&        m_client;
@@ -191,7 +191,7 @@ void t_mini_map_inner_window::set_map(t_campaign_doc& document, int map_id, t_sc
 
 	GetClientRect(&rect);
 	m_renderer->resize(t_screen_point(rect.Width(), rect.Height()));
-	update_obstacle_brush_layers();
+	update_obstacle_brush_layer_map();
 	UpdateWindow();
 	m_document->get_body().add_viewer(*this);
 }
@@ -332,10 +332,10 @@ void t_mini_map_inner_window::on_multiple_adv_objects_placed(int map_id, t_vecto
 	if (map_id != m_map_id)
 		return;
 
-	t_vector_set<int>::const_iterator iterator;
+	t_vector_set<int>::const_iterator object_id;
 
-	for (iterator = object_ids.begin(); iterator != object_ids.end(); iterator++)
-		on_adv_object_placed(map_id, *iterator);
+	for (object_id = object_ids.begin(); object_id != object_ids.end(); object_id++)
+		on_adv_object_placed(map_id, *object_id);
 	for (int level = 0; level < points.size(); level++)
 		on_terrain_changed(map_id, level, points[level], height_changes);
 }
@@ -344,13 +344,13 @@ VA(0x005ff4f0, 0x16)
 void t_mini_map_inner_window::on_num_levels_changed(int map_id)
 {
 	if (map_id == m_map_id)
-		update_obstacle_brush_layers();
+		update_obstacle_brush_layer_map();
 }
 
 void t_mini_map_inner_window::on_obstacle_area_changed(int map_id)
 {
 	if (map_id == m_map_id)
-		update_obstacle_brush_layers();
+		update_obstacle_brush_layer_map();
 }
 
 VA(0x005ff510, 0x4f)
@@ -396,11 +396,11 @@ void t_mini_map_inner_window::on_removing_multiple_adv_objects(int map_id, t_vec
 	if (map_id != m_map_id)
 		return;
 
-	t_vector_set<int>::const_iterator iterator;
+	t_vector_set<int>::const_iterator object_id;
 	t_vector_set<int>::const_iterator end = object_ids.end();
 
-	for (iterator = object_ids.begin(); iterator != end; iterator++)
-		t_mini_map_renderer::on_removing_adv_object(get_map(), *iterator);
+	for (object_id = object_ids.begin(); object_id != end; object_id++)
+		t_mini_map_renderer::on_removing_adv_object(get_map(), *object_id);
 }
 
 VA(0x005ff630, 0x44)
@@ -410,11 +410,11 @@ void t_mini_map_inner_window::on_rock_terrain_changed(int map_id, int level, t_v
 	if (map_id != m_map_id)
 		return;
 
-	t_vector_set<int>::const_iterator iterator;
+	t_vector_set<int>::const_iterator object_id;
 	t_vector_set<int>::const_iterator end = object_ids.end();
 
-	for (iterator = object_ids.begin(); iterator != end; iterator++)
-		t_mini_map_renderer::on_removing_adv_object(get_map(), *iterator);
+	for (object_id = object_ids.begin(); object_id != end; object_id++)
+		t_mini_map_renderer::on_removing_adv_object(get_map(), *object_id);
 	t_mini_map_renderer::on_terrain_changed(get_map(), level, points);
 }
 
@@ -440,7 +440,7 @@ void t_mini_map_inner_window::on_undo()
 
 // Shows where the brush for obstacles has its layers.
 VA(0x005ff6c0, 0xc1)
-void t_mini_map_inner_window::update_obstacle_brush_layers()
+void t_mini_map_inner_window::update_obstacle_brush_layer_map()
 {
 	if (m_adventure_map == NULL)
 		return;

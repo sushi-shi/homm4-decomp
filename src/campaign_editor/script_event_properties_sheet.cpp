@@ -46,27 +46,27 @@ void t_script_event_properties_sheet::DoDataExchange(CDataExchange* pDX)
 VA(0x006286a0, 0x1d)
 BOOL t_script_event_properties_sheet::OnInitDialog()
 {
-	m_disable_count = 0;
+	m_ok_button_disable_count = 0;
 	UpdateData(FALSE);
 	return CPropertySheet::OnInitDialog();
 }
 
 VA(0x006286c0, 0xd)
-bool t_script_event_properties_sheet::is_changed() const
+bool t_script_event_properties_sheet::is_modified() const
 {
-	return m_script_page->is_changed();
+	return m_script_page->is_modified();
 }
 
 VA(0x006286d0, 0x17)
 void t_script_event_properties_sheet::disable_ok_button()
 {
-	if (m_disable_count++ == 0)
+	if (m_ok_button_disable_count++ == 0)
 		m_ok_button.EnableWindow(FALSE);
 }
 
 VA(0x006286f0, 0x14)
 void t_script_event_properties_sheet::enable_ok_button()
 {
-	if (--m_disable_count == 0)
+	if (--m_ok_button_disable_count == 0)
 		m_ok_button.EnableWindow();
 }

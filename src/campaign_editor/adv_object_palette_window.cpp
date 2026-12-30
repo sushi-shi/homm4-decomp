@@ -159,7 +159,7 @@ public:
 
 	t_adv_object_palette_window& m_window;
 	t_adv_object_palette&        m_palette;
-	t_view_info_map::iterator    m_info;
+	t_view_info_map::iterator    m_view_info;
 }; // SIZE(t_adv_object_palette_window::t_impl, 0xc)
 
 namespace
@@ -311,14 +311,14 @@ t_adv_object_palette_window::t_adv_object_palette_window(CWnd* parent, t_adv_obj
 
 	if (g_window_count++ == 0)
 		g_view_infos = new t_view_info_map;
-	impl.m_info = g_view_infos->find(&impl.m_palette);
-	if (impl.m_info == g_view_infos->end())
+	impl.m_view_info = g_view_infos->find(&impl.m_palette);
+	if (impl.m_view_info == g_view_infos->end())
 	{
 		t_shared_ptr<t_view_info> info(new t_view_info(impl.m_palette));
 
-		impl.m_info = g_view_infos->insert(std::make_pair(&palette, info)).first;
+		impl.m_view_info = g_view_infos->insert(std::make_pair(&palette, info)).first;
 	}
-	impl.m_info->second->add_window(m_impl.get());
+	impl.m_view_info->second->add_window(m_impl.get());
 }
 
 VA(0x00434070, 0x14f)
@@ -326,8 +326,8 @@ t_adv_object_palette_window::~t_adv_object_palette_window()
 {
 	t_impl& impl = *m_impl;
 
-	if (impl.m_info->second->remove_window(m_impl.get()))
-		g_view_infos->erase(impl.m_info);
+	if (impl.m_view_info->second->remove_window(m_impl.get()))
+		g_view_infos->erase(impl.m_view_info);
 	if (--g_window_count == 0)
 	{
 		delete g_view_infos;
@@ -404,7 +404,7 @@ int t_adv_object_palette_window::get_num_objects() const
 VA(0x00434520, 0xff)
 t_abstract_bitmap<unsigned short> const& t_adv_object_palette_window::get_thumbnail(int index, bool is_selected)
 {
-	t_view_info& info = *m_impl->m_info->second;
+	t_view_info& info = *m_impl->m_view_info->second;
 
 	if (is_selected)
 		return *info.get_selected_thumbnail(index);

@@ -24,9 +24,9 @@ namespace
 	public:
 		t_school_properties_dialog(CWnd* parent, t_editor_school_base& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -40,9 +40,9 @@ namespace
 		void enable_skills();
 
 		t_disabled_check_listbox m_skill_list;
-		t_dialog_template        m_template;
+		t_dialog_template        m_dialog_template;
 		t_editor_school_base&    m_object;
-		bool                     m_changed;
+		bool                     m_modified;
 	};
 }
 
@@ -50,7 +50,7 @@ VA(0x005317a0, 0x11f)
 t_school_properties_dialog::t_school_properties_dialog(CWnd* parent, t_editor_school_base& object)
 	: m_object(object)
 {
-	m_changed = false;
+	m_modified = false;
 
 	t_qualified_adv_object_type const&           type = object.get_model().get_qualified_type();
 	t_adv_object_type_properties const&          type_properties = get_adv_object_type_properties(type.get());
@@ -58,8 +58,8 @@ t_school_properties_dialog::t_school_properties_dialog(CWnd* parent, t_editor_sc
 	t_dialog_template_data                       data(IDD_SCHOOL_PROPERTIES);
 
 	translate(data, properties.get_keyword() + "_properties");
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 // A school keeps enough skills to teach, and cannot promise more than it teaches.
@@ -138,7 +138,7 @@ void t_school_properties_dialog::OnOK()
 		}
 	}
 	if (allowed_skills != m_object.get_allowed_skills() || preferred_skills != m_object.get_preferred_skills())
-		m_changed = true;
+		m_modified = true;
 	m_object.set_allowed_skills(allowed_skills);
 	m_object.set_preferred_skills(preferred_skills);
 }
@@ -180,5 +180,5 @@ bool edit_school(CWnd* parent, t_editor_school_base& object, t_edit_adv_object_c
 {
 	t_school_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

@@ -18,11 +18,12 @@ namespace
 	class t_placed_event_trigger_properties_dialog : public CDialog
 	{
 	public:
-		t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object, t_edit_adv_object_context const& context);
+		t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object,
+		                                         t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -31,20 +32,22 @@ namespace
 		virtual void OnOK();
 
 	private:
-		t_dialog_template                m_template;
+		t_dialog_template                m_dialog_template;
 		t_editor_placed_event_trigger&   m_object;
 		t_edit_adv_object_context const& m_context;
-		bool                             m_changed;
+		bool                             m_modified;
 		CComboBox                        m_name_box;
 	};
 }
 
 VA(0x0052c030, 0x127)
-t_placed_event_trigger_properties_dialog::t_placed_event_trigger_properties_dialog(CWnd* parent, t_editor_placed_event_trigger& object, t_edit_adv_object_context const& context)
-	: m_object(object), m_context(context), m_changed(false)
+t_placed_event_trigger_properties_dialog::t_placed_event_trigger_properties_dialog(CWnd* parent,
+                                                                                   t_editor_placed_event_trigger& object,
+                                                                                   t_edit_adv_object_context const& context)
+	: m_object(object), m_context(context), m_modified(false)
 {
-	create_dialog_template(IDD_PLACED_EVENT_TRIGGER_PROPERTIES, "placed_event_trigger_properties", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_PLACED_EVENT_TRIGGER_PROPERTIES, "placed_event_trigger_properties", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x0052c1e0, 0x16)
@@ -56,7 +59,7 @@ void t_placed_event_trigger_properties_dialog::DoDataExchange(CDataExchange* pDX
 VA(0x0052c200, 0x88)
 BOOL t_placed_event_trigger_properties_dialog::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 
 	BOOL                              result = CDialog::OnInitDialog();
 	t_editor_name_set const&          names = m_context.get_placed_event_names();
@@ -78,7 +81,7 @@ void t_placed_event_trigger_properties_dialog::OnOK()
 	get_window_text(m_name_box).swap(name);
 	if (name != m_object.get_event_name())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_event_name(name);
 	}
 }
@@ -88,5 +91,5 @@ bool edit_placed_event_trigger(CWnd* parent, t_editor_placed_event_trigger& obje
 {
 	t_placed_event_trigger_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

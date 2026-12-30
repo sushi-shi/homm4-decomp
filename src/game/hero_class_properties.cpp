@@ -481,17 +481,17 @@ int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skil
 
 	int                                  level = 1;
 	std::vector<t_skill>::const_iterator end = skills.end();
-	std::vector<t_skill>::const_iterator ptr = skills.begin();
+	std::vector<t_skill>::const_iterator skill = skills.begin();
 
-	for (; ptr != end; ptr++)
-		level += ptr->mastery + 1;
+	for (; skill != end; skill++)
+		level += skill->mastery + 1;
 
 	std::vector<t_skill> const& starting_skills = get_starting_skills(hero_class);
 
 	end = starting_skills.end();
-	ptr = starting_skills.begin();
-	for (; ptr != end; ptr++)
-		level -= ptr->mastery + 1;
+	skill = starting_skills.begin();
+	for (; skill != end; skill++)
+		level -= skill->mastery + 1;
 	assert(level > 0);
 	if (level > k_max_default_level)
 		return k_max_default_level;

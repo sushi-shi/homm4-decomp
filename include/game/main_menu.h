@@ -83,7 +83,7 @@ public:
 	virtual ~t_main_menu();
 
 	virtual bool key_down(t_key_event event);
-	virtual bool key_press(char key);
+	virtual bool key_press(char character);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	void         click(int index);

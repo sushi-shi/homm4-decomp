@@ -36,7 +36,7 @@ VA(0x00609d00, 0x623)
 t_counted_ptr<t_obstacle_brush_layer_map>
 t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure_map, bool is_current) const
 {
-	bool                    is_changed = false;
+	bool                    has_tiles = false;
 	int                     size = adventure_map.get_size();
 	int                     levels = adventure_map.get_num_levels();
 	t_isometric_map<double> distances(size, levels, 1, 0.0);
@@ -56,12 +56,12 @@ t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure
 				if ((adventure_map.*is_in_area)(point))
 				{
 					distances.get(point) = 1.0;
-					is_changed = true;
+					has_tiles = true;
 				}
 			}
 		}
 	}
-	if (!is_changed)
+	if (!has_tiles)
 		return t_counted_ptr<t_obstacle_brush_layer_map>(NULL);
 
 	// Behind the other layers everything belongs to the last one.
@@ -71,6 +71,9 @@ t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure
 
 	for (layer = m_layers.begin(); layer != last_layer; ++layer)
 		total_width += layer->get_width();
+
+	bool is_changed;
+
 	do
 	{
 		is_changed = false;

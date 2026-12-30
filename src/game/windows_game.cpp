@@ -98,7 +98,7 @@ DATA_AT(0x00ad2510)
 static t_screen_point g_back_buffer_size;
 
 DATA_AT(0x00ad2508)
-static t_screen_point g_resolution;
+static t_screen_point g_current_resolution;
 
 DATA_AT(0x00ad2500)
 static t_screen_point g_desktop_size;
@@ -321,7 +321,7 @@ DATA_AT(0x00ad24b8)
 static IDirectDrawSurface7* g_paint_surface;
 
 DATA_AT(0x00ad24b0)
-static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
+static t_screen_point g_paint_offset; // the point of the screen that the upper left corner of the surface shows
 
 VA(0x008d0c70, 0x1fe)
 void paint_windows()
@@ -343,8 +343,8 @@ void paint_windows()
 	}
 
 	g_paint_surface = g_primary_surface;
-	g_paint_origin.x = 0;
-	g_paint_origin.y = 0;
+	g_paint_offset.x = 0;
+	g_paint_offset.y = 0;
 
 	t_screen_rect rect(0, 0, 0, 0);
 
@@ -353,13 +353,13 @@ void paint_windows()
 	if (g_back_buffer != NULL)
 	{
 		g_paint_surface = g_back_buffer;
-		g_paint_origin = t_window::get_main_window()->get_screen_rect().top_left();
+		g_paint_offset = t_window::get_main_window()->get_screen_rect().top_left();
 	}
 	t_window::paint_windows(rect);
 	if (g_back_buffer != NULL && rect.width() != 0)
 	{
 		RECT destination = to_windows_rect(rect);
-		RECT source = to_windows_rect(rect - g_paint_origin);
+		RECT source = to_windows_rect(rect - g_paint_offset);
 
 		result = g_primary_surface->GetBltStatus(DDGBS_CANBLT);
 		if (result == DDERR_SURFACELOST)
@@ -767,8 +767,8 @@ static void create_back_buffer()
 	{
 		rect.left = 0;
 		rect.top = 0;
-		rect.bottom = g_resolution.y;
-		rect.right = g_resolution.x;
+		rect.bottom = g_current_resolution.y;
+		rect.right = g_current_resolution.x;
 	}
 	else
 	{
@@ -1029,11 +1029,11 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			{
 				if (g_full_screen)
 				{
-					set_resolution(g_resolution.x, g_resolution.y, true, false);
+					set_resolution(g_current_resolution.x, g_current_resolution.y, true, false);
 					toggle_fullscreen();
 				}
 				else
-					set_resolution(g_resolution.x, g_resolution.y, true, false);
+					set_resolution(g_current_resolution.x, g_current_resolution.y, true, false);
 				g_is_inactive = false;
 				handle_adventure_sound_minimization(false);
 			}
@@ -1041,7 +1041,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			{
 				if (g_full_screen)
 				{
-					handle_size(SIZE_RESTORED, g_resolution.x, g_resolution.y);
+					handle_size(SIZE_RESTORED, g_current_resolution.x, g_current_resolution.y);
 					g_was_inactive = true;
 				}
 				g_is_inactive = true;
@@ -1056,7 +1056,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			if (!g_full_screen && g_primary_surface != NULL)
 			{
 				g_desktop_has_changed = true;
-				set_resolution(g_resolution.x, g_resolution.y, true, false);
+				set_resolution(g_current_resolution.x, g_current_resolution.y, true, false);
 				g_desktop_has_changed = false;
 				t_window::get_main_window()->invalidate();
 			}
@@ -1384,7 +1384,7 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 	{
 		int                    width = g_direct_paint_buffer->get_width();
 		int                    height = g_direct_paint_buffer->get_height();
-		t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+		t_direct_paint_surface surface(g_paint_offset, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
 		                               t_screen_rect(0, 0, width, height));
 
 		paint_window(window, surface, rect);
@@ -1393,7 +1393,7 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 	{
 		int                    width = g_paint_buffer->get_width();
 		int                    height = g_paint_buffer->get_height();
-		t_window_paint_surface surface(g_paint_origin, g_paint_surface, origin, t_screen_rect(0, 0, width, height),
+		t_window_paint_surface surface(g_paint_offset, g_paint_surface, origin, t_screen_rect(0, 0, width, height),
 		                               g_paint_buffer);
 
 		paint_window(window, surface, rect);
@@ -1430,7 +1430,7 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 	{
 		int                             width = g_direct_paint_buffer->get_width();
 		int                             height = g_direct_paint_buffer->get_height();
-		t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(),
+		t_buffered_direct_paint_surface surface(g_paint_offset, g_paint_surface, g_direct_paint_buffer->get_surface(),
 		                                        origin, t_screen_rect(0, 0, width, height));
 
 		paint_transparency(window, surface, rect);
@@ -1439,7 +1439,7 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 	{
 		int                             width = g_paint_buffer->get_width();
 		int                             height = g_paint_buffer->get_height();
-		t_buffered_window_paint_surface surface(g_paint_origin, g_paint_surface, origin,
+		t_buffered_window_paint_surface surface(g_paint_offset, g_paint_surface, origin,
 		                                        t_screen_rect(0, 0, width, height), g_paint_buffer);
 
 		paint_transparency(window, surface, rect);
@@ -1494,7 +1494,7 @@ VA(0x008d3710, 0x3d)
 void toggle_fullscreen()
 {
 	set_config_value("full_screen", !g_full_screen);
-	set_resolution(g_resolution.x, g_resolution.y, true, !g_full_screen);
+	set_resolution(g_current_resolution.x, g_current_resolution.y, true, !g_full_screen);
 }
 
 static void release_surfaces()
@@ -1521,14 +1521,14 @@ static void release_surfaces()
 VA(0x008d3750, 0x347)
 void set_resolution(int width, int height, bool repaint, bool full_screen)
 {
-	if (width == g_resolution.x && height == g_resolution.y && full_screen == g_full_screen && !g_desktop_has_changed)
+	if (width == g_current_resolution.x && height == g_current_resolution.y && full_screen == g_full_screen && !g_desktop_has_changed)
 		return;
 
 	t_window* main_window = t_window::get_main_window();
 
 	g_changing_resolutions = true;
-	g_resolution.x = width;
-	g_resolution.y = height;
+	g_current_resolution.x = width;
+	g_current_resolution.y = height;
 	if (width + 10 > g_desktop_size.x || height + 60 > g_desktop_size.y)
 		full_screen = true;
 	if (g_primary_surface != NULL && g_desktop_color_bits <= 8)

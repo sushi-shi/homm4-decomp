@@ -33,9 +33,9 @@ namespace
 	public:
 		t_general_page(t_editor_random_monster_base& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -45,19 +45,19 @@ namespace
 	private:
 		t_editor_random_monster_base&          m_object;
 		t_edit_adv_object_context const&       m_context;
-		t_dialog_template                      m_template;
-		bool                                   m_changed;
+		t_dialog_template                      m_dialog_template;
+		bool                                   m_modified;
 		t_owned_ptr<t_patrol_info_pane>        m_patrol_info_pane;
 		t_owned_ptr<t_linked_object_link_pane> m_link_pane;
 	}; // SIZE(t_general_page, 0xa4)
 
 	VA(0x0052ffd0, 0x125)
 	t_general_page::t_general_page(t_editor_random_monster_base& object, t_edit_adv_object_context const& context)
-		: m_object(object), m_context(context), m_changed(false)
+		: m_object(object), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_RANDOM_MONSTER_PROPERTIES, "random_monster_properties_general", m_template);
+		create_dialog_template(IDD_RANDOM_MONSTER_PROPERTIES, "random_monster_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x005301a0, 0x11e)
@@ -77,27 +77,28 @@ namespace
 	{
 		CPropertyPage::OnOK();
 		if (m_patrol_info_pane->apply())
-			m_changed = true;
+			m_modified = true;
 		if (m_link_pane->apply())
-			m_changed = true;
+			m_modified = true;
 	}
 
-	// The strength of the army, as experience: the game's own range, or one of the map's maker. In
-	// either case the page lists how many creatures of each type that makes.
+	// How strong the army is: the experience that the game takes for such a monster, or a strength
+	// of the map maker's own, which the dialog counts in PEONs, "Peasant Equivalent Opponent
+	// Number". In either case the page lists how many creatures of each type that makes.
 	class t_strength_page_base : public CPropertyPage
 	{
 	public:
 		t_strength_page_base(t_editor_random_monster_base& object)
-			: m_object(object), m_changed(false)
+			: m_object(object), m_modified(false)
 		{
-			create_dialog_template(IDD_RANDOM_MONSTER_STRENGTH, "strength_page_base", m_template);
+			create_dialog_template(IDD_RANDOM_MONSTER_STRENGTH, "strength_page_base", m_dialog_template);
 			m_psp.dwFlags |= PSP_DLGINDIRECT;
-			m_psp.pResource = m_template.get();
+			m_psp.pResource = m_dialog_template.get();
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -109,7 +110,7 @@ namespace
 		afx_msg void on_minimum_strength_kill_focus();
 		DECLARE_MESSAGE_MAP()
 
-		virtual void get_strength_range(int& minimum, int& maximum) const = 0; // the game's own
+		virtual void get_experience_range(int& minimum, int& maximum) const = 0; // without a strength of the map maker's own
 		virtual bool is_allowed(t_creature_type type) const = 0;
 
 	private:
@@ -117,11 +118,11 @@ namespace
 		t_creature_type get_next_allowed_type(t_creature_type type) const; // starting with type
 		void            update_configurations();
 
-		t_dialog_template             m_template;
+		t_dialog_template             m_dialog_template;
 		t_editor_random_monster_base& m_object;
-		bool                          m_changed;
+		bool                          m_modified;
 		bool                          m_is_custom;
-		int                           m_minimum; // both are 0 without a range of the map's maker
+		int                           m_minimum; // in peasants; both are 0 without a strength of the map maker's own
 		int                           m_maximum;
 		CButton                       m_custom_button;
 		CEdit                         m_minimum_edit;
@@ -151,7 +152,7 @@ namespace
 	VA(0x00530390, 0x13c)
 	BOOL t_strength_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_is_custom = m_object.get_minimum_strength() > 0;
 		if (m_is_custom)
 		{
@@ -200,13 +201,13 @@ namespace
 			if (m_object.get_minimum_strength() <= 0 || m_minimum != m_object.get_minimum_strength()
 			    || m_maximum != m_object.get_maximum_strength())
 			{
-				m_changed = true;
+				m_modified = true;
 				m_object.set_strength_range(m_minimum, m_maximum);
 			}
 		}
 		else if (m_object.get_minimum_strength() > 0)
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_strength_range(0, 0);
 		}
 	}
@@ -218,7 +219,6 @@ namespace
 		return type;
 	}
 
-	// Evidence: the range of the map's maker counts peasants.
 	VA(0x00530560, 0x2e0)
 	std::string t_strength_page_base::get_configurations() const
 	{
@@ -233,7 +233,7 @@ namespace
 			maximum = m_maximum * k_peasant_experience;
 		}
 		else
-			get_strength_range(minimum, maximum);
+			get_experience_range(minimum, maximum);
 
 		std::string     result;
 		t_creature_type type = get_next_allowed_type(k_creature_air_elemental);
@@ -342,7 +342,7 @@ namespace
 		t_random_strength_page(t_editor_random_monster& object);
 
 	protected:
-		virtual void get_strength_range(int& minimum, int& maximum) const;
+		virtual void get_experience_range(int& minimum, int& maximum) const;
 		virtual bool is_allowed(t_creature_type type) const;
 
 	private:
@@ -355,7 +355,7 @@ namespace
 	}
 
 	VA(0x00530c20, 0x17)
-	void t_random_strength_page::get_strength_range(int& minimum, int& maximum) const
+	void t_random_strength_page::get_experience_range(int& minimum, int& maximum) const
 	{
 		get_random_monster_experience_range(m_level, minimum, maximum);
 	}
@@ -372,7 +372,7 @@ namespace
 		t_random_random_strength_page(t_editor_random_random_monster& object);
 
 	protected:
-		virtual void get_strength_range(int& minimum, int& maximum) const;
+		virtual void get_experience_range(int& minimum, int& maximum) const;
 		virtual bool is_allowed(t_creature_type type) const;
 	}; // SIZE(t_random_random_strength_page, 0x208)
 
@@ -382,7 +382,7 @@ namespace
 	}
 
 	VA(0x00530d40, 0x16)
-	void t_random_random_strength_page::get_strength_range(int& minimum, int& maximum) const
+	void t_random_random_strength_page::get_experience_range(int& minimum, int& maximum) const
 	{
 		get_random_monster_experience_range(3, minimum, maximum);
 	}
@@ -405,9 +405,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_strength_page->is_changed() || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_strength_page->is_modified() || m_events_page->is_modified();
 		}
 
 	private:
@@ -449,7 +449,7 @@ bool edit_random_monster(CWnd* parent, t_editor_random_monster& object, t_edit_a
 {
 	t_properties_sheet<t_editor_random_monster, t_random_strength_page> sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }
 
 VA(0x005314e0, 0x19d)
@@ -457,5 +457,5 @@ bool edit_random_monster(CWnd* parent, t_editor_random_random_monster& object, t
 {
 	t_properties_sheet<t_editor_random_random_monster, t_random_random_strength_page> sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

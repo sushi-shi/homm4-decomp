@@ -1459,6 +1459,9 @@ public:
 }
 
 // Ends the connection.
+//
+// Evidence: net_join() and net_host() are other code when they call terminate()
+// of the manager themselves.
 static inline void terminate_network()
 {
 	get_network_manager()->terminate();
@@ -1848,9 +1851,9 @@ bool t_main_menu::menu_click(int item)
 }
 
 VA(0x00774530, 0x2e)
-bool t_main_menu::key_press(char key)
+bool t_main_menu::key_press(char character)
 {
-	switch (key)
+	switch (character)
 	{
 	case '\r':
 		if (memory_window_is_open())
@@ -1859,7 +1862,7 @@ bool t_main_menu::key_press(char key)
 			show_memory_window();
 		return true;
 	}
-	return t_window::key_press(key);
+	return t_window::key_press(character);
 }
 
 // Evidence: the debug build has a message for the developers in this function, in the next one and

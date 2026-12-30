@@ -11,7 +11,8 @@
 
 namespace
 {
-	int const k_version = 1;
+	int const k_version_with_expansion = 1;
+	int const k_version = k_version_with_expansion;
 
 	typedef t_vector_set<t_adv_object_palette_metagroup_viewer*> t_viewer_set;
 
@@ -258,7 +259,7 @@ bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 
 		if (version < 0 || version > k_version)
 			return false;
-		if (version < 1)
+		if (version < k_version_with_expansion)
 			m_expansion = k_original_game;
 		else
 			m_expansion = get<unsigned char>(stream);

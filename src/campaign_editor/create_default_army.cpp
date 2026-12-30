@@ -50,14 +50,14 @@ namespace
 	{
 	public:
 		t_hero_factory(t_hero_class hero_class, bool is_male)
-			: m_class(hero_class), m_is_male(is_male)
+			: m_hero_class(hero_class), m_is_male(is_male)
 		{
 		}
 
 		virtual std::auto_ptr<t_editor_army_stack> create() const;
 
 	private:
-		t_hero_class m_class;
+		t_hero_class m_hero_class;
 		bool         m_is_male;
 	};
 
@@ -81,7 +81,7 @@ VA(0x004972b0, 0x7a)
 std::auto_ptr<t_editor_army_stack> t_hero_factory::create() const
 {
 	return std::auto_ptr<t_editor_army_stack>(
-		new t_editor_hero(m_class, m_is_male ? k_gender_male : k_gender_female));
+		new t_editor_hero(m_hero_class, m_is_male ? k_gender_male : k_gender_female));
 }
 
 VA(0x00497330, 0x70)

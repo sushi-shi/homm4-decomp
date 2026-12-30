@@ -128,7 +128,7 @@ namespace
 DATA_AT(0x00aceae8)
 static t_bitmap_group_cache const k_bitmaps("dialog.spell_book");
 DATA_AT(0x00aceae0)
-static t_bitmap_group_cache const k_type_icons("icons.spells.type");
+static t_bitmap_group_cache const k_spell_type_icons("icons.spells.type");
 
 VA(0x00868950, 0x27)
 t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell)
@@ -156,7 +156,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spel
 
 // Evidence: the debug build has 12 bytes more here than the other members need, which is the size
 // of one assignment from member to member, and the retail add_artifact shows the cost of such a
-// statement. Which members it names is a guess.
+// statement. Which members it names is chosen, not proven.
 t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points,
                                                  int new_backpack_index)
 {
@@ -180,7 +180,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 
 	m_frames = k_frame_bitmaps.get();
 	m_bitmaps = k_bitmaps.get();
-	m_type_icons = k_type_icons.get();
+	m_spell_type_icons = k_spell_type_icons.get();
 	m_creature = creature;
 
 	// The window opens in the middle of its parent.
@@ -196,7 +196,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	origin = layer->get_rect().top_left();
 	window = new t_bitmap_layer_window(layer, position, this);
 
-	m_page = new t_window(layer->get_rect() - origin, k_invisible, window);
+	m_index_window = new t_window(layer->get_rect() - origin, k_invisible, window);
 
 	layer = m_bitmaps->find("spell_name_background");
 	m_detail_backgrounds[0] = new t_bitmap_layer_window(layer, position - origin, window);
@@ -237,7 +237,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	create_spell_icons(origin);
 
 	rect = m_bitmaps->find("header_icon")->get_rect();
-	m_type_icon = new t_bitmap_layer_window(NULL, rect.top_left() + t_screen_point(0, 5), this);
+	m_spell_type_icon = new t_bitmap_layer_window(NULL, rect.top_left() + t_screen_point(0, 5), this);
 
 	switch (mode)
 	{
@@ -257,7 +257,7 @@ VA(0x00869e30, 0x438)
 void t_spellbook_window::set_spell_type(char const* name)
 {
 	m_header_text = get_element_name("spellbook", name);
-	m_type_icon->set_bitmap(m_type_icons->find(name), false);
+	m_spell_type_icon->set_bitmap(m_spell_type_icons->find(name), false);
 	std::sort(m_spells.begin(), m_spells.end(), t_sort_spells());
 	scroll_spells(0);
 }
@@ -551,20 +551,20 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	memset(m_has_tab, 0, sizeof(m_has_tab));
 	for (i = 0; i < ELEMENTS_OF(tab_info); i++)
 	{
-		t_tab_button const& data = tab_info[i];
+		t_tab_button const& tab_button = tab_info[i];
 
-		if (data.test != NULL && !data.test(m_creature))
+		if (tab_button.test != NULL && !tab_button.test(m_creature))
 			continue;
-		layer_name = data.name;
+		layer_name = tab_button.name;
 		layer_name += "_released";
 		point = m_bitmaps->find(layer_name)->get_rect().top_left();
 		tab = new t_toggle_button(point, this, true);
-		set_button_layers(tab, m_bitmaps, data.name);
-		tab->set_click_handler(bound_handler(*this, data.click));
-		layer_name = data.name;
+		set_button_layers(tab, m_bitmaps, tab_button.name);
+		tab->set_click_handler(bound_handler(*this, tab_button.click));
+		layer_name = tab_button.name;
 		layer_name += "_button";
 		set_help(tab, help, layer_name);
-		tab->add_hotkey(t_key_event(data.hotkey));
+		tab->add_hotkey(t_key_event(tab_button.hotkey));
 		m_tabs.add(tab);
 		m_has_tab[i] = true;
 	}
@@ -619,9 +619,9 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 	t_window*             window; // the parent keeps it
 
 	rect = layer->get_rect();
-	window = new t_bitmap_layer_window(layer, rect.top_left() - origin, m_page, false);
+	window = new t_bitmap_layer_window(layer, rect.top_left() - origin, m_index_window, false);
 	rect = m_bitmaps->find("header")->get_rect() - origin;
-	m_header = new t_text_window(get_font(rect.height() / 2), rect, m_page, "", t_pixel_24(0, 0, 0));
+	m_header = new t_text_window(get_font(rect.height() / 2), rect, m_index_window, "", t_pixel_24(0, 0, 0));
 	m_header->set_center_horizontal();
 	m_header->set_center_vertical();
 	m_header->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -646,7 +646,7 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 // without arguments, window_rect, five without arguments, layer_name, three without arguments.
 // These are two more objects of the kind of t_screen_rect or t_screen_point than the function uses.
 // image_rect stands for one of them; its name, its type and its place among the last three are
-// guesses. information_position may be the other one.
+// chosen. information_position may be the other one.
 VA(0x0086c800, 0x1069)
 void t_spellbook_window::create_spell_icons(t_screen_point origin)
 {
@@ -703,19 +703,19 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	{
 		for (col = 0; col < 2; col++)
 		{
-			t_spell_entry& entry = m_entries[i];
+			t_spell_entry& entry = m_spell_entries[i];
 
 			position = rows[row] + columns[col];
 			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_bounds.top_left(),
-			                                                  m_page, false);
+			                                                  m_index_window, false);
 			m_name_backgrounds[i]->set_visible(false);
 			m_cost_backgrounds[i] = new t_bitmap_layer_window(cost_background, position + cost_background_rect.top_left(),
-			                                                  m_page, false);
+			                                                  m_index_window, false);
 			m_cost_backgrounds[i]->set_visible(false);
-			m_charge_windows[i] = new t_bitmap_layer_window(charge_background, position + cost_rect.top_left(), m_page, false);
+			m_charge_windows[i] = new t_bitmap_layer_window(charge_background, position + cost_rect.top_left(), m_index_window, false);
 			m_charge_windows[i]->set_visible(false);
-			m_frame_windows[i] = new t_bitmap_layer_window(NULL, position, m_page, false);
-			entry.window = new t_window(window_rect + position, k_invisible, m_page);
+			m_frame_windows[i] = new t_bitmap_layer_window(NULL, position, m_index_window, false);
+			entry.window = new t_window(window_rect + position, k_invisible, m_index_window);
 			entry.button = new t_button(spell_rect.top_left(), entry.window);
 			entry.spell_icon = new t_spell_icon_window(
 				k_spell_none, spell_rect + icon_bounds.top_left(), entry.button);
@@ -837,7 +837,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 VA(0x0086df70, 0x6d)
 void t_spellbook_window::last_spell_click(t_button* button)
 {
-	if (m_page->is_visible())
+	if (m_index_window->is_visible())
 	{
 		if (m_first_spell <= 0)
 			return;
@@ -878,7 +878,7 @@ bool t_spellbook_window::key_down(t_key_event event)
 VA(0x0086e0b0, 0x99)
 void t_spellbook_window::next_spell_click(t_button* button)
 {
-	if (m_page->is_visible())
+	if (m_index_window->is_visible())
 	{
 		if (m_first_spell + k_spells_per_page >= m_spells.size())
 			return;
@@ -958,7 +958,7 @@ void t_spellbook_window::scroll_spells(int index)
 	t_screen_rect rect;
 	int           i;
 
-	m_type_icon->set_visible(true);
+	m_spell_type_icon->set_visible(true);
 	name_format = get_element_name("spellbook", "cast_spell");
 	help_format = get_element_help("spellbook", "cast_spell");
 	m_detail_windows[0]->set_visible(false);
@@ -968,7 +968,7 @@ void t_spellbook_window::scroll_spells(int index)
 	m_detail_names[0]->set_visible(false);
 	m_detail_names[1]->set_visible(false);
 	m_index_button->set_visible(false);
-	m_page->set_visible(true);
+	m_index_window->set_visible(true);
 	m_first_spell = index;
 	m_header->set_text(replace_keywords(m_header_text, "%page", format_string("%i", index / k_spells_per_page + 1)));
 	for (i = 0; i < k_spells_per_page; i++)
@@ -980,7 +980,7 @@ void t_spellbook_window::scroll_spells(int index)
 	}
 	for (i = 0; i < k_spells_per_page && m_first_spell + i < m_spells.size(); i++)
 	{
-		t_spell_entry&                 entry = m_entries[i];
+		t_spell_entry&                 entry = m_spell_entries[i];
 		std::string                    cost_text;
 		std::string                    text;
 		t_handler_1<t_button*>         handler;
@@ -1064,7 +1064,7 @@ void t_spellbook_window::scroll_spells(int index)
 	}
 	while (i < k_spells_per_page)
 	{
-		t_spell_entry& entry = m_entries[i];
+		t_spell_entry& entry = m_spell_entries[i];
 
 		entry.window->set_visible(false);
 		i++;
@@ -1076,8 +1076,8 @@ void t_spellbook_window::scroll_spells(int index)
 VA(0x0086f7b0, 0x175)
 void t_spellbook_window::spell_click(t_button* button, int index)
 {
-	m_type_icon->set_visible(false);
-	m_page->set_visible(false);
+	m_spell_type_icon->set_visible(false);
+	m_index_window->set_visible(false);
 	m_index_button->set_visible(true);
 	m_detail_index = index / 2 * 2;
 	m_detail_windows[0]->set_spell(m_spells[m_detail_index]);

@@ -112,7 +112,7 @@ public:
 	virtual void on_rock_terrain_type_changed(t_rock_terrain_tool_options_dialog& dialog, t_rock_terrain_type type);
 	virtual void on_brush_size_changed(t_rock_terrain_tool_options_dialog& dialog, int size);
 	virtual void on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size);
-	virtual void on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance);
+	virtual void on_max_distance_changed(t_elevation_tool_options_dialog& dialog, int distance);
 
 	// Of t_campaign_doc_body_viewer.
 	virtual void on_removing_adv_object(int map_id, int object_id);
@@ -192,7 +192,9 @@ private:
 	void                 find_next(bool select);
 	void                 find_previous(bool select);
 	t_shared_ptr<CWnd>   get_tool_options(t_map_window_mode mode) const; // null for a tool without
-	bool                 is_searched_object(int const& object_id, bool select);
+	// Whether the object has the type that is looked for. Then the next search starts from it, and
+	// `select` shows it on the map.
+	bool                 match_object(int const& object_id, bool select);
 	void                 load_layout();
 	void                 load_obstacle_brushes();
 	void                 remove_second_expansion_buttons();

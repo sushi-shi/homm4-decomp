@@ -23,9 +23,9 @@ namespace
 	public:
 		t_general_page(t_editor_ownable_scriptable_stationary_adv_object& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -36,10 +36,10 @@ namespace
 	private:
 		t_editor_ownable_scriptable_stationary_adv_object& m_object;
 		t_edit_adv_object_context const&                   m_context;
-		bool                                               m_changed;
+		bool                                               m_modified;
 		t_player_color                                     m_owner;
 		t_owned_ptr<t_ownable_owner_pane>                  m_owner_pane;
-		t_dialog_template                                  m_template;
+		t_dialog_template                                  m_dialog_template;
 	};
 
 	class t_properties_sheet : public CPropertySheet
@@ -53,9 +53,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_events_page->is_changed();
 		}
 
 	private:
@@ -67,11 +67,11 @@ namespace
 VA(0x0052b830, 0x11f)
 t_general_page::t_general_page(t_editor_ownable_scriptable_stationary_adv_object& object,
                                t_edit_adv_object_context const&                   context)
-	: m_object(object), m_context(context), m_changed(false)
+	: m_object(object), m_context(context), m_modified(false)
 {
-	create_dialog_template(IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", m_template);
+	create_dialog_template(IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 void t_general_page::DoDataExchange(CDataExchange* pDX)
@@ -83,7 +83,7 @@ void t_general_page::DoDataExchange(CDataExchange* pDX)
 VA(0x0052b9e0, 0xb1)
 BOOL t_general_page::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_owner = m_object.get_owner();
 
 	BOOL result = CPropertyPage::OnInitDialog();
@@ -99,7 +99,7 @@ void t_general_page::OnOK()
 	CPropertyPage::OnOK();
 	if (m_owner != m_object.get_owner())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_owner(m_owner);
 	}
 }
@@ -122,5 +122,5 @@ bool edit_ownable_scriptable_stationary_adv_object(CWnd* parent, t_editor_ownabl
 {
 	t_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

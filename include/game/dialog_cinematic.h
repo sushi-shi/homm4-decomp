@@ -18,7 +18,7 @@ class t_scrolling_text_window;
 
 // The frame around the film.
 //
-// Evidence: the names are ours, from those of the images.
+// Evidence: the names are those of the images.
 enum t_cinematic_frame
 {
 	k_cinematic_frame_prologue,

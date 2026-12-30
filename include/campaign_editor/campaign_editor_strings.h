@@ -1,23 +1,11 @@
 // The texts of the editor's own windows, from the table `camp_ed` of the game's texts.
 //
 // Evidence: without a precompiled header VC6 orders the variables by a number derived from the
-// name (docs/matching/README.md, What .bss says). 396 of 417 names fit that order, against one by
-// chance. 303 use k_<key>, 56 add _str and 12 add _fmt_str. 14 use k_artifact_slot_<slot>_str.
-// 11 start with the part after the dot, as in k_edit_carryin_title or k_context_menu_delete_str.
-//
-// The 21 names below follow these patterns but fall out of order. Their spellings are provisional.
-//
-//   k_artifact_dialog_edit_title_str, k_error_campaign_max_less_than_choices_str
-//   k_error_campaign_no_choice_text_str, k_error_campaign_no_carryin_names_str
-//   k_error_campaign_no_name_str, k_error_campaign_not_enough_choices_str
-//   k_error_map_no_loss_condition_str, k_error_map_no_victory_condition_str
-//   k_error_player_max_level_too_low_str, k_error_player_no_humans_str
-//   k_failed_to_save_campaign_file_str, k_incorrect_campaign_version_str
-//   k_no_players_str, k_basic_edit_hero_str
-//   k_advanced_edit_hero_str, k_expert_edit_hero_str
-//   k_master_edit_hero_str, k_grandmaster_edit_hero_str
-//   k_town_properties_spell_mage_guild_str, k_town_properties_spell_first_library_str
-//   k_town_properties_spell_second_library_str
+// name (docs/matching/README.md, What .bss says). The 417 names fit that order, against one by
+// chance, with k_edit_hero_mastery_menu_<mastery>_str for the five texts <mastery>.edit_hero. 303
+// use k_<key>, 59 add _str and 12 add _fmt_str. The others start with the dialog or the subject, as
+// k_artifact_slot_<slot>_str, k_error_campaign_no_name_str, k_context_menu_delete_str and
+// k_town_properties_spell_mage_guild_str do.
 #ifndef CAMPAIGN_EDITOR_STRINGS_H
 #define CAMPAIGN_EDITOR_STRINGS_H
 

@@ -51,7 +51,7 @@ private:
 
 	t_cached_ptr<t_bitmap_group>  m_bitmaps;
 	std::vector<t_caravan const*> m_caravans;
-	int                           m_position; // of the first caravan that is shown
+	int                           m_first_visible; // of the first caravan that is shown
 	t_cached_ptr<t_bitmap_group>  m_banners;
 	t_adventure_map&              m_map;
 	t_counted_ptr<t_town>         m_town;

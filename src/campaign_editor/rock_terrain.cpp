@@ -64,32 +64,32 @@ namespace
 		unsigned             count;
 	};
 
-	unsigned char const k_masks_00[] = {0x81, 0xc1, 0x42, 0x83, 0xc3};
-	unsigned char const k_masks_01[] = {0x09, 0x06, 0x46, 0x26, 0x66, 0x0e, 0x07, 0x27, 0x0f};
-	unsigned char const k_masks_02[] = {0x24, 0x18, 0x98, 0x38, 0x1c, 0x3c, 0x19, 0x99, 0x39};
-	unsigned char const k_masks_03[] = {0x90, 0x60, 0xe0, 0x70, 0xf0};
-	unsigned char const k_masks_04[] = {0x01, 0x02, 0x03};
-	unsigned char const k_masks_05[] = {0x87};
-	unsigned char const k_masks_06[] = {0x04, 0x08, 0x0c};
-	unsigned char const k_masks_07[] = {0x1e};
-	unsigned char const k_masks_08[] = {0x10, 0x20, 0x30};
-	unsigned char const k_masks_09[] = {0x78};
-	unsigned char const k_masks_10[] = {0x40, 0x80, 0xc0};
-	unsigned char const k_masks_11[] = {0xe1};
+	unsigned char const k_north_east_masks[] = {0x81, 0xc1, 0x42, 0x83, 0xc3};
+	unsigned char const k_south_east_masks[] = {0x09, 0x06, 0x46, 0x26, 0x66, 0x0e, 0x07, 0x27, 0x0f};
+	unsigned char const k_south_west_masks[] = {0x24, 0x18, 0x98, 0x38, 0x1c, 0x3c, 0x19, 0x99, 0x39};
+	unsigned char const k_north_west_masks[] = {0x90, 0x60, 0xe0, 0x70, 0xf0};
+	unsigned char const k_east_masks[] = {0x01, 0x02, 0x03};
+	unsigned char const k_east_end_masks[] = {0x87};
+	unsigned char const k_south_masks[] = {0x04, 0x08, 0x0c};
+	unsigned char const k_south_end_masks[] = {0x1e};
+	unsigned char const k_west_masks[] = {0x10, 0x20, 0x30};
+	unsigned char const k_west_end_masks[] = {0x78};
+	unsigned char const k_north_masks[] = {0x40, 0x80, 0xc0};
+	unsigned char const k_north_end_masks[] = {0xe1};
 
 	t_mask_list const k_masks[k_wall_shape_count] = {
-		{k_masks_00, sizeof(k_masks_00)},
-		{k_masks_01, sizeof(k_masks_01)},
-		{k_masks_02, sizeof(k_masks_02)},
-		{k_masks_03, sizeof(k_masks_03)},
-		{k_masks_04, sizeof(k_masks_04)},
-		{k_masks_05, sizeof(k_masks_05)},
-		{k_masks_06, sizeof(k_masks_06)},
-		{k_masks_07, sizeof(k_masks_07)},
-		{k_masks_08, sizeof(k_masks_08)},
-		{k_masks_09, sizeof(k_masks_09)},
-		{k_masks_10, sizeof(k_masks_10)},
-		{k_masks_11, sizeof(k_masks_11)},
+		{k_north_east_masks, sizeof(k_north_east_masks)},
+		{k_south_east_masks, sizeof(k_south_east_masks)},
+		{k_south_west_masks, sizeof(k_south_west_masks)},
+		{k_north_west_masks, sizeof(k_north_west_masks)},
+		{k_east_masks, sizeof(k_east_masks)},
+		{k_east_end_masks, sizeof(k_east_end_masks)},
+		{k_south_masks, sizeof(k_south_masks)},
+		{k_south_end_masks, sizeof(k_south_end_masks)},
+		{k_west_masks, sizeof(k_west_masks)},
+		{k_west_end_masks, sizeof(k_west_end_masks)},
+		{k_north_masks, sizeof(k_north_masks)},
+		{k_north_end_masks, sizeof(k_north_end_masks)},
 	};
 
 	struct t_model_list
@@ -293,10 +293,10 @@ namespace
 			if ((mask & 0xf0) == 0x50 || (mask & 0xf0) == 0xa0)
 				return true;
 
-			unsigned value = mask;
+			unsigned old_mask = mask;
 
-			mask = static_cast<unsigned char>((value >> k_bits_per_side)
-			                                  | (value << (k_mask_bits - k_bits_per_side)));
+			mask = static_cast<unsigned char>((old_mask >> k_bits_per_side)
+			                                  | (old_mask << (k_mask_bits - k_bits_per_side)));
 		}
 		return false;
 	}
@@ -490,7 +490,7 @@ namespace
 	{
 	public:
 		t_rock_terrain_updater(t_editor_adventure_map& map, t_level_map_point_2d const& point)
-			: m_map(map), m_point(point), m_added(-1), m_removed(-1),
+			: m_map(map), m_point(point), m_added_id(-1), m_removed_id(-1),
 			  m_tile(static_cast<t_editor_adventure_map const&>(map).get_tile(point)), m_type(m_tile.get_rock_terrain_type())
 		{
 		}
@@ -503,11 +503,11 @@ namespace
 		}
 		int get_added_id() const
 		{
-			return m_added;
+			return m_added_id;
 		}
 		int get_removed_id() const
 		{
-			return m_removed;
+			return m_removed_id;
 		}
 
 	private:
@@ -521,7 +521,7 @@ namespace
 			return m_type;
 		}
 
-		t_rock_terrain_type get_rock(t_direction direction) const
+		t_rock_terrain_type get_neighbor_type(t_direction direction) const
 		{
 			t_map_point_2d point(m_point + get_direction_offset(direction));
 
@@ -546,9 +546,9 @@ namespace
 			return -1;
 		}
 
-		void add_mask(unsigned char value)
+		void add_side(unsigned char open_ends)
 		{
-			m_mask |= value << m_shift;
+			m_mask |= open_ends << m_shift;
 		}
 
 		void next_side()
@@ -561,8 +561,8 @@ namespace
 
 		t_editor_adventure_map&          m_map;
 		t_level_map_point_2d const&       m_point;
-		int                              m_added;
-		int                              m_removed;
+		int                              m_added_id;
+		int                              m_removed_id;
 		t_abstract_adventure_tile const&  m_tile;
 		t_rock_terrain_type               m_type;
 		unsigned char                    m_mask;
@@ -586,17 +586,17 @@ namespace
 		// exposes the whole side.
 		for (t_direction direction = k_direction_east; direction < k_direction_count;)
 		{
-			if (get_rock(counter_clockwise(direction, 1)) != get_type())
+			if (get_neighbor_type(counter_clockwise(direction, 1)) != get_type())
 			{
-				if (get_rock(clockwise(direction, 1)) != get_type())
-					add_mask(k_whole_side);
+				if (get_neighbor_type(clockwise(direction, 1)) != get_type())
+					add_side(k_whole_side);
 				else
-					add_mask(k_counter_clockwise_end);
+					add_side(k_counter_clockwise_end);
 			}
-			else if (get_rock(clockwise(direction, 1)) != get_type())
-				add_mask(k_clockwise_end);
-			else if (get_rock(direction) != get_type())
-				add_mask(k_whole_side);
+			else if (get_neighbor_type(clockwise(direction, 1)) != get_type())
+				add_side(k_clockwise_end);
+			else if (get_neighbor_type(direction) != get_type())
+				add_side(k_whole_side);
 
 			enum_incr(direction, 2);
 			next_side();
@@ -625,17 +625,17 @@ namespace
 				{
 					if (!is_valid_wall(*wall, m_type, m_mask))
 					{
-						m_removed = id;
+						m_removed_id = id;
 						object = create_wall(m_type, m_mask);
 					}
 					break;
 				}
 			}
 
-			if (m_removed != -1)
-				m_map.remove_object(m_removed);
+			if (m_removed_id != -1)
+				m_map.remove_object(m_removed_id);
 			if (object.get())
-				m_added = m_map.place_object(object, m_point);
+				m_added_id = m_map.place_object(object, m_point);
 
 			bool changed;
 
@@ -650,9 +650,9 @@ namespace
 		}
 		else
 		{
-			m_removed = find_wall();
-			if (m_removed != -1)
-				m_map.remove_object(m_removed);
+			m_removed_id = find_wall();
+			if (m_removed_id != -1)
+				m_map.remove_object(m_removed_id);
 
 			if (transition)
 			{
@@ -666,9 +666,9 @@ namespace
 	VA(0x0061d710, 0x11e)
 	bool t_rock_terrain_updater::clear_wall()
 	{
-		m_removed = find_wall();
-		if (m_removed != -1)
-			m_map.remove_object(m_removed);
+		m_removed_id = find_wall();
+		if (m_removed_id != -1)
+			m_map.remove_object(m_removed_id);
 
 		if (m_tile.has_rock_terrain_transition())
 		{
@@ -680,12 +680,12 @@ namespace
 }
 
 VA(0x0061d830, 0x70)
-bool update_rock_terrain(t_editor_adventure_map& map, t_level_map_point_2d const& point, int& added, int& removed)
+bool update_rock_terrain(t_editor_adventure_map& map, t_level_map_point_2d const& point, int& added_id, int& removed_id)
 {
 	t_rock_terrain_updater updater(map, point);
 	bool changed = updater.update();
 
-	added = updater.get_added_id();
-	removed = updater.get_removed_id();
+	added_id = updater.get_added_id();
+	removed_id = updater.get_removed_id();
 	return changed;
 }

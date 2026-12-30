@@ -68,7 +68,7 @@ private:
 	t_script_context                  m_script_context;
 	t_edit_script_context_info const& m_context;
 	t_event_vector&                   m_events;
-	t_dialog_template                 m_template;
+	t_dialog_template                 m_dialog_template;
 	CListBox                          m_event_list;
 	CButton                           m_edit_button;
 	CButton                           m_remove_button;
@@ -82,8 +82,8 @@ t_named_event_list_dialog<t_event>::t_named_event_list_dialog(UINT id, char cons
                                                               t_event_vector&                   events)
 	: m_script_context(script_context), m_context(context), m_events(events)
 {
-	create_dialog_template(id, table_name, m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(id, table_name, m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_named_event_list_dialog>();
 }
 

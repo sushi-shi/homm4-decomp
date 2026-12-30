@@ -165,7 +165,7 @@ namespace
 		CComboBox                                  m_importance_box;
 		t_artifact_ai_importance_listbox_index_ptr m_index;
 		t_artifact_ai_importance_map&              m_artifacts;
-		t_dialog_template                          m_template;
+		t_dialog_template                          m_dialog_template;
 		t_spell_ai_importance_map&                 m_parchments;
 		t_spell_ai_importance_map&                 m_scrolls;
 	}; // SIZE(t_artifact_ai_importance_dialog, 0xe8)
@@ -183,8 +183,8 @@ namespace
 		t_dialog_template_data data(IDD_ARTIFACT_AI_IMPORTANCE);
 
 		translate(data, "artifact_ai_importance");
-		data.create_template(m_template);
-		InitModalIndirect(m_template.get(), parent);
+		data.create_template(m_dialog_template);
+		InitModalIndirect(m_dialog_template.get(), parent);
 	}
 
 	VA(0x004e9e20, 0x2e)
@@ -314,9 +314,9 @@ namespace
 	public:
 		t_artifact_ai_importance_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -351,9 +351,9 @@ namespace
 		CButton                                                 m_remove_button;
 		t_editor_adventure_map&                                 m_map;
 		t_artifact_ai_importance_map                            m_artifacts;
-		t_dialog_template                                       m_template;
+		t_dialog_template                                       m_dialog_template;
 		std::vector<t_artifact_ai_importance_listbox_index_ptr> m_indices; // of the lines
-		bool                                                    m_changed;
+		bool                                                    m_modified;
 		t_spell_ai_importance_map                               m_parchments;
 		t_spell_ai_importance_map                               m_scrolls;
 	}; // SIZE(t_artifact_ai_importance_page, 0x18c)
@@ -371,12 +371,12 @@ namespace
 
 	VA(0x004ea370, 0x19d)
 	t_artifact_ai_importance_page::t_artifact_ai_importance_page(t_editor_adventure_map& map)
-		: m_map(map), m_artifacts(map.get_artifact_ai_importance_map()), m_changed(false),
+		: m_map(map), m_artifacts(map.get_artifact_ai_importance_map()), m_modified(false),
 		  m_parchments(map.get_parchment_ai_importance_map()), m_scrolls(map.get_scroll_ai_importance_map())
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE, "map_properties_artifact_ai_importance", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE, "map_properties_artifact_ai_importance", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004ea9c0, 0x8a3)
@@ -394,7 +394,8 @@ namespace
 
 		for (i = m_artifacts.begin(); i != m_artifacts.end(); i++)
 		{
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first),
+			                                    "%importance",
 			                                    i->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -413,7 +414,8 @@ namespace
 		{
 			spell_parchment->set_spell(j->first);
 
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_parchment->get_name(), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_parchment->get_name(),
+			                                    "%importance",
 			                                    j->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -432,7 +434,8 @@ namespace
 		{
 			spell_scroll->set_spell(j->first);
 
-			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_scroll->get_name(), "%importance",
+			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_scroll->get_name(),
+			                                    "%importance",
 			                                    j->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
@@ -596,7 +599,7 @@ namespace
 		fill_list();
 		m_artifact_list.SetCurSel(0);
 		update_buttons();
-		m_changed = false;
+		m_modified = false;
 		return TRUE;
 	}
 
@@ -609,7 +612,7 @@ namespace
 
 		if (artifacts != m_artifacts)
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_artifact_ai_importance_map(m_artifacts);
 		}
 
@@ -617,7 +620,7 @@ namespace
 
 		if (parchments != m_parchments)
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_parchment_ai_importance_map(m_parchments);
 		}
 
@@ -625,7 +628,7 @@ namespace
 
 		if (scrolls != m_scrolls)
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_scroll_ai_importance_map(m_scrolls);
 		}
 	}
@@ -696,9 +699,9 @@ namespace
 	public:
 		t_events_page(t_editor_adventure_map& map, t_edit_script_context_info const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -712,10 +715,10 @@ namespace
 		void create_event_lists();
 		void init_category_box();
 
-		t_dialog_template                                m_template;
+		t_dialog_template                                m_dialog_template;
 		t_editor_adventure_map&                          m_map;
 		t_edit_script_context_info const&                m_context;
-		bool                                             m_changed;
+		bool                                             m_modified;
 		t_editor_adventure_map::t_timed_event_list       m_timed_events;
 		t_editor_adventure_map::t_triggerable_event_list m_triggerable_events;
 		t_editor_adventure_map::t_continuous_event_list  m_continuous_events;
@@ -731,11 +734,11 @@ namespace
 
 	VA(0x004ebdf0, 0x1c1)
 	t_events_page::t_events_page(t_editor_adventure_map& map, t_edit_script_context_info const& context)
-		: m_map(map), m_context(context), m_changed(false)
+		: m_map(map), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_EVENTS, "map_properties_events", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_EVENTS, "map_properties_events", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004ec270, 0x19)
@@ -747,7 +750,7 @@ namespace
 	VA(0x004ec290, 0x2bf)
 	BOOL t_events_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_timed_events = m_map.get_timed_events();
 		m_triggerable_events = m_map.get_triggerable_events();
 		m_continuous_events = m_map.get_continuous_events();
@@ -768,22 +771,22 @@ namespace
 			m_event_lists[i]->UpdateData();
 		if (m_timed_events != m_map.get_timed_events())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.swap_timed_events(m_timed_events);
 		}
 		if (m_triggerable_events != m_map.get_triggerable_events())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.swap_triggerable_events(m_triggerable_events);
 		}
 		if (m_continuous_events != m_map.get_continuous_events())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.swap_continuous_events(m_continuous_events);
 		}
 		if (m_placed_events != m_map.get_placed_events())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.swap_placed_events(m_placed_events);
 		}
 	}
@@ -861,7 +864,7 @@ namespace
 		CEdit                    m_amount_edit;
 		CComboBox                m_material_box;
 		CButton                  m_ok_button;
-		t_dialog_template        m_template;
+		t_dialog_template        m_dialog_template;
 		t_editor_obelisk_reward& m_reward;
 	}; // SIZE(t_material_reward_dialog, 0x118)
 
@@ -880,8 +883,8 @@ namespace
 			data.set_title(k_material_reward_edit_title_str);
 		else
 			data.set_title(k_material_reward_create_title_str);
-		data.create_template(m_template);
-		InitModalIndirect(m_template.get(), parent);
+		data.create_template(m_dialog_template);
+		InitModalIndirect(m_dialog_template.get(), parent);
 	}
 
 	VA(0x004ed5d0, 0x3d)
@@ -944,15 +947,16 @@ namespace
 		}
 	}
 
-	// What the obelisks of each color give, and how many of them have to be visited for it.
+	// What the obelisks of each color give, and how many of them have to be visited for it. The
+	// user reads "Oracles" for them.
 	class t_obelisk_page : public CPropertyPage
 	{
 	public:
 		t_obelisk_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 		bool validate(CPropertySheet& sheet); // shows what is wrong
 
@@ -972,7 +976,7 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		// By a number, so that the lines of the list can stand for them.
+		// By a number of the page's own, which the lines of the list keep as their data.
 		typedef std::map<unsigned, t_editor_obelisk_reward> t_reward_map;
 
 		bool delete_reward();
@@ -985,7 +989,7 @@ namespace
 		{
 			return m_rewards[m_color];
 		}
-		unsigned get_unused_number();
+		unsigned get_unused_reward_id();
 		void select_color(t_obelisk_color color);
 		void show_color();
 		void update_controls();
@@ -1001,9 +1005,9 @@ namespace
 		t_listbox_with_delete_handler m_reward_list;
 		bool                          m_has_custom_rewards[k_obelisk_color_count];
 		t_obelisk_color               m_color;
-		t_dialog_template             m_template;
+		t_dialog_template             m_dialog_template;
 		t_editor_adventure_map&       m_map;
-		bool                          m_changed;
+		bool                          m_modified;
 		bool                          m_has_needed_count[k_obelisk_color_count];
 		int                           m_needed_counts[k_obelisk_color_count];
 		t_reward_map                  m_rewards[k_obelisk_color_count];
@@ -1024,20 +1028,20 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004ed870, 0x2f4)
-	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(k_obelisk_gold), m_map(map), m_changed(false)
+	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(k_obelisk_gold), m_map(map), m_modified(false)
 	{
 		m_reward_list.set_delete_handler(bound_handler(*this, &t_obelisk_page::on_delete_clicked));
 		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			t_editor_obelisk_data const& data = static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
-			unsigned number = 1;
+			unsigned reward_id = 1;
 
 			m_has_custom_rewards[color] = data.has_custom_rewards();
 			for (t_editor_obelisk_data::t_reward_list::const_iterator reward = data.get_rewards().begin();
 			     reward != data.get_rewards().end(); ++reward)
 			{
-				m_rewards[color].insert(t_reward_map::value_type(number, *reward));
-				number++;
+				m_rewards[color].insert(t_reward_map::value_type(reward_id, *reward));
+				reward_id++;
 			}
 			m_has_needed_count[color] = data.has_needed_count();
 			if (m_has_needed_count[color])
@@ -1045,9 +1049,9 @@ namespace
 			else
 				m_needed_counts[color] = 1;
 		}
-		create_dialog_template(IDD_MAP_PROPERTIES_OBELISKS, "map_properties_obelisks", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_OBELISKS, "map_properties_obelisks", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004edf00, 0x1c5)
@@ -1096,8 +1100,8 @@ namespace
 			return false;
 
 		t_reward_map&          rewards = get_rewards();
-		unsigned               number = m_reward_list.GetItemData(index);
-		t_reward_map::iterator reward = rewards.find(number);
+		unsigned               reward_id = m_reward_list.GetItemData(index);
+		t_reward_map::iterator reward = rewards.find(reward_id);
 
 		if (reward == rewards.end())
 			return false;
@@ -1120,13 +1124,13 @@ namespace
 			return;
 
 		t_reward_map&          rewards = get_rewards();
-		unsigned               number = m_reward_list.GetItemData(index);
-		t_reward_map::iterator reward = rewards.find(number);
+		unsigned               reward_id = m_reward_list.GetItemData(index);
+		t_reward_map::iterator reward = rewards.find(reward_id);
 
 		if (reward == rewards.end())
 			return;
 
-		bool is_changed;
+		bool was_edited;
 
 		if (reward->second.get_type() == k_obelisk_reward_artifact)
 		{
@@ -1136,18 +1140,18 @@ namespace
 			if (edit_editor_artifact(this, artifact, amount))
 			{
 				reward->second.set_artifact(t_editor_obelisk_reward::t_artifact_ptr(artifact), amount);
-				is_changed = true;
+				was_edited = true;
 			}
 			else
-				is_changed = false;
+				was_edited = false;
 		}
 		else
 		{
 			t_material_reward_dialog dialog(this, reward->second, true);
 
-			is_changed = dialog.DoModal() == IDOK;
+			was_edited = dialog.DoModal() == IDOK;
 		}
-		if (is_changed)
+		if (was_edited)
 		{
 			std::string description = reward->second.get_description();
 			int         new_index = m_reward_list.InsertString(index, description.c_str());
@@ -1315,13 +1319,13 @@ namespace
 				}
 				if (is_different)
 				{
-					m_changed = true;
+					m_modified = true;
 					m_map.get_obelisk_data(color).set_rewards(rewards);
 				}
 			}
 			else if (data.has_custom_rewards())
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.get_obelisk_data(color).set_default_rewards(color);
 			}
 			if (m_has_needed_count[i])
@@ -1330,19 +1334,19 @@ namespace
 
 				if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).get_needed_count() != needed_count)
 				{
-					m_changed = true;
+					m_modified = true;
 					m_map.get_obelisk_data(color).set_needed_count(needed_count);
 				}
 			}
 			else if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).has_needed_count())
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.get_obelisk_data(color).clear_needed_count();
 			}
 		}
 	}
 
-	inline unsigned t_obelisk_page::get_unused_number()
+	inline unsigned t_obelisk_page::get_unused_reward_id()
 	{
 		t_reward_map& rewards = get_rewards();
 
@@ -1364,19 +1368,19 @@ namespace
 		if (artifact.get() != NULL)
 		{
 			t_editor_obelisk_reward reward(t_editor_obelisk_reward::t_artifact_ptr(artifact), amount);
-			unsigned                number = get_unused_number();
+			unsigned                reward_id = get_unused_reward_id();
 
-			get_rewards().insert(t_reward_map::value_type(number, reward));
+			get_rewards().insert(t_reward_map::value_type(reward_id, reward));
 
 			std::string description = reward.get_description();
 			int         index = m_reward_list.AddString(description.c_str());
 
 			if (index < 0)
 			{
-				get_rewards().erase(number);
+				get_rewards().erase(reward_id);
 				return;
 			}
-			m_reward_list.SetItemData(index, number);
+			m_reward_list.SetItemData(index, reward_id);
 			m_reward_list.SetCurSel(index);
 			m_reward_list.SetTopIndex(index);
 			update_controls();
@@ -1391,19 +1395,19 @@ namespace
 
 		if (dialog.DoModal() == IDOK)
 		{
-			unsigned number = get_unused_number();
+			unsigned reward_id = get_unused_reward_id();
 
-			get_rewards().insert(t_reward_map::value_type(number, reward));
+			get_rewards().insert(t_reward_map::value_type(reward_id, reward));
 
 			std::string description = reward.get_description();
 			int         index = m_reward_list.AddString(description.c_str());
 
 			if (index < 0)
 			{
-				get_rewards().erase(number);
+				get_rewards().erase(reward_id);
 				return;
 			}
-			m_reward_list.SetItemData(index, number);
+			m_reward_list.SetItemData(index, reward_id);
 			m_reward_list.SetCurSel(index);
 			m_reward_list.SetTopIndex(index);
 			update_controls();
@@ -1468,9 +1472,9 @@ namespace
 	public:
 		t_general_page(t_editor_adventure_map& map, t_handler name_entered_handler, t_handler name_cleared_handler);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -1497,10 +1501,10 @@ namespace
 		CString                 m_carryover_description;
 		BOOL                    m_is_multiplayer;
 		t_handler               m_name_entered_handler;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_handler               m_name_cleared_handler;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_general_page, 0xb4)
 
 	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
@@ -1511,16 +1515,16 @@ namespace
 	t_general_page::t_general_page(t_editor_adventure_map& map, t_handler name_entered_handler,
 	                               t_handler name_cleared_handler)
 		: m_name_entered_handler(name_entered_handler), m_name_cleared_handler(name_cleared_handler), m_map(map),
-		  m_changed(false)
+		  m_modified(false)
 	{
 		m_name = m_map.get_map_name().c_str();
 		m_difficulty = m_map.get_map_difficulty();
 		m_description = add_carriage_returns(m_map.get_map_description()).c_str();
 		m_carryover_description = add_carriage_returns(m_map.get_carryover_description()).c_str();
 		m_is_multiplayer = map.get_is_multiplayer();
-		create_dialog_template(IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004ef750, 0x67)
@@ -1556,29 +1560,29 @@ namespace
 
 		if (name != m_map.get_map_name())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_map_name(name);
 		}
 		difficulty = get_difficulty();
 		if (difficulty != m_map.get_map_difficulty())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_map_difficulty(difficulty);
 		}
 		if (description != m_map.get_map_description())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_map_description(description);
 		}
 		if (carryover_description != m_map.get_carryover_description())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_carryover_description(carryover_description);
 		}
 		is_multiplayer = get_multiplayer();
 		if (is_multiplayer != m_map.get_is_multiplayer())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_is_multiplayer(is_multiplayer);
 		}
 	}
@@ -1589,9 +1593,9 @@ namespace
 	public:
 		t_winloss_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 		bool validate(CPropertySheet& sheet);
 
@@ -1599,43 +1603,43 @@ namespace
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
-		afx_msg void on_custom_clicked();
+		afx_msg void on_customize_clicked();
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		CButton                 m_standard_victory_button;
-		CButton                 m_custom_loss_button;
+		CButton                 m_enable_standard_victory_button;
+		CButton                 m_loss_customize_button;
 		CEdit                   m_loss_edit;
-		CButton                 m_custom_victory_button;
+		CButton                 m_victory_customize_button;
 		CEdit                   m_victory_edit;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_winloss_page, 0x1c4)
 
 	BEGIN_MESSAGE_MAP(t_winloss_page, CPropertyPage)
-		ON_BN_CLICKED(IDC_CUSTOM_LOSS, on_custom_clicked)
-		ON_BN_CLICKED(IDC_CUSTOM_VICTORY, on_custom_clicked)
+		ON_BN_CLICKED(IDC_CUSTOM_LOSS, on_customize_clicked)
+		ON_BN_CLICKED(IDC_CUSTOM_VICTORY, on_customize_clicked)
 	END_MESSAGE_MAP()
 
 	VA(0x004efb20, 0x18e)
-	t_winloss_page::t_winloss_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_winloss_page::t_winloss_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
 		// Dead in retail (never used): the page shows the descriptions that OnInitDialog reads.
 		std::string description = add_carriage_returns(map.get_map_description());
 
-		create_dialog_template(IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004efd70, 0x67)
 	void t_winloss_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_STANDARD_VICTORY, m_standard_victory_button);
-		DDX_Control(pDX, IDC_CUSTOM_LOSS, m_custom_loss_button);
+		DDX_Control(pDX, IDC_STANDARD_VICTORY, m_enable_standard_victory_button);
+		DDX_Control(pDX, IDC_CUSTOM_LOSS, m_loss_customize_button);
 		DDX_Control(pDX, IDC_LOSS_CONDITION, m_loss_edit);
-		DDX_Control(pDX, IDC_CUSTOM_VICTORY, m_custom_victory_button);
+		DDX_Control(pDX, IDC_CUSTOM_VICTORY, m_victory_customize_button);
 		DDX_Control(pDX, IDC_VICTORY_CONDITION, m_victory_edit);
 	}
 
@@ -1643,19 +1647,19 @@ namespace
 	BOOL t_winloss_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_standard_victory_button.SetCheck(m_map.is_standard_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
-		m_custom_loss_button.SetCheck(m_map.get_custom_loss_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
+		m_enable_standard_victory_button.SetCheck(m_map.is_standard_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
+		m_loss_customize_button.SetCheck(m_map.get_custom_loss_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
 
 		std::string loss_condition = add_carriage_returns(m_map.get_loss_condition());
 
 		m_loss_edit.SetWindowText(loss_condition.c_str());
-		m_custom_victory_button.SetCheck(m_map.get_custom_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
+		m_victory_customize_button.SetCheck(m_map.get_custom_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
 
 		std::string victory_condition = add_carriage_returns(m_map.get_victory_condition());
 
 		m_victory_edit.SetWindowText(victory_condition.c_str());
-		m_loss_edit.EnableWindow(m_custom_loss_button.GetCheck() != BST_UNCHECKED);
-		m_victory_edit.EnableWindow(m_custom_victory_button.GetCheck() != BST_UNCHECKED);
+		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != BST_UNCHECKED);
+		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != BST_UNCHECKED);
 		return TRUE;
 	}
 
@@ -1664,14 +1668,14 @@ namespace
 	{
 		CPropertyPage::OnOK();
 
-		bool is_standard_victory_enabled = m_standard_victory_button.GetCheck() != BST_UNCHECKED;
+		bool is_standard_victory_enabled = m_enable_standard_victory_button.GetCheck() != BST_UNCHECKED;
 
 		if (is_standard_victory_enabled != m_map.is_standard_victory_condition_enabled())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.enable_standard_victory_condition(is_standard_victory_enabled);
 		}
-		if (m_custom_loss_button.GetCheck() != BST_UNCHECKED)
+		if (m_loss_customize_button.GetCheck() != BST_UNCHECKED)
 		{
 			CString text;
 
@@ -1681,16 +1685,16 @@ namespace
 
 			if (!m_map.get_custom_loss_condition_enabled() || m_map.get_loss_condition() != loss_condition)
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.set_loss_condition(loss_condition);
 			}
 		}
 		else if (m_map.get_custom_loss_condition_enabled())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_custom_loss_condition();
 		}
-		if (m_custom_victory_button.GetCheck() != BST_UNCHECKED)
+		if (m_victory_customize_button.GetCheck() != BST_UNCHECKED)
 		{
 			CString text;
 
@@ -1700,22 +1704,22 @@ namespace
 
 			if (!m_map.get_custom_victory_condition_enabled() || m_map.get_victory_condition() != victory_condition)
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.set_victory_condition(victory_condition);
 			}
 		}
 		else if (m_map.get_custom_victory_condition_enabled())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_custom_victory_condition();
 		}
 	}
 
 	VA(0x004f03a0, 0x57)
-	void t_winloss_page::on_custom_clicked()
+	void t_winloss_page::on_customize_clicked()
 	{
-		m_loss_edit.EnableWindow(m_custom_loss_button.GetCheck() != BST_UNCHECKED);
-		m_victory_edit.EnableWindow(m_custom_victory_button.GetCheck() != BST_UNCHECKED);
+		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != BST_UNCHECKED);
+		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != BST_UNCHECKED);
 	}
 
 	// A text of the author's own may not be empty.
@@ -1724,7 +1728,7 @@ namespace
 	{
 		if (m_hWnd != NULL)
 		{
-			if (m_custom_loss_button.GetCheck() != BST_UNCHECKED)
+			if (m_loss_customize_button.GetCheck() != BST_UNCHECKED)
 			{
 				CString text;
 
@@ -1739,7 +1743,7 @@ namespace
 					return false;
 				}
 			}
-			if (m_custom_victory_button.GetCheck() != BST_UNCHECKED)
+			if (m_victory_customize_button.GetCheck() != BST_UNCHECKED)
 			{
 				CString text;
 
@@ -1765,9 +1769,9 @@ namespace
 	public:
 		t_player_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 		bool validate(CPropertySheet& sheet);
 
@@ -1803,9 +1807,9 @@ namespace
 		bool                    m_has_max_level[k_max_players];
 		t_alignment_set         m_legal_alignments[k_max_players];
 		t_player_color          m_player; // k_max_players if the map has none
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_player_page, 0x368)
 
 	BEGIN_MESSAGE_MAP(t_player_page, CPropertyPage)
@@ -1828,7 +1832,7 @@ namespace
 
 	VA(0x004f0600, 0x22f)
 	t_player_page::t_player_page(t_editor_adventure_map& map)
-		: m_human_check(FALSE), m_max_level_check(FALSE), m_map(map), m_changed(false)
+		: m_human_check(FALSE), m_max_level_check(FALSE), m_map(map), m_modified(false)
 	{
 		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
@@ -1849,9 +1853,9 @@ namespace
 			else
 				m_is_present[color] = false;
 		}
-		create_dialog_template(IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004f0900, 0x1c3)
@@ -2027,41 +2031,41 @@ namespace
 
 								info.get_alignments(alignments);
 								if (alignments != m_alignments[color])
-									m_changed = true;
+									m_modified = true;
 							}
 							else
-								m_changed = true;
+								m_modified = true;
 							info.set_alignments(m_alignments[color]);
 						}
 						else
 						{
 							if (info.get_alignments_customized())
-								m_changed = true;
+								m_modified = true;
 							info.clear_custom_alignments();
 						}
 					}
 					if (m_can_be_human[color] != info.can_be_human())
 					{
-						m_changed = true;
+						m_modified = true;
 						info.set_can_be_human(m_can_be_human[color]);
 					}
 					if (m_has_max_level[color])
 					{
 						if (!info.has_max_level() || info.get_max_level() != m_max_level[color])
 						{
-							m_changed = true;
+							m_modified = true;
 							info.set_max_level(m_max_level[color]);
 						}
 					}
 					else if (info.has_max_level())
 					{
-						m_changed = true;
+						m_modified = true;
 						info.clear_max_level();
 					}
 					if (info.get_ai_importance() != m_ai_importance[color])
 					{
 						info.set_ai_importance(m_ai_importance[color]);
-						m_changed = true;
+						m_modified = true;
 					}
 				}
 			}
@@ -2145,9 +2149,9 @@ namespace
 	public:
 		t_teams_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -2181,12 +2185,12 @@ namespace
 		int get_team_count() const;
 
 		CButton                 m_enable_button;
-		CButton                 m_team_count_buttons[k_max_teams];
+		CButton                 m_number_teams_buttons[k_max_teams];
 		t_focus_rect_static     m_player_labels[k_max_players];
 		CButton                 m_team_buttons[k_max_teams][k_max_players];
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_teams_page, 0xa88)
 
 	BEGIN_MESSAGE_MAP(t_teams_page, CPropertyPage)
@@ -2265,22 +2269,22 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004f1540, 0x17f)
-	t_teams_page::t_teams_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_teams_page::t_teams_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_TEAMS, "map_properties_teams", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_TEAMS, "map_properties_teams", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004f17e0, 0x301)
 	void t_teams_page::DoDataExchange(CDataExchange* pDX)
 	{
 		DDX_Control(pDX, IDC_ENABLE_TEAMS, m_enable_button);
-		DDX_Control(pDX, IDC_TEAM_COUNT_1, m_team_count_buttons[0]);
-		DDX_Control(pDX, IDC_TEAM_COUNT_2, m_team_count_buttons[1]);
-		DDX_Control(pDX, IDC_TEAM_COUNT_3, m_team_count_buttons[2]);
-		DDX_Control(pDX, IDC_TEAM_COUNT_4, m_team_count_buttons[3]);
-		DDX_Control(pDX, IDC_TEAM_COUNT_5, m_team_count_buttons[4]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_1, m_number_teams_buttons[0]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_2, m_number_teams_buttons[1]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_3, m_number_teams_buttons[2]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_4, m_number_teams_buttons[3]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_5, m_number_teams_buttons[4]);
 		DDX_Control(pDX, IDC_PLAYER_1_LABEL, m_player_labels[0]);
 		DDX_Control(pDX, IDC_PLAYER_2_LABEL, m_player_labels[1]);
 		DDX_Control(pDX, IDC_PLAYER_3_LABEL, m_player_labels[2]);
@@ -2341,15 +2345,15 @@ namespace
 
 			for (i = 0; i < player_count - 1; i++)
 			{
-				if (m_team_count_buttons[i].GetCheck() != BST_UNCHECKED)
+				if (m_number_teams_buttons[i].GetCheck() != BST_UNCHECKED)
 					team_count = i + 1;
-				m_team_count_buttons[i].EnableWindow();
+				m_number_teams_buttons[i].EnableWindow();
 			}
-			for (; i < ELEMENTS_OF(m_team_count_buttons); i++)
-				m_team_count_buttons[i].EnableWindow(FALSE);
+			for (; i < ELEMENTS_OF(m_number_teams_buttons); i++)
+				m_number_teams_buttons[i].EnableWindow(FALSE);
 			if (team_count == 0)
 			{
-				m_team_count_buttons[0].SetCheck(BST_CHECKED);
+				m_number_teams_buttons[0].SetCheck(BST_CHECKED);
 				team_count = 1;
 			}
 			for (i = 0; i < k_max_players; i++)
@@ -2530,7 +2534,7 @@ namespace
 
 				t_editor_team_list const& teams = m_map.get_teams();
 
-				m_team_count_buttons[teams.size() - 1].SetCheck(BST_CHECKED);
+				m_number_teams_buttons[teams.size() - 1].SetCheck(BST_CHECKED);
 				for (i = 0; i < k_max_players; i++)
 				{
 					if (m_map.is_player_present(static_cast<t_player_color>(i)))
@@ -2564,15 +2568,15 @@ namespace
 		int i;
 		int count;
 
-		for (i = 0; i < ELEMENTS_OF(m_team_count_buttons); i++)
+		for (i = 0; i < ELEMENTS_OF(m_number_teams_buttons); i++)
 		{
-			if (m_team_count_buttons[i].GetCheck() != BST_UNCHECKED)
+			if (m_number_teams_buttons[i].GetCheck() != BST_UNCHECKED)
 			{
 				count = i + 1;
 				break;
 			}
 		}
-		if (i == ELEMENTS_OF(m_team_count_buttons))
+		if (i == ELEMENTS_OF(m_number_teams_buttons))
 			count = i;
 		return count;
 	}
@@ -2616,13 +2620,13 @@ namespace
 			size_t                    new_count = teams.size();
 
 			if (old_count != new_count)
-				m_changed = true;
+				m_modified = true;
 			else
 			{
 				t_editor_team_list::const_iterator team;
 				t_editor_team_list::const_iterator end = teams.end();
 
-				for (team = teams.begin(); !m_changed && team != end; team++)
+				for (team = teams.begin(); !m_modified && team != end; team++)
 				{
 					t_editor_team_list::const_iterator old_team;
 					bool                               is_found = false;
@@ -2634,15 +2638,15 @@ namespace
 							is_found = true;
 					}
 					if (!is_found)
-						m_changed = true;
+						m_modified = true;
 				}
 			}
-			if (m_changed)
+			if (m_modified)
 				m_map.set_teams(teams);
 		}
 		else if (m_map.has_player_teams())
 		{
-			m_changed = true;
+			m_modified = true;
 
 			t_editor_team_list teams;
 
@@ -2666,9 +2670,9 @@ namespace
 	public:
 		t_allowed_heroes_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -2681,11 +2685,11 @@ namespace
 	private:
 		void update_controls();
 
-		CCheckListBox           m_list;
+		CCheckListBox           m_allowed_list;
 		CButton                 m_custom_button;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_allowed_heroes_page, 0x118)
 
 	BEGIN_MESSAGE_MAP(t_allowed_heroes_page, CPropertyPage)
@@ -2694,17 +2698,17 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004f2650, 0x141)
-	t_allowed_heroes_page::t_allowed_heroes_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_allowed_heroes_page::t_allowed_heroes_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_heroes", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_heroes", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
 	void t_allowed_heroes_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_allowed_list);
 		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
 	}
 
@@ -2728,10 +2732,10 @@ namespace
 
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 				{
-					int index = m_list.InsertString(-1, hero->name.c_str());
+					int index = m_allowed_list.InsertString(-1, hero->name.c_str());
 
-					m_list.SetItemData(index, hero->portrait_id);
-					m_list.SetCheck(index, allowed_heroes[hero->portrait_id] ? BST_CHECKED : BST_UNCHECKED);
+					m_allowed_list.SetItemData(index, hero->portrait_id);
+					m_allowed_list.SetCheck(index, allowed_heroes[hero->portrait_id] ? BST_CHECKED : BST_UNCHECKED);
 				}
 				is_male = !is_male;
 			} while (is_male);
@@ -2752,32 +2756,32 @@ namespace
 
 			allowed_heroes.resize(get_hero_portrait_count());
 			is_listed.resize(get_hero_portrait_count());
-			count = m_list.GetCount();
+			count = m_allowed_list.GetCount();
 			for (i = 0; i < count; i++)
 			{
-				int portrait_id = m_list.GetItemData(i);
+				int portrait_id = m_allowed_list.GetItemData(i);
 
 				is_listed[portrait_id] = true;
-				allowed_heroes[portrait_id] = m_list.GetCheck(i) != BST_UNCHECKED;
+				allowed_heroes[portrait_id] = m_allowed_list.GetCheck(i) != BST_UNCHECKED;
 			}
 			if (!m_map.get_allowed_heroes_customized())
-				m_changed = true;
+				m_modified = true;
 			else
 			{
 				t_bool_array const& old_heroes = m_map.get_allowed_heroes();
 
-				for (i = 0; !m_changed && i < allowed_heroes.size(); i++)
+				for (i = 0; !m_modified && i < allowed_heroes.size(); i++)
 				{
 					if (is_listed[i] && allowed_heroes[i] != old_heroes[i])
-						m_changed = true;
+						m_modified = true;
 				}
 			}
-			if (m_changed)
+			if (m_modified)
 				m_map.set_allowed_heroes(allowed_heroes);
 		}
 		else if (m_map.get_allowed_heroes_customized())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_allowed_heroes();
 		}
 	}
@@ -2785,13 +2789,13 @@ namespace
 	VA(0x004f2d80, 0x163)
 	void t_allowed_heroes_page::update_controls()
 	{
-		int count = m_list.GetCount();
+		int count = m_allowed_list.GetCount();
 		int i;
 
 		if (m_custom_button.GetCheck() == BST_UNCHECKED)
 		{
 			for (i = 0; i < count; i++)
-				m_list.Enable(i, FALSE);
+				m_allowed_list.Enable(i, FALSE);
 		}
 		else
 		{
@@ -2800,9 +2804,9 @@ namespace
 			memset(counts, 0, sizeof(counts));
 			for (i = 0; i < count; i++)
 			{
-				if (m_list.GetCheck(i) != BST_UNCHECKED)
+				if (m_allowed_list.GetCheck(i) != BST_UNCHECKED)
 				{
-					int biography_id = get_default_biography_id_from_portrait_id(m_list.GetItemData(i));
+					int biography_id = get_default_biography_id_from_portrait_id(m_allowed_list.GetItemData(i));
 
 					if (biography_id >= 0)
 						counts[get_default_hero_class(biography_id)][get_default_is_male(biography_id)]++;
@@ -2810,11 +2814,11 @@ namespace
 			}
 			for (i = 0; i < count; i++)
 			{
-				int biography_id = get_default_biography_id_from_portrait_id(m_list.GetItemData(i));
+				int biography_id = get_default_biography_id_from_portrait_id(m_allowed_list.GetItemData(i));
 
-				m_list.Enable(i, biography_id < 0
+				m_allowed_list.Enable(i, biography_id < 0
 				                     || counts[get_default_hero_class(biography_id)][get_default_is_male(biography_id)] > 1
-				                     || m_list.GetCheck(i) == BST_UNCHECKED);
+				                     || m_allowed_list.GetCheck(i) == BST_UNCHECKED);
 			}
 		}
 	}
@@ -2831,9 +2835,9 @@ namespace
 	public:
 		t_allowed_spells_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -2846,11 +2850,11 @@ namespace
 	private:
 		void update_controls();
 
-		CCheckListBox           m_list;
+		CCheckListBox           m_allowed_list;
 		CButton                 m_custom_button;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_allowed_spells_page, 0x118)
 
 	BEGIN_MESSAGE_MAP(t_allowed_spells_page, CPropertyPage)
@@ -2858,27 +2862,27 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004f2f10, 0x141)
-	t_allowed_spells_page::t_allowed_spells_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_allowed_spells_page::t_allowed_spells_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_spells", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_spells", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004f30f0, 0x31)
 	void t_allowed_spells_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_allowed_list);
 		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
 	}
 
 	inline void t_allowed_spells_page::update_controls()
 	{
-		int  count = m_list.GetCount();
+		int  count = m_allowed_list.GetCount();
 		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
-			m_list.Enable(i, is_custom);
+			m_allowed_list.Enable(i, is_custom);
 	}
 
 	VA(0x004f3130, 0x1f9)
@@ -2894,10 +2898,10 @@ namespace
 			if (spell_is(spell, k_spell_property_teachable))
 			{
 				std::string name = get_spell_name(spell);
-				int         index = m_list.AddString(name.c_str());
+				int         index = m_allowed_list.AddString(name.c_str());
 
-				m_list.SetItemData(index, spell);
-				m_list.SetCheck(index, allowed_spells[spell] ? BST_CHECKED : BST_UNCHECKED);
+				m_allowed_list.SetItemData(index, spell);
+				m_allowed_list.SetCheck(index, allowed_spells[spell] ? BST_CHECKED : BST_UNCHECKED);
 			}
 		}
 		update_controls();
@@ -2910,23 +2914,23 @@ namespace
 		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_editor_adventure_map::t_spell_set allowed_spells = ~t_editor_adventure_map::t_spell_set();
-			int count = m_list.GetCount();
+			int count = m_allowed_list.GetCount();
 
 			for (int i = 0; i < count; i++)
 			{
-				int spell = m_list.GetItemData(i);
+				int spell = m_allowed_list.GetItemData(i);
 
-				allowed_spells.set(spell, m_list.GetCheck(i) != BST_UNCHECKED);
+				allowed_spells.set(spell, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_spells_customized() || m_map.get_allowed_spells() != allowed_spells)
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.set_allowed_spells(allowed_spells);
 			}
 		}
 		else if (m_map.get_allowed_spells_customized())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_allowed_spells();
 		}
 	}
@@ -2943,9 +2947,9 @@ namespace
 	public:
 		t_allowed_skills_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -2958,11 +2962,11 @@ namespace
 	private:
 		void update_controls();
 
-		CCheckListBox           m_list;
+		CCheckListBox           m_allowed_list;
 		CButton                 m_custom_button;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_allowed_skills_page, 0x118)
 
 	BEGIN_MESSAGE_MAP(t_allowed_skills_page, CPropertyPage)
@@ -2970,27 +2974,27 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004f3500, 0x141)
-	t_allowed_skills_page::t_allowed_skills_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_allowed_skills_page::t_allowed_skills_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_skills", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_skills", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
 	void t_allowed_skills_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_allowed_list);
 		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
 	}
 
 	inline void t_allowed_skills_page::update_controls()
 	{
-		int  count = m_list.GetCount();
+		int  count = m_allowed_list.GetCount();
 		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
-			m_list.Enable(i, is_custom);
+			m_allowed_list.Enable(i, is_custom);
 	}
 
 	VA(0x004f36e0, 0x1dd)
@@ -3004,10 +3008,10 @@ namespace
 		for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		{
 			std::string name = get_name(skill);
-			int         index = m_list.AddString(name.c_str());
+			int         index = m_allowed_list.AddString(name.c_str());
 
-			m_list.SetItemData(index, skill);
-			m_list.SetCheck(index, allowed_skills[skill] ? BST_CHECKED : BST_UNCHECKED);
+			m_allowed_list.SetItemData(index, skill);
+			m_allowed_list.SetCheck(index, allowed_skills[skill] ? BST_CHECKED : BST_UNCHECKED);
 		}
 		update_controls();
 		return TRUE;
@@ -3019,23 +3023,23 @@ namespace
 		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_skill_set allowed_skills;
-			int count = m_list.GetCount();
+			int count = m_allowed_list.GetCount();
 
 			for (int i = 0; i < count; i++)
 			{
-				int skill = m_list.GetItemData(i);
+				int skill = m_allowed_list.GetItemData(i);
 
-				allowed_skills.set(skill, m_list.GetCheck(i) != BST_UNCHECKED);
+				allowed_skills.set(skill, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_skills_customized() || m_map.get_allowed_skills() != allowed_skills)
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.set_allowed_skills(allowed_skills);
 			}
 		}
 		else if (m_map.get_allowed_skills_customized())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_allowed_skills();
 		}
 	}
@@ -3052,9 +3056,9 @@ namespace
 	public:
 		t_allowed_artifacts_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -3067,11 +3071,11 @@ namespace
 	private:
 		void update_controls();
 
-		CCheckListBox           m_list;
+		CCheckListBox           m_allowed_list;
 		CButton                 m_custom_button;
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 	}; // SIZE(t_allowed_artifacts_page, 0x118)
 
 	BEGIN_MESSAGE_MAP(t_allowed_artifacts_page, CPropertyPage)
@@ -3079,27 +3083,27 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004f3a40, 0x141)
-	t_allowed_artifacts_page::t_allowed_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_allowed_artifacts_page::t_allowed_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_artifacts", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_artifacts", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
 	void t_allowed_artifacts_page::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_allowed_list);
 		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
 	}
 
 	inline void t_allowed_artifacts_page::update_controls()
 	{
-		int  count = m_list.GetCount();
+		int  count = m_allowed_list.GetCount();
 		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
-			m_list.Enable(i, is_custom);
+			m_allowed_list.Enable(i, is_custom);
 	}
 
 	VA(0x004f3c20, 0x1f4)
@@ -3115,10 +3119,10 @@ namespace
 			if (!is_cut(artifact))
 			{
 				std::string name = ::get_name(artifact, false);
-				int         index = m_list.AddString(name.c_str());
+				int         index = m_allowed_list.AddString(name.c_str());
 
-				m_list.SetItemData(index, artifact);
-				m_list.SetCheck(index, allowed_artifacts[artifact] ? BST_CHECKED : BST_UNCHECKED);
+				m_allowed_list.SetItemData(index, artifact);
+				m_allowed_list.SetCheck(index, allowed_artifacts[artifact] ? BST_CHECKED : BST_UNCHECKED);
 			}
 		}
 		update_controls();
@@ -3131,23 +3135,23 @@ namespace
 		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_artifact_set allowed_artifacts;
-			int count = m_list.GetCount();
+			int count = m_allowed_list.GetCount();
 
 			for (int i = 0; i < count; i++)
 			{
-				int artifact = m_list.GetItemData(i);
+				int artifact = m_allowed_list.GetItemData(i);
 
-				allowed_artifacts.set(artifact, m_list.GetCheck(i) != BST_UNCHECKED);
+				allowed_artifacts.set(artifact, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_artifacts_customized() || m_map.get_allowed_artifacts() != allowed_artifacts)
 			{
-				m_changed = true;
+				m_modified = true;
 				m_map.set_allowed_artifacts(allowed_artifacts);
 			}
 		}
 		else if (m_map.get_allowed_artifacts_customized())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.clear_allowed_artifacts();
 		}
 	}
@@ -3350,9 +3354,9 @@ namespace
 	public:
 		t_cut_scene_info_page_base(t_editor_adventure_map& map, std::string const& title);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -3380,8 +3384,8 @@ namespace
 		}
 
 		t_editor_adventure_map&  m_map;
-		t_dialog_template        m_template;
-		bool                     m_changed;
+		t_dialog_template        m_dialog_template;
+		bool                     m_modified;
 		bool                     m_is_enabled;
 		CButton                  m_enable_button;
 		CListBox                 m_image_list;
@@ -3397,15 +3401,15 @@ namespace
 
 	VA(0x004f4960, 0x1b3)
 	t_cut_scene_info_page_base::t_cut_scene_info_page_base(t_editor_adventure_map& map, std::string const& title)
-		: m_map(map), m_changed(false)
+		: m_map(map), m_modified(false)
 	{
 		t_dialog_template_data data(IDD_MAP_PROPERTIES_CUT_SCENE);
 
 		translate(data, "map_properties_cut_scene");
 		data.set_title(title);
-		data.create_template(m_template);
+		data.create_template(m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004f4c30, 0x67)
@@ -3421,7 +3425,7 @@ namespace
 	VA(0x004f4ca0, 0x1c1)
 	BOOL t_cut_scene_info_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		t_editor_scenario_cut_scene_info const* info = get_info(m_map);
 
@@ -3474,8 +3478,8 @@ namespace
 		t_editor_scenario_cut_scene_info const* old_info = get_info(m_map);
 
 		if (old_info != NULL ? info.get() == NULL || *info != *old_info : info.get() != NULL)
-			m_changed = true;
-		if (is_changed())
+			m_modified = true;
+		if (is_modified())
 			set_info(m_map, info);
 	}
 
@@ -3572,9 +3576,9 @@ namespace
 	public:
 		t_carryover_artifacts_page(t_editor_adventure_map& map);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -3583,19 +3587,19 @@ namespace
 		virtual void OnOK();
 
 	private:
-		t_dialog_template       m_template;
+		t_dialog_template       m_dialog_template;
 		t_editor_adventure_map& m_map;
-		bool                    m_changed;
+		bool                    m_modified;
 		CCheckListBox           m_in_list;
 		CCheckListBox           m_out_list;
 	}; // SIZE(t_carryover_artifacts_page, 0x120)
 
 	VA(0x004f55a0, 0x14c)
-	t_carryover_artifacts_page::t_carryover_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	t_carryover_artifacts_page::t_carryover_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		create_dialog_template(IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS, "carryover_artifacts_page", m_template);
+		create_dialog_template(IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS, "carryover_artifacts_page", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x004f5780, 0x31)
@@ -3610,7 +3614,7 @@ namespace
 	VA(0x004f57c0, 0x47)
 	BOOL t_carryover_artifacts_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
@@ -3642,13 +3646,13 @@ namespace
 
 		if (artifacts != m_map.get_carryover_in_artifacts())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_carryover_in_artifacts(artifacts);
 		}
 		artifacts = get_checked_artifacts(m_out_list);
 		if (artifacts != m_map.get_carryover_out_artifacts())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_map.set_carryover_out_artifacts(artifacts);
 		}
 	}
@@ -3675,7 +3679,7 @@ namespace
 		                       bool has_carryover);
 		~t_map_properties_sheet();
 
-		bool is_changed() const;
+		bool is_modified() const;
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -3756,15 +3760,15 @@ namespace
 	}
 
 	VA(0x004f6260, 0x105)
-	bool t_map_properties_sheet::is_changed() const
+	bool t_map_properties_sheet::is_modified() const
 	{
-		return m_events_page->is_changed() || m_obelisk_page->is_changed() || m_general_page->is_changed()
-		       || m_winloss_page->is_changed() || m_player_page->is_changed() || m_teams_page->is_changed()
-		       || m_allowed_heroes_page->is_changed() || m_allowed_spells_page->is_changed()
-		       || m_allowed_skills_page->is_changed() || m_allowed_artifacts_page->is_changed()
-		       || m_prologue_page->is_changed() || m_epilogue_page->is_changed()
-		       || m_artifact_ai_importance_page->is_changed()
-		       || (m_carryover_artifacts_page.get() != NULL && m_carryover_artifacts_page->is_changed());
+		return m_events_page->is_modified() || m_obelisk_page->is_modified() || m_general_page->is_modified()
+		       || m_winloss_page->is_modified() || m_player_page->is_modified() || m_teams_page->is_modified()
+		       || m_allowed_heroes_page->is_modified() || m_allowed_spells_page->is_modified()
+		       || m_allowed_skills_page->is_modified() || m_allowed_artifacts_page->is_modified()
+		       || m_prologue_page->is_modified() || m_epilogue_page->is_modified()
+		       || m_artifact_ai_importance_page->is_modified()
+		       || (m_carryover_artifacts_page.get() != NULL && m_carryover_artifacts_page->is_modified());
 	}
 
 	// The same initialization as the campaign property sheet binds the OK button.
@@ -3812,5 +3816,5 @@ bool edit_adventure_map(CWnd* parent, t_editor_adventure_map& map, t_edit_script
 {
 	t_map_properties_sheet sheet(parent, map, context, has_carryover);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

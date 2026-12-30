@@ -96,7 +96,7 @@ SECBtnMapEntry const k_button_infos[] = {
     {NULL}};
 
 VA(0x005cb260, 0x221)
-std::auto_ptr<t_adv_object_palette_metagroup> load(std::string const& directory)
+std::auto_ptr<t_adv_object_palette_metagroup> load_adv_object_palettes(std::string const& directory)
 {
 	std::auto_ptr<t_adv_object_palette_metagroup> result(new t_adv_object_palette_metagroup);
 
@@ -370,7 +370,7 @@ void t_main_frame::OnSize(UINT nType, int cx, int cy)
 VA(0x005cc890, 0x178)
 void t_main_frame::create_adv_object_palettes()
 {
-	m_adv_object_palette_metagroup = load(m_directory);
+	m_adv_object_palette_metagroup = load_adv_object_palettes(m_directory);
 
 	std::auto_ptr<CWnd> window(new t_adv_object_palette_metagroup_window(this, *m_adv_object_palette_metagroup));
 
@@ -511,7 +511,7 @@ t_main_frame::t_type_search_result t_main_frame::set_find_type(t_editor_adv_obje
 }
 
 VA(0x005cd560, 0x14e)
-bool t_main_frame::is_searched_object(int const& object_id, bool select)
+bool t_main_frame::match_object(int const& object_id, bool select)
 {
 	t_editor_adventure_map const& adventure_map =
 	    m_view->get_document()->get_campaign().get_map(m_view->get_map_id());
@@ -763,7 +763,7 @@ void t_main_frame::find_next(bool select)
 	if (m_find_start_id == -1)
 	{
 		m_find_start_id = adventure_map.get_first_object_id();
-		found = is_searched_object(m_find_start_id, select);
+		found = match_object(m_find_start_id, select);
 	}
 	if (!found && adventure_map.get_last_object_id() != m_find_start_id)
 	{
@@ -771,13 +771,13 @@ void t_main_frame::find_next(bool select)
 
 		while (adventure_map.get_last_object_id() != object_id)
 		{
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 			if (found)
 				break;
 			object_id = adventure_map.get_next_object_id(object_id);
 		}
 		if (!found)
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 	}
 	if (!found)
 	{
@@ -785,12 +785,12 @@ void t_main_frame::find_next(bool select)
 
 		while (object_id != m_find_start_id)
 		{
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 			if (found)
 				break;
 			object_id = adventure_map.get_next_object_id(object_id);
 		}
-		if (!found && !is_searched_object(m_find_start_id, select))
+		if (!found && !match_object(m_find_start_id, select))
 			m_find_start_id = -1;
 	}
 }
@@ -847,7 +847,7 @@ void t_main_frame::find_previous(bool select)
 	if (m_find_start_id == -1)
 	{
 		m_find_start_id = adventure_map.get_last_object_id();
-		found = is_searched_object(m_find_start_id, select);
+		found = match_object(m_find_start_id, select);
 	}
 	if (adventure_map.get_first_object_id() != m_find_start_id)
 	{
@@ -855,13 +855,13 @@ void t_main_frame::find_previous(bool select)
 
 		while (adventure_map.get_first_object_id() != object_id)
 		{
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 			if (found)
 				break;
 			object_id = adventure_map.get_prev_object_id(object_id);
 		}
 		if (!found)
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 	}
 	if (!found)
 	{
@@ -869,12 +869,12 @@ void t_main_frame::find_previous(bool select)
 
 		while (object_id != m_find_start_id)
 		{
-			found = is_searched_object(object_id, select);
+			found = match_object(object_id, select);
 			if (found)
 				break;
 			object_id = adventure_map.get_prev_object_id(object_id);
 		}
-		if (!found && !is_searched_object(m_find_start_id, select))
+		if (!found && !match_object(m_find_start_id, select))
 			m_find_start_id = -1;
 	}
 }
@@ -1391,7 +1391,7 @@ VA(0x005cfa40, 0x17)
 void t_main_frame::on_max_elevation_distance_changed(int old_distance, int new_distance)
 {
 	if (m_elevation_tool_options.get() != NULL)
-		m_elevation_tool_options->set_maximum_distance(new_distance);
+		m_elevation_tool_options->set_max_distance(new_distance);
 }
 
 VA(0x005cfa60, 0x288)
@@ -1532,7 +1532,7 @@ void t_main_frame::on_brush_size_changed(t_elevation_tool_options_dialog& dialog
 }
 
 VA(0x005cfee0, 0xc)
-void t_main_frame::on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance)
+void t_main_frame::on_max_distance_changed(t_elevation_tool_options_dialog& dialog, int distance)
 {
 	t_map_window::set_max_elevation_distance(distance);
 }

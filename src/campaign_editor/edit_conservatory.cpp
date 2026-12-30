@@ -63,9 +63,9 @@ namespace
 		void update_required_spell(int index);
 
 		t_editor_conservatory_base&             m_object;
-		t_dialog_template                       m_template;
+		t_dialog_template                       m_dialog_template;
 		t_editor_conservatory_base::t_spell_set m_required_spells;
-		t_editor_conservatory_base::t_spell_set m_allowed_spells;
+		t_editor_conservatory_base::t_spell_set m_potential_spells;
 		CComboBox                               m_alignment_box;
 		CComboBox                               m_level_box;
 		CCheckListBox                           m_required_list;
@@ -84,25 +84,25 @@ namespace
 	public:
 		t_conservatory_properties_dialog_base(CWnd* parent, t_editor_conservatory_base& object, UINT id);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
-		void         set_changed()
+		void         set_modified()
 		{
-			m_changed = true;
+			m_modified = true;
 		}
 
 		t_owned_ptr<t_spells_pane> m_spells_pane;
 
 	private:
 		t_editor_conservatory_base& m_object;
-		t_dialog_template           m_template;
-		bool                        m_changed;
+		t_dialog_template           m_dialog_template;
+		bool                        m_modified;
 	};
 
 	class t_conservatory_properties_dialog : public t_conservatory_properties_dialog_base
@@ -171,8 +171,8 @@ VA(0x005179a0, 0x201)
 t_spells_pane::t_spells_pane(CWnd* parent, t_editor_conservatory_base& object)
 	: m_object(object)
 {
-	create_dialog_template(IDD_CONSERVATORY_SPELLS, "spells", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_CONSERVATORY_SPELLS, "spells", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 	{
 		// Retail bug: even the spells pane reports a failure to construct the link pane.
 		//
@@ -183,10 +183,10 @@ t_spells_pane::t_spells_pane(CWnd* parent, t_editor_conservatory_base& object)
 
 inline bool t_spells_pane::apply()
 {
-	if (m_required_spells != m_object.get_required_spells() || m_allowed_spells != m_object.get_allowed_spells())
+	if (m_required_spells != m_object.get_required_spells() || m_potential_spells != m_object.get_allowed_spells())
 	{
 		m_object.set_required_spells(m_required_spells);
-		m_object.set_allowed_spells(m_allowed_spells);
+		m_object.set_allowed_spells(m_potential_spells);
 		return true;
 	}
 	return false;
@@ -210,7 +210,7 @@ inline int t_spells_pane::get_potential_spell_count()
 
 	for (int i = 0; i < count; i++)
 	{
-		if (m_allowed_spells[m_potential_list.GetItemData(i)])
+		if (m_potential_spells[m_potential_list.GetItemData(i)])
 			result++;
 	}
 	return result;
@@ -238,14 +238,14 @@ inline void t_spells_pane::update_potential_spell(int index)
 
 	if (m_potential_list.GetCheck(index) != BST_UNCHECKED)
 	{
-		if (!m_allowed_spells[spell])
+		if (!m_potential_spells[spell])
 		{
-			m_allowed_spells.set(spell);
+			m_potential_spells.set(spell);
 			enable_all_items(m_potential_list);
 		}
 	}
-	else if (m_allowed_spells[spell])
-		m_allowed_spells.reset(spell);
+	else if (m_potential_spells[spell])
+		m_potential_spells.reset(spell);
 }
 
 inline void t_spells_pane::update_required_spell(int index)
@@ -277,7 +277,7 @@ VA(0x00517e20, 0x269)
 BOOL t_spells_pane::OnInitDialog()
 {
 	m_required_spells = m_object.get_required_spells();
-	m_allowed_spells = m_object.get_allowed_spells();
+	m_potential_spells = m_object.get_allowed_spells();
 	CDialog::OnInitDialog();
 	fill_alignment_box();
 	fill_level_box();
@@ -312,7 +312,7 @@ void t_spells_pane::on_potential_spell_checked()
 
 	t_spell spell = static_cast<t_spell>(m_potential_list.GetItemData(index));
 
-	if (!m_allowed_spells[spell] && m_required_spells[spell])
+	if (!m_potential_spells[spell] && m_required_spells[spell])
 	{
 		index = find_item(m_required_list, spell);
 		m_required_list.SetCheck(index, BST_UNCHECKED);
@@ -330,7 +330,7 @@ void t_spells_pane::on_required_spell_checked()
 
 	t_spell spell = static_cast<t_spell>(m_required_list.GetItemData(index));
 
-	if (m_required_spells[spell] && !m_allowed_spells[spell])
+	if (m_required_spells[spell] && !m_potential_spells[spell])
 	{
 		index = find_item(m_potential_list, spell);
 		m_potential_list.SetCheck(index, BST_CHECKED);
@@ -397,8 +397,8 @@ void t_spells_pane::check_spells()
 		bool const& is_required = m_required_spells[m_required_list.GetItemData(i)];
 		m_required_list.SetCheck(i, is_required);
 
-		bool const& is_allowed = m_allowed_spells[m_potential_list.GetItemData(i)];
-		m_potential_list.SetCheck(i, is_allowed);
+		bool const& is_potential = m_potential_spells[m_potential_list.GetItemData(i)];
+		m_potential_list.SetCheck(i, is_potential);
 	}
 }
 
@@ -411,14 +411,14 @@ t_conservatory_properties_dialog_base::t_conservatory_properties_dialog_base(CWn
 
 	translate(data, "conservatory_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00518ea0, 0x8d)
 BOOL t_conservatory_properties_dialog_base::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	CDialog::OnInitDialog();
 	m_spells_pane.reset(new t_spells_pane(this, m_object));
 	replace_dlg_item(*this, IDC_CONSERVATORY_SPELLS_PANE, *m_spells_pane);
@@ -430,7 +430,7 @@ void t_conservatory_properties_dialog_base::OnOK()
 {
 	CDialog::OnOK();
 	if (m_spells_pane->apply())
-		set_changed();
+		set_modified();
 }
 
 t_conservatory_properties_dialog::t_conservatory_properties_dialog(CWnd* parent, t_editor_conservatory& object)
@@ -468,7 +468,7 @@ void t_random_conservatory_properties_dialog::OnOK()
 {
 	t_conservatory_properties_dialog_base::OnOK();
 	if (m_link_pane->apply())
-		set_changed();
+		set_modified();
 }
 
 VA(0x00519370, 0xaf)
@@ -476,7 +476,7 @@ bool edit_conservatory(CWnd* parent, t_editor_conservatory& object, t_edit_adv_o
 {
 	t_conservatory_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }
 
 VA(0x00519420, 0xe3)
@@ -484,5 +484,5 @@ bool edit_conservatory(CWnd* parent, t_editor_random_conservatory& object, t_edi
 {
 	t_random_conservatory_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

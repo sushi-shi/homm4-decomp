@@ -28,7 +28,7 @@ static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
 DATA_AT(0x00ab8328)
 static t_external_string const k_text_title("title.campaign_score");
 DATA_AT(0x00ab8310)
-static t_external_string const k_text_save_problem("high_score_save_problem.misc");
+static t_external_string const k_text_high_score_save_problem("high_score_save_problem.misc");
 DATA_AT(0x00ab82f8)
 static t_external_string const k_text_average("average.campaign_score");
 
@@ -214,7 +214,7 @@ void t_dialog_campaign_score::close_click(t_button* button)
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem);
+			ok_dialog(k_text_high_score_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 

@@ -149,30 +149,30 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 			while (free_points.size() > stop_size)
 			{
-				int                          total_frequency = 0;
+				int                          total_entry_weight = 0;
 				int                          entry_number = 0;
 				t_entry_list::const_iterator entry;
 
 				for (entry = m_entries.begin(); entry != m_entries.end(); ++entry, ++entry_number)
 				{
 					if (usable_entries[entry_number])
-						total_frequency += entry->get_frequency();
+						total_entry_weight += entry->get_weight();
 				}
-				if (total_frequency == 0)
+				if (total_entry_weight == 0)
 				{
 					if (!m_entries.empty())
 						result = false;
 					goto next_level;
 				}
 
-				int choice = random(total_frequency);
+				int choice = random(total_entry_weight);
 
 				entry_number = 0;
 				for (entry = m_entries.begin(); entry != m_entries.end(); ++entry, ++entry_number)
 				{
 					if (usable_entries[entry_number])
 					{
-						choice -= entry->get_frequency();
+						choice -= entry->get_weight();
 						if (choice < 0)
 							break;
 					}

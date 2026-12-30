@@ -32,9 +32,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_discrete_event_properties_sheet::is_changed() || m_general_page->is_changed();
+			return t_discrete_event_properties_sheet::is_modified() || m_general_page->is_modified();
 		}
 
 	private:
@@ -60,9 +60,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_discrete_event_properties_sheet::is_changed() || m_general_page->is_changed();
+			return t_discrete_event_properties_sheet::is_modified() || m_general_page->is_modified();
 		}
 
 	private:
@@ -85,9 +85,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_discrete_event_properties_sheet::is_changed() || m_general_page->is_changed();
+			return t_discrete_event_properties_sheet::is_modified() || m_general_page->is_modified();
 		}
 
 	private:
@@ -99,9 +99,9 @@ namespace
 	public:
 		t_continuous_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_continuous_event& event);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_ownable_named_event_general_page::is_changed() || m_changed;
+			return t_ownable_named_event_general_page::is_modified() || m_modified;
 		}
 
 	protected:
@@ -111,7 +111,7 @@ namespace
 
 	private:
 		t_editor_ownable_continuous_event& m_event;
-		bool                               m_changed;
+		bool                               m_modified;
 		CButton                            m_run_only_during_owners_turn_button;
 	};
 
@@ -125,9 +125,9 @@ namespace
 			RemovePage(m_general_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_script_event_properties_sheet::is_changed() || m_general_page->is_changed();
+			return t_script_event_properties_sheet::is_modified() || m_general_page->is_modified();
 		}
 
 	private:
@@ -140,7 +140,7 @@ namespace
 	{
 		t_sheet sheet(parent, event, script_context, context);
 
-		return sheet.DoModal() == IDOK && sheet.is_changed();
+		return sheet.DoModal() == IDOK && sheet.is_modified();
 	}
 
 	template <class t_sheet, class t_event>
@@ -214,7 +214,7 @@ t_continuous_event_general_page::t_continuous_event_general_page(t_event_propert
                                                                  t_editor_ownable_continuous_event& event)
 	: t_ownable_named_event_general_page(
 		  IDD_OWNABLE_CONTINUOUS_EVENT, "ownable_continuous_event_properties_general", sheet, event),
-	  m_event(event), m_changed(false)
+	  m_event(event), m_modified(false)
 {
 }
 
@@ -228,7 +228,7 @@ void t_continuous_event_general_page::DoDataExchange(CDataExchange* pDX)
 VA(0x005294a0, 0x10a)
 BOOL t_continuous_event_general_page::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 
 	BOOL result = t_ownable_named_event_general_page::OnInitDialog();
 
@@ -244,7 +244,7 @@ void t_continuous_event_general_page::OnOK()
 	bool run_only_during_owners_turn = m_run_only_during_owners_turn_button.GetCheck() != BST_UNCHECKED;
 	if (run_only_during_owners_turn != m_event.get_run_only_during_owners_turn())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_run_only_during_owners_turn(run_only_during_owners_turn);
 	}
 }

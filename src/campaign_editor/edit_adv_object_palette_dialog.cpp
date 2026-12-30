@@ -118,8 +118,8 @@ VA(0x004e7c70, 0x153)
 t_edit_adv_object_palette_dialog::t_edit_adv_object_palette_dialog(CWnd* parent, t_adv_object_palette& palette)
 	: m_palette(palette), m_is_initialized(false), m_size(0, 0)
 {
-	create_dialog_template(IDD_EDIT_OBJECT_PALETTE, "edit_object_palette", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_EDIT_OBJECT_PALETTE, "edit_object_palette", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x004e7e10, 0x87)

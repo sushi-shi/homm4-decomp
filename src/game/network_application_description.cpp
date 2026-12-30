@@ -26,16 +26,16 @@ t_network_application_description::t_network_application_description(bool can_mi
 }
 
 VA(0x007a54a0, 0xff)
-t_network_application_description::t_network_application_description(std::string const& name, bool can_migrate_host)
+t_network_application_description::t_network_application_description(std::string const& session_name, bool can_migrate_host)
 {
 	initialize(can_migrate_host);
 
-	int length = name.length();
+	int length = session_name.length();
 
-	m_name.reset(new unsigned short[length + 1]);
-	std::copy(name.begin(), name.end(), m_name.get());
-	m_name[length] = 0;
-	get_description()->pwszSessionName = m_name.get();
+	m_session_name.reset(new unsigned short[length + 1]);
+	std::copy(session_name.begin(), session_name.end(), m_session_name.get());
+	m_session_name[length] = 0;
+	get_description()->pwszSessionName = m_session_name.get();
 }
 
 VA(0x007a55a0, 0x7c)

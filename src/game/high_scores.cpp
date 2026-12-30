@@ -23,7 +23,7 @@ namespace
 {
 
 	DATA_AT(0x00abdc10)
-	std::string const k_file_name("data\\high_scores.dat");
+	std::string const k_high_scores_file_name("data\\high_scores.dat");
 
 	DATA_AT(0x00abdbf8)
 	t_external_string const k_player_name_1("player_name_1.high_score");
@@ -122,7 +122,7 @@ namespace
 
 		if (result[result.length() - 1] != '\\')
 			result += '\\';
-		result += k_file_name;
+		result += k_high_scores_file_name;
 		return result;
 	}
 

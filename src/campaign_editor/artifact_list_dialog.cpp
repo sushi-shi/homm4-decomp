@@ -44,8 +44,8 @@ void t_artifact_list_dialog::DoDataExchange(CDataExchange* pDX)
 VA(0x00451f60, 0x18d)
 void t_artifact_list_dialog::create(UINT id, CWnd* parent)
 {
-	create_dialog_template(id, "artifact_backpack", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(id, "artifact_backpack", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_artifact_list_dialog>();
 }
 

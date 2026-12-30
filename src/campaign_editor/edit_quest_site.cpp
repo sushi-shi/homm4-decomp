@@ -37,9 +37,9 @@ namespace
 	public:
 		t_general_page(t_editor_quest_origin_site& site);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -48,20 +48,20 @@ namespace
 		virtual void OnOK();
 
 	private:
-		t_dialog_template           m_template;
+		t_dialog_template           m_dialog_template;
 		t_editor_quest_origin_site& m_site;
-		bool                        m_changed;
+		bool                        m_modified;
 		CEdit                       m_name_edit;
 		CEdit                       m_quest_log_entry_edit;
 	}; // SIZE(t_general_page, 0x110)
 
 	VA(0x0052c9f0, 0x145)
 	t_general_page::t_general_page(t_editor_quest_origin_site& site)
-		: CPropertyPage(IDD_QUEST_SITE_PROPERTIES), m_site(site), m_changed(false)
+		: CPropertyPage(IDD_QUEST_SITE_PROPERTIES), m_site(site), m_modified(false)
 	{
-		create_dialog_template(IDD_QUEST_SITE_PROPERTIES, "quest_site_properties_general", m_template);
+		create_dialog_template(IDD_QUEST_SITE_PROPERTIES, "quest_site_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x0052cbd0, 0x31)
@@ -74,7 +74,7 @@ namespace
 	VA(0x0052cc10, 0xb6)
 	BOOL t_general_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
@@ -92,7 +92,7 @@ namespace
 
 		if (name != m_site.get_custom_name())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_site.set_custom_name(name);
 		}
 
@@ -100,7 +100,7 @@ namespace
 
 		if (quest_log_entry != m_site.get_quest_log_entry())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_site.set_quest_log_entry(quest_log_entry);
 		}
 	}
@@ -111,9 +111,9 @@ namespace
 	public:
 		t_message_page_base(std::string const& title);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -124,20 +124,20 @@ namespace
 		virtual void               set_message(std::string const& message) = 0;
 
 	private:
-		t_dialog_template m_template;
-		bool              m_changed;
+		t_dialog_template m_dialog_template;
+		bool              m_modified;
 		CEdit             m_message_edit;
 	}; // SIZE(t_message_page_base, 0xd0)
 
 	VA(0x0052cea0, 0x19a)
-	t_message_page_base::t_message_page_base(std::string const& title) : m_changed(false)
+	t_message_page_base::t_message_page_base(std::string const& title) : m_modified(false)
 	{
 		t_dialog_template_data data(IDD_QUEST_SITE_MESSAGE);
 
 		data.set_title(replace_keywords(data.get_title(), "%title", title));
-		data.create_template(m_template);
+		data.create_template(m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x0052d0c0, 0x19)
@@ -151,10 +151,10 @@ namespace
 	VA(0x0052d0e0, 0x8e)
 	BOOL t_message_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		CPropertyPage::OnInitDialog();
 		set_window_text(m_message_edit, add_carriage_returns(get_message()));
-		return m_changed;
+		return m_modified;
 	}
 
 	VA(0x0052d170, 0x11c)
@@ -166,7 +166,7 @@ namespace
 
 		if (message != get_message())
 		{
-			m_changed = true;
+			m_modified = true;
 			set_message(message);
 		}
 	}
@@ -284,9 +284,9 @@ namespace
 		t_completion_condition_page(t_editor_quest_origin_site& site, t_script_context script_context,
 		                            t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -295,22 +295,22 @@ namespace
 		virtual void OnOK();
 
 	private:
-		t_dialog_template                             m_template;
+		t_dialog_template                             m_dialog_template;
 		t_editor_quest_origin_site&                   m_site;
 		t_script_context                              m_script_context;
 		t_edit_adv_object_context const&              m_context;
-		bool                                          m_changed;
+		bool                                          m_modified;
 		t_owned_ptr<t_script_boolean_expression_pane> m_condition_pane;
 	}; // SIZE(t_completion_condition_page, 0xa4)
 
 	VA(0x0052d290, 0x129)
 	t_completion_condition_page::t_completion_condition_page(t_editor_quest_origin_site& site, t_script_context script_context,
 	                                                         t_edit_adv_object_context const& context)
-		: m_site(site), m_script_context(script_context), m_context(context), m_changed(false)
+		: m_site(site), m_script_context(script_context), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_QUEST_SITE_CONDITION, "completion_condition_page", m_template);
+		create_dialog_template(IDD_QUEST_SITE_CONDITION, "completion_condition_page", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x0052d450, 0x26)
@@ -323,7 +323,7 @@ namespace
 	VA(0x0052d480, 0x61)
 	BOOL t_completion_condition_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
@@ -341,7 +341,7 @@ namespace
 
 		if (!(*condition == m_site.get_completion_condition()))
 		{
-			m_changed = true;
+			m_modified = true;
 			m_site.set_completion_condition(condition);
 		}
 	}
@@ -352,9 +352,9 @@ namespace
 	public:
 		t_script_page_base(std::string const& title, t_script_context script_context, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -367,22 +367,22 @@ namespace
 	private:
 		t_script_context                  m_script_context;
 		t_edit_adv_object_context const&  m_context;
-		t_dialog_template                 m_template;
-		bool                              m_changed;
+		t_dialog_template                 m_dialog_template;
+		bool                              m_modified;
 		t_owned_ptr<t_script_action_pane> m_script_pane;
 	}; // SIZE(t_script_page_base, 0xa0)
 
 	VA(0x0052d5b0, 0x19f)
 	t_script_page_base::t_script_page_base(std::string const& title, t_script_context script_context,
 	                                       t_edit_adv_object_context const& context)
-		: m_script_context(script_context), m_context(context), m_changed(false)
+		: m_script_context(script_context), m_context(context), m_modified(false)
 	{
 		t_dialog_template_data data(IDD_QUEST_SITE_SCRIPT);
 
 		data.set_title(replace_keywords(data.get_title(), "%title", title));
-		data.create_template(m_template);
+		data.create_template(m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	// Evidence: folded with the equal function of
@@ -396,7 +396,7 @@ namespace
 	VA(0x0052d7e0, 0x60)
 	BOOL t_script_page_base::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
@@ -414,7 +414,7 @@ namespace
 
 		if (!(*script == get_script()))
 		{
-			m_changed = true;
+			m_modified = true;
 			set_script(script);
 		}
 	}
@@ -496,10 +496,10 @@ namespace
 		                                     t_edit_adv_object_context const& context, t_script_context script_context);
 		~t_quest_origin_site_properties_sheet();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_triggered_script_page->is_changed() || m_proposal_message_page->is_changed()
-			       || m_progress_message_page->is_changed() || m_completion_condition_page->is_changed();
+			return m_general_page->is_modified() || m_triggered_script_page->is_modified() || m_proposal_message_page->is_modified()
+			       || m_progress_message_page->is_modified() || m_completion_condition_page->is_modified();
 		}
 
 	private:
@@ -544,7 +544,8 @@ namespace
 		t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_gate_properties_sheet, 0x9c)
 
-	t_quest_gate_properties_sheet::t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context)
+	t_quest_gate_properties_sheet::t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate,
+	                                                             t_edit_adv_object_context const& context)
 		: t_quest_origin_site_properties_sheet(parent, gate, context, k_script_context_quest_gate)
 	{
 	}
@@ -556,10 +557,10 @@ namespace
 		                              t_script_context script_context);
 		~t_quest_site_properties_sheet();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_quest_origin_site_properties_sheet::is_changed() || m_completion_question_page->is_changed()
-			       || m_completion_script_page->is_changed();
+			return t_quest_origin_site_properties_sheet::is_modified() || m_completion_question_page->is_modified()
+			       || m_completion_script_page->is_modified();
 		}
 
 	private:
@@ -592,7 +593,8 @@ namespace
 		t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_guard_properties_sheet, 0xa4)
 
-	t_quest_guard_properties_sheet::t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context)
+	t_quest_guard_properties_sheet::t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard,
+	                                                               t_edit_adv_object_context const& context)
 		: t_quest_site_properties_sheet(parent, guard, context, k_script_context_quest_guard)
 	{
 	}
@@ -603,16 +605,17 @@ namespace
 		t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context);
 		~t_seers_hut_properties_sheet();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return t_quest_site_properties_sheet::is_changed() || m_completed_message_page->is_changed();
+			return t_quest_site_properties_sheet::is_modified() || m_completed_message_page->is_modified();
 		}
 
 	private:
 		t_owned_ptr< t_message_page<t_completed_message_traits> > m_completed_message_page;
 	}; // SIZE(t_seers_hut_properties_sheet, 0xa8)
 
-	t_seers_hut_properties_sheet::t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context)
+	t_seers_hut_properties_sheet::t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut,
+	                                                           t_edit_adv_object_context const& context)
 		: t_quest_site_properties_sheet(parent, hut, context, k_script_context_seers_hut),
 		  m_completed_message_page(new t_message_page<t_completed_message_traits>(hut))
 	{
@@ -631,7 +634,7 @@ bool edit_quest_site(CWnd* parent, t_editor_quest_gate& object, t_edit_adv_objec
 {
 	t_quest_gate_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }
 
 VA(0x0052e110, 0x15f)
@@ -639,7 +642,7 @@ bool edit_quest_site(CWnd* parent, t_editor_quest_guard& object, t_edit_adv_obje
 {
 	t_quest_guard_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }
 
 VA(0x0052e270, 0x1e2)
@@ -647,5 +650,5 @@ bool edit_quest_site(CWnd* parent, t_editor_seers_hut& object, t_edit_adv_object
 {
 	t_seers_hut_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

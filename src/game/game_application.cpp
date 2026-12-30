@@ -219,6 +219,6 @@ void t_game_application::create_arguments_map(std::string const& arguments)
 			}
 		}
 		if (name.size() > 0)
-			m_arguments.insert(std::make_pair(name, value));
+			m_command_line_arguments_map.insert(std::make_pair(name, value));
 	}
 }

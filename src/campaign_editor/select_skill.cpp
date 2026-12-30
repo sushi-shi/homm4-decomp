@@ -30,7 +30,7 @@ namespace
 	private:
 		t_skill&          m_skill;
 		t_skill_type_set  m_allowed_skills;
-		t_dialog_template m_template;
+		t_dialog_template m_dialog_template;
 		CButton           m_ok_button;
 		t_skill_mastery   m_mastery;
 		CListBox          m_skill_list;
@@ -71,8 +71,8 @@ VA(0x0062b620, 0x143)
 t_select_skill_dialog::t_select_skill_dialog(CWnd* parent, t_skill& skill, t_skill_type_set const& allowed_skills)
 	: m_skill(skill), m_allowed_skills(allowed_skills)
 {
-	create_dialog_template(IDD_SELECT_SKILL, "select_skill", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_SELECT_SKILL, "select_skill", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x0062b800, 0x51)

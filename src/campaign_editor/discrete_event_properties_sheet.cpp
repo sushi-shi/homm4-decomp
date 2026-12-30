@@ -26,7 +26,7 @@ void t_discrete_event_properties_sheet::add_pages()
 }
 
 VA(0x004dafb0, 0x27)
-bool t_discrete_event_properties_sheet::is_changed() const
+bool t_discrete_event_properties_sheet::is_modified() const
 {
-	return t_script_event_properties_sheet::is_changed() || m_effects_page->is_changed();
+	return t_script_event_properties_sheet::is_modified() || m_effects_page->is_modified();
 }

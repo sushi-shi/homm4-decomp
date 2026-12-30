@@ -274,7 +274,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
-		if ((data != NULL && data->is_started) || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+		if ((data != NULL && data->is_started) || memcmp(&position->session_id, &description->guidInstance, sizeof(GUID)) == 0)
 		{
 			m_hosts.erase(position);
 			break;
@@ -288,10 +288,10 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 	t_owned_array<char> name(new char[length]);
 
 	std::copy(wide_name, wide_name + length, name.get());
-	info.name = name.get();
+	info.session_name = name.get();
 	info.ping = message->dwRoundTripLatencyMS / 2;
 	info.player_count = description->dwCurrentPlayers;
-	info.id = description->guidInstance;
+	info.session_id = description->guidInstance;
 	info.address.set(message->pAddressSender, true);
 
 	IDirectPlay8Address* address = message->pAddressSender;
@@ -321,7 +321,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 }
 
 VA(0x007abab0, 0x31)
-bool t_network_peer::set_session_description(t_network_application_description const& description) const
+bool t_network_peer::set_application_description(t_network_application_description const& description) const
 {
 	if (m_peer == NULL)
 		return false;
@@ -388,7 +388,7 @@ t_network_peer::t_player_map const& t_network_peer::get_players() const
 }
 
 VA(0x007abe70, 0xf6)
-std::auto_ptr<t_network_application_description> t_network_peer::get_session_description() const
+std::auto_ptr<t_network_application_description> t_network_peer::get_application_description() const
 {
 	if (m_peer == NULL)
 		return std::auto_ptr<t_network_application_description>();

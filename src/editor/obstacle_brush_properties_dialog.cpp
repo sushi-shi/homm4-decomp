@@ -3,7 +3,7 @@
 #include "obstacle_brush_properties_dialog.h"
 
 #include <iterator>
-#include <climits>
+#include <limits.h>
 #include <cstdlib>
 #include <string>
 

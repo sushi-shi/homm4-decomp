@@ -3,7 +3,6 @@
 #include "obstacle_brush_customize_page.h"
 
 #include <fstream>
-#include <istream>
 #include <iterator>
 #include <ostream>
 #include <stdexcept>

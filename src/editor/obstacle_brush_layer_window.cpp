@@ -2,7 +2,7 @@
 
 #include "obstacle_brush_layer_window.h"
 
-#include <climits>
+#include <limits.h>
 #include <iterator>
 #include <list>
 #include <string>

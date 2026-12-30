@@ -3285,6 +3285,10 @@ SOURCE=..\..\include\game\artifact_ai_importance_map.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\artifact_combination.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\artifact_cost.h
 # End Source File
 # Begin Source File
@@ -4453,6 +4457,10 @@ SOURCE=..\..\include\game\hero_events.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\hero_ids.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\hero_keyword_replacer.h
 # End Source File
 # Begin Source File
@@ -4590,6 +4598,10 @@ SOURCE=..\..\include\game\mana_source.h
 # Begin Source File
 
 SOURCE=..\..\include\game\map_header.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\map_level.h
 # End Source File
 # Begin Source File
 
@@ -5709,6 +5721,10 @@ SOURCE=..\..\include\game\terrain.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\terrain_subtype.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\terrain_type.h
 # End Source File
 # Begin Source File
@@ -5838,6 +5854,10 @@ SOURCE=..\..\include\game\translation_animation.h
 # Begin Source File
 
 SOURCE=..\..\include\game\treasure_chest_window.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\treasure_subtype.h
 # End Source File
 # Begin Source File
 

@@ -366,7 +366,7 @@ VA(0x00846640, 0x1a3)
 static void add_creatures(t_creature_array& army, t_simulated_combat_creature_list& creatures, bool defender,
                           double effectiveness, t_abstract_grail_data_source const& grail_data, int magic_dampener)
 {
-	t_map_point_2d const* positions = k_combat_start_position[0][defender];
+	t_map_point_2d const* positions = k_combat_start_position[k_formation_loose][defender];
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1182,7 +1182,7 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 	if (remote)
 	{
 		t_adventure_map* map = m_armies[0]->get_map();
-		int              player_numbers[2];
+		int              player_numbers[k_combat_side_count];
 
 		if (map == NULL)
 			map = m_armies[1]->get_map();

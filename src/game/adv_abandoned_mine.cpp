@@ -12,6 +12,7 @@
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "enum_operators.h"
 #include "estimate_outcome.h"
@@ -124,7 +125,7 @@ void t_adv_abandoned_mine::on_combat_end(t_army* army, t_combat_result result, t
 		return;
 	}
 	execute_script(k_garrison_event_lose_combat, army);
-	visit(army, frame, losses[1]);
+	visit(army, frame, losses[k_combat_side_defender]);
 }
 
 // Retail bug: the message that the army has no hero appears for a computer player, too. A mine and

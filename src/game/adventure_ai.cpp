@@ -32,6 +32,7 @@
 #include "building_traits.h"
 #include "caravan.h"
 #include "combat_escape_data.h"
+#include "combat_side.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -4648,9 +4649,9 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 	std::list<t_creature_array*>::iterator end = enemies->end();
 	int                                    magic_dampener = army->get_magic_dampener_bonus();
 	t_owned_ptr<t_creature_array>          copy(ai_deep_copy_of_creature_array(*army));
-	t_creature_array*                      armies[2];
+	t_creature_array*                      armies[k_combat_side_count];
 
-	armies[0] = copy.get();
+	armies[k_combat_side_attacker] = copy.get();
 
 	float start_value = copy->ai_value();
 
@@ -4658,11 +4659,12 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 	{
 		t_creature_array* enemy_army = *iter++;
 
-		armies[1] = enemy_army;
+		armies[k_combat_side_defender] = enemy_army;
 
 		t_combat_escape_data escape_data;
 
-		escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), NULL, NULL);
+		escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, armies[k_combat_side_defender]->get_position(), NULL,
+		                       NULL);
 
 		t_simulated_combat combat(*copy, copy->get_owner(), magic_dampener, *enemy_army, enemy_army->get_owner(),
 		                          enemy_army->get_magic_dampener_bonus(), *army->get_map(), enemy_army->get_position(), NULL, escape_data);

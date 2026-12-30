@@ -5,6 +5,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "combat_escape_data.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "external_string.h"
 #include "ownable_garrisonable_adv_object.h"
@@ -37,11 +38,11 @@ static t_external_string const k_text_outcome[k_outcome_count] =
 VA(0x00712b60, 0x1d9)
 static bool run_estimate(t_creature_array& attacker, t_creature_array& defender, float effectiveness)
 {
-	t_creature_array*    armies[2] = {&attacker, &defender};
+	t_creature_array*    armies[k_combat_side_count] = {&attacker, &defender};
 	t_combat_escape_data escape_data;
 
-	escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), armies[1]->get_town(),
-	                       armies[1]->get_ownable_garrison());
+	escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, armies[k_combat_side_defender]->get_position(),
+	                       armies[k_combat_side_defender]->get_town(), armies[k_combat_side_defender]->get_ownable_garrison());
 
 	t_simulated_combat combat(attacker, attacker.get_owner(), attacker.get_magic_dampener_bonus(), defender, defender.get_owner(),
 	                          defender.get_magic_dampener_bonus(), *defender.get_map(), defender.get_position(),

@@ -15,6 +15,7 @@
 #include "artifact_properties.h"
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"
+#include "combat_side.h"
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "estimate_outcome.h"
@@ -334,7 +335,7 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 		std::string                   text;
 		int                           i;
 
-		replacer.add_creatures(losses[1], true); // those of the defender
+		replacer.add_creatures(losses[k_combat_side_defender], true); // those of the defender
 		replacer.add_artifacts(m_artifacts);
 		replacer.add_materials(m_materials);
 		for (i = 0; i < k_material_count; i++)

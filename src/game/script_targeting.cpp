@@ -5,6 +5,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "army.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "owned_adv_object.h"
 #include "player.h"
@@ -193,7 +194,8 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 
 					for (j = 0; was_dead && j < t_creature_array::k_size; j++)
 					{
-						if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
+						if (losses[k_combat_side_attacker][j].get_const_hero() == hero
+						    || losses[k_combat_side_defender][j].get_const_hero() == hero)
 							was_dead = false;
 					}
 					if (was_dead)

@@ -79,7 +79,7 @@ void t_combat_results_listener::apply_results()
 
 	t_creature_array* losses = m_context.get_losses();
 	t_creature_array* armies[2] = { m_context.get_attacker(), m_context.get_defender() };
-	t_player*         players[2];
+	t_player*         players[k_combat_side_count];
 	int               i;
 
 	for (i = 0; i < k_combat_side_count; i++)

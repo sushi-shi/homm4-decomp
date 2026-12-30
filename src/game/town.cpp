@@ -130,6 +130,16 @@ DATA_AT(0x00995d20)
 int const k_mage_guild_spell_points[k_spell_level_count + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
+//
+// The alignments with magic form a ring. Going clockwise, the first library of a town has the
+// magic of the one before it and the second library that of the one after it: nature and
+// order for a town of life.
+//
+//                 life
+//       nature            order
+//           chaos     death
+//
+// A town of might has no library.
 DATA_AT(0x00995d38)
 t_town_type const k_library_types[k_town_type_count][2] = {
 	{ k_town_nature, k_town_order },
@@ -311,6 +321,30 @@ t_initializer::t_initializer()
 	m_library_2 = new t_requires_building(k_building_library_2);
 }
 
+// Each building needs the one on its left. magic_guild() adds the branch of the mage guild, which
+// the towns of might do not have.
+//
+//      village hall -+- town hall --- city hall
+//                    |
+//                    +- fort -+- citadel --- castle
+//                    |        +- caravan
+//                    |        +- shipyard
+//                    |        +- dwelling 1
+//                    |        +- dwelling 2
+//                    |
+//                    +- tavern
+//                    +- blacksmith
+//                    |
+//                    +- mage guild 1 -+- 2 --- 3 --- 4 --- 5
+//                                     +- library 1
+//                                     +- library 2
+//
+// The other dwellings stand with each kind of town. There a town can have only one of two, and
+// needs the fort, one of the two before them and mostly one building more:
+//
+//      1 and 2   ->   3 or 4   ->   5 or 6   ->   7 or 8
+//
+// Dwelling 4 of the towns of life and death needs dwelling 2 and not just any of the first two.
 VA(0x0088d9f0, 0x154)
 void t_initializer::common(t_counted_ptr<t_requires> requirements[k_town_building_count])
 {

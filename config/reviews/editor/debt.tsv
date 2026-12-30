@@ -140,8 +140,8 @@ reinterpret_cast:other	src/campaign_editor/main_frame.cpp	WINDOWPLACEMENT* *	Get
 reinterpret_cast:other	src/campaign_editor/main_frame.cpp	WPARAM param = *	WM_SETFONT takes the handle of the font in WPARAM. CWnd::SetFont wants a CFont and asks for a new drawing, and this call has 0 there
 enum kept as int	include/campaign_editor/mfc_control_item_insert_failure.h	*(data): *	The DWORD that Windows keeps for each item. The boxes of the dialogs keep players, spells, artifacts, skills and other kinds in it
 enum kept as int	src/campaign_editor/edit_town.cpp	*t_building_tree_control::*(data): *	The DWORD that Windows keeps for each item of a tree, which TVITEM has as an LPARAM
-enum kept as int	include/game/creature_traits.h	*t_creature_traits::expansion: *	Score only: with the type in the game's header t_adventure_map::choose_next_month_creature is another function, see expansion_version.h
-enum kept as int	include/game/installed_expansion.h	*get_installed_expansion(): *	Score only: with the type declared here import_text (0x54be90) is another function, see expansion_version.h
+enum kept as int	include/game/creature_traits.h	*t_creature_traits::expansion: *	Chosen, not proven: see expansion_version.h
+enum kept as int	include/game/installed_expansion.h	*get_installed_expansion(): *	Chosen, not proven: see expansion_version.h
 enum kept as int	src/campaign_editor/campaign_doc.cpp	*t_unsupported_campaign_file::m_expansion: *	The number that t_unsupported_campaign_version hands on as it stood in the map
 enum kept as int	src/campaign_editor/edit_adventure_map.cpp	*t_general_page::m_difficulty: *	MFC's DDX_Radio takes int&. get_difficulty gives the map its type
 enum kept as int	src/campaign_editor/edit_adventure_map.cpp	*select_color/index: *	A line of the box, which mostly has the number of its color: the first test asks for that

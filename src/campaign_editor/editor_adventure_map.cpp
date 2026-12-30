@@ -18,7 +18,6 @@
 #include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "editor_deletion_marker.h"
-#include "editor_event_lists.h"
 #include "editor_hero_holder.h"
 #include "editor_ownable_adv_object.h"
 #include "editor_script_action.h"
@@ -34,6 +33,7 @@
 #include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "isometric_map.h"
+#include "map_size.h"
 #include "map_version.h"
 #include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
@@ -851,9 +851,10 @@ namespace
 				result.size = get<unsigned short>(stream);
 			else
 			{
-				// A byte is too small for the size of the largest maps.
+				// A byte is too small for the size of the largest maps: 304 was stored as 48. No map is
+				// smaller than a small one.
 				result.size = get<unsigned char>(stream);
-				if (result.size < 76)
+				if (result.size < k_small_map_size)
 					result.size += 256;
 			}
 			result.num_levels = get<unsigned char>(stream);

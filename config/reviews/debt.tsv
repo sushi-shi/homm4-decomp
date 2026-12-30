@@ -690,12 +690,12 @@ placeholder	include/game/adventure_path.h	*k_army_path_unknown_*	No place of the
 placeholder	include/game/combat_context.h	*k_combat_context_unknown_2*	Only the reader of a saved combat knows the number, and refuses it.
 placeholder	include/game/path_search_type.h	*k_path_search_unknown_*	The head of the file says who sets it and what was tried.
 enum kept as int	include/game/adventure_events_base.h	*t_adventure_event_base::m_event_type: *	The constructor gets the number as an int and get_event_type gives it back as one, as their names in the debug build say.
-enum kept as int	include/game/adventure_map.h	*t_adventure_map::m_expansion: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
-enum kept as int	include/game/map_header.h	*t_map_header::expansion: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int	include/game/adventure_map.h	*t_adventure_map::m_expansion: *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
+enum kept as int	include/game/map_header.h	*t_map_header::expansion: *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
 enum kept as int	include/game/shroud_transition_map.h	*t_shroud_transition::m_visibility: *	Two of the 16 bits of the class: a bit field of the enum would take four bytes.
 enum kept as int	include/game/visibility_point.h	*t_visibility_point::m_visibility: *	A short, as the size of the class says; the enum takes four bytes.
 enum kept as int	include/game/visibility_point.h	*t_visibility_point::m_anti_stealth: *	A short, as the size of the class says; the enum takes four bytes.
-enum kept as int	src/game/adventure_frame.cpp	*new_campaign/version: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int	src/game/adventure_frame.cpp	*new_campaign/version: *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
 enum kept as int	src/game/adventure_map.cpp	*read_replay_events/type: *	The number as the file has it; one that is no event is refused.
 enum kept as int	src/game/adventure_map.cpp	*choose_next_month_creature/group: *	An index of the groups; k_water_group, behind the towns, is one more.
 enum kept as int	src/game/score_computer.cpp	*calculate_scores/size: *	An index of the tables, which have one row more for a map of the greatest size with two levels.
@@ -713,10 +713,10 @@ enum kept as int:bit field	include/game/battlefield_cell.h	*::m_terrain_type: *	
 enum kept as int:local	src/game/abstract_tile.cpp	*state: *	A t_tile_visibility or, above it, the mastery of the best scout: three bits for both.
 enum kept as int:member	include/game/adv_tree_of_knowledge.h	*::m_cost_type: *	t_dialog_tree_of_knowledge::init_dialog takes it as an int, by its name in the debug build.
 enum kept as int:member	include/game/dialog_tree_of_knowledge.h	*::m_price_type: *	init_dialog takes it as an int, by its name in the debug build.
-enum kept as int:result	include/game/artifact_properties.h	*get_expansion_version(): *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
-enum kept as int:result	include/game/installed_expansion.h	*get_installed_expansion(): *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
-enum kept as int:member	include/game/*	*::expansion: t_expansion_version *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
-enum kept as int:local	src/game/*	*expansion: t_expansion_version *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:result	include/game/artifact_properties.h	*get_expansion_version(): *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
+enum kept as int:result	include/game/installed_expansion.h	*get_installed_expansion(): *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
+enum kept as int:member	include/game/*	*::expansion: t_expansion_version *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
+enum kept as int:local	src/game/*	*expansion: t_expansion_version *	The numbers of the expansions stay ints, which is chosen: include/game/expansion_version.h.
 enum kept as int:member	include/game/dialog_kingdom_trade.h	*::m_material: *	material_clicked gets it as an int, by its name in the debug build, and -1 is none.
 enum kept as int:member	include/game/dialog_marketplace.h	*_material: *	player_material_clicked and market_material_clicked get it as an int, by their names in the debug build, and -1 is none.
 enum kept as int:local	src/game/dialog_marketplace.cpp	*show_exchange_rates/i: *	The debug build has the same length and the same calls, and enum_incr would be one more.

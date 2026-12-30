@@ -95,6 +95,22 @@ namespace
 	int const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
+	//
+	// B is basic, A advanced, E expert, M master and G grandmaster:
+	//
+	//      mastery of ...             B  A  E  M  G     needs this mastery of ...
+	//      a secondary skill of might B  B  A  A  E     its primary skill
+	//      Stealth                    B  A  E  M  G     Scouting
+	//      a school of magic          -  B  A  E  G     its first secondary skill
+	//                                 -  -  B  E  G     and its second one
+	//      its first secondary skill  B  A  E  M  M     the school
+	//      its second one             A  E  E  M  M     the school
+	//      its third one              B  B  A  A  E     the school
+	//      Tactics                    -  -  B  A  E     Offense and Defense
+	//      Scouting                   -  -  B  A  M     Pathfinding
+	//      Nobility                   -  -  B  A  E     Estates and Mining
+	//
+	// The last three rows stand in set_requirements(), with the order of the secondary skills.
 	DATA_AT(0x00994648)
 	t_skill_mastery const k_secondary_masteries[k_skill_mastery_count] =
 		{ k_mastery_basic, k_mastery_basic, k_mastery_advanced, k_mastery_advanced, k_mastery_expert };

@@ -8,6 +8,7 @@
 #include "button_cache.h"
 #include "compressed_filter.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "interface_help.h"
 #include "key_code.h"
@@ -368,7 +369,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (header.version >= k_saved_game_version_with_expansion)
 		header.expansion = get<int>(stream);
 	else
-		header.expansion = 0;
+		header.expansion = k_original_game;
 	header.random_seed = get<int>(stream);
 	if (header.version >= k_saved_game_version_with_campaign)
 	{

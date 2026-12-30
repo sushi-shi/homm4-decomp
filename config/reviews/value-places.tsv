@@ -2,374 +2,374 @@
 # docs/cleanup/enums-constants.md. Only `verdict` and `why` are written by hand, and the command keeps them.
 # Empty: nobody has decided. `check`: another name or one more bare number came after the verdict.
 place	value	names	bare	verdict	why
-column {0} of -::k_version_0_conversion	0	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	1	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	2	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	3	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	4	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	5	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	6	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	7	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	8	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	9	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	10	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	11	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	12	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	13	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	14	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	15	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	16	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	17	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	18	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	19	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	20	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	21	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	22	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	23	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	24	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	25	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	26	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	27	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	28	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	29	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	30	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	31	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	32	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	33	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	34	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	35	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	36	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	37	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	38	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	39	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	40	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	41	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	42	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	43	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	44	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	45	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	46	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	47	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	48	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	49	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	50	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	51	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	52	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	53	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	54	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	55	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	56	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	57	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	58	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	59	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	60	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	61	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	62	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	63	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	64	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	65	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	66	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	67	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	68	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	69	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	70	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	71	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	72	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	73	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	74	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	75	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	76	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	77	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	78	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	79	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	80	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	81	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	82	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	83	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	84	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	85	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	86	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	87	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	88	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	89	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	90	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	91	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	92	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	93	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	94	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	95	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	96	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	97	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	98	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	99	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	100	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	101	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	102	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	103	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	104	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	105	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	106	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	107	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	108	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	109	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	110	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	111	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	112	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	113	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	114	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	115	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	116	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	117	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	118	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	119	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	120	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	121	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	122	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	123	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	124	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	125	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	126	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	127	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	128	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	129	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	130	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	131	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	132	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	133	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	134	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	135	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	136	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	137	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	138	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	139	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	140	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	141	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	142	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	143	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	144	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	145	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	146	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	147	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	148	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	149	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	150	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	151	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	152	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	153	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	154	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	155	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	156	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	157	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	158	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	159	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	160	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	161	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	162	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	163	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	164	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	165	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	166	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	167	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	168	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	169	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	170	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	171	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	172	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	173	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	174	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	175	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	176	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	177	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	178	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	179	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	180	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	181	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	182	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_0_conversion	183	-	1	no name	number of a spell in version 0 of the set (184 spells), not a t_spell
-column {0} of -::k_version_1_conversion	0	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	1	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	2	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	3	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	4	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	5	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	6	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	7	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	8	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	9	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	10	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	11	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	12	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	13	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	14	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	15	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	16	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	17	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	18	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	19	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	20	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	21	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	22	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	23	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	24	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	25	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	26	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	27	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	28	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	29	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	30	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	31	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	32	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	33	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	34	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	35	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	36	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	39	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	40	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	41	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	42	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	43	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	44	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	45	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	46	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	47	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	48	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	49	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	50	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	51	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	52	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	53	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	54	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	55	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	56	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	57	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	58	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	59	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	60	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	61	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	62	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	63	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	64	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	65	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	66	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	67	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	68	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	69	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	70	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	71	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	72	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	73	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	74	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	75	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	76	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	77	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	78	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	79	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	80	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	81	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	82	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	83	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	84	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	85	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	86	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	87	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	88	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	89	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	90	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	91	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	92	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	93	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	94	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	95	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	96	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	97	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	98	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	99	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	100	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	101	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	102	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	103	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	104	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	105	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	106	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	107	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	108	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	109	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	110	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	111	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	112	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	113	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	114	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	115	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	116	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	117	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	118	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	119	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	120	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	121	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	122	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	123	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	124	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	125	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	126	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	127	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	128	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	129	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	130	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	131	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	132	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	133	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	134	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	135	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	136	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	137	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	138	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	139	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	140	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	141	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	142	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	143	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	144	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	145	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	146	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	147	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	148	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	149	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	150	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	151	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	152	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	153	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	154	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	155	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	156	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	157	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	158	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	159	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	160	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	161	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	162	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	163	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	164	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	165	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	166	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	167	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	168	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	169	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	170	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	171	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	172	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	173	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	174	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	175	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	176	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	177	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	178	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	179	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	180	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	181	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	182	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	183	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	184	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
-column {0} of -::k_version_1_conversion	185	-	1	no name	number of a spell in version 1 of the set (186 with two effects), not a t_spell
+column {0} of -::k_version_0_conversion	0	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	1	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	2	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	3	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	4	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	5	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	6	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	7	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	8	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	9	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	10	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	11	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	12	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	13	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	14	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	15	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	16	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	17	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	18	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	19	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	20	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	21	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	22	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	23	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	24	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	25	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	26	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	27	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	28	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	29	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	30	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	31	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	32	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	33	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	34	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	35	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	36	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	37	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	38	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	39	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	40	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	41	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	42	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	43	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	44	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	45	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	46	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	47	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	48	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	49	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	50	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	51	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	52	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	53	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	54	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	55	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	56	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	57	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	58	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	59	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	60	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	61	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	62	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	63	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	64	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	65	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	66	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	67	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	68	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	69	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	70	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	71	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	72	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	73	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	74	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	75	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	76	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	77	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	78	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	79	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	80	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	81	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	82	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	83	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	84	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	85	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	86	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	87	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	88	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	89	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	90	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	91	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	92	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	93	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	94	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	95	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	96	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	97	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	98	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	99	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	100	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	101	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	102	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	103	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	104	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	105	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	106	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	107	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	108	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	109	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	110	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	111	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	112	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	113	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	114	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	115	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	116	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	117	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	118	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	119	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	120	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	121	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	122	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	123	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	124	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	125	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	126	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	127	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	128	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	129	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	130	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	131	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	132	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	133	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	134	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	135	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	136	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	137	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	138	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	139	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	140	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	141	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	142	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	143	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	144	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	145	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	146	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	147	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	148	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	149	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	150	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	151	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	152	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	153	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	154	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	155	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	156	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	157	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	158	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	159	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	160	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	161	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	162	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	163	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	164	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	165	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	166	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	167	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	168	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	169	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	170	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	171	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	172	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	173	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	174	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	175	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	176	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	177	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	178	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	179	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	180	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	181	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	182	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_0_conversion	183	-	1	index	the number of the row among the 184 spells of version 0; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	0	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	1	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	2	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	3	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	4	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	5	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	6	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	7	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	8	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	9	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	10	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	11	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	12	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	13	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	14	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	15	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	16	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	17	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	18	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	19	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	20	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	21	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	22	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	23	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	24	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	25	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	26	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	27	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	28	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	29	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	30	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	31	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	32	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	33	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	34	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	35	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	36	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	39	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	40	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	41	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	42	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	43	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	44	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	45	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	46	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	47	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	48	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	49	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	50	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	51	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	52	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	53	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	54	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	55	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	56	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	57	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	58	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	59	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	60	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	61	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	62	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	63	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	64	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	65	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	66	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	67	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	68	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	69	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	70	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	71	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	72	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	73	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	74	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	75	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	76	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	77	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	78	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	79	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	80	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	81	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	82	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	83	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	84	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	85	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	86	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	87	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	88	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	89	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	90	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	91	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	92	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	93	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	94	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	95	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	96	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	97	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	98	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	99	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	100	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	101	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	102	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	103	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	104	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	105	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	106	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	107	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	108	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	109	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	110	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	111	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	112	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	113	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	114	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	115	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	116	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	117	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	118	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	119	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	120	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	121	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	122	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	123	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	124	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	125	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	126	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	127	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	128	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	129	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	130	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	131	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	132	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	133	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	134	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	135	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	136	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	137	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	138	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	139	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	140	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	141	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	142	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	143	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	144	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	145	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	146	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	147	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	148	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	149	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	150	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	151	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	152	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	153	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	154	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	155	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	156	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	157	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	158	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	159	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	160	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	161	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	162	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	163	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	164	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	165	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	166	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	167	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	168	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	169	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	170	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	171	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	172	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	173	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	174	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	175	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	176	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	177	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	178	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	179	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	180	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	181	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	182	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	183	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	184	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
+column {0} of -::k_version_1_conversion	185	-	1	index	the old number of the row, among the 186 spells and effects of version 1; the spell of today stands beside it
 column {0} of get_mage_guild_spell_count::k_counts	2	-	1	amount	spells of a level in the guild
 column {0} of get_mage_guild_spell_count::k_counts	3	-	1	amount	spells of a level in the guild
 column {0} of k_arrange_order	2	-	1	index	slot of the army
@@ -546,99 +546,99 @@ column {2} of k_player_difficulty_percent	300	-	1	number	percentage; the columns
 column {2} of k_spell_positions	0	-	13	index	place of the spell on the pages, from 1; 0 is no place
 column {2} of k_spell_positions	3	-	2	index	place of the spell on the pages, from 1; 0 is no place
 column {2} of k_transition_coordinates	-1	-	1	number	ends the table; the reader tests the sign of column 0
-column {2} of k_transition_coordinates	1	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3	-	16	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	4	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	10	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	12	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	20	-	5	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	21	-	4	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	23	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	30	-	16	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	31	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	33	-	12	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	40	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	100	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	101	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	102	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	103	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	120	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	121	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	123	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	200	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	201	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	202	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	203	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	210	-	5	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	212	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	230	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	231	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	233	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	300	-	15	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	301	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	302	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	303	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	310	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	312	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	330	-	14	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	331	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	333	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	400	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1000	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1002	-	5	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1003	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1010	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1012	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1020	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1023	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1030	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1033	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1200	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1202	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1203	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1210	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1212	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1230	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	1233	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2000	-	4	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2001	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2010	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2020	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2021	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2030	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2031	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2100	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2101	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2120	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2121	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2300	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2301	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2310	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2330	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	2331	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3000	-	16	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3002	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3003	-	13	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3010	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3012	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3020	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3023	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3030	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3033	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3100	-	3	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3102	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3103	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3120	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3123	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3300	-	11	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3302	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3303	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3310	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3312	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3330	-	2	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	3333	-	1	no name	code of a transition, four decimal digits for the sides and corners
-column {2} of k_transition_coordinates	4000	-	1	no name	code of a transition, four decimal digits for the sides and corners
+column {2} of k_transition_coordinates	1	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3	-	16	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	4	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	10	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	12	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	20	-	5	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	21	-	4	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	23	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	30	-	16	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	31	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	33	-	12	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	40	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	100	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	101	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	102	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	103	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	120	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	121	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	123	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	200	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	201	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	202	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	203	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	210	-	5	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	212	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	230	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	231	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	233	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	300	-	15	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	301	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	302	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	303	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	310	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	312	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	330	-	14	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	331	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	333	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	400	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1000	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1002	-	5	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1003	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1010	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1012	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1020	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1023	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1030	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1033	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1200	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1202	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1203	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1210	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1212	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1230	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	1233	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2000	-	4	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2001	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2010	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2020	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2021	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2030	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2031	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2100	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2101	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2120	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2121	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2300	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2301	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2310	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2330	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	2331	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3000	-	16	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3002	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3003	-	13	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3010	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3012	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3020	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3023	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3030	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3033	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3100	-	3	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3102	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3103	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3120	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3123	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3300	-	11	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3302	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3303	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3310	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3312	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3330	-	2	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	3333	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
+column {2} of k_transition_coordinates	4000	-	1	number	code of a transition: each of its four digits stands for a corner of the tile, as transition_coordinates.h draws it
 column {2} of k_victory_points	10	-	1	amount	points; the column is a step of the ratio, without a name
 column {2} of k_victory_points	15	-	1	amount	points; the column is a step of the ratio, without a name
 column {2} of k_victory_points	25	-	1	amount	points; the column is a step of the ratio, without a name

@@ -332,7 +332,7 @@ void t_spellbook_window::blessings_click(t_button* button)
 
 void t_spellbook_window::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 
@@ -346,7 +346,7 @@ void t_spellbook_window::close_dialog()
 VA(0x0086ac40, 0x2a)
 void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_data const* data)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_cast;
 	m_selected_spell = *data;
 	close();
 }

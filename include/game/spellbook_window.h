@@ -60,6 +60,12 @@ public:
 class t_spellbook_window : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_close,
+		k_result_cast
+	};
+
 	enum t_open_mode
 	{
 		k_open_all_spells,

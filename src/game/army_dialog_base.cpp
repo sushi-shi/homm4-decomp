@@ -1647,7 +1647,7 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 	t_cached_grail_data_source        grail_data(m_selected_army->get_grail_data());
 
 	window = new t_spellbook_window(&stack, get_parent(), m_frame, grail_data, t_spellbook_window::k_open_all_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 	if (!m_frame->can_act())
 	{

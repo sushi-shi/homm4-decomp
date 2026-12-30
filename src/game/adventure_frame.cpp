@@ -1509,7 +1509,7 @@ void t_adventure_frame::spellbook_click(t_button* button)
 	t_cached_grail_data_source grail_data(army->get_grail_data());
 
 	window = new t_spellbook_window(&(*army)[slot], this, this, grail_data, t_spellbook_window::k_open_adventure_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 	cast_adventure_spell(*army, slot, window->get_selected_spell(), NULL);
 }

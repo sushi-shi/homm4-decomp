@@ -1244,7 +1244,7 @@ void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
 	t_cached_grail_data_source        grail_data(m_hero_armies[m_selected_hero]->get_grail_data());
 
 	window = new t_spellbook_window(hero, this, m_frame, grail_data, t_spellbook_window::k_open_all_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 }
 

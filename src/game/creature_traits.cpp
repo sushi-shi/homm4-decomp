@@ -644,6 +644,21 @@ t_missile_type get_missile_type(t_creature_type type)
 	return s_missiles[type];
 }
 
+// The size of a crowd whose number is not told, by the words of its texts. The names are ours.
+enum
+{
+	k_army_size_few,
+	k_army_size_several,
+	k_army_size_band,
+	k_army_size_dozens,
+	k_army_size_scores,
+	k_army_size_company,
+	k_army_size_hundreds,
+	k_army_size_host,
+	k_army_size_legion,
+	k_army_size_thousands
+};
+
 DATA_AT(0x00ab0d48)
 static t_external_string const k_army_size_names[][k_article_type_count] = {
 	{ t_external_string("few.creatures"), t_external_string("few.a.creatures"), t_external_string("few.the.creatures") },
@@ -666,22 +681,22 @@ VA(0x00657d00, 0x1a9)
 std::string get_army_size_name(int count, t_article_type article)
 {
 	if (count < 5)
-		return k_army_size_names[0][article];
+		return k_army_size_names[k_army_size_few][article];
 	if (count < 10)
-		return k_army_size_names[1][article];
+		return k_army_size_names[k_army_size_several][article];
 	if (count < 20)
-		return k_army_size_names[2][article];
+		return k_army_size_names[k_army_size_band][article];
 	if (count < 50)
-		return k_army_size_names[3][article];
+		return k_army_size_names[k_army_size_dozens][article];
 	if (count < 100)
-		return k_army_size_names[4][article];
+		return k_army_size_names[k_army_size_scores][article];
 	if (count < 250)
-		return k_army_size_names[5][article];
+		return k_army_size_names[k_army_size_company][article];
 	if (count < 500)
-		return k_army_size_names[6][article];
+		return k_army_size_names[k_army_size_hundreds][article];
 	if (count < 1000)
-		return k_army_size_names[7][article];
+		return k_army_size_names[k_army_size_host][article];
 	if (count < 2500)
-		return k_army_size_names[8][article];
-	return k_army_size_names[9][article];
+		return k_army_size_names[k_army_size_legion][article];
+	return k_army_size_names[k_army_size_thousands][article];
 }

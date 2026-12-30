@@ -16,6 +16,14 @@
 
 namespace
 {
+	// The columns of the table of the skills.
+	enum t_skill_column
+	{
+		k_column_keyword,
+		k_column_name,
+		k_column_help_text
+	};
+
 	int const k_secondary_skill_count = 3; // of each primary skill
 
 	// A skill at one mastery.
@@ -335,13 +343,13 @@ static void read_table()
 	row++; // without effect: the loop reads the headings too, and set_properties finds no skill for them
 	for (row = table->begin(); row != table->end(); row++)
 	{
-		bool is_empty = (*row)[0].empty();
+		bool is_empty = (*row)[k_column_keyword].empty();
 
 		if (is_empty)
 			continue;
-		properties.keyword = (*row)[0];
-		properties.name = (*row)[1];
-		properties.help_text = (*row)[2];
+		properties.keyword = (*row)[k_column_keyword];
+		properties.name = (*row)[k_column_name];
+		properties.help_text = (*row)[k_column_help_text];
 		list.push_back(properties);
 	}
 	std::sort(list.begin(), list.end(), t_sort_properties());

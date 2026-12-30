@@ -1383,12 +1383,15 @@ t_map_window::t_impl::~t_impl()
 	get_windows().erase(&m_window);
 }
 
+// The only tool of a window's tool tip, which tells the object under the mouse. This name is ours.
+UINT const k_tool_tip_id = 1;
+
 VA(0x005e65c0, 0x29)
 void t_map_window::t_impl::clear_tool_tip()
 {
 	if (m_tool_tip_object_id != k_no_object)
 	{
-		m_tool_tip->DelTool(&m_window, 1);
+		m_tool_tip->DelTool(&m_window, k_tool_tip_id);
 		m_tool_tip_object_id = k_no_object;
 	}
 }
@@ -2617,7 +2620,7 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 		std::string text;
 
 		m_adventure_map.get_editor_object(object_id).get_name().swap(text);
-		if (m_tool_tip->AddTool(&m_window, text.c_str(), &rect, 1))
+		if (m_tool_tip->AddTool(&m_window, text.c_str(), &rect, k_tool_tip_id))
 			m_tool_tip_object_id = object_id;
 	}
 	else
@@ -3400,7 +3403,7 @@ void t_map_window::OnSize(UINT nType, int cx, int cy)
 		pos.y = map_size.y - size.y;
 	impl.m_client.on_view_resized(*this, pos, size);
 	if (impl.m_tool_tip_object_id != k_no_object)
-		impl.m_tool_tip->SetToolRect(this, 1, &CRect(0, 0, cx, cy));
+		impl.m_tool_tip->SetToolRect(this, k_tool_tip_id, &CRect(0, 0, cx, cy));
 }
 
 namespace

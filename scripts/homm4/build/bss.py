@@ -155,9 +155,10 @@ class Variables:
             elif place != wanted:
                 nearest = min(max(place - piece.align + 1, end), place)         # of the ends that lead there
                 if nearest < full or place - wanted >= piece.align:
+                    behind, where = ("", "") if piece.unit == last.unit else (
+                        f" of {piece.unit}", ", in one of the two or in a unit between them")
                     self.find(last.unit, f"{place - full:,} bytes stand there from {full + self.base:#x} on, between its last variable and "
-                              f"the next section, of {piece.unit}, and {wanted - full:,} in ours: a variable that ours lacks in one of the "
-                              "two, or in a unit between them")
+                              f"the next section{behind}, and {wanted - full:,} in ours: a variable that ours lacks{where}")
             if last and last.variables and nearest - start != last.size:
                 yield f"{start:#x}", last.unit, OWN, WHOLE, f"{nearest - start:#x}", f"{last.size:#x}"
             for variable in () if crooked else piece.variables:

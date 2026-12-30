@@ -16,9 +16,9 @@ abstract_stationary_adv_object	0xd4f0	??0t_abstract_stationary_adv_object@@QAE@A
 adv_actor_model_cache	0x18070	?map_adv_actor_model_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
 adv_object_model_cache	0x1e42b0	?get_cache_map@?%c:\work\game\adv_object_model_cache.cpp@@YAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@std@@XZ
 artifact_properties	0x534d0	?get_artifact_type_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_type@@@Z
-campaign_position_choice	0x8e260	?clear_custom_text@t_campaign_position_choice@@AAEXW4t_player_color@@@Z
+campaign_position_choice	0x8e260	?clear_custom_help@t_campaign_position_choice@@QAEXW4t_player_color@@@Z
 campaign_position_choice	0x8e840	?set_text@t_campaign_position_choice@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-campaign_position_choice	0x8e980	?set_custom_text@t_campaign_position_choice@@QAEXW4t_player_color@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z
+campaign_position_choice	0x8e980	?set_custom_help@t_campaign_position_choice@@QAEXW4t_player_color@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z
 campaign_position_choice	0x8ebf0	?write@t_campaign_position_choice@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 campaign_position_choice	0x8ee50	??8@YA_NABVt_campaign_position_choice@@0@Z
 default_heroes	0xd3eb0	?get_default_biography@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z

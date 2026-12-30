@@ -21,7 +21,7 @@
 namespace
 {
 	// A wall is named after the sides on which the rock ends. An end piece has
-	// the whole side and both of its corners free.
+	// both edges free that meet at its side (a side is a corner, see below).
 	//
 	// Evidence: LINK kept three functions of the sets of these numbers in this
 	// object (0x61e660, 0x61eb40, 0x61eec0). For a set of int it would have kept
@@ -130,7 +130,7 @@ namespace
 	};
 
 	// The order of the models is significant both for the shapes of the walls and for
-	// choosing a variation at random. The two southern corners have different numbers for stone.
+	// choosing a variation at random. The two southern edges have different numbers for stone.
 	//
 	// The number of a wall says on which side of the tile the rock ends. Those of the cavern:
 	//
@@ -622,9 +622,9 @@ namespace
 		m_mask = 0;
 		m_shift = 0;
 
-		// One pair of bits per side, starting on the east. An open corner
-		// exposes that end of the wall. A gap between matching corners
-		// exposes the whole side.
+		// One pair of bits per side, starting on the east. An open edge exposes
+		// its end of the side. An open tile across the corner, between two edges
+		// of the own kind, exposes the whole side.
 		for (t_direction direction = k_direction_east; direction < k_direction_count;)
 		{
 			if (get_neighbor_type(counter_clockwise(direction, 1)) != get_type())

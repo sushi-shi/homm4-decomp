@@ -70,8 +70,8 @@ pub enum Alpha<'a> {
 ///
 /// Both count pixels from the first of the layer, not of the row.
 ///
-/// The bytes of the blocks are `(pixels + 131) / 128`. That is one more than needed where the blocks fill their last byte.
-/// It is not 0 in some files, and it means nothing.
+/// The bytes of the blocks are `(pixels + 131) / 128`. That is one more than needed where the pixels divided by 128
+/// leave 125, 126, 127 or 0. The spare byte is not 0 in some files, and it means nothing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Levels<'a> {
     levels: &'a [u8],
@@ -135,7 +135,7 @@ impl<'a> Levels<'a> {
         })
     }
 
-    /// The byte behind the blocks, where their number is a multiple of 4: the file then has one byte too many.
+    /// The byte behind the blocks, where the file has one too many: see [`Levels`].
     fn spare(&self, pixels: usize) -> Option<u8> {
         let used = pixels.div_ceil(128);
         self.blocks?.get(used).copied()

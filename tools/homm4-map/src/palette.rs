@@ -186,8 +186,8 @@ pub struct Brush<'a> {
     pub name: &'a [u8],
     /// The text beside it.
     pub description: &'a [u8],
-    /// The layers, from the edge of the painted area inwards. The last one seems to take all that is left in the
-    /// middle, since the brush "Placed Event Outline" ends with an empty one; the code that paints was not followed so far.
+    /// The layers, from the edge of the painted area inwards. The last one takes all that is left in the middle,
+    /// whatever its width; `0x00609d00`. So the brush "Placed Event Outline" ends with an empty one.
     ///
     /// ```text
     /// . . . . . . .
@@ -216,7 +216,7 @@ impl<'a> Brush<'a> {
 /// A ring of the painted area; `0x0060cc50`. It is painted at `0x0060b7a0`.
 #[derive(Clone, Copy, Debug)]
 pub struct Layer<'a> {
-    /// So many cells around cells that are taken stay free.
+    /// How many cells an object may reach out of the layer.
     pub distance: u8,
     /// How many cells it is wide.
     pub width: u16,

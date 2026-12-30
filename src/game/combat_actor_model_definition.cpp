@@ -53,12 +53,12 @@ void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_act
 		definition.set_sequence_name(destination, direction, sequence_names[direction]);
 }
 
-// Reads the model of a figure for combat. Version 1 brings the size of the footprint (before
-// that the byte is there but counts as 0), version 2 the height, version 3 the lengths of the
-// three parts of a walk, version 4 the offset of the picture, version 5 the key frame of each
-// action and version 6 where a missile starts in each direction; before that it starts in the
-// middle of the footprint at half the height. An action with an unknown name is read and left
-// out, and at the end "wait and base" is made from "wait" and "full walk" from "walk".
+// Reads the model of a figure for combat. Version 1 brings the size of the footprint (before that
+// its byte counts as 0), 2 the height, 3 the lengths of the three parts of a walk, 4 the offset of
+// the picture, 5 the key frame of each action, 6 where a missile starts in each direction. Unknown
+// actions are left out, "wait and base" is made from "wait" at the end, "full walk" from "walk".
+// Retail bug: for older files a missile starts at half of the footprint in cells, where 16ths of a
+// cell are counted, so near the upper corner. No figure of the game with such a file shoots.
 VA(0x005defd0, 0x552)
 bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 {

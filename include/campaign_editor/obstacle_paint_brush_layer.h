@@ -80,7 +80,8 @@ public:
 	}
 	// Retail bug: the dialog lets the reach go up to 255, and paint asks t_ring_calculator for a
 	// ring of twice that plus one. Its tables end at a diameter of 205, so a reach above 102
-	// reads behind them.
+	// reads behind them. For 28 numbers, such as 111 and 200, a 0 stands there, and the layer
+	// stays empty. The others still give 11 tiles or more, as much as any object needs.
 	void set_outer_extension(int outer_extension)
 	{
 		m_outer_extension = outer_extension;

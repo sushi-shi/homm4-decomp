@@ -77,6 +77,10 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   army, and when one of two heroes moves, the army loses what the other one gives until that one has moved, too. A creature that a
   mantis holds can stay held after the mantis has gone. Save with two heroes who have Tactics, load, move one, and look at the
   attack of a creature. (read, `0x005F97A0`, `0x005F12F0`)
+- **A charge can weaken the blow a little.** Champions and dark champions do more damage after a way of more than five steps: 2%
+  more after six, 13% after ten. But the count begins one percent too low. If the way costs only a little more than five steps,
+  the blow does 1% less damage than without a charge. It takes one or two steps over a corner on rough ground, or for champions
+  through the bushes of a meadow. (read and computed, `0x005EE380`)
 - **A Fire Shield asks the wrong side for its protection from Chaos.** Who strikes a creature with a fire shield takes a quarter of the
   damage back, and an eighth with Chaos Ward. The game looks whether the owner of the shield has the ward, and not the one who
   strikes. Let titans strike efreet hand to hand: they have Chaos Ward and take the full quarter. (read, `0x00553440`)
@@ -87,6 +91,11 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   needs the Life Shield (Death Ward for all) and one more blessing, Bless for example. (read, `0x00878040`)
 - **Displacement does not push straight away from the mouse.** The arrow and the push lie flatter than the line from the mouse,
   more to the left or right. Cast it and turn the mouse around the creature. (read, `0x0051EED0`)
+- **In hand to hand combat the creature does not strike from the side where the mouse is.** The place of the mouse around the
+  enemy chooses the side, and the game halves its height over the middle of the enemy, where it should double it. So only straight
+  above, below, left and right are right, and in between the side lies too flat: with the mouse at 45 degrees above the right the
+  creature goes to a place at 14 degrees. Hold the mouse steeper than the side that you want. The pointer shows the side that the
+  game has taken. (read and computed, `0x0056F600`)
 - **A line of Quicksand that is drawn quickly has gaps.** One movement of the mouse adds one patch at most, however far it goes.
   Cast it, click, and draw a long line with one fast movement. (read, `0x007F27F0`)
 - **Armageddon costs no spell points.** The game forgets to take them, so a hero who has the 12 points once can cast it in every
@@ -110,12 +119,21 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   `0x00715820`)
 - **The gate of a citadel can sound destroyed and stand.** One blow takes 50 points at most off it, and the sound goes by the
   whole blow. (read, `0x005C0D10`)
+- **The sound of Armageddon ends with two clicks**, about half a second apart. The game plays a long sound in pieces of two
+  seconds and fills the last one up with zeros. For most sounds that is silence, but this one has 8 bits, and there 0 is the
+  lowest value and not the middle. All others of this kind are too short, begin again at their end, or are never played. (measured
+  in the sounds, `0x0085C8F0`)
 - **Sorrow gives a Crusader the worst morale there is**, though the text of the class says that the Crusader always has the best. The
   Mirth of the class cannot be ended, so both spells stand side by side, and the game asks for Sorrow first. A hero with the Harmonic
   Chainmail has the same. Mirth does not help, the hero "already has that spell". The Bard keeps the best luck under Misfortune.
   (read, `0x005F0020`, `0x005EFF50`)
 - **Mirth only covers Despair.** Despair ends Mirth, but Mirth ends nothing except Sorrow. If somebody takes the Mirth away, the 10
   points less are back, and until then another Cloud of Despair does nothing. (read, `0x005F0220`)
+- **No log and no tree trunk ever lies in the snow.** The game has 25 of them for battlefields on snow, beside the 50 rocks,
+  bushes and trees that one sees there. The table that says what suits which ground calls them "snow logs", the program looks for
+  "snow_log", and what it does not find there it never places. Three more names in this table are wrong, those of the lines that
+  keep burnt logs, swamp logs and swamp bushes out of other obstacles. So these can grow into trees, rocks and each other. Look at
+  a few battlefields in snow and in swamps. (measured in the table of the obstacles, `0x00608DB0`)
 - **Rock Growth likes the first rock of its list.** On grass each of the three should come 5 times in 15; it is 6, 5 and 4. The
   obstacles of a new battlefield are drawn in the same way. (read, `0x0087A770`)
 - **Cracks and bushes on the ground show only their far corner.** What lies flat on the ground and is longer than wide is drawn in part
@@ -133,6 +151,9 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **A creature in the open gate of a citadel or a castle fights as if it stood in the moat**: 25% less attack and 20% less defense. The
   game looks at the ground alone, and under the lowered bridge that is the moat. Let a defender stop in the gate, and compare the
   damage that the cursor promises with that one step farther inside. (read, `0x005F1CC0`, `0x005EE170`, `0x005F1ED0`)
+- **Quicksand on the bridge of a castle works only after loading.** While the gate stands open the game takes the bridge for grass
+  and leaves out the quicksand on it. The saved game does not say so. Let a defender stand in the open gate, cast Quicksand on the
+  bridge beside it, save and load: now a step there costs half of a turn. (read, `0x005780A0`, `0x006253E0`)
 
 ### Which spell ends which
 
@@ -969,6 +990,12 @@ the makers gave to their events; the player does not see them. How to read the s
   something that sets off others, by triggering an event, a combat or a gift to another player, one of those is removed, and the
   one that asked for it stays. At the very end of a script it is safe. No map of the game does it otherwise. (measured in the
   maps, `0x00835F70`)
+- **In the editor an obstacle brush whose objects may extend 111 or 200 "squares past edges" places nothing.** The field takes
+  numbers up to 255, but the table behind it ends at 102, and above that the editor reads what happens to stand after the table.
+  For 28 numbers that is a 0: 111, 112, 149 to 153, 181 to 185, 187 to 191, 193 to 197 and 199 to 204. The layer then stays empty,
+  and the editor says "Failed to completely fill all obstacle paintbrush layers." The other numbers still give 11 squares or more,
+  which is enough, since no object is larger than 9. (measured in the program and in the objects, since Winds of War, `0x0060B7A0`
+  of `campaign_editor.exe`)
 - **How important a town, a hero, a player, an artifact or a spell is to the computer** has no effect. The editor lets you choose
   normal, high or vital, the game saves it, and nobody asks. Only that of an army counts: with high or vital, both alike, its
   creatures are not given to other armies. (read, `0x00484DA0`)

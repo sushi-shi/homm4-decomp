@@ -44,7 +44,7 @@ record! {
 record! {
     /// What a town on the map has more, up to its schools.
     pub struct TownBody<'a> {
-        /// The creatures that wait in each dwelling, in parts of 256 of a creature; before 17 in smaller parts.
+        /// The creatures that wait in each dwelling, in parts of 700 of a creature; before 17 in parts of 256.
         population: Fixed<'a, i32, 8>,
         terrain: As<i32, Terrain>,
         spells: Listed<'a, u8, GuildSpell>,

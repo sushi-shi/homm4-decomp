@@ -661,6 +661,14 @@ namespace
 	}
 
 	// Writes samples into a part of the buffer, and silence behind the end of the sound.
+	//
+	// Retail bug: the silence is always 0. In samples of 8 bits that is the lowest value, and the
+	// middle is 128. So the end of such a sound jumps to the edge, and back when the player stops,
+	// if the sound is longer than the buffer and does not loop.
+	//
+	// Evidence: seven sounds of 8 bits are longer. Five belong to places on the map and loop, one
+	// has a name that no spell has (spell.evilhour), and the last one is spell.armageddon with 5.5
+	// seconds.
 	VA(0x0085c8f0, 0x1d2)
 	void t_sound_player::fill_buffer(int start, int end)
 	{

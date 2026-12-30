@@ -10,7 +10,7 @@ use crate::{Error, Opacity, Point, Refusal, Rgb, Surface};
 /// 2    version; from 0x100 on it is a font of version 0, whose next two bytes are these two
 /// 1    first character                                     not if the version is from 0x100 on
 /// 1    height of a line                                    not if the version is from 0x100 on
-/// 1    kept by the game; no use is known
+/// 1    width of the widest letter or up to 5 more; the game keeps it and does not use it
 /// 1    rows above the line on which the letters stand; the game keeps it and does not use it
 /// 1    number of letters
 ///      letters
@@ -25,7 +25,7 @@ pub struct Font<'a> {
     pub first: u8,
     /// Height of a line.
     pub height: u8,
-    /// The game keeps it and never uses it. It grows with the height; its meaning is unknown.
+    /// Width of the widest letter in the small fonts, up to 5 more in the others. The game keeps it and never uses it.
     pub unknown: u8,
     /// Rows above the line on which the letters stand, or one less. The game keeps it and never uses it.
     pub base_line: u8,

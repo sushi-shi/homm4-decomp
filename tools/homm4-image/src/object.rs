@@ -165,9 +165,9 @@ impl<'a> Footprint<'a> {
         Some(place.is_some_and(|place| bits.get(place)))
     }
 
-    /// Whether the edge of a cell is blocked: `is_left_edge_blocked` and `is_right_edge_blocked`. The game
-    /// keeps two answers for each edge and asks for one of them with a `bool`; what that stands for is not known here.
-    /// Both are false before version 6.
+    /// Whether the edge of a cell is blocked: `is_left_edge_blocked` and `is_right_edge_blocked`. The first answer is
+    /// for who stands on a bridge above the cell, the second for who stands on the ground. Both are false before
+    /// version 6.
     #[must_use]
     pub fn is_blocked(&self, edge: Edge, x: u16, y: u16) -> [bool; 2] {
         let (Some(Edges { left, right }), Some(place)) = (self.blocked, self.edge(edge, x, y)) else {
@@ -427,7 +427,7 @@ impl<'a> AdvObject<'a> {
 /// 1        whether it is drawn below others
 /// 1 1 1 1  blocks movement, can be destroyed,
 ///          can be summoned, hinders movement     only from version 1
-/// 1        blocks the view                       only from version 1
+/// 1        obscures the view                     only from version 1
 /// 2        type of obstacle                      only from version 1
 /// 2+n      name of the type                      only from version 1
 ///          image sequence
@@ -458,14 +458,14 @@ pub struct CombatObject<'a> {
 pub struct Obstacle<'a> {
     /// The byte that `t_stationary_combat_object::blocks_movement` returns.
     pub blocks_movement: Flag,
-    /// Named by elimination: the debug build has `can_be_destroyed`, and the functions of the other four are known. No
-    /// use of this byte was looked up.
+    /// Named by elimination: the debug build has `can_be_destroyed`, and the functions of the other four are known.
+    /// Only an assert of that build asks for it.
     pub can_be_destroyed: Flag,
     /// `t_summon_obstacle::execute` chooses only among objects with this byte set.
     pub can_be_summoned: Flag,
     /// The byte that `t_stationary_combat_object::hinders_movement` returns.
     pub hinders_movement: Flag,
-    /// The byte that `t_stationary_combat_object::obscures_vision` returns.
+    /// The byte that `t_stationary_combat_object::obscures_vision` returns. A shot across it does half the damage.
     pub obscures_vision: Flag,
     /// Type of the obstacle. Outside 0 to 0x25 the game takes 0x25.
     pub kind: Named<'a>,

@@ -847,12 +847,13 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 	}
 }
 
-// The outermost cells cannot be entered, and the corner at the top is cut off.
+// The first and the last cell of each row cannot be entered, and neither can a strip along the
+// whole upper edge.
 //
 // The map has only the cells that the view shows. From one column to the next it goes to the lower
 // right, from one row to the next to the lower left, each time by half of a cell of 32 x 16 pixels.
-// So cells with the same sum of row and column lie beside each other, and what is cut off is a
-// strip along the whole upper edge:
+// So cells with the same sum of row and column lie beside each other, and a limit for the sum cuts
+// the strip off:
 //
 //     row 37, column 0            row 0, column 37
 //               +------------------------+
@@ -3724,7 +3725,9 @@ void t_battlefield::select_next_creature()
 // Which of the target's attack angles lies nearest to the mouse.
 //
 // Retail bug: the height is halved here as in get_map_angle, where it has to be doubled, so the
-// angle of the mouse round the target is not its angle on the map.
+// angle of the mouse round the target is not its angle on the map. On the screen the mouse counts
+// as if it had a quarter of its height over the middle of the target: at 45 degrees above the right
+// it chooses a place at 14 degrees. Only straight above, below, left and right are right.
 VA(0x0056f600, 0x1e3)
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
 {
@@ -3822,6 +3825,10 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 //                            0 1 2 3 4
 //
 //     S the shooter, # the wall, T the target
+//
+// own_step is the last step that still touches the shooter. In a footprint of 1 or 2 cells the
+// first step can lie outside already, and it would stay 0, so that no wall blocked a shot towards
+// higher rows. But no creature and no hero has a footprint of less than 3.
 VA(0x0056ff60, 0x3e2)
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,
@@ -6153,6 +6160,10 @@ static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_bat
 // armies), version 5 the two counters for ids and the version of the objects, and version 6
 // the limits on Sanctuary. Without these a side that has a Sanctuary now may cast no new one
 // for three turns from here, and the other side is free.
+//
+// Retail bug: nobody calls mark_gate here. If somebody stands in the open gate of a castle, its
+// cells have lost their has_gate, which made the bridge count as grass. The moat costs a step no
+// more than grass, but quicksand on the bridge slows creatures down from now on.
 VA(0x005780a0, 0x9d3)
 bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {

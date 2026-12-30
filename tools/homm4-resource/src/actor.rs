@@ -17,14 +17,16 @@ use crate::{string16, version16, Error, Items, ScreenPoint};
 /// Directions an actor can face; each action has one sequence for each, with an empty name for none.
 pub const DIRECTIONS: usize = 8;
 
-/// Lengths in pixels of the parts of a walk: starting, one full step, stopping.
+/// Lengths of the parts of a walk: starting, one round of steps, stopping.
+///
+/// The way to the next cell counts 32 on the adventure map and 16 in combat, that over a corner of the cell 48 and 24.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Steps {
-    /// Pixels covered by `prewalk`.
+    /// Way covered by `prewalk`.
     pub prewalk: u16,
-    /// Pixels covered by one round of `walk`.
+    /// Way covered by one round of `walk`.
     pub walk: u16,
-    /// Pixels covered by `postwalk`.
+    /// Way covered by `postwalk`.
     pub postwalk: u16,
 }
 
@@ -295,8 +297,8 @@ pub struct CombatActor<'a> {
     pub height: u8,
     /// Lengths of the walk; from version 3, before that the game takes 16, 64 and 16.
     pub steps: Option<Steps>,
-    /// Where a missile starts, for each direction; from version 6. Before that the game takes half the footprint, half
-    /// the footprint and half the height.
+    /// Where a missile starts, for each direction, in 16ths of a cell; from version 6. Before that the game takes half
+    /// the footprint, half the footprint and half the height, but the footprint counts whole cells.
     pub missile_origins: Option<[MapPoint; DIRECTIONS]>,
     /// The actions.
     pub actions: Items<'a, Action<'a>, bool>,

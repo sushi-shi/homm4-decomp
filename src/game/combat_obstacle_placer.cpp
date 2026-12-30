@@ -186,6 +186,16 @@ static void read_overlap_weights(t_string_vector const& row, t_obstacle_weightin
 	}
 }
 
+// Retail bug: the table spells some kinds otherwise than the list of keywords does, and a column or
+// a row with an unknown name is left out without a word. One of them is the column of the snow
+// logs. Their weights stay 0, so that none of the 25 logs and trunks for snow ever stands on a
+// battlefield. The rows of burnt logs, swamp logs and swamp shrubs in the last section are others.
+// They forbid these three to overlap with anything, so that they can now grow into what stands
+// there already, if it is a kind that they may stand beside.
+//
+// Evidence: updates.h4r has the columns "snow logs", "snow_stump" and "fungal tree" and the rows
+// "burnt logs", "swamp logs" and "swamp shrub". The models of the trunks in the snow are snow_log
+// and those of the fungal trees mushroom, so the other two columns are missed by nobody.
 VA(0x00608db0, 0x2fb)
 static void read_weights(t_obstacle_weighting* weights)
 {

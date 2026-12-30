@@ -245,7 +245,10 @@ impl<'a> Terrain<'a> {
 /// Follows `t_transition_mask::read` at `0x008c4e70`.
 #[derive(Clone, Copy, Debug)]
 pub struct Mask<'a> {
-    /// The number that `t_transition_mask::get_code` returns. What its bits say is not known here.
+    /// The number that `t_transition_mask::get_code` returns: four decimal digits, one for each corner of the tile.
+    /// Going clockwise, the other ground comes from the tile before the corner (1), from that after it (2), from both
+    /// (3) or only from the one across the corner (4). The game uses it for one question: whether a tile of water
+    /// counts as land.
     pub code: u32,
     pixels: MaskPixels<'a>,
 }
@@ -314,7 +317,7 @@ impl<'a> Mask<'a> {
 /// The masks for going over from one kind of ground to another.
 ///
 /// ```text
-/// 2+n   name, such as water_to_land_1
+/// 2+n   name, such as water_to_land 1
 /// 4     number of masks, 0 to 1000
 ///       masks
 /// ```

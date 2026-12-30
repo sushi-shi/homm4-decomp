@@ -73,13 +73,14 @@ pub struct Model<'a> {
 pub struct Behaviour<'a> {
     /// Nobody can walk through it.
     pub blocks_movement: Flag,
-    /// Something can break it. The name is the only one left for this byte; no use of it was seen.
+    /// Something can break it. The game keeps it, and only an assert of the debug build asks.
     pub can_be_destroyed: Flag,
     /// A spell can place it.
     pub can_be_summoned: Flag,
     /// It slows down who walks through it.
     pub hinders_movement: Flag,
-    /// Nobody can shoot past it.
+    /// A shot across it does half the damage. The wall and the closed gate of a castle, which can stop a shot, are
+    /// known by their type.
     pub obscures_vision: Flag,
     /// Number of the obstacle type. The game first tries this number, when it is 0 to 37, else 37; if the keyword of
     /// that type is not `keyword`, it looks for the keyword and takes its type, if there is one.

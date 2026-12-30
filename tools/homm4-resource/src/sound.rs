@@ -1,4 +1,5 @@
-//! `sound`: the header of a sound and the extent of its data. The samples belong to the Miles sound system.
+//! `sound`: the header of a sound and the extent of its data. The game plays the samples
+//! with DirectSound; the Miles sound system only unpacks MP3 streams for it.
 //!
 //! ```text
 //! kind(1)  version(2) bits(1) channels(1) rate(4) size(4) ?(2)      kind 0: size bytes of samples

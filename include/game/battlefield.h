@@ -203,6 +203,9 @@ public:
 	//
 	//     steps       5    6    7    8   10   15   20
 	//     percent   100  102  105  107  113  127  142
+	//
+	// Retail bug: the line begins at 99 percent, so that a way that costs 501 to 524 takes damage
+	// away. It has one or two steps over a corner where a straight one costs 125 or 175.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
 		if (distance > 5 * k_step_cost)
@@ -524,7 +527,8 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
-	// In which directions a creature cannot go from a cell without a fight.
+	// In which directions a step from the cell costs a creature at least a quarter of a turn more,
+	// because the cell is in the reach of an enemy. Straight towards the enemy and away is free.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
 	bool                                has_gate() const;

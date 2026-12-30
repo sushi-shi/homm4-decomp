@@ -15,8 +15,13 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 
 ## Formats and oracles
 
-- [File formats](formats/README.md), [maps](formats/maps.md), [campaigns](formats/campaigns.md), [saved games](formats/saved-games.md)
-  and the [messages of the network game](formats/network.md)
+- [File formats](formats/README.md): which file leads to which page, and how the readers are checked. Each page draws the bytes:
+  - [Archives](formats/archives.md), [tables and texts](formats/tables.md), [sounds, music and films](formats/sounds.md)
+  - [Pictures and fonts](formats/images.md), [animations and objects](formats/sprites.md), [ground](formats/terrain.md)
+  - [Models of creatures and heroes](formats/actors.md), [battlefields](formats/battlefield.md)
+  - [Maps](formats/maps.md), [scripts](formats/scripts.md), [from one scenario to the next](formats/campaigns.md)
+  - [Saved games](formats/saved-games.md), [messages of the network game](formats/network.md)
+  - [Settings, high scores and the editor's files](formats/settings.md)
 - [The resource oracle](../tools/README.md) in Rust
 - [A map for tests](tooling/test-map.md) and [maps that show errors of the game](tooling/error-maps.md), made by the oracle
 

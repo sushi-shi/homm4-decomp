@@ -1,5 +1,7 @@
 # Scripts
 
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md) | [Tables and texts](tables.md)
+
 What an event or a quest of a map does. A script is a tree: each part is a word (a text, `uint16` length and letters, whose
 case does not matter), then its arguments, which can be further parts. In front of the tree stands an `uint16` version.
 
@@ -14,6 +16,137 @@ know. [Saved games](saved-games.md) hold the same trees in another form.
 
 The game's files have only version 2. Before version 2 no script could name the player whose turn it is, and the numbers
 of the other army's player and of the colors were one lower; before version 1 a `text` had no actions of its own.
+
+## The tree in bytes
+
+A continuous event of the map "Cross Island" counts the players who are out:
+
+    if (is_eliminated(blue)) { set_num($Deaths, $Deaths + 1) rem_event }
+
+It has 110 bytes. A part stands further to the right here than the one that it belongs to:
+
+```text
+   +0   00 00                                           version of the event
+   +2   02 00                                           version of the script
+   +4   03 00 "seq"   01 00                             one action follows
+  +11     02 00 "if"                                    a condition and two actions follow
+  +15       0D 00 "is_eliminated"   04                  blue
+  +31       03 00 "seq"   02 00                         if it is true: two actions
+  +38         07 00 "set_num"   06 00 "Deaths"          a number follows
+  +55           01 00 "+"                               two numbers follow
+  +58             03 00 "var"   06 00 "Deaths"
+  +71             03 00 "lit"   01 00 00 00
+  +80         09 00 "rem_event"
+  +91       03 00 "seq"   00 00                         if it is false: nothing
+  +98   0A 00 "blue death"                              name of the event
+ +110
+
+ seq --- if -+- is_eliminated blue
+             +- seq -+- set_num "Deaths" --- + -+- var "Deaths"
+             |       |                          +- lit 1
+             |       +- rem_event
+             +- seq (empty)
+```
+
+There are no lengths of parts and no end marks. The reader has to know the arguments of every word, so nobody can skip a word that is
+not known.
+
+### The arguments of each word
+
+In brackets the size in bytes, `text` for an `uint16` length and letters. `action`, `condition` and `number` are further parts, and
+`n(2)` says how many of them follow. The classes are in the files `script_*.cpp`, such as
+[script_creature_action.cpp](../../src/game/script_creature_action.cpp).
+
+```text
+ actions
+   seq                                      n(2)  n x action
+   if                                       condition  action  action
+   ask                                      text  action  action
+   text                                     text  from version 1: n(2)  n x action
+   combat                                   army(1)  stacks as in a map  action  action
+   set_num, set_bool                        text  number or condition
+   gosub, detonate                          text
+   win, lose, disable_vc, enable_vc,        player(1)
+     clear_vc_text, clear_lc_text, clear_v_msg, clear_l_msg
+   set_vc_text, set_lc_text,                player(1)  text
+     set_v_msg, set_l_msg
+   give_material, take_material             player(1)  7 x amount(4)
+   give_creature, take_creature             army(1)  creature(2)  number(2)
+   give_artifact, rem_artifact              stack(1)  n(2)  n x artifact as in a map
+   inc_exp                                  hero(1)  by(4)
+   inc_level                                hero(1)  by(1)
+   inc_mana, dec_mana                       hero(1)  by(2)
+   inc_ or dec_ with damage, max_hp,        hero(1)  by(2)  lasting(1)
+     max_mana, speed
+   inc_skill                                hero(1)  by(1)  skill(1)
+   give_skill                               hero(1)  skill(1)  mastery(1)
+   give_spell                               hero(1)  spell(2)
+   inc_luck, dec_luck, inc_morale, ...      stack(1)  by(1)
+   inc_move                                 army(1)  by(1)
+   inc_pop, dec_pop                         dwelling(1)  by(2)
+   change_owner                             color(1), 6 for nobody
+   build                                    building(1)
+   rem_event, rem_this, no_op               nothing
+
+ conditions
+   true, false                              nothing
+   var, is_dead, is_imprisoned              text
+   not                                      condition
+   and, or                                  condition  condition
+   ==, >=, >, <, <=                         number  number
+   has_hero                                 army(1)  text
+   has_alignment                            army(1)  kind of town(1)
+   has_artifact                             0(1) stack(1)  or  1(1) player(1),  then artifact as in a map
+   give_skill?                              hero(1)  skill(1)  mastery(1)
+   is_human, is_computer, is_eliminated     player(1)
+   is_color                                 player(1)  color(1), 6 for nobody
+   is_alignment                             player(1)  kind of town(1)
+   owns_hero, owns_town                     player(1)  text
+
+ numbers
+   lit                                      value(4)
+   var                                      text
+   +, -, *, /, %                            number  number
+   neg                                      number
+   rand                                     from(4)  to(4)
+   day, dow, week, wom, month               nothing
+   creatures                                army(1)  creature(2)
+   total_creatures, total_heroes            army(1)
+   exp_level                                hero(1)
+   mastery                                  hero(1)  skill(1)
+   materials                                player(1)  material(1)
+   player                                   player(1)
+```
+
+Whom an argument means, [script_target_type.h](../../include/game/script_target_type.h):
+
+```text
+ army     0 this army       1 garrison                        2 the opposing army
+ stack    0 this hero       1 this army                       2 garrison          3 the opposing army
+ hero     0 this hero       1 this army, any hero             2 garrison, any     3 the opposing army, any
+                            4 this army, the strongest hero   5 garrison          6 the opposing army
+                            7 this army, the weakest hero     8 garrison          9 the opposing army
+ player   0 owner           1 current     2 opposing     3 red   4 blue   5 green   6 orange   7 purple   8 teal
+          before version 2:
+          0 owner                         1 opposing     2 red   3 blue   4 green   5 orange   6 purple   7 teal
+```
+
+### The same tree in a saved game
+
+A saved game has the words, too, but not the order and the sizes of the map: whatever names something has 4 bytes, an artifact is
+written with all that it does, and where there are two actions they come first.
+
+```text
+                    in a map                                    in a saved game
+ if                 condition  action  action                   action  action  condition
+ ask                text  action  action                        action  action  text
+ combat             army(1)  stacks  action  action             action  action  army(4)  stacks
+ text               text  n(2)  n x action                      n(2)  n x action  text
+ give_creature      army(1)  creature(2)  number(2)             army(4)  creature(4)  number(2)
+ inc_damage         hero(1)  by(2)  lasting(1)                  hero(4)  by(2)  by(1)  lasting(1)
+```
+
+The version in front of the scripts of an object is 6 there, and it holds for all of them. It has nothing to do with the 2 of the maps.
 
 ## The text form
 

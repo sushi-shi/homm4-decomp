@@ -30,7 +30,7 @@ TAG = re.compile(r"\*\*\[(?:cut|hidden|debug)\]\s?")
 class Page:
     """How one of our pages becomes one of the source branch."""
     source: str
-    beginning: str                              # its title and what stands in front of the first section
+    beginning: str                              # its title and what stands in front of the first section; without one, ours goes over
     leave: tuple[str, ...] = ()                 # sections that stay here
     columns: tuple[str, ...] = ()               # columns of a table that stay here
     drop: tuple[str, ...] = ()                  # paragraphs, items and sentences that hold one of these stay here
@@ -110,46 +110,27 @@ no version of the game shows any more.
 """, leave=("Directories", "How it was read")),
     "docs/formats/README.md": Page("docs/formats/README.md", """# File formats
 
-[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md) | [Network messages](network.md)
+[Source guide](../README.md) | [Limits of the engine](../engine-limits.md) | [What changed since the first release](../versions.md)
 
-Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
-
-| Archive | Members | What it holds |
-| --- | ---: | --- |
-| `heroes4.h4r` | 17,523 | the base game |
-| `text.h4r` | 18 | tables and texts |
-| `music.h4r`, `movies.h4r` | 27, 24 | MP3 and Bink |
-| `updates.h4r` | 128 | patches |
-| `storm.h4r`, `storm_override.h4r` | 124, 1,142 | The Gathering Storm |
-| `x2.h4r`, `x2_override.h4r` | 220, 2,121 | Winds of War |
-""", leave=("Checks", "Put together again", "Images"), columns=("Rust", "read", "there and back"), least=0.4,
+Every file and record that the game or its campaign editor reads, with a drawing of its bytes and an example from the files of the
+game.
+""", leave=("Two readers", "Checks", "Put together again", "Images"), columns=("Rust", "read", "there and back"),
         drop=("Two columns say", "**read**:", "**there and back**:", "Nothing was", "`rebuild` does", "The gzip around", "addresses are")),
     "docs/formats/archives.md": Page("docs/formats/archives.md", """# Archives
 
-[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md) | [Tables and texts](tables.md)
 
-A file `*.h4r` holds many small ones. The game reads and writes it with `t_resource_file_dir` in
-[resource_file_dir.cpp](../../src/game/resource_file_dir.cpp):
-
-    header       "H4R", version 5, offset of the directory
-    directory    number of members; for each: offset, packed size, unpacked size, time, name, folder, alias, method
-    members      gzip (method 3) or as they are (method 1)
-    gaps         bytes that nothing names
+A file `*.h4r` holds many small ones, its members, and a directory of their names. The game reads and writes it with
+`t_resource_file_dir` in [resource_file_dir.cpp](../../src/game/resource_file_dir.cpp).
 
 A packed member is what zlib 1.1.3 makes at its default level, behind a gzip header without name and time. Saved games, maps and
 campaigns are packed in the same way.
 """, leave=("Packing", "A folder for an archive")),
-    "docs/formats/maps.md": Page("docs/formats/maps.md", """# Maps and campaigns
-
-[File formats](README.md) | [Saved games](saved-games.md)
-
-All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the version is at least 13,
-that of the map where nothing else is said. "Bits" are packed, the first one in the lowest bit.
-""", drop=("The source is not exact yet",)),
+    "docs/formats/maps.md": Page("docs/formats/maps.md", "", drop=("What the matched readers",)),
     "docs/formats/campaigns.md": Page("docs/formats/campaigns.md", "", columns=("Written", "Read")),
     "docs/formats/scripts.md": Page("docs/formats/scripts.md", """# Scripts
 
-[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md) | [Tables and texts](tables.md)
 
 What an event or a quest of a map does. A script is a tree: each part is a word (a text, `uint16` length and letters, whose case does
 not matter), then its arguments, which can be further parts. In front of the tree stands a `uint16` version, 2 in all files of the
@@ -166,16 +147,28 @@ trees in another form.
         drop=("Found by comparing names",)),
     "docs/formats/saved-games.md": Page("docs/formats/saved-games.md", """# Saved games
 
-[File formats](README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md)
+[File formats](README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md) | [Network messages](network.md)
 
 A file `*.h4s` is one stream of gzip, packed like the members of [an archive](archives.md). This page shows how it is built and what
 its fields cannot tell. The fields themselves, in the order of the file, are what the function `read` of each class reads.
 
 All numbers are little-endian. A text is an `int16` length and its bytes. The game keeps no lengths of parts and no marks between them,
 so one wrong field moves everything behind it.
+
+In the drawings a number in brackets is the size of a field in bytes: `day(2)`. `name(text)` is a text, `n(2)` a number of things that
+follow, `n x (...)` these things. A number in front of a bracket is a value that always stands there, mostly the version of the part:
+`23(2)`. The drawings show what the game writes; [Versions](#versions) says what older files do not have.
 """, leave=("What was checked",), columns=("Types",),
         drop=("has what they are made of", "Its reader is", "`show`", "The lists call")),
     "docs/formats/network.md": Page("docs/formats/network.md", "", columns=("Written by",)),
+    "docs/formats/images.md": Page("docs/formats/images.md", "", leave=("Read from",)),
+    "docs/formats/sprites.md": Page("docs/formats/sprites.md", "", leave=("Read from",)),
+    "docs/formats/terrain.md": Page("docs/formats/terrain.md", "", leave=("Read from",)),
+    "docs/formats/tables.md": Page("docs/formats/tables.md", ""),
+    "docs/formats/sounds.md": Page("docs/formats/sounds.md", ""),
+    "docs/formats/actors.md": Page("docs/formats/actors.md", ""),
+    "docs/formats/battlefield.md": Page("docs/formats/battlefield.md", ""),
+    "docs/formats/settings.md": Page("docs/formats/settings.md", ""),
 }
 
 
@@ -260,7 +253,7 @@ def convert(name: str, page: Page) -> str:
     text = (ROOT / page.source).read_text()
     out, depth, ours = [], None, 0
     if not page.beginning:
-        out = [prose(block, page) if not block.startswith(("#", "|", "[")) else block for block in blocks(text[:HEADING.search(text).start()])]
+        out = [prose(block, page) if not block.startswith(("#", "|", "[", "```")) else block for block in blocks(text[:HEADING.search(text).start()])]
     known = {title for _, title, _ in sections(text)}
     if unknown := {*page.leave} - known:
         raise SystemExit(f"[clean] {page.source} has no section {', '.join(sorted(unknown))}")
@@ -285,7 +278,10 @@ def convert(name: str, page: Page) -> str:
     if (theirs := len(WORD.findall(" ".join(out)))) < page.least * ours:
         raise SystemExit(f"[clean] {name} has {theirs} of the {ours} words of {page.source}: say in PAGES what stays here, or write it anew")
     text = relinked("\n\n".join(part for part in out if part.strip()) + "\n", page, name)
-    return page.beginning + "\n" + text if page.beginning else text.replace("\n\n", f"\n\n{FORMATS if 'formats/' in name else BACK}\n\n", 1)
+    if page.beginning:
+        return page.beginning + "\n" + text
+    line = FORMATS if "formats/" in name else BACK
+    return text if text.split("\n\n")[1].startswith(line) else text.replace("\n\n", f"\n\n{line}\n\n", 1)      # many of ours have the line
 
 
 def pages() -> dict[str, str]:

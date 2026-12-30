@@ -990,6 +990,12 @@ the makers gave to their events; the player does not see them. How to read the s
   something that sets off others, by triggering an event, a combat or a gift to another player, one of those is removed, and the
   one that asked for it stays. At the very end of a script it is safe. No map of the game does it otherwise. (measured in the
   maps, `0x00835F70`)
+- **In the editor an obstacle brush whose objects may extend 111 or 200 "squares past edges" places nothing.** The field takes
+  numbers up to 255, but the table behind it ends at 102, and above that the editor reads what happens to stand after the table.
+  For 28 numbers that is a 0: 111, 112, 149 to 153, 181 to 185, 187 to 191, 193 to 197 and 199 to 204. The layer then stays empty,
+  and the editor says "Failed to completely fill all obstacle paintbrush layers." The other numbers still give 11 squares or more,
+  which is enough, since no object is larger than 9. (measured in the program and in the objects, since Winds of War, `0x0060B7A0`
+  of `campaign_editor.exe`)
 - **How important a town, a hero, a player, an artifact or a spell is to the computer** has no effect. The editor lets you choose
   normal, high or vital, the game saves it, and nobody asks. Only that of an army counts: with high or vital, both alike, its
   creatures are not given to other armies. (read, `0x00484DA0`)

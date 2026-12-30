@@ -1,58 +1,76 @@
-// Two objects that only have the name of something else on the map: any of those that the map has, or one that nothing has
-// yet.
 #include "precompiled.h"
 
 #include "edit_object.h"
 
+#include <string>
+
+#include "control_items.h"
 #include "edit_adv_object_context.h"
 #include "editor_deletion_marker.h"
 #include "editor_layout.h"
-#include "editor_placed_event_trigger.h"
 #include "replace_keywords.h"
 
 namespace
 {
 	using namespace dialogs;
 
-	// True if the player accepted another name.
-	bool choose_name(Dialog& dialog, i32 id, t_editor_name_set const& names, std::string& name)
+	// The name of a deletion marker: any of those that the map has, or a new one.
+	class t_deletion_marker_properties_dialog : public Dialog
 	{
-		auto& choices = dialog.get<Combo>(id);
+	public:
+		t_deletion_marker_properties_dialog(t_editor_deletion_marker& object, t_edit_adv_object_context const& context);
 
-		for (auto const& other : names)
-			choices.add(other);
-		choices.setText(name);
-		if (dialog.run() != IDOK || choices.text() == name)
-			return false;
-		name = choices.text();
-		return true;
+		bool is_modified() const { return m_modified; }
+
+	protected:
+		void onInit() override;
+		void onOK() override;
+
+	private:
+		t_editor_deletion_marker& m_object;
+		t_edit_adv_object_context const& m_context;
+		bool m_modified = false;
+		Combo& m_name_box;
+	};
+}
+
+t_deletion_marker_properties_dialog::t_deletion_marker_properties_dialog(t_editor_deletion_marker& object,
+                                                                         t_edit_adv_object_context const& context)
+	: Dialog(IDD_DELETION_MARKER_PROPERTIES), m_object(object), m_context(context),
+	  m_name_box(get<Combo>(IDC_DELETION_MARKER_NAME))
+{
+	editor::translate_dialog(*this);
+	setText(replace_keywords(text(), "%type_name", object.get_name()));
+}
+
+void t_deletion_marker_properties_dialog::onInit()
+{
+	Dialog::onInit();
+
+	t_editor_name_set const& names = m_context.get_deletion_marker_names();
+	t_editor_name_set::const_iterator end = names.end();
+
+	for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
+		editor::insert_item(m_name_box, *i, 0);
+	m_name_box.setText(m_object.get_marker_name());
+}
+
+void t_deletion_marker_properties_dialog::onOK()
+{
+	Dialog::onOK();
+
+	std::string name = m_name_box.text();
+
+	if (name != m_object.get_marker_name())
+	{
+		m_modified = true;
+		m_object.set_marker_name(name);
 	}
 }
 
-namespace editor
+bool editor::edit(t_editor_deletion_marker& object, t_edit_adv_object_context const& context)
 {
-	bool edit(t_editor_deletion_marker& marker, t_edit_adv_object_context const& context)
-	{
-		Dialog dialog(IDD_DELETION_MARKER_PROPERTIES);
-		auto name = marker.get_marker_name();
+	t_deletion_marker_properties_dialog dialog(object, context);
 
-		translate_dialog(dialog);
-		dialog.setText(replace_keywords(dialog.text(), "%type_name", marker.get_name()));
-		if (!choose_name(dialog, IDC_DELETION_MARKER_NAME, context.get_deletion_marker_names(), name))
-			return false;
-		marker.set_marker_name(name);
-		return true;
-	}
-
-	bool edit(t_editor_placed_event_trigger& trigger, t_edit_adv_object_context const& context)
-	{
-		Dialog dialog(IDD_PLACED_EVENT_TRIGGER_PROPERTIES);
-		auto name = trigger.get_event_name();
-
-		translate_dialog(dialog);
-		if (!choose_name(dialog, IDC_EVENT_NAME, context.get_placed_event_names(), name))
-			return false;
-		trigger.set_event_name(name);
-		return true;
-	}
+	return dialog.run() == IDOK && dialog.is_modified();
 }

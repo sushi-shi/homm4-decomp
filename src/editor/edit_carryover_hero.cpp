@@ -2,8 +2,10 @@
 
 #include "edit_object.h"
 
+#include <memory>
 #include <string>
 
+#include "control_items.h"
 #include "edit_adv_object_context.h"
 #include "editor_carryover_hero.h"
 #include "editor_layout.h"
@@ -15,85 +17,211 @@ namespace
 {
 	using namespace dialogs;
 
+	// The sheet cannot be closed with OK while a certain hero is asked for and has no name.
+	class t_general_page_client
+	{
+	public:
+		virtual void disable_ok_button() = 0;
+		virtual void enable_ok_button() = 0;
+
+	protected:
+		~t_general_page_client() = default;
+	};
+
 	class t_general_page : public editor::t_object_page
 	{
 	public:
-		t_general_page(t_editor_carryover_hero& object, t_edit_adv_object_context const& context)
-			: t_object_page(IDD_CARRYOVER_HERO_PROPERTIES), m_object(object), m_context(context), m_patrol(object)
-		{
-			editor::translate_dialog(*this);
-			onClick(IDC_ANY_HERO, &t_general_page::choose_kind);
-			onClick(IDC_SPECIFIC_HERO, &t_general_page::choose_kind);
-			onChange(IDC_HERO_NAME, &t_general_page::check_name);
-			onSelect(IDC_HERO_NAME, &t_general_page::check_name);
-		}
+		t_general_page(t_general_page_client& client, t_editor_carryover_hero& object, t_edit_adv_object_context const& context);
+
+	protected:
+		void onInit() override;
+		void onOK() override;
+		void on_hero_name_edited();
+		void on_hero_name_selected();
+		void on_hero_type_clicked();
 
 	private:
+		void apply_owner();
+		void init_hero_name_box();
+		void init_hero_controls();
+		void on_hero_name_changed(std::string const& name)
+		{
+			if (!is_blank(name))
+			{
+				if (!m_has_valid_name)
+				{
+					m_client.enable_ok_button();
+					m_has_valid_name = true;
+				}
+			}
+			else if (m_has_valid_name)
+			{
+				m_client.disable_ok_button();
+				m_has_valid_name = false;
+			}
+		}
+
+		t_general_page_client& m_client;
 		t_editor_carryover_hero& m_object;
 		t_edit_adv_object_context const& m_context;
-		editor::t_patrol m_patrol;
-
-		// Or the most powerful hero that is left.
-		bool is_specific() const { return get<Button>(IDC_SPECIFIC_HERO).check() != 0; }
-
-		void onInit() override
-		{
-			auto const& hero = m_object.get_hero_name();
-			auto& names = get<Combo>(IDC_HERO_NAME);
-
-			Dialog::onInit();
-			editor::fill_owners(get<Combo>(IDC_OWNER), m_object.get_owner());
-			control(IDC_OWNER).enable(m_context.has_players());
-			for (auto const& name : m_context.get_campaign_hero_names())
-				names.add(name);
-			get<Button>(hero.empty() ? IDC_ANY_HERO : IDC_SPECIFIC_HERO).setCheck(1);
-			names.setText(hero);
-			names.enable(!hero.empty());
-			editor::place_panel(*this, IDC_PATROL_INFO_PANE, m_patrol);
-		}
-
-		void choose_kind()
-		{
-			auto& name = control(IDC_HERO_NAME);
-
-			if (is_specific() == name.isEnabled())
-				return;
-			name.setText("");
-			name.enable(is_specific());
-			check_name();
-		}
-
-		// The sheet cannot be closed with OK while a certain hero is asked for and has no name.
-		void check_name() { root().control(IDOK).enable(!is_specific() || !is_blank(control(IDC_HERO_NAME).text())); }
-
-		void onOK() override
-		{
-			auto owner = editor::selected_owner(*this);
-			std::string hero = is_specific() ? control(IDC_HERO_NAME).text() : "";
-
-			if (owner != m_object.get_owner())
-			{
-				m_object.set_owner(owner);
-				m_changed = true;
-			}
-			if (hero != m_object.get_hero_name())
-			{
-				m_object.set_hero_name(hero);
-				m_changed = true;
-			}
-			m_changed |= m_patrol.apply();
-		}
+		bool m_specific_hero = false; // false: the most powerful one that is left
+		bool m_has_valid_name = true;
+		Combo& m_owner_box;
+		Button& m_any_hero_button;
+		Button& m_specific_hero_button;
+		Combo& m_hero_name_box;
+		editor::t_patrol m_patrol_info_pane;
 	};
+
+	t_general_page::t_general_page(t_general_page_client& client, t_editor_carryover_hero& object,
+	                               t_edit_adv_object_context const& context)
+		: t_object_page(IDD_CARRYOVER_HERO_PROPERTIES), m_client(client), m_object(object), m_context(context),
+		  m_owner_box(get<Combo>(IDC_OWNER)), m_any_hero_button(get<Button>(IDC_ANY_HERO)),
+		  m_specific_hero_button(get<Button>(IDC_SPECIFIC_HERO)), m_hero_name_box(get<Combo>(IDC_HERO_NAME)),
+		  m_patrol_info_pane(object)
+	{
+		editor::translate_dialog(*this);
+		onChange(IDC_HERO_NAME, &t_general_page::on_hero_name_edited);
+		onSelect(IDC_HERO_NAME, &t_general_page::on_hero_name_selected);
+		onClick(IDC_ANY_HERO, &t_general_page::on_hero_type_clicked);
+		onClick(IDC_SPECIFIC_HERO, &t_general_page::on_hero_type_clicked);
+	}
+
+	void t_general_page::onInit()
+	{
+		m_has_valid_name = true;
+		m_specific_hero = !m_object.get_hero_name().empty();
+		Page::onInit();
+		editor::fill_owners(m_owner_box, m_object.get_owner());
+		m_owner_box.enable(m_context.has_players());
+		init_hero_controls();
+		editor::place_panel(*this, IDC_PATROL_INFO_PANE, m_patrol_info_pane);
+	}
+
+	void t_general_page::init_hero_controls()
+	{
+		(m_specific_hero ? m_specific_hero_button : m_any_hero_button).setCheck(1);
+		init_hero_name_box();
+		if (m_specific_hero)
+			m_hero_name_box.setText(m_object.get_hero_name());
+		else
+			m_hero_name_box.enable(false);
+	}
+
+	void t_general_page::init_hero_name_box()
+	{
+		t_editor_name_set const& names = m_context.get_campaign_hero_names();
+		t_editor_name_set::const_iterator const end = names.end();
+
+		for (t_editor_name_set::const_iterator name = names.begin(); name != end; ++name)
+			editor::insert_item(m_hero_name_box, *name, 0);
+	}
+
+	void t_general_page::onOK()
+	{
+		Page::onOK();
+		apply_owner();
+
+		std::string hero_name;
+
+		if (m_specific_hero)
+			hero_name = m_hero_name_box.text();
+		if (hero_name != m_object.get_hero_name())
+		{
+			m_changed = true;
+			m_object.set_hero_name(hero_name);
+		}
+		if (m_patrol_info_pane.apply())
+			m_changed = true;
+	}
+
+	void t_general_page::apply_owner()
+	{
+		t_player_color owner = static_cast<t_player_color>(m_owner_box.itemData(m_owner_box.selected()));
+
+		if (owner != m_object.get_owner())
+		{
+			m_changed = true;
+			m_object.set_owner(owner);
+		}
+	}
+
+	void t_general_page::on_hero_name_edited()
+	{
+		on_hero_name_changed(m_hero_name_box.text());
+	}
+
+	void t_general_page::on_hero_name_selected()
+	{
+		i32 index = m_hero_name_box.selected();
+
+		on_hero_name_changed(index >= 0 ? m_hero_name_box.itemText(index) : std::string());
+	}
+
+	void t_general_page::on_hero_type_clicked()
+	{
+		if (m_specific_hero_button.check())
+		{
+			if (!m_specific_hero)
+			{
+				m_hero_name_box.enable();
+				m_has_valid_name = false;
+				m_client.disable_ok_button();
+				m_specific_hero = true;
+			}
+		}
+		else if (m_specific_hero)
+		{
+			m_hero_name_box.setText("");
+			m_hero_name_box.enable(false);
+			if (!m_has_valid_name)
+				m_client.enable_ok_button();
+			m_specific_hero = false;
+		}
+	}
+
+	class t_properties_sheet : public Sheet, private t_general_page_client
+	{
+	public:
+		t_properties_sheet(t_editor_carryover_hero& object, t_edit_adv_object_context const& context);
+
+		bool is_modified() const { return m_general_page.changed() || (m_events_page && m_events_page->changed()); }
+
+		void disable_ok_button() override;
+		void enable_ok_button() override;
+
+	private:
+		t_general_page m_general_page;
+		std::unique_ptr<editor::t_object_page> m_events_page;
+		Button& m_ok_button;
+		i32 m_ok_button_disable_count = 0;
+	};
+
+	t_properties_sheet::t_properties_sheet(t_editor_carryover_hero& object, t_edit_adv_object_context const& context)
+		: Sheet(editor::properties_title(object)), m_general_page(*this, object, context),
+		  m_events_page(editor::events_page(object, context)), m_ok_button(get<Button>(IDOK))
+	{
+		addPage(m_general_page);
+		if (m_events_page)
+			addPage(*m_events_page);
+	}
+
+	void t_properties_sheet::disable_ok_button()
+	{
+		if (m_ok_button_disable_count++ == 0)
+			m_ok_button.enable(false);
+	}
+
+	void t_properties_sheet::enable_ok_button()
+	{
+		if (--m_ok_button_disable_count == 0)
+			m_ok_button.enable();
+	}
 }
 
-bool editor::edit(t_editor_carryover_hero& hero, t_edit_adv_object_context const& context)
+bool editor::edit(t_editor_carryover_hero& object, t_edit_adv_object_context const& context)
 {
-	t_general_page general(hero, context);
-	auto events = events_page(hero, context);
-	Sheet sheet(properties_title(hero));
+	t_properties_sheet sheet(object, context);
 
-	sheet.addPage(general);
-	if (events)
-		sheet.addPage(*events);
-	return sheet.run() == IDOK && (general.changed() || (events && events->changed()));
+	return sheet.run() == IDOK && sheet.is_modified();
 }

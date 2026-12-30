@@ -2,6 +2,8 @@
 
 #include "edit_object.h"
 
+#include <string>
+
 #include "editor_gateway.h"
 #include "editor_layout.h"
 #include "is_blank.h"
@@ -12,65 +14,119 @@ namespace
 	using namespace dialogs;
 
 	// The name of a gateway: a random one, which the object keeps as an empty text, or one that the map's maker types.
-	class t_gateway : public Dialog
+	class t_gateway_properties_dialog : public Dialog
 	{
 	public:
-		explicit t_gateway(t_editor_gateway& object) : Dialog(IDD_GATEWAY_PROPERTIES), m_object(object)
-		{
-			editor::translate_dialog(*this);
-			setText(replace_keywords(text(), "%type_name", object.get_name()));
-			onClick(IDC_RANDOM_NAME, &t_gateway::choose_kind);
-			onClick(IDC_CUSTOM_NAME, &t_gateway::choose_kind);
-			onChange(IDC_NAME, &t_gateway::check_name);
-		}
+		explicit t_gateway_properties_dialog(t_editor_gateway& object);
 
-		bool changed = false;
+		bool is_modified() const { return m_modified; }
+
+	protected:
+		void on_name_change();
+		void on_name_type_clicked();
+		void onInit() override;
+		void onOK() override;
 
 	private:
 		t_editor_gateway& m_object;
-
-		bool is_custom() const { return get<Button>(IDC_CUSTOM_NAME).check() != 0; }
-
-		void onInit() override
-		{
-			auto const& name = m_object.get_custom_name();
-
-			Dialog::onInit();
-			get<Button>(name.empty() ? IDC_RANDOM_NAME : IDC_CUSTOM_NAME).setCheck(1);
-			control(IDC_NAME).setText(name);
-			control(IDC_NAME).enable(!name.empty());
-		}
-
-		void choose_kind()
-		{
-			auto& name = control(IDC_NAME);
-
-			if (is_custom() == name.isEnabled())
-				return;
-			name.enable(is_custom());
-			name.setText("");
-			check_name();
-			if (is_custom())
-				name.focus();
-		}
-
-		// A name of the maker's own needs a letter that can be seen.
-		void check_name() { control(IDOK).enable(!is_custom() || !is_blank(control(IDC_NAME).text())); }
-
-		void onOK() override
-		{
-			std::string name = is_custom() ? control(IDC_NAME).text() : "";
-
-			Dialog::onOK();
-			changed = name != m_object.get_custom_name();
-			m_object.set_custom_name(name);
-		}
+		bool m_modified;
+		bool m_is_custom = false;
+		bool m_ok_enabled = true;
+		Button& m_ok_button;
+		Button& m_random_button;
+		Button& m_custom_button;
+		Edit& m_name_edit;
 	};
 }
 
-bool editor::edit(t_editor_gateway& gateway, t_edit_adv_object_context const&)
+t_gateway_properties_dialog::t_gateway_properties_dialog(t_editor_gateway& object)
+	: Dialog(IDD_GATEWAY_PROPERTIES), m_object(object), m_modified(false), m_ok_button(get<Button>(IDOK)),
+	  m_random_button(get<Button>(IDC_RANDOM_NAME)), m_custom_button(get<Button>(IDC_CUSTOM_NAME)),
+	  m_name_edit(get<Edit>(IDC_NAME))
 {
-	t_gateway dialog(gateway);
+	editor::translate_dialog(*this);
+	setText(replace_keywords(text(), "%type_name", object.get_name()));
+	onChange(IDC_NAME, &t_gateway_properties_dialog::on_name_change);
+	onClick(IDC_RANDOM_NAME, &t_gateway_properties_dialog::on_name_type_clicked);
+	onClick(IDC_CUSTOM_NAME, &t_gateway_properties_dialog::on_name_type_clicked);
+}
 
-	return dialog.run() == IDOK && dialog.changed;
+void t_gateway_properties_dialog::onInit()
+{
+	m_modified = false;
+	m_is_custom = false;
+	Dialog::onInit();
+
+	std::string const& name = m_object.get_custom_name();
+	bool is_custom = !name.empty();
+
+	(is_custom ? m_custom_button : m_random_button).setCheck(1);
+	if (is_custom)
+	{
+		m_ok_enabled = true;
+		m_name_edit.setText(name);
+	}
+	else
+		m_name_edit.enable(false);
+	m_is_custom = is_custom;
+}
+
+void t_gateway_properties_dialog::onOK()
+{
+	Dialog::onOK();
+
+	std::string name;
+
+	if (m_is_custom)
+		name = m_name_edit.text();
+	if (name != m_object.get_custom_name())
+	{
+		m_modified = true;
+		m_object.set_custom_name(name);
+	}
+}
+
+// A name of the maker's own needs a letter that can be seen.
+void t_gateway_properties_dialog::on_name_change()
+{
+	if (m_is_custom)
+	{
+		bool enable = !is_blank(m_name_edit.text());
+
+		if (enable != m_ok_enabled)
+		{
+			m_ok_button.enable(enable);
+			m_ok_enabled = enable;
+		}
+	}
+}
+
+void t_gateway_properties_dialog::on_name_type_clicked()
+{
+	if (m_custom_button.check())
+	{
+		if (!m_is_custom)
+		{
+			m_name_edit.enable();
+			m_ok_enabled = false;
+			m_ok_button.enable(false);
+			m_is_custom = true;
+			m_name_edit.focus();
+		}
+	}
+	else if (m_is_custom)
+	{
+		m_is_custom = false;
+		if (!m_ok_enabled)
+			m_ok_button.enable();
+		m_name_edit.setText("");
+		m_name_edit.enable(false);
+	}
+}
+
+bool editor::edit(t_editor_gateway& object, t_edit_adv_object_context const&)
+{
+	t_gateway_properties_dialog dialog(object);
+
+	return dialog.run() == IDOK && dialog.is_modified();
 }

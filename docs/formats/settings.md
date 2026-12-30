@@ -133,7 +133,7 @@ files. The editor adds:
 
 | Section | Name | Type | Meaning |
 | --- | --- | --- | --- |
-| `layout` | `window_placement` | bytes | a `WINDOWPLACEMENT`: place of the [main window](../../src/campaign_editor/main_frame.cpp) |
+| `layout` | `window_placement` | bytes | a `WINDOWPLACEMENT`: place of the main window. The editor of this branch writes its place and its bars into a [file of its own](../../src/editor/settings.cpp) |
 | `layout` | `last_layout_version` | number | who wrote the bars: 0 the first game, 1 The Gathering Storm, 2 Winds of War |
 | `bar_state` and others that begin with it |  |  | the bars, as the library stores them |
 | `adv_object_palette` | `metagroup`, `bar` | number | the page and the group that were open in the window with the objects |

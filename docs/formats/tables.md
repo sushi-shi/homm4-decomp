@@ -87,7 +87,7 @@ asks for it. If no table has the key, the key itself appears on the screen. If a
 comes first counts.
 
 The other two tables belong to the campaign editor. It adds `.camp_ed` to each key of `campaign_editor.text`, so that they
-cannot meet those of the game, and [looks up](../../src/campaign_editor/dialog_template_data.cpp) the words of its dialogs
+cannot meet those of the game, and [looks up](../../src/editor/editor_layout.cpp) the words of its dialogs
 in `campaign_editor.dialogs`.
 
 ## Which columns the game reads

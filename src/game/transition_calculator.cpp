@@ -114,9 +114,9 @@ void initialize_transition_ids()
 	int i = 0;
 	int id = 0;
 
-	while (k_transition_coordinates[i][0] >= 0)
+	while (k_transition_coordinates[i][k_transition_column_left] >= 0)
 	{
-		int code = translate_transition_code(k_transition_coordinates[i][2]);
+		int code = translate_transition_code(k_transition_coordinates[i][k_transition_column_code]);
 
 		if (code >= k_tile_code_count)
 			g_corner_transitions[code - k_tile_code_count] = id++;

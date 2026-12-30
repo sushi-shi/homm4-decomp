@@ -29,6 +29,14 @@
 
 int const k_transition_code_count = 260;
 
+// The columns of k_transition_coordinates.
+enum t_transition_coordinate_column
+{
+	k_transition_column_left,
+	k_transition_column_top,
+	k_transition_column_code
+};
+
 // The masks in the pictures of a set: the column and the row of the upper left corner, and the
 // code. The last one has -1.
 extern int const k_transition_coordinates[][3];

@@ -112,7 +112,8 @@ reads (30 December 2026, 1,122 headers). The sums over a list of includes agree 
 exactly. Where the containers come first in another order, some instances count elsewhere and the names are off by up to 1,100, so only a compile decides.
 With the table one can ask, without compiling, which include more or less gives each unit what it needs and breaks no other. Two answers:
 
-**`town_properties`** needs 20 to 45 names (modulo 64) and 0 or 6 numbers more. Of 1,095 headers 187 in its own source do that, so a line there proves nothing.
+**`town_properties`** needs 20 to 45 names (modulo 64) and 0 or 6 numbers more. The text of the two functions was asked first: ten spellings turn nothing, their length in the
+debug build is that of 2002, and the guards `$S14` and `$S16` stand where the names of the two functions put them, which they would not with the names exchanged. Of 1,095 headers 187 in its own source do that, so a line there proves nothing.
 Of the edits to a shared header only a few leave all others right.
 
 **The common header.** The editor has no precompiled header and reads `precompiled.h` as text, so a header more in it moves only the units that do not read it
@@ -131,7 +132,9 @@ themselves. It is the one place where a single plain change is enough: of 4,096 
 | the same with `<algorithm>` or `<bitset>` alone | yes, yes | yes | yes | no | 13,660 |
 
 It is not in the source. Of the seven plain containers no single one and of the 21 pairs only `<map> <vector>` fits, but by the calculation one set in 57 does so by chance, and a
-line in `town_properties` itself is as good an explanation. A second witness would settle it. The order of the classes is none: over 62 pairs of the shared units the lists give 36 to 47, and `<algorithm>` is among the best.
+line in `town_properties` itself is as good an explanation. A second witness would settle it. Both programs were built and linked with the two on 30 December 2026: the editor
+has 14,300 of 14,301 functions exact and 2 bytes of its forced link are left instead of 10, the game keeps all functions and its image. The tables of the exact links are no witness:
+in the game they get shorter for 57 units and longer for 57. The order of the classes is none: over 62 pairs of the shared units the lists give 36 to 47, and `<algorithm>` is among the best.
 
 ## Numbers inside of a source
 

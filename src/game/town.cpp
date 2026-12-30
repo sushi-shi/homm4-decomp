@@ -141,7 +141,7 @@ int const k_mage_guild_spell_points[k_spell_level_count + 1] = { 0, 35, 50, 65, 
 //
 // A town of might has no library.
 DATA_AT(0x00995d38)
-t_town_type const k_library_types[k_town_type_count][2] = {
+t_town_type const k_library_types[k_town_type_count][k_library_count] = {
 	{ k_town_nature, k_town_order },
 	{ k_town_life, k_town_death },
 	{ k_town_order, k_town_chaos },
@@ -2884,7 +2884,7 @@ void t_town::update_spells()
 		level = k_spell_level_count;
 	memset(has_library, 0, sizeof(has_library));
 	has_library[m_type] = true;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_library_count; i++)
 	{
 		if (has(static_cast<t_town_building>(k_building_library_1 + i)))
 			has_library[get_library_type(static_cast<t_town_building>(k_building_library_1 + i))] = true;

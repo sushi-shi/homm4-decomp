@@ -147,7 +147,6 @@ namespace
 
 	int const k_highlight_brightness = 384; // in parts of 256
 	int const k_mage_guild_count = 5;
-	int const k_library_count = 2;
 
 	// Begins the music of the town.
 	VA(0x008aad20, 0x38b)

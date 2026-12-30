@@ -476,14 +476,38 @@ async function editorTest(session, base, work, data) {
       await sleep(200);
     }
   };
-  await session.send('Page.navigate', { url: base + '/campaign_editor.html' });
-  await waitFor(session, ['ready'], 120000);
-  await wait('!document.getElementById("start").hidden', 'offer Start');
-  log('editor: offered Start');
-  await session.evaluate('document.getElementById("start").click()');
-  await waitFor(session, ['running'], 30000);
-  await wait('Module._homm4_page_editor_ready()', 'open its window');
-  log('editor: opened window');
+  const start = async () => {
+    await session.send('Page.navigate', { url: base + '/campaign_editor.html' });
+    await waitFor(session, ['ready'], 120000);
+    await wait('!document.getElementById("start").hidden', 'offer Start');
+    log('editor: offered Start');
+    await session.evaluate('document.getElementById("start").click()');
+    await waitFor(session, ['running'], 30000);
+    await wait('Module._homm4_page_editor_ready()', 'open its window');
+    log('editor: opened window');
+  };
+  // The dialogs have the names and the numbers of the source.
+  const header = await fs.readFile(path.join(source, 'include/editor/editor_ids.h'), 'utf8');
+  const numbers = new Map([...header.matchAll(/(IDD_\w+) = (\d+)/g)].map(([, name, number]) => [name, number]));
+  // The dialog that has to be in front now, or the page of its sheet; none for the main window.
+  const expect = (name) => wait('Module._homm4_page_front_dialog() === ' + (name ? numbers.get(name) : 0),
+    name ? 'open ' + name : 'go back to its window');
+  // A page can go at any time. So the editor writes its settings and palettes after opening, saving and Customize, and
+  // not only when it ends. The test takes the files away before each.
+  const own = ['campaign_editor.settings', 'Data/current.aop'];
+  const size = (name) => session.evaluate(`(() => {
+    const { exists, object } = Module.FS.analyzePath(${JSON.stringify('/user/' + name)});
+    return exists ? Module.FS.stat(${JSON.stringify('/user/' + name)}).size : 0;
+  })()`);
+  const written = async (after) => {
+    for (const name of own)
+      if (!(await size(name))) throw new Error(`editor did not write ${name} after ${after}`);
+  };
+  const forget = async () => {
+    for (const name of own) await session.evaluate(`Module.FS.unlink(${JSON.stringify('/user/' + name)})`);
+  };
+  await start();
+  for (const name of own) if (await size(name)) throw new Error('editor wrote ' + name + ' before it had to');
   await sleep(2500);
   log('editor: ' + await session.evaluate('document.title'));
   const empty = await shot('empty');
@@ -497,6 +521,10 @@ async function editorTest(session, base, work, data) {
   await wait('document.title.includes(" - Heroes IV Campaign Editor")', 'load a map');
   await sleep(1500);
   log('editor: ' + await session.evaluate('document.title'));
+  await written('opening a map');
+  const settings = await session.evaluate(`Module.FS.readFile('/user/${own[0]}', { encoding: 'utf8' })`);
+  if (!/^file1=.*Test\.h4c$/m.test(settings)) throw new Error('editor forgot the file it opened:\n' + settings);
+  await forget();
   const click = async (x, y) => {
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
       await session.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left',
@@ -514,7 +542,7 @@ async function editorTest(session, base, work, data) {
     const context = new OffscreenCanvas(160, 110).getContext('2d');
     context.drawImage(bmp, 0, 0, 160, 110);
     bmp.close();
-    const data = context.getImageData(2, 12, 118, 88).data;
+    const data = context.getImageData(2, 14, 118, 86).data;
     const pixels = [];
     for (let i = 0; i < data.length; i += 4)
       pixels.push((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
@@ -524,18 +552,23 @@ async function editorTest(session, base, work, data) {
   if (new Set(drawn).size < 100) throw new Error('editor did not draw the initial map');
   const changes = (left, right) => left.filter((color, i) => color !== right[i]).length;
   await key('Enter', 'Enter', 13, 1);
+  await expect('IDD_MAP_PROPERTIES_GENERAL');
   const properties = await shot('properties');
   // Click on the Win / Loss tab. The browser reserves Ctrl+Tab.
   await click(canvas.x + canvas.width / 2 - 150, canvas.y + canvas.height / 2 - 230);
+  await expect('IDD_MAP_PROPERTIES_WINLOSS');
   const objectives = await shot('objectives');
   const general = await sample(properties);
   if (changes(drawn, general) < 500 || changes(general, await sample(objectives)) < 100)
     throw new Error('editor did not switch map properties pages');
-  await click(canvas.x + canvas.width / 2 + 60, canvas.y + canvas.height / 2 - 230);
+  // Heroes, the last tab of the first row.
+  await click(canvas.x + canvas.width / 2 + 172, canvas.y + canvas.height / 2 - 230);
+  await expect('IDD_MAP_PROPERTIES_ALLOWED');
   const restrictions = await shot('restrictions');
   if (changes(await sample(objectives), await sample(restrictions)) < 100)
     throw new Error('editor did not open the allowed heroes page');
   await key('Escape', 'Escape', 27);
+  await expect();
   await key('g', 'KeyG', 71, 2);
   await sleep(1200);
   const grid = await shot('grid');
@@ -566,9 +599,13 @@ async function editorTest(session, base, work, data) {
   if (saved[0] !== 'H4CAMPAIGN' || saved[1] !== 22 || saved[2] <= 20)
     throw new Error('editor saved an invalid campaign');
   if (saved[3] === 0 && saved[4] !== 11) throw new Error('editor changed the scenario gzip header');
+  await written('saving a map');
+  const palettes = await size(own[1]);
+  await forget();
   log('editor: painted a stroke, undid it, redid it and saved ' + saved[2] + ' bytes');
   // The leftmost toolbar button creates a new document.
   await click(canvas.x + 18, canvas.y + 42);
+  await expect('IDD_NEW_CAMPAIGN');
   await sleep(1000);
   const dialog = await shot('new');
   if (dialog === grid) throw new Error('editor did not open the New dialog');
@@ -584,6 +621,7 @@ async function editorTest(session, base, work, data) {
   await wait(dirty, 'place a town');
   const town = await sample(await shot('town'));
   await key('Enter', 'Enter', 13);
+  await expect('IDD_TOWN_PROPERTIES');
   const page = await sample(await shot('town-properties'));
   if (changes(town, page) < 500) throw new Error('editor did not open the town properties');
   // Enable the custom garrison, select its first slot and pick Hero
@@ -594,28 +632,58 @@ async function editorTest(session, base, work, data) {
   await townClick(-112, 88);
   await shot('new-stack');
   await townClick(-85, 125);
+  await expect('IDD_HERO_PROPERTIES');
   await sleep(500);
   const hero = await sample(await shot('hero'));
   if (changes(page, hero) < 500) throw new Error('editor did not open the hero properties');
   await key('Escape', 'Escape', 27);
+  await expect('IDD_TOWN_PROPERTIES');
   const back = await sample(await shot('back-to-town'));
   if (changes(hero, back) < 500 || changes(page, back) > changes(page, hero) / 2)
     throw new Error('cancelling the hero did not return to the town');
+  // The tabs: General, Buildings, Skills, Events, AI Properties, Spells.
   await townClick(-142, -213);
+  await expect('IDD_TOWN_BUILDINGS');
   await townClick(-212, -174);
   const buildings = await sample(await shot('buildings'));
   await townClick(-84, -213);
+  await expect('IDD_TOWN_SKILLS');
   await townClick(-190, -149);
   const school = await sample(await shot('school'));
-  await townClick(55, -213);
+  await townClick(108, -213);
+  await expect('IDD_TOWN_SPELLS');
   const guild = await sample(await shot('guild'));
   if (changes(back, buildings) < 100 || changes(buildings, school) < 100 || changes(school, guild) < 100)
     throw new Error('town buildings, school or mage guild page did not open');
   await key('Escape', 'Escape', 27);
+  await expect();
   await key('z', 'KeyZ', 90, 2);
   await wait('!' + dirty, 'undo town placement');
   log('editor: opened map properties, edited a town with its buildings, school, spells and garrison hero, cancelled and undid the placement');
   log('editor: opened a campaign, drew its grid and created a map');
+  // Customize, the last line of the Tools menu, with its Object Palettes in front.
+  await click(canvas.x + 146, canvas.y + 13);
+  await sleep(300);
+  await shot('tools-menu');
+  await click(canvas.x + 164, canvas.y + 198);
+  await expect('IDD_OBJECT_PALETTES');
+  await shot('customize');
+  // Delete the first group of palettes. The file is shorter then, and the page has it again when it is loaded anew.
+  const sheetClick = (dx, dy) => click(canvas.x + canvas.width / 2 + dx, canvas.y + canvas.height / 2 + dy);
+  await sheetClick(-152, -85);
+  await sheetClick(98, 218);
+  await expect();
+  await written('Customize');
+  const shorter = await size(own[1]);
+  if (shorter >= palettes) throw new Error('editor did not write the palettes that the player changed');
+  await sleep(1000);
+  await start();
+  if (await size(own[1]) !== shorter || !(await size(own[0])))
+    throw new Error('the page lost what the editor wrote');
+  await sleep(1000);
+  await shot('again');
+  log(`editor: wrote its settings and palettes after opening, saving and Customize (${palettes} and ${shorter} bytes), ` +
+    'and found them after a reload');
 }
 
 async function main() {

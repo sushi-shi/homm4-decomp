@@ -26,6 +26,16 @@ EMSCRIPTEN_KEEPALIVE i32 homm4_page_has_changes()
     return g_window && g_window->hasChanges();
 }
 
+// The number of the dialog in front, or of the page that its sheet shows, and 0
+// for the main window. The browser test asks what its clicks have opened.
+EMSCRIPTEN_KEEPALIVE i32 homm4_page_front_dialog()
+{
+    const dialogs::Dialog* front = g_window ? dialogs::Desktop::current().front() : nullptr;
+    if (const auto* sheet = dynamic_cast<const dialogs::Sheet*>(front))
+        front = sheet->activePage();
+    return front ? front->id() : 0;
+}
+
 EMSCRIPTEN_KEEPALIVE void homm4_page_file_chosen(const char* path)
 {
     g_chosenFile = path;

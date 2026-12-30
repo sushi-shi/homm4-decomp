@@ -61,6 +61,48 @@ A control on a function of the game's: `get_town_type_name` of `town_properties`
 the includes it stays as it is, with 20 to 45 it is the original's, and so it is with ten inline functions, ten prototypes with one parameter each,
 an enumeration of 19 values or a class with 12 data members. 40 macros do nothing.
 
+## A function that falls when its unit reads a header more
+
+A number has a name, but one function of the unit falls when the unit reads the header with the name. That does not speak against
+the name. It says that the unit has another number of names in front than the original had, and something else in front is wrong too.
+Three names of 30 December 2026 were such: `k_small_map_size` in `editor_adventure_map`, `k_original_game` in `adventure_map`, and
+`k_combat_side_count` in two headers that `adventure_map` reads.
+
+**First: how many names does the function allow?** The unit was compiled with 0 to 63 constants behind its includes, before the change:
+
+| Function | Exact with so many names more, modulo 64 |
+| --- | --- |
+| `import_text` 0x54be90 of the editor | 0 to 3, 5, 6, 24, 61 to 63 |
+| `choose_next_month_creature` 0x4d8ef0 | 0, 1, 17 to 19, 22 to 30, 35, 43 to 53, 62, 63 |
+| the same function, the Chinese edition with its compiler | 0 to 11, 15, 16, 26 to 29, 31 to 37, 57 to 63 |
+| both editions | 0, 1, 26 to 29, 35, 62, 63 |
+
+**Which names count?** Only those in front of what the function meets by its number. For `import_text` these are among the marks
+from `k_timed_event_tag` to `k_prologue_info_tag`: constants in front of them turn it, behind them they do nothing. For the other one they are
+the statics of `get_respawn_as_land_creature`. A header that the unit did not read before counts 1 for itself, even an empty one.
+
+**Then: what stands in front without a use?** Each of these has a reason of its own, and together they give a number that is allowed:
+
+| Unit | Change | Names |
+| --- | --- | ---: |
+| `editor_adventure_map` | reads `map_size.h` for the name | + 10 |
+| | `installed_expansion.h` reads `expansion_version.h`: 22 of the 26 files that read the one read the other too | + 6 |
+| | `editor_event_lists.h` is gone: the source uses nothing of it, its two functions with the same names are its own | - 19 |
+| `adventure_map` | reads `expansion_version.h` for the name | + 5 |
+| | `combat_context.h` and `combat_escape_data.h` read `combat_side.h` for the name | + 5 |
+| | `dialog_teleporter_entrance.h` is gone: the source uses nothing of it | - 942 |
+| | `other_side()` stands in `report_combat_results`, which alone calls it and has it in 2002 too, not in `combat_side.h` | 0 |
+
+So the first stands at - 3, which is 61, and the second at - 932, which is 28. With `other_side()` in the header it would be 32, which
+Complete does not allow.
+
+**A second witness for `other_side()`:** `leech_impact` 0x777150 of `mana_leech` reads `combat_side.h` through `battlefield.h`. With the function in that header it
+was another one in the Chinese edition, and without it it is the same: there it does not allow 3 to 11 names more. The other functions of
+the 107 units that read one of the four headers stayed as they were, with both compilers.
+
+One number in six fits `import_text`, one in seven both editions of `choose_next_month_creature`. So the numbers agree with
+these changes, and do not prove them.
+
 ## The number of the scope
 
 The name of a local static has the number of its scope behind it: `?$S47@?4??compute_height@...`. VC6 counts the scopes of a function as it

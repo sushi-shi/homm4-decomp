@@ -64,9 +64,9 @@ number. These are the witnesses, of which each has decided some places:
 | byte from a file | the size that is read; the cast stands there, and the variable behind it has the type |
 | result of a dialog | `run_modal` gives an `int` |
 
-If nothing tells, the code decides: where a function falls with the type, the number stays, with the reason beside it. So
-[expansion_version.h](../../include/game/expansion_version.h) says why a map and a creature keep an `int`: with the enumeration
-declared in front of them the compiler makes another function of the map.
+If nothing tells, the code decides: where a function falls with the type, the number stays, with the reason beside it. First see
+whether it falls for the type or for the header that brings it: the second is
+[a matter of the unit's other headers](../vc6/counters.md#a-function-that-falls-when-its-unit-reads-a-header-more).
 
 A subtype of an object on the map is an `int`, for each kind of object numbers its own. Its values have the names of the
 keywords in `adv_object_type.cpp`, once for each kind of object.
@@ -92,6 +92,8 @@ in the editor. An enumeration is no way around it: its type counts, and so does 
 that they read. Where a constant could stand in one of two headers, both of them right, take the one with which they stay exact. Only the
 sum counts, and in rounds of 64: `choose_next_month_creature` is exact with 28 of each 64 numbers. So two changes that each turn it can be
 right together.
+If no header will do, the unit reads something else that it should not:
+[three examples](../vc6/counters.md#a-function-that-falls-when-its-unit-reads-a-header-more).
 
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number
 beside a keyword in a table stays one too.

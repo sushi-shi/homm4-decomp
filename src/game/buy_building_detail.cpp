@@ -162,7 +162,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	t_help_block const& help = get_help_block("material_display");
 
 	rect = m_bitmaps->find("resource_1")->get_rect();
-	icon_rect = m_material_icons->find(k_material_keyword[0])->get_rect();
+	icon_rect = m_material_icons->find(k_material_keyword[k_gold])->get_rect();
 	offset = t_screen_point((rect.width() - icon_rect.width()) / 2, (rect.height() - icon_rect.height()) / 2);
 	for (i = 0; i < k_material_count; i++)
 	{

@@ -103,6 +103,6 @@ t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool 
 		return g_bridge_colors;
 	terrain = get_basic_terrain(terrain);
 	if (terrain < 0 || terrain >= ELEMENTS_OF(g_terrain_colors))
-		return g_terrain_colors[0];
+		return g_terrain_colors[k_terrain_water];
 	return g_terrain_colors[terrain];
 }

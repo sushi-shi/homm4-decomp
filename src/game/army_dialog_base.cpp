@@ -909,7 +909,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, i32 slot)
 			if (army != m_selected_army || slot != m_selected_slot)
 			{
 				m_backpack_offset = 0;
-				m_scrollbar->set_position(0);
+				m_backpack_scrollbar->set_position(0);
 			}
 #else
 			if (army != m_selected_army || slot != m_selected_slot)
@@ -1145,7 +1145,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	{
 		m_backpack_offset = 0;
 #if HOMM4_FIX_BUGS
-		m_scrollbar->set_position(0);
+		m_backpack_scrollbar->set_position(0);
 #endif
 		m_backpack_scrollbar->set_visible(false);
 	}
@@ -1468,18 +1468,18 @@ bool t_army_dialog_base::key_down(t_key_event event)
 #if HOMM4_FIX_BUGS
 			// The row that holds the selection is the active one, whoever chose it, and a row
 			// without creatures is passed over.
-			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
-			if (m_army_is_active)
+			m_is_army_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_is_army_active)
 			{
 				if (m_army_window->select_next() && has_creatures(m_creature_window.get()))
 				{
-					m_army_is_active = false;
+					m_is_army_active = false;
 					m_creature_window->select_first_valid(0, false);
 				}
 			}
 			else if (m_creature_window->select_next() && has_creatures(m_army_window.get()))
 			{
-				m_army_is_active = true;
+				m_is_army_active = true;
 				m_army_window->select_first_valid(0, false);
 			}
 #else
@@ -1505,18 +1505,18 @@ bool t_army_dialog_base::key_down(t_key_event event)
 		if (g_game_keys[k_game_key_left])
 		{
 #if HOMM4_FIX_BUGS
-			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
-			if (m_army_is_active)
+			m_is_army_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_is_army_active)
 			{
 				if (m_army_window->select_prev() && has_creatures(m_creature_window.get()))
 				{
-					m_army_is_active = false;
+					m_is_army_active = false;
 					m_creature_window->select_first_valid(t_creature_array::k_size - 1, true);
 				}
 			}
 			else if (m_creature_window->select_prev() && has_creatures(m_army_window.get()))
 			{
-				m_army_is_active = true;
+				m_is_army_active = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
 #else

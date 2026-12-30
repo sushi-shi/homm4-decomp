@@ -617,7 +617,7 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 	// counted from 0 here too.
 #if HOMM4_FIX_BUGS
 	// The second page goes on where the first one ends.
-	if (m_page > 0)
+	if (m_current_page > 0)
 		i = m_level_texts[0].size();
 #endif
 	for (window = m_level_texts[m_current_page].begin(); window != m_level_texts[m_current_page].end(); ++window, i++)
@@ -628,7 +628,7 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 	}
 	i = 0;
 #if HOMM4_FIX_BUGS
-	if (m_page > 0)
+	if (m_current_page > 0)
 		i = m_level_backgrounds[0].size();
 #endif
 	for (window = m_level_backgrounds[m_current_page].begin(); window != m_level_backgrounds[m_current_page].end(); ++window, i++)

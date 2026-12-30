@@ -326,7 +326,7 @@ void t_new_map_options_dialog::change_color(t_button* button, i32 player, i32 ch
 	set_alignment(player, alignment);
 #if HOMM4_FIX_BUGS
 	// The arrows of the alignment go with the color, as set_controls() set them.
-	bool has_choice = m_header->alignments[m_setups[i].color].count() != 1;
+	bool has_choice = m_header->alignments[m_player_setup[i].color].count() != 1;
 
 	m_controls[i].alignment_down_button->enable(has_choice);
 	m_controls[i].alignment_up_button->enable(has_choice);

@@ -1329,7 +1329,7 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 	// Who has a line already gets no second one.
 	for (i32 i = 1; i <= k_last_panel; i++)
 	{
-		if (m_panels[i].is_taken() && m_panels[i].get_network_id() == message->get_sender_id())
+		if (m_panels[i].is_human() && m_panels[i].get_network_id() == message->get_sender_id())
 		{
 			update_begin_button();
 			return;

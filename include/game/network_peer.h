@@ -32,7 +32,9 @@ extern bool          g_network_log_enabled;
 extern std::ofstream g_network_send_log;
 extern std::ofstream g_network_receive_log;
 
-// What t_notification_handler::connected hears when the password was wrong: DirectPlay's number for it.
+// What t_notification_handler::connected hears: DirectPlay's numbers for a connection that stands and for a wrong
+// password.
+i32 const k_network_connected = 0;
 i32 const k_network_invalid_password = 0x80158410;
 
 class t_network_peer

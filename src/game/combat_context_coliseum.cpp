@@ -195,8 +195,8 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	if (!m_opponent->read(stream))
 		return false;
 #if HOMM4_FIX_BUGS
-	m_attacker = m_attackers;
-	m_defender = m_defenders;
+	m_attacker = m_hero_army;
+	m_defender = m_defending_army;
 #endif
 	return true;
 }

@@ -2006,7 +2006,7 @@ void t_adventure_frame::force_end_turn()
 	// again when it has arrived.
 	if (player.is_local() && !player.is_computer() && !m_map_window->halt_movement())
 	{
-		m_end_turn_callback.start(0, bound_handler(*this, &t_adventure_frame::force_end_turn));
+		m_force_end_turn_callback.start(0, bound_handler(*this, &t_adventure_frame::force_end_turn));
 		return;
 	}
 #endif
@@ -5062,7 +5062,7 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 
 #if HOMM4_FIX_BUGS
 	std::string text
-		= replace_keywords(k_text_eliminated, "%name", name, "%color", get_player_color_name(player.get_color()));
+		= replace_keywords(k_player_eliminated, "%name", name, "%color", get_player_color_name(player.get_color()));
 #else
 	std::string text = replace_keywords(k_player_eliminated, "%name", player.get_name(), "%color",
                                      get_player_color_name(player.get_color()));

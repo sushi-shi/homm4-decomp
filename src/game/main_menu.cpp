@@ -1764,7 +1764,7 @@ bool t_main_menu::net_async_connected(i32 result)
 	if (m_message_dialog)
 	{
 		get_network_manager()->suspend_messages(true);
-		if (result == DPN_OK)
+		if (result == k_network_connected)
 			m_message_dialog->close_click_result(NULL, k_result_connected);
 		else
 			m_message_dialog->close_click_result(

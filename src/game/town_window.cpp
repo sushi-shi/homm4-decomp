@@ -2728,19 +2728,19 @@ bool t_town_window::key_down(t_key_event event)
 #if HOMM4_FIX_BUGS
 			// The row that holds the selection is the one that the keys go on in, whoever chose
 			// it, and a row without creatures is passed over.
-			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
-			if (m_army_is_selected)
+			m_is_army_selected = m_visiting_army_window != 0 && m_visiting_army_window->get_selected_slot() >= 0;
+			if (m_is_army_selected)
 			{
-				if (m_army_window->select_next() && has_creatures(m_garrison_window.get()))
+				if (m_visiting_army_window->select_next() && has_creatures(m_garrison_window.get()))
 				{
-					m_army_is_selected = false;
+					m_is_army_selected = false;
 					m_garrison_window->select_first_valid(0, false);
 				}
 			}
-			else if (m_garrison_window->select_next() && has_creatures(m_army_window.get()))
+			else if (m_garrison_window->select_next() && has_creatures(m_visiting_army_window.get()))
 			{
-				m_army_is_selected = true;
-				m_army_window->select_first_valid(0, false);
+				m_is_army_selected = true;
+				m_visiting_army_window->select_first_valid(0, false);
 			}
 #else
 			if (m_visiting_army_window != NULL && m_is_army_selected)
@@ -2765,19 +2765,19 @@ bool t_town_window::key_down(t_key_event event)
 		if (g_game_keys[k_game_key_left])
 		{
 #if HOMM4_FIX_BUGS
-			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
-			if (m_army_is_selected)
+			m_is_army_selected = m_visiting_army_window != 0 && m_visiting_army_window->get_selected_slot() >= 0;
+			if (m_is_army_selected)
 			{
-				if (m_army_window->select_prev() && has_creatures(m_garrison_window.get()))
+				if (m_visiting_army_window->select_prev() && has_creatures(m_garrison_window.get()))
 				{
-					m_army_is_selected = false;
+					m_is_army_selected = false;
 					m_garrison_window->select_first_valid(t_creature_array::k_size - 1, true);
 				}
 			}
-			else if (m_garrison_window->select_prev() && has_creatures(m_army_window.get()))
+			else if (m_garrison_window->select_prev() && has_creatures(m_visiting_army_window.get()))
 			{
-				m_army_is_selected = true;
-				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+				m_is_army_selected = true;
+				m_visiting_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
 #else
 			if (m_visiting_army_window != NULL && m_is_army_selected)

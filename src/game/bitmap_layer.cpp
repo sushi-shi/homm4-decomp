@@ -17,6 +17,17 @@ namespace
 	// set_block_alpha() notes for so many pixels at a time what kind they are.
 	int const k_block_shift = 5;
 	int const k_block_size = 1 << k_block_shift;
+
+	// What the pixels of a block are like. The files store it, in two bits for each block.
+	//
+	// Evidence: the names are ours.
+	enum t_block_opacity
+	{
+		k_block_clear,
+		k_block_solid,
+		k_block_keyed, // transparent and opaque ones
+		k_block_mixed  // also something between
+	};
 }
 
 VA(0x005905d0, 0xd0)
@@ -59,9 +70,9 @@ int t_bitmap_layer::get_data_size() const
 	return row.offset + row.right - row.left;
 }
 
-// Finds for each 32 pixels whether they are all transparent (0), all opaque (1), only these two (2)
-// or also something between (3). A byte holds four such blocks, 128 pixels; the size is a byte too
-// large now and then, but the files store it so.
+// Finds for each 32 pixels whether they are all transparent, all opaque, only these two or also
+// something between. A byte holds four such blocks, 128 pixels; the size is a byte too large now
+// and then, but the files store it so.
 VA(0x00590740, 0x157)
 void t_bitmap_layer::set_block_alpha()
 {
@@ -96,12 +107,12 @@ void t_bitmap_layer::set_block_alpha()
 		int state;
 
 		if (opacity == 0)
-			state = 0;
+			state = k_block_clear;
 		else if (opacity == k_opaque_alpha)
-			state = 1;
+			state = k_block_solid;
 		else
-			state = 3;
-		while (count > 0 && state != 3)
+			state = k_block_mixed;
+		while (count > 0 && state != k_block_mixed)
 		{
 			opacity = (*alpha >> alpha_shift) & 0xf;
 
@@ -110,16 +121,16 @@ void t_bitmap_layer::set_block_alpha()
 				alpha++;
 			if (opacity == 0)
 			{
-				if (state == 1)
-					state = 2;
+				if (state == k_block_solid)
+					state = k_block_keyed;
 			}
 			else if (opacity == k_opaque_alpha)
 			{
-				if (state == 0)
-					state = 2;
+				if (state == k_block_clear)
+					state = k_block_keyed;
 			}
 			else
-				state = 3;
+				state = k_block_mixed;
 			count--;
 		}
 		alpha += (count + 1) >> 1;
@@ -536,18 +547,18 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				remaining -= count;
 				switch ((*block_ptr >> shift) & 3)
 				{
-				case 0:
+				case k_block_clear:
 					offset += count;
 					source += count;
 					dest_ptr += count;
 					break;
-				case 1:
+				case k_block_solid:
 					offset += count;
 					while (count--)
 						*dest_ptr++ = *source++;
 					break;
-				case 2:
-				case 3:
+				case k_block_keyed:
+				case k_block_mixed:
 				{
 					unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
 
@@ -1171,17 +1182,17 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				remaining -= count;
 				switch ((*block_ptr >> shift) & 3)
 				{
-				case 0:
+				case k_block_clear:
 					offset += count;
 					source += count;
 					dest_ptr += count;
 					break;
-				case 1:
+				case k_block_solid:
 					offset += count;
 					while (count--)
 						*dest_ptr++ = palette[*source++];
 					break;
-				case 2:
+				case k_block_keyed:
 					offset += count;
 					while (count--)
 					{
@@ -1191,7 +1202,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 						dest_ptr++;
 					}
 					break;
-				case 3:
+				case k_block_mixed:
 				{
 					int const            k_max_pairs = 4; // that a pass blends: eight pixels, with four bytes of alpha
 					unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);

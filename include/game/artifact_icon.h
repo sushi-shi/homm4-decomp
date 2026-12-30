@@ -7,6 +7,8 @@
 
 class t_bitmap_layer_cache_window;
 
+int const k_artifact_icon_size = 44; // both ways, in pixels
+
 class t_artifact_icon : public t_window
 {
 public:

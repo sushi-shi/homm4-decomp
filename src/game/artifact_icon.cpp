@@ -8,7 +8,8 @@
 
 VA(0x0054e5f0, 0x136)
 t_artifact_icon::t_artifact_icon(t_artifact const& artifact, t_screen_point const& point, t_window* parent)
-	: t_window(t_screen_rect(point.x, point.y, point.x + 44, point.y + 44), k_transparent, parent)
+	: t_window(t_screen_rect(point.x, point.y, point.x + k_artifact_icon_size, point.y + k_artifact_icon_size),
+	           k_transparent, parent)
 {
 	create_image();
 	set_artifact(artifact);
@@ -16,7 +17,8 @@ t_artifact_icon::t_artifact_icon(t_artifact const& artifact, t_screen_point cons
 
 VA(0x0054e8c0, 0x212)
 t_artifact_icon::t_artifact_icon(t_screen_point const& point, t_window* parent)
-	: t_window(t_screen_rect(point.x, point.y, point.x + 44, point.y + 44), k_transparent, parent)
+	: t_window(t_screen_rect(point.x, point.y, point.x + k_artifact_icon_size, point.y + k_artifact_icon_size),
+	           k_transparent, parent)
 {
 	create_image();
 	set_artifact(t_artifact());

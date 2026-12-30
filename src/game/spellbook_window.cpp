@@ -679,7 +679,7 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	icon_bounds = m_frames->find("spell_icon")->get_rect();
 	spell_rect = m_bitmaps->find("spell_1_row_1")->get_rect();
 	position = spell_rect.top_left();
-	artifact_offset = (spell_rect.size() - t_screen_point(44, 44)) / 2;
+	artifact_offset = (spell_rect.size() - t_screen_point(k_artifact_icon_size, k_artifact_icon_size)) / 2;
 	spell_rect -= position;
 	columns[0] = t_screen_point(0, 0);
 	rows[0] = position - origin;
@@ -1165,7 +1165,9 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_frame = new t_bitmap_layer_window(NULL, rect.top_left(), this, false);
 	rect += icon_rect.top_left();
 	m_spell_icon = new t_spell_icon_window(k_spell_none, rect, this);
-	m_artifact_icon = new t_artifact_icon(rect.top_left() + (rect.size() - t_screen_point(44, 44)) / 2, this);
+	m_artifact_icon = new t_artifact_icon(rect.top_left()
+	                                          + (rect.size() - t_screen_point(k_artifact_icon_size, k_artifact_icon_size)) / 2,
+	                                      this);
 	rect = m_bitmaps->find("icon_silhouette")->get_rect() - point;
 	m_icon_window = new t_blended_bitmap_window(NULL, rect.top_left(), this, true, 4);
 	m_spell = k_spell_none;

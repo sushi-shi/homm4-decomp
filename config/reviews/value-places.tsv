@@ -984,8 +984,8 @@ index of t_font::get_column(text)	1	-	1	index	a place in a text
 index of t_font::get_width(text)	1	-	1	index	a place in a text
 index of t_font::wrap_text(text)	-1	-	1	index	a place in a text
 index of t_font::wrap_text::word	0	-	3	index	a place in a text
-index of t_global_player_filtered_event::read_from_map::player_types	0	-	1	no name	the kind of player in a bit set of the map: 0 human, 1 computer
-index of t_global_player_filtered_event::read_from_map::player_types	1	-	1	no name	the kind of player in a bit set of the map: 0 human, 1 computer
+index of t_global_player_filtered_event::read_from_map::player_types	0	-	1	named	k_event_player_human
+index of t_global_player_filtered_event::read_from_map::player_types	1	-	1	named	k_event_player_computer
 index of t_high_scores::m_campaign_entries	0	-	1	index	the first one
 index of t_high_scores::m_standard_entries	0	-	1	index	the first one
 index of t_host_game::create_game_info::text	0	-	2	index	a place in a text
@@ -1017,8 +1017,8 @@ index of t_new_map_dialog::m_items	0	-	1	index	the first one
 index of t_override_input::t_override_input(flags)	0	-	1	no name	the kind of input that calls the handler: 0 keys, 1 mouse, 2 characters
 index of t_override_input::t_override_input(flags)	1	-	1	no name	the kind of input that calls the handler: 0 keys, 1 mouse, 2 characters
 index of t_override_input::t_override_input(flags)	2	-	1	no name	the kind of input that calls the handler: 0 keys, 1 mouse, 2 characters
-index of t_ownable_event::read_from_map::player_types	0	-	1	no name	the kind of player in a bit set of the map: 0 human, 1 computer
-index of t_ownable_event::read_from_map::player_types	1	-	1	no name	the kind of player in a bit set of the map: 0 human, 1 computer
+index of t_ownable_event::read_from_map::player_types	0	-	1	named	k_event_player_human
+index of t_ownable_event::read_from_map::player_types	1	-	1	named	k_event_player_computer
 index of t_quest_log_window::m_mini_maps	0	-	1	index	the first one
 index of t_recruit_dialog::add_cost_icons::icon_rects	0	-	1	index	the first, second or third place
 index of t_recruit_dialog::add_cost_icons::icon_rects	1	-	1	index	the first, second or third place

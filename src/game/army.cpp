@@ -1751,16 +1751,16 @@ void t_army::compute_initial_alignment_and_xp()
 	{
 		t_creature_stack& stack = (*this)[i];
 
-		experience[stack.get_alignment()] += stack.get_experience_value(-1);
+		experience[stack.get_alignment()] += stack.get_experience_value(k_whole_stack);
 		if (stack.get_hero() != NULL)
-			m_initial_hero_experience += stack.get_experience_value(-1);
+			m_initial_hero_experience += stack.get_experience_value(k_whole_stack);
 		else
 		{
 			t_creature* creature = stack.get_creature();
 
 			if (creature != NULL)
 			{
-				m_initial_creature_experience += creature->get_experience_value(-1);
+				m_initial_creature_experience += creature->get_experience_value(k_whole_stack);
 
 				t_creature_traits const& traits = get_traits(creature->get_creature_type());
 

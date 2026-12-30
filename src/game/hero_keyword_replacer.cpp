@@ -80,7 +80,7 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 {
 	std::string     power_text;
 	t_creature_type creature = get_summoned_creature(spell);
-	int             power = caster->get_spell_power(spell, grail_data, -1);
+	int             power = caster->get_spell_power(spell, grail_data, k_whole_stack);
 
 	power_text = format_string("%i", power);
 	add_keyword("%power", power_text);

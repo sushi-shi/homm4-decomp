@@ -599,7 +599,7 @@ inline t_counted_ptr<t_spell_effect_window> t_combat_creature::get_spell_animati
 inline int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell,
 	                                                      t_abstract_grail_data_source const& grail_data) const
 {
-	int power = get_spell_power(spell, grail_data, -1);
+	int power = get_spell_power(spell, grail_data, k_whole_stack);
 
 	return get_spell_damage(target, spell, power);
 }

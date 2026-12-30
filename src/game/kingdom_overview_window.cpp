@@ -959,7 +959,7 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
 	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where
 	// the other windows show the experience.
-	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
+	m_experience_text->set_text(format_string("%i", hero->get_experience_value(k_whole_stack)));
 
 	std::string help;
 	int         needed_experience = hero->get_experience_needed_for_next_level();

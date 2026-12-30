@@ -291,7 +291,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 	t_creature_stack*               creature = &(*army)[index];
 	t_counted_ptr<t_creature_stack> reference = creature;
 	int                             number = creature->get_number();
-	int                             experience = creature->get_experience_value(-1);
+	int                             experience = creature->get_experience_value(k_whole_stack);
 	t_creature_type                 type = creature->get_creature_type();
 	t_creature_type                 new_type;
 	int                             new_experience;

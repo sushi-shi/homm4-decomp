@@ -190,7 +190,7 @@ VA(0x0043b590, 0xf7)
 t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& hero, bool is_human) const
 {
 	t_creature_type type = get_major_subtype() == k_coliseum_of_might ? k_creature_black_dragon : k_creature_faerie_dragon;
-	double          experience = hero.get_experience_value(-1);
+	double          experience = hero.get_experience_value(k_whole_stack);
 	double          count = experience / get_traits(type).experience;
 
 	if (is_human)

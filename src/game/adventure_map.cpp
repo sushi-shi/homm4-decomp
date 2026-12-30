@@ -448,7 +448,7 @@ namespace
 				if (creature == NULL)
 					continue;
 
-				int value = creature->get_experience_value(-1);
+				int value = creature->get_experience_value(k_whole_stack);
 
 				if (best_creature == NULL || value > best_value)
 				{

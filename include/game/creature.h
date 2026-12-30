@@ -38,7 +38,7 @@ public:
 	virtual float                        get_defense_basic(bool ranged) const;
 	virtual float                        get_defense_bonus(bool ranged) const;
 	virtual float                        get_defense_reduction(bool ranged) const;
-	virtual int                          get_experience_value(int count) const; // of the whole stack if count is negative
+	virtual int                          get_experience_value(int count) const; // of the whole stack with k_whole_stack
 	virtual int                          get_hit_points() const;
 	virtual void                         get_income(int day, t_material_array& result) const;
 	virtual int                          get_magic_resistance(int percentage, t_spell spell) const;
@@ -46,7 +46,7 @@ public:
 	virtual t_missile_type               get_missile_type() const;
 	virtual int                          get_morale(t_creature_array const& army) const;
 	virtual int                          get_move_cost(t_terrain_type terrain) const;
-	virtual std::string                  get_name(bool with_article, int count = -1) const;
+	virtual std::string                  get_name(bool with_article, int count = k_whole_stack) const;
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;

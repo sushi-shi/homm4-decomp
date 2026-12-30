@@ -785,7 +785,7 @@ int t_creature_array::get_experience_value() const
 	int result = 0;
 
 	for (int i = 0; i < k_size; i++)
-		result += m_stacks[i]->get_experience_value(-1);
+		result += m_stacks[i]->get_experience_value(k_whole_stack);
 	return result;
 }
 

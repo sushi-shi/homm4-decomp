@@ -83,7 +83,7 @@ public:
 	virtual int                          get_hit_points() const;
 	virtual int                          get_luck() const;
 	virtual int                          get_maximum_spell_points() const;
-	virtual std::string                  get_name(bool with_article, int count = -1) const;
+	virtual std::string                  get_name(bool with_article, int count = k_whole_stack) const;
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const;
@@ -132,7 +132,7 @@ public:
 			return 0;
 		return bodies;
 	}
-	int  get_spell_power(t_spell spell, int number = -1) const;
+	int  get_spell_power(t_spell spell, int number = k_whole_stack) const;
 	bool has_artifact_immunity(t_spell spell, std::string* artifact_name) const;
 	bool has_moved() const
 	{

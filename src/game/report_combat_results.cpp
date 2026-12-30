@@ -181,7 +181,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 		    || creature->has_ability(k_ability_elemental))
 			continue;
 
-		int value = creature->get_experience_value(-1) * percentage / 100;
+		int value = creature->get_experience_value(k_whole_stack) * percentage / 100;
 
 		if (value < 1)
 			continue;

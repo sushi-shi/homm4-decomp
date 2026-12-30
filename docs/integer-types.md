@@ -5,8 +5,7 @@
 `long` has 32 bits on Windows and 64 bits on 64-bit Linux. The game's own
 code therefore names its integers by size. The names come from
 [fixed_ints.h](../include/game/fixed_ints.h) and work in Visual C++ 6.0 too.
-Every source file of the game has them through `precompiled.h`, and every one
-of the campaign editor through `stdafx.h`. A source of
+Every source file of the game has them through `precompiled.h`. A source of
 the campaign editor has them through `stdafx.h`, or includes `fixed_ints.h`
 itself when it reads neither: the maps, objects and scripts of the editor need
 no MFC.

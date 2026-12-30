@@ -27,6 +27,7 @@
 #include "platform/file.h"
 #include "platform/window.h"
 #include "scripts.h"
+#include "splash_window.h"
 
 namespace
 {
@@ -681,6 +682,11 @@ void editor_test::draw_main_window()
 {
 	if (album().folder.empty())
 		return;
+	{
+		t_filmed_script program;
+		Desktop desktop(program, editor::layout);
+		editor::t_splash_window const splash(desktop);
+	}
 	{
 		t_studio studio({ 1240, 820 });
 

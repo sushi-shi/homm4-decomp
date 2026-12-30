@@ -986,10 +986,14 @@ namespace
 	public:
 		using t_counts = std::array<i32, k_script_action_type_count>;
 
-		t_reader(editor::t_document const& document, t_counts& counts) : m_map(document), m_counts(counts) {}
+		t_reader(editor::t_document const& document, t_counts& counts, i32& empty) : m_map(document), m_counts(counts), m_empty(empty) {}
 
 		void receive(t_editor_script_action const& action, t_script_context where) override
 		{
+			// Most events of the objects on a map do nothing. One panel for that is enough.
+			if (auto* list = dynamic_cast<t_editor_script_sequence const*>(&action); list && list->get_subaction_count() == 0)
+				if (m_empty++ > 0)
+					return;
 			++m_counts[action.get_type()];
 			// The map calls the events of a hero those of an army. The Events page of the hero has the right place.
 			if (!read(action, where))
@@ -1029,12 +1033,14 @@ namespace
 
 		editor::t_edit_context m_map;
 		t_counts& m_counts;
+		i32& m_empty;
 	};
 
 	void read_installed_scripts()
 	{
 		editor_test::t_session session;
 		t_reader::t_counts counts{};
+		i32 empty = 0;
 		i32 total = 0;
 
 		for (auto const& entry : std::filesystem::recursive_directory_iterator(platform::installed_maps()))
@@ -1047,7 +1053,7 @@ namespace
 			{
 				document.select(position);
 				auto const& map = std::as_const(document.map());
-				t_reader reader(document, counts);
+				t_reader reader(document, counts, empty);
 
 				enumerate_scripts(reader, map.get_timed_events(), k_script_context_global);
 				enumerate_scripts(reader, map.get_triggerable_events(), k_script_context_global);
@@ -1064,7 +1070,7 @@ namespace
 			total += counts[kind];
 		}
 		std::cout << '\n' << total << " actions on the installed maps, of " << counts.size() - std::count(counts.begin(), counts.end(), 0)
-		          << " kinds.\n";
+		          << " kinds, and " << empty << " empty scripts.\n";
 		check(total > 0, "The installed maps have no scripts.");
 	}
 

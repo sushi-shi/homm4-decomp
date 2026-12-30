@@ -642,9 +642,9 @@ void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& po
 
 	t_stationary_adventure_object::place(map, point);
 	if (get_material() == k_gold)
-		income = 1000;
+		income = k_gold_income;
 	else
-		income = 500;
+		income = k_material_income;
 	map.add_to_total_income(income);
 }
 

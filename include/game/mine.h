@@ -12,6 +12,11 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "two_way_facing.h"
 
+// What a mine, a vein or an abandoned mine counts for the full length of the income bars in the
+// thieves' guild. The names are ours.
+int const k_gold_income = 1000;
+int const k_material_income = 500;
+
 int get_mine_production(int material); // of a day
 
 class t_mine : public t_ownable_garrisonable_adv_object

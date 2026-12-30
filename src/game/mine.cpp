@@ -39,10 +39,6 @@ namespace
 	DATA_AT(0x0098cbb8)
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
 
-	// What a mine or a vein counts for the full length of the income bars in the thieves' guild.
-	int const k_gold_income = 1000;
-	int const k_material_income = 500;
-
 	DATA_AT(0x00a7382c)
 	static char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
 		                                                   "mine.sulfur", "mine.alchemists lab", "mine.gem" };

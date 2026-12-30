@@ -472,7 +472,6 @@ bare number:in code	src/game/stoning_animation.cpp	saturation -= 16;	How much co
 bare number:in code	src/game/simulated_combat.cpp	set_enchantment(spell, *	A percentage.
 bare number:in code	src/game/simulated_combat.cpp	creature->set_first_casualty_time(100);	More turns than a fight has: this one lost nobody.
 bare number:in code	src/game/sound.cpp	if (volume >= 100)	A percentage.
-bare number:in code	src/game/adv_abandoned_mine.cpp	income = *	What a mine of the material counts for in the income of the map.
 bare number:in code	src/game/adv_blacksmith.cpp	result.reserve(22);	About so many artifacts are found.
 bare number:in code	src/game/adv_fountain.cpp	*amount*12*	The least that a hero gets.
 bare number:in code	src/game/adv_fountain.cpp	dialog->add_*(20*true);	The percentage that the icon shows.

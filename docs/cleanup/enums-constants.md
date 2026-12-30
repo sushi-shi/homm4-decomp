@@ -65,8 +65,8 @@ number. These are the witnesses, of which each has decided some places:
 | result of a dialog | `run_modal` gives an `int` |
 
 If nothing tells, the code decides: where a function falls with the type, the number stays, with the reason beside it. First see
-whether it falls for the type or for the header that brings it: the second is
-[a matter of the unit's other headers](../vc6/counters.md#a-function-that-falls-when-its-unit-reads-a-header-more).
+whether it falls for the type or for the header that brings it: the second is no reason, since
+[the number of names in front](../reference/names-in-front.md) can be told to the compiler.
 
 A subtype of an object on the map is an `int`, for each kind of object numbers its own. Its values have the names of the
 keywords in `adv_object_type.cpp`, once for each kind of object.
@@ -88,11 +88,12 @@ asserts keep their numbers, since the debug map has `version >= 4` in one of the
 **A constant in a header can change a function that does not use it.** Each name in front of a function counts, and a few functions
 turn with that number: `choose_next_month_creature` (0x4d8ef0), `dig` (0x4ac160), `create_garrison_window` (0x6b7410), `dirty`
 (0x77ed10) and `t_new_map_item::set` (0x7b1c60) in the game, `import_text` (0x54be90) and two functions called `read` (0x54fdd0, 0x5e4ac0)
-in the editor. An enumeration is no way around it: its type counts, and so does each value. So build these units after a change in a header
-that they read. Where a constant could stand in one of two headers, both of them right, take the one with which they stay exact. Only the
-sum counts, and in rounds of 64: `choose_next_month_creature` is exact with 28 of each 64 numbers. So two changes that each turn it can be
-right together.
-If no header will do, the unit reads something else that it should not:
+in the editor. An enumeration is no way around it: its type counts, and so does each value. **That is no reason to leave a number
+without its name.** The name goes into the header where it belongs, and `homm4 names-in-front --write` finds what the compiler has to be
+told so that the function is the original's again: [the number of names in front](../reference/names-in-front.md). Only the sum counts, and
+in rounds of 64, so two changes that each turn a function can be right together.
+
+The unit may also read something that it should not:
 [three examples](../vc6/counters.md#a-function-that-falls-when-its-unit-reads-a-header-more).
 
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number

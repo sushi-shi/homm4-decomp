@@ -66,8 +66,8 @@ for it, and the files of the compiler stay as they are.
 
 The usual build is told nothing. So these differ there from the original:
 @NAMES_IN_FRONT@.
-They have the same source, and two instructions or two registers in them are
-exchanged. The game does the same with and without it.
+They have the same source, and a few instructions in them stand in another
+order or use another register. The game does the same with and without it.
 
 ## What the linker is told
 

@@ -14,7 +14,7 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 `--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
 The game is the default for a single command. A full `homm4 build` without a selection runs all images.
 The commands that know another image are `init`, `configure`, `build`, `status`, `sema`, `vc6`, `cc`, `claims`,
-`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements`, `library-objects`, `debt`, `name-review`, `enums`, `null-constants`, `defaults`,
+`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements`, `library-objects`, `debt`, `name-review`, `enums`, `names-in-front`, `null-constants`, `defaults`,
 `claim-comments` and `clean`, of which only the [checks](clean-source.md) are for one image.
 The `sema` commands `diff`, `disasm`, `read`, `find`, `xref` and `rva` show unclaimed functions
 with their names and evidence tiers from `config/symbols/<image>/`. The other views use the game's

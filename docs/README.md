@@ -56,6 +56,7 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [The libraries inside the campaign editor](reference/editor-libraries.md): zlib, SmartHeap, MFC, the runtime and the toolkit, stretch by stretch; [what a reconstruction of the toolkit has to make](todos/objective-toolkit.md)
 - [The exact link](reference/exact-link.md): our objects with what only chance decided told to LINK, the byte-identical executable
+- [The number of names in front](reference/names-in-front.md): what the compiler is told for the few functions that depend on it
 - [Vendor dependencies](../vendor/README.md)
 - [The Visual C++ 6 project files](reference/vc6-projects.md)
 - [Bodies of functions that are not in the source](reference/lost-bodies.md): our reconstructions of dead functions of 2002

@@ -61,11 +61,22 @@ A control on a function of the game's: `get_town_type_name` of `town_properties`
 the includes it stays as it is, with 20 to 45 it is the original's, and so it is with ten inline functions, ten prototypes with one parameter each,
 an enumeration of 19 values or a class with 12 data members. 40 macros do nothing.
 
+## Telling the compiler the count
+
+The names alone can be told. In C1XX.DLL 12.00.8964 the number of the next name is one dword, `0xd7ba0` of the DLL. It begins at 21, behind
+what the compiler knows by itself, and 31 places in the code take it and add 1. A precompiled header brings its own: at `0x4977f` the
+pass reads 0x8f4 bytes of its state out of the `.pch`, that dword among them. A copy of the DLL that begins N later, or adds N behind that
+read, numbers all names of the unit's own headers and text N higher. Nothing else follows from it: *numbers* and *memory* stay.
+
+That is what [`homm4 names-in-front`](../reference/names-in-front.md) uses, for the units in which a function turns with the count and
+nothing in the source can say it. A shift of the *numbers* or of the *memory* is not told by it: those are the kinds `bss`, `order` and
+`mark` of [the exact link](../reference/exact-link.md).
+
 ## A function that falls when its unit reads a header more
 
 A number has a name, but one function of the unit falls when the unit reads the header with the name. That does not speak against
-the name. It says that the unit has another number of names in front than the original had, and something else in front is wrong too.
-Three names of 30 December 2026 were such: `k_small_map_size` in `editor_adventure_map`, `k_original_game` in `adventure_map`, and
+the name, which stays: `homm4 names-in-front --write` brings the function back. It says that the unit has another number of names in front
+than the original had, and something else in front is wrong too. If there is time to look for that, this is how. Three names of 30 December 2026 were such: `k_small_map_size` in `editor_adventure_map`, `k_original_game` in `adventure_map`, and
 `k_combat_side_count` in two headers that `adventure_map` reads.
 
 **First: how many names does the function allow?** The unit was compiled with 0 to 63 constants behind its includes, before the change:

@@ -100,6 +100,9 @@ of the addresses or a copy in another unit can tell where a helper stood.
 - What a developer could simply have written is source, no trick: braces round a single statement, a closing `return;`,
   parentheses in a `return`. If the code asks for such a form and nothing proven speaks against it, it goes in, with a word
   beside it that it is chosen and not proven.
+- A name or an include that belongs in the source goes in, also when a function falls for it. If only the number of the names in front
+  decides, `homm4 names-in-front --write` tells the compiler the right one: [the page](docs/reference/names-in-front.md). Never leave a
+  name out, and never put one in, for that number.
 - Find the natural source first: no inline pragmas, dummy statements, unused declarations, invented blocks or helpers,
   `volatile` or self-assignments to steer the compiler. When none is found, such a lever is accepted only if it makes the
   function exactly 100%, and then it is flagged: `// FLAGGED FOR CLEANUP (accepted for 100%): ...` above the function, plus a row in

@@ -36,6 +36,9 @@ source does say, but only by names and numbers that left no other trace. Nothing
 Where a byte is still wrong in the exact link, the cause is in an object and not in an order. And [each decision that is
 told](../todos/order-of-sections.md) is still a question to the source.
 
+One thing is told before the link, to the compiler: [how many names stood in front](names-in-front.md) of the few units in which a
+function depends on it. That table has a command of its own and lies beside these.
+
 ## What it does
 
 It works on copies in `build/link/exact`, of the objects, of the runtime's libraries and of LINK.EXE. Only the tables of the

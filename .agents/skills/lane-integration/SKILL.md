@@ -35,5 +35,9 @@ After the merge, build the units that the merge touched with
 date. `homm4 status update` banks the scores. It needs
 a complete and fresh build, and refuses while a source is newer.
 
+If a function fell because a header has a name more or fewer, run `homm4 names-in-front --write`, for the
+campaign editor `homm4 --image editor names-in-front --write`: the compiler is told the number, and
+the name stays. After it the exact links are measured again.
+
 A function that fell without a change of its own text keeps its MAX. That is no
 reason to refuse a lane. Report it only if MAX falls.

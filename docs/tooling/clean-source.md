@@ -20,7 +20,7 @@ homm4 --image editor clean --verify          # the same checks for the campaign 
  src/  include/  vendor/ ------- comments, claims, blank lines --+
  map-scripts/ ----------------- as it is ------------------------+
  units.toml  link-order.tsv  link.py  vendor.py --> CMakeLists --+--> build/clean/ --publish--> source-complete-3.0
- config/exact/*.tsv -------------------> cmake/exact-link/ ------+         |
+ config/exact/*.tsv ----> cmake/exact-link/, names-in-front.tsv -+         |
  projects.py --------------------------> *.dsw, *.dsp -----------+         |
  units.editor.toml  the editor's link --> CMakeLists, tables ----+         |
  docs/ --------------------------------> guide pages ------------+       verify --> build/clean-exact/
@@ -110,7 +110,13 @@ follows that of the compiler. `cmake/vc6-wine.py` knows both programs (`PROGRAMS
 ## The exact build
 
 It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker,
-some lines, and at its end the exact link.
+some lines, the number of names in front, and at its end the exact link.
+
+The units of `config/exact/names-in-front.tsv` are compiled there by [the copy of the compiler that counts more names in front of
+them](../reference/names-in-front.md), by the same code: `names_in_front.py` of the core goes over as `tools/heroes4/names_in_front.py`, the table as
+`cmake/names-in-front.tsv`, that of the campaign editor as `cmake/campaign_editor/names-in-front.tsv`, and `counting()` in `cmake/vc6-wine.py` asks them for each
+source. The usual build has no part of it, so the functions in the column `turns` are not the original's there. `docs/exact-build.md` of the
+branch says how many these are; the command writes the number (`filled` in [build_files.py](../../scripts/homm4/clean/build_files.py)).
 
 The link is the one of `homm4 link --exact`, by the same code: [exact_link.py](../../scripts/homm4/core/exact_link.py) of the core
 goes over as it is, as `tools/heroes4/exact_link.py`, and `cmake/vc6-wine.py` calls it where the game is linked. The tables of

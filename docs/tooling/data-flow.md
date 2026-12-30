@@ -18,6 +18,7 @@ and it is the only writer of its output.
                                                                                |
  src/  include/  vendor/                                                       |
  units.toml  source-times.tsv ---- cc ---------> objdiff/base/UNIT.obj         |
+ exact/names-in-front.tsv -----------+                |                        |
                                      |                |                        |
                                    claims ------> gen/claims/UNIT.tsv          |
                                                       |                        |
@@ -36,6 +37,15 @@ and it is the only writer of its output.
  match_baseline.tsv  <------------ status update <----+
  docs/scores.md  <-----------------------+--- link_state.tsv <--- link-diff --write
                                          +--- docs/cleanup/levers.md
+```
+
+`homm4 names-in-front --write` compiles the units with a function below 100 again, each with 0 to 63 names more, and writes what `cc`
+tells the compiler of them ([the page](../reference/names-in-front.md)):
+
+```
+ src/  include/  units.toml ------ names-in-front --> told/trial/UNIT/N/UNIT.obj     compared and thrown away
+ objdiff/raw/  gen/symbol_names.tsv ---+
+                                       +------------> exact/names-in-front.tsv
 ```
 
 Beside it, and only when `homm4 sema shape` asks for it:

@@ -68,7 +68,8 @@ what comes in, and its first check finds old types that are left. Write the
 engine's names when you resolve a conflict.
 
 What the exact build alone needs (`docs/exact-build.md`, the tables of
-`cmake/exact-link` and `cmake/campaign_editor/exact-link`, `tools/compare.py`)
+`cmake/exact-link` and `cmake/campaign_editor/exact-link`, the two
+`names-in-front.tsv` beside them with `tools/heroes4/names_in_front.py`, `tools/compare.py`)
 stays out of the engine: remove it again when the merge brings it.
 
 On conflicts, keep the intent of both changes. Adapt source fixes to engine

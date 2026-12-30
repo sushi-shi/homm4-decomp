@@ -3825,6 +3825,10 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 //                            0 1 2 3 4
 //
 //     S the shooter, # the wall, T the target
+//
+// own_step is the last step that still touches the shooter. In a footprint of 1 or 2 cells the
+// first step can lie outside already, and it would stay 0, so that no wall blocked a shot towards
+// higher rows. But no creature and no hero has a footprint of less than 3.
 VA(0x0056ff60, 0x3e2)
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,

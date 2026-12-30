@@ -1,7 +1,7 @@
 // How hard a game or a map is.
 //
-// Evidence: five numbers; get_monster_difficulty has a factor for each. The names of the constants
-// are ours, after the words that the game shows: Novice, Intermediate, Advanced, Expert, Champion.
+// Evidence: five numbers; get_monster_difficulty has a factor for each. The constants
+// have the words that the game shows: Novice, Intermediate, Advanced, Expert, Champion.
 #ifndef DIFFICULTY_H
 #define DIFFICULTY_H
 

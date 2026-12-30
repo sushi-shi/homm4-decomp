@@ -51,7 +51,7 @@ protected:
 	t_counted_ptr<t_text_window> m_damage_text;
 	t_counted_ptr<t_text_window> m_health_text;
 	t_luck_icon_window*          m_luck_icon;
-	t_counted_ptr<t_text_window> m_spell_points_text;
+	t_counted_ptr<t_text_window> m_mana_text;
 	t_morale_icon_window*        m_morale_icon;
 	t_counted_ptr<t_text_window> m_movement_text;
 	t_counted_ptr<t_text_window> m_name_text;

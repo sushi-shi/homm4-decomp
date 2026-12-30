@@ -5,7 +5,7 @@
 
 #include "town_type.h"
 
-// Evidence: the names of the constants are ours, after what the function returns for them.
+// Evidence: the names say what get_alignment_relationship returns for them.
 enum t_alignment_relationship
 {
 	k_alignment_same,

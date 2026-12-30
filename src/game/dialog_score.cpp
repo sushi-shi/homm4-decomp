@@ -144,7 +144,7 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 }
 
 DATA_AT(0x00ab9ce0)
-static t_external_string const k_text_save_problem("high_score_save_problem.misc");
+static t_external_string const k_text_high_score_save_problem("high_score_save_problem.misc");
 
 VA(0x006f51d0, 0x2ca)
 void t_score_dialog::ok_clicked(t_button* button)
@@ -166,7 +166,7 @@ void t_score_dialog::ok_clicked(t_button* button)
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem);
+			ok_dialog(k_text_high_score_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 

@@ -65,11 +65,11 @@ t_bitmap_group_cache g_army_layout("dialog.army.layout");
 DATA_AT(0x00a99df0)
 t_button_cache g_dismiss_button("button.dismiss");
 DATA_AT(0x00a99de0)
-static t_button_cache g_move_down_button("button.move_down");
+static t_button_cache k_move_down_button("button.move_down");
 DATA_AT(0x00a99dd0)
-static t_button_cache g_move_tombstone_down_button("button.move_tombstone_down");
+static t_button_cache k_move_tombstone_down_button("button.move_tombstone_down");
 DATA_AT(0x00a99dc0)
-static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
+static t_button_cache k_move_tombstone_up_button("button.move_tombstone_up");
 DATA_AT(0x00a99da8)
 t_external_string const k_text_not_applicable("not_applicable.dialog");
 DATA_AT(0x00a99da0)
@@ -157,7 +157,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_selected_window = NULL;
 	m_backpack_offset = 0;
 	m_selected_slot = -1;
-	m_army_is_active = false;
+	m_is_army_active = false;
 	m_potions_are_hidden = false;
 
 	t_screen_point  origin(0, 0);
@@ -182,7 +182,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_creature_background = new t_bitmap_layer_window(layer, origin, this);
 	m_creature_windows.push_back(m_creature_background.get());
 	rect = m_bitmaps->find("creature_box")->get_rect() - position;
-	m_model_window = new t_combat_model_window(rect, m_creature_background);
+	m_combat_model_window = new t_combat_model_window(rect, m_creature_background);
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifact_windows[slot] = NULL;
 }
@@ -419,10 +419,10 @@ void t_army_dialog_base::create_icons()
 	create_artifact_icons();
 	create_skill_icons();
 	rect = m_bitmaps->find("scrollbar")->get_rect();
-	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
-	m_scrollbar->set_position(0);
-	m_scrollbar->set_limits(0, 0);
-	m_scrollbar->set_handler(bound_handler(*this, &t_army_dialog_base::scrollbar_move));
+	m_backpack_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
+	m_backpack_scrollbar->set_position(0);
+	m_backpack_scrollbar->set_limits(0, 0);
+	m_backpack_scrollbar->set_handler(bound_handler(*this, &t_army_dialog_base::scrollbar_move));
 }
 
 // The buttons of the dialog and their keys: Enter closes, the three formations, dismissing and
@@ -491,12 +491,12 @@ void t_army_dialog_base::create_buttons()
 	m_move_up_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_up_clicked));
 	set_help(m_move_up_button, help, "move_army_up");
 	m_move_up_button->add_hotkey(t_key_event(k_key_up));
-	m_move_tombstone_up_button = new t_button(g_move_tombstone_up_button.get(), position, this, "");
+	m_move_tombstone_up_button = new t_button(k_move_tombstone_up_button.get(), position, this, "");
 	m_move_tombstone_up_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_up_clicked));
 	set_help(m_move_tombstone_up_button, help, "move_army_up");
 	m_move_tombstone_up_button->add_hotkey(t_key_event(k_key_up));
 	position = m_bitmaps->find("move_army_down")->get_rect().top_left();
-	m_move_down_button = new t_button(g_move_down_button.get(), position, this, "");
+	m_move_down_button = new t_button(k_move_down_button.get(), position, this, "");
 	m_move_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_down_button, help, "move_army_down");
 	m_move_down_button->add_hotkey(t_key_event(k_key_down));
@@ -504,7 +504,7 @@ void t_army_dialog_base::create_buttons()
 	m_move_garrison_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_garrison_down_button, help, "move_army_down");
 	m_move_garrison_down_button->add_hotkey(t_key_event(k_key_down));
-	m_move_tombstone_down_button = new t_button(g_move_tombstone_down_button.get(), position, this, "");
+	m_move_tombstone_down_button = new t_button(k_move_tombstone_down_button.get(), position, this, "");
 	m_move_tombstone_down_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::move_down_clicked));
 	set_help(m_move_tombstone_down_button, help, "move_army_down");
 	m_move_tombstone_down_button->add_hotkey(t_key_event(k_key_down));
@@ -606,23 +606,23 @@ void t_army_dialog_base::create_hero_artifact_icons()
 	t_screen_point  offset;
 	t_screen_point  highlight_offset;
 	t_screen_rect   highlight_rect;
-	t_bitmap_layer* highlight = m_inventory_bitmaps->find("artifact_highlight");
+	t_bitmap_layer* highlight = m_hero_inventory_bitmaps->find("artifact_highlight");
 	t_artifact_slot slot;
 
-	highlight_offset = highlight->get_rect().top_left() - m_inventory_bitmaps->find("head")->get_rect().top_left();
+	highlight_offset = highlight->get_rect().top_left() - m_hero_inventory_bitmaps->find("head")->get_rect().top_left();
 	offset = to_client(m_hero_inventory->get_screen_rect().top_left());
 	for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_screen_rect rect;
 		std::string   name = get_keyword(slot);
 
-		highlight_rect = m_inventory_bitmaps->find(name)->get_rect() + offset;
+		highlight_rect = m_hero_inventory_bitmaps->find(name)->get_rect() + offset;
 		if (m_slot_highlights[slot] != NULL)
 			m_slot_highlights[slot]->close();
 		m_slot_highlights[slot] =
 			new t_bitmap_layer_window(highlight, highlight_rect.top_left() + highlight_offset, this, false);
 		m_slot_highlights[slot]->set_visible(false);
-		rect = m_inventory_bitmaps->find(name)->get_rect();
+		rect = m_hero_inventory_bitmaps->find(name)->get_rect();
 		if (m_artifact_windows[slot])
 			m_artifact_windows[slot]->close();
 		m_artifact_windows[slot] = new t_drag_artifact_source(rect, slot, this, m_hero_inventory);
@@ -708,10 +708,10 @@ void t_army_dialog_base::create_text_boxes()
 	m_hit_points_text->set_center_vertical();
 	m_hit_points_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("move_text")->get_rect();
-	m_move_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
-	m_move_text->set_center_horizontal();
-	m_move_text->set_center_vertical();
-	m_move_text->set_drop_shadow(true, shadow_color);
+	m_movement_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
+	m_movement_text->set_center_horizontal();
+	m_movement_text->set_center_vertical();
+	m_movement_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("speed_text")->get_rect();
 	m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color);
 	m_speed_text->set_center_horizontal();
@@ -862,7 +862,7 @@ void t_army_dialog_base::update_statistics()
 	int max_movement = army.get_max_movement(stack);
 	int movement = army.get_movement(stack);
 
-	m_move_text->set_text(format_string("%i\n(%i)", movement / k_basic_terrain_cost, max_movement / k_basic_terrain_cost));
+	m_movement_text->set_text(format_string("%i\n(%i)", movement / k_basic_terrain_cost, max_movement / k_basic_terrain_cost));
 	m_speed_text->set_text(format_string("%i", stack.get_speed(army)));
 
 	int shots = stack.get_shots();
@@ -979,8 +979,8 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				else
 					help_text = get_element_help("shared", "show_experience_full");
 				m_experience_icon->set_right_click_text(help_text);
-				m_inventory_bitmaps = get_inventory_bitmap(hero);
-				m_hero_inventory->set_bitmap(m_inventory_bitmaps->find("background"), false);
+				m_hero_inventory_bitmaps = get_inventory_bitmap(hero);
+				m_hero_inventory->set_bitmap(m_hero_inventory_bitmaps->find("background"), false);
 				m_hero_inventory->update_size();
 				m_portrait_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::biography_click));
 				m_portrait_button->set_right_click_text(hero->get_biography());
@@ -994,7 +994,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				set_skill_icons(creature->get_creature_type());
 				m_name_text->set_text(format_string("%i ", stack.get_number()) + stack.get_name(false));
 				m_creature_text->set_text(creature->get_traits().help_text);
-				m_model_window->set(creature->get_creature_type());
+				m_combat_model_window->set(creature->get_creature_type());
 				m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));
 				if (stack.can_cast_spells())
 					m_spellbook_button->set_visible(true);
@@ -1174,13 +1174,13 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 
 	if (count > k_backpack_size)
 	{
-		m_scrollbar->set_visible(true);
-		m_scrollbar->set_limits(0, (count - k_backpack_size + 1) / 2);
+		m_backpack_scrollbar->set_visible(true);
+		m_backpack_scrollbar->set_limits(0, (count - k_backpack_size + 1) / 2);
 	}
 	else
 	{
 		m_backpack_offset = 0;
-		m_scrollbar->set_visible(false);
+		m_backpack_scrollbar->set_visible(false);
 	}
 	if (hero != NULL)
 	{
@@ -1469,7 +1469,7 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 	update_artifacts();
 }
 
-// Retail bug: only the arrow keys set m_army_is_active. After a click in the other row, or if the
+// Retail bug: only the arrow keys set m_is_army_active. After a click in the other row, or if the
 // dialog opened with a creature of the army, the first arrow key goes on in the wrong row, and
 // behind its first creature.
 //
@@ -1497,17 +1497,17 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_right])
 		{
-			if (m_army_is_active && m_army_window != NULL)
+			if (m_is_army_active && m_army_window != NULL)
 			{
 				if (m_army_window->select_next())
 				{
-					m_army_is_active = false;
+					m_is_army_active = false;
 					m_creature_window->select_first_valid(0, false);
 				}
 			}
 			else if (m_creature_window->select_next() && m_army_window != NULL)
 			{
-				m_army_is_active = true;
+				m_is_army_active = true;
 				m_army_window->select_first_valid(0, false);
 			}
 		}
@@ -1517,17 +1517,17 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_left])
 		{
-			if (m_army_is_active && m_army_window != NULL)
+			if (m_is_army_active && m_army_window != NULL)
 			{
 				if (m_army_window->select_prev())
 				{
-					m_army_is_active = false;
+					m_is_army_active = false;
 					m_creature_window->select_first_valid(t_creature_array::k_size - 1, true);
 				}
 			}
 			else if (m_creature_window->select_prev() && m_army_window != NULL)
 			{
-				m_army_is_active = true;
+				m_is_army_active = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
 		}

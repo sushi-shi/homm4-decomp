@@ -360,7 +360,7 @@ warning of clang:integer-division	src/game/ai_value.cpp	*	Retail bug, with a rem
 warning of clang:integer-division	src/game/player.cpp	*get_nobility_bonus() / 100;	Retail bug, with a remark there.
 warning of clang:integer-division	src/game/angle.cpp	*distance.y / 2*	Half a pixel is lost, which no player can see.
 warning of clang:integer-division	src/game/combat_model_window.cpp	position.y = *	Half a pixel is lost, which no player can see.
-warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (data->*	The bits of a second make whole bytes.
+warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (abstract_sound->*	The bits of a second make whole bytes.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;*	The debug build of 2002 constructs it: without it one call is missing there.
 assignment in a condition	src/game/ai_value.cpp	*(at_sea = effect.affects_sea())*	So it stays without a value where affects_land() is false. That is what the game does, and the remark there says what comes of it.
 bare number:in code	*	*convert_to_16_bit(*	A color: red, green and blue of 0 to 255.
@@ -530,7 +530,7 @@ bare number:in code	src/game/dialog_campaign.cpp	size = 3;	The number of the pic
 bare number:in code	src/game/dialog_campaign.cpp	time = m_voice_over_time * 1000;	From seconds to milliseconds.
 bare number:in code	src/game/dialog_campaign.cpp	m_voice_text->set_scroll_position(20);	In pixels.
 bare number:in code	src/game/dialog_campaign.cpp	int volume = get_sound_volume() - 700;	In hundredths of a decibel: the music stays below the voice.
-bare number:in code	src/game/dialog_campaign.cpp	/ (data->get_bits_per_sample() * *	The bits of a byte.
+bare number:in code	src/game/dialog_campaign.cpp	/ (abstract_sound->get_bits_per_sample() * *	The bits of a byte.
 bare number:in code	src/game/sound.cpp	*wBitsPerSample / 8 * *	The bits of a byte.
 bare number:in code	src/game/dialog_caravan_view.cpp	add_caravans_for_town(town, -1000);	A number that no player has: nobody is left out.
 bare number:in code	src/game/dialog_combat_creature.cpp	create_text_window(*, 16, *	The height of the font.
@@ -664,6 +664,7 @@ declared in a source	src/game/*	k_text_*	can_cast and adventure_frame define the
 device for the inliner:only set	src/game/combat_obstacle_placer.cpp	t_map_point_2d *old_offset(-1, -1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 assignment in a condition	src/game/adv_blacksmith.cpp	if ((value = ai_value_of_artifact(query) / cost) > 0.0f)	The value is a variable of the function and goes into the list. The game stores it and compares what it has stored.
 score in a comment:in evidence	include/game/artifact_props.h	*	The text of the game for the artifact.
+score in a comment	src/game/army.cpp	*for 5% of it*	What the computer player weighs, not how much is equal.
 score in a comment	src/game/creature.cpp	*44% for a novice.	What the player meets, not how much is equal.
 enum kept as int	src/game/army.cpp	*::execute_script/index: *	An index of the array; the debug build copies the parameter.
 enum kept as int	src/game/combat_window.cpp	*_texture/index: *	An index of the array; the debug build has room for the copy.

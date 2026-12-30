@@ -746,9 +746,9 @@ void t_army_mover::mark_eluded_armies()
 }
 
 DATA_AT(0x00a99f18)
-static t_external_string const k_stealth_singular("stealth_use_singular.misc");
+static t_external_string const k_text_stealth_use_singular("stealth_use_singular.misc");
 DATA_AT(0x00a99f00)
-static t_external_string const k_stealth_plural("stealth_use_plural.misc");
+static t_external_string const k_text_stealth_use_plural("stealth_use_plural.misc");
 
 VA(0x00546720, 0x2aa)
 void t_army_mover::report_stealth()
@@ -768,9 +768,9 @@ void t_army_mover::report_stealth()
 			replacer.add_hero(m_stealth_experience[i].hero);
 		}
 		if (m_stealth_experience.size() == 1)
-			text = replacer(k_stealth_singular);
+			text = replacer(k_text_stealth_use_singular);
 		else
-			text = replacer(k_stealth_plural);
+			text = replacer(k_text_stealth_use_plural);
 		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->open();

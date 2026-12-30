@@ -478,7 +478,7 @@ private:
 template <t_script_action_type t_type, class t_expression>
 t_editor_script_set_variable<t_type, t_expression>::t_editor_script_set_variable(std::string const& variable_name,
                                                                                  std::unique_ptr<t_expression> expression)
-	: t_editor_script_set_variable_base(variable_name), m_expression_ptr(expression)
+	: t_editor_script_set_variable_base(variable_name), m_expression_ptr(std::move(expression))
 {
 }
 

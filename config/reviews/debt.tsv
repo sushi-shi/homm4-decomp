@@ -324,7 +324,7 @@ true or false as number	src/game/panic.cpp	*== false*	The game's code compares w
 true or false as number	src/game/adventure_object_memory_cache.cpp	*is_empty(global_id) == true*	The debug build of 2002 has its length only with it.
 true or false as number	src/game/campaign_file.cpp	*name.empty() == true*	The debug build of 2002 has its length only with it.
 true or false as number	src/game/cross_campaign_carryover.cpp	*name.empty() == true*	The same function as in campaign_file, where the debug build of 2002 has its length only with it.
-true or false as number	src/game/override_input_handler.cpp	*flags[[]?] != true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/override_input_handler.cpp	*flags[[]*] != true*	The debug build of 2002 has its length only with it.
 true or false as number	src/game/adventure_map.cpp	*team_is_human[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
 true or false as number	src/game/battlefield.cpp	*memset(result, *k_direction_count)*	Fills an array of bool.
 true or false as number	include/game/abstract_tile.h	*m_has_rock_terrain_transition(false)*	A field of one bit.

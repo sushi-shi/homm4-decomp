@@ -796,6 +796,10 @@ that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the chara
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 Of two names with the same place the one declared later comes first.
 
+A variable of the editor that does not stand where the original has it is a question to its name, or to the headers in front of the unit if
+it is a guard. [The page of the exact link](../todos/order-of-sections.editor.md#uninitialized-variables) lists them all by unit, and until
+they are answered [the exact link](../reference/exact-link.md#uninitialized-variables) tells LINK the places.
+
 ### Names and scopes from the programs without `/Yu`
 
 Complete has only two units without `/Yu`. But the 1.0 of March 2002, the 1.1 of July and all campaign editors were compiled

@@ -34,13 +34,19 @@ What the copies have otherwise is only in the tables of the objects:
                 needs it.
     data        The same for strings, tables, type information and the records of the exceptions.
                 To drop it: mostly the same reasons, since these follow the functions that need them
+    bss         The compiler puts the uninitialized variables of a unit into one section, by a hash of their names. The guard `$S30` of
+                a static in a function has a number in its name that counts what was declared in front. So a variable of ours whose name
+                is not the original's, or a guard behind other headers, stands at another offset. Those of config/exact/bss.tsv get the
+                original's (homm4.build.bss), where the length of the section follows from what stands behind it. LINK places the common
+                variables, those of inline functions, in the order in which the objects name them, and a row says that order.
+                To drop it: the names of the variables and the declarations in front of the unit (docs/matching/README.md)
     mark        This kind changes a byte of an object and no order. Of the classes of a unit that have a base twice the compiler calls
                 at most one ambiguous in its ??_R3, the one whose record lay lowest in its memory. Where our object has the mark on
                 another class than the original (config/exact/mark.tsv), the copy gets the original's attributes.
                 To drop it: nothing in the source says it; the place of the memory is chance (docs/matching/README.md)
 
-docs/todos/order-of-sections.md has the last two by unit, with what stands in front there and in ours. docs/reference/exact-link.md says
-more.
+docs/todos/order-of-sections.md has text, data and bss by unit, the first two with what stands in front there and in ours.
+docs/reference/exact-link.md says more.
 """
 from __future__ import annotations
 
@@ -55,9 +61,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import chosen, exact_page, link_diff, marks, merged, turns, vendor
+from homm4.build import bss, chosen, exact_page, link_diff, marks, merged, turns, vendor
 from homm4.build.link import IMAGE, name_source, stale
-from homm4.build.beside import Beside
+from homm4.build.beside import Beside, OurNames
 from homm4.build.laid import Laid
 from homm4.census import eh, loading
 from homm4.census import libraries as census
@@ -76,7 +82,7 @@ FOLDER = IMAGE.parent / "exact"
 TABLES = ROOT / image.path("config/exact")
 RESPONSE = IMAGE.with_suffix(".rsp").name
 FOLD, CHECKSUMS, ORDER, MARKS = (TABLES / name for name in (exact_link.FOLD, exact_link.CHECKSUMS, exact_link.ORDER, exact_link.MARKS))
-TURNS = TABLES / exact_link.TURNS
+TURNS, VARIABLES = TABLES / exact_link.TURNS, TABLES / exact_link.VARIABLES
 HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, "
         "homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.\n")
 if not image.IS_GAME:
@@ -92,6 +98,9 @@ side in ours and in the original, in the same order. rva is the place of the fir
 CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
 MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
 the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not."""
+BSS_HEAD = HEAD + """The uninitialized variables that stand elsewhere inside their object than in the original: rva is the place there.
+.bss: the unit's own variables. place is the offset there and was the one in ours; `-` is all of them, with their length.
+common: those that LINK places behind all objects. place and was are the numbers among those of the object."""
 ADVICE = f"`{image.command()} link --exact --write` renews the tables"
 
 
@@ -480,14 +489,14 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
     return found
 
 
-def order(fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str, str], list[str]]]:
+def order(laid: Laid, fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str, str], list[str]]]:
     """The rows of order.tsv, from the last exact link, and for the page the names of each row's block by (unit, section, name). A block
     is a run of sections of one name that stand side by side in the object and in the original, in the same order. The sections
     that make a longest row in order already stay, as few move as possible, and what moves is a row for each block of it. An adjustor
     without a place of its own has 0x0 as rva.
-    `fold`: every choice among equal functions, also those that fold.tsv leaves out because the stock LINK makes them by itself: each
-    says which copy of a unit stands where, and LINK's map does not."""
-    laid, rows, members = Laid(Beside(link_diff.Images(FOLDER))), [], {}
+    `laid`: the image of that link. `fold`: every choice among equal functions, also those that fold.tsv leaves out because the stock
+    LINK makes them by itself: each says which copy of a unit stands where, and LINK's map does not."""
+    rows, members = [], {}
     mine = laid.beside.mine
     where = {key: here for here, names in mine.names.items() for key in names}
     kept = {(unit, name): int(rva, 16) for rva, unit, name in fold}
@@ -496,6 +505,8 @@ def order(fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str
         found, functions, beside = defaultdict(list), [], defaultdict(dict)
         # The section of a virtual table begins with the pointer to the type information, 4 bytes in front of the name.
         into = {(symbol.section, exact_link.plain(symbol.name)): symbol.value for symbol in object_.symbols if symbol.section > 0}
+        if (number := exact_link.own_variables(object_)[0]) and (copy := FOLDER / f"base/{unit.unit}.obj").is_file():
+            into |= {(number, name): symbol.value for name, symbol in exact_link.own_variables(coff.Coff.read(copy))[1].items()}
         for number, section, name in parts(object_)[0]:
             beside[section].setdefault(name, len(beside[section]))      # its place among the sections of this name
             if section == ".text":
@@ -537,10 +548,14 @@ def came_true(doubts: Doubts) -> None:
     """Hold the image against the decisions: each function and table stands where the original has it. A choice among equal functions that
     is no longer needed does not show here, since LINK's map does not have the static functions that it merged; `needed` leaves it out
     when the table is made."""
-    where = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in link_diff.Images(FOLDER).symbols}
-    for table in (FOLD, CHECKSUMS, ORDER):
+    images = link_diff.Images(FOLDER)
+    where = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in images.symbols}
+    tables_ = dict.fromkeys((FOLD, CHECKSUMS, ORDER), where)
+    if VARIABLES.is_file():                             # LINK's map has no static variables
+        tables_[VARIABLES] = {name: here for here, names in OurNames(images).names.items() for name in names}
+    for table, where in tables_.items():
         for row in tsv.read(table):
-            if not int(row["rva"], 16):                 # an adjustor that LINK merged: it has no place of its own
+            if not int(row["rva"], 16) or row["name"] == exact_link.WHOLE:      # an adjustor that LINK merged: it has no place of its own
                 continue
             rva = where.get((row["unit"].rpartition("/")[2], row["name"]), where.get(("-", row["name"])))
             if rva is not None and rva != int(row["rva"], 16):
@@ -572,7 +587,8 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
     (FOLDER / RESPONSE).write_text("\n".join(lines) + "\n")
     print(f"[exact] fold: {sum(map(len, decisions.ranks.values())):,} functions where LINK would keep another copy, the original's goes "
           f"first; checksum: {sum(map(len, decisions.merged.values()))}; order: {sum(map(len, decisions.moved.values())):,} blocks of "
-          f"sections; mark: {sum(map(len, decisions.attributes.values()))} descriptors")
+          f"sections; bss: {sum(map(len, decisions.variables.values()))} variables; "
+          f"mark: {sum(map(len, decisions.attributes.values()))} descriptors")
 
 
 def link() -> tuple[int, str]:
@@ -627,10 +643,16 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            rows, members = order(decided.fold)
+            laid = Laid(Beside(link_diff.Images(FOLDER)))
+            rows, members = order(laid, decided.fold)
             changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "last", "behind", "was"], rows, ORDER_HEAD)
+            variables = bss.Variables(laid)
+            for line in variables.lines():
+                print(f"[exact] {line}")
+            if variables.rows or VARIABLES.is_file():
+                changed |= tsv.write(VARIABLES, bss.COLUMNS, variables.rows, BSS_HEAD)
             exact_page.write([row | {"names": members[row["unit"], row["section"], row["name"]]} for row in tsv.read(ORDER)],
-                             list(tsv.read(MARKS)) if MARKS.is_file() else [])
+                             list(tsv.read(MARKS)) if MARKS.is_file() else [], variables)
             if not changed:
                 break
     (FOLDER / IMAGE.with_suffix(".log").name).write_text(said + "\n")

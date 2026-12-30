@@ -208,7 +208,7 @@ def retail_tables() -> dict[str, bytes]:
 
 def exact_tables(there: str = EXACT_THERE) -> dict[str, bytes]:
     """What the exact link tells the linker: our tables with the columns that the link reads. The places in the original stay
-    here, except where the place is the number that the link writes. An image has the last two only if it needs them."""
+    here, except where the place is the number that the link writes. An image has the last three only if it needs them."""
     def rows(name: str, *columns: str) -> list[tuple[str, ...]]:
         return [tuple(row[column] for column in columns) for row in tsv.read(EXACT / name)]
 
@@ -233,6 +233,14 @@ def exact_tables(there: str = EXACT_THERE) -> dict[str, bytes]:
         found[f"{there}/{exact_link.TURNS}"] = table(["unit", "name"], rows(exact_link.TURNS, "unit", "name"),
             "Functions with the same code that lead to other such functions. The linker makes one of them or not by their order in its list.\n"
             f"These stand in front of all others of their length, in this order. {about}.")
+    if (EXACT / exact_link.VARIABLES).is_file():
+        found[f"{there}/{exact_link.VARIABLES}"] = table(["unit", "section", "name", "place", "was"],
+                                                         rows(exact_link.VARIABLES, "unit", "section", "name", "place", "was"),
+            "Variables without a value of their own, which have no byte in the program's file. The compiler sorts those of a file by their\n"
+            f"names, and these stand elsewhere in the original. {about}.\n"
+            "section: `.bss` for the variables of the file itself, where place is the offset and `-` stands for all of them, with their\n"
+            "length. `common` for those that the linker places behind all objects, where place is the number among those of the object.\n"
+            "was: the same in the object as the compiler writes it.")
     if (EXACT / exact_link.MARKS).is_file():
         found[f"{there}/{exact_link.MARKS}"] = table(["unit", "name", "original"], rows(exact_link.MARKS, "unit", "name", "original"),
             "Type information of classes that have the same base twice. In one object the compiler calls at most one such class ambiguous,\n"

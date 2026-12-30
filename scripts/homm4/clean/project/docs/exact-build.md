@@ -130,11 +130,19 @@ The command prints how many bytes are different and exits with an error.
 The exact build of the editor does the same as that of the game, with
 [tables of its own](../cmake/campaign_editor): the folder of its makers was
 `C:\Work\campaign_editor`, where the shared files of the game stood as copies,
-and it was built in November and December 2002. One table more is told to the
-linker, [turn.tsv](../cmake/campaign_editor/exact-link/turn.tsv). Some equal
-functions lead to other equal ones, and whether the linker makes one of them
-depends on which it meets first. The functions of this table go in front of
-all others of their length, in the order of the table.
+and it was built in November and December 2002. Two tables more are told to the
+linker:
+
+- [turn.tsv](../cmake/campaign_editor/exact-link/turn.tsv). Some equal
+  functions lead to other equal ones, and whether the linker makes one of them
+  depends on which it meets first. The functions of this table go in front of
+  all others of their length, in the order of the table.
+- [bss.tsv](../cmake/campaign_editor/exact-link/bss.tsv). The compiler sorts the
+  variables without a value of a file by their names, and for a static variable
+  in a function it makes a second one whose name has a number. Where a name of
+  ours is not the original's, or the number is another one, the variables stand
+  in another order. The copy of the object gives these the offsets that they
+  have in the original. No code and no data changes with it.
 
 Nobody changed the editor's file after the link, so the build writes no second
 one.

@@ -274,6 +274,12 @@ static void trim(t_attack_angle_list& angles, int movement)
 // creature of 3 cells that reaches 2 may stand 2 * 16 + 24 + 8 + 24 = 88 from another of 3 cells.
 // For one on a tower the size of the tower counts.
 //
+//      center of the creature                      center of the target
+//          @---------+-------------------+-----+---------@
+//          |   24    |      2 * 16       |  8  |   24    |
+//             half         the reach      half     half
+//           its size                     a cell  the size
+//
 // Evidence: the debug build constructs a fifth point behind is_gate() and has 8 bytes more for
 // locals than one point needs there.
 VA(0x0050c4e0, 0x781)

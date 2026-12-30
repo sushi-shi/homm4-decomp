@@ -251,6 +251,9 @@ void t_army_list_window::update()
 
 		// The strength grows with the logarithm of the experience: the bar is empty
 		// at 100 and full at 18,000.
+		//
+		//     experience   100   366   1342   4914   18000
+		//     bar          0     1/4   1/2    3/4    full
 		value = army->get_creatures().get_experience_value();
 		value = (log(value) - log(100.0)) * 1000.0;
 

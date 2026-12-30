@@ -419,6 +419,14 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int 
 
 // Retail bug: a grandmaster of Tactics reads past the table, in this function and the next, and
 // gets the 0.3 of k_value_of_ranged_attack in place of 1.0.
+//
+// What stands round k_tactics_values, for this and the other readers that leave the table:
+//
+//      index    -1  |  0    1    2    3    4  |  5   |  6 to 10
+//             ------+-------------------------+------+-----------------
+//              0.25 | 0.2  0.4  0.6  0.8  1.0 | 0.3  | k_generic_spells
+//
+// The spells are whole numbers and read as a float almost 0.
 inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_mastery tactics)
 {
 	return ai_bonus_for_morale(leadership + 1) * k_tactics_values[tactics + 1];

@@ -319,12 +319,15 @@ namespace
 		k_type_keywords, k_type_keywords + k_type_keyword_count, k_artifact_type_count, k_artifact_none);
 }
 
+// No such keyword. The name is ours.
+static t_artifact_level const k_artifact_level_none = t_artifact_level(-1);
+
 VA(0x0054f050, 0x3f)
 t_enum_map<t_artifact_level> const& get_level_map()
 {
 	DATA_AT(0x00a9a178)
 	static t_enum_map<t_artifact_level> const level_map(
-		k_level_keywords, k_level_keywords + k_level_keyword_count, k_artifact_level_count, t_artifact_level(-1));
+		k_level_keywords, k_level_keywords + k_level_keyword_count, k_artifact_level_count, k_artifact_level_none);
 
 	return level_map;
 }

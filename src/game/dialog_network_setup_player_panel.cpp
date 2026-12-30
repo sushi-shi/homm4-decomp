@@ -64,7 +64,7 @@ t_network_setup::t_player_panel::t_player_panel()
 	m_is_local = false;
 	m_is_ready = false;
 	m_is_visible = true;
-	m_network_id = 0;
+	m_network_id = k_no_network_player;
 	m_name_window = NULL;
 	m_name_background = NULL;
 	m_team_color_window = NULL;
@@ -497,7 +497,7 @@ void t_network_setup::t_player_panel::set_human(bool is_human)
 	if (!is_human)
 	{
 		m_name_window->set_text(k_text_computer);
-		m_network_id = 0;
+		m_network_id = k_no_network_player;
 		m_is_local = false;
 	}
 	else

@@ -169,7 +169,7 @@ void t_network_setup::initialize(t_window* parent)
 	if (m_is_host)
 		m_host_id = get_network_manager()->get_local_player_id();
 	else
-		m_host_id = 0;
+		m_host_id = k_no_network_player;
 	m_player_count = 0;
 	m_difficulty = k_difficulty_intermediate;
 	m_local_panel = NULL;
@@ -637,7 +637,7 @@ void t_network_setup::create_kick_buttons()
 		m_kick_buttons[i] = button;
 		m_player_windows[i]->set_visible(false);
 		m_kick_buttons[i]->set_visible(false);
-		m_player_ids[i] = 0;
+		m_player_ids[i] = k_no_network_player;
 		if (!m_is_host)
 			m_kick_buttons[i]->enable(false);
 	}
@@ -1253,7 +1253,7 @@ void t_network_setup::update_player_list()
 	{
 		m_player_windows[i]->set_visible(false);
 		m_kick_buttons[i]->set_visible(false);
-		m_player_ids[i] = 0;
+		m_player_ids[i] = k_no_network_player;
 	}
 	peer->lock(false);
 }

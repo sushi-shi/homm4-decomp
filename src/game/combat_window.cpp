@@ -719,13 +719,13 @@ void t_combat_window::initialize()
 		else
 		{
 			m_is_networked_combat = false;
-			m_remote_opponent_player_id = 0;
+			m_remote_opponent_player_id = k_no_network_player;
 		}
 	}
 	else
 	{
 		m_is_networked_combat = false;
-		m_remote_opponent_player_id = 0;
+		m_remote_opponent_player_id = k_no_network_player;
 	}
 	frame->get_map_window()->enable_animation(false);
 	t_game_application::set_cursor_visible(false);

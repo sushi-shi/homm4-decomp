@@ -293,7 +293,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 	int                   i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	unsigned long                                last_id = k_no_network_player;
 
 	for (i = 0; i < count; i++)
 	{
@@ -334,7 +334,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 	int i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	unsigned long                                last_id = k_no_network_player;
 
 	for (i = 0; i < count; i++)
 	{

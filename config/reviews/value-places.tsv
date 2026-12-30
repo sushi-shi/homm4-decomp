@@ -1598,7 +1598,7 @@ local scale_bitmap_layer::row_num	0	-	1	geometry
 local scale_bitmap_layer::y	0	-	1	geometry	
 local select_skill_from_set::choice	0	-	1	number	
 local set_alignment::count	0	-	1	number	
-local set_loaded_game_players::last_id	0	-	1	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+local set_loaded_game_players::last_id	0	-	1	named	k_no_network_player
 local set_pixel_masks::bit	0	-	3	number	
 local set_pixel_masks::bit	32768	-	1	number	
 local should_retreat::time	2	-	1	number	
@@ -3363,7 +3363,7 @@ member t_combat_path_data::cost	0	-	5	amount	cost
 member t_combat_path_data::direction	1	-	1	arithmetic	odd directions are diagonal steps
 member t_combat_path_map::m_footprint_size	0	-	1	geometry	size of the footprint
 member t_combat_spell::m_backpack_index	-1	-	1	index	-1: not from the backpack
-member t_combat_window::m_remote_opponent_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_combat_window::m_remote_opponent_player_id	0	-	2	named	k_no_network_player
 member t_composite_transition_mask::m_columns	4294967295	-	1	arithmetic	all bits of a column
 member t_counted_object::m_reference_count	0	-	3	number	references
 member t_creature::m_fraction	0	-	4	number	1/256 of a creature
@@ -3629,15 +3629,15 @@ member t_network_join::m_selected_row	0	-	1	geometry
 member t_network_join::m_server_ids	0	-	1	named	k_no_server
 member t_network_manager::m_async_operation	0	-	2	named	k_no_async_operation
 member t_network_manager::m_host_search_operation	0	-	2	named	k_no_async_operation
-member t_network_manager::m_local_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_network_manager::m_local_player_id	0	-	2	named	k_no_network_player
 member t_network_manager::t_partial_message::bytes_left	0	-	1	geometry	
-member t_network_peer::m_host_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_network_peer::m_host_player_id	0	-	2	named	k_no_network_player
 member t_network_peer::m_player_name	0	-	1	number	end of a text
-member t_network_setup::m_host_id	0	-	1	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_network_setup::m_host_id	0	-	1	named	k_no_network_player
 member t_network_setup::m_player_count	0	-	2	amount	
-member t_network_setup::m_player_ids	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_network_setup::m_player_ids	0	-	2	named	k_no_network_player
 member t_network_setup::t_player_panel::m_alignment	0	-	6	index	first choice in the list of alignments
-member t_network_setup::t_player_panel::m_network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_network_setup::t_player_panel::m_network_id	0	-	2	named	k_no_network_player
 member t_new_map_dialog::m_selected_item	0	-	1	index	first of a list
 member t_new_map_dialog::m_top_line	0	-	3	index	first line
 member t_new_map_options_dialog::m_team_numbers	-1	-	1	named	k_no_team_number
@@ -3788,12 +3788,12 @@ member t_player::m_fractional_funds	256	-	1	arithmetic
 member t_player::m_funds	0	-	18	number	
 member t_player::m_last_event_tick	0	-	1	number	no tick yet
 member t_player::m_lighthouse_count	0	-	1	number	
-member t_player::m_network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_player::m_network_id	0	-	2	partly	k_no_network_player; set_to_local_computer stands in player.h, which does not read network_manager.h
 member t_player::m_obelisk_counts	0	-	3	number	
 member t_player::m_quests_completed	0	-	1	number	
 member t_player::m_team	-1	-	17	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_player::m_team	0	-	2	number	start value; teams of new players count on from it
-member t_player_setup::network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_player_setup::network_id	0	-	2	named	k_no_network_player
 member t_playing_sound::m_priority	0	-	1	number	lowest priority
 member t_playing_sound::m_type	0	-	3	number	only ever 0, and nobody asks for the type
 member t_production_option::count	0	-	1	number	

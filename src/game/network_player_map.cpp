@@ -20,7 +20,7 @@ t_network_player_map::t_network_player_map(t_player_setup const* setups)
 
 	for (int i = 0; i < k_max_players; i++)
 	{
-		if (setups[i].network_id == 0 || setups[i].network_id == local_id)
+		if (setups[i].network_id == k_no_network_player || setups[i].network_id == local_id)
 			continue;
 		insert(value_type(setups[i].color, setups[i].network_id));
 	}

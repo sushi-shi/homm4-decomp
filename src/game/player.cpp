@@ -126,7 +126,7 @@ void t_player::common_construct()
 
 	m_local = true;
 	m_lighthouse_count = 0;
-	m_network_id = 0;
+	m_network_id = k_no_network_player;
 	m_armies = new t_army_array;
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;

@@ -25,7 +25,7 @@ bool g_network_log_enabled = false;
 
 VA(0x007aa580, 0x240)
 t_network_peer::t_network_peer(t_message_handler handler, void* context)
-	: m_host_player_id(0)
+	: m_host_player_id(k_no_network_player)
 {
 	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Peer, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Peer,
 	                                  reinterpret_cast<void**>(&m_peer));

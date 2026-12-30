@@ -28,6 +28,10 @@ class t_network_peer;
 // DPNID_ALL_PLAYERS_GROUP. The name is ours.
 unsigned long const k_all_network_players = 0;
 
+// The number of nobody, or of nobody yet: DirectPlay gives no player the number of all. The name is
+// ours.
+unsigned long const k_no_network_player = 0;
+
 // Hears what happens to a connection.
 //
 // Evidence: the type information has the class. In the debug build t_network_session has functions

@@ -42,7 +42,7 @@ t_obstacle_tool_options_dialog::t_obstacle_tool_options_dialog(t_obstacle_tool_o
 	onClick(IDC_FILL_OBSTACLE_AREA, &t_obstacle_tool_options_dialog::on_fill_clicked);
 }
 
-// The buttons of the template are as large as the pictures. Words need more room:
+// The buttons of the template have the size for pictures. Words need more room:
 //
 //     [#]  (i)  [+][-]       [Fill] [Info] [Mark] [Clear]
 void t_obstacle_tool_options_dialog::set_pictures(std::vector<Image> pictures)

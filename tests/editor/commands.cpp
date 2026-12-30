@@ -514,8 +514,15 @@ namespace
 		view.releaseButton(MouseButton::Left);
 		session.desktop.pressKey({ Key('F'), kControl });
 		check(window.boxes().find_box().selected() == index && view.selected() == ids[0], "Ctrl+F did not find the type.");
-		// Retail bug: F2 with a new search passes the last object.
-		window.set_find_index(index);
+		// The menu asks for the type.
+		view.select(-1);
+		session.player.then([&](Dialog& dialog) {
+			auto& list = dialog.get<List>(1'200);
+
+			check(list.count() == i32(names.size()) && list.selected() == index, "The question has other types.");
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_FIND_OBJECT_TYPE) && view.selected() == ids[0], "The menu did not find the type.");
 		session.player.then(expect("Save changes to", IDNO));
 		check(window.command(ID_FILE_CLOSE) && !window.command(ID_EDIT_FIND_NEXT), "The search works without a map.");
 	}

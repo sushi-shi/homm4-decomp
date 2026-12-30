@@ -63,6 +63,7 @@ namespace
 	i32 const k_player_commands[k_player_color_count] = {
 	    ID_PLAYER_RED, ID_PLAYER_BLUE, ID_PLAYER_GREEN, ID_PLAYER_ORANGE, ID_PLAYER_PURPLE, ID_PLAYER_TEAL, ID_PLAYER_GRAY};
 
+
 	enum : i32
 	{
 		ID_FILE_MRU_FILE2 = ID_FILE_MRU_FIRST + 1,
@@ -159,9 +160,8 @@ namespace editor
 		auto program = read_program();
 
 		m_icon = load_artwork(program, m_toolbar);
-		if (!program.empty())
-			m_area.set_obstacle_pictures(editorresources::readButtonPictures(
-				std::move(program), { 430, 417, 414, 415 })); // IDI_FILL_OBSTACLE_AREA, IDB_OBSTACLE_BRUSH_INFO, _PAINT_, _ERASE_
+		m_area.set_obstacle_pictures(editorresources::readButtonPictures(
+			std::move(program), { IDI_FILL_OBSTACLE_AREA, IDB_OBSTACLE_BRUSH_INFO, IDB_PAINT_OBSTACLE_AREA, IDB_ERASE_OBSTACLE_AREA }));
 		m_toolbar.setBox(ID_TOOLS_PLAYER, m_boxes.player_box(), k_tool_bar_box_width);
 		m_toolbar.setBox(ID_EDIT_FIND_OBJECT_TYPE, m_boxes.find_box(), k_tool_bar_box_width);
 		m_toolbar.show();
@@ -285,6 +285,9 @@ namespace editor
 			return k_window_title;
 		std::string title = m_document->has_map() ? m_document->map().get_map_name() : std::string();
 
+		if (title.empty() && !m_document->multiple())
+			title = dialogs::textOfPath(m_document->name());
+
 		if (m_document->multiple())
 			title = m_document->multiple()->get_name() + (title.empty() ? "" : " / ") + title;
 		if (m_document->modified())
@@ -359,6 +362,7 @@ namespace editor
 		}
 		insert(std::make_unique<t_document>(std::move(campaign), absolute));
 		get_settings().add_recent_file(absolute);
+		save_in_page();
 	}
 
 	void t_editor_window::insert(std::unique_ptr<t_document> document)
@@ -522,6 +526,7 @@ namespace editor
 		}
 		dialogs::fileWritten(path);
 		get_settings().add_recent_file(path);
+		save_in_page();
 		update_lists();
 		return true;
 	}
@@ -793,6 +798,30 @@ namespace editor
 		}
 	}
 
+	// Not in the original: the menu asks for the type too, for a player without the toolbar.
+	void t_editor_window::find_type()
+	{
+		enum : i32 { k_types = 1'200 };
+		static dialogs::ControlTemplate const controls[] = {
+			{ dialogs::Kind::List, k_types, { 7, 7, 164, 151 }, dialogs::kTabStop, "" },
+			{ dialogs::Kind::PushButton, IDOK, { 64, 164, 50, 14 }, dialogs::kDefault, "&Find" },
+			{ dialogs::Kind::PushButton, IDCANCEL, { 121, 164, 50, 14 }, 0, "Cancel" }
+		};
+		static dialogs::DialogTemplate const shape = { 0, "Find Object Type", 178, 185, 0, "Find Object Type", controls };
+		dialogs::Dialog dialog(shape);
+		auto& types = dialog.get<dialogs::List>(k_types);
+
+		for (auto const& name : m_object_names)
+			types.add(name);
+		types.select(m_find_index);
+		dialog.on(dialogs::Event::DoubleClick, k_types, [&dialog](i32, i32) {
+			dialog.close(IDOK);
+			return true;
+		});
+		if (dialog.run() == IDOK)
+			set_find_index(types.selected());
+	}
+
 	// Retail bug: an object of a palette is not looked for, because no palette says that it is active, and an object of the
 	// map only if it has been clicked.
 	void t_editor_window::on_find_selected_type()
@@ -830,6 +859,14 @@ namespace editor
 			if (brushes_page.is_modified())
 				m_area.refresh_brushes();
 		}
+		save_in_page();
+	}
+
+	// A page of a browser can go at any time, so there the palettes and the settings are written in between.
+	void t_editor_window::save_in_page()
+	{
+		if (dialogs::Desktop::current().painter().isInPage())
+			DestroyWindow();
 	}
 
 	// What is written when the main window goes: the palettes and the layout.
@@ -1109,7 +1146,7 @@ namespace editor
 				report(error);
 			}
 			break;
-		case ID_EDIT_FIND_OBJECT_TYPE: set_find_index(m_boxes.find_box().selected()); break;
+		case ID_EDIT_FIND_OBJECT_TYPE: find_type(); break;
 		case ID_EDIT_FIND_SELECTED_TYPE: on_find_selected_type(); break;
 		case ID_EDIT_FIND_NEXT: find_next(); break;
 		case ID_EDIT_FIND_PREVIOUS: find_previous(); break;

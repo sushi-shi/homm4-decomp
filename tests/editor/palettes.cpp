@@ -6,7 +6,6 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
-#include <thread>
 
 #include "adv_object_palette.h"
 #include "adv_object_palette_group.h"
@@ -17,6 +16,7 @@
 #include "edit_adv_object_palette_dialog.h"
 #include "editor_sign.h"
 #include "editor_town.h"
+#include "game_time.h"
 #include "list_box_editor.h"
 #include "objects.h"
 #include "platform/file.h"
@@ -197,14 +197,6 @@ namespace
 		check(count_objects(map) == 2, "An object was lost beside the map.");
 
 		// An object that is held at the lower edge scrolls the list, a row each third of a second.
-		auto corner = [](Control const& control) {
-			i32 y = 0;
-
-			for (auto const* outer = &control; outer->parent(); outer = outer->parent())
-				y += outer->rect().y;
-			return y;
-		};
-		(void)corner;
 		class t_no_drawing final : public Drawing
 		{
 			void fill(Rect const&, u32) override {}
@@ -218,7 +210,7 @@ namespace
 		list.movePointer({ 40, list.client().height - 4 }, true);
 		list.onPaint(nothing);
 		check(list.scrollBar(Axis::Down).position == 0, "The list scrolled at once.");
-		std::this_thread::sleep_for(std::chrono::milliseconds(700));
+		sleep_for(700);
 		list.onPaint(nothing);
 		check(list.scrollBar(Axis::Down).position == 2, "The list did not scroll by two rows.");
 		session.desktop.pressKey({ Key::Escape, 0 });

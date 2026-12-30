@@ -161,9 +161,11 @@ namespace editor
 		void check_find_start();
 		void find_next();
 		void find_previous();
+		void find_type();
 		void on_find_selected_type();
 		void on_customize();
 		void DestroyWindow();
+		void save_in_page();
 		void reset_adv_object_palettes();
 		void on_add_second_level();
 		void on_player_tool();

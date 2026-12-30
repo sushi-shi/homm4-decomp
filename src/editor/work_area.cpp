@@ -52,7 +52,6 @@ namespace editor
 		onClick(k_open, &t_work_area::open_campaign);
 		palettes.create(*this);
 		m_obstacles.create(*this);
-		m_obstacles.set_pictures({});
 		translate_dialog(m_options);
 		m_options.create(*this);
 		for (i32 id : { IDC_SMALL_BRUSH, IDC_MEDIUM_BRUSH, IDC_LARGE_BRUSH, IDC_EXTRA_LARGE_BRUSH })

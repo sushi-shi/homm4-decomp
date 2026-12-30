@@ -31,6 +31,7 @@
 #include "editor_random_monster.h"
 #include "editor_random_temple.h"
 #include "editor_school_of_magic.h"
+#include "editor_script_expression_subtypes.h"
 #include "editor_shrine.h"
 #include "editor_stationary_adv_object.h"
 #include "map_size.h"
@@ -694,8 +695,8 @@ namespace
 		      "The hero does not keep guard.");
 	}
 
-	// The page for a text, by its title.
-	void write_message(Dialog& dialog, std::string const& title, std::string const& message)
+	// The pages for the texts and the scripts are told apart by their titles.
+	Dialog& page_of(Dialog& dialog, std::string const& title)
 	{
 		auto& sheet = dynamic_cast<Sheet&>(dialog);
 
@@ -703,13 +704,40 @@ namespace
 			if (page->text() == title)
 			{
 				sheet.setActivePage(*page);
-				type(*page, IDC_QUEST_MESSAGE, message);
-				return;
+				return *page;
 			}
 		throw std::runtime_error("The quest has no page " + title);
 	}
 
-	// What all quests have. The scripts and the condition stay: their panels have tests of their own.
+	void write_message(Dialog& dialog, std::string const& title, std::string const& message)
+	{
+		type(page_of(dialog, title), IDC_QUEST_MESSAGE, message);
+	}
+
+	void choose_kind(Dialog& pane, i32 id, i32 kind)
+	{
+		choose(pane, id, pane.get<Combo>(id).itemWith(kind));
+	}
+
+	// A script that takes nothing but its kind.
+	void write_script(Dialog& dialog, std::string const& title, t_script_action_type kind)
+	{
+		choose_kind(page_of(dialog, title).get<Dialog>(IDD_SCRIPT_ACTION_PANE), IDC_ACTION_TYPE, kind);
+	}
+
+	// The fields of the kind of condition that is chosen.
+	Dialog& ask_for_variable(Dialog& page)
+	{
+		auto& pane = page.get<Dialog>(IDD_BOOLEAN_EXPRESSION_PANE);
+
+		choose_kind(pane, IDC_EXPRESSION_TYPE, k_script_boolean_variable);
+		for (auto* control : pane.children())
+			if (control->kind() == Kind::Panel)
+				return static_cast<Dialog&>(*control);
+		throw std::runtime_error("A variable has no fields.");
+	}
+
+	// What all quests have.
 	void edit_quest(Dialog& dialog, size_t pages)
 	{
 		auto& sheet = dynamic_cast<Sheet&>(dialog);
@@ -721,17 +749,17 @@ namespace
 		type(general, IDC_QUEST_LOG_ENTRY, "Bring water.\r\nTwice.");
 		write_message(dialog, k_quest_proposal_message_str, "Water, please.");
 		write_message(dialog, k_quest_progress_message_str, "Still thirsty.");
-		editor_test::tab(dialog, IDD_QUEST_SITE_CONDITION);
-		editor_test::tab(dialog, IDD_QUEST_SITE_SCRIPT);
+		write_script(dialog, k_triggered_script_str, k_script_remove_this_adv_object);
+		type(ask_for_variable(editor_test::tab(dialog, IDD_QUEST_SITE_CONDITION)), IDC_VARIABLE_NAME, "has_water");
 	}
 
-	void check_quest(t_editor_quest_origin_site const& before, t_editor_quest_origin_site const& after)
+	void check_quest(t_editor_quest_origin_site const& after)
 	{
 		check(after.get_custom_name() == "The Old Well" && after.get_quest_log_entry() == "Bring water.\nTwice."
 		      && after.get_proposal_message() == "Water, please." && after.get_progress_message() == "Still thirsty.",
 		      "The quest has other texts.");
-		check(after.get_triggered_script().equals(before.get_triggered_script())
-		      && after.get_completion_condition() == before.get_completion_condition(), "The quest has another script or condition.");
+		check(after.get_triggered_script().get_type() == k_script_remove_this_adv_object, "Every visit does something else.");
+		check(after.get_completion_condition() == t_editor_script_boolean_variable("has_water"), "The quest has another condition.");
 	}
 
 	void edit_quests()
@@ -740,28 +768,57 @@ namespace
 		i32 id = editor_test::open_with<t_editor_quest_gate>(session.window);
 		auto gate = change<t_editor_quest_gate>(session, id, [](Dialog& dialog) { edit_quest(dialog, 5); });
 
-		check_quest(object_of<t_editor_quest_gate>(*session.window.current(), id), *gate);
+		check_quest(*gate);
 
 		id = editor_test::open_with<t_editor_quest_guard>(session.window);
 		auto guard = change<t_editor_quest_guard>(session, id, [](Dialog& dialog) {
 			edit_quest(dialog, 7);
 			write_message(dialog, k_quest_completion_question_str, "Give the water?");
+			write_script(dialog, k_quest_completion_script_str, k_script_win);
 		});
 
-		check_quest(object_of<t_editor_quest_guard>(*session.window.current(), id), *guard);
-		check(guard->get_completion_question() == "Give the water?", "The guard asks something else.");
+		check_quest(*guard);
+		check(guard->get_completion_question() == "Give the water?" && guard->get_completion_script().get_type() == k_script_win,
+		      "The guard asks or does something else.");
 
 		id = editor_test::open_with<t_editor_seers_hut>(session.window);
 		auto hut = change<t_editor_seers_hut>(session, id, [](Dialog& dialog) {
 			edit_quest(dialog, 8);
 			write_message(dialog, k_quest_completion_question_str, "Give the water?");
+			write_script(dialog, k_quest_completion_script_str, k_script_win);
 			write_message(dialog, k_quest_completed_message_str, "Thank you.");
 		});
 
-		check_quest(object_of<t_editor_seers_hut>(*session.window.current(), id), *hut);
+		check_quest(*hut);
 		check(hut->get_completion_question() == "Give the water?" && hut->get_completed_message() == "Thank you."
-		      && hut->get_completion_script().equals(object_of<t_editor_seers_hut>(*session.window.current(), id).get_completion_script()),
+		      && hut->get_completion_script().get_type() == k_script_win,
 		      "The seer says something else.");
+	}
+
+	// A page with a condition that is not complete stays in front, whether the player wants another page or OK.
+	void refuse_condition()
+	{
+		t_session session;
+
+		editor_test::open_with<t_editor_quest_gate>(session.window);
+		session.player.then([](Dialog& dialog) {
+			auto& sheet = dynamic_cast<Sheet&>(dialog);
+			auto& page = editor_test::tab(dialog, IDD_QUEST_SITE_CONDITION);
+
+			type(ask_for_variable(page), IDC_VARIABLE_NAME, "");
+			turnToPage(dialog, IDD_QUEST_SITE_PROPERTIES);
+			check(sheet.activePage() == &page, "The page let go of a condition without a name.");
+			press(dialog, IDOK);
+			check(sheet.activePage() == &page, "The sheet took a condition without a name.");
+			press(dialog, IDCANCEL);
+		});
+		for (i32 i = 0; i < 2; ++i)
+			session.player.then([](Dialog& message) {
+				check(message.text() == k_invalid_script_variable_name_str.get(), "Another message: " + message.text());
+				press(message, IDOK);
+			});
+		check(session.window.command(ID_EDIT_PROPERTIES) && session.player.isDone() && !session.window.hasChanges(),
+		      "The condition was not refused twice.");
 	}
 
 	// Neither the installed maps nor the palettes have an outpost, but the game has its picture.
@@ -795,4 +852,5 @@ static editor_test::t_test const test("objects", [] {
 	edit_monsters();
 	edit_carryover_hero();
 	edit_quests();
+	refuse_condition();
 });

@@ -166,6 +166,10 @@ In `abstract_adventure_map` the editor's six known variables stand at their addr
 `transition_calculator`, `draw_adventure_tile` and `metatile_map` do not hold it, since those have all numbers of 2002. So it is one completed
 `t_copy_on_write_ptr` or one inline static in the text of the unit, and nothing names it.
 
+**A forced shift is not a real one.** `symbols` of `homm4 vc6 states` moves the numbers of the variables alone, and real declarations move those of the functions
+behind them, too. For the two functions of `town_properties` both give the same answer. For `read` of `map_window` the forced shift allows 16 of 64 distances.
+Compiled with 0 to 63 typedefs, 16 and 40 are right: the first is among the 16, the second is not. So a set from a forced shift is a hint, and only a compile decides.
+
 **What the numbers of the windows say is not known.** The first object of the program asks for the Toolkit's library behind `<string>`, so the real `stdafx.h`
 read the Toolkit's headers, which we do not have. Each class of MFC's kind has one to three static members, so the guards of all units with
 `stdafx.h` have numbers that are too low with us by a sum that nobody knows.

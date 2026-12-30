@@ -94,6 +94,44 @@ stand in one of two headers, both of them right, take the one with which they st
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number
 beside a keyword in a table stays one too.
 
+## Names and numbers by value
+
+`homm4 enums` also puts all enumerators, constants, macros and bare numbers with the same value side by side, by the place that takes
+them: a member, a parameter, a result, a variable, an index. So it finds a number that some files name and others write bare, and two
+names for one quantity. The method is that of Heroes III, `homm3 enums --by-value`.
+
+```sh
+homm4 enums --by-value --summary        # how many names and numbers there are, and what the numbers are
+homm4 enums --value 5                   # every name, every number and every place of the 5; may be given again
+homm4 enums --duplicates                # the values that have names in two domains
+homm4 enums --cross-file --summary      # the places that get one value in two files or more
+homm4 enums --mixed                     # of these the ones where a bare number stands and a name is there for it
+homm4 enums --mixed --min-files 1       # also those of a single file; --min-files 5: only in so many
+homm4 --image editor enums --mixed      # the editor's own files, beside those of the game that it compiles
+```
+
+Each enumeration is a domain, and so are the constants of one scope of a file. A getter counts as its member, a parameter as the member
+that takes it, a virtual function as the one that it overrides, and a local as the thing that it is a copy of. The first run asks clang
+about every unit, a minute for the game and five for the editor; after that only about those that changed. Every run writes
+`names.tsv`, `places.tsv` and `numbers.tsv` into `build/gen/enums/`; the last one has each bare number of the source with its class:
+
+| Class | What it is |
+| --- | --- |
+| a name brings the same value there | read these first |
+| a domain of the place has the value | the place has the type of an enumeration, or takes its variables or other values of it by name: `armies[side]` here and `armies[0]` there |
+| tested, and nobody has a name for it | somebody asks with `==` or a `case` which value it is |
+| tested only with 0 or -1 | whether there is something at all |
+| version | of a file or a part of it |
+| number, amount, geometry, length, index, table, bits | the place counts, measures or lists something. A name that brings the same value there has a class of its own |
+| transport | a place that takes values of more than six domains, or of any, as a template does |
+| sign test, loop start, arithmetic, definition and the like | no kind of thing |
+
+**The small values count like the others.** A 0, 1, 2 or 3 is a kind as often as a 7, so nothing is left out for being small, and the
+table of `--summary` has a column for each of them. `homm4 debt` shows bare numbers from 3 on only.
+
+Equal numbers prove nothing here either. Two dialogs may both give a 1 back and mean different things. Look at who makes the value and who
+reads it. Read a name in an assert as proven only where the debug map has the text.
+
 ## How to search
 
 ```sh

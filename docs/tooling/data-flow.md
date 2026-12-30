@@ -195,6 +195,15 @@ verdicts that somebody put there by hand:
  the verdicts in the same two tables -----------+
 ```
 
+`homm4 enums --by-value` and its other options [by value](../cleanup/enums-constants.md#names-and-numbers-by-value) ask clang where each
+name and each number goes, and join the answers of all units:
+
+```
+ src/  include/ --- enum_sites, with libclang --> shared/values/UNIT.HASH.json
+                                                             |
+                                                             +--> enum_values --> gen/enums/names.tsv  places.tsv  numbers.tsv
+```
+
 Lists of places, such as the output of `homm4 debt --sites`, are made when somebody needs them and are not kept.
 
 `homm4 name-guess` reads the `DATA_AT` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the

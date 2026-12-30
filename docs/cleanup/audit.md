@@ -18,7 +18,7 @@ had not looked at. Proven names, types and texts are left alone; the numbers are
 | 1. Enumerations | Is each block one domain, used, named by its meaning, and the only one of its kind? | 236 | 64 | `homm4 enums --open`, the ledger [enums.tsv](../../config/reviews/enums.tsv) |
 | 2. Ints that are enums | Which member, parameter, result or variable only ever meets one enumeration? | 157 | 57 | `homm4 debt --sites "enum kept as int"` |
 | 3. Numbers and casts for values | Where does a number or a cast stand in the place of an enumerator? | 511 | 185 | `homm4 debt --sites "number for an enum"`, and `grep` for casts to the type once pass 2 has given it to the variable |
-| 4. Constants | Which quantity has two names, or a name in one file and a number in another? | 2,696 | 159 | `homm4 debt --kept "bare number"` with the reasons, `--sites "same constant twice"` |
+| 4. Constants | Which quantity has two names, or a name in one file and a number in another? | 2,696 | 159 | `homm4 debt --kept "bare number"` with the reasons, `--sites "same constant twice"`, and [by value](enums-constants.md#names-and-numbers-by-value) `homm4 enums --cross-file` |
 | 5. Constants of the SDK | Where does Windows, MFC or DirectX have a name? | 3 | 59 | `grep` for `SetCheck`, `MAKEINTRESOURCE`, `0xffffffff` |
 | 6. What names say | Does a member agree with its proven getter, a name with its writers and readers? | 180 | 12 | `homm4 name-review`, hint `get_x` |
 | 7. Names of ours | A verdict for each | 10,935 | 6,764 | [name-review.tsv](../../config/reviews/name-review.tsv) and [the editor's](../../config/reviews/editor/name-review.tsv) |

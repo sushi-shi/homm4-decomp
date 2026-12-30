@@ -177,7 +177,7 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	}
 	if (hero == NULL)
 	{
-		m_modal_result = 0;
+		m_modal_result = k_result_cancel;
 		close();
 		return;
 	}
@@ -195,13 +195,13 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	dialog->add_creature(*hero, false);
 	dialog->open();
 	dialog->run_modal();
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
 void t_dialog_mana_vortex::cancel_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

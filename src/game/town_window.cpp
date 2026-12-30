@@ -2443,7 +2443,7 @@ void t_town_window::mana_vortex(t_button* button)
 	window = new t_dialog_mana_vortex(this, m_frame);
 	window->init_dialog(&garrison_creatures, m_army.get() != NULL ? &army_creatures : NULL, traits.name, k_town_mana_vortex_initial,
 	                    k_town_mana_vortex_accepted);
-	if (window->run_modal() != 0)
+	if (window->run_modal() != t_dialog_mana_vortex::k_result_cancel)
 	{
 		m_town->use_up_mana_vortex();
 		update_creature_windows();

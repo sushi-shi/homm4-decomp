@@ -28,7 +28,7 @@ public:
 	};
 
 	t_combat_object_model_root()
-		: m_height(0), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
+		: m_height(k_min_height), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
 	{
 		m_blocks_movement = false;
 		m_can_be_destroyed = false;

@@ -21,8 +21,8 @@ class t_idle_processor;
 class t_player;
 class t_text_window;
 
-// Instead of a t_obelisk_color: the window begins with the first color that the map has. The name is
-// ours.
+// Instead of a t_obelisk_color: the window shows no picture until the player clicks on a color. The
+// name is ours.
 int const k_no_obelisk_color = -1;
 
 class t_puzzle_window : public t_window, public t_adventure_frame_listener

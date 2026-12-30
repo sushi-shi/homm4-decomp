@@ -2512,7 +2512,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	else
 	{
 		std::vector<t_adv_map_point>& candidates =
-			direction == k_no_wander_direction && !any_direction ? direction_destinations[new_direction] : possible_destinations;
+			direction == k_no_wander_direction && !any_direction ? direction_destinations[new_direction]
+			                                                     : possible_destinations;
 		int count = candidates.size();
 
 		if (count == 0)

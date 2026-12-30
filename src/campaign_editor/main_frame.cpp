@@ -322,7 +322,7 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		EnableDocking(CBRS_ALIGN_ANY);
 		m_owned_tool_bar_manager->SetMenuInfo(2, IDR_MAINFRAME, IDR_CAMPAIGN);
 		m_owned_tool_bar_manager->SetDefaultDockState();
-		m_find_start_id = -1;
+		m_find_start_id = k_no_object;
 		load_obstacle_brushes();
 		m_mini_map_window.reset(new t_mini_map_window(this, k_mini_map_id, *this));
 		m_mini_map_window->EnableDocking(CBRS_ALIGN_ANY);
@@ -750,12 +750,12 @@ void t_main_frame::find_next(bool select)
 	t_editor_adventure_map const& adventure_map =
 	    m_view->get_document()->get_campaign().get_map(m_view->get_map_id());
 
-	if (adventure_map.get_first_object_id() == -1)
+	if (adventure_map.get_first_object_id() == k_no_object)
 		return;
 
 	bool found = false;
 
-	if (m_find_start_id == -1)
+	if (m_find_start_id == k_no_object)
 	{
 		m_find_start_id = adventure_map.get_first_object_id();
 		found = match_object(m_find_start_id, select);
@@ -786,7 +786,7 @@ void t_main_frame::find_next(bool select)
 			object_id = adventure_map.get_next_object_id(object_id);
 		}
 		if (!found && !match_object(m_find_start_id, select))
-			m_find_start_id = -1;
+			m_find_start_id = k_no_object;
 	}
 }
 
@@ -823,7 +823,7 @@ void t_main_frame::set_find_index(int index)
 		}
 	}
 	m_find_index = index;
-	m_find_start_id = -1;
+	m_find_start_id = k_no_object;
 	find_next(true);
 }
 
@@ -837,9 +837,9 @@ void t_main_frame::find_previous(bool select)
 	    m_view->get_document()->get_campaign().get_map(m_view->get_map_id());
 	bool                          found = false;
 
-	if (adventure_map.get_first_object_id() == -1)
+	if (adventure_map.get_first_object_id() == k_no_object)
 		return;
-	if (m_find_start_id == -1)
+	if (m_find_start_id == k_no_object)
 	{
 		m_find_start_id = adventure_map.get_last_object_id();
 		found = match_object(m_find_start_id, select);
@@ -870,7 +870,7 @@ void t_main_frame::find_previous(bool select)
 			object_id = adventure_map.get_prev_object_id(object_id);
 		}
 		if (!found && !match_object(m_find_start_id, select))
-			m_find_start_id = -1;
+			m_find_start_id = k_no_object;
 	}
 }
 
@@ -901,7 +901,7 @@ void t_main_frame::on_find_selected_type()
 	{
 		int object_id = m_view->get_selected_object_id();
 
-		if (object_id == -1)
+		if (object_id == k_no_object)
 			return;
 
 		t_editor_adventure_map const& adventure_map =
@@ -1229,8 +1229,8 @@ void t_main_frame::on_add_second_level()
 		case IDOK:
 			if (m_view->get_view_level() == 1)
 				on_view_level_changed(*m_view, 0);
-			if (m_find_start_id != -1 && adventure_map.get_object_pos(m_find_start_id).level == 1)
-				m_find_start_id = -1;
+			if (m_find_start_id != k_no_object && adventure_map.get_object_pos(m_find_start_id).level == 1)
+				m_find_start_id = k_no_object;
 			m_view->set_num_levels(1);
 			break;
 		}
@@ -1479,7 +1479,7 @@ void t_main_frame::on_removing_adv_object(int map_id, int object_id)
 	{
 		find_previous(false);
 		if (m_find_start_id == object_id)
-			m_find_start_id = -1;
+			m_find_start_id = k_no_object;
 	}
 }
 
@@ -1491,7 +1491,7 @@ void t_main_frame::on_removing_multiple_adv_objects(int map_id, t_vector_set<int
 		{
 			find_previous(false);
 			if (m_find_start_id == *object_id)
-				m_find_start_id = -1;
+				m_find_start_id = k_no_object;
 			return;
 		}
 }

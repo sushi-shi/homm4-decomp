@@ -69,7 +69,6 @@ namespace
 	char const k_prologue_info_tag[] = "prologue_info";
 	char const k_epilogue_info_tag[] = "epilogue_info";
 
-	int const k_no_object = -1;
 	int const k_bits_per_byte = 8;
 
 	// In version 10 the single script event list has a version for each entry.

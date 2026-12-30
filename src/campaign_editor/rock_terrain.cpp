@@ -490,7 +490,7 @@ namespace
 	{
 	public:
 		t_rock_terrain_updater(t_editor_adventure_map& map, t_level_map_point_2d const& point)
-			: m_map(map), m_point(point), m_added_id(-1), m_removed_id(-1),
+			: m_map(map), m_point(point), m_added_id(k_no_object), m_removed_id(k_no_object),
 			  m_tile(static_cast<t_editor_adventure_map const&>(map).get_tile(point)), m_type(m_tile.get_rock_terrain_type())
 		{
 		}
@@ -543,7 +543,7 @@ namespace
 				if (wall)
 					return id;
 			}
-			return -1;
+			return k_no_object;
 		}
 
 		void add_side(unsigned char open_ends)
@@ -632,7 +632,7 @@ namespace
 				}
 			}
 
-			if (m_removed_id != -1)
+			if (m_removed_id != k_no_object)
 				m_map.remove_object(m_removed_id);
 			if (object.get())
 				m_added_id = m_map.place_object(object, m_point);
@@ -651,7 +651,7 @@ namespace
 		else
 		{
 			m_removed_id = find_wall();
-			if (m_removed_id != -1)
+			if (m_removed_id != k_no_object)
 				m_map.remove_object(m_removed_id);
 
 			if (transition)
@@ -667,7 +667,7 @@ namespace
 	bool t_rock_terrain_updater::clear_wall()
 	{
 		m_removed_id = find_wall();
-		if (m_removed_id != -1)
+		if (m_removed_id != k_no_object)
 			m_map.remove_object(m_removed_id);
 
 		if (m_tile.has_rock_terrain_transition())

@@ -118,8 +118,11 @@ void editor::t_drag_drop::drag()
 	m_point = place.point;
 	m_effect = k_drop_effect_none;
 	if (auto* old_target = std::exchange(m_target, place.target); m_target)
-		m_effect = m_target != old_target ? m_target->on_drag_enter(m_data_object, key_state, m_point)
-		                                  : m_target->on_drag_over(m_data_object, key_state, m_point);
+	{
+		if (m_target != old_target)
+			m_target->on_drag_enter(m_data_object, key_state, m_point);
+		m_effect = m_target->on_drag_over(m_data_object, key_state, m_point);
+	}
 	m_effect = filter(m_effect, m_effects);
 	m_canvas->setCursor(m_effect == k_drop_effect_none ? k_no_entry : k_arrow);
 }

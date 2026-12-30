@@ -21,6 +21,12 @@ class t_stationary_adventure_object;
 class t_dialog_beastmaster : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_close,
+		k_result_learn
+	};
+
 	t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t_skill_type skill, std::string const& text,
 	                     t_adventure_frame* frame, t_stationary_adventure_object const& object);
 

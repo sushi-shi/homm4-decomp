@@ -26,6 +26,11 @@ class t_text_window;
 class t_dialog_school_of_magic : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_close
+	};
+
 	t_dialog_school_of_magic(t_adventure_frame* frame);
 
 	// Without a result type in the original too, so that it returns int.

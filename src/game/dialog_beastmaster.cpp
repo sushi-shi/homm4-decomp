@@ -137,7 +137,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 
 void t_dialog_beastmaster::close_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 
@@ -155,7 +155,7 @@ void t_dialog_beastmaster::close_dialog()
 VA(0x00670940, 0xaf)
 void t_dialog_beastmaster::learn_clicked(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_learn;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (!m_hero_window->is_selected(i))
@@ -166,7 +166,7 @@ void t_dialog_beastmaster::learn_clicked(t_button* button)
 		m_selected_heroes.push_back(hero);
 		hero->learn_skill(t_skill(m_skill, k_mastery_basic));
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_learn;
 	close();
 }
 

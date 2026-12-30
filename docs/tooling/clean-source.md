@@ -108,9 +108,10 @@ It repeats what our build has and the sources do not show: folder names, the clo
 some lines, and at its end the exact link.
 
 The link is the one of `homm4 link --exact`, by the same code: [exact_link.py](../../scripts/homm4/core/exact_link.py) of the core
-goes over as it is, as `tools/heroes4/exact_link.py`, and `cmake/vc6-wine.py` calls it where the game is linked. The four tables of
+goes over as it is, as `tools/heroes4/exact_link.py`, and `cmake/vc6-wine.py` calls it where the game is linked. The tables of
 `config/exact` go over as `cmake/exact-link/`, with the columns that the link reads: the places in the original and the column `was`
-stay here, and only `checksum.tsv` keeps its `rva`, since that is the number the link writes. The usual build has no part of this:
+stay here, and only `checksum.tsv` keeps its `rva`, since that is the number the link writes, and `bss.tsv` its `was`, by which the link
+sees that a table is older than the objects. The usual build has no part of this:
 its LINK is the stock one and reads the objects as the compiler wrote them. After the link the exact build runs `tools/compare.py`,
 which fails unless the program is the original as LINK wrote it and `heroes4-gog.exe` the original itself.
 

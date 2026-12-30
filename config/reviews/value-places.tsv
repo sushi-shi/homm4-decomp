@@ -830,10 +830,10 @@ index of -::k_initial_score	6	-	1	index	row of the list, one by one
 index of -::k_initial_score	7	-	1	index	row of the list, one by one
 index of -::k_initial_score	8	-	1	index	row of the list, one by one
 index of -::k_initial_score	9	-	1	index	row of the list, one by one
-index of -::k_version_0_conversion[]	0	-	1	no name	column of a table of pairs
-index of -::k_version_0_conversion[]	1	-	1	no name	column of a table of pairs
-index of -::k_version_1_conversion[]	0	-	1	no name	column of a table of pairs
-index of -::k_version_1_conversion[]	1	-	1	no name	column of a table of pairs
+index of -::k_version_0_conversion[]	0	k_conversion_old_number	0	named	k_conversion_old_number
+index of -::k_version_0_conversion[]	1	k_conversion_spell	0	named	k_conversion_spell
+index of -::k_version_1_conversion[]	0	k_conversion_old_number	0	named	k_conversion_old_number
+index of -::k_version_1_conversion[]	1	k_conversion_spell	0	named	k_conversion_spell
 index of -::t_gate_sound_set::m_sounds	0	-	1	index	the sound of a garrison, k_town_none + 1
 index of ::::_GUID::Data4	0	-	2	index	bytes of a GUID
 index of ::::_GUID::Data4	1	-	2	index	bytes of a GUID
@@ -878,11 +878,11 @@ index of k_combat_start_position[][]	0	-	8	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	1	-	2	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	5	-	2	index	place in the army, 0 to 6
 index of k_combat_start_position[][]	6	-	6	index	place in the army, 0 to 6
-index of k_creature_cheats[]	0	-	2	no name	column of a table of pairs
-index of k_creature_cheats[]	1	-	2	no name	column of a table of pairs
+index of k_creature_cheats[]	0	k_creature_cheat_command	0	named	k_creature_cheat_command
+index of k_creature_cheats[]	1	k_creature_cheat_type	0	named	k_creature_cheat_type
 index of k_initial_budget	0	-	1	no name	0 the budget of the players, 1 that of the computer
-index of k_transition_coordinates[]	0	-	1	no name	column of a table of pairs
-index of k_transition_coordinates[]	2	-	1	no name	column of a table of pairs
+index of k_transition_coordinates[]	0	k_transition_column_left	0	named	k_transition_column_left
+index of k_transition_coordinates[]	2	k_transition_column_code	0	named	k_transition_column_code
 index of k_turn_minutes	0	-	1	index	row of the list, one by one
 index of k_turn_minutes	1	-	1	index	row of the list, one by one
 index of k_turn_minutes	2	-	1	index	row of the list, one by one
@@ -895,16 +895,16 @@ index of k_turn_minutes	8	-	1	index	row of the list, one by one
 index of k_turn_minutes	9	-	1	index	row of the list, one by one
 index of k_turn_minutes	10	-	1	index	row of the list, one by one
 index of map_adv_actor_model_name::k_prefix	0	-	1	index	first or fixed element
-index of read_adjacent_weights(row)	1	-	1	index	column of the row: the keyword or the primary skill
+index of read_adjacent_weights(row)	1	k_column_type	0	named	k_column_type
 index of read_bool_array::bytes	0	-	1	index	first or fixed element
 index of read_next_scenario::setups	0	-	1	index	first or fixed element
-index of read_overlap_weights(row)	1	-	1	index	column of the row: the keyword or the primary skill
+index of read_overlap_weights(row)	1	k_column_type	0	named	k_column_type
 index of read_restarted_game::setups	0	-	1	index	first or fixed element
-index of read_terrain_weights(row)	1	-	1	index	column of the row: the keyword or the primary skill
+index of read_terrain_weights(row)	1	k_column_type	0	named	k_column_type
 index of scale_bitmap_layer::rows	0	-	1	index	first or fixed element
 index of set_magic_requirements(secondary)	2	-	1	index	the third secondary skill
-index of set_requirements::k_magic_skills[]	0	-	1	index	column of the row: the keyword or the primary skill
-index of set_requirements::k_secular_skills[]	0	-	1	index	column of the row: the keyword or the primary skill
+index of set_requirements::k_magic_skills[]	0	k_family_primary	0	named	k_family_primary
+index of set_requirements::k_secular_skills[]	0	k_family_primary	0	named	k_family_primary
 index of show_popup_text(text)	0	-	2	index	character of a text
 index of std::basic_string::c_str()	0	-	82	index	first character of the text
 index of strip_folder(name)	0	-	1	index	character of a text
@@ -1038,8 +1038,8 @@ index of t_spellbook_window::m_detail_names	0	-	7	index	the first and the second
 index of t_spellbook_window::m_detail_names	1	-	8	index	the first and the second spell that is shown large
 index of t_spellbook_window::m_detail_windows	0	-	4	index	the first and the second spell that is shown large
 index of t_spellbook_window::m_detail_windows	1	-	5	index	the first and the second spell that is shown large
-index of t_string_table::m_table[]	0	-	1	index	the first, second or third place
-index of t_string_table::m_table[]	1	-	1	index	the first, second or third place
+index of t_string_table::m_table[]	0	k_column_key	0	named	k_column_key
+index of t_string_table::m_table[]	1	k_column_text	0	named	k_column_text
 index of t_town::visit_booster::arrays	0	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
 index of t_town::visit_booster::arrays	1	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
 index of t_town::visit_single_use::arrays	0	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
@@ -1162,7 +1162,7 @@ length of t_color_cube::m_colors	3	-	1	length	one for each t_axis, which has no 
 length of t_color_cube::m_max_color	3	-	1	length	one for each t_axis, which has no count
 length of t_color_cube::m_min_color	3	-	1	length	one for each t_axis, which has no count
 length of t_color_sum::m_sum	3	-	1	length	one for each t_axis, which has no count
-length of t_combat_area_shader_map::add_color()	2	-	2	length	colors of the odd and of the even cells, no name for the two
+length of t_combat_area_shader_map::add_color()	2	k_square_kind_count	0	named	k_square_kind_count
 length of t_combat_context::m_losses	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
 length of t_combat_creature::get_threat_type_weight::damages	2	-	2	length	by a bool: melee, ranged; path_finders by ignores_targets
 length of t_combat_creature::m_ai_retaliation_weight_reduction	2	-	1	length	by a bool: melee, ranged; path_finders by ignores_targets
@@ -1176,7 +1176,7 @@ length of t_combat_escape_data::gold	2	k_combat_side_count	1	partly	the loops ha
 length of t_combat_escape_data::retreat_status	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
 length of t_combat_escape_data::surrender_status	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
 length of t_combat_escape_data::town_gate_status	2	k_combat_side_count	1	partly	the loops have k_combat_side_count; the length in the header stays 2: with combat_side.h there adventure_map falls (0x4d8ef0)
-length of t_combat_grid_colors::colors	2	-	3	length	colors of the odd and of the even cells, no name for the two
+length of t_combat_grid_colors::colors	2	k_square_kind_count	0	named	k_square_kind_count
 length of t_combat_label::m_frames	2	-	1	length	by a bool: selected or not
 length of t_creature_array::get_movement()	2	-	1	length	by the bool at_sea
 length of t_creature_array_window::t_bar_graph::m_unknown_8	8	-	1	length	members that nothing reads
@@ -1579,8 +1579,8 @@ local read_bool_array::bytes	0	-	1	arithmetic	a bit
 local read_bool_array::i	7	-	1	number	
 local read_cell_map::count	0	-	1	number	
 local read_cell_map::version	0	-	1	version	
-local read_combat_grid_colors::i	0	-	1	index	0: the odd cells
-local read_combat_grid_colors::i	2	-	1	length	as the colors
+local read_combat_grid_colors::i	0	k_odd_squares	0	named	k_odd_squares
+local read_combat_grid_colors::i	2	k_square_kind_count	0	named	k_square_kind_count
 local read_immunity_map::count	0	-	1	number	
 local read_network_game::size	0	-	1	amount	
 local read_product_version::info_size	0	-	1	amount	
@@ -1892,7 +1892,7 @@ local t_battlefield::update_morale::losses	0	-	1	amount
 local t_battlefield_terrain_map::reset_height::direction	1	-	1	arithmetic	odd directions are the four that touch only at a corner on the screen
 local t_battlefield_terrain_map::reset_height::maximum	16	-	1	geometry	
 local t_battlefield_terrain_map::reset_height::maximum	24	-	1	geometry	
-local t_battlefield_window::show_combat_grid::i	2	-	1	length	the two colors of the grid
+local t_battlefield_window::show_combat_grid::i	2	k_square_kind_count	0	named	k_square_kind_count
 local t_beastmaster_hut::activate_trigger::learner_count	0	-	2	amount	
 local t_beastmaster_hut::read_from_map::version	1	k_version	1	version	with the allowed skills; k_version is the newest one, not this one
 local t_bink_wrapper::open_bink_stream::result	0	-	1	number	unread local, chosen for the match
@@ -2204,9 +2204,9 @@ local t_mage_guild_window::create_labels::level	3	-	1	number	level of a spell an
 local t_mage_guild_window::create_labels::level	4	-	1	number	level of a spell and number of a picture
 local t_mage_guild_window::create_labels::page	0	-	1	index	page of a list
 local t_mage_guild_window::create_labels::page	1	-	1	index	page of a list
-local t_mage_guild_window::create_spell_icons::column	0	-	1	geometry	
-local t_mage_guild_window::create_spell_icons::column	1	-	1	geometry	
-local t_mage_guild_window::create_spell_icons::column	2	-	1	geometry	
+local t_mage_guild_window::create_spell_icons::column	0	k_guild_column_town	0	named	k_guild_column_town
+local t_mage_guild_window::create_spell_icons::column	1	k_guild_column_first_library	0	named	k_guild_column_first_library
+local t_mage_guild_window::create_spell_icons::column	2	k_guild_column_second_library	0	named	k_guild_column_second_library
 local t_mage_guild_window::create_spell_icons::page	0	-	1	index	page of a list
 local t_mage_guild_window::create_spell_icons::page	1	-	1	index	page of a list
 local t_magic_university::read_from_map::version	0	-	1	version	the oldest, without a name
@@ -5054,17 +5054,17 @@ parameter t_stationary_adventure_object::read(version)	4	k_version k_version_wit
 parameter t_stationary_adventure_object::read(version)	5	k_version_with_base_version k_version_with_finer_population	0	named	no bare number; newest version and what came with it
 parameter t_stationary_adventure_object::read(version)	6	k_version_with_base_version k_version_with_creature_array_version	0	named	no bare number; newest version and what came with it
 parameter t_stationary_adventure_object::read(version)	14	k_version_with_mana_vortex_delay k_version_with_patrol	0	named	no bare number; newest version and what came with it
-parameter t_table_row::operator[](arg)	0	k_column_keyword	22	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	1	k_column_name k_name_column	11	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	2	k_column_name_with_article k_column_short_name	7	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	3	k_column_level k_column_plural_name	5	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	4	k_column_cost k_column_plural_name_with_article	3	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	5	k_column_alignment k_column_level	2	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	6	k_column_alignment k_column_base_power	2	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	7	k_column_hit_points k_column_power_increase	2	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	8	k_column_damage_low k_column_levels_per_increase	1	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	9	k_column_damage_high k_column_summoned_creature k_help_column	1	no name	column of a text table; each table has columns of its own
-parameter t_table_row::operator[](arg)	10	k_column_offense	1	no name	column of a text table; each table has columns of its own
+parameter t_table_row::operator[](arg)	0	k_column_artifact_type k_column_class k_column_key k_column_keyword k_column_list k_column_section k_column_type k_column_window k_terrain_column	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	1	k_alpha_column k_column_file k_column_item k_column_major_subtype k_column_name k_column_spell_level k_column_text k_name_column	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	2	k_column_balloon_text k_column_cost k_column_help_text k_column_minor_subtype k_column_name k_column_name_with_article k_column_sex k_column_short_name	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	3	k_column_class k_column_keyword k_column_level k_column_name_with_article k_column_plural_name k_column_right_click_text	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	4	k_column_biography k_column_cost k_column_plural_name_with_article k_column_slot k_column_text	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	5	k_column_alignment k_column_allowed_by_default k_column_cost k_column_level	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	6	k_column_alignment k_column_base_power k_column_fighter_model k_column_level	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	7	k_column_archer_model k_column_help_text k_column_hit_points k_column_power_increase	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	8	k_column_damage_low k_column_levels_per_increase k_column_pickup_text	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	9	k_column_damage_high k_column_history_text k_column_summoned_creature k_help_column	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
+parameter t_table_row::operator[](arg)	10	k_column_allowed_by_default k_column_offense	0	named	no bare number; the reader of each table names its columns in an enumeration of its own
 parameter t_timed_callback::start(delay)	0	-	4	amount	
 parameter t_timed_callback::start(delay)	1000	-	1	amount	
 parameter t_timed_callback::start(delay)	3000	-	1	amount	
@@ -5205,13 +5205,13 @@ result std::list::size()	0	-	15	number
 result std::list::size()	1	-	6	number	
 result std::map::size()	1	-	1	amount	
 result std::vector::size()	0	-	44	transport	a count
-result std::vector::size()	1	-	47	transport	a count
-result std::vector::size()	2	-	5	transport	a count
-result std::vector::size()	3	k_skill_choice_count k_visible_count k_visible_quests k_visible_towns	2	transport	a count
+result std::vector::size()	1	k_column_skills	46	transport	a count
+result std::vector::size()	2	k_column_balloon_text k_column_count	3	transport	a count
+result std::vector::size()	3	k_column_right_click_text k_skill_choice_count k_visible_count k_visible_quests k_visible_towns	1	transport	a count
 result std::vector::size()	4	k_display_count k_skill_count k_spell_icon_count	0	transport	no bare number here
 result std::vector::size()	5	k_max_display k_visible_armies k_visible_heroes	0	transport	no bare number here
 result std::vector::size()	6	k_max_players k_visible_row_count	0	transport	no bare number here
-result std::vector::size()	7	k_frame_count	1	transport	a count of columns
+result std::vector::size()	7	k_column_archer_model k_frame_count	0	transport	no bare number here
 result string_insensitive_compare()	0	-	1	amount	
 result t_abstract_adv_object::get_subimage_count()	0	-	1	amount	
 result t_abstract_adv_object::get_subimage_count()	1	-	1	amount	

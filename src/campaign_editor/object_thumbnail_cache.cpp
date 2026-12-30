@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "object_thumbnail_cache.h"
 
 #include <list>

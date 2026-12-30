@@ -4,6 +4,7 @@
 // A type has a factory, and below it one for each major subtype that has a class of its own, and
 // below that one for each minor subtype. The most exact one that is there makes the object.
 
+#include "fixed_ints.h"
 #include "editor_adv_object_type_factory.h"
 
 #include <map>

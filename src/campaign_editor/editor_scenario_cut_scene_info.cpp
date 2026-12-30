@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_scenario_cut_scene_info.h"
 
 #include "convert_newlines.h"

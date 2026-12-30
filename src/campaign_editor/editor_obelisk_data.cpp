@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_obelisk_data.h"
 
 #include "default_obelisk_rewards.h"

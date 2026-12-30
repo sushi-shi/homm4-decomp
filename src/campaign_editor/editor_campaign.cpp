@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_campaign.h"
 
 #include <vector>

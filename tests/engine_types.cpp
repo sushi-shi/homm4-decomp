@@ -83,7 +83,7 @@ namespace
 	static_assert(sizeof(t_abstract_combat_object::m_position) == 12);
 	static_assert(sizeof(t_combat_creature::m_ai_retaliation_weight_reduction) == 16);
 	static_assert(sizeof(t_combat_creature::m_unused_values) == 8 && sizeof(t_combat_creature::m_defense_factors) == 8);
-	static_assert(sizeof(t_battlefield::m_morale_changes) == 8 && sizeof(t_battlefield::m_initial_hits) == 8);
+	static_assert(sizeof(t_battlefield::m_morale_changes) == 8 && sizeof(t_battlefield::m_original_hits) == 8);
 	static_assert(sizeof(t_battlefield::m_retreat_checked) == 2);
 	static_assert(sizeof(t_combat_context::m_location) == 16 && sizeof(t_combat_context_army::m_origin) == 16);
 }

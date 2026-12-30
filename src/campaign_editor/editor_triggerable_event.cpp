@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_triggerable_event.h"
 
 #include "campaign_editor_strings.h"

@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_quest_origin_site.h"
 
 #include "editor_adv_object_type_factory.h"

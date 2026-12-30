@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_script_action_factory.h"
 
 #include "streambuf_operators.h"

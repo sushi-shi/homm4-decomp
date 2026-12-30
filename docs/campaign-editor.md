@@ -17,7 +17,7 @@ nix run . -- /path/to/heroes4.exe /path/to/campaign_editor.exe
 The editor names its integers like the game ([Integer types](integer-types.md)).
 A header of its own that uses the names includes `fixed_ints.h`, and
 `stdafx.h` gives them to every source that reads it. The sources of the map's
-model read no `stdafx.h`; they have the names from their own headers.
+model read no `stdafx.h` and include `fixed_ints.h` themselves.
 
 ## Objective Toolkit
 

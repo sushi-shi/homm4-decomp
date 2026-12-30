@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 
+#include "fixed_ints.h"
 #include "compute_crc.h"
 
 #include "zlib.h"

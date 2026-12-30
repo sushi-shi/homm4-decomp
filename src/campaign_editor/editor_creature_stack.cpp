@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_creature_stack.h"
 
 #include "editor_army_stack_visitor.h"

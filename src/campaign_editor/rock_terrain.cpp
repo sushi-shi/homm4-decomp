@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "rock_terrain.h"
 
 #include <stdlib.h>

@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_random_temple.h"
 
 #include "editor_adv_object_type_factory.h"

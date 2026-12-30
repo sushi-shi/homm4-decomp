@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "adv_object_palette_metagroup.h"
 
 #include <algorithm>

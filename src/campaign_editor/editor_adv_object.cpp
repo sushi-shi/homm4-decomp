@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_adv_object.h"
 
 #include "editor_adv_object_visitor.h"

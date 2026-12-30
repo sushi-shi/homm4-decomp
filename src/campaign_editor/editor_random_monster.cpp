@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_random_monster.h"
 
 #include "adv_object_model.h"

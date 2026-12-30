@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_shrine.h"
 
 #include "adv_object_model.h"

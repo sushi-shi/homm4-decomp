@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_script_expression_values.h"
 
 #include <algorithm>

@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "get_editor_army_stack_description.h"
 
 #include "campaign_editor_strings.h"

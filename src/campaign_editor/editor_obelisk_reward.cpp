@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_obelisk_reward.h"
 
 #include "campaign_editor_strings.h"

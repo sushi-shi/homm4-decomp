@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_discrete_event.h"
 
 #include "enum_operators.h"

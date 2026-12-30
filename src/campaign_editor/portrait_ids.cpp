@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "portrait_ids.h"
 
 #include "default_heroes.h"

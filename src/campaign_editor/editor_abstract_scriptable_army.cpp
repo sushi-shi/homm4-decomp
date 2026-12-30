@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_abstract_scriptable_army.h"
 
 #include "editor_event_lists.h"

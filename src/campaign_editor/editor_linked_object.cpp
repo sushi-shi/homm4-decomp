@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_linked_object.h"
 
 #include "streambuf_operators.h"

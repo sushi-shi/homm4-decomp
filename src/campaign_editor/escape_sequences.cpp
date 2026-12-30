@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "escape_sequences.h"
 
 struct t_escape_sequence

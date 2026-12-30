@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "expansion_version_visitor.h"
 
 #include "artifact_properties.h"

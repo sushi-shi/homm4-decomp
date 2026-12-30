@@ -1,3 +1,4 @@
+#include "fixed_ints.h"
 #include "editor_abstract_scriptable_hero.h"
 
 #include "editor_event_lists.h"

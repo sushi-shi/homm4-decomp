@@ -6,10 +6,10 @@ includes the add-ons The Gathering Storm and Winds of War, and of its campaign
 editor, which also makes the maps. It was reconstructed from the released
 Windows programs of version 3.0, the English ones that GOG sells.
 
-Every function of the game compiles to the machine code of the original with
-the original compiler, and the [exact build](docs/exact-build.md) gives
-`heroes4.exe` as the original linker wrote it, byte for byte. That page says
-what the exact build adds to the sources. The campaign editor builds, runs and
+Every function of the game compiles to the machine code of the original in the
+[exact build](docs/exact-build.md), which gives `heroes4.exe` as the original
+linker wrote it, byte for byte. That page says what this build adds to the
+sources and which few functions need it. The campaign editor builds, runs and
 saves the same files as the original, and
 its exact build gives the original `campaign_editor.exe`. The evidence for the
 source is on the

@@ -5,7 +5,8 @@
     config/retail/*.tsv ----------------->  cmake/*.tsv
     the executable ---------------------->  cmake/pictures.tsv, the format of each picture without the picture
     gamespy.tsv ------------------------->  cmake/gamespy.tsv
-    config/exact/*.tsv ------------------>  cmake/exact-link/, what the exact link tells the linker
+    config/exact/*.tsv ------------------>  cmake/exact-link/, what the exact link tells the linker, and
+                                            cmake/names-in-front.tsv, what the exact build tells the compiler
     scripts/homm4/core ------------------>  tools/heroes4/
 
 These are the game's; homm4.clean.editor writes those of the campaign editor, with the functions of this file. None of them holds a part of the original: the pictures come out of the reader's own executable.
@@ -18,14 +19,15 @@ from collections import Counter
 from pathlib import Path
 
 from homm4.build import link, projects, vendor
-from homm4.core import exact_link, image, resources, tables, tsv
+from homm4.compile import cc
+from homm4.core import exact_link, image, names_in_front, resources, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import EDITS, VIEW
 from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "cut", "exact_link", "fetched", "pe", "placeholders", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "cut", "exact_link", "fetched", "names_in_front", "pe", "placeholders", "resources", "tsv"), "heroes4"
 #: The tables of `homm4 link --exact`, and where the source branch has those of the game.
 EXACT, EXACT_THERE = ROOT / image.path("config/exact"), "cmake/exact-link"
 ZLIB, SMARTHEAP, MILES = "zlib", "haw32m", "mss32"
@@ -251,6 +253,15 @@ def exact_tables(there: str = EXACT_THERE) -> dict[str, bytes]:
     return found
 
 
+def in_front(there: str = "cmake") -> dict[str, bytes]:
+    """What the exact build tells the compiler of the selected program."""
+    rows = [tuple(row[column] for column in ("unit", "names", "turns")) for row in tsv.read(cc.IN_FRONT)] if cc.IN_FRONT.is_file() else []
+    return {f"{there}/{names_in_front.TABLE}": table(["unit", "names", "turns"], rows,
+        "The exact build compiles these sources with a copy of the compiler that counts so many names more in front of them, since a few\n"
+        "functions depend on that count: docs/exact-build.md. No name is declared for it. unit: the source file without its ending.\n"
+        "turns: the functions that are not the original's without it, as in the usual build.")}
+
+
 def pictures() -> bytes:
     """What the placeholders look like: the script's files, with the sizes of the original's pictures."""
     original, rows = resources.of_image(Pe(VIEW)), []
@@ -292,13 +303,24 @@ def tools() -> dict[str, bytes]:
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 
 
+def in_words(counts: tuple[int, int], thing: str) -> str:
+    """How many of the game and of the campaign editor."""
+    game, editor = (f"{count or 'no'} {thing}{'s' * (count != 1)}" for count in counts)
+    return f"{game} of the game and {editor if counts[1] else 'none'} of the campaign editor"
+
+
 def filled(text: str) -> str:
-    """A file of project/ with the addresses and checksums of the toolchain: `@SP5_URL@`, `@SP5_SHA256@`."""
+    """A file of project/ with the addresses and checksums of the toolchain, `@SP5_URL@`, `@SP5_SHA256@`, and with what the tables of the
+    names in front come to: `@NAMES_IN_FRONT@`, `@NAMES_IN_FRONT_FILES@`."""
+    game, editor = (tsv.read(path) if path.is_file() else [] for path in
+                    (ROOT / "config/exact" / folder / names_in_front.TABLE for folder in ("", "editor")))
+    functions = tuple(sum(len(row["turns"].split(" ")) for row in rows) for rows in (game, editor))
+    text = text.replace("@NAMES_IN_FRONT@", in_words(functions, "function")).replace("@NAMES_IN_FRONT_FILES@", in_words((len(game), len(editor)), "file"))
     media = {name: SPEC["toolchain"]["media"][key] for name, key in
              {"SP5": "vc6-sp5", "SP3": "vc6-sp3", "VC5": "vc5-rtm", "DIRECTX": "directx", "MSVCRT": "runtime"}.items()}
     return re.sub(r"@([A-Z0-9]+)_(URL|SHA256)@", lambda place: media[place[1]][place[2].lower()], text)
 
 
 def files(moved: list[tuple[str, int, str]]) -> dict[str, bytes]:
-    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **exact_tables(),
+    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **exact_tables(), **in_front(),
             **tools()}

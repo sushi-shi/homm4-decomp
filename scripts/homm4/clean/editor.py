@@ -9,7 +9,7 @@ and takes what it writes into build/editor/clean/tree/.
         +-- the libraries of our units -------------> the same
         +-- Objective Toolkit and Foundation -------> cmake/campaign_editor/toolkit-*.tsv     (homm4.core.cut)
     config/retail/editor/source-times.tsv ----------> cmake/campaign_editor/build-times.tsv
-    config/exact/editor/*.tsv ----------------------> cmake/campaign_editor/exact-link/
+    config/exact/editor/*.tsv ----------------------> cmake/campaign_editor/exact-link/, cmake/campaign_editor/names-in-front.tsv
 
 None of them holds a part of the original. The editor's own copy of Objective Toolkit, its pictures and its type library come out of the
 reader's campaign_editor.exe.
@@ -215,7 +215,7 @@ def main() -> None:
     clocks = [(f"{row['unit']}.cpp", row["second"]) for row in tsv.read(cc.TIMES)]
     files[f"{TABLES}/build-times.tsv"] = build_files.table(["file", "second"], [*clocks, (link.IMAGE.name, program.stamp)],
         "When the original campaign editor was compiled and linked, in seconds since 1970, as cmake/build-times.tsv has it for the game.")
-    files |= build_files.exact_tables(f"{TABLES}/exact-link")
+    files |= build_files.exact_tables(f"{TABLES}/exact-link") | build_files.in_front(TABLES)
     shutil.rmtree(TREE, ignore_errors=True)
     for name, data in files.items():
         tsv.write_if_changed(TREE / name, data)

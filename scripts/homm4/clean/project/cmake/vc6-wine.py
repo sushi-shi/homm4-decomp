@@ -22,6 +22,7 @@ The exact build. The result depends on more than the sources (docs/exact-build.m
                     had a folder of its own with copies of the game's files, C:\\Work\\campaign_editor; its tables lie in
                     cmake/campaign_editor, and the ones named here are the game's
     lines           most files are read from a copy with some lines more: cmake/exact-lines.tsv
+    names in front  the compiler of the sources in cmake/names-in-front.tsv is a copy that counts so many names more in front of them
     clock           it stands still, for each source at the second of cmake/build-times.tsv
     lost functions  three objects get functions without code, which the linker drops again: cmake/gamespy.tsv
     C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
@@ -288,6 +289,14 @@ def exact_compile(program: Program, arguments: list[str], environment: dict[str,
     return ["/nologo", "/c", *flags, f"/Fo{object_.name}", on_drive_c(program, source)], object_.parent
 
 
+def counting(program: Program, unit: str, stock: Path) -> Path:
+    """The compiler of a source: the copy that counts more names in front of it, if the table asks for one (tools/heroes4/names_in_front.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from heroes4 import names_in_front
+    more = names_in_front.read(ROOT / program.tables / names_in_front.TABLE).get(unit, 0)
+    return names_in_front.compiler(stock.parent, Path(os.environ["WINEPREFIX"]).parent / "told", more) if more else stock
+
+
 def exact_link(program: Program, arguments: list[str], environment: dict[str, str], msvc: Path, folder: Path) -> tuple[list[str], Path]:
     """The link of a program with what its tables in exact-link say, and the linker to run.
 
@@ -356,6 +365,7 @@ def main() -> int:
         prepare(program, Path(os.environ["WINEPREFIX"]), msvc, directx, environment)
     with tempfile.TemporaryDirectory(prefix="vc6wine-") as scratch:
         if exact and tool == "cl" and on_drive_c(program, compiled_again(arguments)):
+            command = counting(program, Path(given[-1]).stem, command)
             arguments, folder = exact_compile(program, arguments, environment)
         elif exact and linked:
             arguments = [word for argument in arguments for word in (words(argument) if argument.startswith("@") else [argument])]

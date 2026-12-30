@@ -11,6 +11,7 @@
 #include "default_heroes.h"
 #include "edit_context.h"
 #include "edit_object.h"
+#include "editor_adv_spell_artifact.h"
 #include "editor_army.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
@@ -392,6 +393,8 @@ namespace
 			dialog.pressKey({ Key::Delete, 0 });
 			check(!ok.isEnabled(), "The last stack is gone.");
 			choose(general, IDC_SHIP_ALIGNMENT, ship);
+			choose(general, IDC_OWNER, general.get<Combo>(IDC_OWNER).itemWith(k_player_teal));
+			press(general, IDC_GIVE_STARTING_TROOPS);
 			press(dialog, IDOK);
 		});
 		session.player.thenDesktop([](Desktop& desktop) { desktop.chooseFromContextMenu(ID_NEW_CREATURE_STACK); });
@@ -401,6 +404,7 @@ namespace
 		auto const& army = editor_test::object_of<t_editor_army>(*again, id);
 
 		check(army.get_troops().is_empty() && army.get_boat_type() == k_town_life, "The empty ship did not come back.");
+		check(army.get_owner() == k_player_teal && army.get_add_start_creatures(), "The army has another owner, or no starting troops.");
 
 		session.player.then([](Dialog& dialog) {
 			auto& general = tab(dialog, IDD_ARMY_PROPERTIES);
@@ -508,6 +512,98 @@ namespace
 		check(window.command(ID_EDIT_UNDO), "Nothing to undo.");
 	}
 
+	// The game chooses the kind of a random town, or that of a player's.
+	void edit_random_town()
+	{
+		editor_test::t_session session;
+		auto& window = session.window;
+		i32 const id = editor_test::place_new<t_editor_random_town>(session);
+		auto const town = [&]() -> t_editor_random_town const& {
+			return editor_test::object_of<t_editor_random_town>(*window.current(), id);
+		};
+
+		check(town().get_link_type() == k_link_none, "The new town has the kind of a player already.");
+		session.player.then([](Dialog& dialog) {
+			auto& general = tab(dialog, IDD_TOWN_PROPERTIES);
+
+			check(!general.control(IDC_LINK_PLAYER_COLOR).isEnabled() && general.control(IDC_ALIGNMENT).text() == k_unknown_str.get(),
+			      "The town has a kind.");
+			press(general, IDC_LINK_TOWN_TO_PLAYER);
+			choose(general, IDC_LINK_PLAYER_COLOR, general.get<Combo>(IDC_LINK_PLAYER_COLOR).itemWith(k_player_green));
+			choose(general, IDC_OWNER, general.get<Combo>(IDC_OWNER).itemWith(k_player_red));
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES), "The town's dialog did not open.");
+		auto const again = editor_test::reread(*window.current());
+		auto const& saved = editor_test::object_of<t_editor_random_town>(*again, id);
+
+		check(saved.get_link_type() == k_link_player && saved.get_linked_player() == k_player_green && saved.get_owner() == k_player_red,
+		      "The town has the kind of another player.");
+		// The priority alone is a change too.
+		session.player.then([](Dialog& dialog) {
+			check(tab(dialog, IDD_TOWN_PROPERTIES).get<Combo>(IDC_LINK_PLAYER_COLOR).selectedData(-1) == k_player_green, "Wrong player.");
+			choose(tab(dialog, IDD_AI_DATA_PROPERTY_PAGE), IDC_AI_IMPORTANCE, k_ai_importance_vital);
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && town().get_ai_importance() == k_ai_importance_vital, "The town has another priority.");
+		check(window.command(ID_EDIT_UNDO) && town().get_ai_importance() == k_ai_importance_normal
+		      && town().get_link_type() == k_link_player, "Undo took more than the priority.");
+		window.view().select(id);
+		session.player.then([](Dialog& dialog) {
+			press(tab(dialog, IDD_TOWN_PROPERTIES), IDC_LINK_TOWN_TO_PLAYER);
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && town().get_link_type() == k_link_none, "The town keeps the kind of the player.");
+	}
+
+	// A garrison that nobody owns, such as that of a gate.
+	void edit_plain_garrison()
+	{
+		editor_test::t_session session;
+		auto& window = session.window;
+		i32 const id = editor_test::place_new(session, [](t_editor_adv_object const& object) {
+			return dynamic_cast<t_editor_garrisoned_adv_object const*>(&object)
+			       && !dynamic_cast<t_editor_ownable_garrisoned_adv_object const*>(&object);
+		});
+		auto const custom = [&] { return editor_test::object_of<t_editor_garrisoned_adv_object>(*window.current(), id).has_garrison(); };
+		bool const before = custom();
+
+		session.player.then([](Dialog& dialog) {
+			auto& general = tab(dialog, IDD_GARRISON_PROPERTIES);
+
+			check(!general.find(IDC_OWNER) && dynamic_cast<Sheet&>(dialog).pages().size() == 2, "The garrison has an owner.");
+			press(general, IDC_CUSTOM_GARRISON);
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && custom() != before, "The garrison did not change.");
+		check(editor_test::object_of<t_editor_garrisoned_adv_object>(*editor_test::reread(*window.current()), id).has_garrison() != before,
+		      "The file has the old garrison.");
+		check(window.command(ID_EDIT_UNDO) && custom() == before, "Undo left the garrison.");
+	}
+
+	void edit_scroll()
+	{
+		editor_test::t_session session;
+		auto& window = session.window;
+		i32 const id = editor_test::place_new<t_editor_adv_spell_artifact>(session);
+		auto const spell = [&] { return editor_test::object_of<t_editor_adv_spell_artifact>(*window.current(), id).get_spell(); };
+		auto const before = spell();
+		t_spell after = before;
+
+		session.player.then([&](Dialog& dialog) {
+			auto& spells = dialog.get<List>(IDC_SPELLS);
+
+			check(dialog.id() == IDD_SELECT_SPELL && spells.selectedData(-1) == before, "The dialog does not begin with the scroll's spell.");
+			choose(dialog, IDC_SPELLS, spells.selected() + 1);
+			after = t_spell(spells.selectedData(-1));
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES) && spell() == after && after != before, "The scroll has another spell.");
+		check(editor_test::object_of<t_editor_adv_spell_artifact>(*editor_test::reread(*window.current()), id).get_spell() == after,
+		      "The file has another spell.");
+		check(window.command(ID_EDIT_UNDO) && spell() == before, "Undo left the spell.");
+	}
+
 	// Creating a hero accepts one without a change, and changing one does not.
 	void create_heroes()
 	{
@@ -533,6 +629,9 @@ static editor_test::t_test const test("object_fixes", [] {
 	edit_creatures();
 	edit_army();
 	edit_town();
+	edit_random_town();
 	edit_garrison();
+	edit_plain_garrison();
+	edit_scroll();
 	create_heroes();
 });

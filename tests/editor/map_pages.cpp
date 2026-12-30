@@ -29,6 +29,7 @@
 #include "editor_team_list.h"
 #include "material_names.h"
 #include "platform/file.h"
+#include "inventory.h"
 #include "portrait_ids.h"
 #include "town_properties.h"
 
@@ -691,7 +692,7 @@ namespace
 			type(positions, IDC_MAX_HUMAN_POSITIONS, "2");
 			press(dialog, IDOK); // no positions
 			press(positions, IDC_HUMAN_CHECKBOX);
-			check(picture.image().width == 52 && positions.control(IDC_BALLOON_HELP).text() == positions.control(IDC_RIGHT_CLICK_TEXT).text()
+			check(picture.image().pixels != editor::portrait_picture(-1).pixels && positions.control(IDC_BALLOON_HELP).text() == positions.control(IDC_RIGHT_CLICK_TEXT).text()
 			      && !positions.control(IDC_BALLOON_HELP).text().empty() && !positions.control(IDC_BALLOON_HELP).isEnabled(),
 			      "The portrait does not have the name of its hero.");
 			press(dialog, IDOK); // one position

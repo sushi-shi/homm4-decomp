@@ -92,7 +92,7 @@ void t_bitmap_layer::set_block_alpha()
 
 		count--;
 
-		int alpha_shift = 4;
+		int alpha_shift = k_alpha_bits;
 		int state;
 
 		if (opacity == 0)
@@ -105,7 +105,7 @@ void t_bitmap_layer::set_block_alpha()
 		{
 			opacity = (*alpha >> alpha_shift) & 0xf;
 
-			alpha_shift ^= 4;
+			alpha_shift ^= k_alpha_bits;
 			if (alpha_shift == 0)
 				alpha++;
 			if (opacity == 0)
@@ -603,7 +603,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	case 0:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get());
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_alpha_mask.get(), m_block_alpha.get());
 		break;
 	}
@@ -731,7 +731,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	case 0:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), opacity);
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_alpha_mask.get(), opacity);
 		break;
 	}
@@ -1332,7 +1332,7 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	case 1:
 		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin());
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), m_block_alpha.get());
 		break;
 	}
@@ -1514,7 +1514,7 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	case 1:
 		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), opacity);
 		break;
-	case 4:
+	case k_alpha_bits:
 		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), opacity);
 		break;
 	}
@@ -1964,7 +1964,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 		draw_layer(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), pixel_draw);
 		break;
 	}
-	case 4:
+	case k_alpha_bits:
 	{
 		t_draw_alpha_4<t_paletted_24_source> pixel_draw(source, m_alpha_mask.get());
 
@@ -1995,7 +1995,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 		draw_layer(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), pixel_draw);
 		break;
 	}
-	case 4:
+	case k_alpha_bits:
 	{
 		t_draw_alpha_4<t_blended_paletted_24_source> pixel_draw(source, m_alpha_mask.get());
 

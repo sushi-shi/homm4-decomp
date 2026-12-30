@@ -2933,7 +2933,7 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 			skills = &possible_skills;
 
 		unsigned int choice = random(skills->count());
-		t_skill_type skill = static_cast<t_skill_type>(0);
+		t_skill_type skill = k_skill_tactics;
 
 		while (!skills->at(skill))
 			enum_incr(skill);

@@ -142,6 +142,17 @@ namespace
 	}
 }
 
+// What the message holds behind its type. The numbers are bytes:
+//
+//     13 location | 1 keeps_artifacts | the escape data
+//     for the attacker and then for the defender:
+//         1 player number | the army | 1 magic dampener, 0 to 100 | the grail data | 2 type of boat
+//     4 seed
+//     1 place     town:      1 castle level | 1 type of the town
+//                 garrison:  1 castle level
+//                 other:     nothing
+//     1 flag      the saved combat, if the flag is set
+//
 // Evidence: the boat's type goes through the operator, its copy has a place of its own in the
 // frame; the copies that put() gets of the other values lie in the place of a parameter. The
 // frame also shows the local for the player's number.

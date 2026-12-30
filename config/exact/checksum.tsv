@@ -1,8 +1,8 @@
 # GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.
 # The functions at the places where LINK merges more or less of ours than in the original: rva is the place there.
 rva	unit	name
-0x1a020	abstract_town	?clone@t_adventure_object@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
-0x1a020	adventure_spell_effect	?clone@t_adventure_spell_effect@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
+0x19d50	abstract_town	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@7AEPAV1@XZ
+0x19d50	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@7AEPAV1@XZ
 0x35560	actor	?is_actor@t_actor@@$4PPPPPPPM@A@BE_NXZ
 0x35560	adv_artifact_pile	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ
 0x127af0	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
@@ -13,5 +13,3 @@ rva	unit	name
 0x23eac0	hero	?get_defense_basic@t_hero@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x23eb10	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
-0x242d50	abstract_town	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@A@AEPAV1@XZ
-0x242d50	creature_array	?get_creature_array@t_creature_array@@$4PPPPPPPM@A@AEPAV1@XZ

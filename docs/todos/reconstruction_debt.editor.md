@@ -17,7 +17,7 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | reinterpret_cast | 0 | 7 | 0 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |
 | [x] | const_cast | 0 | 3 | 0 | takes `const` off |
 | [x] | C cast | 0 | 0 | 0 | (type)x |
-| [x] | placeholder | 0 | 43 | 0 | a declaration whose name says that its meaning is not known |
+| [x] | placeholder | 0 | 44 | 0 | a declaration whose name says that its meaning is not known |
 | [x] | same class twice | 0 | 4 | 0 | a class of this name with a body in several files |
 | [x] | same enum twice | 0 | 8 | 0 | two enumerators of these names in another enum too |
 | [x] | same constant twice | 0 | 0 | 0 | a constant of this name and value in several files; each file has its own versions |

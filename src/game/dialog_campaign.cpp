@@ -337,13 +337,13 @@ void t_scenario_dialog::create_icons()
 		int size;
 
 		if (map_header.size <= k_small_map_size)
-			size = 0;
+			size = k_map_size_small;
 		else if (map_header.size <= k_medium_map_size)
-			size = 1;
+			size = k_map_size_medium;
 		else if (map_header.size <= k_large_map_size)
-			size = 2;
+			size = k_map_size_large;
 		else
-			size = 3;
+			size = k_map_size_extra_large;
 		point = m_bitmaps->find("map_size")->get_rect().top_left();
 		layer = m_map_size_icons->find(k_map_size_icon_names[size]);
 		window = new t_bitmap_layer_window(layer, point, this);

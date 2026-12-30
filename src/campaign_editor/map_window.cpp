@@ -94,11 +94,7 @@ namespace map_window_details
 		t_internal_map_data(t_campaign_doc_body& doc_body, int map_id);
 		~t_internal_map_data();
 
-		int                         add_window(t_map_window* window);
-		t_level_map_point_2d const* get_drop_pos() const
-		{
-			return m_drop_pos.get();
-		}
+		int                                 add_window(t_map_window* window);
 		std::auto_ptr<t_level_map_point_2d> remove_drop_pos()
 		{
 			return m_drop_pos.release();

@@ -280,12 +280,12 @@ void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 VA(0x00698190, 0x36)
 void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, int slot, int index)
 {
-	if (slot == -1)
+	if (slot == t_creature_array::k_no_slot)
 		return;
 	for (int i = 0; i < k_visible_count; i++)
 	{
 		if (i != index && m_visible_caravans[i].creatures.get() != NULL)
-			m_visible_caravans[i].creatures->select_creature(-1);
+			m_visible_caravans[i].creatures->select_creature(t_creature_array::k_no_slot);
 	}
 }
 

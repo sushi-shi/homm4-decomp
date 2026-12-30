@@ -48,7 +48,7 @@ static void copy_heroes(t_creature_array& destination, t_creature_array& source)
 
 		if (hero == NULL)
 			continue;
-		destination.add(hero, -1);
+		destination.add(hero, t_creature_array::k_any_slot);
 	}
 }
 

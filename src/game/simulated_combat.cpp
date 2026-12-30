@@ -616,7 +616,8 @@ void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_s
 	bool                         defender = caster.belongs_to_defender();
 	t_creature_stack*            stack = new t_creature(type, count);
 	t_simulated_combat_creature* creature = new t_simulated_combat_creature(
-		stack, -1, defender, caster.get_effectiveness(), caster.get_grail_data(), m_magic_dampener[defender]);
+		stack, t_creature_array::k_no_slot, defender, caster.get_effectiveness(), caster.get_grail_data(),
+		m_magic_dampener[defender]);
 
 	creature->set_offense(m_offense[defender]);
 	creature->set_defense(m_defense[defender]);

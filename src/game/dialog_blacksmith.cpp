@@ -64,7 +64,7 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 		m_potions[i].m_count_window = NULL;
 		m_potions[i].m_is_used = false;
 	}
-	m_selected_slot = -1;
+	m_selected_slot = t_creature_array::k_no_slot;
 	m_army_was_shown = false;
 
 	t_screen_rect parent_rect;
@@ -311,7 +311,7 @@ void t_dialog_blacksmith::subtract_from_total_cost(int amount)
 VA(0x00673ac0, 0x101)
 void t_dialog_blacksmith::hero_select(t_creature_array_window* window, int slot)
 {
-	int selected_slot = -1;
+	int selected_slot = t_creature_array::k_no_slot;
 
 	selected_slot = m_creature_window->get_selected_slot();
 	m_selected_slot = selected_slot;
@@ -425,7 +425,7 @@ void t_dialog_blacksmith::enemy_attack_handler()
 VA(0x006741a0, 0x27a)
 void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window, int slot)
 {
-	if (m_selected_slot == -1)
+	if (m_selected_slot == t_creature_array::k_no_slot)
 		return;
 
 	t_counted_ptr<t_window> reference(this);
@@ -447,7 +447,7 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 		return;
 	}
 	check_buy_button_disable();
-	if (m_selected_slot == -1)
+	if (m_selected_slot == t_creature_array::k_no_slot)
 		m_creature_window->select_first();
 	show_current_creature();
 }

@@ -33,7 +33,7 @@ bool t_abstract_target::is_active(t_spell spell) const
 VA(0x0040c040, 0x237)
 t_abstract_combat_creature::t_abstract_combat_creature()
 {
-	m_original_place = -1;
+	m_original_place = t_creature_array::k_no_slot;
 	m_belongs_to_defender = false;
 	m_has_retaliated = false;
 	m_has_moved = false;
@@ -414,7 +414,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 	t_creature_array&               army = losses[m_belongs_to_defender];
 
 	if (get_hero() != NULL)
-		army.add(stack, -1);
+		army.add(stack, t_creature_array::k_any_slot);
 	else
 		army.add(get_creature_type(), count);
 }

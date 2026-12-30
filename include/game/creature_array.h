@@ -48,9 +48,12 @@ int const k_guard_radius_in_place = 1;  // where guards cannot move
 class t_creature_array : virtual public t_adv_object_map_info, private t_uncopyable
 {
 public:
+	// The two values below 0 stand for a place of the army; their names are ours.
 	enum
 	{
-		k_size = 7
+		k_size = 7,
+		k_any_slot = -1, // add looks for one: with creatures of the same kind, or an empty one
+		k_no_slot = -1   // nobody is found or chosen, or a creature in combat was summoned
 	};
 
 	t_creature_array();
@@ -76,8 +79,8 @@ public:
 	virtual t_creature_array* get_creature_array();
 
 	bool add(t_artifact const& artifact); // gives it to the leader
-	bool add(t_counted_ptr<t_creature_stack> stack, int index); // to any place if index is negative
-	bool add(t_creature_type type, int count, int index = -1);
+	bool add(t_counted_ptr<t_creature_stack> stack, int index); // to any place with k_any_slot
+	bool add(t_creature_type type, int count, int index = k_any_slot);
 	void add_bonus(t_stat_type stat, int amount);
 	void add_experience(int experience, t_adventure_frame* frame, bool equally);
 	bool add_move_bonus(int amount, t_qualified_adv_object_type const& source, int time);
@@ -89,7 +92,7 @@ public:
 	void consolidate(); // joins stacks of the same creatures
 	void copy_extra_properties(t_creature_array const& other);
 	bool empty() const;
-	int  find(t_hero const* hero) const; // -1 if it is not here
+	int  find(t_hero const* hero) const; // k_no_slot if it is not here
 	int  find(t_creature_type type) const;
 
 	t_ai_army_data_cache*  get_ai_data_cache() const;

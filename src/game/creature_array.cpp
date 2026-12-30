@@ -124,7 +124,7 @@ int t_creature_array::find(t_hero const* hero) const
 		if (m_stacks[i] == hero)
 			return i;
 	}
-	return -1;
+	return k_no_slot;
 }
 
 VA(0x0063f9a0, 0x45)
@@ -135,7 +135,7 @@ int t_creature_array::find(t_creature_type type) const
 		if (m_stacks[i]->get_creature() != NULL && m_stacks[i]->get_creature()->get_creature_type() == type)
 			return i;
 	}
-	return -1;
+	return k_no_slot;
 }
 
 VA(0x0063f9f0, 0x19)
@@ -1630,7 +1630,7 @@ static int choose_slot(t_creature_array const& army, t_creature_type type, int c
 		if (army[slots[i]].can_add(type))
 			return slots[i];
 	}
-	return -1;
+	return t_creature_array::k_no_slot;
 }
 
 VA(0x00642a60, 0x8d)

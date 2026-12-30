@@ -87,7 +87,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	t_hero*        hero = get_map()->create_hero(default_hero, get_alignment(default_hero.hero_class));
 
 	player->spend(k_gold, costs[default_hero.hero_class]);
-	army->get_creatures().add(hero, -1);
+	army->get_creatures().add(hero, t_creature_array::k_any_slot);
 	frame->update();
 	m_is_empty = true;
 }

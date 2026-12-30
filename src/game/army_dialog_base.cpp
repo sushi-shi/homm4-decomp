@@ -156,7 +156,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_selected_army = NULL;
 	m_selected_window = NULL;
 	m_backpack_offset = 0;
-	m_selected_slot = -1;
+	m_selected_slot = t_creature_array::k_no_slot;
 	m_is_army_active = false;
 	m_potions_are_hidden = false;
 

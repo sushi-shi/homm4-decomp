@@ -917,7 +917,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		ok_dialog(k_text_gate_present);
 	}
 	else
-		frame->run_army_dialog(this, army, -1, true, t_handler());
+		frame->run_army_dialog(this, army, t_creature_array::k_no_slot, true, t_handler());
 }
 
 // The army has attacked this one.

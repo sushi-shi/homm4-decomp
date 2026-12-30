@@ -1119,7 +1119,7 @@ int t_town::create_creatures(t_creature_type type, int count, int gold_cost)
 
 		owner->spend(total_cost);
 		creature->process_new_day(get_owner(), false, NULL, 0);
-		add(creature, -1);
+		add(creature, k_any_slot);
 	}
 	// Evidence: place and length of the assertion are those of the debug build, the words
 	// are ours; it compares one local with 0.
@@ -1748,7 +1748,7 @@ bool create_nearby_army_with_hero(t_army_array* armies, t_adventure_map* map, t_
 	t_adv_map_point point;
 	t_army*         army = new t_army;
 
-	army->add(hero, -1);
+	army->add(hero, t_creature_array::k_any_slot);
 	army->set_owner(player_number);
 	if (!town->find_nearby_space(point, *army))
 		return false;
@@ -1809,7 +1809,7 @@ void t_town::free_prisoners()
 		hero = m_prisoner_list[i].hero;
 		if (get_owner_number() == player_number && can_add_hero())
 		{
-			add(hero, -1);
+			add(hero, k_any_slot);
 			is_placed = true;
 		}
 		else
@@ -1828,7 +1828,7 @@ void t_town::free_prisoners()
 						continue;
 					if (army->can_add_hero())
 					{
-						army->add(hero, -1);
+						army->add(hero, k_any_slot);
 						found = true;
 						break;
 					}

@@ -4558,7 +4558,7 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 			{
 				m_army->swap(stack, index);
 				if (m_other.get() != NULL)
-					m_other->add(stack, -1);
+					m_other->add(stack, t_creature_array::k_any_slot);
 			}
 			option.count -= count;
 			m_hired_creatures[option.type] += count;
@@ -4570,7 +4570,7 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 			stack->process_new_day(NULL, false, NULL, day);
 			m_army->swap(stack, index);
 			if (m_other.get() != NULL)
-				m_other->add(stack, -1);
+				m_other->add(stack, t_creature_array::k_any_slot);
 		}
 		if (option.count == 0)
 			m_options.erase(iter);

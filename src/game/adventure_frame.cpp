@@ -2657,7 +2657,7 @@ t_creature_array* t_adventure_frame::get_selected_creatures() const
 int t_adventure_frame::get_selected_creature_slot() const
 {
 	if (get_selected_creatures() == NULL)
-		return -1;
+		return t_creature_array::k_no_slot;
 	return m_army_window->get_selected_slot();
 }
 
@@ -2864,7 +2864,7 @@ void t_adventure_frame::show_army_dialog(t_army* army)
 	if (m_map_window->get_object_mover() != NULL)
 		return;
 	m_map_window->clear_spell_targeter();
-	run_army_dialog(army, NULL, -1, true, t_handler());
+	run_army_dialog(army, NULL, t_creature_array::k_no_slot, true, t_handler());
 }
 
 VA(0x004b63e0, 0x21e)
@@ -3361,7 +3361,7 @@ void t_adventure_frame::game_menu(t_button* button)
 
 		int slot = m_army_window->get_selected_slot();
 
-		if (slot != -1)
+		if (slot != t_creature_array::k_no_slot)
 		{
 			t_hero* hero = m_selected_army->get_creatures()[slot].get_hero();
 

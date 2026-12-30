@@ -1748,7 +1748,7 @@ void t_town_window::hire_hero(t_button* button)
 
 	player->spend(k_gold, costs[hero.hero_class]);
 	new_hero->learn_spells(m_town);
-	m_town->get_garrison().add(new_hero, -1);
+	m_town->get_garrison().add(new_hero, t_creature_array::k_any_slot);
 	m_garrison_window->select_creature(m_town->get_garrison().find(new_hero));
 	m_garrison_window->update();
 	m_material_display.update();

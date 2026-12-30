@@ -231,7 +231,7 @@ void t_creature_array_window::t_linked_windows::unselect_all_linked(t_creature_a
 	{
 		assert((*i)->m_linked_windows.get() == this);
 		if (*i != window)
-			(*i)->select_creature(-1);
+			(*i)->select_creature(t_creature_array::k_no_slot);
 	}
 }
 
@@ -271,7 +271,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	m_rings = g_creature_rings.get();
 	m_transfer_cost = transfer_cost;
 	m_in_divide_mode = false;
-	m_selected_slot = -1;
+	m_selected_slot = t_creature_array::k_no_slot;
 	m_accepts_others = accepts_others;
 	m_allow_drags = allow_drags;
 	m_selects_many = false;
@@ -405,7 +405,7 @@ void t_creature_array_window::update(bool dragging)
 			window.m_portrait->set_right_click_text("");
 		}
 		set_cursor(get_cursor(false));
-		select_creature(-1);
+		select_creature(t_creature_array::k_no_slot);
 		return;
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -478,7 +478,7 @@ void t_creature_array_window::update(bool dragging)
 	else
 		set_cursor(get_cursor(false));
 	if (!dragging && m_selected_slot >= 0 && (*m_army)[m_selected_slot].get_number() == 0)
-		select_creature(-1);
+		select_creature(t_creature_array::k_no_slot);
 }
 
 VA(0x006456d0, 0x32)
@@ -568,7 +568,7 @@ void t_creature_array_window::select_first()
 			break;
 	}
 	if (slot == t_creature_array::k_size)
-		slot = -1;
+		slot = t_creature_array::k_no_slot;
 	select_creature(slot);
 }
 
@@ -581,7 +581,7 @@ void t_creature_array_window::select_leader()
 	int slot;
 
 	if (m_army->empty())
-		slot = -1;
+		slot = t_creature_array::k_no_slot;
 	else
 		slot = m_army->get_leader_index();
 	select_creature(slot);
@@ -610,7 +610,7 @@ void t_creature_array_window::select_first_valid(int slot, bool backwards)
 			break;
 	}
 	if (i == t_creature_array::k_size)
-		place = -1;
+		place = t_creature_array::k_no_slot;
 	select_creature(place);
 }
 

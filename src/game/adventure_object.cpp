@@ -449,7 +449,7 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 	int                                     index;
 
 	for (index = 0; index < t_creature_array::k_size; index++)
-		army_clone->add(army[index].clone(), -1);
+		army_clone->add(army[index].clone(), t_creature_array::k_any_slot);
 	if (!start_object_adjacent_pathfind(finder, *this, *army_clone, k_path_search_nearby_space,
 	                                    bound_handler(*army_clone, &t_creature_array_wrapper::set_position)))
 		return false;

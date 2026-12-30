@@ -115,7 +115,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 	hero->take_timed_events(m_timed_events);
 	hero->take_triggerable_events(m_triggerable_events);
 	hero->take_continuous_events(m_continuous_events);
-	army->add(hero, -1);
+	army->add(hero, t_creature_array::k_any_slot);
 	army->place(map, point);
 }
 

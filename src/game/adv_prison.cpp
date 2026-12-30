@@ -68,13 +68,13 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	}
 
 	if (army->get_creatures().can_add_hero())
-		army->get_creatures().add(m_hero, -1);
+		army->get_creatures().add(m_hero, t_creature_array::k_any_slot);
 	else
 	{
 		t_army*           new_army = new t_army;
 		t_creature_array& creatures = new_army->get_creatures();
 
-		creatures.add(m_hero, -1);
+		creatures.add(m_hero, t_creature_array::k_any_slot);
 		new_army->set_owner(army->get_owner_number());
 		t_army* placed_army = frame->create_army(this, new_army, new_army);
 
@@ -158,7 +158,7 @@ float t_adv_prison::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	{
 		t_owned_ptr<t_creature_array> new_army = ai_copy_of_creature_array(army);
 
-		new_army->add(m_hero, -1);
+		new_army->add(m_hero, t_creature_array::k_any_slot);
 		value = new_army->ai_value() - army.ai_value();
 	}
 	else

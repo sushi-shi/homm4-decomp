@@ -50,7 +50,7 @@ public:
 		bool        sources[k_spell_source_count];
 	}; // SIZE(t_spell_effect, 0xc)
 
-	// `place` is the place in the original army, -1 for summoned creatures.
+	// `place` is that in the original army, t_creature_array::k_no_slot for summoned creatures.
 	// `magic_dampener` is what the building of that name adds to the resistance, in percent.
 	//
 	// Evidence: the debug build has the player as the last argument. The game
@@ -179,7 +179,7 @@ protected:
 	bool                            m_has_retaliated;
 	int                             m_magic_resistance; // in percent
 	int                             m_number;
-	int                             m_original_place; // in the army, -1 for summoned creatures
+	int                             m_original_place; // in the army, k_no_slot for summoned creatures
 	int                             m_permanent_deaths;
 	int                             m_shots;
 	t_immunity_map                  m_spell_immunities; // of the artifacts of the creature itself

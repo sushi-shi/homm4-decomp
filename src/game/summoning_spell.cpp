@@ -162,7 +162,7 @@ bool t_summoning_spell::begin_casting()
 		t_counted_ptr<t_creature_stack> stack;
 
 		stack = new t_creature(type, number);
-		m_creature = new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
+		m_creature = new t_combat_creature(m_battlefield, stack, t_creature_array::k_no_slot, NULL, scale, defender);
 		if (!place_summoned_creature(*caster, m_creature))
 		{
 			m_battlefield.get_combat_window()->net_send_skip_creature_id();
@@ -247,7 +247,7 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 	t_counted_ptr<t_combat_creature> creature;
 	t_creature_stack*                stack = new t_creature(type, number);
 
-	creature = new t_combat_creature(battlefield, stack, -1, NULL, scale, defender);
+	creature = new t_combat_creature(battlefield, stack, t_creature_array::k_no_slot, NULL, scale, defender);
 
 	double                           damage = (creature->get_damage_low() + creature->get_damage_high()) * 0.5;
 	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
@@ -412,7 +412,7 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 
 		if (stack->get_hero() == NULL)
 			stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
-		creature = new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
+		creature = new t_combat_creature(m_battlefield, stack, t_creature_array::k_no_slot, NULL, scale, defender);
 		creature->set_current_direction(target->get_current_direction());
 		creature->set_spell_points(0);
 		creature->set_number(0);

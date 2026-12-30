@@ -1,5 +1,3 @@
-# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
-
 # The campaign editor. It is linked with MFC, and with Objective Toolkit out of your campaign_editor.exe.
 set(CAMPAIGN_EDITOR_CUT ot701.lib sfl103.lib)
 include("${PROJECT_SOURCE_DIR}/cmake/campaign_editor.cmake")
@@ -41,7 +39,6 @@ heroes4_compile(editor_haw32m FLAGS /Ox /Gy /MT /DSHI_MFC
     ../../vendor/smartheap-6.01/heap.c
     ../../vendor/smartheap-6.01/syswin32.c
 )
-heroes4_compiler(editor_haw32m HOMM4_MSVC5_DIR msvc5.0-rtm)
 heroes4_mfc(editor_haw32m)
 heroes4_library(editor_haw32m haw32m)
 
@@ -50,7 +47,6 @@ heroes4_compile(editor_htmlhelp FLAGS /O1 /Oy- /MT
   SOURCES
     ../../vendor/htmlhelp/htmlhelp.cpp
 )
-heroes4_compiler(editor_htmlhelp HOMM4_MSVC5_DIR msvc5.0-rtm)
 heroes4_mfc(editor_htmlhelp)
 heroes4_library(editor_htmlhelp htmlhelp)
 
@@ -59,7 +55,6 @@ heroes4_compile(editor_shmfc FLAGS /Ox /Gy /MT /DSHI_MFC
   SOURCES
     ../../vendor/smartheap-6.01/shi_new.cpp
 )
-heroes4_compiler(editor_shmfc HOMM4_MSVC5_DIR msvc5.0-rtm)
 heroes4_mfc(editor_shmfc)
 heroes4_library(editor_shmfc shmfc)
 
@@ -78,16 +73,13 @@ heroes4_compile(editor_zlib FLAGS /O2 /MT /Gr /TC
     ../../vendor/zlib-1.1.3/infutil.c
     ../../vendor/zlib-1.1.3/inffast.c
 )
-heroes4_compiler(editor_zlib HOMM4_MSVC_SP3_DIR msvc6-sp3)
 heroes4_mfc(editor_zlib)
 heroes4_library(editor_zlib zlib)
 
 # The sources in the order in which the original was linked.
 add_executable(CampaignEditor)
-heroes4_again(unit_1000 stdafx.cpp)
 heroes4_compile(CampaignEditor FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Gr
   SOURCES
-    ${CMAKE_CURRENT_BINARY_DIR}/again/unit_1000.cpp
     ../game/abstract_adv_actor.cpp
     ../game/abstract_adv_object.cpp
     ../game/abstract_adventure_map.cpp

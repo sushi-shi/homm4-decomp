@@ -13,7 +13,6 @@ if(HOMM4_VC6WINE_SHIMS AND NOT IS_DIRECTORY "${HOMM4_MSVC_DIR}/mfc/INCLUDE")
 endif()
 
 set(HEROES4_PROGRAM campaign_editor)
-set(HEROES4_ORIGINAL "${HOMM4_EDITOR_EXE}")
 set(HEROES4_CUT "${HOMM4_RETAIL_DIR}/campaign_editor")
 
 # The headers, before anything is compiled. A folder that has them already is only checked.
@@ -50,23 +49,11 @@ if(HOMM4_VC6WINE_SHIMS)
   list(PREPEND HEROES4_RESOURCE_FOLDERS "${HOMM4_MSVC_DIR}/mfc/INCLUDE")
 endif()
 
-if(HOMM4_EXACT)
-  set(HEROES4_ENVIRONMENT "VC6WINE_PROGRAM=campaign_editor.exe" "VC6WINE_HEADERS=${_editor_headers}")
-  set(HEROES4_EXACT_INPUTS cmake/vc6-wine.py cmake/campaign_editor/exact-lines.tsv cmake/campaign_editor/build-times.tsv)
-  file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/campaign_editor/exact-link/*.tsv")
-  list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/")
-  list(APPEND HEROES4_EXACT_LINK "${PROJECT_SOURCE_DIR}/cmake/vc6-wine.py" "${PROJECT_SOURCE_DIR}/cmake/campaign_editor/build-times.tsv"
-       "${PROJECT_SOURCE_DIR}/tools/heroes4/exact_link.py")
-endif()
-
 # heroes4_mfc(<target>)
 #
 # The target can read the headers of MFC and of Objective Toolkit. On Windows the command prompt of Visual C++ names the folder of the
-# first; in the exact build cmake/vc6-wine.py names all of them, only for the compiler that has MFC, and behind the compiler's own headers.
+# first.
 function(heroes4_mfc target)
-  if(HOMM4_EXACT)
-    return()
-  endif()
   if(HOMM4_VC6WINE_SHIMS)
     target_include_directories(${target} PRIVATE "${HOMM4_MSVC_DIR}/mfc/INCLUDE")
   endif()
@@ -75,7 +62,7 @@ endfunction()
 
 # heroes4_library(<target> <name>)
 #
-# A library that the game has, too, with other options. It gets the name that the linker's tables have for it, in a folder of its own.
+# A library that the game has, too, with other options. It keeps its name, in a folder of its own.
 function(heroes4_library target name)
   set_target_properties(${target} PROPERTIES OUTPUT_NAME ${name} ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/libraries")
 endfunction()

@@ -3,6 +3,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "combat_context.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "external_string.h"
 #include "network_combat.h"
@@ -81,7 +82,7 @@ void t_combat_results_listener::apply_results()
 	t_player*         players[2];
 	int               i;
 
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		players[i] = armies[i]->get_owner();
 	post_process_apply_combat_results(armies, players, losses, m_result, m_context.get_location(), m_context.get_adventure_frame(),
 	                                  m_context.get_town());
@@ -91,7 +92,7 @@ void t_combat_results_listener::apply_results()
 
 	if (is_over)
 		return;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		for (int j = 0; j < t_creature_array::k_size; j++)
 			(*armies[i])[j].clear_temporary_bonuses();

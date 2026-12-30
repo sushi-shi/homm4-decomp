@@ -22,6 +22,7 @@
 #include "combat_object_model_cache.h"
 #include "combat_path_finder.h"
 #include "combat_reader.h"
+#include "combat_side.h"
 #include "combat_sounds.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
@@ -4718,11 +4719,11 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	// A hero without a place in the army is looked for: it can have joined during the combat.
 	if (place < 0 && get_hero() != NULL)
 	{
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < k_combat_side_count; i++)
 		{
 			int j;
 
-			defender = i != 0;
+			defender = i != k_combat_side_attacker;
 
 			t_creature_array const& army = battlefield.get_army(defender);
 

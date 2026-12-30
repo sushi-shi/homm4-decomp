@@ -6,6 +6,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
 
@@ -22,7 +23,7 @@ public:
 	// `defender` tells the side of the player who reads it. The armies, their losses and their
 	// leaders are those of the attacker and then of the defender.
 	t_combat_results_dialog(t_window* window, t_creature_array** armies, bool defender, t_creature_array* losses,
-	                        t_combat_result result, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
+	                        t_combat_result result, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[k_combat_side_count],
 	                        t_combat_escape_data const& escape_data);
 
 protected:

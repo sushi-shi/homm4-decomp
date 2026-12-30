@@ -14,6 +14,7 @@
 #include "combat_context.h"
 #include "combat_header_table.h"
 #include "combat_obstruction_finder.h"
+#include "combat_side.h"
 #include "combat_start_position.h"
 #include "combat_window.h"
 #include "compound_object_model.h"
@@ -336,9 +337,9 @@ void t_combat_obstacle_placer::clear_start_positions()
 	t_map_rect_2d step_rect;
 	t_map_rect_2d end;
 
-	for (int side = 0; side < 2; side++)
+	for (int side = 0; side < k_combat_side_count; side++)
 	{
-		if (m_is_siege && side == 1)
+		if (m_is_siege && side == k_combat_side_defender)
 			continue;
 
 		rect.top_left.row = k_combat_start_position[k_formation_loose][side][0].row - k_start_distance;

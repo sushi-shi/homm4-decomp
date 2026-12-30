@@ -3,6 +3,7 @@
 #include "combat_escape_data.h"
 
 #include "adventure_object_global_id.h"
+#include "combat_side.h"
 #include "creature_array.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
@@ -18,7 +19,7 @@ static int const k_minimum_town_distance = 10;
 VA(0x007e66d0, 0x64)
 t_combat_escape_data::t_combat_escape_data()
 {
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = k_escape_status_count;
 		surrender_status[i] = k_escape_status_count;
@@ -35,12 +36,12 @@ VA(0x007e6740, 0x6c3)
 void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* const* armies, t_adv_map_point const& location,
                                       t_town const* town, t_ownable_garrisonable_adv_object const* garrison)
 {
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = k_escape_status_count;
 		surrender_status[i] = k_escape_status_count;
 		town_gate_status[i] = k_town_gate_status_count;
-		if (i != 0)
+		if (i != k_combat_side_attacker)
 		{
 			if (garrison != NULL && !garrison->can_remove_garrison())
 			{
@@ -150,7 +151,7 @@ bool t_combat_escape_data::read(std::streambuf& stream)
 {
 	if (get<unsigned short>(stream) > k_version)
 		return false;
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		retreat_status[i] = t_escape_status(get<unsigned short>(stream));
 		surrender_status[i] = t_escape_status(get<unsigned short>(stream));
@@ -206,7 +207,7 @@ VA(0x007e7310, 0x4ef)
 bool t_combat_escape_data::write(std::streambuf& stream) const
 {
 	put(stream, k_version);
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		put<unsigned short>(stream, retreat_status[i]);
 		put<unsigned short>(stream, surrender_status[i]);

@@ -195,8 +195,8 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   text keys. Compiler order supports 396 names. The header lists the remaining 21. All 1,316 comparisons held.
   `2151ab243` distinguished the script exception owners and the owner pane offsets +0x70, +0x9c and +0xa0.
 
-- **Mechanical passes, 29 December.** The toolkit's header has the published names and signatures, by slot
-  ([toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv)). Steps through an enumeration use `enum_incr` and its type
+- **Mechanical passes, 29 December.** The toolkit's names and signatures are the vendor's: the editor reads its
+  [headers](../reference/editor-libraries.md#the-toolkits-headers) since 30 December. Steps through an enumeration use `enum_incr` and its type
   where the functions stay exact. They do not in
   `t_discrete_event_properties_effects_page::OnInitDialog` (`0x4daaf0`, 81.23) and in the edges of `0x5e5260` (94.54).
   Every enumeration has a verdict in [enums.tsv](../../config/reviews/editor/enums.tsv). The versions of objects go by the names of

@@ -25,13 +25,13 @@ The campaign editor. "Proven" means its own type information, the game's map for
 <!-- names of the editor:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| functions | 4,334 | 693 | 311 | 3,330 | 3,641 |
-| classes | 848 | 683 | 12 | 153 | 165 |
+| functions | 4,072 | 639 | 310 | 3,123 | 3,433 |
+| classes | 818 | 657 | 12 | 149 | 161 |
 | enumerations | 18 | 0 | 0 | 18 | 18 |
-| values of enumerations | 138 | 0 | 4 | 134 | 138 |
-| constants and tables | 753 | 0 | 466 | 287 | 753 |
-| global variables | 42 | 0 | 1 | 41 | 42 |
-| members | 1,972 | 0 | 2 | 1,970 | 1,972 |
+| values of enumerations | 136 | 0 | 4 | 132 | 136 |
+| constants and tables | 752 | 0 | 466 | 286 | 752 |
+| global variables | 38 | 0 | 1 | 37 | 38 |
+| members | 1,794 | 0 | 2 | 1,792 | 1,794 |
 <!-- names of the editor:end -->
 
 ## What the table says
@@ -79,7 +79,7 @@ what the verdict was. A name has to be judged again when a reader finds that its
 
 Constructors, destructors and operators have no names of their own, and what a macro such as `DECLARE_DYNAMIC` declares is no name of
 the source. Parameters and locals are not in the table: all of them are ours, except the few that an assert quotes. The toolkit of the
-editor is a bought library, whose names the vendor published: [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv).
+editor is a bought library, whose [headers](../reference/editor-libraries.md#the-toolkits-headers) are the vendor's own.
 
 ## How to work on it
 

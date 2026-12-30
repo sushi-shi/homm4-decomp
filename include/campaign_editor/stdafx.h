@@ -19,6 +19,9 @@
 // that use no standard library types, as in the game's precompiled.h.
 #include <string>
 
+// The names of the integers, i8 to u64, for every source file that reads this one.
+#include "fixed_ints.h"
+
 // The bought Objective Toolkit: the header of each component that the editor uses. They ask for its
 // two libraries, as MFC's do for theirs.
 //

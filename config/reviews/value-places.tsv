@@ -2720,7 +2720,7 @@ member t_adventure_frame::m_border_distance	5	-	1	amount
 member t_adventure_frame::m_scroll_step	25	-	1	amount	
 member t_adventure_frame::m_team_view	-1	-	2	named	k_team_view_everything
 member t_adventure_frame::m_winning_team	-1	-	2	named	k_no_team
-member t_adventure_global_id_factory::m_counter	1	k_first_global_id	1	number	k_first_global_id is the same, but stands in adventure_map.cpp
+member t_adventure_global_id_factory::m_counter	1	k_first_global_id	1	named	k_first_global_id
 member t_adventure_global_id_factory::m_counter	2147483648	-	1	number	the first id of a game without a counter
 member t_adventure_map::m_current_player_number	0	-	3	index	the first player
 member t_adventure_map::m_day	0	-	3	number	
@@ -2733,11 +2733,11 @@ member t_adventure_map::m_local_player_number	0	-	2	index	the first player
 member t_adventure_map::m_next_caravan_id	1	-	2	number	
 member t_adventure_map::m_next_single_use_id	0	-	1	number	
 member t_adventure_map::m_obelisk_counts	0	-	1	number	
-member t_adventure_map::m_saved_game_version	-1	-	1	no name	a version, -1: no saved game
+member t_adventure_map::m_saved_game_version	-1	-	1	named	k_no_saved_game_version
 member t_adventure_map::m_total_income	0	-	2	number	
 member t_adventure_map::m_turn_duration	0	-	3	amount	
 member t_adventure_map::m_turn_time	0	-	3	number	
-member t_adventure_map::m_victory_timer	-1	-	2	no name	-1: no timer runs
+member t_adventure_map::m_victory_timer	-1	-	2	named	k_no_victory_timer
 member t_adventure_map::m_victory_timer	1	-	2	number	
 member t_adventure_map::m_victory_timer	3	-	1	number	days
 member t_adventure_map::m_winning_team	-1	-	10	named	k_no_team
@@ -2856,7 +2856,7 @@ member t_bink_wrapper::m_volume	0	-	1	amount
 member t_bitmap_group_window::m_frame	0	-	14	index	first layer, until set_frame names one
 member t_bitmap_layer::m_alpha_depth	0	-	16	number	bits of transparency for a pixel: none
 member t_bitmap_layer::m_alpha_depth	1	-	13	number	bits of transparency for a pixel: a mask without shades
-member t_bitmap_layer::m_alpha_depth	4	k_alpha_bits	8	partly	six switches of bitmap_layer.cpp say k_alpha_bits; battlefield_preset_map, bitmap_group and scale_bitmap do not see that constant
+member t_bitmap_layer::m_alpha_depth	4	k_alpha_bits	8	named	k_alpha_bits
 member t_bitmap_layer_cache_data::m_index	-1	-	1	index	not in the cache
 member t_bitmap_layer_cache_data::m_reference_count	0	-	2	amount	
 member t_bitmap_line::left	0	-	4	geometry	
@@ -3999,7 +3999,7 @@ member t_threat_footprint::m_arc	360	-	1	amount	degrees
 member t_timed_bonus::time	0	-	4	number	
 member t_timed_event::m_first_occurrence	0	-	1	number	
 member t_timed_event::m_first_occurrence	1	-	1	number	
-member t_timed_event::m_recurrence_interval	0	-	2	number	
+member t_timed_event::m_recurrence_interval	0	-	2	named	k_never_recurs
 member t_town::m_building_delay	0	-	2	number	
 member t_town::m_last_treasury_bonus	0	-	4	amount	gold
 member t_town::m_mana_vortex_delay	0	-	3	number	

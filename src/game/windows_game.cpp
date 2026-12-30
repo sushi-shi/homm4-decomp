@@ -366,7 +366,7 @@ void paint_windows()
 			result = g_primary_surface->Restore();
 		if (g_full_screen)
 		{
-			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0);
+			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_NOCOLORKEY);
 			if (result == DDERR_WASSTILLDRAWING)
 				result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
 		}

@@ -28,6 +28,7 @@ namespace editor
 	{
 	public:
 		t_stroke(t_document& document, t_paint paint, i32 side);
+		~t_stroke();
 		bool visit(t_level_map_point_2d const& start);
 
 	private:

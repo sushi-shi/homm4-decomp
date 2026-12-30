@@ -6,9 +6,12 @@
 #include <filesystem>
 #include <iterator>
 
+#include "campaign_editor_strings.h"
 #include "dialogs/FileDialog.h"
 #include "editor_layout.h"
-#include "campaign_editor_strings.h"
+#include "editor_player_name.h"
+#include "obstacle_paint_brush_list.h"
+#include "settings.h"
 
 namespace
 {
@@ -23,35 +26,48 @@ namespace
 		{ Kind::PushButton, k_open, {}, 0, "&Open..." },
 	};
 	DialogTemplate const shape = { 0, "Workspace", 0, 0, kInside, "", controls };
+
+	ControlTemplate const box_controls[] = {
+		{ Kind::Combo, IDC_CHOICE_PLAYER, { 0, 0, 70, 225 }, 0, "" },
+		{ Kind::Combo, IDC_FIND_OBJECT_TYPE, { 0, 0, 70, 225 }, 0, "" },
+	};
+	DialogTemplate const box_shape = { 0, "Toolbar", 0, 0, kInside, "", box_controls };
+
+	bool has_brush(i32 tool)
+	{
+		return tool != ID_TOOLS_SELECTION_TOOL && tool != ID_TOOLS_ELEVATION_TOOL;
+	}
 }
 
 namespace editor
 {
-	t_work_area::t_work_area(t_editor_window& window)
+	t_work_area::t_work_area(t_editor_window& window, t_adv_object_palette_metagroup& metagroup)
 		: Dialog(shape), view(static_cast<t_map_view&>(adopt(std::make_unique<t_map_view>()))),
-		  overview(static_cast<t_overview&>(adopt(std::make_unique<t_overview>(view)))), m_window(window),
-		  m_obstacles(IDD_OBSTACLE_TOOL), m_options(IDD_TERRAIN_TOOL), m_elevation(IDD_ELEVATION_TOOL)
+		  overview(static_cast<t_overview&>(adopt(std::make_unique<t_overview>(view)))), palettes(metagroup), m_window(window),
+		  m_obstacles(*this), m_options(IDD_TERRAIN_TOOL), m_elevation(IDD_ELEVATION_TOOL)
 	{
 		onSelect(k_documents, &t_work_area::change_document);
 		onSelect(k_scenarios, &t_work_area::change_scenario);
 		onClick(k_new, &t_work_area::new_campaign);
 		onClick(k_open, &t_work_area::open_campaign);
 		palettes.create(*this);
-		init_obstacles();
+		m_obstacles.create(*this);
 		translate_dialog(m_options);
 		m_options.create(*this);
-		m_options.setRadio(IDC_SMALL_BRUSH, 0);
 		for (i32 id : { IDC_SMALL_BRUSH, IDC_MEDIUM_BRUSH, IDC_LARGE_BRUSH, IDC_EXTRA_LARGE_BRUSH })
 			m_options.on(Event::Click, id, [this](i32, i32) {
-				view.set_brush(brush_side());
+				set_brush_size(m_options.radio(IDC_SMALL_BRUSH));
 				return true;
 			});
 		translate_dialog(m_elevation);
 		m_elevation.create(*this);
 		m_elevation.get<Gauge>(IDC_ELEVATION_BRUSH_SIZE).setRange(0, 3);
-		m_elevation.get<Gauge>(IDC_ELEVATION_BRUSH_SIZE).setPosition(2);
+		m_elevation.get<Gauge>(IDC_ELEVATION_BRUSH_SIZE).setPosition(1);
 		m_elevation.get<Gauge>(IDC_ELEVATION_DISTANCE).setRange(0, 4);
-		m_elevation.get<Gauge>(IDC_ELEVATION_DISTANCE).setPosition(2);
+		m_elevation.get<Gauge>(IDC_ELEVATION_DISTANCE).setPosition(1);
+		set_brush_size(1);
+		if (g_obstacle_paint_brushes.size() != 0)
+			m_obstacle_brush = &g_obstacle_paint_brushes.front();
 		set_tool(ID_TOOLS_TERRAIN_TOOL);
 		show();
 	}
@@ -100,21 +116,17 @@ namespace editor
 		view.resize();
 	}
 
-	dialogs::Point t_work_area::from_grid(dialogs::Point point) const
-	{
-		point.x += palettes.rect().x + palettes.grid.rect().x - view.rect().x;
-		point.y += palettes.rect().y + palettes.grid.rect().y - view.rect().y;
-		return point;
-	}
-
 	void t_work_area::show_palettes(bool visible)
 	{
 		m_show_palettes = visible;
 		if (!visible)
-		{
-			palettes.grid.clear_selection();
 			view.cancel_drag();
-		}
+		onSize();
+	}
+
+	void t_work_area::show_overview(bool visible)
+	{
+		overview.show(visible);
 		onSize();
 	}
 
@@ -138,9 +150,16 @@ namespace editor
 
 	i32 t_work_area::brush_side() const
 	{
-		if (m_tool == ID_TOOLS_SELECTION_TOOL || m_tool == ID_TOOLS_ELEVATION_TOOL)
-			return 0;
-		return 1 << m_options.radio(IDC_SMALL_BRUSH);
+		return has_brush(m_tool) ? 1 << m_brush_size : 0;
+	}
+
+	// All tools with a brush have it in the same size.
+	void t_work_area::set_brush_size(i32 size)
+	{
+		m_brush_size = size;
+		m_options.setRadio(IDC_SMALL_BRUSH, size);
+		m_obstacles.set_brush_size(size);
+		view.set_brush(brush_side());
 	}
 
 	t_elevation_options t_work_area::elevation() const
@@ -149,101 +168,74 @@ namespace editor
 		         m_elevation.get<Gauge>(IDC_ELEVATION_DISTANCE).position() };
 	}
 
-	t_paint t_work_area::paint()
+	std::optional<t_paint> t_work_area::paint()
 	{
 		if (m_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL)
-			return t_obstacle_area{ *brush(), m_erase_obstacles };
+		{
+			if (!m_obstacle_brush)
+				return std::nullopt;
+			return t_obstacle_area{ *m_obstacle_brush, m_obstacle_brush_erases };
+		}
 		if (m_tool == ID_TOOLS_ERASER)
 			return t_eraser{};
 		return m_choices.at(m_options.get<Combo>(IDC_TERRAIN_TYPE).selected());
 	}
 
-	t_obstacle_paint_brush const* t_work_area::brush()
+	void t_work_area::set_obstacle_brush(t_obstacle_paint_brush const* brush)
 	{
-		i32 selected = m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH).selected();
-
-		return selected < 0 || selected >= m_brushes.size() ? nullptr : &*std::next(m_brushes.begin(), selected);
+		m_obstacle_brush = brush;
+		update_obstacles();
 	}
 
+	bool t_work_area::can_paint_obstacles()
+	{
+		auto* document = m_window.current();
+
+		return document && document->has_map()
+		    && (document->map().has_obstacle_area() || document->map().has_previous_obstacle_area());
+	}
+
+	void t_work_area::paint_obstacles()
+	{
+		if (m_obstacle_brush)
+			m_window.paint_obstacles(*m_obstacle_brush);
+	}
+
+	void t_work_area::refresh_brushes()
+	{
+		m_obstacles.refresh_brushes();
+	}
+
+	// The area is on the map and on the overview, in the colors of the layers of the brush.
 	void t_work_area::update_obstacles()
 	{
-		auto* doc = m_window.current();
+		auto* document = m_window.current();
 
-		if (doc && m_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL)
-		{
-			show_obstacle_area(doc->map(), brush());
-			m_obstacles.control(IDC_FILL_OBSTACLE_AREA).enable(doc->map().has_obstacle_area()
-			                                                || doc->map().has_previous_obstacle_area());
-		}
-	}
-
-	void t_work_area::init_obstacles()
-	{
-		translate_dialog(m_obstacles);
-		m_obstacles.create(*this);
-		if (!load_brushes(m_brushes))
-			return;
-		auto& types = m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH);
-		auto& sizes = m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH_SIZE);
-
-		for (auto const& brush : m_brushes)
-			types.add(brush.get_name());
-		types.select(0);
-		for (auto* name : { &k_brush_size_small_str, &k_brush_size_medium_str, &k_brush_size_large_str, &k_brush_size_extra_large_str })
-			sizes.add(name->c_str());
-		sizes.select(0);
-		m_obstacles.on(Event::Select, IDC_OBSTACLE_BRUSH_SIZE, [this](i32, i32) {
-			m_options.setRadio(IDC_SMALL_BRUSH, m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH_SIZE).selected());
-			view.set_brush(brush_side());
-			return true;
-		});
-		m_obstacles.on(Event::Select, IDC_OBSTACLE_BRUSH, [this](i32, i32) {
-			update_obstacles();
-			return true;
-		});
-		i32 x = 0;
-		auto button = [&](i32 id, char const* text, auto invoke) {
-			auto& control = m_obstacles.control(id);
-
-			control.setText(text);
-			control.setRect({ x, 50, 48, 30 });
-			x += 50;
-			m_obstacles.on(Event::Click, id, [invoke](i32, i32) {
-				invoke();
-				return true;
-			});
-		};
-		button(IDC_FILL_OBSTACLE_AREA, "Fill", [this] { m_window.fill_obstacles(*brush()); });
-		button(IDC_OBSTACLE_BRUSH_INFO, "Info", [this] { messageBox(brush()->get_description(), brush()->get_name()); });
-		auto erase = [this](bool on) {
-			m_erase_obstacles = on;
-			m_obstacles.control(IDC_PAINT_OBSTACLE_AREA).enable(on);
-			m_obstacles.control(IDC_ERASE_OBSTACLE_AREA).enable(!on);
-		};
-		button(IDC_PAINT_OBSTACLE_AREA, "Mark", [erase] { erase(false); });
-		button(IDC_ERASE_OBSTACLE_AREA, "Clear", [erase] { erase(true); });
-		erase(false);
+		if (document && document->has_map())
+			show_obstacle_area(document->map(), m_obstacle_brush);
+		m_obstacles.update_fill_button();
 	}
 
 	void t_work_area::set_tool(i32 command)
 	{
 		auto& types = m_options.get<Combo>(IDC_TERRAIN_TYPE);
+		i32 old_tool = m_tool;
 
-		switch (m_tool)
+		if (command == old_tool)
+			return;
+		switch (old_tool)
 		{
-		case ID_TOOLS_TERRAIN_TOOL: m_terrain = std::get<t_full_terrain_type>(paint()); break;
-		case ID_TOOLS_ROAD_TOOL: m_road = std::get<t_road_type>(paint()); break;
-		case ID_TOOLS_ROCK_TERRAIN_TOOL: m_rock = std::get<t_rock_terrain_type>(paint()); break;
+		case ID_TOOLS_TERRAIN_TOOL: m_terrain = std::get<t_full_terrain_type>(*paint()); break;
+		case ID_TOOLS_ROAD_TOOL: m_road = std::get<t_road_type>(*paint()); break;
+		case ID_TOOLS_ROCK_TERRAIN_TOOL: m_rock = std::get<t_rock_terrain_type>(*paint()); break;
 		}
-		if (m_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL && command != m_tool && m_window.current())
-			clear_obstacle_areas(*m_window.current());
-		view.cancel_drag();
 		m_tool = command;
-		if (m_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL)
-		{
-			m_obstacles.get<Combo>(IDC_OBSTACLE_BRUSH_SIZE).select(m_options.radio(IDC_SMALL_BRUSH));
-			update_obstacles();
-		}
+		if (old_tool == ID_TOOLS_FOREST_MOUNTAIN_TOOL)
+			m_window.erase_obstacle_areas();
+		view.cancel_drag();
+		view.set_selecting(m_tool == ID_TOOLS_SELECTION_TOOL);
+		if (old_tool == ID_TOOLS_SELECTION_TOOL)
+			view.select(-1);
 		types.clear();
 		m_choices.clear();
 		auto add = [&](std::string const& name, t_paint choice, bool selected) {
@@ -271,18 +263,19 @@ namespace editor
 		case ID_TOOLS_ROAD_TOOL:
 			add(k_road_eraser_str.c_str(), k_road_none, m_road == k_road_none);
 			for (i32 i = k_road_none + 1; i < k_road_type_count; ++i)
-				add(get_road_type_description(t_road_type(i)), t_road_type(i), i == m_road);
+				add(get_road_type_name(t_road_type(i)), t_road_type(i), i == m_road);
 			break;
 		case ID_TOOLS_ROCK_TERRAIN_TOOL:
 			add(k_rock_terrain_eraser_str.c_str(), k_rock_none, m_rock == k_rock_none);
 			for (i32 i = k_rock_none + 1; i < k_rock_terrain_type_count; ++i)
-				add(get_rock_terrain_type_description(t_rock_terrain_type(i)), t_rock_terrain_type(i), i == m_rock);
+				add(get_rock_terrain_type_name(t_rock_terrain_type(i)), t_rock_terrain_type(i), i == m_rock);
 			break;
 		}
-		types.show(!m_choices.empty());
-		m_options.control(IDC_TERRAIN_TYPE_LABEL).show(!m_choices.empty());
-		view.select(-1);
+		// The eraser has no type.
+		types.enable(!m_choices.empty());
+		m_options.control(IDC_TERRAIN_TYPE_LABEL).enable(!m_choices.empty());
 		view.set_brush(brush_side());
+		update_obstacles();
 		show_options(m_show_options);
 	}
 
@@ -293,11 +286,7 @@ namespace editor
 		list.clear();
 		for (auto const& document : documents)
 		{
-			std::string name = dialogs::textOfPath(std::filesystem::path(document->path()).filename().string());
-
-			if (name.empty())
-				name = document->multiple() ? document->multiple()->get_name() : document->map().get_map_name();
-			i32 index = list.add((document->modified() ? "* " : "") + name);
+			i32 index = list.add((document->modified() ? "* " : "") + dialogs::textOfPath(document->name()));
 
 			if (document.get() == current)
 				list.select(index);
@@ -313,8 +302,8 @@ namespace editor
 		auto& list = get<dialogs::Combo>(k_scenarios);
 
 		list.clear();
-		list.enable(document && document->multiple());
-		if (!document)
+		list.enable(document && document->multiple() && document->has_map());
+		if (!document || !document->has_map())
 			return;
 		auto& campaign = document->campaign();
 
@@ -345,5 +334,40 @@ namespace editor
 	void t_work_area::open_campaign()
 	{
 		m_window.command(ID_FILE_OPEN);
+	}
+
+	t_tool_bar_boxes::t_tool_bar_boxes(t_editor_window& window) : Dialog(box_shape), m_window(window)
+	{
+		auto& players = player_box();
+
+		players.setItemData(players.add(k_gray_player_name_str), k_player_gray);
+		for (i32 player = k_player_red; player < k_max_players; ++player)
+			players.setItemData(players.add(get_editor_player_name(t_player_color(player))), player);
+		players.select(players.itemWith(m_window.get_player()));
+		for (auto const& name : m_window.object_names())
+			find_box().add(name);
+		find_box().select(0);
+		onSelect(IDC_CHOICE_PLAYER, &t_tool_bar_boxes::on_player_box_changed);
+		onSelect(IDC_FIND_OBJECT_TYPE, &t_tool_bar_boxes::on_find_object_type_changed);
+	}
+
+	dialogs::Combo& t_tool_bar_boxes::player_box() const
+	{
+		return get<Combo>(IDC_CHOICE_PLAYER);
+	}
+
+	dialogs::Combo& t_tool_bar_boxes::find_box() const
+	{
+		return get<Combo>(IDC_FIND_OBJECT_TYPE);
+	}
+
+	void t_tool_bar_boxes::on_player_box_changed()
+	{
+		m_window.set_player(t_player_color(player_box().itemData(player_box().selected())));
+	}
+
+	void t_tool_bar_boxes::on_find_object_type_changed()
+	{
+		m_window.set_find_index(find_box().selected());
 	}
 }

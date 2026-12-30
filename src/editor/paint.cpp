@@ -289,10 +289,12 @@ void editor::show_obstacle_area(t_editor_adventure_map const& map, t_obstacle_pa
 		if (layers.get())
 		{
 			t_map_renderer::set_obstacle_brush_layer_map(map, *layers);
+			t_mini_map_renderer::set_obstacle_brush_layer_map(map, *layers);
 			return;
 		}
 	}
 	t_map_renderer::clear_obstacle_brush_layer_map(map);
+	t_mini_map_renderer::clear_obstacle_brush_layer_map(map);
 }
 
 void editor::clear_obstacle_areas(t_document& document)
@@ -308,7 +310,7 @@ void editor::clear_obstacle_areas(t_document& document)
 			continue;
 		if (!saved)
 		{
-			document.remember();
+			document.remember_all();
 			saved = true;
 		}
 		map.erase_obstacle_area();
@@ -349,6 +351,8 @@ bool editor::fill_area(t_document& document, t_obstacle_paint_brush const& brush
 	t_map_renderer::on_multiple_adv_objects_placed(map, ids, tiles, heights);
 	for (i32 id : ids)
 		t_mini_map_renderer::on_adv_object_placed(map, id);
+	for (size_t level = 0; level < tiles.size(); ++level)
+		t_mini_map_renderer::on_terrain_changed(map, level, tiles[level]);
 	return filled;
 }
 
@@ -371,6 +375,13 @@ void editor::delete_object(t_document& document, i32 id)
 editor::t_stroke::t_stroke(t_document& document, t_paint paint, i32 side)
 	: m_document(document), m_paint(std::move(paint)), m_side(side)
 {
+}
+
+// A stroke that marked nothing new still forgets the area that was filled last, and Undo knows nothing of it.
+editor::t_stroke::~t_stroke()
+{
+	if (std::holds_alternative<t_obstacle_area>(m_paint) && !m_changed && m_document.map().has_previous_obstacle_area())
+		m_document.map().erase_previous_obstacle_area();
 }
 
 bool editor::t_stroke::visit(t_level_map_point_2d const& start)

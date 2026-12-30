@@ -125,6 +125,13 @@ public:
     // The words of a button without a picture.
     std::string label(i32 command) const;
 
+    // Shows a combo of a width in pixels in the place of a command's button.
+    // It stays in its dialog, which need not be on the screen and hears of the
+    // player's choices.
+    void setBox(i32 command, Combo& box, i32 width);
+    // nullptr if the command has a button.
+    Combo* box(i32 command) const;
+
     // Where the buttons are when the toolbar can be so wide, from its corner:
     //
     //     +----+----+   +----+
@@ -141,7 +148,13 @@ public:
     void click(i32 command);
 
 private:
+    struct Box {
+        Combo* combo;
+        i32 width;
+    };
+
     std::vector<i32> m_commands;
+    std::map<i32, Box> m_boxes;
     i32 m_pictureWidth;
     i32 m_pictureHeight;
     Image m_pictures;

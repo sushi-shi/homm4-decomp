@@ -574,4 +574,10 @@ void Table::doubleClick()
         tell(Event::DoubleClick);
 }
 
+void Table::dragOut(i32 row)
+{
+    if (isUsable())
+        tell(Event::DragOut, row);
+}
+
 }

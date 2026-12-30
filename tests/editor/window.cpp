@@ -37,6 +37,14 @@ namespace
 	using editor_test::check;
 	using editor_test::tab;
 
+	i32 find_text(ItemControl const& list, std::string const& text)
+	{
+		for (i32 i = 0; i < list.count(); ++i)
+			if (list.itemText(i) == text)
+				return i;
+		throw std::runtime_error("Missing in the list: " + text);
+	}
+
 	t_level_map_point_2d exercise_brush(editor::t_editor_window& window)
 	{
 		auto& view = window.view();
@@ -633,7 +641,7 @@ namespace
 		check(window.command(ID_EDIT_UNDO), "Could not undo placement.");
 
 		auto& area = dynamic_cast<editor::t_work_area&>(*window.contents());
-		auto& grid = area.palettes.grid;
+		auto& grid = *area.palettes.get_active_window();
 		auto& view = window.view();
 		auto middle = Point{ view.client().width / 2, view.client().height / 2 };
 
@@ -653,8 +661,10 @@ namespace
 		check(window.command(ID_EDIT_COPY) && window.command(ID_EDIT_PASTE), "Copy and paste failed.");
 		check(view.selected() != picked && view.selected() >= 0, "Paste did not create an object.");
 		auto pasted = view.selected();
+		auto& types = window.boxes().find_box();
 
-		check(window.command(ID_EDIT_FIND_SELECTED_TYPE) && view.selected() == picked, "Find did not wrap to the first match.");
+		types.choose(find_text(types, name));
+		check(view.selected() == picked, "The box did not go to the first object of the type.");
 		check(window.command(ID_EDIT_FIND_PREVIOUS) && view.selected() == pasted, "Find Previous did not wrap.");
 		check(window.command(ID_EDIT_FIND_NEXT) && view.selected() == picked, "Find Next missed a matching object.");
 		Desktop::current().pressKey({ Key::Delete, 0 });
@@ -713,7 +723,10 @@ namespace
 
 		check(doc && doc->multiple() && doc->map().get_size() == k_small_map_size, "New campaign or size was lost.");
 		check(!window.command(ID_VIEW_UNDERGROUND), "A new one-level map cannot show the underground.");
-		check(window.command(ID_CAMPAIGN_ADD_SECOND_LEVEL) && window.view().level() == 1, "Could not add the underground.");
+		player.then([](Dialog& dialog) { press(dialog, IDOK); });
+		check(window.command(ID_CAMPAIGN_ADD_SECOND_LEVEL) && doc->map().get_num_levels() == 2 && window.view().level() == 0,
+        "Could not add the underground.");
+		check(window.command(ID_VIEW_UNDERGROUND) && window.view().level() == 1, "Could not go underground.");
 		auto road = exercise_brush(window);
 
 		exercise_palettes(window, player, road);
@@ -819,11 +832,13 @@ namespace
 		check(doc->map().get_const_tile(road).get_road_type() == k_road_dirt, "The road disappeared on save.");
 		check(doc->map().get_custom_victory_condition_enabled() && !doc->map().is_standard_victory_condition_enabled()
         && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");
-		player.then([](Dialog& dialog) { press(dialog, IDYES); });
 		check(window.command(ID_CAMPAIGN_REMOVE_SCENARIO) && doc->campaign().get_map_count() == 1,
         "Remove Scenario failed.");
-		check(!window.command(ID_CAMPAIGN_REMOVE_SCENARIO), "Cannot remove the last scenario.");
-		check(window.command(ID_EDIT_UNDO) && doc->campaign().get_map_count() == 2, "Undo failed to restore the map.");
+		check(window.command(ID_CAMPAIGN_REMOVE_SCENARIO) && !doc->has_map() && !window.command(ID_CAMPAIGN_REMOVE_SCENARIO),
+        "Could not remove the last scenario.");
+		check(!window.command(ID_CAMPAIGN_MAP_PROPERTIES) && !window.command(ID_VIEW_TILE_GRID), "Commands work without a map.");
+		check(window.command(ID_EDIT_UNDO) && doc->has_map() && window.command(ID_EDIT_UNDO)
+        && doc->campaign().get_map_count() == 2, "Undo failed to restore the maps.");
 		check(player.isDone(), "The editor did not show an expected dialog.");
 		check(window.onClose(), "Close cancelled on a clean revision.");
 		std::cout << "Created, edited, reordered and reopened the two-scenario campaign.\n";
@@ -865,7 +880,7 @@ namespace
 		window.command(ID_VIEW_TILE_GRID);
 		desktop.refresh();
 		check(painter->savePicture(platform::file_to_write("editor-map.png")), "Could not capture the map.");
-		auto& grid = dynamic_cast<editor::t_work_area&>(*window.contents()).palettes.grid;
+		auto& grid = *dynamic_cast<editor::t_work_area&>(*window.contents()).palettes.get_active_window();
 
 		grid.movePointer({ 20, 20 }, true);
 		grid.pressButton(MouseButton::Left);
@@ -880,7 +895,6 @@ namespace
 			check(painter->savePicture(platform::file_to_write("editor-preview.png")), "Could not capture the preview.");
 		}
 		view.cancel_drag();
-		grid.clear_selection();
 		window.command(ID_VIEW_PASSABILITY);
 		desktop.refresh();
 		check(!window.hasChanges(), "Changing the view marked an installed map as changed.");

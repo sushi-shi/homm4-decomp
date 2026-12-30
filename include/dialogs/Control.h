@@ -33,6 +33,7 @@ enum class Event : u8 {
     ColumnClick, // the heading of a table: its column
     Key,         // a key in the control: the key and its modifiers
     Move,        // the player has dragged an item of a list: the place it had and the one it has
+    DragOut,     // the player begins to drag a row of a table away: its place
 };
 
 class Control {
@@ -104,14 +105,29 @@ private:
     bool m_removed = false;
 };
 
+// A picture of 32-bit pixels, red in the lowest byte and the opacity in the
+// highest.
+struct Image {
+    i32 width = 0;
+    i32 height = 0;
+    std::vector<u32> pixels;
+};
+
 // A push button, a check box or a radio button.
 class Button : public Control {
 public:
     using Control::Control;
 
-    // 0 is off, 1 on and 2 the state between of a check box with three.
+    // 0 is off, 1 on and 2 the state between of a check box with three. A push
+    // button that is on stays down.
     i32 check() const { return m_check; }
     void setCheck(i32 state) { m_check = state; }
+
+    // A push button can show a picture in place of its caption.
+    const Image& image() const { return m_image; }
+    void setImage(Image image);
+    // Changes with the picture.
+    u32 version() const { return m_version; }
 
     // The radio buttons of its group, itself among them, in order.
     std::vector<Button*> group() const;
@@ -127,6 +143,8 @@ public:
 
 private:
     i32 m_check = 0;
+    Image m_image;
+    u32 m_version = 0;
 };
 
 // A text that the player cannot change, over as many lines as fit.
@@ -143,14 +161,6 @@ public:
 
 private:
     bool m_focusShown = false;
-};
-
-// A picture of 32-bit pixels, red in the lowest byte and the opacity in the
-// highest.
-struct Image {
-    i32 width = 0;
-    i32 height = 0;
-    std::vector<u32> pixels;
 };
 
 // From the editors' 15-bit pixels, five bits each of red, green and blue, the
@@ -501,6 +511,9 @@ public:
     // The player's.
     void clickColumn(i32 column);
     void doubleClick();
+    // The pointer still holds the row, and the handler of Event::DragOut can
+    // let a canvas capture it.
+    void dragOut(i32 row);
 
 private:
     struct Row {

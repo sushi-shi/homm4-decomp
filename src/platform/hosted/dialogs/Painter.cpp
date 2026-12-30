@@ -194,6 +194,36 @@ public:
         return m_clipboard;
     }
 
+    // SDL asks for the bytes when a program wants them, and lets go of them
+    // when something else takes their place.
+    void setClipboardData(const std::string& type, const std::string& bytes) override
+    {
+        const char* types[] = { type.c_str() };
+        SDL_SetClipboardData(
+            [](void* data, const char*, size_t* size) -> const void* {
+                const auto& held = *static_cast<const std::string*>(data);
+                *size = held.size();
+                return held.data();
+            },
+            [](void* data) { delete static_cast<std::string*>(data); }, new std::string(bytes), types, 1);
+        m_isClipboardDataOld = true;
+    }
+
+    std::string clipboardData(const std::string& type) override
+    {
+        if (m_isClipboardDataOld || type != m_clipboardType) {
+            m_isClipboardDataOld = false;
+            m_clipboardType = type;
+            m_clipboardData.clear();
+            size_t size = 0;
+            void* data = SDL_HasClipboardData(type.c_str()) ? SDL_GetClipboardData(type.c_str(), &size) : nullptr;
+            if (data)
+                m_clipboardData.assign(static_cast<const char*>(data), size);
+            SDL_free(data);
+        }
+        return m_clipboardData;
+    }
+
     bool showFileDialog(const FileQuestion& question, std::function<void(const FileAnswer&)> answer) override
     {
         if (m_browser || !isOnScreen())
@@ -452,6 +482,7 @@ private:
             m_size.place = Point{ event.window.data1, event.window.data2 };
         if (event.type == SDL_EVENT_CLIPBOARD_UPDATE) {
             m_isClipboardOld = true;
+            m_isClipboardDataOld = true;
             if (m_browser)
                 m_browser->copyClipboard();
         }
@@ -923,6 +954,7 @@ private:
     const Cursor* m_cursor = nullptr;
     SDL_Cursor* m_cursorBefore = nullptr;
     bool m_isClipboardOld = true;
+    bool m_isClipboardDataOld = true;
     i32 m_clipboardPage = 0;
     // The question that the system's dialog has not answered yet.
     std::shared_ptr<AskedFile> m_askedFile;

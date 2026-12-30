@@ -1838,6 +1838,8 @@ void t_adventure_ai::clear_shipyards()
 	}
 }
 
+static int const k_no_safe_step = -1; // the army would end each step in danger; the name is ours
+
 // Shortens the path so that the army does not end its turn in danger.
 VA(0x0047fb60, 0x251)
 void t_adventure_ai::trim_path(t_adv_map_point const& destination)
@@ -1845,7 +1847,7 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 	int   movement = m_current_army->get_movement();
 	float danger = m_path_finder.get_existing_data(m_current_position).danger + m_current_danger;
 	bool  is_dangerous = danger >= 1.0f;
-	int   safe_step = -1;
+	int   safe_step = k_no_safe_step;
 	int   first_step = m_current_path.size() - 1; // the path begins at the destination
 	int   i;
 
@@ -1882,14 +1884,14 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 	apply_trim(safe_step, i, destination);
 }
 
-// Leaves out the part of the path before the step; -1 if no step is safe. The path was looked at
-// down to last_step; -1 if that was all of it.
+// Leaves out the part of the path before the step, or before none for k_no_safe_step. The path was
+// looked at down to last_step; -1 if that was all of it.
 VA(0x0047fdc0, 0x1ef)
 void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& destination)
 {
 	if (step == 0 || impending_defeat() || ignore_pathing_danger())
 		return;
-	if (step == -1)
+	if (step == k_no_safe_step)
 	{
 		if (last_step == -1)
 		{
@@ -1938,7 +1940,7 @@ void t_adventure_ai::log_path(int trimmed_step)
 			                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
 		}
 		m_log << '\n';
-		if (trimmed_step != -1)
+		if (trimmed_step != k_no_safe_step)
 			m_log << format_string("Triming path: %d\n", trimmed_step);
 		m_log.flush();
 	}

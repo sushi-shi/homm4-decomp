@@ -97,6 +97,13 @@ DATA_AT(0x00abae88)
 t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
 
 // By the mastery of the skill, from none.
+//
+//     index      0      1       2        3       4         5
+//     mastery   none  basic  advanced  expert  master  grandmaster
+//
+// Offense and defense are percent and count for each creature of the army, the others are points.
+// Of two heroes in an army only the higher bonus of a kind counts, so they do not add up. The move
+// belongs to a combat, where a hero has 2400 points of its own.
 DATA_AT(0x00988f70)
 extern int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA_AT(0x00988f88)
@@ -123,6 +130,16 @@ static t_skill_type const k_spell_power_skills[] = {k_skill_spirit, k_skill_mind
 
 DATA_AT(0x00989028)
 static int const k_estates_income[k_skill_mastery_count + 1] = {0, 100, 200, 300, 400, 500};
+// What a hero with Mining brings, by the material and the mastery. On one day it is
+//
+//     entry * (level + 9) / k_mining_divisor
+//
+// so an entry is the yield of a hero of level 1 in twenty days.
+//
+//                 none  basic  advanced  expert  master  grandmaster
+//     gold          0     0       0        0       0         0
+//     wood, ore     0     8       8        8      12        16
+//     the others    0     0       2        4       5         6
 DATA_AT(0x00989040)
 static int const k_mining_income[k_material_count][k_skill_mastery_count + 1] = {
 	{0, 0, 0,  0,  0,  0 },
@@ -134,6 +151,16 @@ static int const k_mining_income[k_material_count][k_skill_mastery_count + 1] = 
 	{0, 0, 2,  4,  5,  6 }
 };
 
+// The creatures that Summoning brings to the army, by half of the mastery:
+//
+//     k_summoned_creatures   mastery
+//       0                    basic, advanced   leprechaun, sprite, wolf
+//       1                    expert, master    elf, satyr, white tiger
+//       2                    grandmaster       air, earth, fire and water elemental
+//
+// The skill gives points each day, which are kept until they pay for a creature: it costs its
+// experience. The creature is drawn from those of the row that the army has room for. If it has
+// room for none of them, the row above is tried.
 DATA_AT(0x009890e8)
 static t_creature_type const k_summoned_creatures_1[] = {k_creature_leprechaun, k_creature_sprite, k_creature_wolf};
 DATA_AT(0x009890f4)
@@ -969,6 +996,14 @@ std::string t_hero::get_class_name() const
 	return ::get_class_name(get_class());
 }
 
+// The experience at which each level begins. The step to the next level is the last one times 1.2,
+// cut to whole hundreds, so the first steps grow a little slower than that. get_experience() adds
+// the entries when they are asked for.
+//
+//     index         0     1     2     3     4     5     6      7      8      9
+//     level         1     2     3     4     5     6     7      8      9      10
+//     experience    0  1000  2000  3200  4600  6200  8100  10300  12900  16000
+//     step           1000  1000  1200  1400  1600  1900  2200   2600   3100
 DATA_AT(0x00abae68)
 static std::vector<int> k_experience_table;
 
@@ -1106,6 +1141,12 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 // Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and
 // for a player who does not answer. Combat (toughness here) and Magic Resistance come first as the
 // hero grows; anything else is left to chance.
+//
+// The level that the hero has before the new one opens the masteries, one after another:
+//
+//     level          3      6         9       12       15           18      24      30
+//     Combat         basic  advanced  expert  master   grandmaster
+//     Resistance            basic             advanced              expert  master  grandmaster
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;
@@ -1384,6 +1425,16 @@ void t_hero::get_income(int day, t_material_array& result) const
 
 			// The rest comes as one piece on some of the days, and not all
 			// materials come on the same day.
+			//
+			// A hero of level 1 with expert Mining, by the number of the day:
+			//
+			//     day       1  2  3  4  5  6  7  8  9 10
+			//     wood      .  .  #  .  #  .  .  #  .  #
+			//     ore       .  #  .  #  .  .  #  .  #  .
+			//     crystal   .  .  .  .  #  .  .  .  .  #
+			//     sulfur    .  .  .  #  .  .  .  .  #  .
+			//     mercury   .  .  #  .  .  .  .  #  .  .
+			//     gems      .  #  .  .  .  .  #  .  .  .
 			int period = k_mining_divisor / remainder;
 			int shifted_day;
 

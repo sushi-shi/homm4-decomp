@@ -1834,7 +1834,7 @@ void t_adventure_ai::clear_shipyards()
 		t_adventure_tile* tile = m_marked_shipyards.back();
 
 		m_marked_shipyards.pop_back();
-		tile->ai_set_can_build_ship(false, -1);
+		tile->ai_set_can_build_ship(false, k_no_object);
 	}
 }
 

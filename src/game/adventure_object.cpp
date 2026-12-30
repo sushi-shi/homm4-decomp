@@ -67,7 +67,7 @@ t_adventure_object::t_adventure_object()
 {
 	m_global_id = 0;
 	m_map = NULL;
-	m_map_id = -1;
+	m_map_id = k_no_object;
 	m_floating = false;
 	m_move_count = 0;
 	m_event_recordable = true;
@@ -171,7 +171,7 @@ VA(0x004f9730, 0xe8)
 void t_adventure_object::on_removed()
 {
 	assert(m_map_id >= 0);
-	m_map_id = -1;
+	m_map_id = k_no_object;
 
 	t_player* owner = get_owner();
 

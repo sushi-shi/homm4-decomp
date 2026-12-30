@@ -108,7 +108,7 @@ public:
 		m_global_id = global_id;
 		t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(global_id);
 	}
-	int get_map_id() const // less than 0 if the object is not on the map
+	int get_map_id() const // k_no_object if the object is not on the map
 	{
 		return m_map_id;
 	}

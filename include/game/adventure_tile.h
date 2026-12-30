@@ -55,7 +55,7 @@ public:
 		m_right_trigger_counts[0] = 0;
 		m_right_trigger_counts[1] = 0;
 		m_ai_can_build_ship = false;
-		m_ai_shipyard_id = -1;
+		m_ai_shipyard_id = k_no_object;
 		memset(m_edge_block_counts, 0, sizeof(m_edge_block_counts));
 		memset(m_ramp_open_counts, 0, sizeof(m_ramp_open_counts));
 	}

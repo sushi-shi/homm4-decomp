@@ -40,8 +40,6 @@ class t_editor_obelisk_data;
 class t_editor_team_list;
 class t_spell_ai_importance_map;
 
-int const k_no_object = -1; // the id of no object, also behind the last one of a map
-
 // A tile also counts the objects that stand on it with a cell that has to be flat.
 class t_editor_adventure_tile : public t_abstract_adventure_tile
 {

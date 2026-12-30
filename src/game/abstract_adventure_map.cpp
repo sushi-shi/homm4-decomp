@@ -675,7 +675,7 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 	t_impl& impl = *m_impl;
 	int     object_id;
 
-	for (object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 	{
 		if (is_floating(object_id))
 			continue;

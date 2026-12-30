@@ -35,6 +35,12 @@ class t_shroud_transition_map;
 int const k_view_cell_shift = 5; // the size as a power of 2
 int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
 
+// An object has the number that its map gives it. This one stands for no object, also behind the
+// last one of a map.
+//
+// Evidence: the name is ours.
+int const k_no_object = -1;
+
 // Two views that are no team's, for what is drawn. With the first nothing is hidden: the campaign
 // editor has it, and the game while a cheat takes the darkness away. With the second nothing is
 // drawn but the darkness: the frame of the game sets it while the screen belongs to no player. The
@@ -198,7 +204,7 @@ public:
 	virtual ~t_abstract_adventure_map();
 
 	virtual int compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
-	// The objects have numbers. -1 stands for none.
+	// The objects have numbers. k_no_object stands for none.
 	virtual int                                             get_first_object_id() const = 0;
 	virtual int                                             get_last_object_id() const = 0;
 	virtual int                                             get_next_object_id(int object_id) const = 0;

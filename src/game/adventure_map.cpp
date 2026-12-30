@@ -571,7 +571,7 @@ t_adventure_map::~t_adventure_map()
 {
 	int id = m_first_object_id;
 
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->on_adventure_map_destruction();
 		id = m_objects[id].next;
@@ -648,8 +648,8 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 
 	m_tiles.initialize(size, level_count, k_adventure_tile_height, t_adventure_tile());
 	m_map_window = NULL;
-	m_first_object_id = -1;
-	m_last_object_id = -1;
+	m_first_object_id = k_no_object;
+	m_last_object_id = k_no_object;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_recording_events = false;
@@ -782,16 +782,16 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 	else
 	{
 		assert(m_objects[number].object == NULL);
-		assert(m_objects[number].previous == -1);
+		assert(m_objects[number].previous == k_no_object);
 		m_first_free_node = m_objects[number].next;
 	}
 
-	m_objects[number].next = -1;
+	m_objects[number].next = k_no_object;
 	m_objects[number].previous = m_last_object_id;
 	m_objects[number].object = object;
-	if (m_first_object_id == -1)
+	if (m_first_object_id == k_no_object)
 		m_first_object_id = number;
-	if (m_last_object_id != -1)
+	if (m_last_object_id != k_no_object)
 		m_objects[m_last_object_id].next = number;
 	m_last_object_id = number;
 	on_object_placed(number);
@@ -822,11 +822,11 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 
 	t_object_node& node = m_objects[number];
 
-	if (node.next == -1)
+	if (node.next == k_no_object)
 		m_last_object_id = node.previous;
 	else
 		m_objects[node.next].previous = node.previous;
-	if (node.previous == -1)
+	if (node.previous == k_no_object)
 		m_first_object_id = node.next;
 	else
 	{
@@ -834,7 +834,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 		m_objects[node.previous].next = node.next;
 	}
 	node.next = m_first_free_node;
-	node.previous = -1;
+	node.previous = k_no_object;
 	m_first_free_node = number;
 	t_map_renderer::on_adv_object_removed(*this, *object, position);
 	object->on_removed();
@@ -1447,7 +1447,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	int id;
 
-	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
+	for (id = get_first_object_id(); id != k_no_object; id = get_next_object_id(id))
 		get_adv_object(id).initialize(*this);
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
@@ -2073,7 +2073,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	int object_id;
 
-	for (object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
@@ -2931,7 +2931,7 @@ void t_adventure_map::clear_selection()
 VA(0x004d8520, 0x12c)
 void t_adventure_map::display_selection(t_adventure_object* object)
 {
-	if (m_is_replay_map == true || object->get_map_id() == -1)
+	if (m_is_replay_map == true || object->get_map_id() == k_no_object)
 		return;
 
 	t_adventure_frame* frame = NULL;
@@ -2968,8 +2968,8 @@ int t_adventure_map::get_last_object_id() const
 VA(0x004d8670, 0x1e)
 int t_adventure_map::get_next_object_id(int object_id) const
 {
-	if (object_id == -1)
-		return -1;
+	if (object_id == k_no_object)
+		return k_no_object;
 	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
@@ -2978,21 +2978,21 @@ int t_adventure_map::get_next_object_id(int object_id) const
 // comparisons, one of them with size(). Folded with the one below.
 t_abstract_adv_object& t_adventure_map::get_object(int object_id)
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 VA(0x004d8690, 0x24)
 t_abstract_adv_object const& t_adventure_map::get_object(int object_id) const
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 VA(0x004d86c0, 0x49)
 t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 {
-	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
+	assert(object_id != k_no_object && object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].object->get_position();
 }
 
@@ -3001,8 +3001,8 @@ t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 // Evidence: folded with get_next_object_id.
 int t_adventure_map::get_prev_object_id(int object_id) const
 {
-	if (object_id == -1)
-		return -1;
+	if (object_id == k_no_object)
+		return k_no_object;
 	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
@@ -3147,19 +3147,19 @@ void t_adventure_map::process_new_day()
 
 	int id = m_first_object_id;
 
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->preprocess_new_day();
 		id = m_objects[id].next;
 	}
 	id = m_first_object_id;
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->process_new_day();
 		id = m_objects[id].next;
 	}
 	id = m_first_object_id;
-	while (id != -1)
+	while (id != k_no_object)
 	{
 		m_objects[id].object->update_state();
 		id = m_objects[id].next;
@@ -4534,7 +4534,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -4577,7 +4577,7 @@ void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -4620,7 +4620,7 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 
 	int object_id = get_first_object_id();
 
-	while (object_id != -1)
+	while (object_id != k_no_object)
 	{
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
@@ -6229,7 +6229,7 @@ VA(0x004e4c50, 0x3e)
 void t_adventure_map::start_event_record()
 {
 	m_recording_events = true;
-	for (int object_id = m_first_object_id; object_id != -1; object_id = m_objects[object_id].next)
+	for (int object_id = m_first_object_id; object_id != k_no_object; object_id = m_objects[object_id].next)
 		m_objects[object_id].object->on_event_record_start();
 }
 
@@ -6629,7 +6629,7 @@ int t_adventure_map::get_team_lighthouse_count(int player_number) const
 // linker dropped its own copy.
 void t_adventure_map::begin_neutral_turn()
 {
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (int object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 
@@ -6679,7 +6679,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	get_ai().do_neutral_player();
 	if (is_game_over())
 		return;
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	for (int object_id = get_first_object_id(); object_id != k_no_object; object_id = get_next_object_id(object_id))
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 

@@ -4337,15 +4337,15 @@ t_map_renderer::~t_map_renderer()
 {
 }
 
-// The number of the object that is drawn at the point, or -1. In a margin, where there is no tile,
-// the darkness itself tells whether the team has seen anything there.
+// The number of the object that is drawn at the point, or k_no_object. In a margin, where there is
+// no tile, the darkness itself tells whether the team has seen anything there.
 VA(0x00783fb0, 0x261)
 int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_abstract_exclude_func const& is_excluded) const
 {
 	t_impl const& impl = *m_impl;
 
 	if (impl.m_team_view == k_team_view_nothing)
-		return -1;
+		return k_no_object;
 	if (impl.m_team_view >= 0)
 	{
 		t_tile_visibility visibility = k_tile_visible;
@@ -4374,13 +4374,13 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 				visibility = k_tile_unexplored;
 		}
 		if (visibility == k_tile_unexplored)
-			return -1;
+			return k_no_object;
 	}
 
 	t_screen_point cell_point = (impl.m_view_pos + point) >> k_view_cell_shift;
 
 	if (!impl.m_map.is_valid_view_cell(impl.m_view_level, cell_point))
-		return -1;
+		return k_no_object;
 
 	t_adventure_map_view_cell const& cell = impl.m_map.get_view_cell(impl.m_view_level, cell_point);
 
@@ -4405,7 +4405,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 		if (object.hit_test(impl.get_last_update_time(object_id, object), point - pos))
 			return object_id;
 	}
-	return -1;
+	return k_no_object;
 }
 
 // Dead in retail (never called): only the editor calls it. The point of the map that lies

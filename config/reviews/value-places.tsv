@@ -1279,7 +1279,7 @@ local -::t_inferno::show_impact::i	4	-	1	number
 local -::t_life_drain::cast_on::damage	0	-	1	number	
 local -::t_life_drain::receive_life::rest	0	-	1	amount	hit points, damage
 local -::t_magic_weapon_visitor::get_damage::total	0	-	1	number	
-local -::t_map_pane::create_icons::object_id	-1	-	1	no name	no more objects; k_no_object is in a file of the editor only
+local -::t_map_pane::create_icons::object_id	-1	-	1	named	k_no_object
 local -::t_map_pane::paint::left	0	-	1	geometry	
 local -::t_map_pane::paint::top	0	-	1	geometry	
 local -::t_properties_array::t_properties_array::i	0	-	1	number	
@@ -1603,7 +1603,7 @@ local set_pixel_masks::bit	0	-	3	number
 local set_pixel_masks::bit	32768	-	1	number	
 local should_retreat::time	2	-	1	number	
 local sum_land_transitions::sides	0	-	1	number	a sum of bits
-local t_abstract_adventure_map::apply_height_map::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_abstract_adventure_map::apply_height_map::object_id	-1	-	1	named	k_no_object
 local t_abstract_adventure_map::compute_height::count	0	-	2	number	
 local t_abstract_adventure_map::compute_height::total	0	-	1	number	
 local t_abstract_combat_creature::read::version	1	k_version	1	version	no name for what came with it
@@ -1726,7 +1726,7 @@ local t_adventure_frame::process_arriving_caravans::dropped_full_count	1	-	1	amo
 local t_adventure_frame::process_arriving_caravans::failed_occupied_count	1	-	1	amount	
 local t_adventure_frame::process_arriving_caravans::full_count	1	-	1	amount	
 local t_adventure_frame::process_arriving_caravans::occupied_count	1	-	1	amount	
-local t_adventure_map::begin_neutral_turn::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::begin_neutral_turn::object_id	-1	-	1	named	k_no_object
 local t_adventure_map::calculate_ferry_groups::group_number	0	-	1	number	
 local t_adventure_map::choose_next_month_creature::creature_counts	0	-	1	number	
 local t_adventure_map::choose_next_month_creature::group	0	-	1	number	
@@ -1747,16 +1747,16 @@ local t_adventure_map::get_random_name::number	0	-	1	number
 local t_adventure_map::get_random_parchment::count	0	-	1	amount	
 local t_adventure_map::get_random_potion::count	0	-	3	number	
 local t_adventure_map::get_team_lighthouse_count::count	0	-	1	number	
-local t_adventure_map::process_continuous_events::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-local t_adventure_map::process_day_end::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-local t_adventure_map::process_new_day::id	-1	-	3	no name	-1: no object; k_no_object stands in the editor alone
-local t_adventure_map::process_timed_events::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-local t_adventure_map::process_triggerable_events::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::process_continuous_events::object_id	-1	-	1	named	k_no_object
+local t_adventure_map::process_day_end::object_id	-1	-	1	named	k_no_object
+local t_adventure_map::process_new_day::id	-1	-	3	named	k_no_object
+local t_adventure_map::process_timed_events::object_id	-1	-	1	named	k_no_object
+local t_adventure_map::process_triggerable_events::object_id	-1	-	1	named	k_no_object
 local t_adventure_map::read::object_count	0	-	1	number	
-local t_adventure_map::read::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::read::object_id	-1	-	1	named	k_no_object
 local t_adventure_map::read_allowed_spells_from_map::spell	0	-	1	number	
 local t_adventure_map::read_from_map::columns	0	-	1	number	
-local t_adventure_map::read_from_map::id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::read_from_map::id	-1	-	1	named	k_no_object
 local t_adventure_map::read_from_map::pass	1	-	1	number	
 local t_adventure_map::read_obelisk_data::count	0	-	1	number	
 local t_adventure_map::read_player_data_body_from_map::count	0	-	1	number	
@@ -1768,14 +1768,14 @@ local t_adventure_map::stamp_object::height	0	-	3	index	by a bool: left or right
 local t_adventure_map::stamp_object::height	1	-	3	index	by a bool: left or right, ground or bridge
 local t_adventure_map::stamp_object::height	2	-	3	index	by a bool: left or right, ground or bridge
 local t_adventure_map::stamp_object_height::vertex_height	0	-	1	geometry	a height
-local t_adventure_map::start_event_record::object_id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::start_event_record::object_id	-1	-	1	named	k_no_object
 local t_adventure_map::unstamp_object::edge	1	-	4	index	by a bool: left or right, ground or bridge
 local t_adventure_map::unstamp_object::edge	2	-	2	index	by a bool: left or right, ground or bridge
 local t_adventure_map::unstamp_object::height	0	-	3	index	by a bool: left or right, ground or bridge
 local t_adventure_map::unstamp_object::height	1	-	3	index	by a bool: left or right, ground or bridge
 local t_adventure_map::unstamp_object::height	2	-	3	index	by a bool: left or right, ground or bridge
 local t_adventure_map::write::object_count	0	-	1	number	
-local t_adventure_map::~t_adventure_map::id	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+local t_adventure_map::~t_adventure_map::id	-1	-	1	named	k_no_object
 local t_adventure_map_window::get_new_cursor::max_movement	0	-	1	number	
 local t_adventure_map_window::get_new_cursor::turns	0	-	2	amount	
 local t_adventure_object::mark_visibility::scouting_range	0	-	1	number	
@@ -2301,7 +2301,7 @@ local t_player::read::version	1	-	1	version	with the name of the player, has no 
 local t_progress_bar::update_progress::width	0	-	1	geometry	
 local t_quest_log_window::create_quests_windows::i	0	-	1	index	
 local t_quest_log_window::create_quests_windows::maximum	0	-	1	amount	
-local t_quest_log_window::gather_data::number	-1	-	1	no name	-1: end of the list of objects; k_no_object stands in the editor only
+local t_quest_log_window::gather_data::number	-1	-	1	named	k_no_object
 local t_quest_log_window::show_quests::i	0	-	1	index	
 local t_quest_origin_site::read_version::completed	0	-	1	arithmetic	mask of the players, empty
 local t_quest_origin_site::read_version::visited	0	-	1	arithmetic	mask of the players, empty
@@ -2639,7 +2639,7 @@ member std::pair::second in adventure_map.cpp	-1	-	3	named	k_no_ferry_group
 member std::pair::second in network_player_map.cpp	-1	-	1	named	k_no_network_id
 member t_abstract_adventure_map::t_impl::m_next_placement_num	0	-	1	number	
 member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	1	-	5	number	
-member t_abstract_adventure_tile::m_intersecting_object_ids	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+member t_abstract_adventure_tile::m_intersecting_object_ids	-1	-	1	named	k_no_object
 member t_abstract_bitmap::m_height	0	-	1	geometry	
 member t_abstract_bitmap::m_pitch	0	-	1	geometry	
 member t_abstract_bitmap::m_width	0	-	1	geometry	
@@ -2727,8 +2727,8 @@ member t_adventure_map::m_day	0	-	3	number
 member t_adventure_map::m_event_tick	0	-	2	number	
 member t_adventure_map::m_expansion	0	-	1	original	k_original_game: with expansion_version.h choose_next_month_creature (0x4d8ef0) falls
 member t_adventure_map::m_first_free_node	0	-	1	number	
-member t_adventure_map::m_first_object_id	-1	-	2	no name	-1: no object; k_no_object stands in the editor alone
-member t_adventure_map::m_last_object_id	-1	-	2	no name	-1: no object; k_no_object stands in the editor alone
+member t_adventure_map::m_first_object_id	-1	-	2	named	k_no_object
+member t_adventure_map::m_last_object_id	-1	-	2	named	k_no_object
 member t_adventure_map::m_local_player_number	0	-	2	index	the first player
 member t_adventure_map::m_next_caravan_id	1	-	2	number	
 member t_adventure_map::m_next_single_use_id	0	-	1	number	
@@ -2741,11 +2741,11 @@ member t_adventure_map::m_victory_timer	-1	-	2	no name	-1: no timer runs
 member t_adventure_map::m_victory_timer	1	-	2	number	
 member t_adventure_map::m_victory_timer	3	-	1	number	days
 member t_adventure_map::m_winning_team	-1	-	10	named	k_no_team
-member t_adventure_map::t_object_node::next	-1	-	4	no name	-1: no object; k_no_object stands in the editor alone
-member t_adventure_map::t_object_node::previous	-1	-	3	no name	-1: no object; k_no_object stands in the editor alone
-member t_adventure_map_view_cell::t_object_subimage_info::object_id	-1	-	5	no name	-1: no object; k_no_object stands in the editor alone
+member t_adventure_map::t_object_node::next	-1	-	4	named	k_no_object
+member t_adventure_map::t_object_node::previous	-1	-	3	named	k_no_object
+member t_adventure_map_view_cell::t_object_subimage_info::object_id	-1	-	5	named	k_no_object
 member t_adventure_object::m_global_id	0	-	7	no name	a global id, 0: no object
-member t_adventure_object::m_map_id	-1	-	3	no name	-1: no object; k_no_object stands in the editor alone
+member t_adventure_object::m_map_id	-1	-	3	named	k_no_object
 member t_adventure_object::m_move_count	0	-	2	number	
 member t_adventure_object_memory_cache::m_use_count	0	-	1	number	
 member t_adventure_object_memory_cache_refrence::m_global_id_for_cache	0	-	2	no name	a global id, 0: no object
@@ -2762,7 +2762,7 @@ member t_adventure_path_data::step_count	1	-	2	amount
 member t_adventure_path_data::step_count	2	-	1	amount	
 member t_adventure_path_finder::m_area_radius	-1	-	1	number	not worked out yet: initialize() makes it from the radius of the patrol
 member t_adventure_path_finder::m_area_size	-1	-	1	number	not worked out yet: initialize() makes it from the radius of the patrol
-member t_adventure_tile::m_ai_shipyard_id	-1	-	2	no name	-1: no shipyard; k_no_object stands in the editor alone
+member t_adventure_tile::m_ai_shipyard_id	-1	-	2	named	k_no_object
 member t_adventure_tile::m_block_count	0	-	1	number	
 member t_adventure_tile::m_bridge_count	0	-	1	number	
 member t_adventure_tile::m_left_trigger_counts	0	-	2	geometry	
@@ -4539,11 +4539,11 @@ parameter t_abstract_adv_object::subimage_needs_redrawing(subimage)	0	-	3	index	
 parameter t_abstract_adv_object::subimage_needs_redrawing(subimage)	1	-	1	index	the pictures of an object, counted: which ones there are changes with highlight and flag
 parameter t_abstract_adv_object::visible_through_obstacles(subimage)	0	-	2	index	the pictures of an object, counted: which ones there are changes with highlight and flag
 parameter t_abstract_adv_object::visible_through_obstacles(subimage)	1	-	1	index	the pictures of an object, counted: which ones there are changes with highlight and flag
-parameter t_abstract_adventure_map::get_next_object_id(object_id)	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-parameter t_abstract_adventure_map::get_object(object_id) in adventure_map.cpp	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-parameter t_abstract_adventure_map::get_object(object_id) in adventure_map.cpp#2	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-parameter t_abstract_adventure_map::get_object_pos(object_id)	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
-parameter t_abstract_adventure_map::get_prev_object_id(object_id)	-1	-	1	no name	-1: no object; k_no_object stands in the editor alone
+parameter t_abstract_adventure_map::get_next_object_id(object_id)	-1	-	1	named	k_no_object
+parameter t_abstract_adventure_map::get_object(object_id) in adventure_map.cpp	-1	-	1	named	k_no_object
+parameter t_abstract_adventure_map::get_object(object_id) in adventure_map.cpp#2	-1	-	1	named	k_no_object
+parameter t_abstract_adventure_map::get_object_pos(object_id)	-1	-	1	named	k_no_object
+parameter t_abstract_adventure_map::get_prev_object_id(object_id)	-1	-	1	named	k_no_object
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp	0	-	3	number	
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp#2	-1	-	1	number	one line up
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp#2	0	-	1	number	
@@ -5252,7 +5252,7 @@ result t_adventure_ai::get_mage_guild_level()	0	-	1	number	a level
 result t_adventure_frame::get_displayed_player_number()	-1	-	1	named	k_no_player_number
 result t_adventure_map::get_player_number()	-1	-	1	named	k_no_player_number
 result t_adventure_map::get_team_lighthouse_count()	0	-	1	amount	
-result t_adventure_map_window::adv_object_hit_test()	-1	-	6	no name	-1: no object; k_no_object stands in the editor alone
+result t_adventure_map_window::adv_object_hit_test()	-1	-	6	named	k_no_object
 result t_adventure_object::get_attack_range()	0	-	2	amount	a range in cells
 result t_adventure_object::get_attack_range()	2	-	1	amount	a range in cells
 result t_adventure_object::get_scouting_range()	0	-	1	amount	a range in cells

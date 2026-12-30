@@ -145,7 +145,7 @@ namespace
 					{
 						int id = tile.get_intersecting_object_id(k);
 
-						if (id != -1)
+						if (id != k_no_object)
 						{
 							t_adventure_object const&            object = map.get_adv_object(id);
 							t_stationary_adventure_object const* stationary

@@ -101,7 +101,7 @@ void t_quest_log_window::gather_data()
 	//
 	// Evidence: the debug build has the object as a local, a variable of this loop's own and
 	// the assertion; its words are ours.
-	for (int number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
+	for (int number = m_map->get_first_object_id(); number != k_no_object; number = m_map->get_next_object_id(number))
 	{
 		t_adventure_object* object = &m_map->get_adv_object(number);
 		assert(object != NULL);

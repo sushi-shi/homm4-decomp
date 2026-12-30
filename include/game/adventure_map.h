@@ -838,7 +838,7 @@ private:
 	struct t_object_node
 	{
 		t_counted_ptr<t_adventure_object> object;
-		int                               next; // -1 for none; of a free node: the next free one
+		int                               next; // of a free node: the next free one
 		int                               previous;
 	}; // SIZE(t_object_node, 0xc)
 

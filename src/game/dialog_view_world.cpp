@@ -703,7 +703,7 @@ namespace
 		std::vector<int> object_ids;
 		int              object_id;
 
-		for (object_id = m_adventure_map.get_first_object_id(); object_id != -1;
+		for (object_id = m_adventure_map.get_first_object_id(); object_id != k_no_object;
 		     object_id = m_adventure_map.get_next_object_id(object_id))
 		{
 			t_adventure_object const& object = m_adventure_map.get_adv_object(object_id);

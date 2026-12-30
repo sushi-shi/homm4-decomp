@@ -322,7 +322,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 
 	for (i = 0; i < t_castle_creature_window::k_ability_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		point = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
 		rect += point;
 		rect += origin;

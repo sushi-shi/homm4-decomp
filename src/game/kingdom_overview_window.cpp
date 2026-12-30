@@ -771,7 +771,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	for (i = 0; i < count; i++)
 	{
 		point = m_hero_layout->find(format_string("primary_%i", i + 1))->get_rect().top_left();
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		rect += point;
 
 		t_skill_icon* icon = new t_skill_icon(rect, frame);

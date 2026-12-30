@@ -139,7 +139,7 @@ void t_army_info_window::create_icons()
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
 		position += origin;
 		rect += position;

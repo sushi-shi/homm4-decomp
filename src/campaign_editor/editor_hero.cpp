@@ -302,6 +302,18 @@ void t_editor_hero::swap(t_editor_hero& other)
 	std::swap(m_ai_importance, other.m_ai_importance);
 }
 
+// A hero in the file. The numbers in front are the bytes:
+//
+//   0         2          4       5        6       7        8         9       10             11
+//   +---------+----------+-------+--------+-------+--------+---------+-------+--------------+---
+//   | version | portrait | class | gender | level | attack | defense | speed | spell points | ...
+//   +---------+----------+-------+--------+-------+--------+---------+-------+--------------+---
+//                                                  \______________ bonuses ______________/
+//
+//   ... biography, name, [a byte for the mastery of each skill], spells, for each slot
+//   [its artifact], the artifacts of the stack, events, a byte for the AI importance
+//
+// What stands in brackets has a byte in front that says whether it is there.
 VA(0x0057bf70, 0x2bb)
 bool t_editor_hero::write(std::streambuf& stream) const
 {

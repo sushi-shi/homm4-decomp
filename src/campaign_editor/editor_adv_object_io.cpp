@@ -196,6 +196,17 @@ namespace
 	}
 }
 
+// An object in a map, a palette, a brush, the clipboard or in what is dragged:
+//
+//   0      1
+//   +------+-------------------+-------------+--------------------
+//   |  0   | name of the model | type of it  | data of the object      stationary
+//   +------+-------------------+-------------+--------------------
+//   |  1   | data of the army                                         army
+//   +------+------------------------------------------------------
+//
+// The version is not in here. A map and a palette tell it from their own version, the brushes and
+// the clipboard have it in front, and what is dragged always has the current one.
 VA(0x0053f410, 0x6f)
 bool write_editor_adv_object(std::streambuf& stream, t_editor_adv_object const& object)
 {

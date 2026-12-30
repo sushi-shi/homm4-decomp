@@ -198,13 +198,13 @@ void t_dialog_altar::close_click(t_button* button)
 	heroes.push_back(m_hero);
 	display_skill(skills[index], this, heroes, m_altar->get_text("learned_skill"));
 	m_hero->learn_skill(skills[index], m_player);
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 
 void t_dialog_altar::cancel_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

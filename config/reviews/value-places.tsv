@@ -2822,8 +2822,6 @@ member t_attack_angle::path_cost	0	-	2	geometry
 member t_attackable_object::m_new_damage	0	-	10	amount	
 member t_attackable_obstacle::m_hit_points	0	-	2	amount	
 member t_attackable_obstacle::m_hit_points	100	-	1	amount	hit points
-member t_basic_dialog::m_default_result	0	-	7	original	cancel; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
-member t_basic_dialog::m_default_result	1	-	7	original	OK; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
 member t_basic_isometric_map::m_levels	0	-	1	amount	
 member t_basic_isometric_map::m_levels	1	-	4	amount	one level
 member t_battlefield::m_action_id	0	-	2	number	no action yet, a running number
@@ -4027,9 +4025,9 @@ member t_turn_duration_timer::m_suspend_count	0	-	3	number	count of open suspend
 member t_turn_duration_timer::m_suspend_count	1	-	1	number	count of open suspends
 member t_wave_stream::m_position	0	-	1	number	bytes read
 member t_weekly_generator::m_days_left	0	-	6	number	days until the next delivery
-member t_window::m_modal_result	-1	k_building_none	2	partly	k_building_none in the window that sells buildings; the two in main_menu.cpp are of the password dialog: another player has given up. Four names in dialog_password.h turn choose_next_month_creature (0x4d8ef0)
-member t_window::m_modal_result	0	k_result_back k_result_cancel k_result_close k_result_gold	22	partly	each dialog has its own results. Bare: those of the dialogs with a frame (cancel, the button that Escape presses), of the password and of the players of a new map, whose names turn choose_next_month_creature (0x4d8ef0); and the 0 with which run_modal starts, the first result of every dialog
-member t_window::m_modal_result	1	k_result_begin k_result_buy k_result_cast k_result_connected k_result_create k_result_end k_result_enter k_result_experience k_result_join k_result_learn k_result_new_game k_result_ok	2	partly	each dialog has its own results. Bare: those of the password and of the players of a new map, whose names turn choose_next_month_creature (0x4d8ef0)
+member t_window::m_modal_result	-1	k_building_none k_result_given_up	0	named	k_building_none in the window that sells buildings; k_result_given_up of the password dialog: another player has given up
+member t_window::m_modal_result	0	k_result_back k_result_cancel k_result_close k_result_gold	1	partly	each dialog has its own results. Bare is the 0 with which run_modal starts: the first result of every dialog, which each calls differently
+member t_window::m_modal_result	1	k_result_begin k_result_buy k_result_cast k_result_connected k_result_create k_result_end k_result_enter k_result_experience k_result_join k_result_learn k_result_new_game k_result_ok	0	named	each dialog has its own results
 member t_window::m_modal_result	2	k_result_buy k_result_invalid_password k_result_load_game k_result_view	0	named	no bare number in the row
 member t_window::m_modal_result	3	k_result_arrived k_result_failed	0	named	no bare number in the row
 parameter -::alpha_blend_alpha(opacity)	0	-	1	amount	opacity in sixteenths
@@ -4678,8 +4676,7 @@ parameter t_attackable_object::can_retaliate(time)	1	-	4	amount	turns, 1 for the
 parameter t_attackable_object::can_retaliate(time)	2	-	2	amount	turns
 parameter t_basic_dialog::add_artifact(count)	1	-	6	amount	one artifact
 parameter t_basic_dialog::add_attack(amount)	3	k_bonus k_training_grounds_attack	1	amount	the bonuses of two places and of the gem agree by chance
-parameter t_basic_dialog::add_close_button(result)	0	-	4	original	cancel, which Escape gives; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
-parameter t_basic_dialog::add_close_button(result)	1	k_result_new_game	2	original	OK, which Enter gives; k_result_new_game is a value of one dialog; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
+parameter t_basic_dialog::add_close_button(result)	1	k_result_new_game k_result_ok	0	named	OK, which Enter gives; k_result_new_game is a value of one dialog, whose button gets the key as well
 parameter t_basic_dialog::add_damage(maximum)	20	-	2	amount	
 parameter t_basic_dialog::add_damage(minimum)	20	-	2	amount	
 parameter t_basic_dialog::add_defense(amount)	3	k_arena_defense k_bonus	0	amount	only names, each of its own place
@@ -5077,8 +5074,6 @@ parameter t_transition_mask::get_column_mask(column)	60	-	1	geometry
 parameter t_underlay_adv_object_image_24::read_version(version)	0	-	1	version	the body without a version of its own
 parameter t_underlay_adv_object_image_24::read_version(version)	1	-	1	version	first version with a body that has its own version; no name
 parameter t_underlay_adv_object_image_base::get_subimage(subimage_num)	0	-	1	index	an underlay has one part; text of an assert
-parameter t_window_background::add_close_button(result)	0	-	6	original	cancel, which Escape gives; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
-parameter t_window_background::add_close_button(result)	1	-	5	original	OK, which Enter gives; with them in window_background.h (3 names) choose_next_month_creature of adventure_map (0x4d8ef0) exchanges two loads
 parameter translate_key_code(windows_key)	32	-	1	named	k_first_character_key
 parameter translate_key_code(windows_key)	127	-	1	named	k_last_character_key
 parameter write_adventure_global_id(id)	0	-	2	no name	no object, for the numbers of a map start with 1

@@ -115,7 +115,7 @@ namespace
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
 
-	// To the cell on the other side of each of the two edges that a tile counts for itself.
+	// To the tile that counts a lower edge of this one: [0] the lower right, [1] the lower left.
 	DATA_AT(0x00a99340)
 	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
@@ -1324,6 +1324,14 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
+// The file of a map has its parts in this order:
+//
+//      header -> events: timed, triggerable, continuous, placed -> obelisks -> players
+//      -> what is allowed: artifacts, heroes, skills, spells -> cut scenes
+//      -> artifacts to carry over -> importance for the computer players
+//      -> objects -> tiles -> heights of the corners
+//
+// Files of older versions lack some of them.
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
@@ -1489,6 +1497,16 @@ void t_adventure_map::clear_saved_combat()
 
 // Retail bug: m_cheater is not saved. After loading, the player has the full points and a name
 // again.
+//
+// The file of a saved game has its parts in this order:
+//
+//      header -> whose turn, day -> tiles -> heights of the corners -> artifacts, heroes in use
+//      -> players -> darkness of the teams -> events -> variables of the scripts
+//      -> deletion markers -> obelisks -> what is allowed: artifacts, heroes, skills, spells
+//      -> texts for victory and defeat -> creatures of the month -> computer players
+//      -> cut scenes -> what is carried over -> defeated heroes
+//      -> objects -> caravans -> replay -> a combat that was going on
+//      -> victory -> treasures of the obelisks -> time of the turn
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
@@ -2678,6 +2696,24 @@ void t_adventure_map::post_trigger(t_army* army, t_adventure_object* object, t_a
 	}
 }
 
+// A step over a corner touches the four edges that meet there, and one that is blocked closes it.
+// For a step to the north, as it looks on the screen:
+//
+//            - 3 \    to    / + 3
+//                 \        /
+//                  \      /
+//                   \    /
+//                    \  /
+//                     \/
+//                     /\
+//                    /  \
+//                   /    \
+//                  /      \
+//                 /        \
+//            - 1 /   from   \ + 1
+//
+// The numbers are the steps clockwise from the direction of the step, seen from the cell that the
+// edge belongs to.
 VA(0x004d7950, 0x7a)
 bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const
 {
@@ -3081,6 +3117,17 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 
 		// The day goes on from material to material, so that they do not all bring
 		// one more on the same days.
+		//
+		//     day % 7    0  1  2  3  4  5  6
+		//     gold       6  0  1  2  3  4  5
+		//     wood       4  5  6  0  1  2  3
+		//     ore        1  2  3  4  5  6  0
+		//     crystal    4  5  6  0  1  2  3
+		//     sulfur     6  0  1  2  3  4  5
+		//     mercury    0  1  2  3  4  5  6
+		//     gems       0  1  2  3  4  5  6
+		//
+		// A day brings one more of a material if its number here is less than `days`.
 		day = (day - material + 6) % k_days_in_week;
 		if (day < days)
 			change++;
@@ -4642,6 +4689,15 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 }
 
 // A boat needs land beside it, and a way from there over the water.
+//
+// What blocks a side of the boat closes the two corners beside it, too. Here the northeast is
+// blocked (#), and with it the north and the east (x):
+//
+//                N  x
+//          NW .        #  NE
+//       W .      boat      x  E
+//          SW .        .  SE
+//                S  .
 //
 // Retail bug: an "else" is missing behind the test of the edge. For a cell at the edge of the map
 // the game asks for the terrain of tiles that are not there, and what it finds in their place

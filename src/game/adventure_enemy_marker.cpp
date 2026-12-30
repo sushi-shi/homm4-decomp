@@ -126,6 +126,24 @@ void t_adv_path_map::clear()
 static int const k_sector_margin = 2; // the enemies are marked so many cells beyond the sector on each side
 
 // The sector of a point. With mark_enemies the enemies that can reach it are marked first.
+//
+// The sectors stand in m_data level by level, first those of the ground and then those of the
+// bridges, and in a level row by row. For two levels of 3 by 3 sectors:
+//
+//      ground: level 0   level 1       bridges: level 0   level 1
+//          0  1  2       9 10 11           18 19 20       27 28 29
+//          3  4  5      12 13 14           21 22 23       30 31 32
+//          6  7  8      15 16 17           24 25 26       33 34 35
+//
+// An enemy marks the cells up to two away from it. So those that stand so far outside of the sector
+// are marked, too. The rows and columns are counted from the first cell of the sector:
+//
+//          -2  0            15 17
+//       -2  +------------------+
+//        0  |  +------------+  |
+//           |  | the sector |  |
+//       15  |  +------------+  |
+//       17  +------------------+
 VA(0x00497550, 0x180)
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
 {
@@ -212,6 +230,15 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 }
 
 // Marks the cells that an enemy reaches with one or two steps.
+//
+// A step over an edge costs 2 and one over a corner 3, and the search does not turn back. So each
+// cell gets the length of the shortest way from the enemy, where nothing is in the way:
+//
+//      6  5  4  5  6
+//      5  3  2  3  5
+//      4  2  0  2  4      0 is the cell of the enemy
+//      5  3  2  3  5
+//      6  5  4  5  6
 //
 // Evidence: !is_ocean() in the first of the two tests at the end copies one function more, which
 // both compilers need. is_ocean() in the second test, or in both, gives another code.

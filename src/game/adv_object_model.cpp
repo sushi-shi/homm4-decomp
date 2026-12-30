@@ -134,6 +134,20 @@ inline bool t_adv_object_model_base_base::are_any_cells_impassable_impl() const
 	return std::find(m_cells_impassable.begin(), m_cells_impassable.end(), true) != m_cells_impassable.end();
 }
 
+// The places of the cells, edges and corners in their arrays, for 2 rows and 3 columns. The cells
+// (C) and the left edges (L) stand column by column, the right edges (R) and the heights of the
+// corners row by row:
+//
+//      column     0         1         2
+//             0---R0----1---R1----2---R2----3
+//      row 0  L0   C0   L2   C2   L4   C4   L6
+//             4---R3----5---R4----6---R5----7
+//      row 1  L1   C1   L3   C3   L5   C5   L7
+//             8---R6----9---R7---10---R8---11
+//
+// On the map the picture is turned, so that corner 0 is on top and L0 is the upper left edge of the
+// first cell. For what blocks an edge there are two flags, at twice its number: first on a bridge,
+// then on the ground.
 inline bool t_adv_object_model_base_base::is_cell_impassable_impl(t_map_point_2d const& point) const
 {
 	assert(point.row >= 0 && point.row < m_size.row);

@@ -163,6 +163,17 @@ void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility,
 	m_visibility_data = visibility_data;
 }
 
+// A saved tile takes 11 bytes, and five more for each terrain and four for each road that reaches
+// into it:
+//
+//      0  1  2  3  4  5             9  10
+//     +--+--+--+--+--+-------------+--+----------------+--+----------------+
+//     |T |S |R |K |k |  visibility |t | T S id M  each |r | R id M    each |
+//     +--+--+--+--+--+-------------+--+----------------+--+----------------+
+//
+// T and S are a terrain and its subtype, R a road, K the rock, and k tells whether the rock covers
+// only a part of the tile. t and r count what follows. id has two bytes and is the number of a
+// mask in the set M.
 VA(0x00413740, 0x3e3)
 bool t_abstract_tile::write(std::streambuf& stream) const
 {
@@ -311,6 +322,14 @@ int t_abstract_tile_vertex::compute_default_light()
 
 // The light comes from the right, from halfway up the sky: a slope that falls to the right with 45
 // degrees is the lightest, one that rises to the right with 45 degrees or more is the darkest.
+//
+//      0xeaab |                         *
+//      0xb555 |                   *           *
+//      0x8000 |             *                       *
+//      0x4aaa |       *
+//      0x1555 | *
+//             +-+-----+-----+-----+-----+-----+-----+--
+//              -45  -22.5   0   22.5   45   67.5   90    degrees that the edge falls to the right
 //
 // Evidence: Complete and the debug build have two copies of k_pi here, and the code uses the second
 // one, so the function has its own. The debug build has the numbers 3.0, 4.0 and 54614.0; the

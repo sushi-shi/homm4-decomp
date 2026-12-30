@@ -1,6 +1,14 @@
 // Angles in degrees, and the eight directions of the isometric map. 0 is the northeast, where the
 // row becomes smaller, 90 the southeast, where the column grows.
 //
+// On the screen:
+//
+//                  north 315
+//      northwest 270       northeast 0
+//     west 225                  east 45
+//      southwest 180       southeast 90
+//                  south 135
+//
 // Evidence: get_direction (0x0051edd0) rounds an angle to a multiple of 45.
 #ifndef ANGLE_H
 #define ANGLE_H

@@ -277,6 +277,13 @@ void t_army_mover::start_new_square()
 // and the postwalk. Each has a length in the model; the steps are stretched so that the way ends
 // with the last picture. Then the next steps are counted, to the next square or to the end of the
 // animation. Until then the distances are kept as multiples of m_scale, so that no step rounds.
+//
+// A way of 80 with the lengths 16, 32 and 16. One walk fits between the other two, and the 64 that
+// the three have are stretched to 80:
+//
+//      model   0  prewalk  16       walk       48  postwalk  64
+//              +-----------+--------------------+------------+
+//      way     0           20                   60           80
 VA(0x00544720, 0x463)
 void t_army_mover::prepare_move(int frame)
 {
@@ -607,6 +614,12 @@ void t_army_mover::play_walking_sound()
 		m_sound = play_adventure_sound(*m_army, sound, position, get_sound_volume(), false);
 }
 
+// Halfway to the next square the army changes its cell. The picture goes on without a jump, for the
+// offset is now counted from the new cell:
+//
+//      distance        48 or 32 ------------ half ---------------- 0
+//      cell            |     the old one       |    the new one    |
+//      offset          0 --------------> half  | - half ---------> 0
 VA(0x00545d90, 0x2c0)
 void t_army_mover::enter_new_square()
 {
@@ -925,6 +938,13 @@ void t_enemy_army_mover::mark_eluded_armies()
 //
 // Retail bug: beyond half a turn the number is 4 - n where 8 - n is meant. It is negative, so an
 // army that looks to the southeast is turned to the southwest.
+//
+// The steps as the game counts them:
+//
+//      looks to          NE   E  SE   S  SW   W  NW   N
+//      to the southwest   4  -1  -2  -3   0   1   2   3
+//      to the southeast  -2  -3   0   1   2   3   4  -1
+//      turns to          SE  SE  SW  SW  SW  SW  SW  SE
 VA(0x00547230, 0x90)
 void t_enemy_army_mover::on_end()
 {

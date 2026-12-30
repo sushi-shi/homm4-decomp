@@ -4869,6 +4869,16 @@ void t_adventure_frame::process_queued_messages()
 	} while (!m_map->is_game_over() && player_id != m_map->get_current_player().get_network_id());
 }
 
+// The message comes twice. The first one says at once which team has won, and the second brings the
+// map as well, whole or as what has changed in m_map_image:
+//
+//      +---+------+
+//      | 1 | team |
+//      +---+------+---+------+---------+
+//      | 0 | team | 1 | size | the map |
+//      +---+------+---+------+---------+
+//      | 0 | team | 0 | the changes    |
+//      +---+------+---+----------------+
 VA(0x004c1880, 0x4ef)
 void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 {

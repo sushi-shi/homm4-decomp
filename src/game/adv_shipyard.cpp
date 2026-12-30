@@ -169,6 +169,19 @@ static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& 
 	return false;
 }
 
+// Looks for a free place in a border of k_ship_distance cells round the shipyard: four parts, one
+// after the other, and each of them row by row.
+//
+//             columns
+//      rows   +--------------+-----+
+//             |      4       |     |
+//             +-----+--------+     |
+//             |  3  |shipyard|  2  |
+//             +-----+--------+-----+
+//             |          1         |
+//             +--------------------+
+//
+// On the screen 1 lies to the lower left and 2 to the lower right.
 VA(0x0046a770, 0x1e8)
 bool t_adv_shipyard::find_new_ship_position(t_adv_map_point& result) const
 {

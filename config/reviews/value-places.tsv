@@ -1454,14 +1454,11 @@ local draw_scan_line::alpha	0	-	2	number
 local draw_scan_line::alpha_ptr	15	-	2	arithmetic	mask
 local draw_scan_line::alpha_shift	0	-	4	arithmetic	shift inside the alpha
 local draw_scan_line::alpha_shift	4	-	2	arithmetic	shift inside the alpha
-local draw_scan_line::data	0	-	2	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 local draw_scan_line::dest_weight	0	-	1	number	
 local draw_scan_line::remaining	0	-	1	number	
 local draw_terrain_details::draw_road::start_column	0	-	1	geometry	
 local draw_terrain_details::draw_road_layer::start_column	0	-	1	geometry	
 local draw_terrain_details::draw_tile_layer::start_column	0	-	1	geometry	
-local draw_transparent::source in bitmap_layer.cpp	0	-	1	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
-local draw_transparent::source in bitmap_layer.cpp#2	0	-	1	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 local fill_adventure_tile_alpha_mask::mask_shift in draw_adventure_tile.cpp	0	-	3	number	
 local fill_adventure_tile_alpha_mask::mask_shift in draw_adventure_tile.cpp#2	0	-	3	number	
 local fill_adventure_tile_alpha_mask::skipped in draw_adventure_tile.cpp	1	-	1	arithmetic	mask
@@ -2271,7 +2268,6 @@ local t_paletted_16_layer::copy::line	0	-	1	number
 local t_paletted_16_layer::copy::offset	0	-	1	number	
 local t_paletted_16_layer::copy::offset	1	-	1	arithmetic	
 local t_paletted_16_layer::copy::right	0	-	1	geometry	
-local t_paletted_16_layer::copy::source	0	-	2	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 local t_paletted_16_layer::copy::source_offset	1	-	1	arithmetic	
 local t_paletted_16_layer::copy::source_shift	0	-	1	number	
 local t_placed_event_base::read_from_map::version	1	k_map_version	1	version	with the name of the object; k_map_version is only the newest
@@ -2725,7 +2721,6 @@ member t_adventure_global_id_factory::m_counter	2147483648	-	1	number	the first 
 member t_adventure_map::m_current_player_number	0	-	3	index	the first player
 member t_adventure_map::m_day	0	-	3	number	
 member t_adventure_map::m_event_tick	0	-	2	number	
-member t_adventure_map::m_expansion	0	-	1	original	k_original_game: with expansion_version.h choose_next_month_creature (0x4d8ef0) falls
 member t_adventure_map::m_first_free_node	0	-	1	number	
 member t_adventure_map::m_first_object_id	-1	-	2	named	k_no_object
 member t_adventure_map::m_last_object_id	-1	-	2	named	k_no_object
@@ -2878,7 +2873,6 @@ member t_campaign_position_choice::m_max_human_positions	1	-	1	amount
 member t_campaign_position_choice::t_position::portrait	-1	-	1	named	k_no_portrait
 member t_caravan::m_arrival_day	-1	-	5	number	no day: only the town counts for the search
 member t_caravan::m_id	0	-	2	named	k_no_caravan_id
-member t_caravan::m_owner_number	-1	-	5	partly	k_no_player_number of adventure_map.h, which caravan_set.cpp does not read
 member t_carryover_hero::m_patrol_radius	-1	-	1	named	k_unlimited_patrol_radius
 member t_castle_window::m_creature_count	0	-	1	amount	
 member t_char_ptr_pair::value	0	k_ability_3_headed_attack k_ai_spell_blessing k_artifact_adamantine_armor k_artifact_item k_artifact_slot_bow k_bank_pirate_islands k_combat_actor_action_block k_creature_air_elemental k_frequency_never k_mastery_basic k_missile_armageddon k_obstacle_autumn_tree k_skill_tactics k_spell_acid	57	transport	hero_portrait.cpp: group of images, in the order of the towns; the table names no kind
@@ -3648,9 +3642,7 @@ member t_obstacle_weight::weight	1	-	2	number
 member t_options_dialog::m_resolution	800	-	3	named	k_low_resolution_width
 member t_options_dialog::m_resolution	1024	-	3	named	k_medium_resolution_width
 member t_options_dialog::m_resolution	1280	-	3	named	k_high_resolution_width
-member t_owned_adv_object::m_owner	-1	-	4	partly	k_no_player_number of adventure_map.h, which owned_adv_object.h does not read
 member t_owned_adv_object::m_scouting_range	0	-	1	amount	range
-member t_paletted_layer::m_data	0	-	2	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 member t_path_step::direction	1	-	2	arithmetic	odd directions go over a corner
 member t_pixel_24::blue	0	-	444	number	a color
 member t_pixel_24::blue	13	-	2	number	a color
@@ -4101,7 +4093,6 @@ parameter -::read_old_timed_event(script_version) in hero.cpp	1	-	1	version	vers
 parameter -::read_old_timed_event(version)	1	-	1	version	version of a script, 1 has no name
 parameter -::reconstruct_adv_object_image(version)	1	-	2	version	version 1 of a model has no name
 parameter -::seers_hut_details::to_base_map_format_version(version)	1	-	1	version	version of the base part, without a name
-parameter -::t_draw_alpha_1::draw(pixel)	0	-	1	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 parameter -::t_draw_alpha_4::draw(count)	1	-	1	number	
 parameter -::t_draw_alpha_4::draw(offset)	1	-	1	amount	
 parameter -::t_item_locker::t_item_locker(index)	5	-	1	number	behind the last line, so that none is highlighted

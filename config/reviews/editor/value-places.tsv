@@ -322,7 +322,6 @@ member SECDockContext::m_nPosDockingRow	-1	-	1	library	-1: no row; the toolkit h
 member polymorphic_copy_on_write_ptr_details::t_body::count	1	-	2	amount	
 member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	1	-	4	amount	
 member t_abstract_adventure_map::t_impl::t_properties::m_num_levels	2	-	3	amount	
-member t_abstract_adventure_map::t_params::size	76	-	1	original	k_small_map_size fits, but its header moves import_text (0x54be90) to 99.97
 member t_adv_object_listing_window_base::t_impl::m_end_tool	0	-	2	index	
 member t_adv_object_listing_window_base::t_impl::m_first_tool	0	-	2	index	
 member t_adv_object_listing_window_base::t_impl::m_selection	-1	-	20	named	t_adv_object_listing_window_base::k_no_selection

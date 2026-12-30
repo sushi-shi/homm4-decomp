@@ -35,8 +35,8 @@ static int const k_max_payload = 0x1400; // in bytes: the greatest piece of a me
 
 VA(0x007a76e0, 0x121)
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
-	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(k_max_payload), m_is_suspended(false)
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(0), m_handler(NULL), m_is_connected(false),
+	  m_host_search_finished(true), m_host_search_operation(0), m_local_player_id(0), m_max_payload(k_max_payload), m_messages_suspended(false)
 {
 }
 
@@ -52,7 +52,7 @@ void t_network_manager::set_accepting_players(bool accepting_players)
 	m_accepts_players = accepting_players;
 	if (!accepting_players && m_peer.get() != NULL)
 	{
-		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
+		t_owned_ptr<t_network_application_description> description(m_peer->get_application_description());
 
 		if (description.get() == NULL)
 			return;
@@ -62,7 +62,7 @@ void t_network_manager::set_accepting_players(bool accepting_players)
 		if (data != NULL)
 		{
 			data->is_started = true;
-			m_peer->set_session_description(*description);
+			m_peer->set_application_description(*description);
 		}
 	}
 }
@@ -112,7 +112,7 @@ bool t_network_manager::start_join(std::string const& player_name, t_network_app
 {
 	create_peer(NULL);
 	m_peer->set_player_name(player_name);
-	return m_peer->connect(description, address, &m_operation);
+	return m_peer->connect(description, address, &m_async_operation);
 }
 
 VA(0x007a7cf0, 0xd7)
@@ -180,11 +180,11 @@ long t_network_manager::handle_message(unsigned long message_id, void* message)
 		break;
 
 	case DPN_MSGID_ASYNC_OP_COMPLETE:
-		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
+		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search_operation)
 		{
 			// Dead in retail (never read): neither the member nor the message.
 			m_host_search_finished = true;
-			m_host_search = 0;
+			m_host_search_operation = 0;
 			add_message(new t_network_message(k_message_host_search_finished));
 		}
 		break;
@@ -335,7 +335,7 @@ void t_network_manager::add_message(t_counted_ptr<t_network_message> message)
 
 	t_data_locker locker(m_lock);
 
-	m_messages.push_back(message);
+	m_pending_messages.push_back(message);
 }
 
 VA(0x007a8b10, 0x2a0)
@@ -345,7 +345,7 @@ void t_network_manager::on_idle()
 	t_counted_ptr<t_network_manager> this_manager = this;
 	t_counted_ptr<t_network_message> message;
 
-	if (s_is_running || m_is_suspended)
+	if (s_is_running || m_messages_suspended)
 		return;
 
 	t_flag_guard guard(s_is_running);
@@ -353,10 +353,10 @@ void t_network_manager::on_idle()
 	{
 		t_data_locker locker(m_lock);
 
-		if (m_messages.empty())
+		if (m_pending_messages.empty())
 			return;
-		message = m_messages.front();
-		m_messages.pop_front();
+		message = m_pending_messages.front();
+		m_pending_messages.pop_front();
 	}
 
 	t_processor_list           processors = m_processors;
@@ -367,7 +367,7 @@ void t_network_manager::on_idle()
 	{
 		t_network_message_processor* processor = *position;
 
-		if (processor->process_message(message) || m_is_suspended)
+		if (processor->process_message(message) || m_messages_suspended)
 			break;
 		position++;
 		// The processor can have removed others.
@@ -413,8 +413,8 @@ void t_network_manager::disconnect()
 VA(0x007a8e60, 0x8d)
 void t_network_manager::terminate()
 {
-	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_operation))
-		m_operation = 0;
+	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_async_operation))
+		m_async_operation = 0;
 	clear_pending_messages();
 	m_processors.clear();
 	disconnect();
@@ -436,9 +436,9 @@ bool t_network_manager::enumerate_hosts(t_network_address const& address)
 {
 	create_peer(NULL);
 
-	bool result = m_peer->enumerate_hosts(address, &m_operation);
+	bool result = m_peer->enumerate_hosts(address, &m_async_operation);
 
-	m_host_search = m_operation;
+	m_host_search_operation = m_async_operation;
 	m_host_search_finished = !result;
 	return result;
 }
@@ -510,7 +510,7 @@ void t_network_manager::kick_player(unsigned long player_id)
 VA(0x007a92a0, 0xa)
 void t_network_manager::suspend_messages(bool suspended)
 {
-	m_is_suspended = suspended;
+	m_messages_suspended = suspended;
 }
 
 // Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.

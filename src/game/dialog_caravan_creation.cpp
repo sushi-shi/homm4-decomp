@@ -133,7 +133,7 @@ VA(0x00687820, 0x25d)
 t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map* map, t_town_window* town_window,
                                                      t_adventure_frame* frame, t_town* town)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(frame), m_image(t_adv_object_list_image::k_mode_large),
-	  m_map(map), m_town_window(town_window), m_town(town), m_path_finder(*map)
+	  m_map(map), m_town_window(town_window), m_town(town), m_town_path_finder(*map)
 {
 }
 
@@ -237,9 +237,9 @@ bool t_dialog_caravan_creation::init_dialog()
 		t_shared_ptr<t_adventure_path_finder> finder(new t_adventure_path_finder(*m_map));
 
 		m_origin_path_finders.push_back(finder);
-		m_unreachable_origins.push_back(!setup_pathfinder(*location, *finder));
+		m_origin_is_enclosed.push_back(!setup_pathfinder(*location, *finder));
 	}
-	m_is_enclosed = !setup_pathfinder(m_town, m_path_finder);
+	m_town_is_enclosed = !setup_pathfinder(m_town, m_town_path_finder);
 	m_bitmaps = k_bitmaps.get();
 
 	t_help_block const& help = get_help_block("caravan_create");
@@ -487,7 +487,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	return true;
 }
 
-// The name is a guess. Every caller expands it.
+// Every caller expands it.
 void t_dialog_caravan_creation::cancel()
 {
 	if (!m_caravan.empty() && !remerge_caravan())
@@ -673,7 +673,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			std::vector<t_location_ptr>::iterator previous = i - 1; // stays valid when i is erased
 
 			m_locations[type].erase(i);
-			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get
+			// Retail bug: the flag in m_origin_is_enclosed stays, so that the places behind it get
 			// the answer of the one before them.
 			if (type == k_to_town)
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
@@ -817,7 +817,7 @@ void t_dialog_caravan_creation::cancel_split_mode()
 VA(0x0068dee0, 0x1ea)
 t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_travel_time_from_origin(int index, int& days)
 {
-	if (m_unreachable_origins[index])
+	if (m_origin_is_enclosed[index])
 		return k_unreachable;
 
 	t_adventure_path_finder&     finder = *m_origin_path_finders[index];
@@ -854,7 +854,7 @@ VA(0x0068e0d0, 0x181)
 t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_travel_time_to_destination(int  index,
                                                                                                        int& days)
 {
-	if (m_is_enclosed)
+	if (m_town_is_enclosed)
 		return k_unreachable;
 
 	t_adventure_object*          destination = m_locations[k_from_town][index];
@@ -870,7 +870,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		{
 			if (footprint.is_trigger_cell(point))
 			{
-				t_adventure_path_data const& data = m_path_finder.get_data(point + position);
+				t_adventure_path_data const& data = m_town_path_finder.get_data(point + position);
 
 				if (data.is_reached && (best == NULL || best->move_cost > data.move_cost))
 					best = &data;
@@ -1085,14 +1085,14 @@ bool t_dialog_caravan_creation::unselect()
 			town = location.town;
 		}
 
-		t_army* army = frame->create_army(town, m_visiting_army, m_new_army);
+		t_army* army = frame->create_army(town, m_visiting_army, m_temporary_army);
 
 		m_town_window->set_trading_army(town, army);
 		frame->update_army(m_visiting_army);
 	}
 	m_visiting_window->set_army(NULL);
 	m_visiting_army = NULL;
-	m_new_army = NULL;
+	m_temporary_army = NULL;
 	return true;
 }
 
@@ -1215,16 +1215,16 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		{
 			t_adv_map_point point;
 
-			m_new_army = new t_army;
-			m_new_army->set_owner(m_map->get_local_player_number());
-			if (origin->find_adjacent_space(point, *m_new_army))
+			m_temporary_army = new t_army;
+			m_temporary_army->set_owner(m_map->get_local_player_number());
+			if (origin->find_adjacent_space(point, *m_temporary_army))
 			{
-				m_visiting_army = m_new_army;
+				m_visiting_army = m_temporary_army;
 				m_visiting_army->place(*m_map, point);
 			}
 			else
 			{
-				m_new_army = NULL;
+				m_temporary_army = NULL;
 			}
 		}
 

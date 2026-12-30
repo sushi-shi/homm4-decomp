@@ -223,12 +223,12 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 			button->enable(m_frame->can_act());
 			set_help(button, help, "move_caravan_to_visiting");
 		}
-		m_caravan_windows[i] =
+		m_visible_caravan_windows[i] =
 			new t_creature_array_window(point + caravan_rings_offset, m_caravans[i].get(),
 		                                t_creature_array_window::k_layout_single, 0, background, m_frame, true);
-		m_caravan_windows[i]->link_selection(m_garrison_window);
+		m_visible_caravan_windows[i]->link_selection(m_garrison_window);
 		if (is_foreign)
-			setup_foreign_creature_array_window_controls(*m_map, m_caravan_windows[i]);
+			setup_foreign_creature_array_window_controls(*m_map, m_visible_caravan_windows[i]);
 	}
 
 	t_screen_rect rect = m_bitmaps->get_rect();
@@ -256,7 +256,7 @@ void t_dialog_caravan_arrivals::move_garrison_clicked()
 VA(0x00684fd0, 0x20)
 void t_dialog_caravan_arrivals::move_to_garrison_clicked(int index)
 {
-	m_garrison_window->merge(m_caravan_windows[index], true, true, true);
+	m_garrison_window->merge(m_visible_caravan_windows[index], true, true, true);
 }
 
 VA(0x00684ff0, 0x26)
@@ -264,7 +264,7 @@ void t_dialog_caravan_arrivals::move_to_visiting_clicked(int index)
 {
 	assert(m_visiting_window);
 	if (m_visiting_window)
-		m_visiting_window->merge(m_caravan_windows[index], true, true, true);
+		m_visiting_window->merge(m_visible_caravan_windows[index], true, true, true);
 }
 
 VA(0x00685020, 0x1d)
@@ -296,14 +296,14 @@ void t_dialog_caravan_arrivals::scroll(t_scrollbar* scrollbar, int position)
 {
 	for (int i = 0; i < k_visible_count; i++)
 	{
-		if (m_caravan_windows[i])
+		if (m_visible_caravan_windows[i])
 		{
 			assert(position + i < m_caravans.size());
 			if (position + i < m_caravans.size())
-				m_caravan_windows[i]->set_army(m_caravans[position + i].get());
+				m_visible_caravan_windows[i]->set_army(m_caravans[position + i].get());
 			else
-				m_caravan_windows[i]->set_army(NULL);
-			m_caravan_windows[i]->select_creature(-1);
+				m_visible_caravan_windows[i]->set_army(NULL);
+			m_visible_caravan_windows[i]->select_creature(-1);
 		}
 	}
 }

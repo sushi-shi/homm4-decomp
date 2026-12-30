@@ -49,6 +49,7 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "simple_dialog.h"
+#include "single_use_object.h"
 #include "skill_properties.h"
 #include "sound.h"
 #include "sound_cache.h"
@@ -910,8 +911,8 @@ void t_town::init()
 	memset(m_population, 0, sizeof(m_population));
 	m_buildings.set(k_building_village_hall);
 	m_buildings.set(k_building_prison);
-	m_single_use_id = -1;
-	m_training_grounds_id = -1;
+	m_single_use_id = k_no_single_use_id;
+	m_training_grounds_id = k_no_single_use_id;
 	m_ai_town_data_cache.reset(new t_ai_town_data_cache);
 	m_last_treasury_bonus = 0;
 	m_mana_vortex_delay = 0;
@@ -2454,9 +2455,10 @@ void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 	setup_flag_color();
 	if (get_owner_number() >= 0)
 		get_owner()->add_town(this);
-	if (m_single_use_id == -1 && (has(k_building_grove) || has(k_building_arena) || has(k_building_academy)))
+	if (m_single_use_id == k_no_single_use_id
+	    && (has(k_building_grove) || has(k_building_arena) || has(k_building_academy)))
 		m_single_use_id = map.get_new_single_use_id();
-	if (m_training_grounds_id == -1 && has(k_building_training_grounds))
+	if (m_training_grounds_id == k_no_single_use_id && has(k_building_training_grounds))
 		m_training_grounds_id = map.get_new_single_use_id();
 
 	t_town_building hall = k_building_village_hall;
@@ -3132,8 +3134,8 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (version < k_version_with_single_use_ids)
 	{
-		m_single_use_id = -1;
-		m_training_grounds_id = -1;
+		m_single_use_id = k_no_single_use_id;
+		m_training_grounds_id = k_no_single_use_id;
 	}
 	else
 	{

@@ -16,6 +16,10 @@ class t_external_string;
 extern t_external_string const k_text_dead_heroes_ineligible;
 extern t_external_string const k_text_visited;
 
+// t_adventure_map::get_new_single_use_id numbers the places that a hero can use once, from 0 on.
+// The name is ours.
+int const k_no_single_use_id = -1;
+
 class t_single_use_object : public t_stationary_adventure_object
 {
 public:
@@ -37,7 +41,7 @@ protected:
 	t_single_use_object(std::string const& model_name)
 		: t_stationary_adventure_object(model_name)
 	{
-		m_single_use_id = -1;
+		m_single_use_id = k_no_single_use_id;
 	}
 
 	// Shows what the heroes got in the dialog. The result is the text of the dialog.

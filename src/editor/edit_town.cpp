@@ -10,10 +10,13 @@
 #include <utility>
 
 #include "campaign_editor_strings.h"
+#include "edit_adv_object_context.h"
+#include "edit_object.h"
 #include "editor_building_traits.h"
 #include "editor_layout.h"
 #include "editor_player_name.h"
 #include "editor_town.h"
+#include "events.h"
 #include "random_town_building_traits.h"
 #include "replace_keywords.h"
 #include "skill_properties.h"
@@ -30,8 +33,8 @@ namespace editor
 		class t_town_page : public Page
 		{
 		public:
-			explicit t_town_page(t_editor_town_base& town)
-				: Page(IDD_TOWN_PROPERTIES), m_town(town), m_troops(IDD_TOWN_TROOPS, town.get_garrison()),
+			t_town_page(t_editor_town_base& town, t_edit_adv_object_context const& context)
+				: Page(IDD_TOWN_PROPERTIES), m_town(town), m_troops(IDD_TOWN_TROOPS, town.get_garrison(), context),
 				  m_name(town.get_given_name())
 			{
 				translate_dialog(*this);
@@ -512,21 +515,24 @@ namespace editor
 		};
 	}
 
-	bool edit_town(t_editor_town_base& town)
+	bool edit(t_editor_town_base& town, t_edit_adv_object_context const& context)
 	{
 		auto* fixed = dynamic_cast<t_editor_town*>(&town);
 		auto type = fixed ? fixed->get_type() : k_town_none;
-		t_town_page general(town);
+		t_town_page general(town, context);
 		t_buildings buildings(town, type);
 		std::optional<t_school> school;
 		std::optional<t_guild> guild;
+		auto events = events_page(town, context);
 		t_ai_page ai(town.get_ai_importance());
-		dialogs::Sheet sheet(town.get_name());
+		dialogs::Sheet sheet(properties_title(town));
 
 		sheet.addPage(general);
 		sheet.addPage(buildings);
 		if (!fixed || get_possible_town_school_skills(type).any())
 			sheet.addPage(school.emplace(town, type));
+		if (events)
+			sheet.addPage(*events);
 		sheet.addPage(ai);
 		if (fixed && type != k_town_might)
 			sheet.addPage(guild.emplace(*fixed));
@@ -539,6 +545,7 @@ namespace editor
 			town.set_ai_importance(ai.importance);
 			changed = true;
 		}
-		return changed || buildings.changed || (school && school->changed) || (guild && guild->changed);
+		return changed || buildings.changed || (school && school->changed) || (events && events->changed())
+		       || (guild && guild->changed);
 	}
 }

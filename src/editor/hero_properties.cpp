@@ -17,8 +17,10 @@
 #include "bitmap_layer.h"
 #include "campaign_editor_strings.h"
 #include "default_heroes.h"
+#include "edit_object.h"
 #include "editor_hero.h"
 #include "editor_layout.h"
+#include "events.h"
 #include "hero_class_properties.h"
 #include "hero_portrait.h"
 #include "portrait_ids.h"
@@ -522,7 +524,7 @@ namespace editor
 		{
 		public:
 			explicit t_equipment(t_editor_hero& hero)
-				: Page(IDD_HERO_ARTIFACTS), m_hero(hero), m_bag(hero, IDD_HERO_BACKPACK),
+				: Page(IDD_HERO_ARTIFACTS), m_hero(hero), m_bag(hero.get_artifacts(), IDD_HERO_BACKPACK),
 				  m_list(get<List>(IDC_EQUIPPED_ARTIFACTS))
 			{
 				translate_dialog(*this);
@@ -544,7 +546,7 @@ namespace editor
 				refresh(k_artifact_slot_none);
 			}
 
-			void onOK() override { m_bag.apply(m_hero); }
+			void onOK() override { m_hero.set_artifacts(m_bag.artifacts()); }
 
 		private:
 			t_editor_hero& m_hero;
@@ -706,15 +708,16 @@ namespace editor
 		};
 	}
 
-	bool edit_hero(t_editor_hero& hero)
+	bool edit_hero(t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title)
 	{
 		t_general general(hero);
 		t_skills skills(hero, general);
 		t_equipment equipment(hero);
 		t_spells spells(hero);
 		t_bonuses bonuses(hero);
+		auto events = events_page(hero, context);
 		t_ai_page ai(hero.get_ai_importance());
-		Sheet sheet(replace_keywords(k_object_properties_fmt_str, "%type_name", k_hero_str));
+		Sheet sheet(title.empty() ? replace_keywords(k_object_properties_fmt_str, "%type_name", k_hero_str) : title);
 
 		general.changed_class = [&skills] { skills.changed_class(); };
 		sheet.addPage(general);
@@ -722,6 +725,8 @@ namespace editor
 		sheet.addPage(equipment);
 		sheet.addPage(spells);
 		sheet.addPage(bonuses);
+		if (events)
+			sheet.addPage(*events);
 		sheet.addPage(ai);
 		if (sheet.run() != IDOK)
 			return false;

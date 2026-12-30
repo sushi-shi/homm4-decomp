@@ -11,8 +11,10 @@
 #include "campaign_editor_strings.h"
 #include "dialogs/Dialog.h"
 #include "document.h"
+#include "edit_context.h"
 #include "editor_layout.h"
 #include "editor_team_list.h"
+#include "events.h"
 #include "map_page.h"
 #include "map_sizes.h"
 #include "replace_keywords.h"
@@ -443,6 +445,7 @@ void editor::edit_map_properties(t_document& document)
 	t_winloss_page winloss(map);
 	t_player_page players(map);
 	t_teams_page teams(map);
+	t_edit_context context(document);
 	t_map_pages pages;
 	dialogs::Sheet sheet(k_map_properties_str);
 
@@ -450,6 +453,8 @@ void editor::edit_map_properties(t_document& document)
 	sheet.addPage(winloss);
 	sheet.addPage(players);
 	sheet.addPage(teams);
+	if (auto events = events_page(map, context))
+		pages.push_back(std::move(events));
 	add_map_choices(pages, map, document.multiple() != nullptr);
 	pages.emplace_back(artifact_priorities(map));
 	for (auto& page : pages)

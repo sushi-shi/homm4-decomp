@@ -1,42 +1,28 @@
 #include "precompiled.h"
 
-#include "properties.h"
+#include "edit_object.h"
 
-#include <algorithm>
-#include <memory>
 #include <string>
-#include <utility>
 
 #include "campaign_editor_strings.h"
-#include "document.h"
+#include "edit_adv_object_context.h"
 #include "editor_adv_spell_artifact.h"
 #include "editor_army.h"
 #include "editor_layout.h"
+#include "editor_obelisk.h"
+#include "editor_outpost.h"
 #include "editor_ownable_garrisoned_adv_object.h"
 #include "editor_ownable_scriptable_stationary_adv_object.h"
-#include "editor_player_name.h"
+#include "editor_prison.h"
 #include "editor_sign.h"
-#include "editor_town.h"
+#include "events.h"
 #include "inventory.h"
-#include "objects.h"
+#include "obelisk_color_names.h"
 #include "replace_keywords.h"
 #include "town_properties.h"
 
 namespace editor
 {
-	void fill_owners(dialogs::Combo& choices, t_player_color owner)
-	{
-		choices.setItemData(choices.add(get_editor_player_name(k_player_gray)), k_player_gray);
-		for (i32 i = 0; i < k_max_players; ++i)
-			choices.setItemData(choices.add(get_editor_player_name(t_player_color(i))), i);
-		choices.select(choices.itemWith(owner));
-	}
-
-	t_player_color selected_owner(dialogs::Dialog& dialog)
-	{
-		return t_player_color(dialog.get<dialogs::Combo>(IDC_OWNER).selectedData(k_player_gray));
-	}
-
 	namespace
 	{
 		using namespace dialogs;
@@ -44,10 +30,11 @@ namespace editor
 		class t_army_page : public Page
 		{
 		public:
-			explicit t_army_page(t_editor_army& army)
-				: Page(IDD_ARMY_PROPERTIES), m_army(army), m_troops(IDD_ARMY_TROOPS, &army.get_troops()), m_patrol(army)
+			t_army_page(t_editor_army& army, t_edit_adv_object_context const& context)
+				: Page(IDD_ARMY_PROPERTIES), m_army(army), m_troops(IDD_ARMY_TROOPS, &army.get_troops(), context), m_patrol(army)
 			{
 				translate_dialog(*this);
+				control(IDC_OWNER).enable(context.has_players());
 			}
 
 			void onInit() override
@@ -57,7 +44,7 @@ namespace editor
 
 				boats.setItemData(boats.add(k_none_str), k_town_none);
 				for (i32 i = 0; i < k_town_type_count; ++i)
-					boats.setItemData(boats.add(get_town_type_name(t_town_type(i))), i);
+					boats.setItemData(boats.add(get_alignment_name(t_town_type(i))), i);
 				boats.select(boats.itemWith(m_army.get_boat_type()));
 				get<Button>(IDC_GIVE_STARTING_TROOPS).setCheck(m_army.get_add_start_creatures());
 				place_panel(*this, IDC_PANE, m_troops);
@@ -113,9 +100,10 @@ namespace editor
 		class t_garrison_page : public Page
 		{
 		public:
-			t_garrison_page(t_editor_garrisoned_adv_object& object, t_editor_ownable_garrisoned_adv_object* owned)
+			t_garrison_page(t_editor_garrisoned_adv_object& object, t_editor_ownable_garrisoned_adv_object* owned,
+			                t_edit_adv_object_context const& context)
 				: Page(owned ? IDD_OWNABLE_GARRISON_PROPERTIES : IDD_GARRISON_PROPERTIES), m_object(object),
-				  m_ownable(owned), m_troops(IDD_GARRISON_TROOPS, object.has_garrison() ? &object.get_garrison() : nullptr)
+				  m_ownable(owned), m_troops(IDD_GARRISON_TROOPS, object.has_garrison() ? &object.get_garrison() : nullptr, context)
 			{
 				translate_dialog(*this);
 				onClick(IDC_CUSTOM_GARRISON, &t_garrison_page::update);
@@ -178,124 +166,132 @@ namespace editor
 					control(IDC_CAN_REMOVE_GARRISON).enable(selected_owner(*this) != k_player_gray);
 			}
 		};
+	}
 
-		class t_owner_pane : public Dialog
-		{
-		public:
-			explicit t_owner_pane(t_editor_ownable_adv_object& object)
-				: Dialog(IDD_OWNABLE_OWNER), m_object(object)
-			{
-			}
+	bool edit(t_editor_army& army, t_edit_adv_object_context const& context)
+	{
+		t_army_page general(army, context);
+		auto events = events_page(army, context);
+		t_ai_page ai(army.get_ai_importance());
+		Sheet sheet(k_army_properties_str);
 
-			void onInit() override
-			{
-				for (i32 i = 0; i < k_max_players; ++i)
-					control(IDC_OWNER_RED + i).setText(get_player_color_name(t_player_color(i)));
-				auto owner = m_object.get_owner();
-
-				setRadio(IDC_OWNER_NO_PLAYER, owner == k_player_gray ? 0 : owner + 1);
-			}
-
-			bool apply()
-			{
-				i32 button = radio(IDC_OWNER_NO_PLAYER);
-				auto owner = button == 0 ? k_player_gray : t_player_color(button - 1);
-
-				if (owner == m_object.get_owner())
-					return false;
-				m_object.set_owner(owner);
-				return true;
-			}
-
-		private:
-			t_editor_ownable_adv_object& m_object;
-		};
-
-		bool edit_properties(t_editor_adv_object& object)
-		{
-			if (auto* town = dynamic_cast<t_editor_town_base*>(&object))
-				return edit_town(*town);
-			if (auto* army = dynamic_cast<t_editor_army*>(&object))
-			{
-				t_army_page general(*army);
-				t_ai_page ai(army->get_ai_importance());
-				Sheet sheet(object.get_name());
-
-				sheet.addPage(general);
-				sheet.addPage(ai);
-				if (sheet.run() != IDOK)
-					return false;
-				bool changed = general.apply();
-
-				if (ai.importance != army->get_ai_importance())
-				{
-					army->set_ai_importance(ai.importance);
-					changed = true;
-				}
-				return changed;
-			}
-			if (auto* fort = dynamic_cast<t_editor_garrisoned_adv_object*>(&object))
-			{
-				t_garrison_page general(*fort, dynamic_cast<t_editor_ownable_garrisoned_adv_object*>(fort));
-				Sheet sheet(object.get_name());
-
-				sheet.addPage(general);
-				return sheet.run() == IDOK && general.apply();
-			}
-			if (auto* sign = dynamic_cast<t_editor_sign*>(&object))
-			{
-				Dialog dialog(IDD_SIGN_PROPERTIES);
-				auto text = sign->get_text();
-
-				translate_dialog(dialog);
-				dialog.bindText(IDC_MESSAGE, text);
-				if (dialog.run() != IDOK)
-					return false;
-				std::erase(text, '\r');
-				if (text == sign->get_text())
-					return false;
-				sign->set_text(text);
-				return true;
-			}
-			if (auto* scroll = dynamic_cast<t_editor_adv_spell_artifact*>(&object))
-			{
-				auto spell = scroll->get_spell();
-
-				if (!choose_spell(spell) || scroll->get_spell() == spell)
-					return false;
-				scroll->set_spell(spell);
-				return true;
-			}
-			if (auto* owned = dynamic_cast<t_editor_ownable_adv_object*>(&object))
-			{
-				t_owner_pane owner(*owned);
-
-				if (dynamic_cast<t_editor_ownable_scriptable_stationary_adv_object*>(owned))
-				{
-					Page page(IDD_OWNABLE_SCRIPTABLE_GENERAL);
-					Sheet sheet(object.get_name());
-
-					translate_dialog(page);
-					place_panel(page, IDC_PANE, owner);
-					sheet.addPage(page);
-					return sheet.run() == IDOK && owner.apply();
-				}
-				Dialog dialog(IDD_OWNABLE_PROPERTIES);
-
-				translate_dialog(dialog);
-				place_panel(dialog, IDC_PANE, owner);
-				return dialog.run() == IDOK && owner.apply();
-			}
-			messageBox(k_cant_edit_object_str, object.get_name(), Buttons::OK, Sign::Information);
+		sheet.addPage(general);
+		if (events)
+			sheet.addPage(*events);
+		sheet.addPage(ai);
+		if (sheet.run() != IDOK)
 			return false;
+		bool changed = general.apply() || (events && events->changed());
+
+		if (ai.importance != army.get_ai_importance())
+		{
+			army.set_ai_importance(ai.importance);
+			changed = true;
+		}
+		return changed;
+	}
+
+	namespace
+	{
+		bool edit_garrison(t_editor_garrisoned_adv_object& object, t_editor_ownable_garrisoned_adv_object* owned,
+		                   t_edit_adv_object_context const& context)
+		{
+			t_garrison_page general(object, owned, context);
+			auto events = events_page(object, context);
+			Sheet sheet(properties_title(object));
+
+			sheet.addPage(general);
+			if (events)
+				sheet.addPage(*events);
+			if (sheet.run() != IDOK)
+				return false;
+			bool changed = general.apply();
+
+			return changed || (events && events->changed());
 		}
 	}
 
-	void edit_object_properties(t_document& document, i32 id)
+	bool edit(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
 	{
-		auto copy = copy_object(std::as_const(document.map()).get_editor_object(id));
+		return edit_garrison(object, nullptr, context);
+	}
 
-		if (edit_properties(*copy))
-			replace_object(document, id, std::move(copy));
+	bool edit(t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+	{
+		return edit_garrison(object, &object, context);
+	}
+
+	bool edit(t_editor_obelisk& obelisk, t_edit_adv_object_context const&)
+	{
+		messageBox(replace_keywords(k_obelisk_object_message_str, "%color_name", *k_obelisk_color_names[obelisk.get_color()]),
+		           replace_keywords(k_obelisk_object_message_title_str, "%type_name", obelisk.get_name()));
+		return false;
+	}
+
+	bool edit(t_editor_outpost& outpost, t_edit_adv_object_context const& context)
+	{
+		t_owner_pane owner(outpost, context);
+		Dialog dialog(IDD_OWNABLE_PROPERTIES);
+
+		translate_dialog(dialog);
+		dialog.setText(replace_keywords(dialog.text(), "%type_name", outpost.get_name()));
+		place_panel(dialog, IDC_PANE, owner);
+		return dialog.run() == IDOK && owner.apply();
+	}
+
+	bool edit(t_editor_ownable_scriptable_stationary_adv_object& object, t_edit_adv_object_context const& context)
+	{
+		t_owner_pane owner(object, context);
+		auto events = events_page(object, context);
+		Page general(IDD_OWNABLE_SCRIPTABLE_GENERAL);
+		Sheet sheet(properties_title(object));
+
+		translate_dialog(general);
+		place_panel(general, IDC_PANE, owner);
+		sheet.addPage(general);
+		if (events)
+			sheet.addPage(*events);
+		if (sheet.run() != IDOK)
+			return false;
+		bool changed = owner.apply();
+
+		return changed || (events && events->changed());
+	}
+
+	bool edit(t_editor_prison& prison, t_edit_adv_object_context const& context)
+	{
+		t_editor_hero hero = prison.get_hero();
+
+		if (!edit_hero(hero, context, k_prison_property_title))
+			return false;
+		prison.get_hero() = hero;
+		return true;
+	}
+
+	bool edit(t_editor_sign& sign, t_edit_adv_object_context const&)
+	{
+		Dialog dialog(IDD_SIGN_PROPERTIES);
+		auto text = sign.get_text();
+
+		translate_dialog(dialog);
+		dialog.setText(replace_keywords(dialog.text(), "%type_name", sign.get_name()));
+		dialog.bindText(IDC_MESSAGE, text);
+		if (dialog.run() != IDOK)
+			return false;
+		std::erase(text, '\r');
+		if (text == sign.get_text())
+			return false;
+		sign.set_text(text);
+		return true;
+	}
+
+	bool edit(t_editor_adv_spell_artifact& scroll, t_edit_adv_object_context const&)
+	{
+		auto spell = scroll.get_spell();
+
+		if (!choose_spell(spell) || scroll.get_spell() == spell)
+			return false;
+		scroll.set_spell(spell);
+		return true;
 	}
 }

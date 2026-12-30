@@ -3,6 +3,7 @@
 #include "inventory.h"
 
 #include <algorithm>
+#include <cctype>
 #include <charconv>
 #include <string>
 #include <utility>
@@ -10,18 +11,91 @@
 #include "artifact_properties.h"
 #include "artifact_slot.h"
 #include "campaign_editor_strings.h"
+#include "capitalize.h"
 #include "creature_traits.h"
+#include "dialogs/Layout.h"
 #include "dialogs/MainWindow.h"
+#include "edit_adv_object_context.h"
+#include "edit_object.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
 #include "editor_layout.h"
+#include "editor_ownable_adv_object.h"
+#include "editor_player_name.h"
 #include "get_editor_army_stack_description.h"
 #include "installed_expansion.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 
 namespace editor
 {
 	using namespace dialogs;
+
+	void fill_owners(dialogs::Combo& choices, t_player_color owner)
+	{
+		choices.setItemData(choices.add(get_editor_player_name(k_player_gray)), k_player_gray);
+		for (i32 i = 0; i < k_max_players; ++i)
+			choices.setItemData(choices.add(get_editor_player_name(t_player_color(i))), i);
+		choices.select(choices.itemWith(owner));
+	}
+
+	t_player_color selected_owner(dialogs::Dialog& dialog)
+	{
+		return t_player_color(dialog.get<dialogs::Combo>(IDC_OWNER).selectedData(k_player_gray));
+	}
+
+	namespace
+	{
+		// Puts "&" in front of the first letter or digit that is not in use yet.
+		std::string with_mnemonic(std::string text, std::string& used)
+		{
+			for (size_t place = 0; place < text.size(); ++place)
+			{
+				i32 letter = mnemonicOf("&" + text.substr(place, 1));
+
+				if (std::isalnum(static_cast<u8>(text[place])) && used.find(char(letter)) == std::string::npos)
+				{
+					used += char(letter);
+					return text.insert(place, "&");
+				}
+			}
+			return text;
+		}
+	}
+
+	t_owner_pane::t_owner_pane(t_editor_ownable_adv_object& object, t_edit_adv_object_context const& context)
+		: Dialog(IDD_OWNABLE_OWNER), m_object(object)
+	{
+		std::string used;
+
+		translate_dialog(*this);
+		for (auto* child : children())
+			if (i32 letter = mnemonicOf(child->text()))
+				used += char(letter);
+		for (i32 i = 0; i < k_max_players; ++i)
+		{
+			auto color = capitalize(get_player_color_name(t_player_color(i)));
+
+			control(IDC_OWNER_RED + i).setText(replace_keywords(k_player_name_fmt_str, "%color", with_mnemonic(color, used)));
+		}
+		auto owner = object.get_owner();
+
+		setRadio(IDC_OWNER_NO_PLAYER, owner == k_player_gray ? 0 : owner + 1);
+		if (!context.has_players())
+			for (i32 id = IDC_OWNER_NO_PLAYER; id <= IDC_OWNER_TEAL; ++id)
+				control(id).enable(false);
+	}
+
+	bool t_owner_pane::apply()
+	{
+		i32 button = radio(IDC_OWNER_NO_PLAYER);
+		auto owner = button == 0 ? k_player_gray : t_player_color(button - 1);
+
+		if (owner == m_object.get_owner())
+			return false;
+		m_object.set_owner(owner);
+		return true;
+	}
 
 	t_ai_page::t_ai_page(t_ai_importance current) : Page(IDD_AI_DATA_PROPERTY_PAGE), importance(current)
 	{
@@ -69,14 +143,15 @@ namespace editor
 
 			void onOK() override
 			{
-				if (list.selected() >= 0)
+				if (acceptable())
 					Dialog::onOK();
 			}
 
 			List& list;
 
-		private:
-			void update() { control(IDOK).enable(list.selected() >= 0); }
+		protected:
+			virtual bool acceptable() const { return list.selected() >= 0; }
+			void update() { control(IDOK).enable(acceptable()); }
 		};
 	}
 
@@ -125,44 +200,122 @@ namespace editor
 		return true;
 	}
 
-	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot, bool one_handed, t_artifact_type selected)
+	namespace
 	{
-		t_choice dialog(IDD_CREATE_ARTIFACT, IDC_ARTIFACT_LIST);
-
-		for (i32 i = 0; i < k_artifact_type_count; ++i)
+		// With an amount, or without one, when the list takes the room of the number too.
+		class t_artifact_choice : public t_choice
 		{
-			auto type = t_artifact_type(i);
+		public:
+			t_artifact_choice(t_artifact_slot slot, bool one_handed, t_artifact_type selected, i32 const* number)
+				: t_choice(IDD_CREATE_ARTIFACT, IDC_ARTIFACT_LIST), m_numbered(number != nullptr)
+			{
+				auto& edit = control(IDC_CREATE_ARTIFACT_AMOUNT);
 
-			if (is_cut(type))
-				continue;
-			auto kind = get_slot(type);
+				for (i32 i = 0; i < k_artifact_type_count; ++i)
+				{
+					auto type = t_artifact_type(i);
 
-			if (slot != k_artifact_slot_none && (kind == k_artifact_slot_none || !get_hero_slots(kind)[slot]))
-				continue;
-			if (one_handed && kind == k_artifact_slot_both_hands)
-				continue;
-			dialog.list.setItemData(dialog.list.add(get_artifact_type_name(type)), type);
-		}
-		if (selected != k_artifact_none)
-			dialog.list.select(dialog.list.itemWith(selected));
-		if (dialog.run() != IDOK)
-			return {};
-		auto artifact = create_artifact(t_artifact_type(dialog.list.itemData(dialog.list.selected())));
+					if (is_cut(type))
+						continue;
+					auto kind = get_slot(type);
 
-		if (auto* written = dynamic_cast<t_editor_spell_artifact*>(artifact.get()))
-		{
-			auto spell = written->get_spell();
+					if (slot != k_artifact_slot_none && (kind == k_artifact_slot_none || !get_hero_slots(kind)[slot]))
+						continue;
+					if (one_handed && kind == k_artifact_slot_both_hands)
+						continue;
+					list.setItemData(list.add(get_artifact_type_name(type)), type);
+				}
+				if (selected != k_artifact_none)
+					list.select(list.itemWith(selected));
+				if (number)
+				{
+					control(IDC_CREATE_ARTIFACT_AMOUNT_LABEL).show();
+					edit.show();
+					edit.setText(std::to_string(*number));
+					onChange(IDC_CREATE_ARTIFACT_AMOUNT, &t_artifact_choice::update);
+				}
+				else
+				{
+					auto room = list.rect();
 
-			if (!choose_spell(spell))
-				return {};
-			written->set_spell(spell);
-		}
-		return artifact;
+					room.height = edit.rect().bottom() - room.y;
+					list.setRect(room);
+				}
+			}
+
+			// The spell is asked for over this dialog, which stays if the player cancels that.
+			void onOK() override
+			{
+				if (!acceptable())
+					return;
+				auto chosen = create_artifact(t_artifact_type(list.itemData(list.selected())));
+
+				if (auto* written = dynamic_cast<t_editor_spell_artifact*>(chosen.get()))
+				{
+					auto spell = written->get_spell();
+
+					if (!choose_spell(spell))
+						return;
+					written->set_spell(spell);
+				}
+				artifact = std::move(chosen);
+				amount = m_numbered ? entered() : 0;
+				Dialog::onOK();
+			}
+
+			std::unique_ptr<t_editor_artifact> artifact;
+			i32 amount = 0;
+
+		private:
+			i32 entered() const
+			{
+				auto const& text = control(IDC_CREATE_ARTIFACT_AMOUNT).text();
+				i32 number = 0;
+
+				std::from_chars(text.data(), text.data() + text.size(), number);
+				return number;
+			}
+
+			bool acceptable() const override { return list.selected() >= 0 && (!m_numbered || entered() > 0); }
+
+			bool m_numbered;
+		};
 	}
 
-	t_backpack::t_backpack(t_editor_army_stack const& stack, i32 resource)
-		: Dialog(resource), m_artifacts(stack.get_artifacts())
+	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot, bool one_handed, t_artifact_type selected)
 	{
+		t_artifact_choice dialog(slot, one_handed, selected, nullptr);
+
+		dialog.run();
+		return std::move(dialog.artifact);
+	}
+
+	std::unique_ptr<t_editor_artifact> choose_artifacts(i32& amount)
+	{
+		i32 const one = 1;
+		t_artifact_choice dialog(k_artifact_slot_none, false, k_artifact_none, &one);
+
+		if (dialog.run() == IDOK)
+			amount = dialog.amount;
+		return std::move(dialog.artifact);
+	}
+
+	bool change_artifacts(std::unique_ptr<t_editor_artifact>& artifact, i32& amount)
+	{
+		t_artifact_choice dialog(k_artifact_slot_none, false, artifact->get_type(), &amount);
+
+		dialog.setText(k_artifact_dialog_edit_title_str);
+		if (dialog.run() != IDOK)
+			return false;
+		artifact = std::move(dialog.artifact);
+		amount = dialog.amount;
+		return true;
+	}
+
+	t_backpack::t_backpack(t_artifacts const& artifacts, i32 resource)
+		: Dialog(resource), m_artifacts(artifacts)
+	{
+		onKey(IDC_ARTIFACT_LIST, &t_backpack::press_key);
 		onClick(IDC_NEW_BUTTON, &t_backpack::add);
 		onClick(IDC_REMOVE_BUTTON, &t_backpack::remove_one);
 		onClick(IDC_REMOVE_ALL_BUTTON, &t_backpack::clear_all);
@@ -176,6 +329,14 @@ namespace editor
 		for (auto const& artifact : m_artifacts)
 			list.add(artifact->get_name());
 		update();
+	}
+
+	bool t_backpack::press_key(KeyPress press)
+	{
+		if (press.key != Key::Delete || get<List>(IDC_ARTIFACT_LIST).selected() < 0)
+			return false;
+		remove_one();
+		return true;
 	}
 
 	void t_backpack::update()
@@ -216,18 +377,13 @@ namespace editor
 		update();
 	}
 
-	void t_backpack::apply(t_editor_army_stack& stack) const
-	{
-		stack.set_artifacts(m_artifacts);
-	}
-
 	namespace
 	{
 		class t_creature_properties : public Dialog
 		{
 		public:
 			explicit t_creature_properties(t_editor_creature_stack& stack)
-				: Dialog(IDD_CREATURE_STACK_PROPERTIES), m_stack(stack), m_bag(stack, IDD_ARTIFACT_BACKPACK)
+				: Dialog(IDD_CREATURE_STACK_PROPERTIES), m_stack(stack), m_bag(stack.get_artifacts(), IDD_ARTIFACT_BACKPACK)
 			{
 				translate_dialog(*this);
 				onClick(IDC_CREATURE_CUSTOM_QUANTITY, &t_creature_properties::update);
@@ -266,7 +422,7 @@ namespace editor
 				}
 				m_stack.set_creature_type(t_creature_type(creatures.itemData(creatures.selected())));
 				m_stack.set_quantity(count);
-				m_bag.apply(m_stack);
+				m_stack.set_artifacts(m_bag.artifacts());
 				Dialog::onOK();
 			}
 
@@ -286,10 +442,15 @@ namespace editor
 		};
 	}
 
-	t_troops::t_troops(i32 resource, t_editor_army_troops const* original) : Dialog(resource)
+	t_troops::t_troops(i32 resource, t_editor_army_troops const* original, t_edit_script_context_info const& context,
+	                   bool only_creatures)
+		: Dialog(resource), m_context(context), m_only_creatures(only_creatures)
 	{
 		if (original)
-			troops = *original;
+			troops = m_original = *original;
+		get<List>(IDC_ARMY_TROOPS_LIST).setDrag([](i32, i32) { return true; });
+		onMove(IDC_ARMY_TROOPS_LIST, &t_troops::move);
+		onKey(IDC_ARMY_TROOPS_LIST, &t_troops::press_key);
 		onClick(IDC_NEW_EDIT_BUTTON, &t_troops::edit);
 		onDoubleClick(IDC_ARMY_TROOPS_LIST, &t_troops::edit);
 		onClick(IDC_REMOVE_BUTTON, &t_troops::remove_one);
@@ -305,6 +466,29 @@ namespace editor
 		m_new = labels.substr(0, split);
 		m_edit = split == std::string::npos ? m_new : labels.substr(split + 1);
 		refresh(-1);
+	}
+
+	void t_troops::onEnable(bool enabled)
+	{
+		troops = enabled ? m_original : t_editor_army_troops();
+		if (!m_new.empty())
+			refresh(-1);
+	}
+
+	bool t_troops::press_key(KeyPress press)
+	{
+		i32 slot = get<List>(IDC_ARMY_TROOPS_LIST).selected();
+
+		if (press.key != Key::Delete || slot < 0 || !troops.get_stack(slot))
+			return false;
+		remove_one();
+		return true;
+	}
+
+	void t_troops::move(i32 from, i32 to)
+	{
+		troops.move_stack(from, to);
+		update();
 	}
 
 	void t_troops::refresh(i32 selected)
@@ -344,6 +528,8 @@ namespace editor
 
 		if (original)
 			copy = original->clone();
+		else if (m_only_creatures)
+			copy = std::make_unique<t_editor_creature_stack>();
 		else
 		{
 			MenuItemTemplate const rows[] = {
@@ -368,7 +554,7 @@ namespace editor
 			if (dialog.run() != IDOK)
 				return;
 		}
-		else if (!edit_hero(dynamic_cast<t_editor_hero&>(*copy)))
+		else if (!edit_hero(dynamic_cast<t_editor_hero&>(*copy), m_context))
 			return;
 		troops.set_stack(slot, std::move(copy));
 		refresh(slot);
@@ -388,7 +574,7 @@ namespace editor
 	void t_troops::clear_all()
 	{
 		troops = t_editor_army_troops();
-		refresh(-1);
+		refresh(get<List>(IDC_ARMY_TROOPS_LIST).selected());
 	}
 
 	t_patrol::t_patrol(t_editor_patroller& object) : Dialog(IDD_PATROL_INFO), m_object(object)

@@ -3008,7 +3008,7 @@ VA(0x004b6da0, 0x12)
 void t_adventure_frame::do_quit(t_button* button)
 {
 	net_drop(NULL);
-	t_game_application::exit(0);
+	t_game_application::exit(EXIT_SUCCESS);
 }
 
 VA(0x004b6dc0, 0x32)

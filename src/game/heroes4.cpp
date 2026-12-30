@@ -186,7 +186,7 @@ void t_game::initialize()
 
 		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, 0, KEY_READ, &key);
 		if (result != ERROR_SUCCESS)
-			exit(1);
+			exit(EXIT_FAILURE);
 
 		size = 390;
 
@@ -194,11 +194,11 @@ void t_game::initialize()
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)
-			exit(1);
+			exit(EXIT_FAILURE);
 		if (type != REG_SZ)
-			exit(1);
+			exit(EXIT_FAILURE);
 		if (_chdir(buffer) != 0)
-			exit(1);
+			exit(EXIT_FAILURE);
 	}
 	else
 		_chdir("..");

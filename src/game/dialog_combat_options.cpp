@@ -129,7 +129,7 @@ void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_bu
 		    && m_combat_window->get_context()->get_adventure_frame() != NULL)
 			m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 		else
-			t_game_application::exit(0);
+			t_game_application::exit(EXIT_SUCCESS);
 	}
 }
 
@@ -144,7 +144,7 @@ void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* but
 	    && m_combat_window->get_context()->get_adventure_frame() != NULL)
 		m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 	else
-		t_game_application::exit(0);
+		t_game_application::exit(EXIT_SUCCESS);
 }
 
 VA(0x006a9160, 0x4ef)

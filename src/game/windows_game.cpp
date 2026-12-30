@@ -890,8 +890,8 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		case WM_SYSCOMMAND:
 			if (w_param == SC_CLOSE)
 			{
-				t_game_application::exit(0);
-				PostQuitMessage(0);
+				t_game_application::exit(EXIT_SUCCESS);
+				PostQuitMessage(EXIT_SUCCESS);
 				return 0;
 			}
 			break;
@@ -914,8 +914,8 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			break;
 
 		case WM_DESTROY:
-			t_game_application::exit(0);
-			PostQuitMessage(0);
+			t_game_application::exit(EXIT_SUCCESS);
+			PostQuitMessage(EXIT_SUCCESS);
 			return 0;
 
 		case WM_KEYDOWN:
@@ -1269,14 +1269,14 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 	g_instance = instance;
 	g_show_command = show_command;
 	if (!create_mutex())
-		return 0;
+		return EXIT_SUCCESS;
 	if (g_windows_game == NULL)
-		return 0;
+		return EXIT_SUCCESS;
 	g_windows_game->create_arguments_map(command_line);
 	read_product_version();
 	g_windows_game->create_window();
 	if (g_main_window == NULL)
-		return 0;
+		return EXIT_SUCCESS;
 #ifdef _DEBUG
 	// The debug build lists the arguments of the command line. The texts are ours.
 	{
@@ -1306,7 +1306,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 	                                                   g_green_16_bit_mask, g_blue_16_bit_mask);
 	g_windows_game->run();
 	timeEndPeriod(1);
-	return 0;
+	return EXIT_SUCCESS;
 }
 
 VA(0x008d2e20, 0x59)
@@ -1601,7 +1601,7 @@ VA(0x008d3aa0, 0x27)
 void fatal_error(std::string const& message)
 {
 	MessageBox(NULL, message.c_str(), "Fatal Error", MB_OK | MB_ICONSTOP);
-	exit(0);
+	exit(EXIT_SUCCESS);
 }
 
 VA(0x008d3ad0, 0xe8)

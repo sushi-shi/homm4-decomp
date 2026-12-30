@@ -430,7 +430,7 @@ void launch_gamespy_arcade()
 		ok_dialog(k_text_failed_gamespy);
 		return;
 	}
-	t_game_application::exit(0);
+	t_game_application::exit(EXIT_SUCCESS);
 }
 
 VA(0x0076c110, 0x2ad)
@@ -1828,7 +1828,7 @@ void t_main_menu::quit_clicked(t_button* button)
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
 	{
 		get_network_manager()->terminate();
-		t_game_application::exit(0);
+		t_game_application::exit(EXIT_SUCCESS);
 	}
 }
 

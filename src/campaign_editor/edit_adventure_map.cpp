@@ -2285,42 +2285,42 @@ namespace
 		DDX_Control(pDX, IDC_TEAM_COUNT_3, m_number_teams_buttons[2]);
 		DDX_Control(pDX, IDC_TEAM_COUNT_4, m_number_teams_buttons[3]);
 		DDX_Control(pDX, IDC_TEAM_COUNT_5, m_number_teams_buttons[4]);
-		DDX_Control(pDX, IDC_PLAYER_1_LABEL, m_player_labels[0]);
-		DDX_Control(pDX, IDC_PLAYER_2_LABEL, m_player_labels[1]);
-		DDX_Control(pDX, IDC_PLAYER_3_LABEL, m_player_labels[2]);
-		DDX_Control(pDX, IDC_PLAYER_4_LABEL, m_player_labels[3]);
-		DDX_Control(pDX, IDC_PLAYER_5_LABEL, m_player_labels[4]);
-		DDX_Control(pDX, IDC_PLAYER_6_LABEL, m_player_labels[5]);
-		DDX_Control(pDX, IDC_PLAYER_1_TEAM_1, m_team_buttons[0][0]);
-		DDX_Control(pDX, IDC_PLAYER_2_TEAM_1, m_team_buttons[0][1]);
-		DDX_Control(pDX, IDC_PLAYER_3_TEAM_1, m_team_buttons[0][2]);
-		DDX_Control(pDX, IDC_PLAYER_4_TEAM_1, m_team_buttons[0][3]);
-		DDX_Control(pDX, IDC_PLAYER_5_TEAM_1, m_team_buttons[0][4]);
-		DDX_Control(pDX, IDC_PLAYER_6_TEAM_1, m_team_buttons[0][5]);
-		DDX_Control(pDX, IDC_PLAYER_1_TEAM_2, m_team_buttons[1][0]);
-		DDX_Control(pDX, IDC_PLAYER_2_TEAM_2, m_team_buttons[1][1]);
-		DDX_Control(pDX, IDC_PLAYER_3_TEAM_2, m_team_buttons[1][2]);
-		DDX_Control(pDX, IDC_PLAYER_4_TEAM_2, m_team_buttons[1][3]);
-		DDX_Control(pDX, IDC_PLAYER_5_TEAM_2, m_team_buttons[1][4]);
-		DDX_Control(pDX, IDC_PLAYER_6_TEAM_2, m_team_buttons[1][5]);
-		DDX_Control(pDX, IDC_PLAYER_1_TEAM_3, m_team_buttons[2][0]);
-		DDX_Control(pDX, IDC_PLAYER_2_TEAM_3, m_team_buttons[2][1]);
-		DDX_Control(pDX, IDC_PLAYER_3_TEAM_3, m_team_buttons[2][2]);
-		DDX_Control(pDX, IDC_PLAYER_4_TEAM_3, m_team_buttons[2][3]);
-		DDX_Control(pDX, IDC_PLAYER_5_TEAM_3, m_team_buttons[2][4]);
-		DDX_Control(pDX, IDC_PLAYER_6_TEAM_3, m_team_buttons[2][5]);
-		DDX_Control(pDX, IDC_PLAYER_1_TEAM_4, m_team_buttons[3][0]);
-		DDX_Control(pDX, IDC_PLAYER_2_TEAM_4, m_team_buttons[3][1]);
-		DDX_Control(pDX, IDC_PLAYER_3_TEAM_4, m_team_buttons[3][2]);
-		DDX_Control(pDX, IDC_PLAYER_4_TEAM_4, m_team_buttons[3][3]);
-		DDX_Control(pDX, IDC_PLAYER_5_TEAM_4, m_team_buttons[3][4]);
-		DDX_Control(pDX, IDC_PLAYER_6_TEAM_4, m_team_buttons[3][5]);
-		DDX_Control(pDX, IDC_PLAYER_1_TEAM_5, m_team_buttons[4][0]);
-		DDX_Control(pDX, IDC_PLAYER_2_TEAM_5, m_team_buttons[4][1]);
-		DDX_Control(pDX, IDC_PLAYER_3_TEAM_5, m_team_buttons[4][2]);
-		DDX_Control(pDX, IDC_PLAYER_4_TEAM_5, m_team_buttons[4][3]);
-		DDX_Control(pDX, IDC_PLAYER_5_TEAM_5, m_team_buttons[4][4]);
-		DDX_Control(pDX, IDC_PLAYER_6_TEAM_5, m_team_buttons[4][5]);
+		DDX_Control(pDX, IDC_PLAYER_1_LABEL, m_player_labels[k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_LABEL, m_player_labels[k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_LABEL, m_player_labels[k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_LABEL, m_player_labels[k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_LABEL, m_player_labels[k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_LABEL, m_player_labels[k_player_teal]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_1, m_team_buttons[0][k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_1, m_team_buttons[0][k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_1, m_team_buttons[0][k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_1, m_team_buttons[0][k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_1, m_team_buttons[0][k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_1, m_team_buttons[0][k_player_teal]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_2, m_team_buttons[1][k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_2, m_team_buttons[1][k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_2, m_team_buttons[1][k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_2, m_team_buttons[1][k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_2, m_team_buttons[1][k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_2, m_team_buttons[1][k_player_teal]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_3, m_team_buttons[2][k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_3, m_team_buttons[2][k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_3, m_team_buttons[2][k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_3, m_team_buttons[2][k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_3, m_team_buttons[2][k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_3, m_team_buttons[2][k_player_teal]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_4, m_team_buttons[3][k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_4, m_team_buttons[3][k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_4, m_team_buttons[3][k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_4, m_team_buttons[3][k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_4, m_team_buttons[3][k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_4, m_team_buttons[3][k_player_teal]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_5, m_team_buttons[4][k_player_red]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_5, m_team_buttons[4][k_player_blue]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_5, m_team_buttons[4][k_player_green]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_5, m_team_buttons[4][k_player_orange]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_5, m_team_buttons[4][k_player_purple]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_5, m_team_buttons[4][k_player_teal]);
 	}
 
 	VA(0x004f1af0, 0x284)
@@ -2402,115 +2402,115 @@ namespace
 	VA(0x004f1d90, 0xe)
 	void t_teams_page::on_player_1_kill_focus()
 	{
-		m_player_labels[0].show_focus_rect(false);
+		m_player_labels[k_player_red].show_focus_rect(false);
 	}
 
 	VA(0x004f1da0, 0xe)
 	void t_teams_page::on_player_2_kill_focus()
 	{
-		m_player_labels[1].show_focus_rect(false);
+		m_player_labels[k_player_blue].show_focus_rect(false);
 	}
 
 	VA(0x004f1db0, 0xe)
 	void t_teams_page::on_player_3_kill_focus()
 	{
-		m_player_labels[2].show_focus_rect(false);
+		m_player_labels[k_player_green].show_focus_rect(false);
 	}
 
 	VA(0x004f1dc0, 0xe)
 	void t_teams_page::on_player_4_kill_focus()
 	{
-		m_player_labels[3].show_focus_rect(false);
+		m_player_labels[k_player_orange].show_focus_rect(false);
 	}
 
 	VA(0x004f1dd0, 0xe)
 	void t_teams_page::on_player_5_kill_focus()
 	{
-		m_player_labels[4].show_focus_rect(false);
+		m_player_labels[k_player_purple].show_focus_rect(false);
 	}
 
 	VA(0x004f1de0, 0xe)
 	void t_teams_page::on_player_6_kill_focus()
 	{
-		m_player_labels[5].show_focus_rect(false);
+		m_player_labels[k_player_teal].show_focus_rect(false);
 	}
 
 	VA(0x004f1df0, 0x2a)
 	void t_teams_page::on_player_1_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[0]);
+		GotoDlgCtrl(&m_player_labels[k_player_red]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1e20, 0x2a)
 	void t_teams_page::on_player_2_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[1]);
+		GotoDlgCtrl(&m_player_labels[k_player_blue]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1e50, 0x2a)
 	void t_teams_page::on_player_3_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[2]);
+		GotoDlgCtrl(&m_player_labels[k_player_green]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1e80, 0x2a)
 	void t_teams_page::on_player_4_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[3]);
+		GotoDlgCtrl(&m_player_labels[k_player_orange]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1eb0, 0x2a)
 	void t_teams_page::on_player_5_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[4]);
+		GotoDlgCtrl(&m_player_labels[k_player_purple]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1ee0, 0x2a)
 	void t_teams_page::on_player_6_clicked()
 	{
-		GotoDlgCtrl(&m_player_labels[5]);
+		GotoDlgCtrl(&m_player_labels[k_player_teal]);
 		NextDlgCtrl();
 	}
 
 	VA(0x004f1f10, 0xe)
 	void t_teams_page::on_player_1_set_focus()
 	{
-		m_player_labels[0].show_focus_rect(true);
+		m_player_labels[k_player_red].show_focus_rect(true);
 	}
 
 	VA(0x004f1f20, 0xe)
 	void t_teams_page::on_player_2_set_focus()
 	{
-		m_player_labels[1].show_focus_rect(true);
+		m_player_labels[k_player_blue].show_focus_rect(true);
 	}
 
 	VA(0x004f1f30, 0xe)
 	void t_teams_page::on_player_3_set_focus()
 	{
-		m_player_labels[2].show_focus_rect(true);
+		m_player_labels[k_player_green].show_focus_rect(true);
 	}
 
 	VA(0x004f1f40, 0xe)
 	void t_teams_page::on_player_4_set_focus()
 	{
-		m_player_labels[3].show_focus_rect(true);
+		m_player_labels[k_player_orange].show_focus_rect(true);
 	}
 
 	VA(0x004f1f50, 0xe)
 	void t_teams_page::on_player_5_set_focus()
 	{
-		m_player_labels[4].show_focus_rect(true);
+		m_player_labels[k_player_purple].show_focus_rect(true);
 	}
 
 	VA(0x004f1f60, 0xe)
 	void t_teams_page::on_player_6_set_focus()
 	{
-		m_player_labels[5].show_focus_rect(true);
+		m_player_labels[k_player_teal].show_focus_rect(true);
 	}
 
 	VA(0x004f1f70, 0x342)

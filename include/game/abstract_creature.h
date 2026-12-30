@@ -26,6 +26,9 @@ enum t_terrain_type;
 // As many creatures as the stack has, where a function asks for their number. The name is ours.
 int const k_whole_stack = -1;
 
+// The index in the backpack of an artifact that a hero wears, and of no artifact. The name is ours.
+int const k_not_in_backpack = -1;
+
 class t_has_defense
 {
 public:

@@ -1185,7 +1185,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	if (hero != NULL)
 	{
 		for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
-			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, -1);
+			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, k_not_in_backpack);
 	}
 	highlight_artifact_slots();
 }

@@ -41,7 +41,7 @@ struct t_spellbook_window_data
 	t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points, t_artifact_slot new_slot);
 	t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points, int new_backpack_index);
 
-	int             backpack_index; // of the artifact, or -1
+	int             backpack_index; // of the artifact, or k_not_in_backpack
 	bool            is_artifact;
 	int             potion_count; // 0 if it is no potion
 	t_artifact_slot slot;         // of the artifact, or -1

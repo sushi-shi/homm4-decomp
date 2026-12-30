@@ -43,7 +43,7 @@ t_combat_spell::t_combat_spell(t_battlefield& battlefield, t_spell spell) : m_ba
 {
 	m_is_from_artifact = false;
 	m_artifact_slot = k_artifact_slot_none;
-	m_backpack_index = -1;
+	m_backpack_index = k_not_in_backpack;
 	m_spell = spell;
 	m_cast_spell = spell;
 	m_caster = battlefield.get_acting_creature();

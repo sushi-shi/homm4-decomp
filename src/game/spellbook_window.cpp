@@ -139,7 +139,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell)
 	max_spell_points = 0;
 	slot = k_artifact_slot_none;
 	potion_count = 0;
-	backpack_index = -1;
+	backpack_index = k_not_in_backpack;
 }
 
 t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points,
@@ -151,7 +151,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spel
 	max_spell_points = new_max_spell_points;
 	slot = new_slot;
 	potion_count = 0;
-	backpack_index = -1;
+	backpack_index = k_not_in_backpack;
 }
 
 // Evidence: the debug build has 12 bytes more here than the other members need, which is the size
@@ -834,7 +834,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 		return;
 
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
-		add_artifact(m_creature->get_artifact(slot), slot, -1, tester);
+		add_artifact(m_creature->get_artifact(slot), slot, k_not_in_backpack, tester);
 
 	int i = m_creature->get_backpack_count();
 

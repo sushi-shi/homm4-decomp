@@ -594,7 +594,7 @@ void t_battlefield_window::show_combat_grid(bool show)
 		for (unsigned int i = 0; i < k_square_kind_count; i++)
 		{
 			if (colors.colors[i].is_transparent)
-				color_numbers[i] = 0;
+				color_numbers[i] = t_combat_area_shader_map::k_no_color;
 			else
 				color_numbers[i] = map.add_color(colors.colors[i].color);
 		}

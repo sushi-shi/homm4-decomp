@@ -1,8 +1,8 @@
 // The cells of the battlefield that get a color, such as those that a creature can reach.
 //
 // Evidence: a class of Complete, which the debug map does not have; all names are
-// ours. The constructor 0x005e8940 fills all cells with 0, and begins the colors with
-// one that stands for none.
+// ours. The constructor 0x005e8940 fills all cells with 0, and begins the colors with one that
+// nobody sees, so that the first real color gets the number 1.
 #ifndef COMBAT_AREA_SHADER_MAP_H
 #define COMBAT_AREA_SHADER_MAP_H
 
@@ -15,6 +15,11 @@
 class t_combat_area_shader_map
 {
 public:
+	enum
+	{
+		k_no_color // of a cell that stays as it is: the shader does not draw its pixels
+	};
+
 	t_combat_area_shader_map(int size);
 
 	static t_map_rect_2d const k_no_bounds; // of a map without colors

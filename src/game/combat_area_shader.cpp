@@ -127,7 +127,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	int                          size = height * width;
 	t_owned_array<unsigned char> mask(new unsigned char[size]);
 
-	memset(mask.get(), 0, size);
+	memset(mask.get(), t_combat_area_shader_map::k_no_color, size);
 	for (point.row = map.get_bounds().top(); point.row < map.get_bounds().bottom(); point.row++)
 	{
 		for (point.column = map.get_bounds().left(); point.column < map.get_bounds().right(); point.column++)
@@ -137,7 +137,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 			unsigned char color = map.get_cells().get(point);
 
-			if (color == 0)
+			if (color == t_combat_area_shader_map::k_no_color)
 				continue;
 
 			t_screen_point upper = battlefield.cell_to_screen_point(point);
@@ -169,7 +169,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		row.offset = offset;
 		row.left = 0;
 		row.right = area.width();
-		while (row.left < width && mask[y * width + row.left] == 0)
+		while (row.left < width && mask[y * width + row.left] == t_combat_area_shader_map::k_no_color)
 			row.left++;
 		if (row.left == width)
 		{
@@ -181,7 +181,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		}
 		else
 		{
-			while (row.right > row.left && mask[y * width + row.right - 1] == 0)
+			while (row.right > row.left && mask[y * width + row.right - 1] == t_combat_area_shader_map::k_no_color)
 				row.right--;
 			int row_width = row.get_width();
 

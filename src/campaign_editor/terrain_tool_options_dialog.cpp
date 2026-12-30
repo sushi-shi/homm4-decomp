@@ -402,7 +402,7 @@ void t_road_tool_options_dialog::t_impl::fill_type_box()
 {
 	add_type(m_type_box, k_road_eraser_str.c_str(), k_road_none, k_road_message);
 	for (t_road_type type = k_road_gravel; type < k_road_type_count; enum_incr(type))
-		add_type(m_type_box, get_road_type_description(type).c_str(), type, k_road_message);
+		add_type(m_type_box, get_road_type_name(type).c_str(), type, k_road_message);
 }
 
 void t_road_tool_options_dialog::t_impl::update_data(bool save)
@@ -539,7 +539,7 @@ void t_rock_terrain_tool_options_dialog::t_impl::fill_type_box()
 {
 	add_type(m_type_box, k_rock_terrain_eraser_str.c_str(), k_rock_none, k_rock_message);
 	for (t_rock_terrain_type type = k_rock_cave; type < k_rock_terrain_type_count; enum_incr(type))
-		add_type(m_type_box, get_rock_terrain_type_description(type).c_str(), type, k_rock_message);
+		add_type(m_type_box, get_rock_terrain_type_name(type).c_str(), type, k_rock_message);
 }
 
 VA(0x00640bd0, 0x15)

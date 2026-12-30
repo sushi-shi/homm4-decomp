@@ -13,8 +13,9 @@ anything could show: it gets no row and keeps its offset, even if another variab
 
 A section begins where LINK's rule puts it, behind the one in front of it and at a multiple of its alignment. Where that leaves a
 choice, it is the one with which the most variables keep their offsets. If the next section does not follow then, this one has another
-length in the original, and a row says which one. More than the alignment explains is a variable that ours lacks, in this unit or in
-one of those behind it that have none in ours.
+length in the original, and a row says which one. More than the alignment explains is another order of variables without a place, whose
+names or guards are not the original's (a byte in front of a class of 8 takes 8), or a variable that ours lacks, in this unit or in one of
+those behind it that have none in ours.
 
 LINK places the common variables of all objects behind the sections, what it meets last first. Their rows give the number that each
 has among those of its object.
@@ -157,8 +158,10 @@ class Variables:
                 if nearest < full or place - wanted >= piece.align:
                     behind, where = ("", "") if piece.unit == last.unit else (
                         f" of {piece.unit}", ", in one of the two or in a unit between them")
+                    order = "another order of the variables without a place, or " \
+                        if any(variable.there is None for variable in (*last.variables, *piece.variables)) else ""
                     self.find(last.unit, f"{place - full:,} bytes stand there from {full + self.base:#x} on, between its last variable and "
-                              f"the next section{behind}, and {wanted - full:,} in ours: a variable that ours lacks{where}")
+                              f"the next section{behind}, and {wanted - full:,} in ours: {order}a variable that ours lacks{where}")
             if last and last.variables and nearest - start != last.size:
                 yield f"{start:#x}", last.unit, OWN, WHOLE, f"{nearest - start:#x}", f"{last.size:#x}"
             for variable in () if crooked else piece.variables:

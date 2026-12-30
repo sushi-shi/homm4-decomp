@@ -62,7 +62,7 @@ void t_network_peer::close()
 VA(0x007aabd0, 0x2c)
 bool t_network_peer::cancel_async_operation(unsigned long operation)
 {
-	if (m_peer == NULL || operation == 0)
+	if (m_peer == NULL || operation == k_no_async_operation)
 		return false;
 	return SUCCEEDED(m_peer->CancelAsyncOperation(operation, DPNCANCEL_ALL_OPERATIONS));
 }

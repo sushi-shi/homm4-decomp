@@ -3629,8 +3629,8 @@ member t_network_join::m_first_server	1	-	3	index	servers count from 1, 0 before
 member t_network_join::m_selected_id	0	-	2	no name	0: no server in the row
 member t_network_join::m_selected_row	0	-	1	geometry	
 member t_network_join::m_server_ids	0	-	1	no name	0: no server in the row
-member t_network_manager::m_async_operation	0	-	2	no name	0: no operation of DirectPlay runs
-member t_network_manager::m_host_search_operation	0	-	2	no name	0: no operation of DirectPlay runs
+member t_network_manager::m_async_operation	0	-	2	named	k_no_async_operation
+member t_network_manager::m_host_search_operation	0	-	2	named	k_no_async_operation
 member t_network_manager::m_local_player_id	0	-	2	no name	0: no player of DirectPlay
 member t_network_manager::t_partial_message::bytes_left	0	-	1	geometry	
 member t_network_peer::m_host_player_id	0	-	2	no name	0: no player of DirectPlay
@@ -4918,7 +4918,7 @@ parameter t_mp3_stream::stream_callback(offset)	0	-	1	amount	offset in a stream
 parameter t_multi_scenario_dialog::t_multi_scenario_dialog(scenario)	0	-	2	index	first map of a campaign
 parameter t_network_join::scrollbar_move(position)	1	-	5	index	first of a list
 parameter t_network_manager::send(player_id)	0	-	25	named	k_all_network_players
-parameter t_network_peer::cancel_async_operation(operation)	0	-	1	no name	0: no operation of DirectPlay runs
+parameter t_network_peer::cancel_async_operation(operation)	0	-	1	named	k_no_async_operation
 parameter t_notification_handler::receive(data)	0	-	1	number	
 parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype	1	named	k_travelers_backpack_subtype and k_magic_university_subtype: each type of objects numbers its own
 parameter t_object_registration::t_object_registration<t_object>(major_subtype)	1	k_war_college_subtype	1	named	k_mages_chest_subtype and k_war_college_subtype: each type of objects numbers its own

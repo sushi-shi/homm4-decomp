@@ -33,6 +33,10 @@ extern bool          g_network_log_enabled;
 extern std::ofstream g_network_send_log;
 extern std::ofstream g_network_receive_log;
 
+// The number of an operation that DirectPlay goes on with after the call, while none runs. The name
+// is ours.
+unsigned long const k_no_async_operation = 0;
+
 class t_network_peer
 {
 public:

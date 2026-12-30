@@ -35,8 +35,9 @@ static int const k_max_payload = 0x1400; // in bytes: the greatest piece of a me
 
 VA(0x007a76e0, 0x121)
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(0), m_handler(NULL), m_is_connected(false),
-	  m_host_search_finished(true), m_host_search_operation(0), m_local_player_id(0), m_max_payload(k_max_payload), m_messages_suspended(false)
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_async_operation(k_no_async_operation), m_handler(NULL),
+	  m_is_connected(false), m_host_search_finished(true), m_host_search_operation(k_no_async_operation),
+	  m_local_player_id(0), m_max_payload(k_max_payload), m_messages_suspended(false)
 {
 }
 
@@ -184,7 +185,7 @@ long t_network_manager::handle_message(unsigned long message_id, void* message)
 		{
 			// Dead in retail (never read): neither the member nor the message.
 			m_host_search_finished = true;
-			m_host_search_operation = 0;
+			m_host_search_operation = k_no_async_operation;
 			add_message(new t_network_message(k_message_host_search_finished));
 		}
 		break;
@@ -414,7 +415,7 @@ VA(0x007a8e60, 0x8d)
 void t_network_manager::terminate()
 {
 	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_async_operation))
-		m_async_operation = 0;
+		m_async_operation = k_no_async_operation;
 	clear_pending_messages();
 	m_processors.clear();
 	disconnect();

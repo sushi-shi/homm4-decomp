@@ -3539,6 +3539,13 @@ void t_adventure_frame::replay_turn()
 DATA_AT(0x009793f8)
 static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
+// The columns of k_creature_cheats.
+enum t_creature_cheat_column
+{
+	k_creature_cheat_command,
+	k_creature_cheat_type
+};
+
 // The creatures of the cheat menu. Rows of t_cheat_command and t_creature_type: VC6 would put an
 // array of structures at a multiple of 8.
 DATA_AT(0x009793fc)
@@ -3645,9 +3652,9 @@ bool create_creature_cheat(int command, t_creature_array& army)
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (k_creature_cheats[i][0] == command)
+		if (k_creature_cheats[i][k_creature_cheat_command] == command)
 		{
-			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][k_creature_cheat_type]);
 			t_creature_traits const& traits = get_traits(type);
 
 			if (traits.expansion <= get_installed_expansion())
@@ -3692,11 +3699,11 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][k_creature_cheat_type]);
 		t_creature_traits const& traits = get_traits(type);
 
 		if (traits.expansion > get_installed_expansion())
-			enable_menu_item(k_creature_cheats[i][0], false);
+			enable_menu_item(k_creature_cheats[i][k_creature_cheat_command], false);
 	}
 }
 

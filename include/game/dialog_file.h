@@ -25,6 +25,13 @@ struct t_file_dialog_data
 
 class t_dialog_file : public t_window
 {
+public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_cancel,
+		k_result_ok // a file to load or to save
+	};
+
 protected:
 	// The texts stand twice: on the line as it is and on the selected one.
 	struct t_file_button

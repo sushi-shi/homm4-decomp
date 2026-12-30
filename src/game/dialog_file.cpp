@@ -157,7 +157,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 
 void t_dialog_file::cancel_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 

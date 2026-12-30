@@ -2472,7 +2472,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	t_counted_ptr<t_dialog_save_game> dialog;
 
 	dialog = new t_dialog_save_game(parent);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_dialog_save_game::k_result_cancel)
 		return false;
 
 	std::string  name = dialog->get_file_name();

@@ -123,13 +123,13 @@ int get_turn_time_limit(int index)
 static inline int find_next_color(bool const* is_present, int color)
 {
 	if (color >= k_player_color_count)
-		return -1;
+		return k_player_none;
 	for (int i = color + 1; i < k_player_color_count; i++)
 	{
 		if (is_present[i] == true)
 			return i;
 	}
-	return -1;
+	return k_player_none;
 }
 
 VA(0x006dcbc0, 0x1de)
@@ -301,7 +301,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 		return;
 	}
 
-	int                            previous_color = -1;
+	int                            previous_color = k_player_none;
 	std::vector<t_player_position> positions;
 	int                            i;
 
@@ -309,7 +309,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	{
 		int color = find_next_color(header.is_present, previous_color);
 
-		if (color == -1)
+		if (color == k_player_none)
 			break;
 		previous_color = color;
 
@@ -375,14 +375,14 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		return;
 	}
 
-	int                            previous_color = -1;
+	int                            previous_color = k_player_none;
 	std::vector<t_player_position> positions;
 
 	for (i = 1; i <= count; i++)
 	{
 		int color = find_next_color(header.is_present, previous_color);
 
-		if (color == -1)
+		if (color == k_player_none)
 			break;
 		previous_color = color;
 

@@ -20,7 +20,7 @@ t_battlefield_view_size const& get_battlefield_view_size(t_battlefield_view_size
 	static t_battlefield_view_size sizes[k_battlefield_view_size_count] = {
 		t_screen_point(691, k_low_resolution_height),
 		t_screen_point(885, k_medium_resolution_height),
-		t_screen_point(1180, 1024)
+		t_screen_point(k_battlefield_width, k_battlefield_height)
 	};
 
 	return sizes[id];

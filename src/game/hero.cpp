@@ -351,7 +351,7 @@ void t_hero::initialize()
 	m_summoning_points = 0;
 	m_named_by_map = false;
 	m_uses_spellcaster_model = false;
-	m_ai_importance = 0;
+	m_ai_importance = k_ai_importance_normal;
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
 	std::fill(m_built_in_events, m_built_in_events + k_hero_scriptable_event_count,
 	          t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
@@ -1833,7 +1833,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (!read_events(stream, version))
 		return false;
 	if (version < k_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<unsigned char>(stream);
 	if (version < k_version_with_experience_limit)
@@ -2154,7 +2154,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
 {
 	if (version < k_hero_map_version_with_ai_importance)
-		m_ai_importance = 0;
+		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = get<unsigned char>(stream);
 	return true;

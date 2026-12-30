@@ -1404,7 +1404,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 			}
 		}
 	}
-	if (header.version >= 2)
+	if (header.version >= k_map_version_with_vertex_heights)
 		read_heights(stream, handler);
 	mark_lava_rivers(*this);
 

@@ -206,7 +206,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_amount_text->set_justification(k_justify_center);
 	m_amount_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	flag_clicked(NULL, 0);
-	material_clicked(NULL, 0);
+	material_clicked(NULL, k_gold);
 	m_amount_text->set_text("0");
 	show_material_amount();
 

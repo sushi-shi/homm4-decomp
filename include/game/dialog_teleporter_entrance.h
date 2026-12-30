@@ -21,11 +21,14 @@ class t_mini_map_marker_window;
 class t_scrollbar;
 class t_text_window;
 
-int const k_no_exit = -1; // is chosen by the player; the name is ours
-
 class t_dialog_teleporter_entrance : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum
+	{
+		k_no_exit = -1 // is chosen by the player; the name is ours
+	};
+
 	t_dialog_teleporter_entrance(t_adventure_frame* frame);
 
 	virtual void close_dialog();

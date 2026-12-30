@@ -78,7 +78,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	play_music(music);
 
 	selected = dialog->get_selected_exit();
-	if (selected == k_no_exit)
+	if (selected == t_dialog_teleporter_entrance::k_no_exit)
 		return;
 	teleport_army(*exits[selected], army, frame, false);
 }

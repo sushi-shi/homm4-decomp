@@ -48,7 +48,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 		return;
 	}
 
-	int                                    selected = k_no_exit;
+	int                                    selected = t_dialog_teleporter_entrance::k_no_exit;
 	std::vector<t_counted_ptr<t_gateway> > choices;
 	t_level_map_point_2d_list              points;
 	std::vector<std::string>               names;
@@ -83,7 +83,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	play_music(music);
 
 	selected = dialog->get_selected_exit();
-	if (selected == k_no_exit)
+	if (selected == t_dialog_teleporter_entrance::k_no_exit)
 		return;
 	teleport_army(*choices[selected], army, frame, true);
 }

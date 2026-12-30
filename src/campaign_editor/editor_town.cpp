@@ -141,6 +141,19 @@ bool t_editor_town_base::t_data::read(std::streambuf& stream, int version)
 	}
 }
 
+// What all towns have in the file, behind a version in two bytes and the owner in one:
+//
+//   name | garrison | buildings | events: built-in, timed, triggerable, continuous | skills
+//   | AI importance 1
+//
+//   garrison:    0                        the usual one
+//                1 | troops
+//   buildings:   0 | whether it has a fort
+//                1 | built | legal        a bit for each building
+//   skills:      0                        whatever the game chooses
+//                1 | allowed | required
+//
+// Each kind of events has its count in two bytes in front, but the built-in ones have none.
 VA(0x005b7220, 0x2d8)
 bool t_editor_town_base::t_data::write(std::streambuf& stream) const
 {

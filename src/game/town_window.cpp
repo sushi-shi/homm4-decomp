@@ -1222,7 +1222,7 @@ void t_town_window::creature_portal_click(t_button* button)
 	if (!check_garrison_space(m_town, creature))
 		return;
 	dialog = new t_dialog_creature_portal(this, m_frame, m_town, funds, discount);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_dialog_creature_portal::k_result_cancel)
 	{
 		set_dwelling_icons();
 		return;
@@ -1686,7 +1686,7 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_recruit_dialog::k_result_cancel)
 		return;
 	m_town->hire_creatures(type, dialog->get_amount(), cost);
 	m_garrison_window->update();

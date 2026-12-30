@@ -496,7 +496,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 	t_player*                       player = get_owner();
 
 	dialog = new t_recruit_dialog(parent, frame, type, count, player->get_funds(), cost);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_recruit_dialog::k_result_cancel)
 		return;
 	count = dialog->get_amount();
 	if (count == 0)

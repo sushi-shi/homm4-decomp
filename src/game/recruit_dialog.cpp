@@ -202,7 +202,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 
 void t_recruit_dialog::cancel_clicked(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -399,7 +399,7 @@ void t_recruit_dialog::maximum_clicked(t_button* button)
 VA(0x007fa2d0, 0x1a)
 void t_recruit_dialog::purchase_clicked(t_button* button)
 {
-	m_modal_result = m_amount > 0;
+	m_modal_result = m_amount > 0 ? k_result_buy : k_result_cancel;
 	close();
 }
 

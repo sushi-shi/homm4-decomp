@@ -100,8 +100,12 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 
 // The fixed pictures of the creature sheet in combat: one icon for each value, each with a copy
 // of the one value background that the layout draws beside the shots icon, moved to that icon.
-// Morale and luck are live icons instead of pictures, the curse and bless icons get no value
+// Morale and luck have windows instead of pictures, the curse and bless icons get no value
 // background, and the skill icons are 52 pixels square at the "skill_N" places.
+//
+// Retail bug: nobody ever tells the two windows whose morale and luck they are to show. So both
+// icons and their texts always say "neutral", whatever the numbers beside them are. The window of
+// an army gives its two the values (t_army_info_window).
 VA(0x006a3490, 0x1bcd)
 void t_dialog_combat_creature::create_stats_icons()
 {
@@ -211,7 +215,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 
 	t_hero const* hero = creature->get_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		create_text_window("name", text, 0, k_justify_center, "");
 		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level()));
@@ -333,7 +337,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	else
 		text = format_string("%+i", luck);
 	create_text_window("luck_text", text, 0, k_justify_center, "");
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		std::vector<t_skill> skills = hero->get_skills();
 		int                  count = skills.size();
@@ -427,7 +431,7 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	while (i < k_spell_icon_count)
 	{
-		m_cursed_icons[i] = 0;
+		m_cursed_icons[i] = NULL;
 		i++;
 	}
 	if (m_cursed_spells.size() > k_spell_icon_count)
@@ -458,7 +462,7 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	while (i < k_spell_icon_count)
 	{
-		m_blessed_icons[i] = 0;
+		m_blessed_icons[i] = NULL;
 		i++;
 	}
 	if (m_blessed_spells.size() > k_spell_icon_count)

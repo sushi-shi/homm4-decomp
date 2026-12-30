@@ -5,7 +5,7 @@
 // painting a part of the window looks only at those.
 //
 // Evidence: the debug map has the names of the classes and their functions, those of the members
-// are ours. m_area_shader is new in Complete, and so is show_combat_grid, whose name is ours too.
+// are ours. m_grid_shader is new in Complete, and so is show_combat_grid, whose name is ours too.
 #ifndef BATTLEFIELD_WINDOW_H
 #define BATTLEFIELD_WINDOW_H
 
@@ -76,7 +76,7 @@ protected:
 
 private:
 	t_counted_ptr<t_battlefield>                    m_battlefield;
-	t_counted_ptr<t_combat_area_shader>             m_area_shader;
+	t_counted_ptr<t_combat_area_shader>             m_grid_shader;
 	unsigned long                                   m_time; // when it was made; no object asks for it
 	t_owned_ptr<t_abstract_bitmap<unsigned short> > m_background;
 	t_battle_view_cells                             m_shadow_cells;

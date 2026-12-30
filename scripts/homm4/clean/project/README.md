@@ -1,11 +1,15 @@
 # Heroes of Might and Magic IV Complete
 
 The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
-both add-ons, The Gathering Storm and Winds of War. It was reconstructed from
-the released program. Every function compiles to the machine code of the
+both add-ons, The Gathering Storm and Winds of War, and of its campaign
+editor, which also makes the maps. It was reconstructed from the released
+programs. Every function of the game compiles to the machine code of the
 original, and the [exact build](docs/exact-build.md) gives `heroes4.exe` as
 the original linker wrote it, byte for byte. That page says what the exact
-build adds to the sources; the
+build adds to the sources.
+
+The campaign editor builds, runs and saves the same files as the original, and
+its exact build gives the original `campaign_editor.exe`. The
 [state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0)
 is on the branch of the decompilation.
 
@@ -20,7 +24,8 @@ This branch is generated. To change something, see
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export |
+| [src/campaign_editor](src/campaign_editor), [include/campaign_editor](include/campaign_editor) | The campaign editor. It also compiles many files of the game |
+| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export. For the editor HTML Help and the resources of Objective Toolkit, both reconstructed |
 | [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
 - [Errors in the original game](docs/bugs.md)
@@ -56,13 +61,29 @@ Visual C++ 6.0, which runs under Wine. The path is your English GOG
 executable, and only its icon and its cursor are used. `nix run .` alone
 gives the game grey ones.
 
+The campaign editor is built in the same way, alone or together with the
+game:
+
+```sh
+nix run . -- /path/to/campaign_editor.exe
+nix run . -- /path/to/heroes4.exe /path/to/campaign_editor.exe
+```
+
+It is written to `build/src/campaign_editor/campaign_editor.exe`. It cannot be
+built without the original, the English one of GOG. The editor was linked
+with Objective Toolkit, a library that is not published, and the build takes
+that library out of your file, with the pictures. The editor's sources also read
+the library's headers. They belong to its maker, so they are not in this
+repository: the build fetches them from public repositories and checks that they
+are the right ones.
+
 If Nix says that `nix-command` or `flakes` is disabled, add
 `--extra-experimental-features 'nix-command flakes'` after `nix`.
 
 ## Run
 
 Rename the `heroes4.exe` in your game folder, copy the built one there and
-start it. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
+start it. The campaign editor belongs in the same folder. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
 `Mp3dec.asi` from the folder `Data` to the game folder. The game does not ask
 for its CD.
 
@@ -76,7 +97,8 @@ The original keeps its settings in the registry, and so does the built game.
 
 ## Build without Nix
 
-You need CMake 3.20 or newer, Ninja, Python 3.11 or newer and two archives of
+You need CMake 3.20 or newer, Ninja, Python 3.11 or newer, git for the headers of
+the campaign editor, and two archives of
 the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5):
 Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. On Linux you also need Wine with
 32-bit support. `nix develop` opens a shell that has all of this, and there
@@ -89,6 +111,10 @@ cmake -S . -B build -G Ninja \
 cmake --build build
 ```
 
+This builds the game, and the campaign editor too if you name yours with
+`HOMM4_EDITOR_EXE`. For one of them add `--target Heroes4` or
+`--target CampaignEditor` to the last command.
+
 Linking comes last and can take some minutes without a word. Wine uses its
 normal folder, `~/.wine`, unless you set `WINEPREFIX`.
 
@@ -97,8 +123,10 @@ in front on `INCLUDE` and `LIB`, and leave out the two folders.
 
 | Option | Meaning |
 | --- | --- |
-| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
-| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
+| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your `heroes4.exe`. |
+| `-DHOMM4_EDITOR_EXE=...` | Build the campaign editor, with what it needs of your `campaign_editor.exe`. |
+| `-DHOMM4_EDITOR_HEADERS=...` | Take the headers of Objective Toolkit from this folder. `tools/editor_headers.py --out` makes one; without the option the build fetches them. |
+| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` or `campaign_editor.map` beside the program. |
 | `-DHOMM4_EXACT=ON` | Build [the original file, byte for byte](docs/exact-build.md). |
 
 ### Visual Studio
@@ -111,7 +139,8 @@ python3 tools/retail_inputs.py /path/to/heroes4.exe
 
 In Visual C++ 6.0 with the DirectX 8.0 SDK, open
 [src/heroes4.dsw](src/heroes4.dsw) and choose `Win32 Release`. The project
-files were not tried in Developer Studio yet.
+files were not tried in Developer Studio yet. The campaign editor builds only
+with CMake.
 
 ## Contributing
 

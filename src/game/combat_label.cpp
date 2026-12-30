@@ -15,6 +15,7 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 
+int const k_label_delay = 100;    // between two calls of on_idle, in milliseconds
 int const k_label_height = 52;    // above the creature
 int const k_label_depth = 10000;  // in front of all that stands on the battlefield
 
@@ -33,13 +34,13 @@ namespace
 
 VA(0x00600100, 0x11e)
 t_combat_label::t_combat_label(t_battlefield& battlefield)
-	: t_abstract_combat_object(&battlefield), t_idle_processor(0, 100), m_battlefield(battlefield)
+	: t_abstract_combat_object(&battlefield), t_idle_processor(0, k_label_delay), m_battlefield(battlefield)
 {
 }
 
 VA(0x006003d0, 0x14c)
 t_combat_label::t_combat_label(t_combat_creature& creature, t_player_color color, double scale)
-	: t_abstract_combat_object(&creature.get_battlefield()), t_idle_processor(0, 100), m_battlefield(creature.get_battlefield())
+	: t_abstract_combat_object(&creature.get_battlefield()), t_idle_processor(0, k_label_delay), m_battlefield(creature.get_battlefield())
 {
 	set_creature(&creature, color, scale);
 	creature.set_label(this);
@@ -80,7 +81,7 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 		status_position = status_caches.insert(std::make_pair(scale, cache)).first;
 	}
 	m_status_bitmaps = status_position->second.get();
-	m_is_selected = false;
+	m_selected = false;
 	for (i = 0; i < m_bitmaps->size(); i++)
 	{
 		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
@@ -124,9 +125,9 @@ void t_combat_label::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsign
 void t_combat_label::set_frame(int frame)
 {
 	m_frame = frame;
-	if (m_frame >= m_frames[m_is_selected].size())
+	if (m_frame >= m_frames[m_selected].size())
 		m_frame = 0;
-	m_layer = m_frames[m_is_selected][m_frame];
+	m_layer = m_frames[m_selected][m_frame];
 }
 
 VA(0x00601070, 0x71)
@@ -170,7 +171,7 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	t_screen_rect rect = source - m_offset;
 
 	layer.draw_to(rect, bitmap, position + source.top_left(), get_alpha());
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		std::string text = abbreviate_number(m_creature->get_number(), *m_font, m_text_rect.width());
 		int         width = m_font->get_width(text.c_str());
@@ -218,9 +219,9 @@ t_screen_rect t_combat_label::get_rect() const
 {
 	t_screen_rect result;
 
-	result = (*m_bitmaps)[m_frames[m_is_selected][0]].get_rect();
-	for (int i = 1; i < m_frames[m_is_selected].size(); i++)
-		result = get_extent(result, (*m_bitmaps)[m_frames[m_is_selected][i]].get_rect());
+	result = (*m_bitmaps)[m_frames[m_selected][0]].get_rect();
+	for (int i = 1; i < m_frames[m_selected].size(); i++)
+		result = get_extent(result, (*m_bitmaps)[m_frames[m_selected][i]].get_rect());
 	return result + m_offset;
 }
 
@@ -276,7 +277,7 @@ int t_combat_label::get_depth() const
 VA(0x006018f0, 0x14)
 void t_combat_label::on_placed()
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		return;
 
 	t_battlefield& battlefield = m_creature->get_battlefield();
@@ -287,7 +288,7 @@ void t_combat_label::on_placed()
 VA(0x00601910, 0x14)
 void t_combat_label::on_removed()
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		return;
 
 	t_battlefield& battlefield = m_creature->get_battlefield();
@@ -316,7 +317,7 @@ bool t_combat_label::read(t_combat_reader& reader)
 	t_player_color color = battlefield.get_player_color(m_creature->belongs_to_defender());
 
 	set_creature(m_creature, color, battlefield.get_model_scale());
-	m_is_selected = get<unsigned char>(stream) != 0;
+	m_selected = get<unsigned char>(stream) != 0;
 	return true;
 }
 
@@ -329,7 +330,7 @@ bool t_combat_label::write(t_combat_writer& writer) const
 	if (!write_data(stream))
 		return false;
 	writer.write(m_creature);
-	put<unsigned char>(stream, m_is_selected);
+	put<unsigned char>(stream, m_selected);
 	return true;
 }
 

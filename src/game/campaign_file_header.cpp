@@ -181,7 +181,7 @@ void t_campaign_file_opener::open_resource(std::string const& name)
 
 	cache = t_pointer_cache<t_campaign_file>(name);
 	file = cache.get();
-	if (file.get_cache() == 0)
+	if (file.get_cache() == NULL)
 		return;
 
 	t_counted_ptr<t_memory_buffer_counted> data = file->get_data_buffer();
@@ -261,7 +261,7 @@ void t_single_scenario_campaign_file_header::accept(t_campaign_file_header_visit
 VA(0x005a92c0, 0x17)
 t_counted_ptr<t_carryover_data> t_single_scenario_campaign_file_header::create_carryover_data() const
 {
-	return 0;
+	return NULL;
 }
 
 int t_single_scenario_campaign_file_header::get_map_count() const
@@ -335,7 +335,7 @@ bool t_single_scenario_campaign_file_header::read(std::streambuf& stream, t_prog
 VA(0x005a94f0, 0x26)
 bool t_single_scenario_campaign_file_header::can_choose_position() const
 {
-	if (m_map_header.get() == 0)
+	if (m_map_header.get() == NULL)
 		return false;
 
 	int human_count = 0;
@@ -433,7 +433,7 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 
 	t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + m_name, directory);
 
-	return cache.get() != 0;
+	return cache.get() != NULL;
 }
 
 // Reads the head of a campaign file. Version 1 brings the description, version 2 the campaigns
@@ -444,18 +444,18 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 VA(0x005a9c30, 0x5ee)
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_current_version = 3;
+	int const k_version = k_campaign_version_with_position_choice;
 	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > k_current_version)
+	if (version < 0 || version > k_version)
 		return false;
 
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name) || (version >= 1 && !read_string16(stream, description)))
+	if (!read_string16(stream, name) || (version >= k_campaign_version_with_description && !read_string16(stream, description)))
 		return false;
-	if (version < 2)
+	if (version < k_campaign_version_with_carryover)
 	{
 		m_can_carry_out = false;
 		m_has_carry_in = false;
@@ -473,7 +473,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 			m_carry_in_campaigns.clear();
 		m_can_carry_out = get<bool>(stream);
 	}
-	if (version < 3)
+	if (version < k_campaign_version_with_position_choice)
 		m_position_choice.clear();
 	else if (!m_position_choice.read(stream))
 		return false;
@@ -547,7 +547,7 @@ bool t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vect
 		t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + *name, directory);
 		t_cached_ptr<t_cross_campaign_carryover>    data = cache.get();
 
-		if (data == 0 || !data->has_data())
+		if (data == NULL || !data->has_data())
 			missing.push_back(*name);
 	}
 	return missing.empty();
@@ -565,7 +565,7 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 	t_resource_directory directory;
 
 	if (!add_resource_file(k_carryover_file_name, directory))
-		return 0;
+		return NULL;
 
 	std::vector<std::string>::const_iterator name;
 
@@ -574,16 +574,16 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 		t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + *name, directory);
 		t_cached_ptr<t_cross_campaign_carryover>    file = cache.get();
 
-		if (file.get_cache() == 0)
-			return 0;
+		if (file.get_cache() == NULL)
+			return NULL;
 		if (!file->has_data())
-			return 0;
+			return NULL;
 
 		t_counted_ptr<t_memory_buffer_counted> data = file->get_data_buffer();
 
 		data->merge_buffers_for_read();
 		if (!result->append(*data))
-			return 0;
+			return NULL;
 	}
 	return result;
 }
@@ -653,13 +653,13 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		{
 			entry = &new_entry;
 			entry->m_name = name;
-			entry->m_date = time(0);
+			entry->m_date = time(NULL);
 			entry->m_compression = k_carryover_compression;
 			directory.add(*entry);
 		}
 		else
 		{
-			entry->m_date = time(0);
+			entry->m_date = time(NULL);
 			directory.update(*entry);
 		}
 
@@ -705,7 +705,7 @@ t_counted_ptr<t_campaign_file_header> create_campaign_file_header(t_campaign_fil
 {
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
-	if (stream.get() == 0)
+	if (stream.get() == NULL)
 		return t_counted_ptr<t_campaign_file_header>();
 
 	int version;
@@ -726,7 +726,7 @@ create_single_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pr
 {
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
-	if (stream.get() == 0)
+	if (stream.get() == NULL)
 		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 
 	int version;
@@ -747,7 +747,7 @@ create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pro
 {
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
-	if (stream.get() == 0)
+	if (stream.get() == NULL)
 		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 
 	int version;

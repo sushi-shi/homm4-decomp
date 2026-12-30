@@ -48,7 +48,7 @@ float t_adv_training_grounds::ai_value(t_adventure_ai const& ai, t_creature_arra
 		t_creature_stack const& stack = army[i];
 		t_hero const*           hero = stack.get_const_hero();
 
-		if (hero == 0 || hero->has_visited(*this))
+		if (hero == NULL || hero->has_visited(*this))
 			continue;
 		result += ai_value_of_additional_damage(&stack, 1, 2);
 	}

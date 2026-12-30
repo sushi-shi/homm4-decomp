@@ -7,9 +7,10 @@ every process that the command starts, as $HOMM4_IMAGE.
     what                game                        another image
     tables              config/retail/              config/retail/KEY/
     imported names      config/symbols/             config/symbols/KEY/
+    source reviews      config/reviews/             config/reviews/KEY/
     units and flags     config/units.toml           config/units.KEY.toml
     ledger              config/match_baseline.tsv   config/match_baseline.KEY.tsv
-    made by a build     build/{gen,objdiff,...}     build/KEY/{gen,objdiff,...}
+    made by a build     build/{gen,objdiff,vc6,...} build/KEY/{gen,objdiff,vc6,...}
     graph               build.ninja                 build/KEY/build.ninja
 
 `path` spells one of the game's paths for the selected image, and returns the game's unchanged: so nothing that the game's build
@@ -30,9 +31,11 @@ GAME = "game"
 GAME_PIN = "retail"
 _ROOT = Path(__file__).resolve().parents[3]
 #: Folders that every image has for itself.
-_FOLDERS = ("build/gen", "build/objdiff", "build/delink", "build/pdb", "build/link", "config/retail", "config/symbols")
+_FOLDERS = ("build/gen", "build/objdiff", "build/delink", "build/pdb", "build/link", "build/debug", "build/vc6",
+            "config/retail", "config/symbols", "config/reviews", "config/exact")
 #: Files that every image has for itself: the name of the image stands in front of the suffix.
-_FILES = ("config/units.toml", "config/match_baseline.tsv", "config/link_state.tsv")
+_FILES = ("config/units.toml", "config/match_baseline.tsv", "config/link_state.tsv",
+          "docs/cleanup/levers.md", "docs/todos/reconstruction_debt.md", "docs/todos/order-of-sections.md")
 #: Files of the root and of build/ that go into the image's folder there.
 _MOVED = {"build.ninja": "build.ninja", "build/fast.ninja": "fast.ninja"}
 
@@ -58,6 +61,16 @@ IS_GAME = KEY == GAME
 def pin() -> dict:
     """The row of the selected image: path, size and checksum of its program."""
     return pins()[KEY]
+
+
+def filename(suffix: str = ".exe") -> str:
+    """The selected program or its companion file, as it stands in that image's link folder."""
+    return Path(pin()["path"]).with_suffix(suffix).name
+
+
+def command() -> str:
+    """The command prefix for this image, also in instructions shown after a failed link."""
+    return "homm4" if IS_GAME else f"homm4 --image {KEY}"
 
 
 def path(game: str) -> str:

@@ -22,12 +22,13 @@ from __future__ import annotations
 import re
 import struct
 from bisect import bisect_left, bisect_right
+from pathlib import Path
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, image as images_config, tables, tsv
 from homm4.core.pe import Pe
 
 #: `call`, `jmp` and the long conditional jumps, each in front of a distance of 4 bytes.
@@ -96,6 +97,15 @@ class OurNames:
             self.names[rva].add(("-", name))
         for path in sorted(images.objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
             self.follow(path.stem, coff.Coff.read(path), public, static)
+        if not images_config.IS_GAME:
+            from homm4.build import stingray
+            for name in stingray.LIBRARIES:
+                if (library := images.folder / name).is_file():
+                    for member, body in coff.members(library):
+                        self.follow(Path(member).stem, coff.Coff.parse(body, member), public, static)
+            # Images kept before the libraries were separated have a single object.
+            if (request := images.folder / "stingray.obj").is_file():
+                self.follow(request.stem, coff.Coff.read(request), public, static)
         self.sites = sorted(set(self.sites))
         self.placed = sorted(set(self.placed))
 
@@ -275,7 +285,7 @@ class Beside:
         return (self.code if self.theirs.in_text(rva) else self.data)(rva, here, a, b)
 
     def code(self, rva: int, here: int, a: bytes, b: bytes) -> tuple[int, Fields]:
-        """All bytes or none."""
+        """All bytes or none. The fields also say something if other bytes differ, as long as each address stands at the same offset."""
         fields, covered, x, y = [], set(), bytearray(a), bytearray(b)
         for site in self.absolute[bisect_left(self.absolute, rva):bisect_right(self.absolute, rva + len(a) - 4)]:
             at = site - rva
@@ -293,7 +303,11 @@ class Beside:
                 fields.append(targets)
         for at in covered:
             x[at] = y[at] = 0
-        return (len(a), fields) if x == y else (0, [])
+        if x == y:
+            return len(a), fields
+        alike = sites is not None and all(site - rva in sites for site in self.absolute[bisect_left(self.absolute, rva):
+                                                                                        bisect_right(self.absolute, rva + len(a) - 4)])
+        return 0, fields if alike else []
 
     def data(self, rva: int, here: int, a: bytes, b: bytes) -> tuple[int, Fields]:
         """The equal bytes. Where no object of ours says it, two different numbers that are addresses on both sides are a field."""

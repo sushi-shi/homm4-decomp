@@ -1,25 +1,11 @@
 // The texts of the editor's own windows, from the table `camp_ed` of the game's texts.
 //
-// Evidence: the editor was compiled without a precompiled header in use, so the compiler laid the
-// variables of each source down in the order of a number that it makes from the name alone
-// (docs/matching/README.md, What .bss says). 396 of the 417 names here stand in that order, where
-// chance gives one: `k_<key>` for 303 of them, `k_<key>_str` for 56, `k_<key>_fmt_str` for 12,
-// `k_artifact_slot_<slot>_str` for the 14 slots, and for 11 the part of the key behind its dot,
-// alone or in front of the other part (`k_edit_carryin_title`, `k_context_menu_delete_str`).
-// The 21 names of the list below do not stand in order: they are ours, in the form of the others,
-// and the original spelled them otherwise.
-//
-//   k_edit_artifact_title_str, k_campaign_error_max_less_than_choices_str
-//   k_campaign_error_no_choice_text_str, k_campaign_error_no_carryin_names_str
-//   k_campaign_error_no_name_str, k_campaign_error_not_enough_choices_str
-//   k_map_properties_winloss_error_no_loss_condition_str, k_map_properties_winloss_error_no_victory_condition_str
-//   k_player_properties_error_max_level_too_low_str, k_player_properties_error_no_humans_str
-//   k_failed_to_save_unnamed_campaign_file_str, k_incorrect_campaign_file_version_str
-//   k_player_properties_no_players_message_str, k_basic_edit_hero_str
-//   k_advanced_edit_hero_str, k_expert_edit_hero_str
-//   k_master_edit_hero_str, k_grandmaster_edit_hero_str
-//   k_mage_guild_edit_town_str, k_first_library_edit_town_str
-//   k_second_library_edit_town_str
+// Evidence: without a precompiled header VC6 orders the variables by a number derived from the
+// name (docs/matching/README.md, What .bss says). The 417 names fit that order, against one by
+// chance, with k_edit_hero_mastery_menu_<mastery>_str for the five texts <mastery>.edit_hero. 303
+// use k_<key>, 59 add _str and 12 add _fmt_str. The others start with the dialog or the subject, as
+// k_artifact_slot_<slot>_str, k_error_campaign_no_name_str, k_context_menu_delete_str and
+// k_town_properties_spell_mage_guild_str do.
 #ifndef CAMPAIGN_EDITOR_STRINGS_H
 #define CAMPAIGN_EDITOR_STRINGS_H
 
@@ -29,7 +15,7 @@ extern t_external_string const k_ai_importance_high_str;
 extern t_external_string const k_ai_importance_normal_str;
 extern t_external_string const k_ai_importance_vital_str;
 extern t_external_string const k_artifact_ai_importance_format_str;
-extern t_external_string const k_edit_artifact_title_str;
+extern t_external_string const k_artifact_dialog_edit_title_str;
 extern t_external_string const k_bad_type_load_from_aop_message_str;
 extern t_external_string const k_bad_type_load_from_file_message_str;
 extern t_external_string const k_bad_type_paste_message_str;
@@ -54,27 +40,27 @@ extern t_external_string const k_empty_slot_str;
 extern t_external_string const k_enter_string_min_max_error;
 extern t_external_string const k_enter_weight_title;
 extern t_external_string const k_enter_weight_text;
-extern t_external_string const k_campaign_error_max_human_positions_range_str;
-extern t_external_string const k_campaign_error_max_less_than_choices_str;
-extern t_external_string const k_campaign_error_no_choice_text_str;
-extern t_external_string const k_campaign_error_no_carryin_names_str;
-extern t_external_string const k_campaign_error_no_choice_portrait_str;
-extern t_external_string const k_campaign_error_no_name_str;
-extern t_external_string const k_campaign_error_not_enough_choices_str;
-extern t_external_string const k_map_properties_winloss_error_no_loss_condition_str;
-extern t_external_string const k_map_properties_winloss_error_no_victory_condition_str;
+extern t_external_string const k_error_campaign_max_human_positions_range_str;
+extern t_external_string const k_error_campaign_max_less_than_choices_str;
+extern t_external_string const k_error_campaign_no_choice_text_str;
+extern t_external_string const k_error_campaign_no_carryin_names_str;
+extern t_external_string const k_error_campaign_no_choice_portrait_str;
+extern t_external_string const k_error_campaign_no_name_str;
+extern t_external_string const k_error_campaign_not_enough_choices_str;
+extern t_external_string const k_error_map_no_loss_condition_str;
+extern t_external_string const k_error_map_no_victory_condition_str;
 extern t_external_string const k_error_obelisk_needed_too_high_str;
 extern t_external_string const k_error_obelisk_needed_too_low_str;
 extern t_external_string const k_error_obelisk_no_reward_str;
-extern t_external_string const k_player_properties_error_max_level_too_low_str;
-extern t_external_string const k_player_properties_error_no_humans_str;
+extern t_external_string const k_error_player_max_level_too_low_str;
+extern t_external_string const k_error_player_no_humans_str;
 extern t_external_string const k_error_rereading_default_obstacle_brushes;
 extern t_external_string const k_error_saving_obstacle_brushes;
 extern t_external_string const k_failed_to_load_campaign_file_str;
 extern t_external_string const k_failed_to_paint_obstacles_warning;
 extern t_external_string const k_failed_to_register_clipboard_format_str;
 extern t_external_string const k_failed_to_save_campaign_file_fmt_str;
-extern t_external_string const k_failed_to_save_unnamed_campaign_file_str;
+extern t_external_string const k_failed_to_save_campaign_file_str;
 extern t_external_string const k_female_str;
 extern t_external_string const k_garrison_event_begin_combat_str;
 extern t_external_string const k_garrison_event_lose_combat_str;
@@ -83,7 +69,7 @@ extern t_external_string const k_garrison_event_entered_str;
 extern t_external_string const k_gray_player_name_str;
 extern t_external_string const k_hero_str;
 extern t_external_string const k_hero_level_fmt_str;
-extern t_external_string const k_incorrect_campaign_file_version_str;
+extern t_external_string const k_incorrect_campaign_version_str;
 extern t_external_string const k_leveled_hero_fmt_str;
 extern t_external_string const k_male_str;
 extern t_external_string const k_material_reward_create_title_str;
@@ -100,7 +86,7 @@ extern t_external_string const k_new_carryin_title;
 extern t_external_string const k_new_stack_menu_creature_str;
 extern t_external_string const k_new_stack_menu_hero_str;
 extern t_external_string const k_no_more_artifacts_for_ai_importance_str;
-extern t_external_string const k_player_properties_no_players_message_str;
+extern t_external_string const k_no_players_str;
 extern t_external_string const k_obelisk_object_message_str;
 extern t_external_string const k_obelisk_object_message_title_str;
 extern t_external_string const k_obelisk_reward_material_format_str;
@@ -412,11 +398,11 @@ extern t_external_string const k_adventure_map_epilogue_page_title_str;
 extern t_external_string const k_text_file_filter_name_str;
 extern t_external_string const k_failed_to_import_text_str;
 extern t_external_string const k_failed_to_import_text_fmt_str;
-extern t_external_string const k_basic_edit_hero_str;
-extern t_external_string const k_advanced_edit_hero_str;
-extern t_external_string const k_expert_edit_hero_str;
-extern t_external_string const k_master_edit_hero_str;
-extern t_external_string const k_grandmaster_edit_hero_str;
+extern t_external_string const k_edit_hero_mastery_menu_basic_str;
+extern t_external_string const k_edit_hero_mastery_menu_advanced_str;
+extern t_external_string const k_edit_hero_mastery_menu_expert_str;
+extern t_external_string const k_edit_hero_mastery_menu_master_str;
+extern t_external_string const k_edit_hero_mastery_menu_grandmaster_str;
 extern t_external_string const k_artifact_slot_bow_str;
 extern t_external_string const k_artifact_slot_feet_str;
 extern t_external_string const k_artifact_slot_head_str;
@@ -431,9 +417,9 @@ extern t_external_string const k_artifact_slot_shield_str;
 extern t_external_string const k_artifact_slot_shoulders_str;
 extern t_external_string const k_artifact_slot_torso_str;
 extern t_external_string const k_artifact_slot_weapon_str;
-extern t_external_string const k_mage_guild_edit_town_str;
-extern t_external_string const k_first_library_edit_town_str;
-extern t_external_string const k_second_library_edit_town_str;
+extern t_external_string const k_town_properties_spell_mage_guild_str;
+extern t_external_string const k_town_properties_spell_first_library_str;
+extern t_external_string const k_town_properties_spell_second_library_str;
 extern t_external_string const k_bad_type_load_from_brush_import_message_str;
 extern t_external_string const k_bad_type_load_from_brush_message_str;
 extern t_external_string const k_no_obstacle_brushes_str;

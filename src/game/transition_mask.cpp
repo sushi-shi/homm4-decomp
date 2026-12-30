@@ -39,7 +39,7 @@ int const t_transition_mask::k_column_stop[] = {
 
 t_transition_mask::t_transition_mask()
 {
-	m_data = 0;
+	m_data = NULL;
 	m_bits = 0;
 	m_code = 0;
 }
@@ -52,7 +52,7 @@ t_transition_mask::t_transition_mask(t_transition_mask const& other)
 VA(0x008c4d80, 0x78)
 t_transition_mask& t_transition_mask::operator=(t_transition_mask const& other)
 {
-	if (m_data != 0)
+	if (m_data != NULL)
 		delete[] m_data;
 	copy(other);
 	return *this;
@@ -63,8 +63,8 @@ void t_transition_mask::copy(t_transition_mask const& other)
 {
 	m_bits = other.m_bits;
 	m_code = other.m_code;
-	m_data = 0;
-	if (other.m_data != 0)
+	m_data = NULL;
+	if (other.m_data != NULL)
 	{
 		int size = get_data_size();
 
@@ -76,7 +76,7 @@ void t_transition_mask::copy(t_transition_mask const& other)
 VA(0x008c4e60, 0xf)
 t_transition_mask::~t_transition_mask()
 {
-	if (m_data != 0)
+	if (m_data != NULL)
 		delete[] m_data;
 }
 
@@ -87,10 +87,10 @@ void t_transition_mask::create(int bits)
 	// reads; the name is ours.
 	int size;
 
-	if (m_bits == bits && m_data != 0)
+	if (m_bits == bits && m_data != NULL)
 		return;
 	m_bits = bits;
-	if (m_data != 0)
+	if (m_data != NULL)
 		delete[] m_data;
 	m_data = new unsigned char[get_data_size()];
 }
@@ -106,7 +106,7 @@ bool t_transition_mask::read(std::streambuf& stream)
 	size = get_data_size();
 	if (m_bits != old_bits)
 	{
-		if (m_data != 0)
+		if (m_data != NULL)
 			delete[] m_data;
 		m_data = new unsigned char[size];
 	}
@@ -118,7 +118,7 @@ bool t_transition_mask::read(std::streambuf& stream)
 bool t_transition_mask::write(std::streambuf& stream) const
 {
 	stream << m_code << m_bits;
-	if (m_data != 0)
+	if (m_data != NULL)
 		::write(stream, m_data, get_data_size());
 	return true;
 }
@@ -126,7 +126,7 @@ bool t_transition_mask::write(std::streambuf& stream) const
 bool t_transition_set::read(std::streambuf& stream)
 {
 	int      count;
-	iterator ptr;
+	iterator mask;
 
 	if (!read_string16(stream, m_name))
 		return false;
@@ -134,9 +134,9 @@ bool t_transition_set::read(std::streambuf& stream)
 	if (count < 0 || count > 1000)
 		return false;
 	resize(count);
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (mask = begin(); mask != end(); mask++)
 	{
-		if (!ptr->read(stream))
+		if (!mask->read(stream))
 			return false;
 	}
 	return true;
@@ -145,14 +145,14 @@ bool t_transition_set::read(std::streambuf& stream)
 // Dead in retail (never called).
 bool t_transition_set::write(std::streambuf& stream) const
 {
-	const_iterator ptr;
+	const_iterator mask;
 
 	if (!write_string16(stream, m_name))
 		return false;
 	stream << size();
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (mask = begin(); mask != end(); mask++)
 	{
-		if (!ptr->write(stream))
+		if (!mask->write(stream))
 			return false;
 	}
 	return true;

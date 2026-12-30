@@ -56,7 +56,7 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		// constructor and a destructor there.
 		t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 		t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
-		t_basic_dialog*                            dialog = new t_basic_dialog(0);
+		t_basic_dialog*                            dialog = new t_basic_dialog(NULL);
 
 		text = get_text("Initial");
 		text = replace_keywords(text, "%artifact_name", artifact.get_name(false));
@@ -75,7 +75,7 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		play_music(music);
 	}
 	else
-		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), artifact);
+		ai_give_artifact_to_army(*army, artifact);
 }
 
 VA(0x004444b0, 0x15)

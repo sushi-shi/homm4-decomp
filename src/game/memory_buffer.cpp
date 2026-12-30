@@ -37,7 +37,7 @@ t_memory_buffer::t_memory_buffer(int block_size)
 VA(0x00792590, 0x283)
 t_memory_buffer::t_memory_buffer(t_memory_buffer* other)
 {
-	if (other != 0)
+	if (other != NULL)
 	{
 		t_block_list::const_iterator i;
 

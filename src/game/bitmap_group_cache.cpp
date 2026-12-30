@@ -14,7 +14,7 @@ char const* t_bitmap_group_cache_data::get_prefix() const
 VA(0x0058f860, 0xbe)
 t_bitmap_group* t_bitmap_group_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_bitmap_group*   result = 0;
+	t_bitmap_group*   result = NULL;
 	t_bitmap_group_24 group;
 
 	if (group.read(stream, handler))
@@ -42,11 +42,11 @@ namespace
 	VA(0x0058f920, 0x11a)
 	t_bitmap_group* t_scaled_bitmap_group_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
-		t_bitmap_group*   result = 0;
+		t_bitmap_group*   result = NULL;
 		t_bitmap_group_24 group;
 
 		if (!group.read(stream, handler))
-			return 0;
+			return NULL;
 		result = new t_bitmap_group;
 		scale_group(group, *result, m_scale);
 		return result;
@@ -55,7 +55,7 @@ namespace
 
 VA(0x0058fa40, 0x151)
 t_bitmap_group_cache::t_bitmap_group_cache(std::string const& name, double scale)
-	: t_abstract_cache<t_bitmap_group>(0)
+	: t_abstract_cache<t_bitmap_group>(NULL)
 {
 	if (scale == 1.0)
 		set(new t_bitmap_group_cache_data(name));

@@ -11,16 +11,11 @@
 #include "tile_size.h"
 #include "town.h"
 
-namespace
-{
-	int const k_block_size = 200;
-}
-
 VA(0x00499cc0, 0xb2)
 t_adventure_events_create_caravan::t_adventure_events_create_caravan()
 	: t_adventure_event_base(k_adventure_event_create_caravan)
 {
-	m_caravan = new t_memory_buffer_counted(k_block_size);
+	m_caravan = new t_memory_buffer_counted(k_caravan_block_size);
 }
 
 VA(0x00499da0, 0xef)
@@ -29,7 +24,7 @@ t_adventure_events_create_caravan::t_adventure_events_create_caravan(t_caravan* 
 {
 	m_caravan_id = caravan->get_id();
 	m_caravan_version = t_caravan::get_caravan_version();
-	m_caravan = new t_memory_buffer_counted(k_block_size);
+	m_caravan = new t_memory_buffer_counted(k_caravan_block_size);
 	caravan->write(*m_caravan);
 	m_caravan->compact();
 }
@@ -42,7 +37,7 @@ t_adventure_events_create_caravan::~t_adventure_events_create_caravan()
 VA(0x00499f10, 0xfd)
 void t_adventure_events_create_caravan::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_counted_ptr<t_caravan> caravan = new t_caravan(map, -1, 0, t_counted_ptr<t_town>(0), -1);
+	t_counted_ptr<t_caravan> caravan = new t_caravan(map, -1, NULL, t_counted_ptr<t_town>(NULL), -1);
 
 	caravan->read(*m_caravan, m_caravan_version);
 	caravan->read_postplacement(*map);

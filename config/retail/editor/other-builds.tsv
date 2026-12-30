@@ -310,7 +310,7 @@ ru-1.0	0x16bcf0	202	1	0x5879a0 t_editor_seers_hut::virtual_5_at_64	1	0x584050 t_
 ru-1.0	0x16c520	224	2	0x587190 ?$t_editor_adv_object_type_factory@Vt_editor_quest_guard::virtual_0 | 0x587360 ?$t_editor_adv_object_type_factory@Vt_editor_seers_hut::virtual_0	1	0x583f40 t_editor_quest_origin_site::{constructor or destructor}
 ru-1.0	0x16c9d0	220	1	0x586730 t_editor_seers_hut::virtual_5	3	? | 0x584470 t_editor_quest_origin_site::virtual_5 | 0x637c60 t_import_text_error::{constructor or destructor}
 ru-1.0	0x16d670	366	1	0x586730 t_editor_seers_hut::virtual_5	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
-ru-1.0	0x179670	155	1	0x5988a0 unit_198880	1	0x5987c0 editor_script_action_factory
+ru-1.0	0x179670	155	1	0x5988a0 editor_script_action_io	1	0x5987c0 editor_script_action_factory
 ru-1.0	0x17a050	395	4	0x59ad70 editor_script_action_subtypes | 0x59b370 editor_script_action_subtypes | 0x59d520 editor_script_action_subtypes	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
 ru-1.0	0x17ed10	226	1	0x5a67d0 ?$t_action_subtype_factory@$0CG@@`editor_script_action_subtypes`::virt	0	
 ru-1.0	0x1804b0	106	1	?	1	0x59e200 t_streambuf_write_failure::{constructor or destructor}

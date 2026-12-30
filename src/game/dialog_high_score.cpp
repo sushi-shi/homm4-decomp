@@ -160,9 +160,9 @@ void t_high_score_dialog::t_impl::initialize()
 	m_campaign_window = new t_window(m_layout->get_rect(), t_window::k_invisible, m_dialog);
 	m_campaign_window->set_visible(false);
 
-	t_line*                      line = 0;
-	t_window*                    parent = 0;
-	t_bitmap_layer_cache_window* portrait = 0;
+	t_line*                      line = NULL;
+	t_window*                    parent = NULL;
+	t_bitmap_layer_cache_window* portrait = NULL;
 	t_window*                    window; // the parent keeps it
 	int                          i;
 
@@ -321,9 +321,9 @@ void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 	// bytes here that nothing reads; types and names are ours.
 	t_screen_point               position;
 	t_screen_point               offset;
-	t_text_window*               window = 0;
-	t_line*                      line = 0;
-	t_high_score_entry const*    entry = 0;
+	t_text_window*               window = NULL;
+	t_line*                      line = NULL;
+	t_high_score_entry const*    entry = NULL;
 	t_cached_ptr<t_bitmap_layer> portrait;
 
 	m_standard_window->set_visible(m_show_standard);
@@ -424,7 +424,7 @@ t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, st
 
 VA(0x006bbf00, 0x8a)
 t_high_score_dialog::t_high_score_dialog(t_window* parent, t_high_scores& high_scores, bool show_standard)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent), m_impl(new t_impl(*this, high_scores, show_standard))
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), parent), m_impl(new t_impl(*this, high_scores, show_standard))
 {
 }
 

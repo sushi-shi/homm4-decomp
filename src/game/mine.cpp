@@ -33,7 +33,8 @@ namespace
 	t_object_registration<t_mine>     k_mine_registration(k_adv_object_mine);
 	t_object_registration<t_adv_vein> k_vein_registration(k_adv_object_vein);
 
-	int const k_version = 5;
+	int const k_version_with_base_version = 5; // the part of the base class has a version of its own
+	int const k_version = k_version_with_base_version;
 
 	DATA_AT(0x0098cbb8)
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
@@ -93,7 +94,7 @@ void t_mine::set_owner(int player_number)
 {
 	if (player_number == get_owner_number())
 		return;
-	if (get_map() != 0)
+	if (get_map() != NULL)
 	{
 		if (get_owner_number() >= 0)
 			get_owner()->remove(this);
@@ -163,7 +164,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 
 			t_counted_ptr<t_combat_context> context;
 
-			context = new t_combat_context_adv_object(army, this, point, 0, this);
+			context = new t_combat_context_adv_object(army, this, point, NULL, this);
 			run_combat(*context, false, false);
 			return;
 		}
@@ -224,7 +225,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (owner_number == -1 || army->get_owner()->is_computer())
 		{
 			// Dead in retail (never used): nothing runs a script with it.
-			t_script_context_hero context(get_map(), 0, army, army != 0 ? army->get_owner() : 0, this, get_owner(), 0);
+			t_script_context_hero context(get_map(), NULL, army, army != NULL ? army->get_owner() : NULL, this, get_owner(), NULL);
 
 			return;
 		}
@@ -265,7 +266,7 @@ void t_mine::left_double_click(t_mouse_event const& event, t_adventure_frame* fr
 {
 	if (m_map->get_local_player_number() != get_owner_number())
 		return;
-	run_garrison_dialog(0);
+	run_garrison_dialog(NULL);
 }
 
 t_bitmap_cursor const& t_mine::get_cursor(t_adventure_map_window const& window, t_army const* army) const
@@ -325,8 +326,7 @@ int t_mine::get_version() const
 VA(0x0079d8f0, 0x2e)
 bool t_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	// From 5 on the part of the base class has a version of its own.
-	if (version < 5)
+	if (version < k_version_with_base_version)
 		return read_version(stream, type, version);
 	return t_ownable_garrisonable_adv_object::read(stream, type);
 }
@@ -399,11 +399,11 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	t_player*                     player = army->get_owner();
 	t_material_array              missing;
 	t_adv_map_point               position;
-	std::string                   unused_text;
+	std::string                   message; // Dead in retail (never used)
 	t_counted_ptr<t_basic_dialog> dialog;
 	std::string                   text;
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	bool             is_human = !player->is_computer();
@@ -411,7 +411,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 
 	if (is_human)
 	{
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		missing = player->get_funds();
 		if (missing < m_cost)
 		{
@@ -464,7 +464,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	if (is_human)
 	{
 		text = get_text("paid");
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->open(get_dialog_bottom(point));

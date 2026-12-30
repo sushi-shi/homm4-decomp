@@ -84,6 +84,19 @@ struct t_screen_rect
 		bottom >>= shift;
 		return *this;
 	}
+#ifdef __AFXWIN_H__
+
+	// Only the windows of the campaign editor use it.
+	//
+	// Evidence: this and the editor's free to_windows_rect have the same instructions and
+	// calling sequence at 0x41ec90. The inliner distinguishes them in select_object.
+	operator RECT() const
+	{
+		RECT result = {left, top, right, bottom};
+
+		return result;
+	}
+#endif
 
 	int left;
 	int top;

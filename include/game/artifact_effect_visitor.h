@@ -29,7 +29,7 @@ class t_artifact_effect_visitor
 public:
 	t_artifact_effect_visitor()
 	{
-		m_artifact = 0;
+		m_artifact = NULL;
 	}
 	virtual ~t_artifact_effect_visitor();
 
@@ -47,7 +47,6 @@ public:
 	virtual bool visit_spell_charges(t_artifact_prop::t_spell_charges_base& effect);
 	virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 	virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
-	// Evidence: the name is ours
 	virtual bool visit_cast_once(t_artifact_prop::t_cast_once_in_combat_base& effect);
 
 	// The artifact whose effects come now.

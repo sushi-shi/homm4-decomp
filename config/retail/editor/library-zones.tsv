@@ -1,12 +1,13 @@
 # Kept by hand. What stands behind the campaign editor's own objects, in the order of .text: `start` is the RVA of the first
 # function of a stretch, which ends where the next one starts. `homm4 --image editor library-objects` counts each stretch and says
 # which sections of Visual C++'s libraries it found there; docs/reference/editor-libraries.md has the evidence.
-# `lib` is the name that link-order.tsv uses: zlib and haw32m are units of our source as in the game, libcmt, libcpmt and nafxcw are
+# `lib` is the name that link-order.tsv uses: zlib, shmfc and haw32m are units of our source as in the game, libcmt, libcpmt and nafxcw are
 # libraries of Visual C++ 6.0 Service Pack 5, htmlhelp is Microsoft's HTML Help, toolkit is the vendor's library with the SEC classes.
 start	lib	what
 0x24ccf0	zlib	11 objects in the game's order; compress and uncompr are not there
 0x252560	htmlhelp	HtmlHelpA of htmlhelp.lib: it loads hhctrl.ocx and calls its export 14
-0x252660	haw32m	SmartHeap 6.01, the functions of the game's and two more
+0x252660	shmfc	SmartHeap's part for MFC: what operator new calls, and MFC's two handlers, in one object
+0x252710	haw32m	SmartHeap 6.01, the functions of the game's but for the one that stands in front
 0x2585b0	nafxcw	MFC's sections of the name .text, in the order in which LINK took the objects
 0x260169	libcmt	the C runtime
 0x27461c	imports	twelve jumps through the import table

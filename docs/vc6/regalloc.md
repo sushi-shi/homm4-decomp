@@ -61,6 +61,12 @@ expressions or symbols more or fewer in front of them turn them round. Three cas
   converts the entry in the assignment, where ours had a local object for it. `set_data` itself has the same code either way, in
   the debug build, too. So look into the functions that are copied, also into those that are exact.
 
+- The same two calls, `size()` before `capacity()`, stood the other way round in ours in `OnInitDialog` of the events page of the
+  campaign editor (0x508020). The command asked for 9,717 to 9,828 symbols more, and 9,770 empty declarations gave the original's
+  code, in two units. That was no proof: the objects of the calls are locals, and their numbers count as well. With the loop in front
+  of the assignment in a member function of its own, and the loop behind it written out, the argument has a larger number than
+  `this`, and the function is exact with our headers. So when only one of several equal statements is turned, look for a local first.
+
 **The numbers are not only a sum over what stands in front.**
 
 - Expressions begin at a multiple of 32 above the variables and temporaries of the whole function, at least at 129: with 8 locals
@@ -207,8 +213,20 @@ outermost scope of the function shares its place with nothing, not even with a s
 frame that is a few bytes too large, or an object that shares a place with another one than in the original, can mean a block
 `{ }` too many or too few. Example: the two timers in `find_potential_destinations` 0x0047e3e0 stand in one scope.
 
+`homm4 sema diff` writes `<addr>` for the places of the frame, so such a difference shows only as a score a little below 100.
+Compare the `sub esp` of both first. An object that shares its place with one of another block, and has no block of its own
+to end in, was the local of an inline function: `OnPaint` 0x4f4580 of the campaign editor had its CRect in the place of a CDC,
+and `get_client_size(CWnd const&)` gave both this function and `load_images` 0x4f4270, whose inline budget was off by a little.
+Two loops whose iterators share a place while a third has its own were written with one variable for the two (0x4ea9c0).
+
 Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
 the life of one of them, or from the order in which the constructors run.
+
+An object without members, or one whose members nothing sets, gets no place of its own. Only the unwind code of its
+destructor names one, and that is where the count of the places stands when the compiler comes to the object. It goes through
+the local variables in an order that depends on their names. So `lea ecx,[ebp-0x44]` in an unwind funclet, in the middle of
+another object, says which of the variables come in front (their sizes add up to 0x40 there), and with other names of the
+locals our place agrees (`copy_to_clipboard` and `paste_from_clipboard` of the editor). Nothing else in the function changes.
 
 ## From the answer to the source
 

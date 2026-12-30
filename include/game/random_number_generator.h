@@ -1,12 +1,14 @@
 // The generator of the random numbers: that of the runtime library's rand, with a seed that
 // the game can save and set.
 //
-// Evidence: the debug map has the class. The assert of its operator for real numbers, which nothing
-// calls here, names this header. The operators with a count or with two limits are templates: all
+// Evidence: the debug map has the class. The assert of its operator for real numbers names
+// this header. The operators with an integral count or with two limits are templates: all
 // ten copies, for int, unsigned int and five enumerations, stand among the instances of templates
 // there.
 #ifndef RANDOM_NUMBER_GENERATOR_H
 #define RANDOM_NUMBER_GENERATOR_H
+
+#include <assert.h>
 
 class t_random_number_generator
 {
@@ -36,6 +38,19 @@ public:
 	t_number operator()(t_number count)
 	{
 		return t_number((*this)() % count);
+	}
+	// Both endpoints can be drawn. The editor uses this to weight the places for an obstacle.
+	//
+	// Evidence: combat_ai in the debug map has the double operator, the name div and both
+	// assertions. The combat generator does the same with a seed per purpose in Complete.
+	// VC6 needs the template above it to resolve random(total_weight).
+	double operator()(double maximum)
+	{
+		double div = (*this)() / 32767.0;
+
+		assert(div >= 0.0);
+		assert(div <= 1.0);
+		return maximum * div;
 	}
 	// Both limits are possible results.
 	template <class t_number>

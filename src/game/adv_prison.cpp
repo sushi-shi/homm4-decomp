@@ -45,11 +45,11 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	t_counted_ptr<t_adventure_map> map = frame->get_map();
 	t_player*                      player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 	if (!player->is_computer())
 	{
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 		std::string                   text;
 
 		text = replace_keywords(get_text("Initial"), m_hero);
@@ -127,7 +127,7 @@ VA(0x00467fc0, 0x3f)
 bool t_adv_prison::preplacement(t_adventure_map& map, int pass)
 {
 	bool object_waits = t_stationary_adventure_object::preplacement(map, pass);
-	bool hero_waits = m_hero->preplacement(map, pass, 0);
+	bool hero_waits = m_hero->preplacement(map, pass, NULL);
 
 	return object_waits || hero_waits;
 }
@@ -136,7 +136,7 @@ VA(0x00468000, 0x1d)
 void t_adv_prison::process_new_day()
 {
 	t_stationary_adventure_object::process_new_day();
-	m_hero->process_new_day(0, false, 0, 0);
+	m_hero->process_new_day(NULL, false, NULL, 0);
 }
 
 VA(0x00468020, 0x2b)
@@ -144,7 +144,7 @@ void t_adv_prison::read_postplacement(t_adventure_map& map)
 {
 	t_stationary_adventure_object::read_postplacement(map);
 	if (m_is_hero_missing)
-		m_hero->derandomize(map, 0);
+		m_hero->derandomize(map, NULL);
 	m_hero->read_postplacement(map);
 }
 

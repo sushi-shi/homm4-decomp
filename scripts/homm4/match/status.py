@@ -7,8 +7,9 @@
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
   homm4 status check [--baseline-ref REF]
                                edits of the source that lowered a function's MAX
-  homm4 status update          bank the scores: config/match_baseline.tsv the block in docs/scores.md, and the rows
-                               of docs/todos/open-functions.md. Nothing else writes them
+  homm4 status update          bank the selected ledger and, for the game, docs/scores.md and docs/todos/open-functions.md
+  homm4 --image editor status update --write-readme
+                               bank the editor ledger and refresh its block in README.md
 
     build/objdiff/report/*.json + build/gen/claims/*.tsv + config/match_baseline.tsv
 
@@ -111,7 +112,7 @@ def movements(units: list[str]) -> None:
 def require_build() -> None:
     done = subprocess.run(["ninja", "-f", image.path("build.ninja"), "-n", "all"], cwd=ROOT, capture_output=True, text=True)
     if done.returncode or "no work to do" not in done.stdout:
-        raise SystemExit("[status] the scores are older than the tree: run `homm4 build`\n"
+        raise SystemExit(f"[status] the scores are older than the tree: run `homm4 --image {image.KEY} build`\n"
                          + "\n".join((done.stdout + done.stderr).splitlines()[:5]))
 
 
@@ -200,20 +201,24 @@ def check(ref: str | None) -> int:
     return 0
 
 
-def update() -> int:
+def update(write_readme: bool = False) -> int:
     require_build()
     before, rows = ledger.read(), projected()
-    ledger.write(rows)
+    whole = totals(rows)[0]
     pages = ""
-    if image.IS_GAME:                   # the pages of the scores are the game's
+    if image.IS_GAME:
         page.write(rows)
         open_functions.write(rows)
         pages = f", {page.PAGE.relative_to(ROOT)}, {open_functions.PAGE.relative_to(ROOT)}"
+    elif write_readme:
+        page.write_image(image.KEY, whole)
+        pages = ", README.md"
+    ledger.write(rows)
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "
           f"{sum(rva in before and row.max < before[rva].max for rva, row in rows.items())} MAX reset(s) by source edit "
           f"-> {ledger.LEDGER.name} ({len(rows)} rows){pages}")
-    print(f"[status] {overall_line(totals(rows)[0])}")
+    print(f"[status] {overall_line(whole)}")
     return 0
 
 
@@ -236,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--all", action="store_true", help="also those that are equal")
     one.add_argument("--json", action="store_true")
     commands.add_parser("check").add_argument("--baseline-ref", metavar="REF", help="compare with the ledger committed at REF")
-    commands.add_parser("update").add_argument("--write-readme", action="store_true", help="README.md is written without it, too")
+    commands.add_parser("update").add_argument("--write-readme", action="store_true", help="also update the editor's README block")
     args = parser.parse_args(argv)
     if args.command == "functions":
         return functions(args)
@@ -244,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
         return diff(args)
     if args.command == "check":
         return check(args.baseline_ref)
-    return update() if args.command == "update" else summary()
+    return update(args.write_readme) if args.command == "update" else summary()
 
 
 if __name__ == "__main__":

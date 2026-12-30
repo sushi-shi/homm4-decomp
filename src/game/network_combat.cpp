@@ -57,13 +57,9 @@ namespace
 		{
 			m_location = location;
 		}
-		void set_keeps_artifacts(bool value)
+		void set_keeps_artifacts(bool keeps_artifacts)
 		{
-			m_keeps_artifacts = value;
-		}
-		bool was_cursor_visible() const
-		{
-			return m_was_cursor_visible;
+			m_keeps_artifacts = keeps_artifacts;
 		}
 
 	private:
@@ -82,23 +78,23 @@ namespace
 	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
 		: t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement)
 	{
-		m_grail_data = 0;
+		m_grail_data = NULL;
 	}
 
 	VA(0x007a57d0, 0xd)
 	t_abstract_grail_data_source const& t_creature_array_wrapper_with_grail_data::get_grail_data() const
 	{
-		if (m_grail_data != 0)
+		if (m_grail_data != NULL)
 			return *m_grail_data;
 		return t_creature_array_wrapper::get_grail_data();
 	}
 
 	t_combat_context_remote::t_combat_context_remote()
 	{
-		m_attacker = 0;
-		m_defender = 0;
-		m_garrison = 0;
-		m_town = 0;
+		m_attacker = NULL;
+		m_defender = NULL;
+		m_garrison = NULL;
+		m_town = NULL;
 		m_was_cursor_visible = t_game_application::is_cursor_visible();
 	}
 
@@ -148,8 +144,11 @@ namespace
 
 // Evidence: the boat's type goes through the operator, its copy has a place of its own in the
 // frame; the copies that put() gets of the other values lie in the place of a parameter. The
-// inliner asks for 22 to 30 more than a function without the locals for the player, the castle and
-// the town's type. Which of them the original has is not known.
+// frame also shows the local for the player's number.
+//
+// Chosen for the match, not proven: the locals for the level of the castle and for the town's type,
+// written like the one for the player. The inliner asks for 22 to 30 more than a function without
+// all four, and with any one left out a call differs.
 VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
                        t_saved_combat const* saved_combat)
@@ -191,7 +190,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	t_town*                                  town = context.get_town();
 	t_ownable_garrisonable_adv_object const* garrison = context.get_garrison();
 
-	if (town != 0)
+	if (town != NULL)
 	{
 		put<unsigned char>(*message, k_place_town);
 
@@ -203,7 +202,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 
 		put<unsigned char>(*message, town_type);
 	}
-	else if (garrison != 0)
+	else if (garrison != NULL)
 	{
 		put<unsigned char>(*message, k_place_garrison);
 
@@ -213,7 +212,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	}
 	else
 		put<unsigned char>(*message, k_place_other);
-	if (saved_combat != 0)
+	if (saved_combat != NULL)
 	{
 		put(*message, true);
 		if (!saved_combat->write(*message))
@@ -259,7 +258,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	}
 
 	long               seed = get<long>(stream);
-	int                place = get<unsigned char>(stream);
+	int                place = get<unsigned char>(stream); // a t_combat_place
 	t_town_image_level castle_level;
 	t_town_type        town_type;
 

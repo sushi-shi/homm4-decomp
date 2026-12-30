@@ -18,7 +18,7 @@ class t_ai_army_data_cache : public t_counted_object
 {
 public:
 	t_ai_army_data_cache()
-		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_has_moved_once(false), m_nearest_town(0),
+		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_moved_once(false), m_nearest_town(NULL),
 		  m_nearest_town_distance(-1), m_unknown_18(false), m_target_move_cost(-1), m_urgent_target(false)
 	{
 	}
@@ -57,7 +57,7 @@ public:
 	}
 	bool has_moved_once() const
 	{
-		return m_has_moved_once;
+		return m_moved_once;
 	}
 	void increment_bounty(float amount)
 	{
@@ -69,7 +69,7 @@ public:
 	}
 	void set_moved_once(bool has_moved_once)
 	{
-		m_has_moved_once = has_moved_once;
+		m_moved_once = has_moved_once;
 	}
 	void set_sleeping(bool is_sleeping)
 	{
@@ -88,7 +88,7 @@ public:
 	}
 	void start_turn()
 	{
-		m_has_moved_once = false;
+		m_moved_once = false;
 		m_is_sleeping = false;
 		m_has_target = false;
 		m_target_move_cost = -1;
@@ -96,7 +96,7 @@ public:
 		m_threats.clear();
 		m_unknown_18 = false;
 		m_urgent_target = false;
-		m_nearest_town = 0;
+		m_nearest_town = NULL;
 		m_nearest_town_distance = std::numeric_limits<int>::max();
 		m_bounty = 0;
 	}
@@ -105,7 +105,7 @@ private:
 	float              m_bounty;
 	bool               m_is_sleeping;
 	bool               m_has_target; // Dead in retail (never read)
-	bool               m_has_moved_once;
+	bool               m_moved_once;
 	t_town*            m_nearest_town;
 	int                m_nearest_town_distance;
 	bool               m_unknown_18; // Dead in retail (never read): always false; neither the debug build nor Complete names it

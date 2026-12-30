@@ -95,7 +95,7 @@ public:
 	void                  end(t_window* window);
 	t_screen_point const& get_bink_pos()
 	{
-		return m_origin;
+		return m_bink_pos;
 	}
 	t_bink_window& get_bink_window() const;
 	void           init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_first_movie);
@@ -103,7 +103,7 @@ public:
 private:
 	t_owned_ptr<t_override_input> m_input_handler;
 	t_counted_ptr<t_bink_window>  m_bink_window;
-	t_screen_point                m_origin; // of the movie
+	t_screen_point                m_bink_pos; // of the movie
 	t_handler                     m_handler;
 	bool                          m_ended;
 }; // SIZE(t_win_lose_window, 0xdc)
@@ -120,7 +120,7 @@ public:
 	bool                    attach_replay_adventure_map();
 	bool                    can_act() const // not while the game replays the turns of the others
 	{
-		return m_playback == 0;
+		return m_playback == NULL;
 	}
 	bool        cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                 t_town* town);
@@ -155,7 +155,7 @@ public:
 	int                                  get_selected_creature_slot() const; // below 0 without a selection
 	t_creature_stack*                    get_selected_creature() const;
 	int                                  get_team_view() const; // whose shroud is drawn
-	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
+	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // NULL without a limit
 	void                                 hide_player_info();
 	void                                 hold_updates(bool held); // what changes meanwhile is shown afterwards
 	virtual bool                         key_down(t_key_event event);
@@ -324,12 +324,12 @@ private:
 	int                                    m_unknown_168; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_counted_ptr<t_day_scroll_window>     m_day_window;
 	int                                    m_border_distance;
-	bool                                   m_shroud_turned_on; // by this object, for a network game
-	t_cached_ptr<t_animation>              m_hourglass;
-	t_counted_ptr<t_animated_window>       m_hourglass_window;
+	bool                                   m_enabled_shroud; // by this object, for a network game
+	t_cached_ptr<t_animation>              m_end_turn_animation;
+	t_counted_ptr<t_animated_window>       m_end_turn_animation_window;
 	t_counted_ptr<t_button>                m_end_turn_button;
 	t_counted_ptr<t_adventure_event_playback_base> m_playback;  // of the turns of the others
-	t_timed_callback                               m_end_turn_callback;
+	t_timed_callback                               m_force_end_turn_callback;
 	t_counted_ptr<t_button>                        m_gold_bar;  // with 800 points: one of the two bars is shown
 	bool                                           m_army_mode; // whether the army or the town is shown
 	bool                                           m_in_combat;
@@ -341,18 +341,18 @@ private:
 	t_listener_list                       m_listeners;
 	t_counted_ptr<t_button>               m_marketplace_button;
 	t_material_display                    m_materials;
-	t_material_display                    m_gold;           // with 800 points
-	t_counted_ptr<t_mini_map_window>      m_mini_map;
-	t_direction                           m_scroll_direction;
+	t_material_display                    m_gold; // with 800 points
+	t_counted_ptr<t_mini_map_window>      m_mini_map_window;
+	t_direction                           m_mouse_scroll_direction;
 	t_counted_ptr<t_button>               m_move_army_button;
 	t_counted_ptr<t_mouse_window>         m_sample_cursor;
 	t_counted_ptr<t_button>               m_overview_button;
 	t_shared_ptr<t_adventure_path_finder> m_path_finder;
-	t_message_map                         m_messages;      // that wait, by the number of the sender
-	bool                                  m_update_needed; // something has changed while the updates were held
+	t_message_map                         m_pending_messages; // by the number of the sender
+	bool                                  m_pending_update;   // something has changed while the updates were held
 	t_counted_ptr<t_player_scroll_window> m_player_window;
-	t_timed_callback                      m_message_callback;
-	bool                                  m_cheat_menu_removed;
+	t_timed_callback                      m_process_messages_callback;
+	bool                                  m_removed_cheat_menu;
 	t_counted_ptr<t_button>               m_resources_bar;
 	bool                                  m_playback_is_paused;
 	t_counted_ptr<t_text_window>          m_replay_text;  // says that the game replays a turn
@@ -364,7 +364,7 @@ private:
 	t_screen_point                        m_scroll_position; // of the small scrolls for the day and the player
 	bool                                  m_mouse_scrolls;
 	bool                                  m_keys_scroll;
-	bool                                  m_full_update_needed; // the others have to get the whole map
+	bool                                  m_send_full_update; // the others have to get the whole map
 	t_counted_ptr<t_button>               m_spell_button;
 	t_window_list                         m_icons;     // beside the creature details
 	t_owned_ptr<t_memory_buffer>          m_map_image; // the last state of the map that the others know
@@ -386,7 +386,7 @@ bool create_artifact_cheat(int command, t_artifact& artifact);
 // Leaves out the menu commands for the creatures of an addition that is not installed.
 void disable_newer_creature_cheats();
 
-// Asks for a name and saves the game. The combat may be 0. False if the player cancels it.
+// Asks for a name and saves the game. The combat may be NULL. False if the player cancels it.
 bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* combat);
 
 #endif

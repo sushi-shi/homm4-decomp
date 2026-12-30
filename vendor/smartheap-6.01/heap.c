@@ -101,9 +101,11 @@ t_free _shi_freeFns[PAGE_KINDS] = {
 	shi_freeNothing,
 };
 
-/* Nothing refers to it, in the DLL of the same version neither. */
+#ifndef SHI_MFC
+/* Nothing refers to it. The campaign editor's library does not have it (0x00816e1c), and the DLL of 6.01.3 neither. */
 DATA_AT(0x00a88fe4)
 int shi_heapUnused = 1;
+#endif
 
 /* Gives the pages without blocks back to Windows. */
 VA(0x008d9930, 0x98)

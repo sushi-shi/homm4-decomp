@@ -12,7 +12,7 @@ VA(0x008248d0, 0xac)
 bool t_script_conditional_action::read_from_map(std::streambuf& stream, int version)
 {
 	m_condition_ptr = t_abstract_script_boolean_expression::reconstruct_from_map(stream, version);
-	if (m_condition_ptr.get() == 0)
+	if (m_condition_ptr.get() == NULL)
 		return false;
 	return t_script_branch_action::read_from_map(stream, version);
 }
@@ -23,7 +23,7 @@ bool t_script_conditional_action::read(std::streambuf& stream, int version)
 	if (!t_script_branch_action::read(stream, version))
 		return false;
 	m_condition_ptr = t_abstract_script_boolean_expression::reconstruct(stream, version);
-	return m_condition_ptr.get() != 0;
+	return m_condition_ptr.get() != NULL;
 }
 
 VA(0x00824a40, 0x25)

@@ -43,7 +43,7 @@ void t_army_dialog_garrison::get_artifact_pile_position(t_adv_map_point&        
 		point = position;
 		return;
 	}
-	if (m_army != 0 && m_army->is_on_map()
+	if (m_army != NULL && m_army->is_on_map()
 	    && t_adv_artifact_pile::is_good_creation_point(m_army->get_position(), pile, m_garrison->get_map()))
 	{
 		point = m_army->get_position();

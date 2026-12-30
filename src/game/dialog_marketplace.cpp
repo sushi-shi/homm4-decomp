@@ -32,8 +32,8 @@ t_dialog_marketplace::t_dialog_marketplace(t_window* parent, t_adventure_frame* 
 	m_market_material = -1;
 	m_market_selected = false;
 	m_player_selected = false;
-	m_market_icon = 0;
-	m_player_icon = 0;
+	m_market_icon = NULL;
+	m_player_icon = NULL;
 	m_player_amount = 0;
 }
 
@@ -252,15 +252,15 @@ void t_dialog_marketplace::show_exchange_items()
 	t_bitmap_layer*              layer;
 	t_screen_rect                rect;
 
-	if (m_player_icon != 0)
+	if (m_player_icon != NULL)
 	{
 		m_player_icon->close();
-		m_player_icon = 0;
+		m_player_icon = NULL;
 	}
-	if (m_market_icon != 0)
+	if (m_market_icon != NULL)
 	{
 		m_market_icon->close();
-		m_market_icon = 0;
+		m_market_icon = NULL;
 	}
 	if (m_player_selected)
 	{
@@ -394,7 +394,7 @@ void t_dialog_marketplace::close_click(t_button* button)
 void t_dialog_marketplace::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 VA(0x006c6760, 0x3c)

@@ -15,17 +15,6 @@
 
 namespace
 {
-	// The subtypes of the object. Two more, the fountains of fortune and of
-	// youth, are in luck_object.cpp.
-	//
-	// Evidence: the names are those of the subtypes in adv_object_type.cpp.
-	enum t_fountain_type
-	{
-		k_fountain_of_strength,
-		k_spring_of_speed,
-		k_fountain_of_vigor,
-		k_pool_of_power
-	};
 
 	DATA_AT(0x00a8f018)
 	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
@@ -89,13 +78,13 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	t_counted_ptr<t_basic_dialog> dialog;
 	int                           i;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_title(get_name());
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 		has_heroes = true;
 		switch (type)
@@ -174,7 +163,7 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 		t_creature_stack const& stack = army[i];
 		t_hero const*           hero = stack.get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		switch (type)
 		{

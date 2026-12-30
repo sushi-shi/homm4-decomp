@@ -34,10 +34,10 @@ bool t_artifact_set::read(std::streambuf& stream, t_handler_2<t_artifact_type, b
 		return false;
 	for (; count < size(); count++)
 	{
-		bool value;
+		bool default_value;
 
-		get_default(t_artifact_type(count), value);
-		set(count, value);
+		get_default(t_artifact_type(count), default_value);
+		set(count, default_value);
 	}
 	return true;
 }

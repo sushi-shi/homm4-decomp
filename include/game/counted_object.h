@@ -31,7 +31,7 @@ private:
 	// Both may be called for a null pointer.
 	void add_reference() const
 	{
-		if (this != 0)
+		if (this != NULL)
 			m_reference_count++;
 	}
 	void remove_reference() const

@@ -43,25 +43,25 @@ static bool g_flag_extent_is_known = false;
 VA(0x0044adb0, 0x26e)
 t_screen_rect const& t_adv_object_flag::get_flag_extent()
 {
-	static t_screen_rect extent;
+	static t_screen_rect result;
 
 	if (!g_flag_extent_is_known)
 	{
 		t_player_color            color = k_player_red;
 		t_cached_ptr<t_animation> animation = get_flag_animation(color);
 
-		extent = animation->get_rect() - get_base_point(*animation);
+		result = animation->get_rect() - get_base_point(*animation);
 		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
 
 			t_screen_rect rect = animation->get_rect() - get_base_point(*animation);
 
-			extent = ::get_extent(extent, rect);
+			result = ::get_extent(result, rect);
 		}
 		g_flag_extent_is_known = true;
 	}
-	return extent;
+	return result;
 }
 
 VA(0x0044b030, 0xf2)
@@ -89,7 +89,7 @@ void t_adv_object_flag::draw_to(int frame_num, t_screen_rect const& rect, t_abst
                                 t_screen_point const& point, int opacity) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	t_screen_point        offset = m_position - m_base_point;
 	t_screen_rect         clip_rect = rect - offset;
@@ -106,7 +106,7 @@ VA(0x0044b360, 0x7a)
 void t_adv_object_flag::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	m_animation->get_frame(frame_num)->draw_to(bitmap, point + m_position - m_base_point);
 }
@@ -135,7 +135,7 @@ VA(0x0044b470, 0x69)
 t_screen_rect t_adv_object_flag::get_rect(int frame_num) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->get_rect() + m_position - m_base_point;
 }
@@ -144,7 +144,7 @@ VA(0x0044b4e0, 0x4c)
 bool t_adv_object_flag::hit_test(int frame_num, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->contains(point - m_position + m_base_point);
 }

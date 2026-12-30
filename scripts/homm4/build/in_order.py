@@ -38,7 +38,7 @@ from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, Beside
 from homm4.compare.order import THUNK
-from homm4.core import coff
+from homm4.core import coff, image
 
 SECTIONS = (".rdata", ".data", ".bss")
 AMBIGUOUS = 4                           # of the attributes at the offset 4 of ??_R3
@@ -73,7 +73,7 @@ class InOrder:
     def __init__(self, beside: Beside):
         folder, objects = beside.images.folder, beside.images.objects
         self.beside, self.theirs, self.ours = beside, beside.theirs, beside.ours
-        self.units = [Path(line.strip().replace("\\", "/")).stem for line in (folder / "heroes4.rsp").read_text().splitlines()
+        self.units = [Path(line.strip().replace("\\", "/")).stem for line in (folder / image.filename(".rsp")).read_text().splitlines()
                       if line.strip().endswith(".obj")]
         self.rank = {unit: at for at, unit in enumerate(self.units)}
         self.symbols = beside.images.symbols
@@ -153,6 +153,9 @@ class InOrder:
             if len(votes) > 1 and self.where(self.ours, here) == ".bss":
                 labels = [at for at in self.beside.labels[bisect_left(self.beside.labels, here):] if at < here + part.size]
                 ends = [there + after - at for at, after in zip(labels, [*labels[1:], here + part.size]) for there in self.back[at]]
+                # Interior pointers alone do not identify the extent of any named variable.
+                if not ends:
+                    continue
                 self.moved[here], self.mixed[here] = min(there for at in labels for there in self.back[at]), max(ends)
             elif votes:
                 self.moved[here] = here + votes.most_common(1)[0][0]
@@ -268,14 +271,17 @@ class InOrder:
         inside: dict[str, list[tuple[int, Part]]] = defaultdict(list)
         for there, part in self.rows:
             inside[self.theirs.section_at(there).name].append((there, part))
+        compared = []
         for name, laid in inside.items():               # .bss begins on the last page of .data
             theirs, ours = self.theirs.section(name), self.ours.section(name)
             laid = [(theirs.rva, Part(ours.rva, 0, 1, "the start")), *laid, (theirs.end, Part(ours.end, 0, 1, "the end"))]
             for (there, part), (after, next_) in zip(laid, laid[1:]):
                 if part.here >= 0 and self.where(self.theirs, there) != ".bss":
-                    self.compare(there, part)
+                    compared.append((there, part))
                 end = there + part.size
                 self.between(self.where(self.theirs, end) or self.where(self.theirs, there), end, after, part, next_)
+        for there, part in compared:                    # an address can lead to what stands between two others
+            self.compare(there, part)
 
     def check_imports(self) -> set[str]:
         """The DLLs whose functions stand in another order."""
@@ -324,6 +330,10 @@ class InOrder:
             return before.here + before.size if after.here - before.here - before.size == size else None
         theirs = self.theirs.read(low, size)
         for here in (before.here + before.size, after.here - size):
+            # A shorter section can put one neighbour's guess outside the section.
+            candidate = self.ours.section_at(here)
+            if candidate is None or candidate.name != section or here + size > candidate.end:
+                continue
             ours = bytearray(self.ours.read(here, size))
             for at in range(-low % 4, size - 3, 4):
                 (field,), (own,) = struct.unpack_from("<I", theirs, at), struct.unpack_from("<I", ours, at)

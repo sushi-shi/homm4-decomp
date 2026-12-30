@@ -44,7 +44,7 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 {
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	bool has_key = player->has_key(m_color);
@@ -66,7 +66,7 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 		tent_name = ::get_name(t_qualified_adv_object_type(k_adv_object_keymaster_tent, m_color));
 		text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
 
-		t_basic_dialog* dialog = new t_basic_dialog(0);
+		t_basic_dialog* dialog = new t_basic_dialog(NULL);
 		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->open(get_dialog_bottom(point));
@@ -80,7 +80,7 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 		return;
 	}
 
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->set_text(get_text("Accepted"));
 	dialog->add_cancel_button();
@@ -135,7 +135,7 @@ void remove_chains(t_adventure_object& object)
 					t_adventure_object&            adv_object = map->get_adv_object(id);
 					t_stationary_adventure_object* link = dynamic_cast<t_stationary_adventure_object*>(&adv_object);
 
-					if (link == 0)
+					if (link == NULL)
 						continue;
 					if (link->get_type().get() == k_adv_object_chain)
 					{

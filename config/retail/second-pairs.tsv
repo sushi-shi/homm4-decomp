@@ -342,7 +342,7 @@ rva	there	what
 0x21aea0	0x16bbe0	??1t_missile_strike_data@t_battlefield@@QAE@XZ
 0x22d410	0x22f2a0	?top_right@t_map_rect_2d@@QBE?AUt_map_point_2d@@XZ
 0x22d430	0x22f2c0	?bottom_left@t_map_rect_2d@@QBE?AUt_map_point_2d@@XZ
-0x2376a0	0x1e5130	??Rt_combat_random_number_generator@@QAEHHHHH@Z
+0x2376a0	0x1e5130	??Rt_combat_random_number_generator@@QAEHHHHW4t_combat_random_purpose@@@Z
 0x2dcdc0	0x2defe0	??1?$map@KV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x2e6bf0	0x2e8e50	?erase@?$_Tree@KU?$pair@$$CBKV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@KV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@V312@@Z
 0x2e7160	0x2e9590	?_Inc@const_iterator@?$_Tree@KU?$pair@$$CBKV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@KV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ

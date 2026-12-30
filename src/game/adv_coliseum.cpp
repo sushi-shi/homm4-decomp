@@ -9,6 +9,7 @@
 #include "combat_context_coliseum.h"
 #include "creature_traits.h"
 #include "dialog_coliseum.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
@@ -24,10 +25,17 @@
 #include "sound_configurations.h"
 
 DATA_AT(0x00a8ef58)
-extern t_external_string const k_map_needs_addition("gathering_storm_required_error");
+extern t_external_string const k_text_gathering_storm_required_error("gathering_storm_required_error");
 
 namespace
 {
+	// The subtypes of the object, by their keywords in adv_object_type.cpp.
+	enum t_coliseum_type
+	{
+		k_coliseum_of_might,
+		k_coliseum_of_magic
+	};
+
 	DATA_AT(0x00a8ef54)
 	t_object_registration<t_adv_coliseum> const k_registration(k_adv_object_coliseum);
 }
@@ -36,9 +44,9 @@ VA(0x0043a660, 0x1ca)
 t_adv_coliseum::t_adv_coliseum(std::string const& model_name)
 	: t_single_use_object(model_name)
 {
-	if (get_installed_expansion() < 1)
+	if (get_installed_expansion() < k_gathering_storm)
 	{
-		ok_dialog(k_map_needs_addition);
+		ok_dialog(k_text_gathering_storm_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }
@@ -68,7 +76,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	{
 		t_hero* hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		no_heroes = false;
 		if (hero->is_dead())
@@ -108,7 +116,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 
 	if (no_heroes || all_dead || none_can_add_experience || all_visited)
 	{
-		if (owner != 0 && !owner->is_computer())
+		if (owner != NULL && !owner->is_computer())
 		{
 			std::string text;
 
@@ -135,9 +143,9 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	}
 	else
 	{
-		t_hero* selected_hero = 0;
+		t_hero* selected_hero = NULL;
 
-		if (owner != 0 && !owner->is_computer())
+		if (owner != NULL && !owner->is_computer())
 		{
 			t_sound_cache music(get_music_playing());
 
@@ -159,11 +167,11 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			{
 				if (!heroes[j].can_fight)
 					continue;
-				if (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level())
+				if (selected_hero == NULL || heroes[j].hero->get_level() > selected_hero->get_level())
 					selected_hero = heroes[j].hero;
 			}
 		}
-		if (selected_hero != 0)
+		if (selected_hero != NULL)
 		{
 			t_counted_ptr<t_combat_context_coliseum> context(new t_combat_context_coliseum(army, selected_hero, this));
 
@@ -181,7 +189,7 @@ void t_adv_coliseum::visit(t_hero* hero)
 VA(0x0043b590, 0xf7)
 t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& hero, bool is_human) const
 {
-	t_creature_type type = get_major_subtype() == 0 ? k_creature_black_dragon : k_creature_faerie_dragon;
+	t_creature_type type = get_major_subtype() == k_coliseum_of_might ? k_creature_black_dragon : k_creature_faerie_dragon;
 	double          experience = hero.get_experience_value(-1);
 	double          count = experience / get_traits(type).experience;
 

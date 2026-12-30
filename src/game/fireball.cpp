@@ -169,10 +169,10 @@ static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int ra
 	extent.top_left.row -= reach;
 	extent.bottom_right.column += reach;
 	extent.bottom_right.row += reach;
-	extent.top_left.column >>= 4;
-	extent.top_left.row >>= 4;
-	extent.bottom_right.column = (extent.bottom_right.column + 15) >> 4;
-	extent.bottom_right.row = (extent.bottom_right.row + 15) >> 4;
+	extent.top_left.column >>= k_subcell_shift;
+	extent.top_left.row >>= k_subcell_shift;
+	extent.bottom_right.column = (extent.bottom_right.column + 15) >> k_subcell_shift;
+	extent.bottom_right.row = (extent.bottom_right.row + 15) >> k_subcell_shift;
 	return extent;
 }
 
@@ -228,7 +228,7 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 		{
 			t_map_point_2d position;
 
-			position = creature->get_footprint_center() >> 4;
+			position = creature->get_footprint_center() >> k_subcell_shift;
 
 			position = creature->get_impact_point(get_cell(m_caster->get_footprint_center()), position);
 			evaluate_target(position, targets);
@@ -254,7 +254,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 	t_action_list                   list;
 	t_ai_area_target_list           targets;
 	t_ai_area_target_list::iterator iterator;
-	t_ai_area_target*               best = 0;
+	t_ai_area_target*               best = NULL;
 
 	if (m_caster->is_active(k_spell_song_of_peace))
 		return list;
@@ -265,7 +265,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 		return list;
 	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
 	{
-		if (best == 0 || iterator->value > best->value)
+		if (best == NULL || iterator->value > best->value)
 		{
 			best = &*iterator;
 			m_target = best->position;
@@ -372,14 +372,14 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	t_combat_creature_list::iterator                              iterator;
 	t_combat_creature_list::iterator                              list_end;
 	t_ranged_result                                               result;
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	start = caster->get_missile_offset();
-	cell = start >> 4;
+	cell = start >> k_subcell_shift;
 
-	t_combat_creature* creature = m_battlefield.get_ranged_target(*caster, get_cell_center(position), result, false, 0);
+	t_combat_creature* creature = m_battlefield.get_ranged_target(*caster, get_cell_center(position), result, false, NULL);
 
-	if (creature != 0)
+	if (creature != NULL)
 		position = creature->get_impact_point(cell, position);
 	targets = get_targets(caster, position);
 	iterator = targets.begin();
@@ -388,7 +388,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 		m_battlefield.preload_flinch(**iterator);
 	end.row = position.row;
 	end.column = position.column;
-	end <<= 4;
+	end <<= k_subcell_shift;
 	end += k_half_battlefield_cell;
 	end.height = m_battlefield.compute_terrain_height(end);
 
@@ -442,7 +442,7 @@ t_mouse_window* t_area_spell::mouse_move(t_screen_point const& point, std::strin
 
 	if (!get_map_point(point, position))
 	{
-		help_text = replace_spell_keywords(k_text_cannot_see_cell, *m_caster, m_spell, 0);
+		help_text = replace_spell_keywords(k_text_cannot_see_cell, *m_caster, m_spell, NULL);
 		return cursor;
 	}
 
@@ -460,7 +460,7 @@ t_mouse_window* t_area_spell::mouse_move(t_screen_point const& point, std::strin
 		return m_battlefield.get_spell_cursor();
 	}
 	m_battlefield.select_target(creature);
-	if (creature != 0)
+	if (creature != NULL)
 		::can_cast(*m_caster, m_spell, *creature, &help_text);
 	return cursor;
 }
@@ -483,7 +483,7 @@ VA(0x00717e70, 0x300)
 void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_point_2d position, bool mirrored)
 {
 	t_counted_ptr<t_combat_actor> actor;
-	t_combat_action_message       message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message       message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
@@ -507,7 +507,7 @@ VA(0x00718170, 0x1aa)
 void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_impact_data data)
 {
 	t_combat_creature_list targets;
-	t_map_point_2d         cell = position >> 4;
+	t_map_point_2d         cell = position >> k_subcell_shift;
 
 	targets = get_targets(attacker, cell);
 
@@ -518,7 +518,7 @@ void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	for (; iterator != targets.end(); iterator++)
 		cast_on(attacker, *iterator, data.power, data.mirrored);
 	show_impact(position, data.mirrored);
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 }
 
 VA(0x00718320, 0x6)
@@ -535,7 +535,7 @@ VA(0x007183e0, 0x166)
 bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
 	int                     damage = target->modify_spell_damage(caster, power, m_spell);
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	target->add_damage(damage, caster, false, false, message);
 	target->check_flinch(message);
@@ -676,7 +676,7 @@ t_armageddon::t_armageddon(t_battlefield& battlefield, t_spell spell) : t_fireba
 VA(0x00718a10, 0xb)
 void t_armageddon::ai_cast_spell()
 {
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 }
 
 VA(0x00718a20, 0x276)
@@ -700,13 +700,13 @@ bool t_armageddon::begin_casting()
 		ok_dialog(text);
 		return false;
 	}
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 	return true;
 }
 
 void t_armageddon::begin_remote_casting(t_combat_target_list const& targets)
 {
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 }
 
 VA(0x00718ca0, 0xb2)
@@ -723,7 +723,7 @@ void t_armageddon::execute(t_combat_creature& target)
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	t_map_point_2d                   position;
-	t_combat_action_message          message(target, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message          message(target, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_releaser.display_action_message(message);
 	for (; iterator != end; iterator++)
@@ -767,7 +767,7 @@ void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	// Evidence: place and length of the assertion are those of the debug build, the words
 	// are ours; a question for the parameter fits, two comparisons of the power would too.
 	assert(!mirrored);
-	if (creature != 0)
+	if (creature != NULL)
 		cast_on(attacker, creature, power, mirrored);
 	place_fireball(position, mirrored);
 	m_battlefield.update_state();
@@ -831,13 +831,13 @@ t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target,
 	t_map_point_3d sum(0, 0, 0);
 	t_map_point_3d result = target;
 	t_map_point_2d cell;
-	t_map_point_3d step = offset << 4;
+	t_map_point_3d step = offset << k_subcell_shift;
 	int            length = abs(offset.column);
 
 	if (length < abs(offset.row))
 		length = abs(offset.row);
 
-	int count = length >> 4;
+	int count = length >> k_subcell_shift;
 
 	for (int i = 0; i < count; i++)
 	{
@@ -847,7 +847,7 @@ t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target,
 
 		cell = point;
 
-		if (!m_battlefield.is_valid(cell >> 4))
+		if (!m_battlefield.is_valid(cell >> k_subcell_shift))
 			break;
 		result = point;
 	}
@@ -883,7 +883,7 @@ VA(0x00719900, 0x127)
 bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                    bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	return m_battlefield.cast_spell(*caster, *target, k_spell_confusion, message, power);
 }
@@ -952,7 +952,7 @@ bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_p
 	if (!m_battlefield.check_resistance(*caster, *target, m_spell))
 		return false;
 
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	target->set_animation(k_combat_actor_action_flinch, message);

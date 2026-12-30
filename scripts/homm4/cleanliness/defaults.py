@@ -1,6 +1,7 @@
 """homm4 defaults - calls that write out what the parameter has as its default.
 
     homm4 defaults [UNIT...]            each call, with what goes
+    homm4 --image editor defaults       calls in the editor's own files
     homm4 defaults --fix [UNIT...]      leaves these arguments out
 
     open(point, true, k_align_bottom, false)   ->   open(point)
@@ -16,7 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 from clang.cindex import CursorKind as K
 
 from homm4.cleanliness import scan
-from homm4.core import clang
+from homm4.core import clang, image
 from homm4.core.project import ROOT
 
 WIDTH, TAB = 120, 4
@@ -45,7 +46,9 @@ def find(unit: str) -> dict[str, dict[int, tuple[int, int, int]]]:
         for child in cursor.get_children():
             walk(child)
 
-    for cursor in clang.parse(scan.units()[unit], scan.texts()).cursor.get_children():
+    source = scan.units()[unit]
+    inputs = scan.texts() if image.IS_GAME else scan.dependencies(source)
+    for cursor in clang.parse(source, inputs).cursor.get_children():
         if cursor.location.file and cursor.location.file.name in files:
             walk(cursor)
     return found
@@ -75,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fix", action="store_true")
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
-        raise SystemExit(f"[defaults] no source of the game: {', '.join(sorted(strangers))}")
+        raise SystemExit(f"[defaults] no source of {image.KEY}: {', '.join(sorted(strangers))}")
     clang.mirror()
     with ProcessPoolExecutor(scan.JOBS) as pool:
         found = {name: calls for part in pool.map(find, args.unit or sorted(scan.units()), chunksize=4) for name, calls in part.items()}

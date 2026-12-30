@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_deletion_marker.h"
 
@@ -52,7 +52,7 @@ bool t_editor_deletion_marker::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	m_name.swap(name);
+	m_marker_name.swap(name);
 	return true;
 }
 
@@ -62,7 +62,7 @@ bool t_editor_deletion_marker::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned short>(stream, k_version);
-		if (!write_string16(stream, m_name))
+		if (!write_string16(stream, m_marker_name))
 			throw t_streambuf_write_failure();
 	}
 	catch (t_streambuf_write_failure const&)

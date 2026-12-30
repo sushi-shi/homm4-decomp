@@ -18,6 +18,7 @@ import re
 
 from homm4.compile import comment_width
 from homm4.compile.claims import MACROS
+from homm4.core import image
 from homm4.core.project import ROOT
 
 CLAIM = re.compile(rf"\s*(?:{'|'.join(sorted(MACROS))})\([^)]*\)\s*$|#line \d+\s*$")
@@ -52,8 +53,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fix", action="store_true")
     fix, count, wide = parser.parse_args(argv).fix, 0, 0
     apart = 0
+    own = image.pin().get("sources", "game")
     for folder in ("src", "include"):
-        for path in sorted((ROOT / folder).rglob("*")):
+        for path in sorted((ROOT / folder / own).rglob("*")):
             if path.suffix not in (".cpp", ".h"):
                 continue
             text = path.read_bytes().decode("latin-1")

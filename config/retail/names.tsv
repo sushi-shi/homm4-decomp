@@ -339,8 +339,8 @@ rva	kind	unit	name
 0x236ff0	function	-	?insert@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@ABVt_combat_target@@@Z
 0x237050	function	-	?erase@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@0@Z
 0x237450	function	combat_window	?_Ufill@?$vector@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@V?$allocator@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@@std@@@std@@IAEXPAUt_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@IABU34@@Z
-0x2376a0	function	-	??Rt_combat_random_number_generator@@QAEHHHHH@Z
-0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHH@Z
+0x2376a0	function	-	??Rt_combat_random_number_generator@@QAEHHHHW4t_combat_random_purpose@@@Z
+0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHW4t_combat_random_purpose@@@Z
 0x2377b0	function	-	?get@@YA?AUt_map_point_2d@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
 0x247c20	function	-	?discard_argument@@YA?AV?$t_handler_1@W4t_creature_array_window_change_type@@@@PAVt_handler_base@@@Z
@@ -652,7 +652,7 @@ rva	kind	unit	name
 0x3bcf90	function	new_map_dialog	?_Median@std@@YA?AV?$t_counted_ptr@Vt_new_map_file_info@@@@V2@00Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
 0x3bd310	function	new_map_dialog	?_Unguarded_partition@std@@YAPAV?$t_counted_ptr@Vt_new_map_file_info@@@@PAV2@0V2@Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
-0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHH@Z
+0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHW4t_combat_random_purpose@@@Z
 0x3d8ac0	function	-	??1?$map@W4t_player_color@@Ut_entry@t_password_challenge_listener@@U?$less@W4t_player_color@@@std@@V?$allocator@Ut_entry@t_password_challenge_listener@@@5@@std@@QAE@XZ
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3d9480	function	-	??Eiterator@?$_Tree@W4t_player_color@@U?$pair@$$CBW4t_player_color@@Ut_entry@t_password_challenge_listener@@@std@@U_Kfn@?$map@W4t_player_color@@Ut_entry@t_password_challenge_listener@@U?$less@W4t_player_color@@@std@@V?$allocator@Ut_entry@t_password_challenge_listener@@@5@@3@U?$less@W4t_player_color@@@3@V?$allocator@Ut_entry@t_password_challenge_listener@@@3@@std@@QAE?AV012@H@Z
@@ -1671,6 +1671,7 @@ rva	kind	unit	name
 0x66b31c	data	dialog_network_setup_player_panel	_k_player_name_value
 0x671514	data	main_menu	_k_player_name_value
 0x674390	data	-	??_R0?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@@8
+0x678cb4	data	-	??_C@_03BAJK@rb?$AA?$AA@
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
 0x67a850	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@@8
@@ -1722,8 +1723,8 @@ rva	kind	unit	name
 0x68d9c0	data	-	_k_prefix
 0x68d9d0	data	abstract_stationary_adv_object	_k_tile_size
 0x68d9e0	data	-	_?k_edge_length@?1??compute_edge_light@@YAHHH@Z@4NB
-0x68d9e8	data	-	_?k_full_angle@?1??compute_edge_light@@YAHHH@Z@4NB
-0x68d9f0	data	-	_?k_minimum_angle@?1??compute_edge_light@@YAHHH@Z@4NB
+0x68d9e8	data	-	_?k_two_pi@?1??compute_edge_light@@YAHHH@Z@4NB
+0x68d9f0	data	-	_?k_half_pi@?1??compute_edge_light@@YAHHH@Z@4NB
 0x68da00	data	abstract_tile	_k_tile_size
 0x68da28	data	abstract_town	_k_tile_size
 0x68da30	data	-	?_Nilrefs@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1IA
@@ -1773,7 +1774,7 @@ rva	kind	unit	name
 0x68f0d0	data	adv_obelisk	_k_tile_size
 0x68f0e0	data	adv_object_deletion_marker	_k_tile_size
 0x68f0e8	data	-	_?extent@?1??get_rect@t_adv_object_flag@@UBE?AUt_screen_rect@@XZ@4ABU3@B
-0x68f0f0	data	-	_?extent@?1??get_flag_extent@t_adv_object_flag@@SAABUt_screen_rect@@XZ@4U3@A
+0x68f0f0	data	-	_?result@?1??get_flag_extent@t_adv_object_flag@@SAABUt_screen_rect@@XZ@4U3@A
 0x68f4b0	data	-	??_B?1??get_adv_object_type_info_table@?%C:\Work\game\adv_object_icon_type.cpp224409126@@YAPBUt_adv_object_type_info@1@XZ@51
 0x68f4c8	data	adv_object_list_image	_k_tile_size
 0x68f4d8	data	adv_object_map_info	_k_tile_size
@@ -1789,7 +1790,7 @@ rva	kind	unit	name
 0x697e98	data	adv_sea_chest	_k_tile_size
 0x697ea8	data	adv_shipyard	_k_tile_size
 0x697ec0	data	adv_shrine	_k_tile_size
-0x697ed0	data	-	_k_default_text
+0x697ed0	data	-	_k_text_blank_message
 0x697ee8	data	adv_sign	_k_tile_size
 0x697f00	data	adv_subterranean_gate	_k_tile_size
 0x697f08	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@2@@std@@1PAU_Node@12@A
@@ -2786,10 +2787,10 @@ rva	kind	unit	name
 0x6c3b08	data	script_variable_expression	_k_tile_size
 0x6c3b20	data	script_victory	_k_tile_size
 0x6c3bb0	data	seminary_window	_k_tile_size
-0x6c3bc0	data	shroud_removers	_k_magi_revisit_text
-0x6c3bd8	data	shroud_removers	_k_magi_first_visit_text
-0x6c3bf0	data	shroud_removers	_k_revisit_text
-0x6c3c08	data	shroud_removers	_k_first_visit_text
+0x6c3bc0	data	shroud_removers	_k_text_re_visit_magi
+0x6c3bd8	data	shroud_removers	_k_text_first_visit_magi
+0x6c3bf0	data	shroud_removers	_k_text_re_visit
+0x6c3c08	data	shroud_removers	_k_text_first_visit
 0x6c3c28	data	shroud_removers	_k_tile_size
 0x6c3c38	data	simulated_combat	_k_battlefield_subcell_size
 0x6c3c40	data	simulated_combat	_k_half_battlefield_cell
@@ -2903,7 +2904,7 @@ rva	kind	unit	name
 0x6d0a18	data	-	?_Nilrefs@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1IA
 0x6d0a1c	data	-	?_Nil@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1PAU_Node@12@A
 0x6d0a28	data	transition_calculator	_?types@?1??get_terrain_evaluation_type_vector@?%C:\Work\game\transition_calculator.cpp62883336@@YAABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ@4V34@A
-0x6d0a3c	data	transition_calculator	_?k_water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B
+0x6d0a3c	data	transition_calculator	_?water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B
 0x6d0a44	data	transition_calculator	?g_corner_transitions@?%c:\work\game\transition_calculator.cpp@@3PAEA
 0x6d0a48	data	transition_calculator	?g_transition_ids@?%c:\work\game\transition_calculator.cpp@@3PAV?$vector@EV?$allocator@E@std@@@std@@A
 0x6d1a48	data	transition_calculator	_k_tile_size

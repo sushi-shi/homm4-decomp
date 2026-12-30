@@ -49,6 +49,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> int:
+    from homm4.core import image
     from homm4.sema import brief, diff, dropped, first, forms, frame, inlines, open_forms, read, shape
     parser = argparse.ArgumentParser(prog="homm4 sema", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -112,4 +113,8 @@ def main(argv: list[str] | None = None) -> int:
     open_forms.options(commands.add_parser("open", description=open_forms.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
 
     args = parser.parse_args(argv)
+    if not image.IS_GAME and getattr(args, "second_target", False):
+        parser.error("--second-target compares the game with the Traditional Chinese edition")
+    if not image.IS_GAME and args.command not in {"diff", "disasm", "read", "find", "xref", "rva"}:
+        parser.error(f"{args.command} needs the game's evidence tables")
     return args.run(args)

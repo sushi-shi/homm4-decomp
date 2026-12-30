@@ -125,8 +125,8 @@ void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_bu
 	ok_clicked(button);
 	if (m_combat_window->save_game())
 	{
-		if (m_combat_window != 0 && m_combat_window->get_context() != 0
-		    && m_combat_window->get_context()->get_adventure_frame() != 0)
+		if (m_combat_window != NULL && m_combat_window->get_context() != NULL
+		    && m_combat_window->get_context()->get_adventure_frame() != NULL)
 			m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 		else
 			t_game_application::exit(0);
@@ -140,8 +140,8 @@ void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* but
 
 	dialog->close();
 	ok_clicked(button);
-	if (m_combat_window != 0 && m_combat_window->get_context() != 0
-	    && m_combat_window->get_context()->get_adventure_frame() != 0)
+	if (m_combat_window != NULL && m_combat_window->get_context() != NULL
+	    && m_combat_window->get_context()->get_adventure_frame() != NULL)
 		m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 	else
 		t_game_application::exit(0);
@@ -152,7 +152,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 {
 	t_counted_ptr<t_window> keep_alive = this;
 	t_help_block const&     help = get_help_block("combat_options");
-	t_basic_dialog*         dialog = new t_basic_dialog(0);
+	t_basic_dialog*         dialog = new t_basic_dialog(NULL);
 	t_handler_1<t_button*>  handler;
 	t_button*               dialog_button;
 

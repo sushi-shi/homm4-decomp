@@ -355,10 +355,10 @@ VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()
 {
 	DATA_AT(0x00ace9d0)
-	static t_enum_map<t_spell> const s_map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
-	                                       k_spell_effect_count, k_spell_none);
+	static t_enum_map<t_spell> const map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
+	                                     k_spell_effect_count, k_spell_none);
 
-	return s_map;
+	return map;
 }
 
 static t_ai_spell_type get_ai_type(std::string const& keyword)
@@ -575,7 +575,7 @@ VA(0x00865520, 0x1a)
 int get_mage_guild_spell_count(int level, bool is_neighbor)
 {
 	DATA_AT(0x009951d0)
-	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
+	static int const k_counts[2][k_spell_level_count] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
 	return k_counts[is_neighbor][level - 1];

@@ -17,24 +17,24 @@ VA(0x0049a7b0, 0x22)
 t_adventure_event_look_trigger::t_adventure_event_look_trigger()
 	: t_adventure_event_base(k_adventure_event_look_trigger)
 {
-	m_direction = t_direction(0);
+	m_direction = k_direction_northeast;
 }
 
 VA(0x0049a850, 0x2e)
 t_adventure_event_look_trigger::t_adventure_event_look_trigger(t_actor* actor, t_direction direction)
 	: t_adventure_event_base(k_adventure_event_look_trigger)
 {
-	m_object_id = actor->get_global_id();
+	m_global_id = actor->get_global_id();
 	m_direction = direction;
 }
 
 VA(0x0049a880, 0x47)
 void t_adventure_event_look_trigger::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 	t_actor*            actor = dynamic_cast<t_actor*>(object);
 
-	if (actor == 0)
+	if (actor == NULL)
 		return;
 	actor->turn_to(m_direction);
 	m_end_time = get_time() + k_duration;

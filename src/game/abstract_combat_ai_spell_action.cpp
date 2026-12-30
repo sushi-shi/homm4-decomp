@@ -34,8 +34,8 @@ double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& cre
 	for (; iter != end; ++iter)
 	{
 		spell = create_combat_spell(battlefield, *iter);
-		assert(spell != 0);
-		if (spell == 0)
+		assert(spell != NULL);
+		if (spell == NULL)
 			continue;
 		spell->set_caster(caster);
 		value += spell->get_cancel_weight(creature);

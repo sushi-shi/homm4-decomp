@@ -17,8 +17,6 @@ class t_creature_info_window : public t_window
 {
 public:
 	// The index of a table with the columns and rows of the rings.
-	//
-	// Evidence: the names of the values are ours.
 	enum t_layout
 	{
 		k_layout_single, // one row, the ends closed on their side
@@ -35,7 +33,7 @@ public:
 		return m_army;
 	}
 	int                     get_frame_height() const;
-	t_creature_stack const* get_selected_army(); // the selected stack, or 0
+	t_creature_stack const* get_selected_army(); // the selected stack, or NULL
 	void                    select_creature(int slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);

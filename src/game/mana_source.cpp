@@ -17,6 +17,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
@@ -69,7 +70,7 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	label->set_center_horizontal();
 	point.y = text_rect.bottom + 5;
-	rect = t_screen_rect(0, 0, 52, 52);
+	rect = t_screen_rect(0, 0, k_small_portrait_size, k_small_portrait_size);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, hero, false);
 
@@ -91,19 +92,19 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 	std::vector<t_hero*> heroes;
 	int                  charge_rate = get_charge_rate();
 	bool                 has_heroes = false;
-	t_basic_dialog*      dialog = 0;
+	t_basic_dialog*      dialog = NULL;
 	int                  i;
 
 	if (!army->get_owner()->is_computer())
 	{
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		dialog->add_ok_button();
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -129,7 +130,7 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		hero->set_spell_points(new_spell_points);
 		hero->set_well_recharge_level(level + bonus * 100 / maximum);
 		heroes.push_back(hero);
-		if (dialog != 0)
+		if (dialog != NULL)
 			show_bonus(hero, bonus, dialog);
 	}
 	if (!army->get_owner()->is_computer())
@@ -180,7 +181,7 @@ int t_mana_source::get_charge_rate() const
 VA(0x00779a00, 0x8a)
 bool t_mana_source::benefits(t_army* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	int               charge_rate = get_charge_rate(); // Dead in retail (never read)
@@ -190,7 +191,7 @@ bool t_mana_source::benefits(t_army* army) const
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int spell_points = hero->get_spell_points();

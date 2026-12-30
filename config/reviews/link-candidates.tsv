@@ -51,7 +51,7 @@ ordinary?	combat_window	t_combat_window::is_defender(void) const	0x10	0	behind t
 ordinary?	creature_array_window	t_creature_array_window::changed(t_creature_array_window_change_type)	0x20	0	behind ??1?$t_counted_ptr@Vt_creature_stack@@@@QAE@XZ	.06	inline in our source; code, order and data are the same either way
 ordinary?	dialog_booty	-::t_booty_answer_listener::wait_for_answer	0x20	1	behind the destructor of the listener	.04	inline in our source; code, order and data are the same either way
 ordinary?	dialog_full_army	-::t_full_army_listener::wait_for_answer	0x20	1	behind the destructor of the listener	.04	inline in our source; code, order and data are the same either way
-ordinary?	dialog_network_join	-::t_simple_hidden_button::set_value	0x10	0	behind t_external_string::~t_external_string	.04	inline in our source; code, order and data are the same either way
+ordinary?	dialog_network_join	-::t_simple_hidden_button::set_index	0x10	0	behind t_external_string::~t_external_string	.04	inline in our source; code, order and data are the same either way
 ordinary?	hero	-::t_level_up_listener::get_dialog	0x10	0	behind -::read_old_timed_event	.04	inline in our source; code, order and data are the same either way
 ordinary?	hero_portrait	compare_names(char const *, char const *)	0x20	1	behind is_hero_portrait_available	.2	inline in our source; code, order and data are the same either way
 ordinary?	map_renderer	-::get_passability_color	0x30	3	behind t_passability_color_maintainer::update_passability_colors	.43	inline in our source; code, order and data are the same either way
@@ -123,7 +123,7 @@ order?	map_renderer	a member of t_map_renderer, editor 0x5dea20, 0x1e bytes					
 decided	adv_object_icon_type	get_adv_object_type_info_table				1	ordinary: as an inline function it changes the code
 decided	ai_combat_data_cache	add_creatures_for_point				1	ordinary: as an inline function it changes the order, data
 decided	artifact_cost	t_cost_visitor::t_cost_visitor				1	ordinary: as an inline function it changes the order
-decided	campaign_position_choice	t_campaign_position_choice::clear_custom_text				1	the campaign editor has it in the order of the source, in front of read; an inline one would stand behind its first user
+decided	campaign_position_choice	t_campaign_position_choice::clear_custom_help				1	the campaign editor has it in the order of the source, in front of read; an inline one would stand behind its first user
 decided	caravan_memory_cache	t_caravan_memory_cache::t_caravan_memory_cache				1	ordinary: as an inline function it changes the order
 decided	chat_window	t_hidden_button::t_hidden_button				1	ordinary: as an inline function it changes the order, data
 decided	cloud_animation	t_boulder_animation::t_boulder_animation				1	ordinary: as an inline function it changes the order

@@ -40,7 +40,7 @@ public:
 
 protected:
 	t_file_state m_state;
-	std::string  m_name;
+	std::string  m_unknown_c; // Dead in retail (never used): most likely the name of the file
 }; // SIZE(t_abstract_file, 0x1c)
 
 #endif

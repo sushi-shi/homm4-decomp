@@ -32,7 +32,7 @@ inline t_script_unary_expression<t_expression, t_subexpression>::t_script_unary_
 	t_script_unary_expression const& other)
 	: t_expression(other)
 {
-	if (other.m_subexpression_ptr.get() != 0)
+	if (other.m_subexpression_ptr.get() != NULL)
 		m_subexpression_ptr = other.m_subexpression_ptr->clone();
 }
 
@@ -40,7 +40,7 @@ template <class t_expression, class t_subexpression>
 inline bool t_script_unary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, int version)
 {
 	m_subexpression_ptr = t_subexpression::reconstruct(stream, version);
-	return m_subexpression_ptr.get() != 0;
+	return m_subexpression_ptr.get() != NULL;
 }
 
 template <class t_expression, class t_subexpression>
@@ -48,7 +48,7 @@ inline bool t_script_unary_expression<t_expression, t_subexpression>::read_from_
                                                                                     int             version)
 {
 	m_subexpression_ptr = t_subexpression::reconstruct_from_map(stream, version);
-	return m_subexpression_ptr.get() != 0;
+	return m_subexpression_ptr.get() != NULL;
 }
 
 template <class t_expression, class t_subexpression>
@@ -93,9 +93,9 @@ inline t_script_binary_expression<t_expression, t_subexpression>::t_script_binar
 	t_script_binary_expression const& other)
 	: t_expression(other)
 {
-	if (other.m_left_subexpression_ptr.get() != 0)
+	if (other.m_left_subexpression_ptr.get() != NULL)
 		m_left_subexpression_ptr = other.m_left_subexpression_ptr->clone();
-	if (other.m_right_subexpression_ptr.get() != 0)
+	if (other.m_right_subexpression_ptr.get() != NULL)
 		m_right_subexpression_ptr = other.m_right_subexpression_ptr->clone();
 }
 
@@ -103,10 +103,10 @@ template <class t_expression, class t_subexpression>
 inline bool t_script_binary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, int version)
 {
 	m_left_subexpression_ptr = t_subexpression::reconstruct(stream, version);
-	if (m_left_subexpression_ptr.get() == 0)
+	if (m_left_subexpression_ptr.get() == NULL)
 		return false;
 	m_right_subexpression_ptr = t_subexpression::reconstruct(stream, version);
-	if (m_right_subexpression_ptr.get() == 0)
+	if (m_right_subexpression_ptr.get() == NULL)
 		return false;
 	return true;
 }
@@ -116,10 +116,10 @@ inline bool t_script_binary_expression<t_expression, t_subexpression>::read_from
                                                                                      int             version)
 {
 	m_left_subexpression_ptr = t_subexpression::reconstruct_from_map(stream, version);
-	if (m_left_subexpression_ptr.get() == 0)
+	if (m_left_subexpression_ptr.get() == NULL)
 		return false;
 	m_right_subexpression_ptr = t_subexpression::reconstruct_from_map(stream, version);
-	if (m_right_subexpression_ptr.get() == 0)
+	if (m_right_subexpression_ptr.get() == NULL)
 		return false;
 	return true;
 }

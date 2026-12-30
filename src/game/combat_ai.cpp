@@ -64,7 +64,7 @@ public:
 
 private:
 	bool                           m_result;
-	t_battlefield&                 m_battlefield;
+	t_battlefield&                 m_battlefield; // Dead in retail (never read)
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
 	unsigned long                  m_player_id;
@@ -137,7 +137,7 @@ void t_suggest_retreat_done_listener::on_combat_terminated()
 // Evidence: fcomp with the quiet NaN at 0x0099a830, then test ah, 0x40, which is C3 alone. The same
 // stands where the function is expanded, at 0x005dfca1 and 0x005dfe71.
 VA(0x005dfbc0, 0x62)
-void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, int purpose)
+void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	m_weight = weight;
 	if (weight == std::numeric_limits<double>::quiet_NaN())
@@ -150,7 +150,7 @@ VA(0x005dfc30, 0x125)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight)
 	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
-                                  k_combat_random_ai_spell),
+	                              k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
 {
 }
@@ -159,7 +159,7 @@ VA(0x005dfe00, 0x122)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight, double unknown)
 	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
-                                  k_combat_random_ai_spell),
+	                              k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(unknown)
 {
 }
@@ -231,11 +231,11 @@ void t_combat_ai::generate_ranged()
 					if (result == k_ranged_result_obscured)
 						range_factor *= 2;
 
-					t_range_map::value_type                entry(range_factor, 0);
+					t_range_map::value_type                entry(range_factor, NULL);
 					std::pair<t_range_map::iterator, bool> insertion(points_by_range.insert(entry));
 					t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
 
-					if (new_point == 0)
+					if (new_point == NULL)
 					{
 						new_point = new t_area_effect_point;
 						new_point->set_range_factor(range_factor);
@@ -328,7 +328,7 @@ void t_combat_ai::generate_spell()
 
 		t_counted_ptr<t_combat_spell> combat_spell = create_combat_spell(battlefield, spell);
 
-		if (combat_spell == 0)
+		if (combat_spell == NULL)
 			continue;
 
 		t_action_list actions;
@@ -342,23 +342,23 @@ void t_combat_ai::generate_spell()
 VA(0x005e0cf0, 0x8a)
 void t_combat_ai::consider_action(t_abstract_combat_ai_action* action)
 {
-	if (action == 0)
+	if (action == NULL)
 		return;
-	if (m_best_action == 0 || action->get_weight(*this) > m_best_action->get_weight(*this))
+	if (m_best_action == NULL || action->get_weight(*this) > m_best_action->get_weight(*this))
 		m_best_action = action;
 }
 
 VA(0x005e0d80, 0x17b)
 t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_action_list& list)
 {
-	t_counted_ptr<t_abstract_combat_ai_action> best = 0;
+	t_counted_ptr<t_abstract_combat_ai_action> best = NULL;
 	t_action_list::iterator                    iter;
 
 	for (iter = list.begin(); iter != list.end(); iter++)
 	{
 		t_counted_ptr<t_abstract_combat_ai_action> action = *iter;
 
-		if (!action->get_never_use(*this) && (best == 0 || action->get_weight(*this) > best->get_weight(*this)))
+		if (!action->get_never_use(*this) && (best == NULL || action->get_weight(*this) > best->get_weight(*this)))
 			best = action;
 	}
 	return best;
@@ -367,12 +367,12 @@ t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_actio
 VA(0x005e0f00, 0x177)
 t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_action()
 {
-	m_best_action = 0;
+	m_best_action = NULL;
 	m_best_action = generate_best_melee_action(*this);
 	generate_ranged();
 	generate_spell();
 	generate_move_actions(*this);
-	if (m_best_action != 0)
+	if (m_best_action != NULL)
 		return m_best_action;
 
 	t_battlefield& battlefield = m_actor.get_battlefield();
@@ -438,7 +438,7 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	int half_size = target.get_half_footprint_size();
 
 	center = position;
-	center <<= 4;
+	center <<= k_subcell_shift;
 	center.row += half_size;
 	center.column += target.get_half_footprint_size();
 	if (creature.is_friendly(target))
@@ -449,7 +449,7 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 		return 0.0;
 
 	int distance = creature.get_edge_subcell_distance(center);
-	int maximum_distance = ((creature.get_attack_range() + 1) << 4) + half_size;
+	int maximum_distance = ((creature.get_attack_range() + 1) << k_subcell_shift) + half_size;
 
 	if (distance > maximum_distance)
 		return 0.0;
@@ -556,7 +556,7 @@ static t_external_string const k_text_suggest_retreat("suggest_retreat.misc");
 DATA_AT(0x00aa6a70)
 static t_external_string const k_text_request_surrender("request_surrender.misc");
 DATA_AT(0x00aa6a58)
-static t_external_string const k_text_forced_surrender("forced_surrender.combat");
+static t_external_string const k_forced_surrender("forced_surrender.combat");
 
 // Asks the player of the other side whether the computer player may surrender.
 VA(0x005e1cb0, 0x3ab)
@@ -575,7 +575,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	{
 		replacer.add_hero(hero);
 		replacer.add_skill(skill);
-		text = replacer(k_text_forced_surrender);
+		text = replacer(k_forced_surrender);
 		ok_dialog(text);
 		return true;
 	}
@@ -596,7 +596,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);
 
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	if (player->is_computer())
 	{
@@ -669,7 +669,7 @@ static bool no_heroes(t_battlefield& battlefield, bool defender)
 
 		if (creature.belongs_to_defender() != defender || creature.is_summoned())
 			continue;
-		if (creature.get_hero() != 0)
+		if (creature.get_hero() != NULL)
 			return false;
 	}
 	return true;
@@ -681,7 +681,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	std::string                 text;
 	t_combat_escape_data const& data = battlefield.get_escape_data();
 
-	if (battlefield.can_surrender(defender, 0))
+	if (battlefield.can_surrender(defender, NULL))
 	{
 		std::string cost = format_string("%i", battlefield.calculate_surrender_cost(defender));
 
@@ -689,7 +689,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 		                        data.town_names[defender + k_town_for_surrender]);
 		if (yes_no_dialog(text, true))
 		{
-			if (!window->is_network_game() || window->net_request_surrender())
+			if (!window->is_networked_combat() || window->net_request_surrender())
 			{
 				battlefield.surrender();
 				return true;
@@ -701,12 +701,12 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	}
 	else
 		text = k_text_suggest_retreat;
-	if (!battlefield.can_retreat(defender, 0))
+	if (!battlefield.can_retreat(defender, NULL))
 		return false;
 	text = replace_keywords(text, "%town_name", data.town_names[defender + k_town_for_retreat]);
 	if (!yes_no_dialog(text, true))
 		return false;
-	if (window->is_network_game())
+	if (window->is_networked_combat())
 		window->net_send_retreat();
 	if (defender)
 		window->force_combat_termination(k_combat_result_defender_retreated);
@@ -739,7 +739,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 
 			if (!result)
 			{
-				if (window->is_network_game())
+				if (window->is_networked_combat())
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
 
@@ -758,7 +758,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 	}
 	bool was_forced;
 
-	if (battlefield.can_surrender(defender, 0))
+	if (battlefield.can_surrender(defender, NULL))
 	{
 		if (request_surrender(battlefield, defender, was_forced))
 		{
@@ -766,7 +766,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 			return true;
 		}
 	}
-	if (!battlefield.can_retreat(defender, 0))
+	if (!battlefield.can_retreat(defender, NULL))
 		return false;
 	if (defender)
 		window->force_combat_termination(k_combat_result_defender_retreated);

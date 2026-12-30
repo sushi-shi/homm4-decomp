@@ -1,7 +1,7 @@
 // The coliseum, where a hero can fight against a creature of its strength.
 //
-// Evidence: an object of Complete, which the debug map does not have; the names
-// are those of homm4-symbols.
+// Evidence: an object of Complete, which the debug map does not have. The type information names
+// the class; the name of get_opponent is a proposal of homm4-symbols.
 #ifndef ADV_COLISEUM_H
 #define ADV_COLISEUM_H
 

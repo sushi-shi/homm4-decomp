@@ -33,8 +33,11 @@ protected:
 	virtual int  get_footprint_size() const;
 }; // SIZE(t_summon_obstacle, 0x44)
 
+namespace
+{
 DATA_AT(0x00aceecc)
-static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
+t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
+}
 
 t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
 {
@@ -42,6 +45,8 @@ t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) 
 
 DATA_AT(0x00aceeb8)
 static t_external_string const k_text_too_close("too_close.spells");
+
+static int const k_free_distance = 5; // in cells: nearer to an enemy nothing is placed
 
 // Retail bug: `cell` is the middle of the rock, but can_place takes it for the corner at the back.
 // So this looks one cell too far in both directions: the rock may grow into a friendly creature or
@@ -67,12 +72,12 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 
 		int distance = (*iterator)->get_edge_distance(cell);
 
-		if (distance < 5)
+		if (distance < k_free_distance)
 			break;
 	}
 	if (iterator == end)
 		return true;
-	if (reason != 0)
+	if (reason != NULL)
 		*reason = replace_spell_keywords(k_text_too_close, *m_caster, m_spell, *iterator);
 	return false;
 }
@@ -149,7 +154,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::list<t_obstacle_weight>                      choices;
 	int                                               total = 0;
 	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
 	t_obstacle_weight       choice;
 	t_obstacle_type         type;
@@ -191,7 +196,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	int                         power = m_caster->get_spell_power(m_spell);
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
 
-	obstacle->place(m_battlefield, position << 4);
+	obstacle->place(m_battlefield, position << k_subcell_shift);
 	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
 	pay_cost();
 	play_sound();
@@ -255,10 +260,10 @@ void t_summon_smoke::execute(t_combat_creature& caster)
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
 	t_map_point_2d                                                cell;
-	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	start = caster.get_spell_origin();
-	cell = start >> 4; // Dead in retail (never used): the debug build has it
+	cell = start >> k_subcell_shift; // Dead in retail (never used): the debug build has it
 	end = m_battlefield.get_cell_center(m_target_cell);
 	handler = bound_handler(*this, &t_summon_smoke::impact);
 	m_battlefield.launch_missile(k_missile_potion, caster, start, end, handler, message);
@@ -296,7 +301,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 {
 	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
-	// Dead in retail (never used): the constructor of a point is called here in the debug map.
+	// Dead in retail (never used): the debug build calls the constructor of a point here.
 	t_map_point_2d                         cell;
 	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
 	// reads; the name is ours.
@@ -307,7 +312,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_map_point_2d                         corner;
 	int                                    size = get_footprint_size();
 	int                                    half_size = (size - 1) / 2;
-	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = models.get(battlefield.get_model_scale());
@@ -318,7 +323,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	if (battlefield.off_map(*actor, corner))
 		return;
 	handler = bound_handler(*this, &t_summon_smoke::place_smoke);
-	battlefield.place_object(actor, corner << 4);
+	battlefield.place_object(actor, corner << k_subcell_shift);
 	animation = new t_spell_actor_animation(m_battlefield, *actor, this, handler);
 	animation->display_action_message(message);
 	actor->set_animation(animation);
@@ -335,6 +340,6 @@ void t_summon_smoke::place_smoke()
 	corner = m_target_cell;
 	corner.row -= half_size;
 	corner.column -= half_size;
-	m_battlefield.place_obstacle(m_model_cache, corner << 4);
+	m_battlefield.place_obstacle(m_model_cache, corner << k_subcell_shift);
 }
 }

@@ -22,7 +22,7 @@ class t_dialog_garrison : public t_window, public t_adventure_frame_listener
 public:
 	t_dialog_garrison(t_adventure_frame* frame);
 
-	// The army may be 0.
+	// The army may be NULL.
 	void init_dialog(t_army* army, t_ownable_garrisonable_adv_object* garrison, std::string const& title,
 	                 std::string const& message);
 

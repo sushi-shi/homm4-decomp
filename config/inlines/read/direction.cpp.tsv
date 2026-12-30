@@ -4,4 +4,4 @@ name	hash	note
 -::t_direction_properties::t_direction_properties(const std::string &, const t_map_point_2d &)	1cefad68dcec	equal to 2002
 get_direction_name(t_direction)	5a717949034b	equal to 2002
 get_direction_offset(t_direction)	05736c25b2a7	equal to 2002
-get_direction_offsets()	96c7aacc9a2d	only in Complete, no helper fits
+get_direction_offsets()	e2fa59d257c4	only names of locals changed on 30 December 2026, by their room in the editor's .bss; before: only in Complete, no helper fits

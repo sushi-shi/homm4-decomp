@@ -13,7 +13,7 @@ VA(0x008441c0, 0x27)
 t_signal::t_signal()
 	: m_data(new t_data)
 {
-	m_data->m_event = CreateEvent(0, FALSE, FALSE, 0);
+	m_data->m_event = CreateEvent(NULL, FALSE, FALSE, NULL);
 }
 
 VA(0x008441f0, 0x1b)
@@ -51,7 +51,7 @@ bool t_signal::wait_for_message(int milliseconds)
 {
 	MSG message;
 
-	if (PeekMessage(&message, 0, 0, 0, PM_NOREMOVE))
+	if (PeekMessage(&message, NULL, 0, 0, PM_NOREMOVE))
 		return false;
 
 	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLEVENTS);

@@ -11,7 +11,7 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 - [The Mac program](matching/mac-program.md), helpers that it still calls
 - [Naming conventions](matching/naming.md)
 - [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [source that leaves no code and still costs](vc6/invisible-cost.md), [control flow](vc6/control-flow.md),
-  [registers](vc6/regalloc.md) and the [state oracle](vc6/state-oracle.md)
+  [registers](vc6/regalloc.md), [what stands in front](vc6/counters.md) and the [state oracle](vc6/state-oracle.md)
 
 ## Formats and oracles
 

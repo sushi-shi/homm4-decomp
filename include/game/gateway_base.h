@@ -37,7 +37,7 @@ public:
 
 	std::string const& get_identifier() const
 	{
-		return m_name;
+		return m_identifier;
 	}
 
 protected:
@@ -49,7 +49,7 @@ protected:
 	void teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
 	                   std::string const& text = "", t_handler_1<t_army*> handler = t_handler_1<t_army*>());
 
-	std::string m_name; // empty if it has only that of its kind
+	std::string m_identifier; // the name of this one, empty if it has only that of its kind
 }; // SIZE(t_gateway_base, 0x68)
 
 // The exit that the computer meant when it chose the path: the next cell of the path
@@ -84,7 +84,7 @@ t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::
 			break;
 		}
 	}
-	return 0;
+	return NULL;
 }
 
 void receive_gateway_battle(t_adventure_frame* frame, t_network_message* message);

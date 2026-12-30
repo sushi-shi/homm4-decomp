@@ -44,7 +44,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 {
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	bool is_human = !army->get_owner()->is_computer();
@@ -60,7 +60,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			std::string                                text;
 			t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 			t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
-			t_basic_dialog*                            dialog = new t_basic_dialog(0);
+			t_basic_dialog*                            dialog = new t_basic_dialog(NULL);
 
 			text = get_text("Artifact");
 			// Retail bug: the name comes without its article, unlike in the other chests: "you
@@ -95,7 +95,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			// state of its own (0x1d) between text and dialog; the debug build calls a
 			// constructor and a destructor there.
 			t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
-			t_basic_dialog*                            dialog = new t_basic_dialog(0);
+			t_basic_dialog*                            dialog = new t_basic_dialog(NULL);
 
 			dialog->add_material(k_gold, m_gold, true, false);
 			text = get_text("gold");

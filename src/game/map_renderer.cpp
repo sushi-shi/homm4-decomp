@@ -30,6 +30,7 @@
 #include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
+#include "expansion_version.h"
 #include "footprint.h"
 #include "game_time.h"
 #include "idle_processor.h"
@@ -40,9 +41,6 @@
 #include "owned_ptr.h"
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it
-// t_map_renderer::t_impl::dirty is the original's.
-#include "surface_description.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"
@@ -51,18 +49,10 @@
 
 namespace
 {
-	// No team has this number. Only the darkness is drawn for it. The frame of the game sets it
-	// while the screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
-
 	// The margins have two columns for each tile at the border: one for its left half
 	// and one for its right half.
 	int const k_margin_column_width = k_adventure_tile_width / 2;
 
-	// The map lists the pictures of the objects by square cells of this size. What is added in
-	// front of a shift rounds up.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
 
 	class t_adventure_metatile_map : public t_metatile_map
 	{
@@ -169,7 +159,7 @@ namespace
 
 		t_cached_ptr<t_bitmap_group> group = cache.get();
 
-		assert(group->front().get() != 0);
+		assert(group->front().get() != NULL);
 
 		t_bitmap_layer const& layer = *group->front();
 
@@ -183,11 +173,18 @@ namespace
 		init();
 	}
 
+	inline t_shroud_bitmap const& get_shroud_texture()
+	{
+		static t_shroud_bitmap instance;
+
+		return instance;
+	}
+
 	t_bitmap_layer const& find(t_bitmap_group const& group, char const* name)
 	{
 		t_bitmap_layer const* layer = group.find(name);
 
-		assert(layer != 0);
+		assert(layer != NULL);
 		return *layer;
 	}
 
@@ -388,7 +385,7 @@ namespace map_renderer_details
 	int t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map)
 	{
 		layer_map = m_obstacle_brush_layer_map;
-		assert(map_renderer != 0);
+		assert(map_renderer != NULL);
 		assert(m_map_renderers.find(map_renderer) == m_map_renderers.end());
 		m_map_renderers.insert(map_renderer);
 		return m_map_renderers.size();
@@ -436,7 +433,7 @@ namespace map_renderer_details
 
 	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
-		assert(map_renderer != 0);
+		assert(map_renderer != NULL);
 		assert(m_map_renderers.find(map_renderer) != m_map_renderers.end());
 		m_map_renderers.erase(map_renderer);
 		return m_map_renderers.size();
@@ -702,13 +699,6 @@ namespace
 			size.x = source_width - source_x;
 	}
 
-	inline int positive_modulo(int value, int divisor)
-	{
-		if (value >= 0)
-			return value % divisor;
-		return divisor - (-1 - value) % divisor - 1;
-	}
-
 	template <class t_pixel>
 	void bit_blt(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_abstract_bitmap<t_pixel> const& src,
 	             t_screen_point source_point, t_screen_point size)
@@ -731,13 +721,6 @@ namespace
 			dest_line = dest.advance_line(dest_line);
 			source_line = src.advance_line(source_line);
 		}
-	}
-
-	inline t_shroud_bitmap const& get_shroud_texture()
-	{
-		static t_shroud_bitmap instance;
-
-		return instance;
 	}
 
 	// Moves what the rectangle holds by the given distance. What was there before
@@ -908,8 +891,14 @@ namespace
 
 		assert(source_size.x > 0);
 		assert(source_size.y > 0);
-		source_point.x = positive_modulo(source_point.x, source_size.x);
-		source_point.y = positive_modulo(source_point.y, source_size.y);
+		if (source_point.x >= 0)
+			source_point.x %= source_size.x;
+		else
+			source_point.x = source_size.x - (-source_point.x - 1) % source_size.x - 1;
+		if (source_point.y >= 0)
+			source_point.y %= source_size.y;
+		else
+			source_point.y = source_size.y - (-source_point.y - 1) % source_size.y - 1;
 
 		while (true)
 		{
@@ -1159,7 +1148,7 @@ namespace
 
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 
-		info.is_water = installed_expansion >= 2 && !tile.is_land();
+		info.is_water = installed_expansion >= k_winds_of_war && !tile.is_land();
 		if (tile.get_terrain() == k_terrain_lava)
 			info.is_impassable = true;
 
@@ -1367,7 +1356,7 @@ namespace
 		unsigned char                    alpha = get_visibility_alpha(tile.get_visibility(team));
 		t_shroud_transition_map const*   shroud_transition_map = adventure_map.get_shroud_transition_map_ptr(team);
 
-		if (shroud_transition_map != 0)
+		if (shroud_transition_map != NULL)
 		{
 			std::vector<t_shroud_transition> const& transitions = shroud_transition_map->get_transitions(point);
 
@@ -1422,7 +1411,7 @@ namespace
 		void           init(int size);
 
 	private:
-		t_owned_array<t_pixel> m_data;
+		t_owned_array<t_pixel> m_data_ptr;
 		int                    m_size;
 	};
 
@@ -1435,13 +1424,13 @@ namespace
 	template <class t_pixel>
 	inline t_pixel const* t_bitmap_1d<t_pixel>::get_data_ptr() const
 	{
-		return m_data.get();
+		return m_data_ptr.get();
 	}
 
 	template <class t_pixel>
 	inline t_pixel* t_bitmap_1d<t_pixel>::get_data_ptr()
 	{
-		return m_data.get();
+		return m_data_ptr.get();
 	}
 
 	template <class t_pixel>
@@ -1454,7 +1443,7 @@ namespace
 	void t_bitmap_1d<t_pixel>::init(int size)
 	{
 		assert(size >= 0);
-		m_data.reset(new t_pixel[size]);
+		m_data_ptr.reset(new t_pixel[size]);
 		m_size = size;
 	}
 
@@ -1900,12 +1889,12 @@ public:
 	t_screen_point                                     m_origin;
 	t_owned_ptr<t_memory_bitmap<unsigned short> >      m_terrain_buffer;
 	t_owned_ptr<t_memory_bitmap<unsigned char> >       m_shroud_mask;
-	t_clip_list                                        m_dirty_list; // Dead in retail (never used)
+	t_clip_list                                        m_unknown_78; // Dead in retail (never used)
 	t_sorted_clip_list                                 m_sorted_dirty_list;
 	int                                                m_team_view; // less than 0 shows everything
 	bool                                               m_view_passability;
-	t_clip_list                                        m_terrain_dirty_list; // Dead in retail (never read)
-	t_clip_list                                        m_shroud_dirty_list; // Dead in retail (never used)
+	t_clip_list                                        m_unknown_114; // Dead in retail (never read)
+	t_clip_list                                        m_unknown_134; // Dead in retail (never used)
 	t_border_frame_layers                              m_border_frame;
 	t_margin_texture_layers                            m_margin_texture;
 	t_counted_ptr<t_obstacle_brush_layer_map>          m_obstacle_brush_layer_map;
@@ -1930,7 +1919,7 @@ void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_ter
 VA(0x0077d840, 0x38b)
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
                                t_abstract_adventure_map const& adventure_map)
-	: t_idle_processor(1, 20), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
+	: t_idle_processor(1, k_minimum_idle_delay), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
 	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(0), m_view_pos(0, -k_max_tile_height), m_view_size(0, 0),
 	  m_origin(0, 0), m_team_view(-1), m_view_passability(false)
 {
@@ -2644,7 +2633,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
-	assert(m_back_buffer.get() != 0); // the debug build has an assertion of a member's pointer here; which one is ours
+	assert(m_back_buffer.get() != NULL); // the debug build has an assertion of a member's pointer here; which one is ours
 	assert(is_normalized(original_rect));
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
@@ -2665,7 +2654,7 @@ void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 	// and an obstacle brush.
 	if (m_view_passability)
 		draw_passability(rect);
-	if (m_obstacle_brush_layer_map != 0)
+	if (m_obstacle_brush_layer_map != NULL)
 		draw_tile_colors(rect);
 }
 
@@ -3508,7 +3497,7 @@ void t_map_renderer::t_impl::on_idle()
 {
 	unsigned long current_time = get_time();
 
-	m_terrain_dirty_list.clear();
+	m_unknown_114.clear();
 
 	t_screen_rect                     view_rect(t_screen_point(0, 0), m_view_size);
 	t_vector_set<int>::const_iterator object_id = m_animating_object_ids.begin();
@@ -4028,7 +4017,7 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 {
 	if (rect.width() == 0 || rect.height() == 0)
 		return;
-	assert(m_terrain_buffer.get() != 0);
+	assert(m_terrain_buffer.get() != NULL);
 
 	t_screen_rect part;
 
@@ -4083,13 +4072,13 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 {
 	t_vector_set<t_map_point_2d> points;
 
-	if (m_obstacle_brush_layer_map != 0)
+	if (m_obstacle_brush_layer_map != NULL)
 	{
 		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
 		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
 
 		points.swap(get_differing_points(layers, no_layers));
-		m_obstacle_brush_layer_map = 0;
+		m_obstacle_brush_layer_map = NULL;
 
 		t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4097,7 +4086,7 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 		{
 			t_map_renderer::t_impl& impl = *(*iterator)->m_impl;
 
-			impl.m_obstacle_brush_layer_map = 0;
+			impl.m_obstacle_brush_layer_map = NULL;
 			impl.dirty(impl.build_clip_list(points));
 		}
 	}
@@ -4278,7 +4267,7 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 	t_vector_set<t_map_point_2d> points;
 	t_isometric_map<int> const&  layers = layer_map.get_layers();
 
-	if (m_obstacle_brush_layer_map != 0)
+	if (m_obstacle_brush_layer_map != NULL)
 	{
 		t_isometric_map<int> const& old_layers = m_obstacle_brush_layer_map->get_layers();
 
@@ -4317,7 +4306,7 @@ void t_internal_map_data::set_num_levels(int level_count)
 }
 
 VA(0x00783e90, 0x66)
-t_map_renderer::t_map_renderer(t_abstract_adventure_map const& adventure_map) : m_impl(new t_impl(*this, 0, adventure_map))
+t_map_renderer::t_map_renderer(t_abstract_adventure_map const& adventure_map) : m_impl(new t_impl(*this, NULL, adventure_map))
 {
 }
 
@@ -4345,7 +4334,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 	{
 		t_tile_visibility visibility = k_tile_visible;
 
-		assert(impl.m_shroud_mask.get() != 0);
+		assert(impl.m_shroud_mask.get() != NULL);
 
 		t_map_point_2d map_point;
 
@@ -4526,7 +4515,7 @@ namespace
 		t_internal_map_data_map::const_iterator internal_map = internal_map_list->find(&adventure_map);
 
 		if (internal_map == internal_map_list->end())
-			return 0;
+			return NULL;
 		return internal_map->second.get();
 	}
 }
@@ -4536,7 +4525,7 @@ void t_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map con
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->clear_obstacle_brush_layer_map();
 }
 
@@ -4545,7 +4534,7 @@ void t_map_renderer::refresh(t_abstract_adventure_map const& adventure_map)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->refresh();
 }
 
@@ -4554,7 +4543,7 @@ void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventu
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_adv_object_moved(object_id);
 }
 
@@ -4564,7 +4553,7 @@ void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventu
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_adv_object_moved(object_id, level, points, height_changes);
 }
 
@@ -4573,7 +4562,7 @@ void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& advent
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_adv_object_placed(object_id);
 }
 
@@ -4583,7 +4572,7 @@ void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& advent
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_adv_object_placed(object_id, level, points, height_changes);
 }
 
@@ -4593,7 +4582,7 @@ void t_map_renderer::on_adv_object_removed(t_abstract_adventure_map const& adven
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_adv_object_removed(object, point);
 }
 
@@ -4602,7 +4591,7 @@ void t_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& advent
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_moving_adv_object(object_id);
 }
 
@@ -4614,7 +4603,7 @@ void t_map_renderer::on_multiple_adv_objects_placed(t_abstract_adventure_map con
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_multiple_adv_objects_placed(object_ids, points, height_changes);
 }
 
@@ -4623,7 +4612,7 @@ void t_map_renderer::on_multiple_adv_objects_removed(t_abstract_adventure_map co
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_multiple_adv_objects_removed();
 }
 
@@ -4632,7 +4621,7 @@ void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adve
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_removing_adv_object(object_id);
 }
 
@@ -4642,7 +4631,7 @@ void t_map_renderer::on_removing_multiple_adv_objects(t_abstract_adventure_map c
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_removing_multiple_adv_objects(object_ids);
 }
 
@@ -4652,7 +4641,7 @@ void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adv
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_rock_terrain_changed(level, points, object_ids);
 }
 
@@ -4662,7 +4651,7 @@ void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventur
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_terrain_changed(level, points);
 }
 
@@ -4672,7 +4661,7 @@ void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventur
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_terrain_changed(level, points, height_changes);
 }
 
@@ -4683,7 +4672,7 @@ void t_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adven
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->on_visibility_changed(team, level, visibility_points, shroud_points);
 }
 
@@ -4693,7 +4682,7 @@ void t_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->set_obstacle_brush_layer_map(layer_map);
 }
 
@@ -4836,14 +4825,14 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		if (impl.m_team_view >= 0)
 			shroud_mask.reset(new t_memory_bitmap<unsigned char>(size.x, size.y));
 		impl.m_back_buffer = create_back_buffer(size);
-		assert(impl.m_back_buffer.get() != 0);
+		assert(impl.m_back_buffer.get() != NULL);
 		assert(impl.m_back_buffer->get_width() == size.x);
 		assert(impl.m_back_buffer->get_height() == size.y);
 		terrain_buffer.swap(impl.m_terrain_buffer);
 		shroud_mask.swap(impl.m_shroud_mask);
-		if (back_buffer.get() != 0)
+		if (back_buffer.get() != NULL)
 		{
-			assert(terrain_buffer.get() != 0);
+			assert(terrain_buffer.get() != NULL);
 
 			t_screen_rect new_view_rect(pos, size);
 			t_screen_rect old_view_rect(old_pos, old_size);
@@ -4921,8 +4910,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 			}
 		}
 		else
-			assert(terrain_buffer.get() == 0);
-		back_buffer = 0;
+			assert(terrain_buffer.get() == NULL);
+		back_buffer = NULL;
 		terrain_buffer.reset();
 		shroud_mask.reset();
 		impl.m_origin = t_screen_point(0, 0);
@@ -4990,7 +4979,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	}
 	else
 	{
-		impl.m_back_buffer = 0;
+		impl.m_back_buffer = NULL;
 		impl.m_terrain_buffer.reset();
 		impl.m_shroud_mask.reset();
 		impl.clear_animating_object_ids();
@@ -5023,7 +5012,7 @@ void t_map_renderer::set_num_levels(int level_count)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(get_adventure_map());
 
-	if (internal_map_data != 0)
+	if (internal_map_data != NULL)
 		internal_map_data->set_num_levels(level_count);
 }
 
@@ -5216,7 +5205,7 @@ t_shared_ptr<t_abstract_bitmap<unsigned short> > t_map_renderer::create_back_buf
 {
 	t_impl& impl = *m_impl;
 
-	assert(impl.m_client != 0);
+	assert(impl.m_client != NULL);
 	return impl.m_client->create_back_buffer(size);
 }
 
@@ -5225,7 +5214,7 @@ void t_map_renderer::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 {
 	t_impl& impl = *m_impl;
 
-	assert(impl.m_client != 0);
+	assert(impl.m_client != NULL);
 	impl.m_client->on_rects_dirtied(rects);
 }
 
@@ -5234,7 +5223,7 @@ void t_map_renderer::on_view_moved(int level, t_screen_point const& pos, t_scree
 {
 	t_impl& impl = *m_impl;
 
-	assert(impl.m_client != 0);
+	assert(impl.m_client != NULL);
 	impl.m_client->on_view_moved(level, pos, size);
 }
 

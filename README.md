@@ -10,6 +10,10 @@ This branch, `decomp-complete-3.0`, is where that work happens. It has the
 source with the original addresses, the evidence behind it and the tools that
 compare it with the original.
 
+The [campaign editor](#campaign-editor) is the second program on this branch.
+Its reconstruction is in progress. Both programs compile the same sources
+where they share code, each with its own compiler flags and addresses.
+
 **To read, build or play the game, use
 [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0).**
 
@@ -55,6 +59,55 @@ The second file must be identical to the original as its linker wrote it, and
 the command checks that. Everything it writes is in `build/`, which Git
 ignores.
 
+## Campaign editor
+
+Use your copy of `campaign_editor.exe` from English GOG Complete 3.0.
+You can work on the editor alone in a fresh checkout. For example, compare
+the list box that handles the Delete key with the original function at
+`0x005cb000`.
+
+```sh
+nix develop .#build
+homm4 --image editor init --exe /path/to/campaign_editor.exe
+homm4 --image editor build --fast listbox_with_delete_handler
+homm4 --image editor sema diff 0x005cb000 --summary
+homm4 --image editor status functions --unit listbox_with_delete_handler
+```
+
+`init` also fetches the headers of Objective Toolkit, a library that the
+editor was built with. They belong to its maker and are not in this repository.
+
+<!-- editor-match-score:start -->
+
+[Last checkpoint](config/match_baseline.editor.tsv) for 2,348,616 bytes of code.
+
+| Score                   | Functions exact | Weighted by size |
+| :---------------------- | --------------: | ---------------: |
+| Per-function best (MAX) | 14,301 / 14,301 |          100.00% |
+| Last build (CUR)        | 14,301 / 14,301 |          100.00% |
+
+<!-- editor-match-score:end -->
+
+The [image guide](docs/tooling/images.md) covers shared code, placements
+and checkpoints. `homm4 build --fast UNIT` targets the game by default.
+A full `homm4 build` checks both programs. Use `homm4 build --skip-image editor`
+for a game-only checkout.
+
+To build and link the Windows editor after `init`, run
+
+```sh
+homm4 --image editor build
+homm4 --image editor link
+homm4 --image editor link-diff
+```
+
+The result and the linker's map are in `build/editor/link/`. The editor uses your
+original executable for the two commercial Stingray libraries and binary resources.
+The [link guide](docs/tooling/images.md#linking-the-editor) explains the inputs.
+`homm4 --image editor link --exact` gives the original file, byte for byte, with the
+[decisions LINK is told](config/exact/editor). The function scores
+above cover the compiled sources. They exclude Objective Toolkit and Foundation.
+
 ## Working on a function
 
 Most functions have a claim such as `VA(0x00401450, ...)` with the address of
@@ -89,12 +142,13 @@ wherever both projects have them.
 ## Pinned executables
 
 The tools accept only these versions and check size and SHA-256, which are in
-[config/project.toml](config/project.toml). Only the first one is needed.
+[config/project.toml](config/project.toml). Each program needs its own
+executable. The other releases supply evidence for the game.
 
 | File | Version | Compiler |
 | --- | --- | --- |
 | `heroes4.exe` | Complete 3.0, English, GOG, December 2002 | Visual C++ 6.0 SP5 |
-| `campaign_editor.exe` | The editor of the same release. It has [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete) | Visual C++ 6.0 SP5 |
+| `campaign_editor.exe` | [Campaign editor](#campaign-editor) of the same release. It also has [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete) | Visual C++ 6.0 SP5 |
 | `heroes4.exe` | Complete 3.0, Traditional Chinese: a [second target](docs/matching/second-target.md) | Visual C++ 6.0 without a service pack |
 | `heroes4.exe` | 1.1, Simplified Chinese | Visual C++ 6.0 SP5 |
 | `heroes4.exe` | 2.2, English. It tells `homm4 mac` what changed between the versions | Visual C++ 6.0 SP5 |

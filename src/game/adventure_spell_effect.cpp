@@ -82,7 +82,7 @@ t_screen_point get_base_point(t_animation const& animation)
 
 VA(0x00509310, 0xea)
 t_adventure_spell_effect::t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay)
-	: m_done(true), m_object(object), m_is_underlay(is_underlay)
+	: m_done(true), m_object(object), m_underlay(is_underlay)
 {
 	set_event_recordable(false);
 }
@@ -105,7 +105,7 @@ bool t_adventure_spell_effect::animates() const
 std::auto_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
 {
 	assert(false);
-	return std::auto_ptr<t_abstract_adv_object>(0);
+	return std::auto_ptr<t_abstract_adv_object>(NULL);
 }
 
 VA(0x00509480, 0x3)
@@ -213,7 +213,7 @@ VA(0x00509650, 0x6)
 bool t_adventure_spell_effect::subimage_is_underlay(int subimage) const
 {
 	assert(subimage == 0);
-	return m_is_underlay;
+	return m_underlay;
 }
 
 VA(0x00509660, 0x1e)
@@ -234,27 +234,27 @@ t_map_point_2d t_adventure_spell_effect::get_size() const
 	return t_map_point_2d(1, 1);
 }
 
-bool t_adventure_spell_effect::is_cell_flat(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_cell_flat(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_cell_impassable(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_cell_impassable(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_left_edge_trigger(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_left_edge_trigger(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_right_edge_trigger(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_right_edge_trigger(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& point) const
 {
 	return false;
 }
@@ -262,9 +262,9 @@ bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& cell) const
 VA(0x00509680, 0x187)
 t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(t_adventure_object const& object, bool is_underlay,
                                                                        t_cached_ptr<t_animation> animation)
-	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, 20), m_animation(animation), m_frame(0)
+	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, k_minimum_idle_delay), m_animation(animation), m_frame(0)
 {
-	assert(m_animation.get() != 0);
+	assert(m_animation.get() != NULL);
 }
 
 VA(0x00509910, 0x100)
@@ -277,7 +277,7 @@ void t_adventure_animation_spell_effect::draw_to(unsigned long time, t_screen_re
 
 	t_bitmap_layer const* layer = m_animation->get_frame(m_frame);
 
-	if (layer == 0)
+	if (layer == NULL)
 		return;
 
 	t_screen_point offset = get_base_point(*m_animation);

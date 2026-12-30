@@ -1,7 +1,148 @@
-# Names found by hand that no source line can claim: in the editor these are the functions that a macro of MFC writes,
-# GetMessageMap of BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
+# Names found by hand where the editor has no source definition of its own to claim, including GetMessageMap of
+# BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
 # unit: the unit of a static, or `-` for a name that every unit may use.
+# A function of MFC may have the bytes of others: runtime-map.tsv then has the name of the first one, and the import that
+# the function calls tells which one it is.
 rva	kind	unit	name
+0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
+# SetWindowExtEx through the GDI import at 0x71e130, not OffsetWindowOrgEx.
+0x2c6e31	function	-	?SetWindowExt@CDC@@UAE?AVCSize@@HH@Z
+# The constructor and destructor install the CPtrArray table at 0x7510f8.
+# The deleting destructor calls the latter at 0x6bde9d. The fixed bytes alone also match CUIntArray.
+0x2bde83	function	-	??0CPtrArray@@QAE@XZ
+0x2bde9a	function	-	??_GCPtrArray@@UAEPAXI@Z
+0x2bdeb6	function	-	??1CPtrArray@@UAE@XZ
+# These getters return class records at 0x7510d0, 0x751950 and 0x81dc18, each with its class name.
+0x2da0f2	function	-	?GetRuntimeClass@CPtrArray@@UBEPAUCRuntimeClass@@XZ
+0x2daac8	function	-	?GetRuntimeClass@CPtrList@@UBEPAUCRuntimeClass@@XZ
+0x2dbc93	function	-	?GetRuntimeClass@CObArray@@UBEPAUCRuntimeClass@@XZ
+# Both overloads call GDI's IntersectClipRect through 0x71e140. The library's ExcludeClipRect
+# has the same instructions outside of that field.
+0x2c6f67	function	-	?IntersectClipRect@CDC@@QAEHHHHH@Z
+0x2c6fa9	function	-	?IntersectClipRect@CDC@@QAEHPBUtagRECT@@@Z
+# The copy at 0x4da550 calls LoadBitmapA and CGdiObject::Attach. The library match at 0x6a18d4
+# has the same normalized bytes as another LoadBitmap but calls LoadMenuA and CMenu::Attach.
+0xda550	function	-	?LoadBitmapA@CBitmap@@QAEHI@Z
+0x2a18d4	function	-	?LoadMenuA@CMenu@@QAEHI@Z
 0x1caff0	function	-	?GetMessageMap@t_listbox_with_delete_handler@@MBEPBUAFX_MSGMAP@@XZ
 0x1c2850	function	-	?GetMessageMap@t_focus_rect_static@@MBEPBUAFX_MSGMAP@@XZ
 0x342878	data	-	??_7?$t_typed_import_text_error@Vt_editor_gateway@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@
+# MFC references AfxNewHandler at 0x2d8e1e. Both heap stubs have the game's bytes in shmalloc's order.
+# Their bodies have fewer than eight bytes once the linker's fields are set aside.
+0x2526e0	function	-	?AfxNewHandler@@YAHI@Z
+0x252730	function	-	_malloc
+0x2528b0	function	-	__heapadd
+0x2529d0	function	-	__heapset
+0x11d8f0	function	edit_gateway	?GetMessageMap@t_gateway_properties_dialog@?%C:\Work\campaign_editor\edit_gateway.cpp263443696@@MBEPBUAFX_MSGMAP@@XZ
+0x132d10	function	edit_sign	?GetMessageMap@t_sign_properties_dialog@?%C:\Work\campaign_editor\edit_sign.cpp23079586@@MBEPBUAFX_MSGMAP@@XZ
+0x1ca640	function	-	?GetMessageMap@t_linked_object_link_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x215dc0	function	-	?GetMessageMap@t_patrol_info_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x127f60	function	edit_obelisk_marker	?GetMessageMap@t_marker_properties_dialog@?%C:\Work\campaign_editor\edit_obelisk_marker.cpp114616341@@MBEPBUAFX_MSGMAP@@XZ
+0x12ed60	function	edit_random_altar	?GetMessageMap@t_random_altar_properties_dialog@?%C:\Work\campaign_editor\edit_random_altar.cpp259369759@@MBEPBUAFX_MSGMAP@@XZ
+0x131ec0	function	edit_shrine	?GetMessageMap@t_shrine_properties_dialog_base@?%C:\Work\campaign_editor\edit_shrine.cpp58053648@@MBEPBUAFX_MSGMAP@@XZ
+0x22ba80	function	select_spell	?GetMessageMap@t_select_spell_dialog@?%C:\Work\campaign_editor\select_spell.cpp2894919740@@MBEPBUAFX_MSGMAP@@XZ
+0x22b610	function	select_skill	?GetMessageMap@t_select_skill_dialog@?%C:\Work\campaign_editor\select_skill.cpp720025175@@MBEPBUAFX_MSGMAP@@XZ
+0x1be3e0	function	enter_string	?GetMessageMap@t_enter_string_dialog@?%C:\Work\campaign_editor\enter_string.cpp13275952@@MBEPBUAFX_MSGMAP@@XZ
+0x1fff60	function	-	?GetMessageMap@t_named_event_list_dialog_base@@MBEPBUAFX_MSGMAP@@XZ
+0x990e0	function	create_editor_artifact	?GetMessageMap@t_artifact_dialog@?%C:\Work\campaign_editor\create_editor_artifact.cpp15710444@@MBEPBUAFX_MSGMAP@@XZ
+0x51c00	function	-	?GetMessageMap@t_artifact_list_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x1195a0	function	edit_creature_stack	?GetMessageMap@t_creature_stack_properties_dialog@?%C:\Work\campaign_editor\edit_creature_stack.cpp1819411640@@MBEPBUAFX_MSGMAP@@XZ
+0x131a30	function	edit_school	?GetMessageMap@t_school_properties_dialog@?%C:\Work\campaign_editor\edit_school.cpp692920925@@MBEPBUAFX_MSGMAP@@XZ
+0x54fc0	function	bad_type_dialog	?GetMessageMap@t_bad_type_in_file_dialog@?%C:\Work\campaign_editor\bad_type_dialog.cpp291071304@@MBEPBUAFX_MSGMAP@@XZ
+0x247360	function	-	?GetMessageMap@t_timed_event_list_dialog_base@@MBEPBUAFX_MSGMAP@@XZ
+0x1bf0f0	function	-	?GetMessageMap@t_eraser_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x1bd970	function	-	?GetMessageMap@t_elevation_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x217660	function	-	?GetMessageMap@t_portrait_control@@MBEPBUAFX_MSGMAP@@XZ
+0x130300	function	edit_random_monster	?GetMessageMap@t_strength_page_base@?%C:\Work\campaign_editor\edit_random_monster.cpp1904525166@@MBEPBUAFX_MSGMAP@@XZ
+0x4ef90	function	-	?GetMessageMap@t_army_troops_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x22c90	function	-	??_GCMenu@@UAEPAXI@Z
+0x22cb0	function	-	??1CMenu@@UAE@XZ
+0x4f240	function	-	??_GCDragListBox@@UAEPAXI@Z
+0x107060	function	edit_army	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_army.cpp1356331200@@MBEPBUAFX_MSGMAP@@XZ
+0x115940	function	edit_carryover_hero	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_carryover_hero.cpp2520515643@@MBEPBUAFX_MSGMAP@@XZ
+0x1246e0	function	edit_hero	?GetMessageMap@t_skills_page@?%C:\Work\campaign_editor\edit_hero.cpp240027684@@MBEPBUAFX_MSGMAP@@XZ
+0xf05f0	function	edit_adventure_map	?GetMessageMap@t_player_page@?%C:\Work\campaign_editor\edit_adventure_map.cpp1783128267@@MBEPBUAFX_MSGMAP@@XZ
+0xf1530	function	edit_adventure_map	?GetMessageMap@t_teams_page@?%C:\Work\campaign_editor\edit_adventure_map.cpp1783128267@@MBEPBUAFX_MSGMAP@@XZ
+0x1c1b90	function	-	?GetMessageMap@t_fixed_size_control_bar@@MBEPBUAFX_MSGMAP@@XZ
+0xdcc20	function	-	?GetMessageMap@t_docking_frame@@MBEPBUAFX_MSGMAP@@XZ
+0x1c22c0	function	-	?GetMessageMap@t_fixed_size_docking_frame@@MBEPBUAFX_MSGMAP@@XZ
+0x20e3c0	function	-	?GetMessageMap@t_obstacle_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x31e094	data	-	__imp__CreateMappedBitmap@20
+0x928d0	function	-	?GetMessageMap@t_child_frame@@MBEPBUAFX_MSGMAP@@XZ
+0xdc600	function	-	?GetMessageMap@t_mini_dock_frame_window@@MBEPBUAFX_MSGMAP@@XZ
+0x2cad96	function	-	?CalcFixedLayout@CControlBar@@UAE?AVCSize@@HH@Z
+0x28c43c	function	-	?begin_client_edges@SECDockBar@@QAEXXZ
+0x28c0ac	function	-	?begin_splitters@SECDockBar@@QAEXXZ
+0x356ed8	data	-	?classSECCustomToolBar@SECCustomToolBar@@2UCRuntimeClass@@B
+0x355700	data	-	?classSECWorkbook@SECWorkbook@@2UCRuntimeClass@@B
+0x28c455	function	-	?end_client_edges@SECDockBar@@QAEXXZ
+0x28c0c5	function	-	?end_splitters@SECDockBar@@QAEXXZ
+0x45a4e8	data	-	?g_sec_shows_tabs@@3HA
+0x41c890	data	-	?m_bOptimizedRedrawEnabled@SECControlBar@@2HA
+0x28c686	function	-	?get_next_visible_bar@SECDockBar@@QAEPAVCControlBar@@H@Z
+0x28f6fd	function	-	?redraw_rows_from@SECDockBar@@QAEXH@Z
+0x3567fc	data	-	?s_edge_height@SECDockBar@@2HB
+0x3567f8	data	-	?s_edge_width@SECDockBar@@2HB
+0x3567f4	data	-	?s_splitter_height@SECDockBar@@2HB
+0x3567f0	data	-	?s_splitter_width@SECDockBar@@2HB
+0x28c72e	function	-	?sec_reposition_window@@YGXPAUAFX_SIZEPARENTPARAMS@@PAUHWND__@@PBUtagRECT@@I@Z
+0x70430	function	campaign_editor	?GetMessageMap@t_splash_window@?%C:\Work\campaign_editor\campaign_editor.cpp2188111287@@MBEPBUAFX_MSGMAP@@XZ
+0x1cb600	function	-	?GetMessageMap@t_main_frame@@MBEPBUAFX_MSGMAP@@XZ
+0x285b26	function	-	??0SECWorkbook@@QAE@XZ
+0x285c39	function	-	??1SECWorkbook@@UAE@XZ
+0x2866ed	function	-	?SetWorkbookMode@SECWorkbook@@QAEXH@Z
+0x287ba3	function	-	?EnableDocking@SECMDIFrameWnd@@QAEXKK@Z
+0x28a0ef	function	-	?OnCreate@SECMDIFrameWnd@@IAEHPAUtagCREATESTRUCTA@@@Z
+0x28a4fc	function	-	?LoadFrame@SECMDIFrameWnd@@UAEHIKPAVCWnd@@PAUCCreateContext@@@Z
+0x28a726	function	-	?EnableBmpMenus@SECMDIFrameWnd@@QAEXHH@Z
+0x292e63	function	-	?CommandToIndex@SECCustomToolBar@@QBEHI@Z
+0x29b094	function	-	??0SECMDIMenuBar@@QAE@XZ
+0x29c392	function	-	?SetMenuInfo@SECToolBarManager@@QAAHHIZZ
+0x29c596	function	-	??0SECToolBarManager@@QAE@PAVCFrameWnd@@0@Z
+0x29c7ce	function	-	?DefineDefaultToolBar@SECToolBarManager@@QAEXIABVCString@@IAAIAAPAIKIIHH@Z
+0x29c888	function	-	?EnableCoolLook@SECToolBarManager@@QAEXHK@Z
+0x29c8d3	function	-	?SetButtonMap@SECToolBarManager@@QAEXPBUSECBtnMapEntry@@@Z
+0x29c8e1	function	-	?LoadToolBarResource@SECToolBarManager@@QAEHII@Z
+0x29d9ba	function	-	??0SECToolBarCmdPage@@QAE@II@Z
+0x29da11	function	-	??1SECToolBarCmdPage@@UAE@XZ
+0x29dac9	function	-	?DefineBtnGroup@SECToolBarCmdPage@@QAEXPBDHPAI@Z
+0x29db71	function	-	?add_menu_group@SECToolBarCmdPage@@QAEXPBD@Z
+0x29dd08	function	-	?SetManager@SECToolBarCmdPage@@QAEXPAVSECToolBarManager@@@Z
+0x29ebc0	function	-	?SetManager@SECToolBarsBase@@QAEXPAVSECToolBarManager@@@Z
+0x29f62f	function	-	??0SECToolBarsPage@@QAE@XZ
+0x29f696	function	-	??1SECToolBarsPage@@UAE@XZ
+0x2cef64	function	-	?SetPaneInfo@SECStatusBar@@QAEXHIIH@Z
+0x2db7cc	function	-	??0SECStatusBar@@QAE@XZ
+0x2db863	function	-	?Create@SECStatusBar@@QAEHPAVCWnd@@KI@Z
+0x2db923	function	-	?SetIndicators@SECStatusBar@@QAEHPBIH@Z
+0x29d8f6	function	-	?GetMessageMap@SECToolBarSheet@@MBEPBUAFX_MSGMAP@@XZ
+0x3475c0	data	-	??_7SECToolBarSheet@@6B@
+0x1d1770	function	-	?bound_handler@@YI?AVt_handler@@AAVt_main_frame@@P82@AEXXZ@Z
+0x1cdd90	function	-	??1SECToolBarSheet@@UAE@XZ
+0x1cdd70	function	-	??_GSECToolBarSheet@@UAEPAXI@Z
+0x2152c0	function	-	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z
+0x2152d0	function	-	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z
+0x2152f0	function	-	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z
+# The secondary vftable at 0x71f000 of t_ptr_cache_data<t_adv_actor_model_definition> points here.
+# The thunk subtracts 16 and goes to 0x419f10. The next one at 0x41a130 goes to 0x41a010 instead.
+0x1a120	function	-	??_E?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@WBA@AEPAXI@Z
+# Unwinding t_map_window::t_impl at 0x710718 adds 0x1c for this base and jumps here. The
+# only store restores its vftable at 0x747bd0. The destructor is shared with the game.
+0x1e6100	function	-	??1t_map_renderer_client@@IAE@XZ
+# The cleanup at 0x7107b9 destroys make_pair's result at ebp-0x58. The next cleanup
+# destroys the copy with a const key at ebp-0x44 through 0x5e62f0.
+0x1e6240	function	-	??1?$pair@Ut_map_key@?%c:\work\campaign_editor\map_window.cpp@@V?$t_shared_ptr@Vt_internal_map_data@map_window_details@@@@@std@@QAE@XZ
+# The bad_cast catchable type at 0x7c5160 identifies this copy constructor at +0x18.
+0x1d17d0	function	-	??0bad_cast@@QAE@ABV0@@Z
+# SECControlBar's BEGIN_MESSAGE_MAP points back to the base class table in MFC.
+0x350bc0	data	-	?messageMap@CControlBar@@1UAFX_MSGMAP@@B
+# Both functions of town_properties have the same code and only their texts tell them apart. The first one reads the texts
+# from "Haven.town" (0x8153e4) to "Stronghold.town", the second one those from "Life.town" (0x81542c) to "Might.town". So they
+# stand in the order of the source, and nine of the ten calls go to the second one.
+0x247570	function	-	?get_town_type_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z
+0x2479c0	function	-	?get_alignment_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z
+# What t_editor_adventure_map::import_text throws at the end: the constructor has all bytes of ours, and the destructor in the
+# description of the thrown object is that of the same class (0x4b1480). Without these rows they have a place only while
+# import_text itself is exact.
+0x14c870	function	-	??0?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@QAE@ABV0@@Z
+0x3aee18	data	-	__TI4?AV?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@

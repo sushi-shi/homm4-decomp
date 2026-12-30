@@ -5,7 +5,7 @@
 
 VA(0x00647dd0, 0xb4)
 t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int player_number, int movement)
-	: m_movement(movement), m_map(map), m_player_number(player_number)
+	: m_movement(movement), m_map(map), m_owner_number(player_number)
 {
 }
 
@@ -14,14 +14,14 @@ t_adventure_frame* t_creature_array_wrapper::get_adventure_frame() const
 {
 	t_adventure_map* map = get_map();
 
-	if (map != 0)
+	if (map != NULL)
 	{
 		t_adventure_map_window* window = map->get_map_window();
 
-		if (window != 0)
+		if (window != NULL)
 			return window->get_frame();
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x00647f10, 0x4)
@@ -44,7 +44,7 @@ int t_creature_array_wrapper::get_max_movement(bool at_sea) const
 VA(0x00647f30, 0x4)
 int t_creature_array_wrapper::get_owner_number() const
 {
-	return m_player_number;
+	return m_owner_number;
 }
 
 VA(0x00647f40, 0x24)

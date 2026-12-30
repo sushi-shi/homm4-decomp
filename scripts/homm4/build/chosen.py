@@ -25,11 +25,11 @@ import struct
 from pathlib import Path
 from typing import NamedTuple
 
-from homm4.core import coff
+from homm4.build import vendor
+from homm4.core import coff, image
 from homm4.core.exact_link import ASSOCIATIVE, INITIALIZER
-from homm4.core.project import SPEC, directx, find_ci, toolchain
 
-DEFAULT = ("LIBCMT.LIB", "OLDNAMES.LIB", "LIBCPMT.LIB")     # what the objects name themselves, behind those of the command line
+DEFAULTLIB = re.compile(rb'[/-]defaultlib:("[^"]+"|[^\s\0]+)', re.I)
 ENTRY = "_WinMainCRTStartup"                    # LINK looks for the entry point last
 IMPORT = b"\0\0\xff\xff"                        # the short form of an import: it defines the name and `__imp_` of it
 INCLUDE = re.compile(rb"[/-]include:(\S+)", re.I)
@@ -45,21 +45,38 @@ class Listed(NamedTuple):
     relocations: int
 
 
+def defaults(data: bytes) -> list[str]:
+    """The libraries that this object requests, in directive order. A name can omit the extension."""
+    if data[:2] != b"\x4c\x01" or b".drectve" not in data:
+        return []
+    names = []
+    for section in coff.Coff.parse(data, "default libraries").sections:
+        if section.name == ".drectve":
+            for value in DEFAULTLIB.findall(section.data):
+                name = value.strip(b'"').decode("latin-1").lower()
+                names.append(name if name.endswith(".lib") else name + ".lib")
+    return names
+
+
 def wanted(data: bytes) -> tuple[list[str], list[str]]:
     """The names that an object or the member of a library needs, in LINK's order, and those that it defines."""
     if data[:4] == IMPORT:
         name, library = (part.decode("latin-1") for part in data[20:].split(b"\0")[:2])
         return ["__IMPORT_DESCRIPTOR_" + library.rsplit(".", 1)[0]], [name, "__imp_" + name]
-    if data[:2] != b"\x4c\x01":
+    # OLDNAMES members have no machine and one empty section. Their weak
+    # symbols request the actual runtime functions in a later library pass.
+    if data[:2] != b"\x4c\x01" and data[:4] != b"\0\0\1\0":
         return [], []
-    object_ = coff.Coff.parse(data, "a member")
+    object_ = coff.Coff.parse(data, "a member", neutral=True)
     needs = [match.decode("latin-1") for match in INCLUDE.findall(data)] if b"include:" in data.lower() else []
     defines = []
     for symbol in object_.symbols:
-        if symbol.storage == coff.WEAK or symbol.storage == coff.EXTERNAL and symbol.section == 0 and symbol.value == 0:
+        if symbol.storage == coff.EXTERNAL and symbol.section == 0 and symbol.value == 0:
             needs.append(symbol.name)
-        elif symbol.storage == coff.EXTERNAL:
+        elif symbol.storage == coff.EXTERNAL or symbol.storage == coff.WEAK and data[:2] == b"\0\0":
             defines.append(symbol.name)
+        elif symbol.storage == coff.WEAK:
+            needs.append(symbol.name)
     return needs, defines
 
 
@@ -90,22 +107,20 @@ class Library:
 
 def command_line(folder: Path) -> tuple[list[tuple[str, bytes]], list[Path]]:
     """The objects that LINK is given, and the libraries in the order in which it searches them."""
-    tree = toolchain(SPEC["toolchain"]["default"]) / "lib"
+    response = image.filename(".rsp")
     objects, libraries = [], []
-    for line in (folder / "heroes4.rsp").read_text().split():
+    for line in (folder / response).read_text().split():
         path = Path(line.strip('"').replace("\\", "/"))
         if path.suffix.lower() == ".obj":
             objects.append((path.stem, (folder / path).read_bytes()))
         elif path.suffix.lower() == ".lib":
             libraries.append(path.name)
-    found = []
-    for name in (*libraries, *DEFAULT):
-        own = [path for path in folder.iterdir() if path.name.lower() == name.lower()]
-        try:
-            found.append(own[0] if own else find_ci(tree, name))
-        except FileNotFoundError:
-            found.append(find_ci(directx() / "lib", name))
-    return objects, found
+    files = {path.name.lower(): path for place in reversed([folder, *vendor.places()]) for path in place.iterdir()}
+    # A short import has no code sections to sort. Some of the SDK's
+    # import libraries also contain ordinary objects that do contribute.
+    names = [name.lower() for name in libraries]
+    names.extend(name for _, data in objects for name in defaults(data))
+    return objects, [files[name] for name in dict.fromkeys(names)]
 
 
 def taken(objects: list[tuple[str, bytes]], libraries: list[Path]) -> list[tuple[str, bytes]]:
@@ -125,6 +140,9 @@ def taken(objects: list[tuple[str, bytes]], libraries: list[Path]) -> list[tuple
     known.add(ENTRY)
     open_.append(ENTRY)
     shelves = [Library(path) for path in libraries]
+    folders = list(dict.fromkeys(path.parent for path in libraries))
+    files = {path.name.lower(): path for folder in reversed(folders) for path in folder.iterdir()}
+    found = {path.name.lower() for path in libraries}
     while True:
         before = len(members)
         for library in shelves:
@@ -138,6 +156,11 @@ def taken(objects: list[tuple[str, bytes]], libraries: list[Path]) -> list[tuple
                 member, data = library.member(offset)
                 members.append((f"{library.name}/{member}", data))
                 read(data)
+                # For example, only a member of MFC asks for CTL3D32S.
+                for requested in defaults(data):
+                    if requested not in found:
+                        shelves.append(Library(files[requested]))
+                        found.add(requested)
         if len(members) == before:
             return members
 

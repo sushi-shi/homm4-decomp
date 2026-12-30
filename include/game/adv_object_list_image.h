@@ -25,7 +25,7 @@ class t_town;
 class t_adv_object_list_image
 {
 public:
-	enum t_mode // the names are ours
+	enum t_mode // the names of the values are ours
 	{
 		k_mode_small,
 		k_mode_large

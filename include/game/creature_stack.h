@@ -45,7 +45,11 @@ struct t_timed_bonus : public t_temporary_bonus
 	int time;
 }; // SIZE(t_timed_bonus, 0x18)
 
+int const k_basic_terrain_cost = 100; // of a step of an army on grass, on a dirt road or at sea
+
 int get_terrain_cost(t_terrain_type terrain); // of a step of an army
+
+int const k_front_of_backpack = 32000; // a place for add_to_backpack: what lies behind the end goes to the front
 
 class t_creature_stack : public t_counted_object, public t_abstract_creature
 {
@@ -183,7 +187,7 @@ public:
 		m_raw_adventure_movement_left = movement;
 	}
 
-	t_creature* get_creature() // 0 for heroes
+	t_creature* get_creature() // NULL for heroes
 	{
 		return const_cast<t_creature*>(get_const_creature());
 	}

@@ -104,7 +104,7 @@ bool t_global_player_filtered_event::write(std::streambuf& stream) const
 VA(0x00726960, 0x5d)
 bool t_global_player_filtered_event::ownership_test(t_player const* player) const
 {
-	assert(player != 0);
+	assert(player != NULL);
 	if (player->is_computer())
 	{
 		if (!m_computer_players)

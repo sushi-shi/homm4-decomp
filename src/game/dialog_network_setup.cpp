@@ -140,7 +140,7 @@ t_network_setup::t_network_setup(t_window* parent)
 }
 
 VA(0x006dcec0, 0x1ef)
-t_network_setup::t_network_setup(t_window* parent, t_map_header const& header, std::string const& file_name,
+t_network_setup::t_network_setup(t_window* parent, t_map_header const& header, std::string const& player_name,
                                  bool shows_address)
 	: t_window(k_invisible, parent), m_is_host(true), m_is_saved_game(false), m_shows_address(shows_address)
 {
@@ -149,7 +149,7 @@ t_network_setup::t_network_setup(t_window* parent, t_map_header const& header, s
 }
 
 VA(0x006dd0b0, 0x1f0)
-t_network_setup::t_network_setup(t_window* parent, t_saved_game_header const& header, std::string const& file_name,
+t_network_setup::t_network_setup(t_window* parent, t_saved_game_header const& header, std::string const& player_name,
                                  bool shows_address)
 	: t_window(k_invisible, parent), m_is_host(true), m_is_saved_game(true), m_shows_address(shows_address)
 {
@@ -172,10 +172,10 @@ void t_network_setup::initialize(t_window* parent)
 		m_host_id = 0;
 	m_player_count = 0;
 	m_difficulty = k_difficulty_intermediate;
-	m_local_panel = 0;
-	m_turn_limit_scrollbar = 0;
-	m_game_type_icon = 0;
-	m_guards_button = 0;
+	m_local_panel = NULL;
+	m_turn_limit_scrollbar = NULL;
+	m_game_type_icon = NULL;
+	m_guards_button = NULL;
 
 	t_screen_rect rect;
 	t_screen_rect parent_rect;
@@ -204,7 +204,7 @@ void t_network_setup::begin(t_button* button)
 
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 	peer->lock(true);
 
@@ -223,7 +223,7 @@ void t_network_setup::begin(t_button* button)
 		{
 			t_player_panel& panel = m_panels[i];
 
-			if (panel.is_taken() && panel.is_ready() && panel.get_network_id() == it->first)
+			if (panel.is_human() && panel.is_ready() && panel.get_network_id() == it->first)
 			{
 				is_ready = true;
 				break;
@@ -281,7 +281,7 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	m_map_name_window->set_text(header.name);
 	set_difficulty(m_difficulty);
 
@@ -345,9 +345,9 @@ void t_network_setup::set_map_header(t_map_header const& header)
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	m_map_name_window->set_text(header.map_name);
-	set_difficulty(header.difficulty);
+	set_difficulty(header.player_difficulty);
 	set_guards_move(header.guards_can_move);
 
 	std::string text;
@@ -457,10 +457,10 @@ void t_network_setup::create_game_type_icon()
 {
 	t_help_block const& help = get_help_block("multiplayer_setup");
 
-	if (m_game_type_icon != 0)
+	if (m_game_type_icon != NULL)
 	{
 		m_game_type_icon->close();
-		m_game_type_icon = 0;
+		m_game_type_icon = NULL;
 	}
 	if (m_is_saved_game)
 	{
@@ -507,11 +507,11 @@ void t_network_setup::create_controls()
 	m_guards_button = new t_toggle_button(k_guards_button.get(), rect.top_left(), this, false, "");
 	set_help(m_guards_button, shared_help, "guards_released");
 	rect = m_bitmaps->find("Left_Arrow")->get_rect() + m_offset;
-	m_easier_button = new t_button(k_left_button.get(), rect.top_left(), this, "");
-	set_help(m_easier_button, help, "difficulty_easier");
+	m_decrease_difficulty_button = new t_button(k_left_button.get(), rect.top_left(), this, "");
+	set_help(m_decrease_difficulty_button, help, "difficulty_easier");
 	rect = m_bitmaps->find("Right_Arrow")->get_rect() + m_offset;
-	m_harder_button = new t_button(k_right_button.get(), rect.top_left(), this, "");
-	set_help(m_harder_button, help, "difficulty_harder");
+	m_increase_difficulty_button = new t_button(k_right_button.get(), rect.top_left(), this, "");
+	set_help(m_increase_difficulty_button, help, "difficulty_harder");
 	new t_bitmap_layer_window(m_bitmaps->find("Player_Difficulty_Box"), t_screen_point(0, 0), this);
 	rect = m_bitmaps->find("Player_Difficulty")->get_rect() + m_offset;
 	m_difficulty_icon = new t_bitmap_group_window(k_difficulty_icons.get(), rect.top_left(), 0, this);
@@ -531,9 +531,9 @@ void t_network_setup::create_controls()
 		t_handler_1<t_button*> handler;
 
 		handler = bound_handler(*this, &t_network_setup::increase_difficulty);
-		m_harder_button->set_click_handler(handler);
+		m_increase_difficulty_button->set_click_handler(handler);
 		handler = bound_handler(*this, &t_network_setup::decrease_difficulty);
-		m_easier_button->set_click_handler(handler);
+		m_decrease_difficulty_button->set_click_handler(handler);
 		handler = bound_handler(*this, &t_network_setup::guards_clicked);
 		m_guards_button->set_click_handler(handler);
 		handler = bound_handler(*this, &t_network_setup::password_clicked);
@@ -551,8 +551,8 @@ void t_network_setup::create_controls()
 	}
 	else
 	{
-		m_harder_button->set_visible(false);
-		m_easier_button->set_visible(false);
+		m_increase_difficulty_button->set_visible(false);
+		m_decrease_difficulty_button->set_visible(false);
 		m_guards_button->set_locked(true);
 		m_password_button->set_locked(true);
 	}
@@ -657,7 +657,7 @@ void t_network_setup::turn_limit_scrollbar_move(t_scrollbar* scrollbar, int posi
 VA(0x006e0f70, 0x188)
 void t_network_setup::increase_difficulty(t_button* button)
 {
-	m_easier_button->enable(true);
+	m_decrease_difficulty_button->enable(true);
 	if (m_difficulty != k_difficulty_count - 1)
 		enum_incr(m_difficulty);
 	set_difficulty(m_difficulty);
@@ -667,13 +667,13 @@ void t_network_setup::increase_difficulty(t_button* button)
 	put(*message, m_difficulty);
 	get_network_manager()->send(0, message);
 	if (m_difficulty == k_difficulty_count - 1)
-		m_harder_button->enable(false);
+		m_increase_difficulty_button->enable(false);
 }
 
 VA(0x006e1100, 0x187)
 void t_network_setup::decrease_difficulty(t_button* button)
 {
-	m_harder_button->enable(true);
+	m_increase_difficulty_button->enable(true);
 	if (m_difficulty != k_difficulty_novice)
 		enum_decr(m_difficulty);
 	set_difficulty(m_difficulty);
@@ -683,7 +683,7 @@ void t_network_setup::decrease_difficulty(t_button* button)
 	put(*message, m_difficulty);
 	get_network_manager()->send(0, message);
 	if (m_difficulty == k_difficulty_novice)
-		m_easier_button->enable(false);
+		m_decrease_difficulty_button->enable(false);
 }
 
 VA(0x006e1290, 0x154)
@@ -747,7 +747,7 @@ void t_network_setup::update_begin_button()
 {
 	if (!m_is_host)
 		return;
-	if (m_local_panel == 0)
+	if (m_local_panel == NULL)
 	{
 		m_begin_button->enable(false);
 		return;
@@ -756,7 +756,7 @@ void t_network_setup::update_begin_button()
 	{
 		t_player_panel& panel = m_panels[i];
 
-		if (panel.is_taken() && !panel.is_ready())
+		if (panel.is_human() && !panel.is_ready())
 		{
 			m_begin_button->enable(false);
 			return;
@@ -786,7 +786,7 @@ void t_network_setup::lock_free_panels(bool locked)
 	{
 		t_player_panel& panel = m_panels[i];
 
-		if (panel.can_be_human() && !panel.is_taken())
+		if (panel.can_be_human() && !panel.is_human())
 		{
 			panel.get_human_button()->set_locked(locked);
 			panel.set_name_dimmed(locked);
@@ -798,7 +798,7 @@ void t_network_setup::lock_free_panels(bool locked)
 VA(0x006e1a20, 0x5c7)
 void t_network_setup::human_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0)
+	if (m_local_panel == NULL)
 	{
 		if (!m_is_host)
 		{
@@ -811,7 +811,7 @@ void t_network_setup::human_clicked(int index, t_button* button)
 		}
 		m_local_panel = &m_panels[index];
 		m_local_panel->set_network_id(get_network_manager()->get_local_player_id());
-		m_local_panel->set_taken(true);
+		m_local_panel->set_human(true);
 		lock_free_panels(true);
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
@@ -830,15 +830,15 @@ void t_network_setup::human_clicked(int index, t_button* button)
 	*message << index;
 	*message << false;
 	get_network_manager()->send(0, message);
-	m_local_panel->set_taken(false);
-	m_local_panel = 0;
+	m_local_panel->set_human(false);
+	m_local_panel = NULL;
 	lock_free_panels(false);
 }
 
 VA(0x006e1ff0, 0x1b1)
 void t_network_setup::next_alignment_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0 || &m_panels[index] != m_local_panel)
+	if (m_local_panel == NULL || &m_panels[index] != m_local_panel)
 		return;
 	m_local_panel->next_alignment();
 
@@ -852,7 +852,7 @@ void t_network_setup::next_alignment_clicked(int index, t_button* button)
 VA(0x006e21b0, 0x1b1)
 void t_network_setup::previous_alignment_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0 || &m_panels[index] != m_local_panel)
+	if (m_local_panel == NULL || &m_panels[index] != m_local_panel)
 		return;
 	m_local_panel->previous_alignment();
 
@@ -880,7 +880,7 @@ void t_network_setup::set_turn_limit(int index)
 	else
 		text = k_text_no_time_limit;
 	m_turn_limit_window->set_text(text);
-	if (m_turn_limit_scrollbar != 0)
+	if (m_turn_limit_scrollbar != NULL)
 		m_turn_limit_scrollbar->set_position(m_turn_limit_index);
 }
 
@@ -902,20 +902,20 @@ void t_network_setup::set_guards_move(bool guards_move)
 	t_help_block const& help = get_help_block("shared");
 
 	m_guards_move = guards_move;
-	if (m_guards_button != 0)
+	if (m_guards_button != NULL)
 		set_pressed(m_guards_button, guards_move);
 	if (m_guards_move)
 	{
 		m_guards_window->set_text(k_text_guards_move);
 		set_help(m_guards_window, help, "guards_pressed");
-		if (m_guards_button != 0)
+		if (m_guards_button != NULL)
 			set_help(m_guards_button, help, "guards_pressed");
 	}
 	else
 	{
 		m_guards_window->set_text(k_text_guards_dont_move);
 		set_help(m_guards_window, help, "guards_released");
-		if (m_guards_button != 0)
+		if (m_guards_button != NULL)
 			set_help(m_guards_button, help, "guards_released");
 	}
 }
@@ -1158,7 +1158,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 
 	case k_message_begin_game:
-		begin(0);
+		begin(NULL);
 		return true;
 
 	case k_message_player_name:
@@ -1170,6 +1170,9 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
+// Evidence: receive_name() has a copy of it. The game asks there whether the address of a panel
+// that it has just found is NULL, which only the answer of a function explains; with the loop
+// written out the function is 92.54.
 t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
 {
 	for (int i = 0; i < m_player_count; i++)
@@ -1179,7 +1182,7 @@ t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
 		if (panel.get_network_id() == id)
 			return &panel;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x006e5050, 0x163)
@@ -1188,7 +1191,7 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 	unsigned long   id = message->get_sender_id();
 	t_player_panel* panel = find_panel(id);
 
-	if (panel == 0)
+	if (panel == NULL)
 		return;
 
 	std::string name;
@@ -1199,6 +1202,9 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 
 // Retail bug: nothing calls update_begin_button() here. If the only player who was not ready
 // leaves or is kicked, the host still cannot begin until somebody clicks on "ready" again.
+//
+// Evidence: this one does not call find_panel(). Its copy would ask here, too, whether the address
+// is NULL, and the game does not.
 VA(0x006e51c0, 0xaf)
 void t_network_setup::remove_player(unsigned long id)
 {
@@ -1209,11 +1215,11 @@ void t_network_setup::remove_player(unsigned long id)
 		if (panel.get_network_id() == id)
 		{
 			panel.set_ready(false);
-			panel.set_taken(false);
+			panel.set_human(false);
 			break;
 		}
 	}
-	lock_free_panels(m_local_panel != 0);
+	lock_free_panels(m_local_panel != NULL);
 }
 
 VA(0x006e5270, 0x1c6)
@@ -1221,7 +1227,7 @@ void t_network_setup::update_player_list()
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 	peer->lock(true);
 
@@ -1264,12 +1270,12 @@ void t_network_setup::store_player_setup()
 			t_player_setup* setup = m_player_setup;
 
 			m_panels[i + 1].get_setup(*setup);
-			for (i = 1; i < k_panel_count; i++)
+			for (int j = 1; j < k_panel_count; j++)
 			{
-				if (m_panels[i].get_network_id() != local_id)
+				if (m_panels[j].get_network_id() != local_id)
 				{
 					setup++;
-					m_panels[i].get_setup(*setup);
+					m_panels[j].get_setup(*setup);
 				}
 			}
 			return;
@@ -1325,13 +1331,19 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr);
 }
 
+// Evidence: the message is read through a plain pointer, as send_setup() writes it. With the
+// counted pointer in its place the function has other calls (90.05).
+//
+// Chosen for the match, not proven: the name for the panel in the last loop, which is written like
+// the loop above it. With `m_panels[i].set_visible(false);` in both loops that hide panels the
+// function costs 6 to 32 tuples too little, with both compilers. The name can stand in either loop.
 VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
 	t_network_message* message = message_ptr;
 	bool               is_password_protected;
 
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	if (!read_string16(*message, m_map_name))
 		return false;
 	m_map_name_window->set_text(m_map_name);
@@ -1357,11 +1369,7 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	if (m_player_count == 0)
 	{
 		for (int i = 1; i <= k_last_panel; i++)
-		{
-			t_player_panel& panel = m_panels[i];
-
-			panel.set_visible(false);
-		}
+			m_panels[i].set_visible(false);
 		return true;
 	}
 	for (int i = 0; i < m_player_count; i++)
@@ -1398,10 +1406,10 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 
 	t_player_panel& panel = m_panels[index];
 
-	if (panel.can_be_human() && !panel.is_taken())
+	if (panel.can_be_human() && !panel.is_human())
 	{
 		panel.set_network_id(message->get_sender_id());
-		panel.set_taken(taken);
+		panel.set_human(taken);
 
 		t_counted_ptr<t_network_message> reply = new t_network_message(k_message_position);
 
@@ -1431,15 +1439,15 @@ void t_network_setup::receive_position(t_counted_ptr<t_network_message> message)
 	bool            is_local = id == get_network_manager()->get_local_player_id();
 
 	panel.set_network_id(id);
-	panel.set_taken(taken);
-	if (m_local_panel != 0)
+	panel.set_human(taken);
+	if (m_local_panel != NULL)
 		panel.set_human_button_locked(true);
 	if (is_local)
 	{
-		m_local_panel = taken ? &panel : 0;
+		m_local_panel = taken ? &panel : NULL;
 		lock_free_panels(taken);
 	}
-	else if (m_local_panel != 0)
+	else if (m_local_panel != NULL)
 		panel.set_human_button_locked(true);
 	update_begin_button();
 }

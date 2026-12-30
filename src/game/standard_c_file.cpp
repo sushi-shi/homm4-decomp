@@ -6,7 +6,7 @@ VA(0x00874290, 0x2a)
 t_standard_c_file::t_standard_c_file()
 {
 	m_state = k_file_closed;
-	m_file = 0;
+	m_file = NULL;
 }
 
 VA(0x008742e0, 0x7a)
@@ -22,7 +22,7 @@ bool t_standard_c_file::open(char const* name, char const* mode)
 
 	close();
 	file = fopen(name, mode);
-	if (file == 0)
+	if (file == NULL)
 		return false;
 	m_state = k_file_open;
 	m_file = file;
@@ -35,7 +35,7 @@ bool t_standard_c_file::close()
 	if (m_state == k_file_open && fclose(m_file) != 0)
 		return false;
 	m_state = k_file_closed;
-	m_file = 0;
+	m_file = NULL;
 	return true;
 }
 
@@ -83,5 +83,5 @@ unsigned long t_standard_c_file::write(void const* data, unsigned long size, uns
 
 char* t_standard_c_file::get_file_handle()
 {
-	return 0;
+	return NULL;
 }

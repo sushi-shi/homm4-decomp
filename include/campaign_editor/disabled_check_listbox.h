@@ -13,7 +13,7 @@ public:
 
 	int  get_checked_count();
 	int  get_disabled_count();
-	BOOL is_checked(int index);
+	bool is_checked(int index);
 	bool is_disabled(int index);
 	void set_checked(int index);
 	void set_disabled(int index);

@@ -24,7 +24,7 @@ public:
 		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(predicate, allocator)
 	{
 	}
-	// Chosen for the match, not proven: this constructor. Nobody calls it.
+	// FLAGGED FOR CLEANUP (accepted for 100%): this constructor. Nobody calls it.
 	//
 	// Evidence: for the copy that t_player::get_caravans() gives, the original and the debug build
 	// have the copy of this class, that of the multiset (0x004e7d20, 0x004af640) and then the two

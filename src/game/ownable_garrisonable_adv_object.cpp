@@ -10,6 +10,7 @@
 #include "army.h"
 #include "dialog_garrison.h"
 #include "enum_operators.h"
+#include "map_version.h"
 #include "music.h"
 #include "player.h"
 #include "script_context.h"
@@ -27,8 +28,14 @@
 
 namespace
 {
-int const k_map_version = 2;
-int const k_version = 5;
+int const k_map_version = k_garrison_map_version_with_garrison;
+
+int const k_version_with_garrison = 1; // in a saved game
+int const k_version_with_events = 2;
+int const k_version_with_can_remove_garrison = 3;
+int const k_version_with_patrol = 4; // and with the place of the garrison
+int const k_version_with_creature_array_version = 5;
+int const k_version = k_version_with_creature_array_version;
 
 // The version of the base object that belongs to a version of this one.
 inline int to_owned_version(int version)
@@ -72,18 +79,18 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 	if (version > k_map_version)
 		return false;
 
-	int color;
+	t_player_color color;
 
-	if (version >= 1)
+	if (version >= k_garrison_map_version_with_owner)
 	{
-		color = get<unsigned char>(stream);
+		color = static_cast<t_player_color>(get<unsigned char>(stream));
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_player_color(t_player_color(color));
-	if (version >= 2 && color != k_player_gray)
+	set_player_color(color);
+	if (version >= k_garrison_map_version_with_garrison && color != k_player_gray)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
@@ -96,7 +103,7 @@ bool t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::strea
 {
 	int i;
 
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 	{
@@ -112,7 +119,7 @@ bool t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::str
 	unsigned short count;
 
 	m_continuous_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_continuous_events.reserve(count);
@@ -132,7 +139,7 @@ bool t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf& s
 {
 	bool has_garrison;
 
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		has_garrison = false;
 	else
 		has_garrison = get<unsigned char>(stream) != 0;
@@ -152,7 +159,7 @@ bool t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambu
 	unsigned short count;
 
 	m_timed_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_timed_events.reserve(count);
@@ -174,7 +181,7 @@ bool t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::st
 	unsigned short count;
 
 	m_triggerable_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_triggerable_events.reserve(count);
@@ -205,14 +212,14 @@ bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_q
 		return false;
 	if (!t_owned_adv_object::read(stream, type, to_owned_version(version)))
 		return false;
-	if (version >= 1)
+	if (version >= k_version_with_garrison)
 	{
-		if (version < 4)
+		if (version < k_version_with_patrol)
 		{
 			if (!t_creature_array::read_version(stream, 0))
 				return false;
 		}
-		else if (version < 5)
+		else if (version < k_version_with_creature_array_version)
 		{
 			if (!t_creature_array::read_version(stream, 1))
 				return false;
@@ -220,9 +227,9 @@ bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_q
 		else if (!t_creature_array::read(stream))
 			return false;
 	}
-	if (version >= 2 && !read_events(stream, version))
+	if (version >= k_version_with_events && !read_events(stream, version))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_can_remove_garrison)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
@@ -359,7 +366,8 @@ void t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map& map)
 void t_ownable_garrisonable_adv_object::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -373,10 +381,10 @@ void t_ownable_garrisonable_adv_object::process_new_day()
 VA(0x007d5280, 0x67)
 void t_ownable_garrisonable_adv_object::set_owner(int player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove_garrison(this);
 	t_owned_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add_garrison(this);
 }
 
@@ -387,7 +395,7 @@ void t_ownable_garrisonable_adv_object::initialize(t_adventure_map& map)
 	t_creature_array::initialize();
 	if (get_owner_number() >= 0)
 		get_owner()->add_garrison(this);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -425,7 +433,7 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 VA(0x007d5400, 0x342)
 void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event event, t_army* army)
 {
-	assert(event >= 0 && event < k_garrison_scriptable_event_count && m_built_in_events[event] != 0);
+	assert(event >= 0 && event < k_garrison_scriptable_event_count && m_built_in_events[event] != NULL);
 
 	t_counted_ptr<t_ownable_built_in_event>& trigger = m_built_in_events[event];
 
@@ -442,7 +450,7 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 
 	t_abstract_script_action const& script = trigger->get_script();
 
-	script.execute(t_script_context_town(map.get(), 0, this, army, army->get_owner(), &army->get_position(), 0));
+	script.execute(t_script_context_town(map.get(), NULL, this, army, army->get_owner(), &army->get_position(), NULL));
 	if (map->is_game_over())
 		return;
 	frame->update();
@@ -489,7 +497,7 @@ bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& ma
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+				script.execute(t_script_context_town(&map, this, this, NULL, NULL, &get_position(), NULL));
 				if (map.is_game_over())
 					return false;
 				get_adventure_frame()->update();
@@ -525,7 +533,7 @@ bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_ma
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			script.execute(t_script_context_town(&map, this, this, NULL, NULL, &get_position(), NULL));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -559,7 +567,7 @@ bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_m
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			script.execute(t_script_context_town(&map, this, this, NULL, NULL, &get_position(), NULL));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -630,7 +638,7 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 {
 	std::string message;
 
-	if (army == 0)
+	if (army == NULL)
 	{
 		assert(get_map()->get_local_player_number() == get_owner_number());
 		if (can_remove_garrison())
@@ -706,12 +714,12 @@ bool t_ownable_garrisonable_adv_object::select_on_map()
 {
 	t_adventure_map* map = get_map();
 
-	if (map == 0 || !is_on_map())
+	if (map == NULL || !is_on_map())
 		return false;
 
 	t_adventure_map_window* window = map->get_map_window();
 
-	if (window == 0)
+	if (window == NULL)
 		return false;
 	window->center_view(get_position());
 	return true;
@@ -722,6 +730,6 @@ bool t_ownable_garrisonable_adv_object::select_on_map()
 void t_ownable_garrisonable_adv_object::update_state()
 {
 	t_owned_adv_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }

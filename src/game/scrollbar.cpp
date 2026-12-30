@@ -84,11 +84,11 @@ void t_scrollbar::left_button_down(t_mouse_event const& event)
 {
 	if (!is_point_in_rect(event.point, m_rect))
 		return;
-	if (m_thumb == 0)
+	if (m_thumb == NULL)
 		return;
 	if (m_thumb->is_contained(m_thumb->to_client(event.screen_point)))
 	{
-		m_is_dragging = true;
+		m_dragging = true;
 		m_drag_point = event.point;
 		return;
 	}
@@ -111,9 +111,9 @@ void t_scrollbar::left_button_down(t_mouse_event const& event)
 VA(0x0083b000, 0x2a)
 void t_scrollbar::left_button_up(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 		drag(event.point);
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 VA(0x0083b030, 0x13)
@@ -125,11 +125,11 @@ void t_scrollbar::mouse_leaving(t_window* old_window, t_window* new_window, t_mo
 VA(0x0083b050, 0x82)
 void t_scrollbar::mouse_move(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 	{
 		if (!event.left_button)
 		{
-			m_is_dragging = false;
+			m_dragging = false;
 			return;
 		}
 		if (event.point != get_mouse_position(this))
@@ -165,7 +165,7 @@ void t_scrollbar::set_position(int position)
 	if (position > m_max_value)
 		position = m_max_value;
 	m_position = position;
-	if (m_thumb != 0)
+	if (m_thumb != NULL)
 	{
 		t_screen_point point = to_client(m_thumb->get_screen_rect().top_left());
 		int            range = m_max_value - m_min_value;
@@ -228,7 +228,7 @@ void t_scrollbar::down_button_down_clicked(t_button* button)
 //
 // Evidence: the debug build and the Mac version have click_up() and click_down(), equal and each in
 // front of the function for its press. This one stands behind both of those, so Complete has a new
-// function in their place. The name is ours.
+// function in their place.
 VA(0x0083b540, 0x26)
 void t_scrollbar::button_released(t_button* button)
 {
@@ -240,7 +240,7 @@ void t_scrollbar::button_released(t_button* button)
 VA(0x0083b570, 0x198)
 void t_scrollbar::drag(t_screen_point point)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 
 	t_screen_point distance = point - m_drag_point;
@@ -303,7 +303,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	t_bitmap_layer const* background = bitmaps->get_background();
 
 	m_bitmaps = bitmaps;
-	m_is_dragging = false;
+	m_dragging = false;
 
 	t_scrollbar_button* up_button = new t_scrollbar_button(t_screen_point(0, 0), this);
 	t_scrollbar_button* down_button = new t_scrollbar_button(t_screen_point(0, 0), this);
@@ -362,7 +362,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 			position.y += background->get_height();
 		}
-		if (thumb != 0 && m_rect.height() >= thumb->get_height())
+		if (thumb != NULL && m_rect.height() >= thumb->get_height())
 			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = down_origin.x;
 		position.y = m_rect.bottom;
@@ -396,7 +396,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 			position.x += background->get_width();
 		}
-		if (thumb != 0 && m_rect.width() >= thumb->get_width())
+		if (thumb != NULL && m_rect.width() >= thumb->get_width())
 			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = m_rect.right;
 		position.y = down_origin.y;

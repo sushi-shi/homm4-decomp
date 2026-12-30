@@ -23,8 +23,17 @@ public:
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;
 
+	std::string const& get_event_name() const
+	{
+		return m_event_name;
+	}
+	void set_event_name(std::string const& name)
+	{
+		m_event_name = name;
+	}
+
 private:
 	std::string m_event_name;
-};
+}; // SIZE(t_editor_placed_event_trigger, 0x28)
 
 #endif

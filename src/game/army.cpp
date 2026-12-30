@@ -33,6 +33,7 @@
 #include "footprint.h"
 #include "hero.h"
 #include "main_window.h"
+#include "map_version.h"
 #include "options.h"
 #include "path_search_type.h"
 #include "player.h"
@@ -49,8 +50,17 @@
 DATA_AT(0x00a99b60)
 extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
-static int const k_map_version = 9;
-static int const k_version = 9;
+static int const k_map_version = k_army_map_version_with_start_creatures;
+
+// The versions of an army in a saved game, by what came with them.
+static int const k_version_with_boat = 2;
+static int const k_version_with_bridges = 3;
+static int const k_version_with_events = 4;
+static int const k_version_with_initial_strength = 5; // and with the place and the patrol of its creatures
+static int const k_version_with_ai_wander_direction = 6;
+static int const k_version_with_ai_importance = 8;
+static int const k_version_with_creature_array_version = 9;
+static int const k_version = k_version_with_creature_array_version;
 
 namespace
 {
@@ -113,7 +123,7 @@ VA(0x005204f0, 0x253)
 void t_army::init()
 {
 	m_model = get_adv_actor_model_cache("hero.chaos_magic_female").get();
-	assert(m_model.get() != 0);
+	assert(m_model.get() != NULL);
 	set_action(k_adv_actor_action_wait);
 	m_in_combat = false;
 	m_initial_alignment = k_town_none;
@@ -129,12 +139,12 @@ void t_army::init()
 	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
-	m_in_owner_army_list = false;
-	m_in_owner_graveyard_list = false;
-	m_in_owner_object_list = false;
+	m_is_in_owner_army_list = false;
+	m_is_in_owner_graveyard_list = false;
+	m_is_in_owner_object_list = false;
 	m_scouting_range = 0;
 	m_ai_wander_direction = -1;
-	m_initial_importance = k_ai_importance_normal;
+	m_ai_importance = k_ai_importance_normal;
 	m_sleeping = false;
 	m_add_start_creatures = false;
 	std::fill(m_built_in_events, m_built_in_events + k_army_scriptable_event_count,
@@ -153,11 +163,11 @@ void t_army::add_to_owner_army_list()
 
 	t_player* owner = get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return;
-	if (!m_in_owner_army_list && !empty())
+	if (!m_is_in_owner_army_list && !empty())
 	{
-		m_in_owner_army_list = true;
+		m_is_in_owner_army_list = true;
 		owner->add_army(this);
 	}
 }
@@ -169,11 +179,11 @@ void t_army::add_to_owner_graveyard_list()
 
 	t_player* owner = get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return;
-	if (!m_in_owner_graveyard_list && !empty())
+	if (!m_is_in_owner_graveyard_list && !empty())
 	{
-		m_in_owner_graveyard_list = true;
+		m_is_in_owner_graveyard_list = true;
 		owner->add_graveyard(this);
 	}
 }
@@ -182,11 +192,11 @@ void t_army::add_to_owner_object_list()
 {
 	t_player* owner = get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return;
-	if (!m_in_owner_object_list)
+	if (!m_is_in_owner_object_list)
 	{
-		m_in_owner_object_list = true;
+		m_is_in_owner_object_list = true;
 		owner->add_object(this);
 	}
 }
@@ -194,13 +204,13 @@ void t_army::add_to_owner_object_list()
 VA(0x00520a60, 0x32)
 void t_army::remove_from_owner_army_list()
 {
-	if (m_in_owner_army_list)
+	if (m_is_in_owner_army_list)
 	{
-		m_in_owner_army_list = false;
+		m_is_in_owner_army_list = false;
 
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 			owner->remove_army(this);
 	}
 }
@@ -208,13 +218,13 @@ void t_army::remove_from_owner_army_list()
 VA(0x00520aa0, 0x32)
 void t_army::remove_from_owner_graveyard_list()
 {
-	if (m_in_owner_graveyard_list)
+	if (m_is_in_owner_graveyard_list)
 	{
-		m_in_owner_graveyard_list = false;
+		m_is_in_owner_graveyard_list = false;
 
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 			owner->remove_graveyard(this);
 	}
 }
@@ -222,13 +232,13 @@ void t_army::remove_from_owner_graveyard_list()
 VA(0x00520ae0, 0x45)
 void t_army::remove_from_owner_object_list()
 {
-	if (m_in_owner_object_list)
+	if (m_is_in_owner_object_list)
 	{
-		m_in_owner_object_list = false;
+		m_is_in_owner_object_list = false;
 
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 			owner->remove_object(this);
 	}
 }
@@ -346,7 +356,7 @@ void t_army::update_state()
 		enable_highlight(highlight);
 		changed = true;
 	}
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, changed);
 }
 
@@ -380,11 +390,11 @@ void t_army::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 	t_counted_ptr<t_army> self = this;
 
 	run_army_info_window(this, frame);
-	if (frame != 0)
+	if (frame != NULL)
 	{
 		t_adventure_map* map = frame->get_map();
 
-		if (map != 0 && get_map() != 0 && get_owner_number() == map->get_local_player_number() && is_on_map() && !empty()
+		if (map != NULL && get_map() != NULL && get_owner_number() == map->get_local_player_number() && is_on_map() && !empty()
 		    && !is_graveyard())
 			frame->select_army(this);
 	}
@@ -418,7 +428,7 @@ void t_army::set_path(t_adventure_path const& path)
 VA(0x00521360, 0xd7)
 t_bitmap_cursor const& t_army::get_cursor(t_adventure_map_window const& window, t_army const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return window.get_normal_cursor();
 	if (same_team(army->get_owner(), get_owner()))
 		return window.get_transfer_cursor();
@@ -461,7 +471,7 @@ void t_army::leave_boat(t_level_map_point_2d const& point)
 	frame->refresh_path();
 	frame->reset_pathfinder();
 	update_frame();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_teleport_event(this, old_position, point);
 }
 
@@ -530,14 +540,14 @@ namespace
 
 inline int get_skill_power(t_hero const* hero, t_skill_type skill)
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return 0;
 	return hero->get_skill_power(skill);
 }
 
 inline t_skill_mastery get_charm_skill_level(t_hero const* hero, t_skill_type skill)
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return k_mastery_basic;
 	if (hero->get_skill(skill) < k_mastery_basic)
 		return k_mastery_basic;
@@ -564,7 +574,7 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 	{
 		t_creature const* creature = creatures[i].get_creature();
 
-		if (creature == 0)
+		if (creature == NULL)
 			continue;
 		if (creature->has_ability(k_ability_undead) || creature->has_ability(k_ability_mechanical))
 			continue;
@@ -576,14 +586,14 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 		if (count == 0)
 			continue;
 
-		int value = creature->get_experience_value(1);
-		int max_count = experience / value;
+		int experience_value = creature->get_experience_value(1);
+		int max_count = experience / experience_value;
 
 		if (max_count < count)
 			count = max_count;
 		if (count == 0)
 			continue;
-		experience -= count * value;
+		experience -= count * experience_value;
 		result.add(creature->get_creature_type(), count);
 	}
 }
@@ -626,7 +636,7 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 	{
 		t_creature const* creature = creatures[i].get_creature();
 
-		if (creature == 0)
+		if (creature == NULL)
 			continue;
 		if (!is_possible[creature->get_alignment()])
 			continue;
@@ -638,14 +648,14 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 		if (count == 0)
 			continue;
 
-		int value = creature->get_experience_value(1);
-		int max_count = experience / value;
+		int experience_value = creature->get_experience_value(1);
+		int max_count = experience / experience_value;
 
 		if (max_count < count)
 			count = max_count;
 		if (count == 0)
 			continue;
-		experience -= count * value;
+		experience -= count * experience_value;
 		result.add(creature->get_creature_type(), count);
 	}
 }
@@ -658,7 +668,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 {
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	t_creature_array& army_creatures = army->get_creatures();
@@ -675,7 +685,7 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	for (i = 0; i < k_size; i++)
 	{
-		if ((*this)[i].get_number() != 0 && (*this)[i].get_creature() != 0)
+		if ((*this)[i].get_number() != 0 && (*this)[i].get_creature() != NULL)
 			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number());
 	}
 
@@ -771,13 +781,13 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	case t_dialog_charm::k_result_close:
 		return;
 	case t_dialog_charm::k_result_ok:
-		if (get_owner() != 0 && !get_owner()->is_local())
+		if (get_owner() != NULL && !get_owner()->is_local())
 			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
 		::remove(*this, charmed_creatures);
 		merge(army_creatures, charmed_creatures);
 		break;
 	case t_dialog_charm::k_result_buy:
-		if (get_owner() != 0 && !get_owner()->is_local())
+		if (get_owner() != NULL && !get_owner()->is_local())
 			show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
 		player->spend(k_gold, dialog->get_diplomacy_cost());
 		::remove(*this, diplomacy_creatures);
@@ -816,7 +826,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			t_town_type          boat_type = m_boat_type;
 			t_adv_map_point      old_position = army->get_position();
 
-			if (m_map != 0)
+			if (m_map != NULL)
 				m_map->record_teleport_event(army, old_position, position);
 			destroy();
 			army->move(position);
@@ -865,7 +875,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 
 		bool is_quick_combat = false;
 
-		if (!use_quick_combat() && get_owner() == 0 && army->is_local_human())
+		if (!use_quick_combat() && get_owner() == NULL && army->is_local_human())
 		{
 			if (army->ai_value() >= ai_value() * 5.0)
 			{
@@ -884,7 +894,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		run_combat(*context, gives_up, is_quick_combat);
 		return;
 	}
-	if ((get_owner() == 0 || get_owner()->is_computer()) && get_owner() == army->get_owner())
+	if ((get_owner() == NULL || get_owner()->is_computer()) && get_owner() == army->get_owner())
 	{
 		if (m_is_graveyard)
 			reinforce_army(get_map()->get_ai(), army->get_creatures(), get_creatures());
@@ -926,9 +936,9 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		frame->destroy_army(this);
 	else
 		frame->update_army(this);
-	if (attacker_lost(result) && m_map != 0 && army->get_owner_number() < 0)
+	if (attacker_lost(result) && m_map != NULL && army->get_owner_number() < 0)
 		m_map->add_respawn_point(army->get_respawn_data());
-	if (defender_lost(result) && m_map != 0 && get_owner_number() < 0)
+	if (defender_lost(result) && m_map != NULL && get_owner_number() < 0)
 		m_map->add_respawn_point(get_respawn_data());
 	if (result == k_combat_result_both_lost)
 	{
@@ -951,7 +961,7 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		if (!m_map->is_game_over())
 			army->execute_script(k_army_event_win_combat, this);
 	}
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->get_ai().reset_danger();
 }
 
@@ -996,7 +1006,7 @@ t_player_color t_army::get_owner_color() const
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 		return owner->get_color();
 	return m_initial_color;
 }
@@ -1031,7 +1041,7 @@ bool t_army::write_object(std::streambuf& stream) const
 	put<int>(stream, m_initial_growth);
 	put<int>(stream, m_initial_hero_experience);
 	put<signed char>(stream, m_ai_wander_direction);
-	put<unsigned char>(stream, m_initial_importance);
+	put<unsigned char>(stream, m_ai_importance);
 	return true;
 }
 
@@ -1045,23 +1055,23 @@ bool t_army::read(std::streambuf& stream, int version)
 		return false;
 	m_initial_color = k_player_gray;
 	m_owner_number = get<signed char>(stream);
-	if (version < 2)
+	if (version < k_version_with_boat)
 		m_boat_type = k_town_none;
 	else
 		m_boat_type = t_town_type(get<signed char>(stream));
-	if (version < 5)
+	if (version < k_version_with_initial_strength)
 	{
 		if (!read_version(stream, 0))
 			return false;
 	}
-	else if (version < 9)
+	else if (version < k_version_with_creature_array_version)
 	{
 		if (!read_version(stream, 1))
 			return false;
 	}
 	else if (!t_creature_array::read(stream))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_bridges)
 		::read(stream, &m_destination, sizeof(m_destination));
 	else
 	{
@@ -1070,7 +1080,7 @@ bool t_army::read(std::streambuf& stream, int version)
 		::read(stream, &destination, sizeof(destination));
 		m_destination = t_adv_map_point(destination, false);
 	}
-	if (version >= 4)
+	if (version >= k_version_with_events)
 	{
 		int script_version = get<unsigned short>(stream);
 
@@ -1080,7 +1090,7 @@ bool t_army::read(std::streambuf& stream, int version)
 		    || !read_events(stream, version, script_version, m_continuous_events))
 			return false;
 	}
-	if (version >= 5)
+	if (version >= k_version_with_initial_strength)
 	{
 		m_initial_alignment = t_town_type(get<signed char>(stream));
 		m_initial_creature_experience = get<int>(stream);
@@ -1089,12 +1099,12 @@ bool t_army::read(std::streambuf& stream, int version)
 	}
 	else
 		compute_initial_alignment_and_xp();
-	if (version >= 6)
+	if (version >= k_version_with_ai_wander_direction)
 		m_ai_wander_direction = get<signed char>(stream);
-	if (version < 8)
-		m_initial_importance = k_ai_importance_normal;
+	if (version < k_version_with_ai_importance)
+		m_ai_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	m_trigger_location = m_position;
 	return true;
 }
@@ -1110,8 +1120,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count for an army that guards: it gets 3, and
-// 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1121,7 +1130,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		return true;
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 2)
+	if (version >= k_army_map_version_with_owner)
 	{
 		m_initial_color = t_player_color(get<unsigned char>(stream));
 		if (m_initial_color < 0 || m_initial_color >= k_player_color_count)
@@ -1130,7 +1139,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	else
 		m_initial_color = k_player_gray;
 	m_owner_number = -1;
-	if (version >= 3)
+	if (version >= k_army_map_version_with_all_stacks)
 	{
 		if (!t_creature_array::read_from_map(stream))
 			return false;
@@ -1142,21 +1151,21 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		if (!(summary_only ? read_summary_from_map(stream) : t_creature_array::read_from_map(stream)))
 			return false;
 	}
-	if (version >= 4)
+	if (version >= k_army_map_version_with_patrol)
 	{
-		if (version < 5 || get<signed char>(stream) != 0)
+		if (version < k_army_map_version_with_optional_patrol || get<signed char>(stream) != 0)
 		{
 			set_patrol_type(t_patrol_type(get<signed char>(stream) + 1));
 			set_patrol_radius(get<signed char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
 			if (get_patrol_type() == k_patrol_guard)
-				set_patrol_radius(3);
+				set_patrol_radius(k_guard_radius);
 		}
 		else if (m_initial_color == k_player_gray)
 		{
 			set_patrol_type(k_patrol_guard);
-			set_patrol_radius(3);
+			set_patrol_radius(k_guard_radius);
 		}
 		else
 		{
@@ -1164,7 +1173,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			set_patrol_radius(-1);
 		}
 	}
-	if (version >= 6)
+	if (version >= k_army_map_version_with_events)
 	{
 		t_events events;
 
@@ -1172,7 +1181,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			return false;
 		take_events(events);
 	}
-	if (version >= 7)
+	if (version >= k_army_map_version_with_boat)
 	{
 		m_boat_type = t_town_type(get<signed char>(stream));
 		if (m_boat_type != k_town_none && (m_boat_type < 0 || m_boat_type >= k_town_type_count))
@@ -1180,12 +1189,12 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	else
 		m_boat_type = k_town_none;
-	if (version < 8)
-		m_initial_importance = k_ai_importance_normal;
+	if (version < k_army_map_version_with_ai_importance)
+		m_ai_importance = k_ai_importance_normal;
 	else
-		m_initial_importance = t_ai_importance(get<unsigned char>(stream));
-	set_importance(m_initial_importance);
-	if (version < 9)
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
+	set_importance(m_ai_importance);
+	if (version < k_army_map_version_with_start_creatures)
 		m_add_start_creatures = false;
 	else
 		m_add_start_creatures = get<unsigned char>(stream) != 0;
@@ -1201,7 +1210,7 @@ void t_army::place(t_adventure_map& map, t_adv_map_point const& point)
 
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 	{
 		add_to_owner_object_list();
 		if (m_is_graveyard)
@@ -1223,7 +1232,7 @@ void t_army::destroy()
 		remove_from_owner_graveyard_list();
 		remove_from_owner_army_list();
 		remove_from_owner_object_list();
-		if (m_map != 0)
+		if (m_map != NULL)
 			m_map->remove(this);
 	}
 	clear();
@@ -1234,7 +1243,7 @@ VA(0x005242b0, 0xe6)
 bool t_army::preplacement(t_adventure_map& map, int pass)
 {
 	if (!map.guards_can_move() && get_patrol_type() == k_patrol_guard)
-		set_patrol_radius(1);
+		set_patrol_radius(k_guard_radius_in_place);
 
 	t_player* player = map.get_player(m_initial_color);
 
@@ -1242,7 +1251,7 @@ bool t_army::preplacement(t_adventure_map& map, int pass)
 	{
 		t_town_type alignment = k_town_none;
 
-		if (player != 0)
+		if (player != NULL)
 			alignment = player->get_alignment();
 		else if (!empty())
 			alignment = get_leader().get_alignment();
@@ -1293,7 +1302,7 @@ void t_army::initialize(t_adventure_map& map)
 	if (m_initial_creature_experience == -1)
 		compute_initial_alignment_and_xp();
 	enable_highlight(!empty() && m_owner_number < 0);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -1304,7 +1313,7 @@ void t_army::set_owner(int player_number)
 {
 	if (player_number == m_owner_number)
 		return;
-	if (get_map() != 0)
+	if (get_map() != NULL)
 	{
 		remove_from_owner_lists();
 
@@ -1315,7 +1324,7 @@ void t_army::set_owner(int player_number)
 		t_player*      owner = get_owner();
 		t_player_color color;
 
-		if (owner != 0)
+		if (owner != NULL)
 			color = owner->get_color();
 		else
 			color = k_player_gray;
@@ -1324,7 +1333,7 @@ void t_army::set_owner(int player_number)
 			t_float_object float_object(this);
 
 			set_flag_color(color);
-			enable_highlight(!empty() && owner == 0);
+			enable_highlight(!empty() && owner == NULL);
 		}
 		on_owner_changed(m_owner_number, old_owner_number);
 		process_timed_events(*get_map(), false);
@@ -1366,7 +1375,7 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 	{
 		t_player* army_owner = army.get_owner();
 
-		if (army_owner == 0)
+		if (army_owner == NULL)
 		{
 			int owner_number = army.get_owner_number();
 
@@ -1434,7 +1443,7 @@ bool t_army::process_timed_events(t_adventure_map& map, bool new_day)
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_army(&map, this, get_owner(), 0, 0, &get_position(), 0));
+				script.execute(t_script_context_army(&map, this, get_owner(), NULL, NULL, &get_position(), NULL));
 				if (map.is_game_over())
 					return false;
 				get_adventure_frame()->update();
@@ -1453,7 +1462,7 @@ bool t_army::process_timed_events(t_adventure_map& map, bool new_day)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_timed_events(map, this, get_owner(), &get_position(), new_day))
+		if (hero != NULL && hero->process_timed_events(map, this, get_owner(), &get_position(), new_day))
 		{
 			if (map.is_game_over())
 				break;
@@ -1485,7 +1494,7 @@ bool t_army::process_continuous_events(t_adventure_map& map)
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_army(&map, &get_creatures(), get_owner(), 0, 0, &get_position(), 0));
+			script.execute(t_script_context_army(&map, &get_creatures(), get_owner(), NULL, NULL, &get_position(), NULL));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -1501,7 +1510,7 @@ bool t_army::process_continuous_events(t_adventure_map& map)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_continuous_events(map, &get_creatures(), get_owner(), &get_position()))
+		if (hero != NULL && hero->process_continuous_events(map, &get_creatures(), get_owner(), &get_position()))
 		{
 			get_adventure_frame()->update_army(this);
 			result = true;
@@ -1529,7 +1538,7 @@ bool t_army::process_triggerable_events(t_adventure_map& map, std::string const&
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_army(&map, this, get_owner(), 0, 0, &get_position(), 0));
+			script.execute(t_script_context_army(&map, this, get_owner(), NULL, NULL, &get_position(), NULL));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -1545,7 +1554,7 @@ bool t_army::process_triggerable_events(t_adventure_map& map, std::string const&
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_triggerable_events(map, name, this, get_owner(), &get_position()))
+		if (hero != NULL && hero->process_triggerable_events(map, name, this, get_owner(), &get_position()))
 		{
 			get_adventure_frame()->update_army(this);
 			result = true;
@@ -1669,7 +1678,7 @@ void t_army::execute_script(t_army_scriptable_event event_type, t_army* other_ar
 	t_abstract_script_action const& script = event->get_script();
 
 	script.execute(t_script_context_army(get_map(), &get_creatures(), get_owner(), &other_army->get_creatures(),
-	                                     other_army->get_owner(), &get_position(), 0));
+	                                     other_army->get_owner(), &get_position(), NULL));
 	if (get_map()->is_game_over())
 		return;
 	frame->update();
@@ -1721,7 +1730,7 @@ VA(0x00525c50, 0xb7)
 t_respawn_point t_army::get_respawn_data() const
 {
 	return t_respawn_point(m_initial_alignment, m_initial_creature_experience, m_initial_growth, m_initial_hero_experience,
-	                       m_map != 0 && m_map->is_ocean(m_initial_location), m_patrol_radius, m_patrol_type,
+	                       m_map != NULL && m_map->is_ocean(m_initial_location), m_patrol_radius, m_patrol_type,
 	                       m_initial_location);
 }
 
@@ -1742,13 +1751,13 @@ void t_army::compute_initial_alignment_and_xp()
 		t_creature_stack& stack = (*this)[i];
 
 		experience[stack.get_alignment()] += stack.get_experience_value(-1);
-		if (stack.get_hero() != 0)
+		if (stack.get_hero() != NULL)
 			m_initial_hero_experience += stack.get_experience_value(-1);
 		else
 		{
 			t_creature* creature = stack.get_creature();
 
-			if (creature != 0)
+			if (creature != NULL)
 			{
 				m_initial_creature_experience += creature->get_experience_value(-1);
 
@@ -1810,7 +1819,7 @@ bool t_army::is_visible_to(int team) const
 
 	t_player* owner = get_owner();
 
-	if (owner != 0 && owner->get_team() == team)
+	if (owner != NULL && owner->get_team() == team)
 		return true;
 
 	t_adventure_tile const& tile = (*get_map())[get_position()];
@@ -1879,7 +1888,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				float larger_value = std::_cpp_max(own_value, army_value);
 				float ratio = value / larger_value;
 
-				if (move_cost > 500 || ratio < 0.2f)
+				if (move_cost > 5 * k_basic_terrain_cost || ratio < 0.2f)
 				{
 					if (ai.moving_last_army())
 						value *= 0.05f;
@@ -1896,7 +1905,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		t_adventure_tile const& tile = (*map)[get_position()];
 		int                     team;
 
-		if (army.get_owner() == 0)
+		if (army.get_owner() == NULL)
 			team = -1;
 		else
 			team = army.get_owner()->get_team();
@@ -1959,13 +1968,13 @@ void t_army::trigger_events()
 	m_trigger_location = m_position;
 	if (tile.is_trigger(position.on_bridge))
 	{
-		int const* number = tile.triggers_begin(position.on_bridge);
+		int const* trigger = tile.triggers_begin(position.on_bridge);
 		int const* end = tile.triggers_end(position.on_bridge);
 
 		std::vector<t_counted_ptr<t_adventure_object> > objects;
 
-		while (number != end)
-			objects.push_back(t_counted_ptr<t_adventure_object>(&map->get_adv_object(*number++)));
+		while (trigger != end)
+			objects.push_back(t_counted_ptr<t_adventure_object>(&map->get_adv_object(*trigger++)));
 
 		bool                                                      triggered = false;
 		std::vector<t_counted_ptr<t_adventure_object> >::iterator object = objects.begin();
@@ -1980,7 +1989,7 @@ void t_army::trigger_events()
 			if (!is_on_map() || position != m_position)
 				break;
 		}
-		if (!map->is_game_over() && triggered && get_adventure_frame() != 0)
+		if (!map->is_game_over() && triggered && get_adventure_frame() != NULL)
 			get_adventure_frame()->update();
 	}
 }
@@ -1996,7 +2005,7 @@ bool t_army::trigger_event(t_army& army)
 	{
 		t_player* player = army.get_owner();
 
-		if (player != 0 && player->is_computer() && player == get_owner())
+		if (player != NULL && player->is_computer() && player == get_owner())
 		{
 			bool is_left_stronger;
 
@@ -2012,7 +2021,7 @@ bool t_army::select_on_map()
 {
 	t_adventure_frame* frame = get_adventure_frame();
 
-	if (frame == 0)
+	if (frame == NULL)
 		return false;
 	frame->select_army(this);
 	return true;

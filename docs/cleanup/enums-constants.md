@@ -13,6 +13,28 @@ and members have that type. A number that means something has a name. Two values
 Enumerations are called `t_...` and their values `k_...`, as in the debug map. A name of ours says so in the comment above:
 [naming](../matching/naming.md).
 
+## One row for each enumeration
+
+[config/reviews/enums.tsv](../../config/reviews/enums.tsv) has every enumeration of the game, and
+[the editor's table](../../config/reviews/editor/enums.tsv) those of its own files: the file, the type with the classes around it, the values,
+what proves the name of the type, and leads. A block without a name is called after its first value, `t_font::{k_width}`. The leads
+come from comparing words: a type that nothing uses, values that nobody uses or that are only numbered, a block
+with half of its words in another one. They ask a question and prove nothing. That two blocks have equal numbers proves nothing either;
+they are one only if the same code makes and reads both.
+
+`homm4 enums --write` writes the tables and keeps the last two columns, which are written by hand:
+
+| Verdict | Meaning, and what `why` says |
+| --- | --- |
+| `canonical` | the block for its quantity, which others use: who makes the value and who reads it |
+| `retain` | it stays as it is although a lead speaks against it: why the two are different quantities, or what proves the unused value |
+| `reuse ENUM` | its values belong to that enumeration. The row goes with the block |
+| `constant` | no kind of thing but a number with a name, which may stay in an enumeration as the authors did it |
+| `unresolved` | what would settle it |
+
+If the values change after the verdict, it becomes `check` and tells what it was. Every block starts without a verdict.
+`homm4 enums NAME` prints one of them, `--open` those without a verdict. The table and the rule are those of Heroes III (`homm3 enums`).
+
 ## Steps and sums
 
 Visual C++ 6 does not add a number to an enumeration without a cast. The authors had three helpers for it, which the debug map
@@ -27,13 +49,47 @@ names; they stand in [enum_operators.h](../../include/game/enum_operators.h):
 The debug build also shows where they are not: `homm4 sema shape` lists the calls of a function there, and `enum_add` is one of
 them. Where it is missing, the authors wrote a cast, and it stays.
 
+## An int that is a kind
+
+A variable, member, parameter or result that takes the values of one enumeration has its type, unless something proves the
+number. These are the witnesses, of which each has decided some places:
+
+| Where | What tells |
+| --- | --- |
+| parameter, result | the decorated name: `H` is an `int`, `W4t_x` the enumeration. A member that such a parameter fills without a cast is an `int`, too |
+| bits of a class | Visual C++ 6 reads the bits of an enumeration with their sign. `direction : 5` of a path is one, the terrain and the road of a tile are not |
+| short or byte in a class | the size of the class: `config/retail/class-sizes.tsv` |
+| value that goes into a file | `put` and `get` make a copy for each type, and the debug map has all of them: no `put<t_object_kind>`, so that member is an `int` |
+| step of a loop | `enum_incr` is a call in the debug build. Where `homm4 sema shape` says "equal", an `i++` in our source is the original's |
+| byte from a file | the size that is read; the cast stands there, and the variable behind it has the type |
+| result of a dialog | `run_modal` gives an `int` |
+
+If nothing tells, the code decides: where a function falls with the type, the number stays, with the reason beside it. So
+[expansion_version.h](../../include/game/expansion_version.h) says why a map and a creature keep an `int`: with the enumeration
+declared in front of them the compiler makes another function of the map.
+
+A subtype of an object on the map is an `int`, for each kind of object numbers its own. Its values have the names of the
+keywords in `adv_object_type.cpp`, once for each kind of object.
+
 ## Numbers
 
-A number needs no name if the code beside it says what it is: a percentage of 100, seven days of a week, a mask, a version of
-a file, a place on the screen, the length of a text in quotes, the size of a font in `get_font`, a color. Everything else gets
+A number needs no name if the code beside it says what it is: a percentage of 100, a mask, a place on the screen, the length of a
+text in quotes, the size of a font in `get_font`, a color. Everything else gets
 a constant at the top of the file, or in the header of its owner if two units use the same thing. Before you join two
 constants, look at what makes and what reads each value; the prices of three buildings are not one constant because all are
 1,000.
+
+**A version of a file** has the name of what came with it, not of its number: `k_saved_game_version_with_password`.
+[map_version.h](../../include/game/map_version.h) has those of a campaign, a map, its cells and its objects, for the game and the
+campaign editor alike, and [saved_game_version.h](../../include/game/saved_game_version.h) those of a saved game. What one class
+reads for itself stands in its source, and its newest version is `k_version` there, as in the debug map. The conditions of the
+asserts keep their numbers, since the debug map has `version >= 4` in one of them and the debug build the length of the others.
+
+**A constant in a header can change a function that does not use it.** Each name in front of a function counts, and a few functions
+turn with that number: `choose_next_month_creature` (0x4d8ef0), `dig` (0x4ac160), `create_garrison_window` (0x6b7410) and `dirty`
+(0x77ed10) in the game, `import_text` (0x54be90) and two functions called `read` (0x54fdd0, 0x5e4ac0) in the editor. An enumeration is
+no way around it, for its values count as well. So build these units after a change in a header that they read. Where a constant could
+stand in one of two headers, both of them right, take the one with which they stay exact.
 
 A dialog gives an `int` back, and each dialog has its own enumeration for it, so `m_modal_result` stays an `int`. The number
 beside a keyword in a table stays one too.
@@ -48,7 +104,13 @@ homm4 debt --sites "bare number" | less
 homm4 debt --sites "same constant twice"
 ```
 
-On 25 December 2026: no number in place of an enumeration (1 stays, a mistake of the game itself), no enumeration kept as `int`
-(23 stay), 651 bare numbers in 158 files (1,879 stay). 22 constants stand in several files: a header of their own would change
+"Enum kept as int" is a question about a declaration: a member, a bit field, a parameter, a result or a variable of a whole type that
+meets the values of one enumeration, in any unit, and of no other. Meeting is a comparison, an assignment, an argument, a `return`, a
+`case`, or a cast of it to that type; a comment that names the type counts, too. What a decorated name proves to be an `int`
+is not shown. A type that is right as `int` gets a row, for example because the number is an index or a dialog's control wants an
+`int&`. With the right type at the declaration most casts and bare numbers show up by themselves, so begin there.
+
+On 25 December 2026: no number in place of an enumeration (1 stays, a mistake of the game itself), 651 bare numbers in 158 files
+(1,879 stay). 22 constants stand in several files: a header of their own would change
 what the compiler has seen before the code, and nothing says that there was one.
 [Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.

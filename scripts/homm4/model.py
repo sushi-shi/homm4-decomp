@@ -39,9 +39,6 @@ from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
 OUTPUT = ROOT / image_path("build/gen/symbol_names.tsv")
-#: A deleting destructor, and what only one for arrays has: test bl, 2.
-DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
-ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 #: How a member's name spells its access: private, protected, public virtual.
 ACCESS = re.compile(r"@@([EMU])(?=[A-D]E)")
 #: How a DLL names a __stdcall function that it exports without a .def file: _AIL_startup@0.
@@ -81,12 +78,6 @@ def thunk(name: str, code: bytes) -> str | None:
     table = "PPPPPPPM@" if by_table else ""
     result, count = ACCESS.subn(lambda match: f"@@{access[match[1]]}{table}{encoded(change)}", name, count=1)
     return result if count else None
-
-
-def destructor(name: str, code: bytes) -> str:
-    """`??_E`, the deleting destructor for arrays, is mostly a second name of `??_G`, the one for
-    a single object. The debug map lists both, and homm4-symbols may keep either."""
-    return "??_G" + name[4:] if DELETING.match(name) and not ARRAYS.search(code) else name
 
 
 class Names:
@@ -168,7 +159,10 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 if is_old(unit):
                     continue
-                if not is_old(owner[rva]):
+                if table is claimed and rva in derived and row["file"] != "-":
+                    folded_here.append((rva, *table[rva][:2]))      # the image's own line names the address, whichever unit is read first
+                    derived.discard(rva)
+                elif not is_old(owner[rva]):
                     raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at "
                                      f"{table[rva][2]}, {row['name']} at {where}, of {unit}")
             if table is claimed and (rva not in functions or functions[rva].size != int(row["size"], 16)):
@@ -185,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         elif not re.match(r"[?_@](?!_[a-z]+call )", text) or name.kind == "init":
             text = None                     # a description, or a name of homm4-symbols' own
         elif rva in functions:
-            text = destructor(text, image.read(rva, functions[rva].size))
+            text = placements.destructor(text, image.read(rva, functions[rva].size))
         if text is None:
             untranslated += 1
         else:
@@ -222,13 +216,20 @@ def main(argv: list[str] | None = None) -> int:
             taken.add(rva)
         else:                           # also two names of one variable: a text and an array that holds it
             folded_here.append((rva, scope, name))
-    # What our objects say of the image goes before a name that was imported for it.
+    # What our objects say of the image goes before a name that was imported for it, also for a function that LINK folded.
     named = {(row[2], plain(row[4])) for row in rows} if placed else set()
+    named |= {(scope, plain(name)) for _, scope, name in folded_here}
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
              for rva, name in imported.items() if rva in functions and rva not in taken and ("-", plain(name)) not in named]
     taken |= imported.keys()
     rows += [(rva, "function", "-", "retail", name) for rva, name in tables.smartheap().items() if rva not in taken]
-    rows += [(rva, "function", "-", "runtime", name) for rva, name in tables.runtime().items() if rva not in taken]
+    # The bytes of a short function of the runtime fit several places: then our objects say which one it is. They also
+    # fit several names (the deleting destructors of one library object): a name found by hand has its proof elsewhere.
+    by_hand = {plain(name) for _, _, _, name in tables.by_hand()}
+    runtime = {rva: name for rva, name in tables.runtime().items() if plain(name) not in by_hand}
+    fits = Counter(runtime.values())
+    rows += [(rva, "function", "-", "runtime", name) for rva, name in runtime.items()
+             if rva not in taken and not (fits[name] > 1 and ("-", plain(name)) in named)]
     rows += [(rva, "data", "-", "symbols", name) for rva, name in tables.data_names().items() if rva not in taken]
     places = defaultdict(set)
     for rva, _, scope, origin, name in rows:

@@ -43,7 +43,7 @@ void t_flotsam::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 		t_screen_point   position; // Dead in retail (never used)
 		std::string      text;
 		t_material_array materials;
-		t_basic_dialog*  dialog = new t_basic_dialog(0);
+		t_basic_dialog*  dialog = new t_basic_dialog(NULL);
 
 		text = get_text("initial");
 		materials[k_wood] = m_wood;

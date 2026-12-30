@@ -54,10 +54,10 @@ def sources() -> dict[str, Source]:
     found = {}
     for row in table.get("unit", []):
         if row["unit"] in found:
-            raise SystemExit(f"config/units.toml names {row['unit']} twice")
+            raise SystemExit(f"{MANIFEST.relative_to(ROOT)} names {row['unit']} twice")
         path = ROOT / row["source"]
         if not path.is_file():
-            raise SystemExit(f"config/units.toml: {row['source']} does not exist")
+            raise SystemExit(f"{MANIFEST.relative_to(ROOT)}: {row['source']} does not exist")
         found[row["unit"]] = Source(row["unit"], path, tuple(table["flags"][row["flags"]]),
                                     tuple(table["flags"][table["debug"][row["flags"]]]),
                                     row.get("compiler", SPEC["toolchain"]["default"]))
@@ -72,9 +72,18 @@ def includes() -> list[Path]:
 
 
 @cache
-def toolchain_includes() -> list[str]:
-    """Folders of the compiler's own tree that the units of the manifest search behind its headers: MFC's, for the editor."""
-    return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", [])
+def toolchain_includes(compiler: str) -> list[str]:
+    """Extra folders below this compiler's root. The editor uses MFC, while SmartHeap's VC5 has no MFC tree."""
+    return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", {}).get(compiler, [])
+
+
+def fetched_includes() -> dict[str, Path]:
+    """The image's headers that are not ours to publish (homm4.core.fetched): folder on drive C: -> where `homm4 init` put it."""
+    if (row := image.pin().get("headers")) is None:
+        return {}
+    if not (ROOT / row["path"]).is_dir():
+        raise SystemExit(f"the {row['name']} are not here: `{image.command()} init` fetches them")
+    return {drive: ROOT / row["path"] / folder for drive, folder in row["drive"].items()}
 
 
 def find_ci(directory: Path, name: str) -> Path:

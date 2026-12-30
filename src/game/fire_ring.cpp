@@ -34,7 +34,7 @@ void t_fire_ring::begin_remote_casting(t_combat_target_list const& targets)
 
 	if (target.get_type() == k_combat_target_position)
 	{
-		m_creature = 0;
+		m_creature = NULL;
 		m_cell = *target.get_position();
 		m_targets = get_targets(m_cell);
 		m_battlefield.begin_spell(m_cell);
@@ -53,7 +53,7 @@ void t_fire_ring::initiate_remote_casting()
 {
 	t_combat_target_list targets;
 
-	if (m_creature != 0)
+	if (m_creature != NULL)
 		targets.push_back(t_combat_target(m_creature));
 	else
 		targets.push_back(t_combat_target(m_cell));
@@ -67,14 +67,14 @@ bool t_fire_ring::can_cast(t_screen_point const& point) const
 	t_map_point_2d                   cell;
 	t_combat_creature_list           targets;
 
-	return can_cast(point, creature, cell, targets, 0);
+	return can_cast(point, creature, cell, targets, NULL);
 }
 
 VA(0x00714b50, 0x15e)
 bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                           bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 	int                     damage = target->modify_spell_damage(caster, power, m_spell);
 
 	target->add_damage(damage, caster, false, false, message);
@@ -116,7 +116,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	int half_size = actor->get_half_footprint_size();
 	int radius;
 
-	if (m_creature == 0)
+	if (m_creature == NULL)
 	{
 		center = get_cell_center(m_cell);
 		// Half of three cells.
@@ -132,9 +132,9 @@ void t_fire_ring::execute(t_combat_creature& target)
 	offset.column = half_size;
 
 	int                                    circumference = static_cast<int>(radius * k_pi * 2.0);
-	int                                    count = circumference / actor->get_footprint_size() >> 4;
+	int                                    count = circumference / actor->get_footprint_size() >> k_subcell_shift;
 	t_map_point_2d                         position;
-	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	for (int i = 0; i < count; i++)
@@ -153,7 +153,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 		actor->set_animation(animation);
 		actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 	}
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 }
 
 VA(0x00715480, 0x39f)
@@ -165,7 +165,7 @@ void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, 
 	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
 	t_map_point_2d                         position;
-	t_combat_action_message                message(*target, get_action_text(true), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*target, get_action_text(true), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = s_fire_ring_cache.get(m_battlefield.get_model_scale());
@@ -197,9 +197,9 @@ double t_fire_ring::get_cancel_weight(t_combat_creature const&) const
 VA(0x00715820, 0x51)
 bool t_fire_ring::left_click(t_screen_point const& point)
 {
-	if (!can_cast(point, m_creature, m_cell, m_targets, 0))
+	if (!can_cast(point, m_creature, m_cell, m_targets, NULL))
 		return false;
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		m_battlefield.begin_spell(m_cell);
 	else
 		m_battlefield.begin_spell(m_creature);
@@ -211,7 +211,7 @@ bool t_fire_ring::can_cast(t_screen_point const& point, t_counted_ptr<t_combat_c
                            t_combat_creature_list& targets, std::string* help_text) const
 {
 	creature = m_battlefield.creature_hit_test(point);
-	if (creature == 0)
+	if (creature == NULL)
 	{
 		if (!m_battlefield.cell_hit_test(point, cell))
 			return false;
@@ -287,7 +287,7 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& cell) cons
 {
 	t_map_point_2d position = get_cell_center(cell);
 
-	return get_targets(position, 0, 3);
+	return get_targets(position, NULL, 3);
 }
 
 // The same without the question whether the spell can affect them.
@@ -323,7 +323,7 @@ void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_
 {
 	t_map_point_2d position = get_cell_center(cell);
 
-	get_basic_target_list(battlefield, position, 0, 3, targets);
+	get_basic_target_list(battlefield, position, NULL, 3, targets);
 }
 
 VA(0x007160a0, 0x5c)

@@ -60,7 +60,7 @@ void t_dialog_garrison::init_dialog(t_army* army, t_ownable_garrisonable_adv_obj
 	m_bitmaps = k_garrison_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
-	// Dead in retail (never read). The name is ours.
+	// Dead in retail (never read).
 	t_window* background = new t_bitmap_layer_window(layer, origin, this);
 
 	create_garrison_window();
@@ -105,7 +105,7 @@ void t_dialog_garrison::create_garrison_window()
 
 	position = rect.top_left();
 	position.y += 72; // the garrison stands above it
-	m_army_window = 0;
+	m_army_window = NULL;
 	if (m_army.get())
 		m_army_is_new = false;
 	else
@@ -120,7 +120,7 @@ void t_dialog_garrison::create_garrison_window()
 			t_adv_map_point point;
 
 			if (!m_garrison->find_adjacent_space(point, *m_army))
-				m_army = 0;
+				m_army = NULL;
 		}
 	}
 	if (m_army.get())
@@ -146,7 +146,7 @@ void t_dialog_garrison::create_garrison_window()
 		t_screen_point  origin(0, 0);
 		t_bitmap_layer* layer = m_bitmaps->find("Single_Row_Background");
 
-		if (layer != 0)
+		if (layer != NULL)
 			new t_bitmap_layer_window(layer, origin, this);
 		layout = t_creature_array_window::k_layout_single;
 
@@ -217,7 +217,7 @@ void t_dialog_garrison::close_click(t_button* button)
 				m_army->place(*map, point);
 				m_army->update_state();
 				m_frame->update_armies();
-				if (!m_army->is_graveyard() && m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
+				if (!m_army->is_graveyard() && m_army->get_owner() != NULL && !m_army->get_owner()->is_computer())
 					m_frame->select_army(m_army);
 				m_army->trigger_events();
 				if (map->is_game_over())
@@ -248,7 +248,7 @@ void t_dialog_garrison::close_dialog()
 {
 	if (!is_open())
 		return;
-	close_click(0);
+	close_click(NULL);
 }
 
 // Only for a garrison that has to stay: creatures of the army can join it, heroes cannot, and
@@ -258,7 +258,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 {
 	t_drag_creature* drag = dynamic_cast<t_drag_creature*>(data.object);
 
-	if (drag != 0)
+	if (drag != NULL)
 	{
 		if (drag->get_source_window() == data.window)
 		{
@@ -271,7 +271,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 			return;
 		}
 		assert(drag->get_source_window() == m_army_window);
-		if (drag->get_data()->get_hero() != 0)
+		if (drag->get_data()->get_hero() != NULL)
 		{
 			is_valid = false;
 			return;
@@ -287,7 +287,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 		is_valid = true;
 		return;
 	}
-	assert(drag != 0);
+	assert(drag != NULL);
 	is_valid = true;
 }
 
@@ -321,7 +321,7 @@ void t_dialog_garrison::move_down_clicked(t_button* button)
 
 	assert(m_garrison->can_remove_garrison());
 	assert(m_garrison->get_owner_number() == player_number);
-	assert(m_army != 0);
+	assert(m_army != NULL);
 
 	int owner = m_army->get_owner_number();
 
@@ -346,7 +346,7 @@ void t_dialog_garrison::split_clicked(t_button* button)
 	if (button->is_pressed())
 	{
 		m_garrison_window->set_divide_mode(bound_handler(*this, &t_dialog_garrison::cancel_divide_mode));
-		if (m_army_window != 0)
+		if (m_army_window != NULL)
 			m_army_window->set_divide_mode(bound_handler(*this, &t_dialog_garrison::cancel_divide_mode));
 	}
 	else
@@ -358,6 +358,6 @@ void t_dialog_garrison::cancel_divide_mode()
 {
 	m_split_button->set_pressed(false);
 	m_garrison_window->cancel_divide_mode();
-	if (m_army_window != 0)
+	if (m_army_window != NULL)
 		m_army_window->cancel_divide_mode();
 }

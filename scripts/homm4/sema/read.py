@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import struct
 
 from homm4.core import tables
@@ -18,20 +19,29 @@ def with_source(text: str, lines: SourceMap) -> str:
     return "\n".join(out) + "\n"
 
 
+def with_names(text: str, index: Index) -> str:
+    """The rows of a listing; behind a row that calls or takes `fn_<va>` stands the function's imported name."""
+    out = []
+    for row in text.splitlines():
+        found = [name for title in re.findall(r"\bfn_[0-9a-f]+\b", row) if (name := index.imported(title)) != title]
+        out.append(f"{row}    ; {', '.join(found)}" if found else row)
+    return "\n".join(out) + "\n"
+
+
 def disasm(args: argparse.Namespace) -> int:
     ours = args.base or args.source
     function = Function(Index(), args.target, ours and not args.no_build)
     text = function.base if ours else function.target
     if args.range:
         text = listing.slice_local_range(text, listing.parse_local_range(args.range))
-    print(f"[disasm {'BASE (compiled)' if ours else 'TARGET (retail)'}: {function.name} [{function.unit}] @ "
+    print(f"[disasm {'BASE (compiled)' if ours else 'TARGET (retail)'}: {function.index.imported(function.name)} [{function.unit}] @ "
           f"{function.rva + function.index.image.base:#x}, {function.size} B]")
     if args.blocks:
         print(listing.blocks(text, skeleton=not args.verbose), end="")
     elif args.source and (lines := function.source_map()):
         print(with_source(text, lines), end="")
     else:
-        print(text if args.verbose else listing.lite(text), end="")
+        print(with_names(text if args.verbose else listing.lite(text), function.index), end="")
     return 0
 
 
@@ -70,7 +80,7 @@ def xref(args: argparse.Namespace) -> int:
     for site, kind in found:
         seen.setdefault((index.owner(site), kind), []).append(site)
     for (owner, kind), sites in sorted(seen.items(), key=lambda item: item[1]):
-        place = f"{tables.unit_of(owner):<28} {owner + base:#x}  {index.title(owner)}" if owner is not None else "-"
+        place = f"{tables.unit_of(owner):<28} {owner + base:#x}  {index.imported(index.title(owner))}" if owner is not None else "-"
         print(f"  {kind:<5}{len(sites):>3}x  {place}")
     return 0
 

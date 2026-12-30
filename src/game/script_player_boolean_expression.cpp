@@ -14,9 +14,9 @@
 VA(0x00830e40, 0x33)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_hero const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, context.player, context.other_player);
 
 	return do_evaluate(context.adventure_map, player);
 }
@@ -24,10 +24,10 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_hero cons
 VA(0x00830e80, 0x4b)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_town const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object,
-	                                                 context.army != 0 ? context.army->get_owner() : 0,
+	                                                 context.army != NULL ? context.army->get_owner() : NULL,
 	                                                 context.other_player);
 
 	return do_evaluate(context.adventure_map, player);
@@ -36,9 +36,9 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_town cons
 VA(0x00830ed0, 0x2d)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_object const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, NULL, NULL);
 
 	return do_evaluate(context.adventure_map, player);
 }
@@ -46,18 +46,18 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_object co
 VA(0x00830f00, 0x33)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_army const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, context.player, context.other_player);
 
 	return do_evaluate(context.adventure_map, player);
 }
 
 bool t_script_player_boolean_expression::evaluate(t_expression_context_global const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, NULL, NULL);
 
 	return do_evaluate(context.adventure_map, player);
 }
@@ -65,7 +65,7 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_global co
 VA(0x00830f40, 0x16)
 bool t_script_player_is_computer::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	return player->is_computer();
 }
@@ -73,7 +73,7 @@ bool t_script_player_is_computer::do_evaluate(t_adventure_map const* map, t_play
 VA(0x00830f60, 0x1f)
 bool t_script_player_is_human::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	return !player->is_computer();
 }
@@ -81,7 +81,7 @@ bool t_script_player_is_human::do_evaluate(t_adventure_map const* map, t_player 
 VA(0x00830f80, 0x15)
 bool t_script_player_is_eliminated::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	return player->is_eliminated();
 }
@@ -89,7 +89,7 @@ bool t_script_player_is_eliminated::do_evaluate(t_adventure_map const* map, t_pl
 VA(0x00830fa0, 0x21)
 bool t_script_player_is_alignment::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	return player->get_alignment() == get_alignment();
 }
@@ -127,7 +127,7 @@ bool t_script_player_is_color::do_evaluate(t_adventure_map const* map, t_player 
 {
 	t_player_color color = get_color();
 
-	if (player == 0)
+	if (player == NULL)
 		return color == k_player_gray;
 	return player->get_color() == color;
 }
@@ -162,17 +162,17 @@ bool t_script_player_is_color::write(std::streambuf& stream) const
 VA(0x008313d0, 0x9e)
 bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 
 	t_hero const* hero = map->get_mapped_hero(m_hero_name);
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	t_army_array const* armies = player->get_armies();
 
-	if (armies == 0)
+	if (armies == NULL)
 		return false;
 
 	int count = armies->size();
@@ -181,7 +181,7 @@ bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player
 	{
 		t_army const* army = (*armies)[i].get();
 
-		if (army == 0)
+		if (army == NULL)
 			continue;
 
 		t_creature_array const& creatures = army->get_creatures();
@@ -218,12 +218,12 @@ bool t_script_player_owns_hero::write(std::streambuf& stream) const
 VA(0x008314d0, 0x44)
 bool t_script_player_owns_town::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 
 	t_town const* town = map->get_mapped_town(m_town_name);
 
-	return town != 0 ? town->get_owner() == player : false;
+	return town != NULL ? town->get_owner() == player : false;
 }
 
 bool t_script_player_owns_town::read_from_map(std::streambuf& stream, int version)

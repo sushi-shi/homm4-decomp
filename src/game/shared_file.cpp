@@ -10,7 +10,7 @@
 
 static int const k_buffer_size = 0x4000;
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_shared_file::t_shared_file()
 {
 }
@@ -28,18 +28,18 @@ t_shared_file::t_shared_file(std::string name, std::string mode, t_derived_file_
 		break;
 	}
 	m_file->open(name.c_str(), mode.c_str());
-	m_name = name;
+	m_filename = name;
 	m_file_system = file_system;
 }
 
 VA(0x00841560, 0xa5)
 t_shared_file::~t_shared_file()
 {
-	if (m_file.get() != 0)
+	if (m_file.get() != NULL)
 		m_file->close();
 }
 
-// Dead in retail (never called), like the other functions of this class:
+// Dead in retail (never called), like the other functions of this class.
 t_resource_shared_file::t_resource_shared_file()
 {
 }
@@ -65,7 +65,7 @@ bool t_resource_shared_file::open(char const* name, char const* mode, t_derived_
 	bool result = m_file->open(name, mode);
 
 	if (result == true)
-		m_name = name;
+		m_filename = name;
 	return result;
 }
 
@@ -73,14 +73,14 @@ bool t_resource_shared_file::close()
 {
 	bool result = false;
 
-	if (m_file.get() != 0)
+	if (m_file.get() != NULL)
 		result = m_file->close();
 	return result;
 }
 
 bool t_resource_shared_file::is_open()
 {
-	if (m_file.get() == 0)
+	if (m_file.get() == NULL)
 		return false;
 	return m_file->is_open();
 }

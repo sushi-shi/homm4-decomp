@@ -25,10 +25,10 @@ from functools import cache
 from pathlib import Path
 
 from homm4.core import image, tables, tsv, wine
-from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain, toolchain_includes
+from homm4.core.project import ROOT, directx, fetched_includes, find_ci, includes, sources, toolchain, toolchain_includes
 
 BASE = ROOT / image.path("build/objdiff/base")
-DEBUG = ROOT / "build/debug"
+DEBUG = ROOT / image.path("build/debug")
 TIMES = ROOT / image.path("config/retail/source-times.tsv")
 #: The clock for a source whose own second is not known: 2002-12-24 00:00:00 UTC.
 CLOCK = 1040688000
@@ -59,6 +59,12 @@ def headers(source: Path) -> list[Path]:
     return sorted(found)
 
 
+def project_texts(source: Path) -> dict[Path, str]:
+    """Clang needs the VC6 adaptations in both the editor's own headers and the game's."""
+    return {path: path.read_text("latin-1") for path in (source, *headers(source))
+            if path.is_relative_to(ROOT / "src") or path.is_relative_to(ROOT / "include")}
+
+
 def clock(unit: str) -> int:
     """The second at which the unit was compiled, where an unnamed namespace proves it."""
     return next((int(row["second"]) for row in tables.rows(TIMES) if row["unit"] == unit), CLOCK)
@@ -79,8 +85,10 @@ def search(compiler: str) -> str:
     """INCLUDE: the DirectX SDK in front of Visual C++, as the SDK's own dxsetenv.bat has it. The game's headers are not in it: they
     stand beside the sources, where `#include "x.h"` looks first."""
     folders = [folder for folder in includes() if folder not in wine.GAME_FOLDERS]
-    return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include",
-                                     *(toolchain(compiler) / folder for folder in toolchain_includes())]))
+    more = [toolchain(compiler) / folder for folder in toolchain_includes(compiler)]
+    if more:        # a compiler with MFC
+        more += fetched_includes().values()
+    return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include", *more]))
 
 
 def inputs(unit: str) -> list[Path]:
@@ -108,7 +116,8 @@ def maker(header: Path) -> str:
 def wanted(unit: str, flags: list[str]) -> str:
     """The key of the unit's object as the sources stand."""
     compiler = sources()[unit].compiler
-    return key(unit, inputs(unit), [str(program(compiler)), *flags, f"INCLUDE={search(compiler)}",
+    fetched = image.pin().get("headers", {}).get("sha256", "")
+    return key(unit, inputs(unit), [str(program(compiler)), *flags, f"INCLUDE={search(compiler)}", fetched,
                                     wine.drive(sources()[unit].path)], clock(unit))
 
 
@@ -129,7 +138,7 @@ def compile_to(out: Path, unit: str, flags: list[str], cl: Path | None = None, *
     data = bytearray(out.read_bytes())
     struct.pack_into("<I", data, 4, 0)          # the time stamp
     out.write_bytes(data)
-    return [line for line in text.splitlines() if line != row.path.name]
+    return [line for line in text.splitlines() if line != row.path.name and " will automatically link with " not in line]
 
 
 def compile_unit(unit: str, debug: bool) -> bool:
@@ -163,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--debug", action="store_true", help="with the flags of the debug build")
     args = parser.parse_args(argv)
     if args.unit not in sources():
-        raise SystemExit(f"[cc] config/units.toml has no unit {args.unit}")
+        raise SystemExit(f"[cc] {image.path('config/units.toml')} has no unit {args.unit}")
     compile_unit(args.unit, args.debug)
     return 0
 

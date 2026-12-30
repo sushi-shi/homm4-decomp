@@ -36,7 +36,7 @@ t_mini_map_marker_window::t_mini_map_marker_window(t_abstract_adventure_map cons
 {
 	init(rect);
 	resize(rect.size());
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 void t_mini_map_marker_window::paint(t_paint_surface& surface)
@@ -74,7 +74,7 @@ void t_mini_map_marker_window::on_view_resized(t_screen_point const& size)
 // Dead in retail (never called): nobody drags the view in this window.
 void t_mini_map_marker_window::center_view(t_screen_point point)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 
 	t_screen_point map_view_size = get_adventure_map().get_view_size();
@@ -96,7 +96,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
                                                std::string const& title, std::string const& text)
 {
 	t_screen_point          offset(0, 0);
-	t_bitmap_layer*         layer = 0;
+	t_bitmap_layer*         layer = NULL;
 	t_screen_point          point;
 	t_screen_point          position;
 	t_screen_rect           rect;
@@ -302,5 +302,5 @@ VA(0x006fa360, 0x26)
 void t_dialog_teleporter_entrance::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

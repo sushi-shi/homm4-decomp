@@ -14,9 +14,9 @@ VA(0x0079b910, 0x1cd)
 t_micro_map_renderer::t_micro_map_renderer(t_abstract_adventure_map const& adventure_map, int level, int team,
                                            t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame,
                                            t_map_rect_2d const& cells)
-	: t_mini_map_renderer(adventure_map, team), m_frame(frame), m_window(0)
+	: t_mini_map_renderer(adventure_map, team), m_frame(frame), m_window(NULL)
 {
-	assert(m_frame.get() != 0);
+	assert(m_frame.get() != NULL);
 	set_view_level(level);
 	resize(size);
 
@@ -29,8 +29,8 @@ t_micro_map_renderer::t_micro_map_renderer(t_abstract_adventure_map const& adven
 VA(0x0079bb00, 0xef)
 t_micro_map_renderer::~t_micro_map_renderer()
 {
-	if (m_window != 0)
-		m_window->set_renderer(0);
+	if (m_window != NULL)
+		m_window->set_renderer(NULL);
 }
 
 VA(0x0079bbf0, 0x1b1)
@@ -43,7 +43,7 @@ t_shared_ptr<t_abstract_bitmap<unsigned short> > t_micro_map_renderer::create_ba
 VA(0x0079bdb0, 0x14)
 void t_micro_map_renderer::on_rect_dirtied(t_screen_rect const& rect)
 {
-	if (m_window != 0)
+	if (m_window != NULL)
 		m_window->on_rect_dirtied(rect);
 }
 
@@ -77,14 +77,14 @@ t_micro_map_window::t_micro_map_window(t_screen_point const& position, t_window*
 VA(0x0079be40, 0x79)
 t_micro_map_window::~t_micro_map_window()
 {
-	if (m_renderer != 0)
-		set_renderer(0);
+	if (m_renderer != NULL)
+		set_renderer(NULL);
 }
 
 VA(0x0079bec0, 0x1a5)
 void t_micro_map_window::paint(t_paint_surface& surface)
 {
-	if (m_renderer != 0)
+	if (m_renderer != NULL)
 	{
 		t_screen_rect const& rect = surface.get_rect();
 
@@ -100,18 +100,18 @@ void t_micro_map_window::set_renderer(t_micro_map_renderer* new_renderer)
 
 	if (new_renderer == m_renderer)
 		return;
-	if (m_renderer != 0)
-		m_renderer->m_window = 0;
+	if (m_renderer != NULL)
+		m_renderer->m_window = NULL;
 	m_renderer = new_renderer;
 
 	t_screen_point size;
 
-	if (m_renderer != 0)
+	if (m_renderer != NULL)
 	{
-		if (m_renderer->m_window != 0)
+		if (m_renderer->m_window != NULL)
 		{
 			assert(m_renderer->m_window->m_renderer == m_renderer);
-			m_renderer->m_window->set_renderer(0);
+			m_renderer->m_window->set_renderer(NULL);
 		}
 		m_renderer->m_window = this;
 		size = m_renderer->get_view_size();

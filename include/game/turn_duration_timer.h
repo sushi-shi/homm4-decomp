@@ -21,8 +21,8 @@ public:
 	void         suspend(bool is_suspended); // each call with true needs one with false
 
 protected:
-	void         on_time_expired();
-	void         update_text();
+	void on_time_expired();
+	void update_text();
 
 	t_counted_ptr<t_text_window> m_window;
 	t_adventure_frame*           m_frame;
@@ -39,12 +39,12 @@ public:
 	t_turn_duration_timer_suspender(t_counted_ptr<t_turn_duration_timer> timer)
 		: m_timer(timer)
 	{
-		if (m_timer.get() != 0)
+		if (m_timer.get() != NULL)
 			m_timer->suspend(true);
 	}
 	~t_turn_duration_timer_suspender()
 	{
-		if (m_timer.get() != 0)
+		if (m_timer.get() != NULL)
 			m_timer->suspend(false);
 	}
 

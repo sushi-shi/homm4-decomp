@@ -15,9 +15,9 @@ extern t_bitmap_group_cache const k_morale_icons_34("icons.morale.34");
 DATA_AT(0x00abffd8)
 static t_external_string const k_text_morale("morale.dialog");
 DATA_AT(0x00abffc0)
-static t_external_string const k_neutral_morale_text("neutral_morale.dialog");
+static t_external_string const k_text_neutral_morale("neutral_morale.dialog");
 DATA_AT(0x00abffa8)
-static t_external_string const k_morale_help("morale.help");
+static t_external_string const k_text_morale_help("morale.help");
 
 VA(0x007a2fb0, 0x2e)
 static t_cached_ptr<t_bitmap_group> get_icons(int size)
@@ -32,7 +32,7 @@ t_morale_icon_display::t_morale_icon_display(t_screen_rect const& rect, t_window
 	: t_bitmap_group_window(get_icons(rect.height()), rect.top_left(), 0, parent)
 {
 	set_value(morale);
-	set_right_click_text(k_morale_help);
+	set_right_click_text(k_text_morale_help);
 }
 VA(0x007a30a0, 0x243)
 void t_morale_icon_display::set_value(int morale)
@@ -47,7 +47,7 @@ void t_morale_icon_display::set_value(int morale)
 	if (morale != 0)
 		text = format_string("%+i ", morale) + k_text_morale.get();
 	else
-		text = k_neutral_morale_text;
+		text = k_text_neutral_morale;
 	set_help_balloon_text(text);
 }
 
@@ -55,8 +55,8 @@ VA(0x007a32f0, 0x1fe)
 t_morale_icon_window::t_morale_icon_window(t_screen_rect const& rect, t_window* parent)
 	: t_morale_icon_display(rect, parent, 0)
 {
-	m_creature = 0;
-	m_army = 0;
+	m_creature = NULL;
+	m_army = NULL;
 }
 
 VA(0x007a35b0, 0x43)
@@ -72,7 +72,7 @@ void t_morale_icon_window::set_creature(t_creature_stack const* creature, t_crea
 VA(0x007a3600, 0x27)
 void t_morale_icon_window::update()
 {
-	if (m_creature == 0 || m_army == 0)
+	if (m_creature == NULL || m_army == NULL)
 		return;
 	set_value(m_creature->get_morale(*m_army));
 }

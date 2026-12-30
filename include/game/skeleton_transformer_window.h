@@ -23,8 +23,6 @@ class t_town;
 class t_town_window;
 
 // What the window shows of one creature.
-//
-// Evidence: the names of the members are ours.
 struct t_transformer_window_item
 {
 	t_counted_ptr<t_toggle_button>       button; // that selects the creature
@@ -36,7 +34,7 @@ struct t_transformer_window_item
 class t_skeleton_transformer_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	// The army may be 0.
+	// The army may be NULL.
 	t_skeleton_transformer_window(t_town_window* parent, t_town* town, t_army* army);
 
 	virtual void close_dialog();

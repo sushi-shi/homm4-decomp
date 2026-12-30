@@ -4,14 +4,14 @@
 
 #include "ai_value.h"
 #include "object_registration.h"
+#include "school_subtype.h"
 
 namespace
 {
 	int const k_price = 2000;
-	int const k_subtype = 4;
 
 	DATA_AT(0x00abde30)
-	t_object_registration<t_library> const k_registration(k_adv_object_school, k_subtype);
+	t_object_registration<t_library> const k_registration(k_adv_object_school, k_library_subtype);
 }
 
 VA(0x0075ba60, 0xd1)

@@ -114,10 +114,10 @@ public:
 	}
 	bool is_floating() const
 	{
-		return m_is_floating;
+		return m_floating;
 	}
 	bool is_on_map() const;
-	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
+	t_adventure_map_window* get_map_window() const; // NULL if the object is not on a map or nobody sees it
 	// Whether the team does not see the object now, or never saw it.
 	bool hidden_by_fog_of_war(int team) const;
 	bool hidden_by_shroud(int team) const;
@@ -151,7 +151,7 @@ protected:
 	void on_scouting_range_changed(int new_range, int old_range);
 
 	bool             m_event_recordable;
-	bool             m_is_floating; // taken off the tiles while it is moved or changed
+	bool             m_floating; // taken off the tiles while it is moved or changed
 	unsigned int     m_global_id;
 	t_adventure_map* m_map;
 	int              m_map_id;

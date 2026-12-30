@@ -27,6 +27,7 @@ from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> int:
+    from homm4.core import image
     from homm4.core.project import SPEC, sources
     from homm4.vc6 import check, flow, il, places, predict, read, registers, states, symbols
     parser = argparse.ArgumentParser(prog="homm4 vc6", description=__doc__,
@@ -95,4 +96,6 @@ def main(argv: list[str] | None = None) -> int:
     one.set_defaults(run=check.run)
 
     args = parser.parse_args(argv)
+    if not image.IS_GAME and args.command in {"check", "costs", "symbols"}:
+        parser.error(f"{args.command} needs the game's compiler tables")
     return args.run(args)

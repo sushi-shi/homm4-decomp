@@ -1,0 +1,8 @@
+# SmartHeap objects whose only contributions are data. The objects with code are in link-order.tsv.
+# shmaljmp holds SmartHeap_malloc and the twelve pointers to the functions of shmalloc.
+# The editor names the other three through its default pool and shi_new.
+library	unit	section	start	end	compiler	what
+haw32m	shmaljmp	.data	0x416d78	0x416dac	-	SmartHeap_malloc and the import pointers
+haw32m	defflags	.data	0x416e1c	0x416e20	-	default flags, 0x8000
+haw32m	defsizfs	.data	0x416e4c	0x416e4e	-	default block size, 0xffff
+haw32m	defpagsz	.bss	0x457aa0	0x457aa4	-	default page size, 0

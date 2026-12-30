@@ -45,13 +45,13 @@ void t_adv_treasure_chest::give_artifact(t_army* army, t_level_map_point_2d poin
 	artifact = get_default_artifact(m_artifact);
 	if (army->get_owner()->is_computer())
 	{
-		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), artifact);
+		ai_give_artifact_to_army(*army, artifact);
 		return;
 	}
 	army->add(artifact);
 
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->set_title(get_text("name"));
 	text = get_text("Artifact");
@@ -77,7 +77,7 @@ void t_adv_treasure_chest::give_gold(t_player* player, t_level_map_point_2d poin
 		return;
 
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->set_title(get_text("name"));
 	text = get_text("creature_gold");
@@ -111,7 +111,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 	{
 		t_hero* hero = (*army)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (hero->is_dead())
 			continue;
@@ -157,7 +157,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			if (experience_value < gold_value)
 				player->gain(k_gold, m_gold);
 			else
-				army->add_experience(experience, 0, true);
+				army->add_experience(experience, NULL, true);
 		}
 	}
 	destroy();

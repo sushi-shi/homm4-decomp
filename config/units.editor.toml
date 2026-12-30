@@ -2,10 +2,11 @@
 # A unit that the game compiles too is the same file, compiled here with the editor's flags. Where its functions stand in the
 # editor says config/retail/editor/placements.tsv; its VA and DATA_AT lines are the game's and are not read here.
 [build]
-includes = ["include/game", "include/campaign_editor", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include",
+# As in VC6's source directory, the editor's mini_map_window.h shadows the game's.
+includes = ["include/campaign_editor", "src/campaign_editor", "include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include",
             "vendor/miles-6.1c/include"]
-# MFC's headers, in the tree of the compiler: searched behind the compiler's own.
-toolchain_includes = ["mfc/INCLUDE"]
+# MFC is in the editor compiler's tree. The library compilers use their own headers.
+toolchain_includes.msvc6-sp5 = ["mfc/INCLUDE"]
 [flags]
 # The game's flags without its precompiled header, and with __fastcall as the default: /Gr. The editor has 1,100 functions that
 # take their first two arguments in ECX and EDX, and the game's own units are found there byte for byte only so.
@@ -20,10 +21,10 @@ editor_o2_ob2_mt_gx_gr = [
   "/DNDEBUG",
   "/Gr",
 ]
-# The editor's own sources: the same flags, and stdafx.h precompiled.
-# Chosen, not proven: the trial unit comes out the same with and without it. MFC's AppWizard sets a project up so, and the
-# editor has the object of such a header (include/campaign_editor/stdafx.h). The order of a unit's uninitialized variables
-# will tell (docs/matching/README.md, What .bss says).
+# The editor's own sources: the same flags, so no precompiled header for them either, though stdafx.h stands first in each that
+# needs MFC.
+# Proven twice: portrait_control has the original's order of functions and states only so, and the variables of
+# campaign_editor_strings stand in the order of a source without such a header (docs/matching/README.md, What .bss says).
 editor_own_o2_ob2_mt_gx_gr = [
   "/nologo",
   "/c",
@@ -34,29 +35,233 @@ editor_own_o2_ob2_mt_gx_gr = [
   "/MT",
   "/DNDEBUG",
   "/Gr",
-  "/Yustdafx.h",
-  "/Fpstdafx.pch",
 ]
-# The same for the one source that makes the precompiled header.
-editor_own_o2_ob2_mt_gx_gr_yc = [
+
+# zlib: build 8447 and __fastcall. `@inflate@8` takes ECX and EDX, and
+# `@deflateInit2_@32` leaves with `ret 24`.
+zlib_o2_mt_fastcall_c = [
   "/nologo",
   "/c",
   "/O2",
-  "/Ob2",
-  "/GX",
-  "/GR",
   "/MT",
-  "/DNDEBUG",
   "/Gr",
-  "/Ycstdafx.h",
-  "/Fpstdafx.pch",
+  "/TC",
 ]
+
+htmlhelp_o1_mt = [
+  "/nologo",
+  "/c",
+  "/O1",
+  "/Oy-",
+  "/MT",
+]
+
+# The game and editor share SmartHeap. With MFC, allocation can throw CMemoryException.
+smartheap_ox_gy_mt = [
+  "/nologo",
+  "/c",
+  "/Ox",
+  "/Gy",
+  "/MT",
+]
+
+smartheap_mfc_ox_gy_mt = [
+  "/nologo",
+  "/c",
+  "/Ox",
+  "/Gy",
+  "/MT",
+  "/DSHI_MFC",
+]
+
 [debug]
-# No debug build of the editor is known: the flags stand for themselves, without the precompiled header, which only one
-# compile of a unit can write or read.
+# No debug build of the editor is known: the flags stand for themselves.
 editor_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
 editor_own_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
-editor_own_o2_ob2_mt_gx_gr_yc = "editor_o2_ob2_mt_gx_gr"
+zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
+htmlhelp_o1_mt = "htmlhelp_o1_mt"
+smartheap_ox_gy_mt = "smartheap_ox_gy_mt"
+smartheap_mfc_ox_gy_mt = "smartheap_mfc_ox_gy_mt"
+
+[[unit]]
+unit = "deflate"
+source = "vendor/zlib-1.1.3/deflate.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "crc32"
+source = "vendor/zlib-1.1.3/crc32.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "inflate"
+source = "vendor/zlib-1.1.3/inflate.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "zutil"
+source = "vendor/zlib-1.1.3/zutil.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "adler32"
+source = "vendor/zlib-1.1.3/adler32.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "trees"
+source = "vendor/zlib-1.1.3/trees.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "infblock"
+source = "vendor/zlib-1.1.3/infblock.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "infcodes"
+source = "vendor/zlib-1.1.3/infcodes.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "inftrees"
+source = "vendor/zlib-1.1.3/inftrees.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "infutil"
+source = "vendor/zlib-1.1.3/infutil.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "inffast"
+source = "vendor/zlib-1.1.3/inffast.c"
+flags = "zlib_o2_mt_fastcall_c"
+compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "htmlhelp"
+source = "vendor/htmlhelp/htmlhelp.cpp"
+flags = "htmlhelp_o1_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "shi_new"
+source = "vendor/smartheap-6.01/shi_new.cpp"
+flags = "smartheap_mfc_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "shnew"
+source = "vendor/smartheap-6.01/shnew.cpp"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "shmalloc"
+source = "vendor/smartheap-6.01/shmalloc.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "shmaljmp"
+source = "vendor/smartheap-6.01/shmaljmp.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defpool"
+source = "vendor/smartheap-6.01/defpool.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "heap"
+source = "vendor/smartheap-6.01/heap.c"
+flags = "smartheap_mfc_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "info"
+source = "vendor/smartheap-6.01/info.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defflags"
+source = "vendor/smartheap-6.01/defflags.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "shnewhnd"
+source = "vendor/smartheap-6.01/shnewhnd.cpp"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "check"
+source = "vendor/smartheap-6.01/check.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "syswin32"
+source = "vendor/smartheap-6.01/syswin32.c"
+flags = "smartheap_mfc_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "pool"
+source = "vendor/smartheap-6.01/pool.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defsizfs"
+source = "vendor/smartheap-6.01/defsizfs.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defpagsz"
+source = "vendor/smartheap-6.01/defpagsz.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "task"
+source = "vendor/smartheap-6.01/task.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "error"
+source = "vendor/smartheap-6.01/error.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "region"
+source = "vendor/smartheap-6.01/region.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "iowinapi"
+source = "vendor/smartheap-6.01/iowinapi.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
 
 [[unit]]
 unit = "abstract_adv_actor"
@@ -82,6 +287,16 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "abstract_resource_cache"
 source = "src/game/abstract_resource_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_scriptable_army_traits"
+source = "src/campaign_editor/abstract_scriptable_army_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_scriptable_hero_traits"
+source = "src/campaign_editor/abstract_scriptable_hero_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "abstract_stationary_adv_object"
@@ -129,6 +344,16 @@ source = "src/game/adv_object_flag.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adv_object_listing_window_base"
+source = "src/campaign_editor/adv_object_listing_window_base.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_menu"
+source = "src/campaign_editor/adv_object_menu.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_object_model"
 source = "src/game/adv_object_model.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -137,6 +362,41 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "adv_object_model_cache"
 source = "src/game/adv_object_model_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette"
+source = "src/campaign_editor/adv_object_palette.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_group"
+source = "src/campaign_editor/adv_object_palette_group.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_group_window"
+source = "src/campaign_editor/adv_object_palette_group_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup"
+source = "src/campaign_editor/adv_object_palette_metagroup.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup_page"
+source = "src/campaign_editor/adv_object_palette_metagroup_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup_window"
+source = "src/campaign_editor/adv_object_palette_metagroup_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_window"
+source = "src/campaign_editor/adv_object_palette_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "adv_object_strings"
@@ -149,9 +409,19 @@ source = "src/game/adv_object_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ai_data_property_page"
+source = "src/campaign_editor/ai_data_property_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "animation"
 source = "src/game/animation.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_troops_dialog"
+source = "src/campaign_editor/army_troops_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "artifact_ai_importance_map"
@@ -159,9 +429,19 @@ source = "src/game/artifact_ai_importance_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "artifact_backpack_dialog"
+source = "src/campaign_editor/artifact_backpack_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "artifact_keyword"
 source = "src/game/artifact_keyword.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_list_dialog"
+source = "src/campaign_editor/artifact_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "artifact_properties"
@@ -172,6 +452,16 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "artifact_set"
 source = "src/game/artifact_set.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_slot"
+source = "src/campaign_editor/artifact_slot.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bad_type_dialog"
+source = "src/campaign_editor/bad_type_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "bitmap_group"
@@ -209,9 +499,24 @@ source = "src/game/building_traits.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "built_in_event_list_dialog"
+source = "src/campaign_editor/built_in_event_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "cache_base"
 source = "src/game/cache_base.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_doc"
+source = "src/campaign_editor/campaign_doc.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_editor"
+source = "src/campaign_editor/campaign_editor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "campaign_editor_strings"
@@ -224,14 +529,39 @@ source = "src/game/campaign_position_choice.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "campaign_view"
+source = "src/campaign_editor/campaign_view.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "capitalize"
+source = "src/campaign_editor/capitalize.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "child_frame"
+source = "src/campaign_editor/child_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "clip_list"
 source = "src/game/clip_list.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "complex_scriptable_event_category"
+source = "src/campaign_editor/complex_scriptable_event_category.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "compressed_filter"
 source = "src/game/compressed_filter.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "compute_crc"
+source = "src/campaign_editor/compute_crc.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "convert_16_bit"
@@ -241,6 +571,31 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "convert_newlines"
 source = "src/campaign_editor/convert_newlines.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_default_army"
+source = "src/campaign_editor/create_default_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_editor_artifact"
+source = "src/campaign_editor/create_editor_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_object_thumbnail"
+source = "src/campaign_editor/create_object_thumbnail.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_script_action"
+source = "src/campaign_editor/create_script_action.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_script_expression"
+source = "src/campaign_editor/create_script_expression.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -259,6 +614,11 @@ source = "src/game/data_lock.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "debug_message"
+source = "src/game/debug_message.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "default_heroes"
 source = "src/game/default_heroes.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -274,8 +634,38 @@ source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "direction"
+source = "src/game/direction.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "disabled_check_listbox"
 source = "src/campaign_editor/disabled_check_listbox.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "discrete_event_properties_effects_page"
+source = "src/campaign_editor/discrete_event_properties_effects_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "discrete_event_properties_sheet"
+source = "src/campaign_editor/discrete_event_properties_sheet.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dock_bar"
+source = "src/campaign_editor/dock_bar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "docking_frame"
+source = "src/campaign_editor/docking_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_listbox"
+source = "src/campaign_editor/drag_listbox.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -294,8 +684,183 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_adv_object_palette_dialog"
+source = "src/campaign_editor/edit_adv_object_palette_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_adv_spell_artifact"
+source = "src/campaign_editor/edit_adv_spell_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_adventure_map"
+source = "src/campaign_editor/edit_adventure_map.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_army"
+source = "src/campaign_editor/edit_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_campaign_properties"
+source = "src/campaign_editor/edit_campaign_properties.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_carryover_hero"
+source = "src/campaign_editor/edit_carryover_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_conservatory"
+source = "src/campaign_editor/edit_conservatory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_creature_stack"
+source = "src/campaign_editor/edit_creature_stack.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_deletion_marker"
+source = "src/campaign_editor/edit_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_garrisoned_adv_object"
+source = "src/campaign_editor/edit_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_gateway"
+source = "src/campaign_editor/edit_gateway.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_global_event"
+source = "src/campaign_editor/edit_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_hero"
+source = "src/campaign_editor/edit_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_linked_object"
+source = "src/campaign_editor/edit_linked_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_obelisk"
+source = "src/campaign_editor/edit_obelisk.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_obelisk_marker"
+source = "src/campaign_editor/edit_obelisk_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_ownable_adv_object"
+source = "src/campaign_editor/edit_ownable_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_ownable_event"
+source = "src/campaign_editor/edit_ownable_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_ownable_scriptable_stationary_adv_object"
+source = "src/campaign_editor/edit_ownable_scriptable_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_placed_event_trigger"
+source = "src/campaign_editor/edit_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_prison"
+source = "src/campaign_editor/edit_prison.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_quest_site"
+source = "src/campaign_editor/edit_quest_site.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_altar"
+source = "src/campaign_editor/edit_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_dwelling"
+source = "src/campaign_editor/edit_random_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_monster"
+source = "src/campaign_editor/edit_random_monster.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_school"
+source = "src/campaign_editor/edit_school.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_shrine"
+source = "src/campaign_editor/edit_shrine.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_sign"
+source = "src/campaign_editor/edit_sign.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_town"
+source = "src/campaign_editor/edit_town.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_abstract_scriptable_army"
+source = "src/campaign_editor/editor_abstract_scriptable_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_abstract_scriptable_hero"
+source = "src/campaign_editor/editor_abstract_scriptable_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_actor"
+source = "src/campaign_editor/editor_adv_actor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_artifact"
+source = "src/campaign_editor/editor_adv_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_adv_object"
 source = "src/campaign_editor/editor_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_io"
+source = "src/campaign_editor/editor_adv_object_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_type_factory"
+source = "src/campaign_editor/editor_adv_object_type_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -304,8 +869,98 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_adv_spell_artifact"
+source = "src/campaign_editor/editor_adv_spell_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adventure_map"
+source = "src/campaign_editor/editor_adventure_map.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army"
+source = "src/campaign_editor/editor_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army_stack"
+source = "src/campaign_editor/editor_army_stack.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army_stack_equivalent"
+source = "src/campaign_editor/editor_army_stack_equivalent.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army_troops"
+source = "src/campaign_editor/editor_army_troops.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_artifact"
+source = "src/campaign_editor/editor_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_building_traits"
+source = "src/campaign_editor/editor_building_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_campaign"
+source = "src/campaign_editor/editor_campaign.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_carryover_hero"
+source = "src/campaign_editor/editor_carryover_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_clipboard"
+source = "src/campaign_editor/editor_clipboard.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_coliseum"
+source = "src/campaign_editor/editor_coliseum.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_conservatory"
+source = "src/campaign_editor/editor_conservatory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_continuous_event"
+source = "src/campaign_editor/editor_continuous_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_creature_dwelling"
+source = "src/campaign_editor/editor_creature_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_creature_stack"
+source = "src/campaign_editor/editor_creature_stack.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_deletion_marker"
 source = "src/campaign_editor/editor_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_discrete_event"
+source = "src/campaign_editor/editor_discrete_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_garrisoned_adv_object"
+source = "src/campaign_editor/editor_garrisoned_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -314,8 +969,198 @@ source = "src/campaign_editor/editor_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_global_event"
+source = "src/campaign_editor/editor_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_hero"
+source = "src/campaign_editor/editor_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_hero_attribute"
+source = "src/campaign_editor/editor_hero_attribute.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_lighthouse"
+source = "src/campaign_editor/editor_lighthouse.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_linked_object"
+source = "src/campaign_editor/editor_linked_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_named_event"
+source = "src/campaign_editor/editor_named_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk"
+source = "src/campaign_editor/editor_obelisk.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk_data"
+source = "src/campaign_editor/editor_obelisk_data.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk_marker"
+source = "src/campaign_editor/editor_obelisk_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk_reward"
+source = "src/campaign_editor/editor_obelisk_reward.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_outpost"
+source = "src/campaign_editor/editor_outpost.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_adv_object"
+source = "src/campaign_editor/editor_ownable_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_event"
+source = "src/campaign_editor/editor_ownable_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_garrisoned_adv_object"
+source = "src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_scriptable_stationary_adv_object"
+source = "src/campaign_editor/editor_ownable_scriptable_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_scriptable_stationary_adv_object_events_page"
+source = "src/campaign_editor/editor_ownable_scriptable_stationary_adv_object_events_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_stationary_adv_object"
+source = "src/campaign_editor/editor_ownable_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_patroller"
+source = "src/campaign_editor/editor_patroller.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_placed_event_trigger"
 source = "src/campaign_editor/editor_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_player_name"
+source = "src/campaign_editor/editor_player_name.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_prison"
+source = "src/campaign_editor/editor_prison.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_quest_origin_site"
+source = "src/campaign_editor/editor_quest_origin_site.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_altar"
+source = "src/campaign_editor/editor_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_monster"
+source = "src/campaign_editor/editor_random_monster.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_temple"
+source = "src/campaign_editor/editor_random_temple.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_rock_terrain_wall"
+source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_scenario_cut_scene_info"
+source = "src/campaign_editor/editor_scenario_cut_scene_info.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_school_of_magic"
+source = "src/campaign_editor/editor_school_of_magic.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_action_factory"
+source = "src/campaign_editor/editor_script_action_factory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_action_io"
+source = "src/campaign_editor/editor_script_action_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_action_subtypes"
+source = "src/campaign_editor/editor_script_action_subtypes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_crawler"
+source = "src/campaign_editor/editor_script_crawler.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_event"
+source = "src/campaign_editor/editor_script_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_expression_factory"
+source = "src/campaign_editor/editor_script_expression_factory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_expression_subtypes"
+source = "src/campaign_editor/editor_script_expression_subtypes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_target_names"
+source = "src/campaign_editor/editor_script_target_names.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_shipyard"
+source = "src/campaign_editor/editor_shipyard.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_shrine"
+source = "src/campaign_editor/editor_shrine.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_sign"
+source = "src/campaign_editor/editor_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -324,9 +1169,69 @@ source = "src/campaign_editor/editor_stationary_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_system_adv_object"
+source = "src/campaign_editor/editor_system_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_team_list"
+source = "src/campaign_editor/editor_team_list.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_timed_event"
+source = "src/campaign_editor/editor_timed_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_town"
+source = "src/campaign_editor/editor_town.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_triggerable_event"
+source = "src/campaign_editor/editor_triggerable_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_weekly_material_generator"
+source = "src/campaign_editor/editor_weekly_material_generator.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_windmill"
+source = "src/campaign_editor/editor_windmill.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "elevation_tool_options_dialog"
+source = "src/campaign_editor/elevation_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "enter_string"
+source = "src/campaign_editor/enter_string.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "enum_map"
 source = "src/game/enum_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "eraser_tool_options_dialog"
+source = "src/campaign_editor/eraser_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "escape_sequences"
+source = "src/campaign_editor/escape_sequences.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "expansion_version_visitor"
+source = "src/campaign_editor/expansion_version_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "external_resource"
@@ -337,6 +1242,16 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "external_string"
 source = "src/game/external_string.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fixed_size_control_bar"
+source = "src/campaign_editor/fixed_size_control_bar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fixed_size_docking_frame"
+source = "src/campaign_editor/fixed_size_docking_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "focus_rect_static"
@@ -357,6 +1272,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "game_time"
 source = "src/game/game_time.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "get_editor_army_stack_description"
+source = "src/campaign_editor/get_editor_army_stack_description.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "hero_class_properties"
@@ -399,8 +1319,18 @@ source = "src/game/link_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "linked_object_link_pane"
+source = "src/campaign_editor/linked_object_link_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "listbox_with_delete_handler"
 source = "src/campaign_editor/listbox_with_delete_handler.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "main_frame"
+source = "src/campaign_editor/main_frame.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -409,8 +1339,23 @@ source = "src/game/map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "map_sizes"
+source = "src/campaign_editor/map_sizes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "map_window"
+source = "src/campaign_editor/map_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "material_names"
 source = "src/game/material_names.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_buffer"
+source = "src/game/memory_buffer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -439,9 +1384,39 @@ source = "src/campaign_editor/mfc_control_item_insert_failure.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "mfc_file_buffer"
+source = "src/campaign_editor/mfc_file_buffer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "mini_map_renderer"
 source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mini_map_window"
+source = "src/campaign_editor/mini_map_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "minimization_noticer"
+source = "src/campaign_editor/minimization_noticer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "named_event_list_dialog"
+source = "src/campaign_editor/named_event_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_campaign_dialog"
+source = "src/campaign_editor/new_campaign_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_color_names"
+source = "src/campaign_editor/obelisk_color_names.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "obelisk_reward_type"
@@ -449,9 +1424,59 @@ source = "src/game/obelisk_reward_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "object_thumbnail_cache"
+source = "src/campaign_editor/object_thumbnail_cache.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_brush_customize_page"
+source = "src/campaign_editor/obstacle_brush_customize_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_brush_layer_colors"
 source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_brush_layer_map"
+source = "src/game/obstacle_brush_layer_map.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_brush_layer_window"
+source = "src/campaign_editor/obstacle_brush_layer_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_brush_properties_dialog"
+source = "src/campaign_editor/obstacle_brush_properties_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush"
+source = "src/campaign_editor/obstacle_paint_brush.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_layer"
+source = "src/campaign_editor/obstacle_paint_brush_layer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_layer_entry"
+source = "src/campaign_editor/obstacle_paint_brush_layer_entry.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_list"
+source = "src/campaign_editor/obstacle_paint_brush_list.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_tool_options_dialog"
+source = "src/campaign_editor/obstacle_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "os_file"
@@ -464,14 +1489,59 @@ source = "src/game/overlay_adv_object_image.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ownable_event_properties_general_page"
+source = "src/campaign_editor/ownable_event_properties_general_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ownable_owner_pane"
+source = "src/campaign_editor/ownable_owner_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "patrol_info_pane"
+source = "src/campaign_editor/patrol_info_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "player_color"
 source = "src/game/player_color.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "portrait_control"
+source = "src/campaign_editor/portrait_control.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "portrait_ids"
+source = "src/campaign_editor/portrait_ids.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "profile"
+source = "src/game/profile.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "prompt_for_file_name"
+source = "src/campaign_editor/prompt_for_file_name.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random"
+source = "src/game/random.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "random_monster_experience"
 source = "src/game/random_monster_experience.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town_building_traits"
+source = "src/campaign_editor/random_town_building_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "resource_dir"
@@ -489,6 +1559,11 @@ source = "src/game/resource_file_dir.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "rock_terrain"
+source = "src/campaign_editor/rock_terrain.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "scale_bitmap"
 source = "src/game/scale_bitmap.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -504,9 +1579,34 @@ source = "src/game/script_action_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "script_event_properties_script_page"
+source = "src/campaign_editor/script_event_properties_script_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_event_properties_sheet"
+source = "src/campaign_editor/script_event_properties_sheet.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "script_expression_type"
 source = "src/game/script_expression_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_target_type"
+source = "src/game/script_target_type.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "select_skill"
+source = "src/campaign_editor/select_skill.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "select_spell"
+source = "src/campaign_editor/select_spell.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "shared_file"
@@ -561,12 +1661,17 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "stdafx"
 source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr_yc"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "streambuf_operators"
 source = "src/game/streambuf_operators.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_import_export"
+source = "src/campaign_editor/string_import_export.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "string_insensitive_compare"
@@ -594,9 +1699,29 @@ source = "src/game/table.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "temporary_file"
+source = "src/campaign_editor/temporary_file.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "terrain"
 source = "src/game/terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "terrain_tool_options_dialog"
+source = "src/campaign_editor/terrain_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "text_tag"
+source = "src/campaign_editor/text_tag.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "timed_event_list_dialog"
+source = "src/campaign_editor/timed_event_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "town_properties"
@@ -642,3 +1767,78 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "underlay_adv_object_image"
 source = "src/game/underlay_adv_object_image.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "version"
+source = "src/game/version.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+# Only the ctype initializer survives in the code of these shared objects.
+# The tables and the calls of other units identify the files.
+
+[[unit]]
+unit = "alignment_relationship"
+source = "src/game/alignment_relationship.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "circle_calculator"
+source = "src/game/circle_calculator.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_obelisk_rewards"
+source = "src/game/default_obelisk_rewards.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "conservatory_spell_counts"
+source = "src/game/conservatory_spell_counts.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_file"
+source = "src/game/abstract_file.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_count"
+source = "src/game/color_count.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_cube"
+source = "src/game/color_cube.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_sum"
+source = "src/game/color_sum.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "missile_type"
+source = "src/game/missile_type.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "palette_creator"
+source = "src/game/palette_creator.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_handler"
+source = "src/game/progress_handler.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill"
+source = "src/game/skill.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+# The first object of the link is a second copy of stdafx. See docs/todos/editor-image.md.
+
+[[unit]]
+unit = "unit_1000"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"

@@ -29,7 +29,7 @@ void show_new_class(t_hero* hero)
 {
 	std::string     text;
 	t_screen_rect   rect(0, 0, 280, 280);
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	text = k_text_new_class;
 	text = replace_keywords(text, "%hero_name", hero->get_name(false), "%level", format_string("%i", hero->get_level()),

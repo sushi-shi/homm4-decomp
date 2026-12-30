@@ -50,7 +50,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 {
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	bool                    is_human = !player->is_computer();
@@ -74,7 +74,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 		std::string                                list;
 		t_counted_ptr<t_bitmap_layer_cache_window> window;
 		t_cached_ptr<t_bitmap_layer>               icon;
-		t_basic_dialog*                            dialog = new t_basic_dialog(0);
+		t_basic_dialog*                            dialog = new t_basic_dialog(NULL);
 
 		text = get_text("Initial");
 		for (i = 0; i < artifacts.size(); i++)

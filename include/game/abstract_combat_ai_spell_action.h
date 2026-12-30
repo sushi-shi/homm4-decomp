@@ -18,7 +18,7 @@ public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
-	// Chosen for the match, not proven: a constructor without a weight. Nobody calls it.
+	// FLAGGED FOR CLEANUP (accepted for 100%): a constructor without a weight. Nobody calls it.
 	//
 	// Evidence: in Complete's combat_ai the destructor of this class stands in front of
 	// get_caster() of the spell, 0x005dfde0. So the class has one more inline function that needs

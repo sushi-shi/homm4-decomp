@@ -11,7 +11,7 @@
 VA(0x007dcc40, 0x1e8)
 t_play_combat_animation::t_play_combat_animation(t_combat_creature& creature, t_direction direction,
                                                  t_combat_actor_action_id action, bool play_sound)
-	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(&creature)
+	: t_counted_idle_processor(k_minimum_idle_delay), t_counted_animation(creature.get_battlefield()), m_creature(&creature)
 {
 	m_action = action;
 	m_has_begun = false;
@@ -129,7 +129,7 @@ void t_play_combat_animation::on_idle()
 					m_creature->set_underlay(true);
 					suspend_idle_processing();
 					animation_ended();
-					m_creature->set_animation(0);
+					m_creature->set_animation(NULL);
 					m_end_handler(*m_creature);
 					return;
 				}

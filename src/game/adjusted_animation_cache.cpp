@@ -11,13 +11,13 @@ t_adjusted_animation_cache_data::t_adjusted_animation_cache_data(t_abstract_cach
 {
 	m_brightness = brightness;
 	m_reference_count = 0;
-	m_data = 0;
+	m_data = NULL;
 }
 
 VA(0x00422160, 0x8d)
 t_adjusted_animation_cache_data::~t_adjusted_animation_cache_data()
 {
-	if (m_data != 0)
+	if (m_data != NULL)
 	{
 		delete m_data;
 		m_reference_count = 0;
@@ -32,11 +32,11 @@ void t_adjusted_animation_cache_data::add_reference()
 VA(0x004221f0, 0x302)
 t_animation* t_adjusted_animation_cache_data::do_get(t_progress_handler* handler)
 {
-	if (m_data == 0)
+	if (m_data == NULL)
 	{
 		t_cached_ptr<t_animation> source = m_source.get();
 
-		if (source != 0)
+		if (source != NULL)
 		{
 #line 67
 			PROFILE_BLOCK("Adjust animation brightness");
@@ -62,6 +62,6 @@ void t_adjusted_animation_cache_data::remove_reference()
 	if (--m_reference_count == 0)
 	{
 		delete m_data;
-		m_data = 0;
+		m_data = NULL;
 	}
 }

@@ -29,13 +29,13 @@ std::string get_bink_resource_name(std::string name)
 VA(0x0058ca10, 0x463)
 t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::string loop_name, t_window* parent,
                              int volume, bool loops, bool selects_sound_track, int sound_track)
-	: t_idle_processor(0, 20), t_window(k_opaque, parent), m_name(name), m_loop_name(loop_name)
+	: t_idle_processor(0, k_minimum_idle_delay), t_window(k_opaque, parent), m_name(name), m_loop_name(loop_name)
 {
 	m_loops = loops;
 	m_volume = volume;
 	m_is_first_film = true;
 	m_origin = origin;
-	m_end_handler = 0;
+	m_end_handler = NULL;
 	init(t_screen_rect(origin.x, origin.y, origin.x, origin.y));
 
 	std::string resource_name;
@@ -150,5 +150,5 @@ void t_bink_window::paint(t_paint_surface& surface)
 VA(0x0058d420, 0x9a)
 bool bink_exists(std::string name)
 {
-	return find_resource(get_bink_resource_name(name)) != 0;
+	return find_resource(get_bink_resource_name(name)) != NULL;
 }

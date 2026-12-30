@@ -1,7 +1,7 @@
-"""homm4.core.clang - read a source of the game with libclang, for tools that ask what an expression is.
+"""homm4.core.clang - read C++ with libclang, for tools that ask what an expression is.
 
 The verdict on code is Visual C++'s; clang only finds places in the source. It reads the headers of VC6 from
-build/gen/clang-include: links to them by lower-case names, and patched copies of those that break the rules of C++ in a way
+the image's build folder, linked by lower-case names, with patched copies of those that break the rules of C++ in a way
 that clang does not allow. No patch changes what a name means.
 """
 from __future__ import annotations
@@ -14,11 +14,12 @@ from pathlib import Path
 
 from clang import cindex
 
-from homm4.core.project import ROOT, SPEC, directx, includes, toolchain
+from homm4.core import image
+from homm4.core.project import ROOT, SPEC, directx, fetched_includes, includes, toolchain, toolchain_includes
 
-MIRROR = ROOT / "build/gen/clang-include"
+MIRROR = ROOT / image.path("build/gen/clang-include")
 #: Part of the mirror's stamp: raise it when a patch changes.
-VERSION = "2"
+VERSION = "7"
 
 DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
 
@@ -62,6 +63,36 @@ def vector(text: str) -> str:
     return text.replace("\t\tconst_iterator(const iterator& _X)\n\t\t\t: _Off(_X._Off), _Ptr(_X._Ptr) {}\n", "")
 
 
+def message_maps(text: str) -> str:
+    """Supply the class in &OnSize, which VC6 takes from the scope of _messageEntries."""
+    declare = "static const AFX_MSGMAP_ENTRY _messageEntries[];"
+    begin = "#define BEGIN_MESSAGE_MAP(theClass, baseClass)"
+    return text.replace(declare, "struct _MessageMapOwner; " + declare).replace(
+        begin, begin + " struct theClass::_MessageMapOwner { typedef theClass type; };")
+
+
+def descriptions(text: str) -> str:
+    """VC6 looks up ::get_description when it instantiates the script subtype templates. Give clang the base overloads
+    of editor_script_action_subtypes.h, editor_script_simple_boolean_expression.h and editor_script_expression_values.h
+    as soon as the return type is known."""
+    return text + """
+class t_editor_script_action;
+class t_edit_script_context_info;
+class t_editor_script_boolean_expression;
+class t_editor_script_numeric_expression;
+std::string get_description(t_editor_script_action const&, t_edit_script_context_info const&, int);
+std::string get_description(t_editor_script_boolean_expression const&);
+std::string get_description(t_editor_script_numeric_expression const&);
+"""
+
+
+def typed_lists(text: str) -> str:
+    """Two lists of lists for given types still name the parameters of the template that they stand for."""
+    def given(match: re.Match) -> str:
+        return re.sub(r"\bBASE_CLASS\b", match[1], re.sub(r"\bTYPE\b", match[2], match[0]))
+    return re.sub(r"\bclass CTypedPtrList<(\w+), (\w+ ?\*)>.*?\n};", given, text, flags=re.S)
+
+
 PATCHES = {
     "algorithm": lambda text: declared(text, "for_each", r"_[A-Z]\w*", "merge"),
     "xutility": lambda text: declared(text, "equal", "mismatch"),
@@ -78,13 +109,40 @@ PATCHES = {
                                       r"typename _Bfn::\1", text),
     "iterator": lambda text: text.replace("(_X, _C::iterator(_I))", "(_X, typename _C::iterator(_I))"),
     "sstream": string_streams, "fstream": file_streams, "deque": deque, "vector": vector,
+    "afxwin.h": message_maps, "afxtempl.h": typed_lists,
+    "afxmsg_.h": lambda text: re.sub(r"&(?=memberFxn\b|On\w+)", "&_MessageMapOwner::type::", text),
+    "afxwin1.inl": lambda text: re.sub(r" CMenu::operator(?=[=!]=)", " BOOL CMenu::operator", text),
+    "afxcom_.h": lambda text: text.replace("::_CIP<_Interface, _IID>()", "::_CIP()"),
+    "ocidl.h": lambda text: text.replace("typedef __RPC_FAR *LPFONTEVENTS;", "typedef int __RPC_FAR *LPFONTEVENTS;"),
+    # The C runtime takes void*. VC6 lets both string literals through without a cast.
+    "assert.h": lambda text: text.replace("_assert(#exp, __FILE__,", "_assert((void*)#exp, (void*)__FILE__,"),
 }
+if not image.IS_GAME:
+    PATCHES.update({
+        "string": descriptions,
+        # remove_drop_pos returns the pointer, and the brush passes a temporary to map::swap.
+        "memory": lambda text: text.replace("explicit auto_ptr(_Ty *", "auto_ptr(_Ty *"),
+        "map": lambda text: text.replace("void swap(_Myt& _X)", "void swap(_Myt _X)"),
+    })
+
+
+def bought(text: str) -> str:
+    """A header of a bought library. They name each other in any case and with backslashes, and the mirror has lower-case names. VC6
+    also takes a function or a member without a type, which is int, a class declared by its full name, `friend class` with a typedef
+    and `using` for operators that no class of the library has."""
+    text = re.sub(r"^[ \t]*#[ \t]*include\b[^\n]*", lambda match: match[0].replace("\\", "/").lower(), text, flags=re.M)
+    text = re.sub(r"^class stingray::foundation::(\w+);", r"namespace stingray { namespace foundation { class \1; } }", text, flags=re.M)
+    text = re.sub(r"^((?:inline|[ \t]+virtual|[ \t]+static)[ \t]+)(?=(?:\w+::)?\w+(?:\(\) const)?(?:;|\s*$))", r"\1int ", text, flags=re.M)
+    return text.replace("friend class _thisClass;", "friend _thisClass;").replace("using stingray::foundation::operator>>;", "")
 
 
 @cache
 def mirror() -> Path:
-    folders = [directx() / "include", toolchain(SPEC["toolchain"]["default"]) / "include"]        # in the compiler's order
-    stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), VERSION, ""])
+    compiler = SPEC["toolchain"]["default"]
+    vc = toolchain(compiler)
+    fetched = list(fetched_includes().values())
+    folders = [directx() / "include", vc / "include", *(vc / path for path in toolchain_includes(compiler)), *fetched]
+    stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), image.pin().get("headers", {}).get("sha256", ""), VERSION, ""])
     if stamp.is_file() and stamp.read_text() == wanted:
         return MIRROR
     fresh = MIRROR.with_name(f".{MIRROR.name}.{os.getpid()}")
@@ -92,7 +150,7 @@ def mirror() -> Path:
         target = fresh / file.relative_to(folder).as_posix().lower()
         if file.is_file() and not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
-            if patch := PATCHES.get(target.relative_to(fresh).as_posix()):
+            if patch := PATCHES.get(target.relative_to(fresh).as_posix()) or (bought if folder in fetched else None):
                 target.write_text(patch(file.read_text("latin-1").replace("\r\n", "\n")), "latin-1")
             else:
                 target.symlink_to(file)
@@ -116,6 +174,8 @@ def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
 #: whole statement is gone from its tree. It reads the parameter by value instead.
 LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>|\bt_screen_point(?=& point, t_window\* parent, (?:int|t_\w+) \w+)|(?<=swap\()t_vector_set)"
                   r"&(?= \w+[,)])")
+EDITOR_LENT = re.compile(r"(t_(?:hero_name|triggerable_event_name|object_script_variable)_enumerator<t_client>|(?<=swap\()t_owned_ptr)"
+                         r"&(?= \w+)")
 
 #: The template in clip_list.h uses a class that its users read later. VC6 looks at the body when it is used, clang at once. It reads
 #: the header of the class in place of the comment and the declaration.
@@ -135,6 +195,13 @@ def for_clang(text: str) -> str:
         return line.rjust(len(match[0]))
 
     text = UNTYPED.sub(lambda match: "int".ljust(len(match[0])), LATER.sub(include, text))
+    if not image.IS_GAME:
+        text = EDITOR_LENT.sub(r"\1 ", text)
+        # VC6 chains CString::operator LPCTSTR and the string constructor in the properties page.
+        # Direct initialization leaves both names at their offsets if the semicolon takes the next tab.
+        text = text.replace("std::string  name = m_name;\n\t", "std::string  name ( m_name)\n;")
+        # In DrawItem VC6 accepts 0 beside the LONG of a CSize. Clang needs the two template arguments to agree.
+        text = text.replace("maximum(0, (height - size.cy)", "maximum(0L,(height - size.cy)")
     return LENT.sub(r"\1 ", GLOBAL.sub(r"\1  ", text))
 
 
@@ -157,21 +224,27 @@ def kept(text: str, wanted: set[tuple[str, int]]) -> str:
     return text
 
 
-def surroundings() -> list[bytes]:
-    """What a tree depends on beside the texts of the game: this file, clang, and all headers that are not the game's."""
-    folders = [path for path in includes() if path != ROOT / "include/game"]
-    headers = sorted({file for folder in folders for file in folder.glob("*.h")})
-    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(SPEC["toolchain"]["default"])), str(directx())]
+def surroundings(*local: Path) -> list[bytes]:
+    """The compiler, search order and headers outside the per-source dependency walk."""
+    folders = includes()
+    separate = {ROOT / "include/game", *local}
+    headers = sorted({file for folder in folders if folder not in separate for file in folder.glob("*.h")})
+    compiler = SPEC["toolchain"]["default"]
+    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(compiler)), str(directx()), *toolchain_includes(compiler),
+             *(str(folder.relative_to(ROOT)) for folder in folders)]
     return [Path(__file__).read_bytes(), "\n".join(names).encode(),
             *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
 
 
-def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
+def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), *, assertions: bool = False) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: new for path, text in texts.items() if (new := for_clang(text)) != text or path == source}
 
     def read() -> cindex.TranslationUnit:
-        return cindex.Index.create().parse(str(source), arguments(warnings),
+        flags = arguments(warnings)
+        if assertions:
+            flags.remove("-DNDEBUG")
+        return cindex.Index.create().parse(str(source), flags,
                                            [(str(path), text.encode("latin-1")) for path, text in changed.items()])
 
     unit = read()

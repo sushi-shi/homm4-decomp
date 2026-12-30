@@ -91,7 +91,7 @@ namespace
 
 		t_player* owner = army.get_owner();
 
-		return owner != 0 && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
+		return owner != NULL && tile.get_visibility(owner->get_team()) == k_tile_unexplored;
 	}
 }
 
@@ -123,6 +123,8 @@ void t_adv_path_map::clear()
 	m_data.resize(count);
 }
 
+static int const k_sector_margin = 2; // the enemies are marked so many cells beyond the sector on each side
+
 // The sector of a point. With mark_enemies the enemies that can reach it are marked first.
 VA(0x00497550, 0x180)
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
@@ -130,7 +132,7 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 	int                               index = calculate_data_index(point);
 	t_counted_ptr<t_adv_path_sector>& sector = m_data[index];
 
-	if (sector.get() == 0)
+	if (sector.get() == NULL)
 		sector = new t_adv_path_sector;
 	if (mark_enemies && !sector->enemies_are_marked())
 	{
@@ -138,8 +140,8 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 
 		start.row &= ~(t_adv_path_sector::k_size - 1);
 		start.column &= ~(t_adv_path_sector::k_size - 1);
-		start.row -= 2;
-		start.column -= 2;
+		start.row -= k_sector_margin;
+		start.column -= k_sector_margin;
 		sector->set_enemies_marked(true);
 
 		// The enemies on a bridge and those below it are marked together.
@@ -151,8 +153,8 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 
 		t_adv_path_sector* other_sector = m_data[index];
 
-		if (other_sector == 0 || !other_sector->enemies_are_marked())
-			m_parent->mark_enemies(start, t_adv_path_sector::k_size + 4, t_adv_path_sector::k_size + 4);
+		if (other_sector == NULL || !other_sector->enemies_are_marked())
+			m_parent->mark_enemies(start, t_adv_path_sector::k_size + 2 * k_sector_margin, t_adv_path_sector::k_size + 2 * k_sector_margin);
 	}
 	return sector;
 }
@@ -172,7 +174,7 @@ void t_adventure_enemy_marker::initialize()
 {
 	if (m_initialized)
 		return;
-	if (m_army == 0)
+	if (m_army == NULL)
 		return;
 	m_initialized = true;
 	m_path_map.clear();
@@ -283,7 +285,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 			{
 				if (m_map->corners_block(point, new_point, direction))
 					enemy_can_attack = false;
-				if (m_map->get_trigger_object(point, direction, enemy) == 0 && !(direction & 1))
+				if (m_map->get_trigger_object(point, direction, enemy) == NULL && !(direction & 1))
 					continue;
 			}
 
@@ -374,13 +376,13 @@ VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
 	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open
-	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
+	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_unknown_14)
 		return;
 	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
 		t_army* army = m_army->get_army();
 
-		if (army != 0)
+		if (army != NULL)
 			mark_enemy(m_army->get_army(), t_actual_enemy_data_view(), m_army->get_anti_stealth_level());
 		return;
 	}
@@ -388,7 +390,7 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
 	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
-	int                                         team = owner != 0 ? owner->get_team() : -1;
+	int                                         team = owner != NULL ? owner->get_team() : -1;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
 	int                                         level = point.level;
 	int                                         end_column = point.column + column_count;

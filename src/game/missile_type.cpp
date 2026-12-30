@@ -32,41 +32,44 @@ namespace
 		{ k_missile_spear, "spear" },
 		{ k_missile_spittle, "spittle" },
 		{ k_missile_thorn, "thorn" },
-		{ k_missile_fireball_2, "fireball" },
+		{ k_missile_catapult_fireball, "fireball" },
 	};
 	int const              k_missile_keyword_count = ELEMENTS_OF(k_missile_keywords);
 }
 
+// Evidence: in .bss of eight campaign editors the variables of the unit take 0x41 to 0x48 bytes, so
+// the guard of the map stands first and `parabolic` in front of the map. The debug build of 2002
+// has other maps of this kind as k_keyword_map and k_creature_keyword_map.
 VA(0x007a26e0, 0x64)
 std::string get_keyword(t_missile_type type)
 {
 	DATA_AT(0x00abff80)
-	static t_enum_map<t_missile_type> const missile_map(
+	static t_enum_map<t_missile_type> const k_keyword_map(
 		k_missile_keywords, k_missile_keywords + k_missile_keyword_count, k_missile_type_count, k_missile_none);
 
-	return missile_map[type];
+	return k_keyword_map[type];
 }
 
 VA(0x007a2760, 0xbd)
 bool is_parabolic(t_missile_type type)
 {
 	DATA_AT(0x00abff68)
-	static bool s_parabolic[k_missile_type_count];
+	static bool parabolic[k_missile_type_count];
 	DATA_AT(0x00abffa5)
-	static bool s_initialized = false;
+	static bool initialized = false;
 
-	if (!s_initialized)
+	if (!initialized)
 	{
 		t_missile_type const k_parabolic[] = {
 			k_missile_arrow,  k_missile_axe,   k_missile_boulder, k_missile_heavy_bolt, k_missile_pebble,
-			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_fireball_2,
+			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_catapult_fireball,
 		};
 		int const            k_parabolic_count = ELEMENTS_OF(k_parabolic);
 
-		memset(s_parabolic, 0, sizeof(s_parabolic));
+		memset(parabolic, 0, sizeof(parabolic));
 		for (int i = 0; i < k_parabolic_count; i++)
-			s_parabolic[k_parabolic[i]] = true;
-		s_initialized = true;
+			parabolic[k_parabolic[i]] = true;
+		initialized = true;
 	}
-	return s_parabolic[type];
+	return parabolic[type];
 }

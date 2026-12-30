@@ -45,11 +45,16 @@ public:
 	size_type                                 erase(t_key const& key);
 	const_iterator                            find(t_key const& key) const;
 	std::pair<iterator, bool>                 insert(t_key const& key);
+	void                                      insert(iterator first, iterator last);
 	t_less                                    key_comp() const
 	{
 		return *this;
 	}
 	const_iterator lower_bound(t_key const& key) const;
+	void           reserve(size_type count)
+	{
+		m_data.reserve(count);
+	}
 	size_type      size() const
 	{
 		return m_data.size();
@@ -111,11 +116,6 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	return i;
 }
 
-// Evidence: get_differing_points, which only the campaign editor has kept, wants this to cost 2
-// to 7 more than without the braces of the else; no function of the game decides it, in
-// Complete, the Chinese edition, 2.2, 1.1 or 1.0. Chosen for that, not proven: `!= false`
-// behind key_comp() would do as well. One bool set in front of the test, or two returns, fit
-// none of them.
 template <class t_key, class t_less, class t_allocator>
 inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
@@ -131,17 +131,27 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = true;
 	}
 	else
-	{
 		is_new = false;
-	}
 	return std::pair<iterator, bool>(i, is_new);
 }
 
+// Evidence: the obstacle brush at 0x60b7a0 adds a range one key at a time. The
+// loop is inline so we know the operation, not the spelling or the iterator type.
+template <class t_key, class t_less, class t_allocator>
+inline void t_vector_set<t_key, t_less, t_allocator>::insert(iterator first, iterator last)
+{
+	while (first != last)
+		insert(*first++);
+}
+
+// Evidence: five functions of the campaign editor, two of them the same since 1.0, copy or
+// call this only if it costs 57 or 58. With the begin() and end() of the set it costs 53. The
+// debug build has the same code for both.
 template <class t_key, class t_less, class t_allocator>
 inline typename t_vector_set<t_key, t_less, t_allocator>::const_iterator
 t_vector_set<t_key, t_less, t_allocator>::lower_bound(t_key const& key) const
 {
-	return std::lower_bound(begin(), end(), key, key_comp());
+	return std::lower_bound(m_data.begin(), m_data.end(), key, key_comp());
 }
 
 template <class t_key, class t_less, class t_allocator>

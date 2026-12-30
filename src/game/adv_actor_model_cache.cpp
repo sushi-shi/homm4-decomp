@@ -5,12 +5,14 @@
 #include <map>
 
 #include "adv_actor_model.h"
+#include "adv_actor_model_definition.h"
 #include "cache_base.h"
 #include "enum_operators.h"
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"
 #include "resource_directory.h"
+#include "resource_traits.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
 
@@ -38,7 +40,7 @@ namespace
 
 	VA(0x0042a870, 0xd9)
 	t_cache_data::t_cache_data(std::string const& name)
-		: m_definition(name), m_model(0)
+		: m_definition(name), m_model(NULL)
 	{
 	}
 
@@ -50,12 +52,12 @@ namespace
 	VA(0x0042aaf0, 0x193)
 	t_adv_actor_model* t_cache_data::do_get(t_progress_handler* handler)
 	{
-		if (m_model.get() == 0)
+		if (m_model.get() == NULL)
 		{
 			t_cached_ptr<t_adv_actor_model_definition> definition = m_definition.get();
 
-			if (definition.get() == 0)
-				return 0;
+			if (definition.get() == NULL)
+				return NULL;
 			m_model.reset(new t_adv_actor_model(definition));
 		}
 		return m_model.get();
@@ -128,7 +130,7 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 // Dead in retail (never called).
 std::string map_adv_actor_model_name(std::string const& name)
 {
-	static std::string const k_prefix = "adv_actor";
+	static std::string const k_prefix = t_resource_traits<t_adv_actor_model_definition>::prefix;
 	static std::string const k_extension = ".h4d";
 	static int const         k_prefix_size = k_prefix.size();
 	static int const         k_extension_size = k_extension.size();
@@ -141,7 +143,7 @@ std::string map_adv_actor_model_name(std::string const& name)
 
 	t_resource_entry const* resource = find_resource(file_name);
 
-	if (resource == 0 || string_insensitive_compare(file_name, resource->m_name) == 0)
+	if (resource == NULL || string_insensitive_compare(file_name, resource->m_name) == 0)
 		return name;
 	file_name = resource->m_name;
 

@@ -40,9 +40,9 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 		m_bitmaps = g_town_list_bitmaps.get();
 		m_marker = g_town_marker.get();
 	}
-	m_map = 0;
-	m_towns = 0;
-	m_scrollbar = 0;
+	m_map = NULL;
+	m_towns = NULL;
+	m_scrollbar = NULL;
 	m_first_visible = 0;
 	m_selected = -1;
 	m_team = -1;
@@ -63,7 +63,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	{
 		t_item item;
 
-		item.town = 0;
+		item.town = NULL;
 		item.button = new t_button(point + town_point, this);
 		item.picture = new t_buffer_window(t_screen_point(0, 0), item.button);
 		item.map = new t_micro_map_window(point + map_point, this);
@@ -86,7 +86,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 VA(0x008a4240, 0x234)
 t_town_list_window::~t_town_list_window()
 {
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		m_towns->detach(this);
 }
 
@@ -94,7 +94,7 @@ VA(0x008a4480, 0x5f)
 void t_town_list_window::attach(t_scrollbar* scrollbar)
 {
 	m_scrollbar = scrollbar;
-	if (scrollbar == 0)
+	if (scrollbar == NULL)
 		return;
 	scrollbar->set_handler(bound_handler(*this, &t_town_list_window::scroll_list));
 	set_scrollbar();
@@ -103,7 +103,7 @@ void t_town_list_window::attach(t_scrollbar* scrollbar)
 VA(0x008a44e0, 0x22)
 void t_town_list_window::detach()
 {
-	m_towns = 0;
+	m_towns = NULL;
 }
 
 VA(0x008a4510, 0x1a5)
@@ -135,7 +135,7 @@ void t_town_list_window::set_town_list(t_town_list* towns, int team)
 {
 	if (towns == m_towns)
 		return;
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		m_towns->detach(this);
 	towns->attach(this);
 	m_towns = towns;
@@ -151,7 +151,7 @@ void t_town_list_window::set_town_list(t_town_list* towns, int team)
 VA(0x008a4a30, 0x18b)
 void t_town_list_window::select_town(t_town* town)
 {
-	if (m_towns == 0 || m_towns->empty())
+	if (m_towns == NULL || m_towns->empty())
 		return;
 	if (m_selected >= 0 && (*m_towns)[m_selected].get() == town)
 		return;
@@ -197,7 +197,7 @@ void t_town_list_window::update()
 	t_item& first_item = m_items[i];
 	int     index = 0;
 
-	if (m_towns != 0)
+	if (m_towns != NULL)
 		count = m_towns->size() - m_first_visible;
 	if (count > m_items.size())
 		count = m_items.size();
@@ -228,10 +228,10 @@ void t_town_list_window::update()
 	{
 		t_item& item = m_items[i];
 
-		item.town = 0;
+		item.town = NULL;
 		item.button->set_visible(false);
 		item.picture->set_visible(false);
-		item.map->set_renderer(0);
+		item.map->set_renderer(NULL);
 		item.map->set_visible(false);
 		item.built->set_visible(false);
 		i++;
@@ -242,7 +242,7 @@ void t_town_list_window::update()
 VA(0x008a5070, 0x4d)
 void t_town_list_window::double_click(t_button* button, int index)
 {
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		return;
 	if (index + m_first_visible >= m_towns->size())
 		return;
@@ -252,7 +252,7 @@ void t_town_list_window::double_click(t_button* button, int index)
 VA(0x008a50c0, 0xd3)
 void t_town_list_window::select(t_button* button, int index)
 {
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		return;
 	if (index + m_first_visible >= m_towns->size())
 		return;
@@ -265,9 +265,9 @@ void t_town_list_window::set_scrollbar()
 {
 	int maximum;
 
-	if (m_scrollbar == 0)
+	if (m_scrollbar == NULL)
 		return;
-	if (m_towns == 0)
+	if (m_towns == NULL)
 		maximum = 0;
 	else
 	{
@@ -328,14 +328,14 @@ VA(0x008a5360, 0xe8)
 void t_town_list_window::move_selection_and_select(int distance, bool wrap)
 {
 	move_selection(distance, wrap);
-	select(0, m_selected - m_first_visible);
+	select(NULL, m_selected - m_first_visible);
 }
 
 VA(0x008a5450, 0xb9)
 t_town* t_town_list_window::move_selection(int distance, bool wrap)
 {
 	if (!m_towns || m_towns->empty())
-		return 0;
+		return NULL;
 
 	int index = m_selected + distance;
 
@@ -364,6 +364,6 @@ VA(0x008a5510, 0x7f)
 void t_town_list_window::on_visibility_change()
 {
 	t_window::on_visibility_change();
-	if (m_scrollbar != 0)
-		m_scrollbar->set_visible(is_visible() && m_towns != 0 && m_towns->size() > m_items.size());
+	if (m_scrollbar != NULL)
+		m_scrollbar->set_visible(is_visible() && m_towns != NULL && m_towns->size() > m_items.size());
 }

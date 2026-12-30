@@ -20,6 +20,7 @@
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "school_subtype.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
 #include "skill_properties.h"
@@ -34,11 +35,10 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_subtype = 5;
 	int const k_version = 1;
 
 	DATA_AT(0x00ad2080)
-	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_subtype);
+	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_war_institute_subtype);
 	DATA_AT(0x00ad2078)
 	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // Dead in retail (never used)
 }
@@ -122,7 +122,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 			t_hero* hero = (*army)[i].get_hero();
 
-			if (hero == 0 || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
+			if (hero == NULL || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
 				continue;
 
 			std::vector<t_skill> skills = get_upgradable_skills(hero);
@@ -139,7 +139,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	std::vector<t_hero*> eligible_heroes;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::vector<t_skill> skills;
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	bool                 are_dead = true;
 	bool                 has_heroes = false;
 	int                  index = 0;
@@ -149,7 +149,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	{
 		hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -202,7 +202,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	t_counted_ptr<t_basic_dialog> dialog;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_text(get_text("paid"));
 	for (i = 0; i < buyers.size(); i++)
 	{

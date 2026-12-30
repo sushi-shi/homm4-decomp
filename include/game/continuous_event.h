@@ -15,7 +15,7 @@ protected:
 	bool read_from_map(std::streambuf& stream, int map_format_version);
 
 private:
-	std::string m_name;
+	std::string m_name; // Dead in retail (never read)
 }; // SIZE(t_continuous_event, 0x1c)
 
 inline t_continuous_event::~t_continuous_event()

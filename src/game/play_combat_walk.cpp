@@ -16,7 +16,7 @@ static int const k_diagonal_step_distance = 24; // the same if the direction has
 VA(0x007de960, 0x1f4)
 t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_path const& path,
                                        t_handler_1<t_combat_creature&> handler)
-	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_path(path)
+	: t_counted_idle_processor(k_minimum_idle_delay), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_path(path)
 {
 	m_handler = handler;
 	m_path_index = m_path.size() - 1;
@@ -25,7 +25,7 @@ t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_pat
 		t_combat_path_point point = m_path[m_path_index];
 
 		creature.remove_from_tower();
-		m_battlefield.move_object(creature, point.last_point << 4);
+		m_battlefield.move_object(creature, point.last_point << k_subcell_shift);
 	}
 	m_sound = creature.play_sound(k_combat_actor_action_walk, true);
 	creature.clear_influence();
@@ -35,10 +35,10 @@ t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_pat
 VA(0x007deb80, 0xfa)
 t_play_combat_walk::~t_play_combat_walk()
 {
-	if (m_sound != 0)
+	if (m_sound != NULL)
 	{
 		m_sound->stop(true);
-		m_sound = 0;
+		m_sound = NULL;
 	}
 }
 
@@ -62,7 +62,7 @@ void t_play_combat_walk::begin_move()
 		m_walk_count = 0;
 
 	t_combat_path_point point = m_path[m_path_index];
-	t_direction         direction = static_cast<t_direction>(point.direction);
+	t_direction         direction = point.direction;
 	t_battlefield&      battlefield = m_battlefield;
 
 	m_animation_distance = prewalk_distance + m_walk_count * walk_distance + postwalk_distance;
@@ -123,10 +123,10 @@ void t_play_combat_walk::end_move()
 		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 	else
 		battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
-	if (m_sound != 0)
+	if (m_sound != NULL)
 	{
 		m_sound->stop(true);
-		m_sound = 0;
+		m_sound = NULL;
 	}
 	m_path_index = -1;
 }
@@ -141,7 +141,7 @@ void t_play_combat_walk::enter_tower()
 
 	t_map_point_2d position = m_path[m_path_index];
 
-	position <<= 4;
+	position <<= k_subcell_shift;
 	battlefield.move_object(m_creature, position);
 	if (m_path[m_path_index].is_tower)
 	{
@@ -180,7 +180,7 @@ void t_play_combat_walk::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
-				assert(m_sound == 0);
+				assert(m_sound == NULL);
 				m_handler(m_creature);
 				return;
 			}
@@ -193,7 +193,7 @@ void t_play_combat_walk::on_idle()
 			point = m_path[m_path_index];
 			if (point.direction != direction)
 			{
-				m_battlefield.set_current_direction(m_creature, static_cast<t_direction>(point.direction));
+				m_battlefield.set_current_direction(m_creature, point.direction);
 				m_cell_distance = k_step_distance;
 				calculate_threshold(m_creature.get_current_action());
 				return;
@@ -220,14 +220,14 @@ void t_play_combat_walk::on_idle()
 				if (m_path_index < 0)
 				{
 					position = point;
-					position <<= 4;
+					position <<= k_subcell_shift;
 					break;
 				}
 				point = m_path[m_path_index];
 				if (point.direction != direction)
 				{
 					position = point;
-					position <<= 4;
+					position <<= k_subcell_shift;
 					m_cell_distance = k_step_distance;
 				}
 			}
@@ -263,7 +263,7 @@ void t_play_combat_walk::on_idle()
 
 			end_move();
 			position = m_path.front();
-			position <<= 4;
+			position <<= k_subcell_shift;
 			battlefield.move_object(m_creature, position);
 			return;
 		}

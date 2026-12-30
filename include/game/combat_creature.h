@@ -142,7 +142,7 @@ public:
 	virtual bool                            is_alive() const;
 	virtual bool                            is_blocking_attack() const
 	{
-		return m_is_blocking;
+		return m_blocking;
 	}
 	virtual bool is_giant() const;
 	virtual void preload_flinch(t_combat_creature const& attacker);
@@ -357,7 +357,7 @@ public:
 	void remove_martyr_client(t_counted_ptr<t_combat_creature> client);
 	void resurrect(int hit_points, bool show);
 	bool robe_blocked_damage() const;
-	void set_ability(t_creature_ability ability, bool value);
+	void set_ability(t_creature_ability ability, bool enabled);
 	void set_active_shadow(bool enabled);
 	void set_animation(t_counted_idle_processor* animation);
 	void set_animation(t_combat_actor_action_id action);
@@ -433,12 +433,12 @@ private:
 	int                                     m_artifact_spell_cost; // a percentage, the least of the influences
 	t_battlefield&                          m_battlefield;
 	int                                     m_unused_values[2]; // read and saved, but nothing sets or asks for them
-	bool                                    m_is_blocking;
+	bool                                    m_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;
 	unsigned long                           m_battlefield_id; // the random numbers of the combat depend on it
 	t_spell                                 m_default_spell;
-	bool                                    m_is_defending;
+	bool                                    m_defending;
 	int                                     m_defense_bonus;
 	float                                   m_defense_factors[2]; // of the stack when it came, for melee and for ranged attacks
 	bool                                    m_got_bad_luck;
@@ -477,7 +477,7 @@ private:
 	t_combat_cursor_mode                    m_preferred_action;
 	int                                     m_retaliation_time;
 	bool                                    m_robe_blocked_damage;
-	bool                                    m_is_selected;
+	bool                                    m_selected;
 	t_counted_ptr<t_abstract_combat_object> m_selection_shadow;
 	t_cached_ptr<t_sound>                   m_sounds[k_combat_actor_action_count];
 	t_counted_ptr<t_spell_effect_window>    m_spell_animation;
@@ -575,7 +575,7 @@ inline t_combat_cursor_mode t_combat_creature::get_preferred_action() const
 
 inline int t_combat_creature::get_range_factor(t_map_point_2d const& target) const
 {
-	int distance = get_edge_distance(target) >> 4;
+	int distance = get_edge_distance(target) >> k_subcell_shift;
 
 	return get_range_effect(distance, false);
 }
@@ -645,7 +645,7 @@ inline bool t_combat_creature::is_flying() const
 
 inline bool t_combat_creature::is_selected() const
 {
-	return m_is_selected;
+	return m_selected;
 }
 
 inline bool t_combat_creature::is_waiting() const
@@ -663,10 +663,10 @@ inline bool t_combat_creature::robe_blocked_damage() const
 	return m_robe_blocked_damage;
 }
 
-inline void t_combat_creature::set_ability(t_creature_ability ability, bool value)
+inline void t_combat_creature::set_ability(t_creature_ability ability, bool enabled)
 {
-	m_abilities[ability] = value;
-	m_own_abilities[ability] = value;
+	m_abilities[ability] = enabled;
+	m_own_abilities[ability] = enabled;
 }
 
 inline void t_combat_creature::set_animation(t_counted_idle_processor* animation)
@@ -697,7 +697,7 @@ inline void t_combat_creature::set_block_chance(int chance)
 
 inline void t_combat_creature::set_blocking(bool blocking)
 {
-	m_is_blocking = blocking;
+	m_blocking = blocking;
 }
 
 inline void t_combat_creature::set_cheating(t_cheating_state state)
@@ -715,7 +715,7 @@ inline void t_combat_creature::set_default_spell(t_spell spell)
 
 inline void t_combat_creature::set_defending(bool defending)
 {
-	m_is_defending = defending;
+	m_defending = defending;
 }
 
 inline void t_combat_creature::set_guardian_robe(int charges)
@@ -775,7 +775,7 @@ inline void t_combat_creature::set_retaliation_weight_reduction(bool ranged, dou
 
 inline void t_combat_creature::set_selected(bool selected)
 {
-	m_is_selected = selected;
+	m_selected = selected;
 }
 
 inline void t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window> window)
@@ -809,7 +809,7 @@ double get_total_weight(t_combat_creature::t_effect_map const& effects, bool def
 
 // What the computer player knows about a creature until something changes.
 //
-// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in
+// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are ours, in
 // the order of the alphabet: most of them follow the function that keeps its result here.
 // t_ai_combat_data_cache reads the three approximate numbers (0x0050c450 to 0x0050c4b0),
 // nudge_creatures (0x005e54b0) sets the flag 0x18. In both builds the pointers to the path finders
@@ -822,7 +822,7 @@ struct t_combat_creature_ai_data
 
 	t_combat_creature*                closest_melee_target;
 	bool                              closest_melee_target_is_valid;
-	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 if it is not known, as below
+	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 until it is asked for, as below
 	int                               damage_taken_limits[2];
 	bool                              is_nudged; // a friend asks it to make room
 	int                               approximate_losses;

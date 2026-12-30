@@ -20,6 +20,15 @@ class t_player;
 class t_single_use_object;
 class t_text_window;
 
+// What the tree wants for a level.
+//
+// Evidence: init_dialog takes an int, by its name in the debug build.
+enum t_tree_of_knowledge_price
+{
+	k_tree_of_knowledge_price_gold,
+	k_tree_of_knowledge_price_gems
+};
+
 class t_dialog_tree_of_knowledge : public t_window, public t_adventure_frame_listener
 {
 public:
@@ -48,8 +57,8 @@ protected:
 	t_text_window*               m_price_window;
 	int                          m_price;
 	t_player*                    m_player;
-	int                          m_funds; // what the player has of the material
-	int                          m_price_type;
+	int                          m_player_funds; // what the player has of the material
+	int                          m_price_type; // a t_tree_of_knowledge_price
 	t_single_use_object const*   m_object;
 }; // SIZE(t_dialog_tree_of_knowledge, 0x114)
 

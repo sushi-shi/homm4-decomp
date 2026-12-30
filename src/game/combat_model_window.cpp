@@ -25,7 +25,7 @@ public:
 
 	t_screen_point get_screen_point() const
 	{
-		return m_position;
+		return m_screen_point;
 	}
 	virtual void on_idle();
 
@@ -35,7 +35,7 @@ protected:
 
 	t_combat_actor_action_id       m_action;
 	int                            m_repeat_count; // how often the images of the action are still to be shown
-	t_screen_point                 m_position;
+	t_screen_point                 m_screen_point;
 	t_window*                      m_window;
 	t_cached_ptr<t_actor_sequence> m_sequences[k_combat_actor_action_count]; // those shown so far, so they stay in memory
 }; // SIZE(t_combat_actor_display, 0x148)
@@ -100,9 +100,9 @@ static t_cached_ptr<t_bitmap_group> get_backdrop(t_town_type town_type, double s
 VA(0x006041f0, 0x220)
 t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model> model, t_screen_point position,
                                                t_window* window)
-	: t_unsaved_combat_actor(0, model, k_combat_actor_action_wait, k_direction_southwest), t_idle_processor(0, 20)
+	: t_unsaved_combat_actor(NULL, model, k_combat_actor_action_wait, k_direction_southwest), t_idle_processor(0, k_minimum_idle_delay)
 {
-	m_position = position;
+	m_screen_point = position;
 	m_window = window;
 	set_current_direction(k_direction_southwest);
 	if (has_action(k_combat_actor_action_base_frame))
@@ -194,9 +194,9 @@ void t_combat_actor_display::invalidate()
 {
 	t_screen_rect rect;
 
-	rect = get_shadow_rect(0) + m_position;
+	rect = get_shadow_rect(0) + m_screen_point;
 	m_window->invalidate(rect);
-	rect = get_rect(0) + m_position;
+	rect = get_rect(0) + m_screen_point;
 	m_window->invalidate(rect);
 }
 
@@ -350,7 +350,7 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
 	int                                              i;
 
-	if (m_backdrop != 0)
+	if (m_backdrop != NULL)
 	{
 		t_bitmap_layer const& layer = **m_backdrop->begin();
 

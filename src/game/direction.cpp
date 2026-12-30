@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "enum_operators.h"
 #include "map_point_2d.h"
 
 namespace
@@ -53,19 +54,21 @@ t_map_point_2d const& get_direction_offset(t_direction direction)
 	return get_direction_properties(direction).offset;
 }
 
+// Evidence: in .bss of the campaign editor the variables take 0x49 bytes, so the guard of the array
+// stands in front of it. With `offsets` it does, with `s_offsets` it would not.
 VA(0x00705b80, 0x81)
 t_map_point_2d const* get_direction_offsets()
 {
 	DATA_AT(0x00aba3d0)
-	static t_map_point_2d s_offsets[k_direction_count];
+	static t_map_point_2d offsets[k_direction_count];
 	DATA_AT(0x00aba411)
-	static bool           s_initialized = false;
+	static bool           initialized = false;
 
-	if (!s_initialized)
+	if (!initialized)
 	{
-		s_initialized = true;
-		for (int i = 0; i < k_direction_count; i++)
-			s_offsets[i] = get_direction_offset(t_direction(i));
+		initialized = true;
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
+			offsets[direction] = get_direction_offset(direction);
 	}
-	return s_offsets;
+	return offsets;
 }

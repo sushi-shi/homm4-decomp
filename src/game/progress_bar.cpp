@@ -28,7 +28,7 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 
 	m_bitmaps = g_bitmaps.get();
 	layer = m_bitmaps->find(bar_name);
-	assert(layer != 0);
+	assert(layer != NULL);
 	m_bar = new t_bitmap_layer_window(layer, origin, this);
 	rect = layer->get_rect();
 	m_width = rect.width();
@@ -44,9 +44,11 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	window = new t_bitmap_layer_window(layer, origin, this);
 	m_progress = 0;
 	m_maximum = 0;
-	m_paint_time = get_time();
+	m_last_paint_time = get_time();
 	init(m_bitmaps->get_rect());
 }
+
+static int const k_paint_delay = 100; // between two pictures, in milliseconds
 
 VA(0x007e8740, 0x99)
 void t_progress_bar::update_progress()
@@ -64,9 +66,9 @@ void t_progress_bar::update_progress()
 		return;
 	rect.right = rect.left + width;
 	m_bar->move(rect);
-	if (elapsed_time(m_paint_time) > 100)
+	if (elapsed_time(m_last_paint_time) > k_paint_delay)
 	{
 		::paint_windows();
-		m_paint_time = get_time();
+		m_last_paint_time = get_time();
 	}
 }

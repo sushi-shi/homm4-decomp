@@ -66,17 +66,19 @@ from homm4.build.steps import CAUSES as STEP_CAUSES
 from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
 from homm4.compile import cc
-from homm4.core import linker_map, tables, tsv
+from homm4.core import image, linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import sources
 from homm4.match import link_state
 
-IMAGE = "heroes4.exe"
+IMAGE = image.filename()
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
 #: which names.tsv calls after its variable.
 NUMBERED = re.compile(r"_\$E\d+$")
+#: A function of the staged Toolkit that has no other name (stingray.py).
+STAGED = re.compile(r"stingray_([0-9a-f]+)")
 NUMBERED_THERE = re.compile(r"_\$E\d+$|@\$A")
 
 
@@ -108,15 +110,18 @@ class Images:
                 self.names[int(row["rva"], 16)].append((row["scope"], model.plain(row["name"])))
         self.symbols = linker_map.symbols((folder / IMAGE).with_suffix(".map").read_text("latin-1"))
         symbols = [symbol for symbol in self.symbols if symbol.function and self.ours.in_text(symbol.rva)]
+        for symbol in symbols:                  # what the link took from the original has its place there in the name
+            if match := STAGED.fullmatch(symbol.name):
+                self.names[int(match[1], 16)].append(("-", symbol.name))
         self.titles = {symbol.rva: symbol.name for symbol in reversed(symbols)}
         self.folded = {rva for rva, count in Counter(symbol.rva for symbol in symbols).items() if count > 1}
         everywhere = {model.plain(symbol.name): symbol.rva for symbol in symbols}
-        statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
+        self.statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
         self.place: dict[int, int] = {}         # RVA in the executable -> in ours
         self.back: dict[int, set[int]] = defaultdict(set)   # RVA in ours -> each one in the executable that shares a name
         for function in tables.functions():
             found = [rva for scope, name in self.names[function.rva] if not NUMBERED.match(name)
-                     and (rva := everywhere.get(name) if scope == "-" else statics.get((scope, name))) is not None]
+                     and (rva := everywhere.get(name) if scope == "-" else self.statics.get((scope, name))) is not None]
             if found:
                 self.place[function.rva] = found[0]
                 for rva in found:
@@ -138,8 +143,13 @@ class Images:
         return sorted(path.stem for path in self.objects.glob("[!.]*.obj") if path.stat().st_mtime > linked)
 
     def pair_numbered(self) -> None:
-        """Pair what only its unit and its place there identify: the initializers, which the compiler numbers, and functions without
-        a name. Where the two sides have not equally many, their lengths decide."""
+        """Pair the initializers, which the compiler numbers, and functions without a name. The names of ours say of most
+        initializers where they belong, by the variable that each of them leads to. Of the rest only the unit and the place there are
+        known. Where the two sides have not equally many, their lengths decide."""
+        for function in tables.functions():
+            found = [self.statics[key] for key in self.names[function.rva] if NUMBERED.match(key[1]) and key in self.statics]
+            if found:
+                self.place.setdefault(function.rva, found[0])
         there, here = self.both_lengths()
         taken = set(self.place.values())
         for unit in self.here:
@@ -159,6 +169,10 @@ class Images:
 
     def lengths(self, functions: dict[str, list[int]], all_: list[int]) -> dict[int, int]:
         """The span of every function of the units. What follows the last unit ends it."""
+        # Libraries need not be taken in source order. The editor also has
+        # library code between its reconstructed objects.
+        if not image.IS_GAME:
+            return spans(sorted(set(all_)), (self.ours if functions is self.here else self.theirs).text.end)
         last = functions[self.units[-1].unit][-1]
         starts = [rva for unit in self.units for rva in functions[unit.unit]]
         return spans(starts, next(rva for rva in sorted(all_) if rva > last))
@@ -209,7 +223,7 @@ def whole(images: Images) -> None:
     own = {rva for functions in images.there.values() for rva in functions}
     paired = sorted(own & images.place.keys())
     alone = [rva for rva in paired if len(images.names[rva]) == 1 and images.place[rva] not in images.folded]
-    print(f"[link-diff] {len(own):,} functions of the game, {len(paired):,} have a name of ours; "
+    print(f"[link-diff] {len(own):,} functions of the {image.KEY}, {len(paired):,} have a name of ours; "
           f"{sum(images.place[rva] == rva for rva in paired)} stand at their address. Of {len(alone):,} that are not merged with "
           f"others {len(in_order([images.place[rva] for rva in alone])):,} are in order")
     lists = [list(image.imports().values()) for image in (theirs, ours)]
@@ -230,14 +244,15 @@ def whole(images: Images) -> None:
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
-    print("[link-diff] C files stand for GameSpy's library (docs/cleanup/levers.md)")
+    if image.IS_GAME:
+        print("[link-diff] C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 link-diff", description=__doc__,
+    parser = argparse.ArgumentParser(prog=f"{image.command()} link-diff", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
     parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where .text gets out of step, 0 for the sums alone")
@@ -246,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--causes", action="store_true", help="why each byte that is not equal by name is not, and all mistakes")
     parser.add_argument("--laid", action="store_true", help="what is wrong in the file apart from the places of the things")
     parser.add_argument("--merged", action="store_true", help="functions that are one in one image and several in the other")
-    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv, or with --image build/link/exact the one of the exact link")
+    parser.add_argument("--write", action="store_true", help="record the selected program in its own link_state table")
     parser.add_argument("--image", type=Path, default=FOLDER, metavar="FOLDER", help="an image that was kept, not the last one")
     options = parser.parse_args(argv)
     named = options.unit
@@ -255,13 +270,13 @@ def main(argv: list[str] | None = None) -> int:
     kept = options.image.resolve() != FOLDER.resolve()
     for path in (options.image / IMAGE, options.image / model.OUTPUT.name if kept else model.OUTPUT):
         if not path.is_file():
-            raise SystemExit(f"[link-diff] {path} does not exist: run `homm4 link`")
+            raise SystemExit(f"[link-diff] {path} does not exist: run `{image.command()} link`")
     images = Images(options.image)
     if newer := images.newer():
         print(f"[link-diff] newer than the image, so what is said of them may be wrong: {len(newer)} objects, " + " ".join(newer[:8]))
     if options.write:
         if kept and options.image.resolve() != (FOLDER / "exact").resolve():
-            raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --exact`")
+            raise SystemExit(f"[link-diff] --write is for the last `{image.command()} link` and `{image.command()} link --exact`")
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
         state = link_state.measure(images.theirs, images.ours, sections)
         link_state.write(state, link_state.EXACT if kept else link_state.STATE)

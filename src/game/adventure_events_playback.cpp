@@ -24,7 +24,7 @@ t_adventure_event_playback::t_adventure_event_playback(t_adventure_map* map, t_h
 VA(0x0049bd20, 0x3b)
 void t_adventure_event_playback::start()
 {
-	if (m_map != 0)
+	if (m_map != NULL)
 	{
 		m_must_play = false;
 		m_is_paused = false;
@@ -47,7 +47,7 @@ void t_adventure_event_playback::stop()
 
 	t_event_list const& events = m_map->get_events_list();
 
-	if (m_event != events.end() && m_event != 0)
+	if (m_event != events.end() && m_event != NULL)
 		m_event->get()->cancel_event();
 	m_event = events.end();
 }
@@ -67,9 +67,9 @@ void t_adventure_event_playback::on_idle()
 VA(0x0049bdf0, 0x8e)
 void t_adventure_event_playback::adventure_event_finished(t_adventure_event_base* event)
 {
-	if (event == 0)
+	if (event == NULL)
 		return;
-	if (m_map != 0 && m_map->get_map_window() != 0 && m_map->get_map_window()->get_frame() != 0)
+	if (m_map != NULL && m_map->get_map_window() != NULL && m_map->get_map_window()->get_frame() != NULL)
 		m_map->get_map_window()->get_frame()->update_after_event();
 	if (m_event->get() == event)
 	{
@@ -99,7 +99,7 @@ void t_adventure_event_playback::play_event(t_adventure_event_base* event)
 VA(0x0049bea0, 0x24)
 bool t_adventure_event_playback::is_playing() const
 {
-	if (m_map == 0)
+	if (m_map == NULL)
 		return false;
 	return m_event != m_map->get_events_list().end();
 }

@@ -12,6 +12,7 @@
 #include "convert_16_bit.h"
 #include "counted_ptr.h"
 #include "dialog_cinematic.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "idle_processor.h"
 #include "installed_expansion.h"
@@ -76,7 +77,7 @@ private:
 };
 
 DATA_AT(0x00abd828)
-static t_gray_window* s_window = 0;
+static t_gray_window* s_window = NULL;
 
 } // namespace
 
@@ -105,7 +106,7 @@ void t_gray_window::paint(t_paint_surface& surface)
 
 VA(0x0073c2d0, 0xd6)
 t_game::t_game()
-	: t_windows_game("Heroes4", 107, k_menu_without_cheats)
+	: t_windows_game("Heroes4", k_game_icon, k_menu_without_cheats)
 {
 }
 
@@ -189,7 +190,7 @@ void t_game::initialize()
 
 		size = 390;
 
-		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(buffer), &size);
+		result = RegQueryValueEx(key, "apppath", NULL, &type, reinterpret_cast<unsigned char*>(buffer), &size);
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)
@@ -202,8 +203,8 @@ void t_game::initialize()
 	else
 		_chdir("..");
 
-	bool has_storm = get_installed_expansion() >= 1;
-	bool has_x2 = get_installed_expansion() >= 2;
+	bool has_storm = get_installed_expansion() >= k_gathering_storm;
+	bool has_x2 = get_installed_expansion() >= k_winds_of_war;
 
 	add_resource_file("data/new.h4r");
 	if (has_x2)
@@ -220,7 +221,7 @@ void t_game::initialize()
 
 	add_resource_file("data/music.h4r");
 	add_resource_file("data/movies.h4r");
-	if (has_x2 && !add_resource_file("data/x2.h4r") && get_installed_expansion() == 2)
+	if (has_x2 && !add_resource_file("data/x2.h4r") && get_installed_expansion() == k_winds_of_war)
 	{
 		if (has_text)
 		{
@@ -232,7 +233,7 @@ void t_game::initialize()
 		else
 			fatal_error("Unable to open x2.h4r");
 	}
-	if (has_storm && !add_resource_file("data/storm.h4r") && get_installed_expansion() == 1)
+	if (has_storm && !add_resource_file("data/storm.h4r") && get_installed_expansion() == k_gathering_storm)
 	{
 		if (has_text)
 		{
@@ -267,7 +268,7 @@ void t_game::initialize()
 
 	t_screen_point desktop_size = get_desktop_size();
 
-	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
+	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), NULL);
 	m_window = s_window;
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
@@ -275,7 +276,7 @@ void t_game::initialize()
 	// The parent keeps it. That animation is a t_window is chosen, not proven: the function costs
 	// 3 to 16 tuples more than with a t_animated_window, and brackets for desktop_size would do,
 	// too. The local for the edges of t_progress_bar is a t_window for certain.
-	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, cursor);
 	m_window->set_cursor(cursor);
 
 	int width;
@@ -331,8 +332,8 @@ void t_game::initialize()
 		window->run_modal(true);
 	}
 
-	bool        is_x2 = get_installed_expansion() == 2;
-	bool        is_storm = get_installed_expansion() == 1;
+	bool        is_x2 = get_installed_expansion() == k_winds_of_war;
+	bool        is_storm = get_installed_expansion() == k_gathering_storm;
 	int         was_shown = 0;
 	char const* name;
 
@@ -351,7 +352,7 @@ void t_game::initialize()
 		bool selects_sound_track = false;
 		int  sound_track = 0;
 
-		if (k_text_cinematic_sound_track.c_str() != 0)
+		if (k_text_cinematic_sound_track.c_str() != NULL)
 		{
 			sound_track = atoi(k_text_cinematic_sound_track.c_str());
 			selects_sound_track = true;

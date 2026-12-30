@@ -430,18 +430,18 @@ VA(0x00737ec0, 0x4e)
 bool is_spellcaster(t_hero_class hero_class)
 {
 	DATA_AT(0x00abaee0)
-	static bool s_is_spellcaster[k_hero_class_count];
+	static bool table[k_hero_class_count];
 	DATA_AT(0x00abd599)
 	static bool s_is_spellcaster_set = false;
 
 	if (!s_is_spellcaster_set)
 	{
 		s_is_spellcaster_set = true;
-		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
+		memset(table, 0, sizeof(table));
 		for (unsigned int i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
-			s_is_spellcaster[k_spellcasters[i]] = true;
+			table[k_spellcasters[i]] = true;
 	}
-	return s_is_spellcaster[hero_class];
+	return table[hero_class];
 }
 
 VA(0x00737f10, 0x28b)
@@ -481,17 +481,17 @@ int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skil
 
 	int                                  level = 1;
 	std::vector<t_skill>::const_iterator end = skills.end();
-	std::vector<t_skill>::const_iterator ptr = skills.begin();
+	std::vector<t_skill>::const_iterator skill = skills.begin();
 
-	for (; ptr != end; ptr++)
-		level += ptr->mastery + 1;
+	for (; skill != end; skill++)
+		level += skill->mastery + 1;
 
 	std::vector<t_skill> const& starting_skills = get_starting_skills(hero_class);
 
 	end = starting_skills.end();
-	ptr = starting_skills.begin();
-	for (; ptr != end; ptr++)
-		level -= ptr->mastery + 1;
+	skill = starting_skills.begin();
+	for (; skill != end; skill++)
+		level -= skill->mastery + 1;
 	assert(level > 0);
 	if (level > k_max_default_level)
 		return k_max_default_level;

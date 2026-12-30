@@ -23,7 +23,7 @@ DATA_AT(0x00a6db28)
 static bool g_cursor_is_visible = true;
 
 DATA_AT(0x00abacbc)
-static t_game_application* g_application = 0;
+static t_game_application* g_application = NULL;
 
 DATA_AT(0x00abacc0)
 static unsigned long g_help_balloon_time = 0; // the last time that no help balloon was wanted
@@ -37,7 +37,7 @@ t_game_application::t_game_application()
 VA(0x0071d740, 0x100)
 t_game_application::~t_game_application()
 {
-	g_application = 0;
+	g_application = NULL;
 }
 
 VA(0x0071d840, 0x6)
@@ -67,7 +67,7 @@ void t_game_application::set_cursor_visible(bool visible)
 	if (visible == g_cursor_is_visible)
 		return;
 	g_cursor_is_visible = visible;
-	if (g_cursor != 0)
+	if (g_cursor != NULL)
 		g_cursor->set_visible(visible);
 }
 
@@ -77,23 +77,23 @@ void t_game_application::update_cursor(t_window* window, t_screen_point const& p
 	t_counted_ptr<t_mouse_window> cursor;
 	t_window*                     main_window = t_window::get_main_window();
 
-	if (main_window != 0 && is_point_in_rect(point, main_window->get_screen_rect()))
+	if (main_window != NULL && is_point_in_rect(point, main_window->get_screen_rect()))
 	{
-		if (window == 0)
+		if (window == NULL)
 			window = t_window::get_modal_window();
-		if (window != 0)
+		if (window != NULL)
 			cursor = window->get_cursor(true);
 	}
 	if (cursor == g_cursor)
 	{
-		if (cursor != 0)
+		if (cursor != NULL)
 			cursor->move_to_front();
 		return;
 	}
-	if (g_cursor != 0)
+	if (g_cursor != NULL)
 		g_cursor->close(false);
 	g_cursor = cursor;
-	if (cursor == 0)
+	if (cursor == NULL)
 		return;
 	cursor->open();
 	cursor->set_visible(g_cursor_is_visible);
@@ -105,12 +105,12 @@ VA(0x0071da80, 0x147)
 void t_game_application::mouse_move(t_window* window, t_mouse_event& event)
 {
 	DATA_AT(0x00abacb0)
-	static t_counted_ptr<t_window> old_window = 0;
+	static t_counted_ptr<t_window> old_window = NULL;
 
 	if (window != old_window)
 	{
 		update_cursor(window, event.screen_point);
-		if (old_window != 0 && old_window->is_open())
+		if (old_window != NULL && old_window->is_open())
 		{
 			t_mouse_event old_event = event;
 
@@ -119,9 +119,9 @@ void t_game_application::mouse_move(t_window* window, t_mouse_event& event)
 		}
 	}
 	old_window = window;
-	if (g_cursor != 0)
+	if (g_cursor != NULL)
 		g_cursor->move(g_cursor->get_parent()->to_client(event.screen_point) - g_cursor->get_hot_spot());
-	if (window == 0)
+	if (window == NULL)
 		t_window::cancel_drag();
 	else
 		window->mouse_move(event);
@@ -141,7 +141,7 @@ unsigned long t_game_application::idle()
 
 	if (time_left < 0)
 	{
-		if (t_window::get_main_window() != 0 && is_cursor_visible())
+		if (t_window::get_main_window() != NULL && is_cursor_visible())
 			t_window::open_help_balloon(get_mouse_screen_position());
 		time_left = k_help_balloon_delay;
 	}
@@ -174,10 +174,10 @@ void t_game_application::exit(int code)
 	stop_all_sounds();
 	t_window::get_main_window()->close();
 	destroy_network_manager();
-	if (g_cursor != 0)
+	if (g_cursor != NULL)
 	{
 		g_cursor->close();
-		g_cursor = 0;
+		g_cursor = NULL;
 	}
 	t_window::close_system();
 	::exit(code);
@@ -219,6 +219,6 @@ void t_game_application::create_arguments_map(std::string const& arguments)
 			}
 		}
 		if (name.size() > 0)
-			m_arguments.insert(std::make_pair(name, value));
+			m_command_line_arguments_map.insert(std::make_pair(name, value));
 	}
 }

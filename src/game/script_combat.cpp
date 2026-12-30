@@ -12,11 +12,6 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 
-namespace
-{
-	int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
-}
-
 // The combat between the creatures of the script, which attack, and the army.
 class t_combat_context_script : public t_combat_context
 {
@@ -65,9 +60,9 @@ bool t_script_combat::read(std::streambuf& stream, int version)
 	if (!t_script_branch_action::read(stream, version))
 		return false;
 	m_target = get<t_script_army_target>(stream);
-	if (version < 4)
+	if (version < k_script_version_with_patrol)
 		return m_opponents->read_version(stream, 0);
-	if (version < 5)
+	if (version < k_script_version_with_creature_array_version)
 		return m_opponents->read_version(stream, 1);
 	return m_opponents->read(stream);
 }
@@ -99,7 +94,7 @@ t_script_combat& t_script_combat::operator=(t_script_combat const& other)
 VA(0x00824220, 0x26)
 bool t_script_combat::choose_branch(t_script_context_hero const& context) const
 {
-	if (context.army == 0)
+	if (context.army == NULL)
 		return false;
 	return do_action(context.adventure_map, context.army, context.player, context.location);
 }
@@ -121,7 +116,7 @@ bool t_script_combat::choose_branch(t_script_context_object const& context) cons
 VA(0x008242b0, 0x26)
 bool t_script_combat::choose_branch(t_script_context_army const& context) const
 {
-	if (context.army == 0)
+	if (context.army == NULL)
 		return false;
 	return do_action(context.adventure_map, context.army, context.player, context.location);
 }
@@ -183,11 +178,11 @@ VA(0x00824330, 0x23c)
 bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_player* player,
                                 t_adv_map_point const& point) const
 {
-	if (map->get_map_window() != 0)
+	if (map->get_map_window() != NULL)
 		map->get_map_window()->halt_movement();
 	map->get_ai().halt_movement();
 
-	t_script_context_army army_context(map, army, player, 0, 0, 0, 0); // Dead in retail (never used): the debug build has it
+	t_script_context_army army_context(map, army, player, NULL, NULL, NULL, NULL); // Dead in retail (never used): the debug build has it
 
 	if (map->is_game_over())
 		return false;
@@ -211,7 +206,7 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 
 	t_counted_ptr<t_combat_context_script> context;
 
-	context = new t_combat_context_script(&opponents, army, point, 0, 0);
+	context = new t_combat_context_script(&opponents, army, point, NULL, NULL);
 	run_combat(*context, false, false);
 	return false;
 }

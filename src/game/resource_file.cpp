@@ -28,7 +28,7 @@ t_shared_ptr<std::streambuf> t_resource_file::get_stream(int offset)
 VA(0x00800ea0, 0x80)
 std::string t_resource_file::get_filename()
 {
-	if (m_file.get() == 0)
+	if (m_file.get() == NULL)
 		return "";
 	return m_file->get_filename();
 }

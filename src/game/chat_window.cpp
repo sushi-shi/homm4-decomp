@@ -138,14 +138,14 @@ namespace
 	VA(0x005c99f0, 0x17)
 	void t_custom_text_window::set_scroll_position(int position)
 	{
-		if (m_scrollbar != 0)
+		if (m_scrollbar != NULL)
 			m_scrollbar->set_position(position);
 	}
 }
 
 VA(0x005c9a10, 0x107)
 t_chat_window::t_chat_window(t_window* parent, t_counted_ptr<t_chat_processor> processor)
-	: t_window(k_invisible, parent), m_processor(processor), m_is_dragged(false), m_target(0)
+	: t_window(k_invisible, parent), m_processor(processor), m_dragging(false), m_target(0)
 {
 	m_processor->add_window(this);
 	initialize();
@@ -163,6 +163,9 @@ t_chat_window::~t_chat_window()
 // Retail bug: the place from the configuration is not compared with the screen. After a change to a
 // smaller resolution the window can open below the edge, and drag() does not move a window that is
 // not wholly inside.
+// Chosen for the match, not proven: the last of the four rectangles of get_layer_rect is written
+// with brackets and not with "=". That one of the four is, or that something else here costs 4
+// tuples more, is shown by both compilers.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
@@ -201,13 +204,13 @@ void t_chat_window::initialize()
 	m_input->set_end_edit_handler(handler);
 	m_input->begin_edit();
 
-	t_screen_rect target_rect = get_layer_rect("target");
+	t_screen_rect target_rect(get_layer_rect("target"));
 
 	m_target_text = new t_text_window(get_font(target_rect.height() - 2), target_rect, this, "", color);
 	set_help(m_target_text, help, "chat_target");
 	set_target(0);
 
-	t_screen_rect    button_rect(get_layer_rect("change_target"));
+	t_screen_rect    button_rect = get_layer_rect("change_target");
 	t_hidden_button* button = new t_hidden_button(button_rect, this);
 
 	button->set_click_handler(bound_handler(*this, &t_chat_window::change_target_click));
@@ -244,7 +247,7 @@ void t_chat_window::change_target_click(t_window* window)
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer != 0)
+	if (peer != NULL)
 	{
 		peer->lock(true);
 
@@ -314,7 +317,7 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 {
 	if (capture_mouse())
 	{
-		m_is_dragged = true;
+		m_dragging = true;
 		m_drag_point = event.screen_point;
 	}
 }
@@ -322,24 +325,24 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 VA(0x005cb220, 0x132)
 void t_chat_window::left_button_up(t_mouse_event const& event)
 {
-	if (m_is_dragged)
+	if (m_dragging)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragged = false;
+		m_dragging = false;
 	}
 }
 
 VA(0x005cb360, 0x202)
 void t_chat_window::mouse_move(t_mouse_event const& event)
 {
-	if (!m_is_dragged)
+	if (!m_dragging)
 		return;
 	if (!event.left_button)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragged = false;
+		m_dragging = false;
 	}
 	else if (get_mouse_position(this) == event.point)
 		drag(event.screen_point);
@@ -391,7 +394,7 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 		std::string line; // Dead in retail (never used): the game constructs it
 
 		if (is_whisper)
-			m_text += format_string("%s %s : %s\n", name.c_str(), static_cast<std::string const&>(k_text_whispering).c_str(),
+			m_text += format_string("%s %s : %s\n", name.c_str(), k_text_whispering.c_str(),
 			                        text.c_str());
 		else
 			m_text += format_string("%s : %s\n", name.c_str(), text.c_str());

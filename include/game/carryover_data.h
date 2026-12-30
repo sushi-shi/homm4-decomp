@@ -86,7 +86,7 @@ public:
 	}
 	t_hero_class get_class() const
 	{
-		return m_class;
+		return m_hero_class;
 	}
 	t_skill_mastery get_mastery(t_skill_type skill) const
 	{
@@ -115,7 +115,7 @@ public:
 	}
 	bool is_named_by_map() const
 	{
-		return m_is_named_by_map;
+		return m_named_by_map;
 	}
 	void set_alignment(t_town_type new_alignment)
 	{
@@ -150,7 +150,7 @@ public:
 	void set_class(t_hero_class new_class)
 	{
 		assert(new_class >= 0 && new_class < k_hero_class_count);
-		m_class = new_class;
+		m_hero_class = new_class;
 	}
 	void set_is_male(bool is_male)
 	{
@@ -162,7 +162,7 @@ public:
 	}
 	void set_is_named_by_map(bool is_named_by_map)
 	{
-		m_is_named_by_map = is_named_by_map;
+		m_named_by_map = is_named_by_map;
 	}
 	void set_portrait_id(int portrait_id)
 	{
@@ -199,10 +199,10 @@ private:
 	int                        m_biography_id;
 	int                        m_bonuses[k_stat_type_count];
 	int                        m_experience;
-	t_hero_class               m_class;
+	t_hero_class               m_hero_class;
 	bool                       m_is_male;
 	std::string                m_name;
-	bool                       m_is_named_by_map;
+	bool                       m_named_by_map;
 	t_player_color             m_player_color; // of the player that had the hero
 	int                        m_portrait_id;
 	t_skill_mastery            m_skills[k_skill_type_count];
@@ -244,7 +244,7 @@ public:
 		return m_scenario_scores.size();
 	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
-	// The hero is no longer there afterwards; 0 if there is none.
+	// The hero is no longer there afterwards; NULL if there is none.
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_for_human();
 	t_counted_ptr<t_hero_carryover_data> retrieve_named_hero(std::string const& name);

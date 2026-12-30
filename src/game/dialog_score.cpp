@@ -116,7 +116,7 @@ static t_external_string const k_text_difficulty[k_difficulty_count] =
 
 VA(0x006f4bf0, 0xea)
 t_score_dialog::t_score_dialog(t_window* parent, t_adventure_map const& map, int team)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), m_map(&map), m_owner(parent), m_team(team)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), m_map(&map), m_owner(parent), m_team(team)
 {
 	initialize();
 }
@@ -144,7 +144,7 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 }
 
 DATA_AT(0x00ab9ce0)
-static t_external_string const k_text_save_problem("high_score_save_problem.misc");
+static t_external_string const k_text_high_score_save_problem("high_score_save_problem.misc");
 
 VA(0x006f51d0, 0x2ca)
 void t_score_dialog::ok_clicked(t_button* button)
@@ -166,7 +166,7 @@ void t_score_dialog::ok_clicked(t_button* button)
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem);
+			ok_dialog(k_text_high_score_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 
@@ -201,7 +201,7 @@ void t_score_dialog::create_icons()
 
 	layer = m_bitmaps->find("hero_portrait");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
-	if (m_scores.strongest_hero != 0)
+	if (m_scores.strongest_hero != NULL)
 	{
 		portrait = m_scores.strongest_hero->get_portrait(k_small_portrait_size, true);
 		window->set_bitmap(portrait, false);
@@ -288,7 +288,7 @@ void t_score_dialog::create_text()
 	text = format_string("%s %i\n%i", k_artifacts_collected.c_str(), m_scores.artifact_count, m_scores.artifact_score);
 	add_text(text, "artifacts_text", 2, false, true);
 
-	int percent = m_scores.explored_fraction * 100.0f;
+	int percent = m_scores.percent_explored * 100.0f;
 
 	text = format_string("%i %s\n%i", percent, k_explored.c_str(), m_scores.exploration_score);
 	add_text(text, "exploration_text", 2, false, true);

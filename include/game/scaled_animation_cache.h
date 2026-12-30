@@ -13,9 +13,9 @@ class t_scaled_animation_cache : public t_animation_cache
 {
 public:
 	t_scaled_animation_cache()
-		: t_animation_cache(0)
+		: t_animation_cache(NULL)
 	{
-		m_data = 0;
+		m_data = NULL;
 	}
 	t_scaled_animation_cache(std::string const& name, double scale);
 

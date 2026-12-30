@@ -92,7 +92,7 @@ t_material_array get_initial_budget(t_difficulty difficulty)
 VA(0x007df650, 0x22d)
 t_player::t_player(t_adventure_map* map)
 	: m_map(map),
-	  m_is_computer(false),
+	  m_computer(false),
 	  m_replay_shroud(k_replay_shroud_block_size),
 	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(0)
@@ -103,7 +103,7 @@ t_player::t_player(t_adventure_map* map)
 VA(0x007dfb10, 0x235)
 t_player::t_player(t_adventure_map* map, bool is_computer, int team)
 	: m_map(map),
-	  m_is_computer(is_computer),
+	  m_computer(is_computer),
 	  m_replay_shroud(k_replay_shroud_block_size),
 	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(team)
@@ -116,7 +116,7 @@ void t_player::common_construct()
 {
 	int i;
 
-	m_is_local = true;
+	m_local = true;
 	m_lighthouse_count = 0;
 	m_network_id = 0;
 	m_armies = new t_army_array;
@@ -135,7 +135,7 @@ void t_player::common_construct()
 	m_battle_score = 0;
 	m_battles_won = 0;
 	m_ai_importance = k_ai_importance_normal;
-	m_is_eliminated = false;
+	m_eliminated = false;
 	m_force_elimination = false;
 	m_can_be_human = false;
 	m_last_event_tick = 0;
@@ -450,10 +450,10 @@ void t_player::record_replay_shroud()
 }
 
 VA(0x007e10a0, 0x12)
-void t_player::set_key(int color, bool value)
+void t_player::set_key(int color, bool has_key)
 {
 	assert(color < k_key_count);
-	m_keys[color] = value;
+	m_keys[color] = has_key;
 }
 
 VA(0x007e10c0, 0xe)
@@ -530,10 +530,6 @@ void t_player::get_income_text(int day, int material, std::string& text)
 	t_material_array creature_income;
 	t_material_array garrison_income;
 	int              i;
-	// Chosen for the match, not proven: the debug build has 8 bytes in its frame here that nothing
-	// reads; the names are ours.
-	int              count;
-	int              total;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -727,7 +723,18 @@ void t_player::mark_visibility(int player_number, t_map_segment_overlay<t_tile_v
 		(*i)->mark_visibility(player_number, overlay);
 }
 
-static int const k_version = 12;
+// The versions of a player in a saved game, by what came with them.
+static int const k_version_with_keys = 3;
+static int const k_version_with_obelisks = 4;
+static int const k_version_with_max_level = 5;
+static int const k_version_with_network_id = 6;
+static int const k_version_with_ai_importance = 7;
+static int const k_version_with_elimination = 8;
+static int const k_version_with_town_boosters = 9;
+static int const k_version_with_can_be_human = 10;
+static int const k_version_with_replay = 11;
+static int const k_version_with_password = 12;
+static int const k_version = k_version_with_password;
 
 // Retail bug: the points for battles, the number of battles won and that of quests
 // completed are not saved. So the score at the end of a game counts only those that came
@@ -739,7 +746,7 @@ bool t_player::write(std::streambuf& stream) const
 	write_string16(stream, m_name);
 	put<unsigned char>(stream, m_color);
 	put<unsigned char>(stream, m_alignment);
-	put(stream, m_is_computer);
+	put(stream, m_computer);
 	::write(stream, &m_funds, sizeof(m_funds));
 	put<unsigned char>(stream, m_team);
 
@@ -754,7 +761,7 @@ bool t_player::write(std::streambuf& stream) const
 		put(stream, m_max_level);
 	put(stream, m_network_id);
 	put<unsigned char>(stream, m_ai_importance);
-	put(stream, m_is_eliminated);
+	put(stream, m_eliminated);
 	put(stream, m_force_elimination);
 	put_bitset(stream, m_seen_town_boosters);
 	put(stream, m_can_be_human);
@@ -793,10 +800,10 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	}
 	else
 		m_alignment = get<t_town_type>(stream);
-	m_is_computer = get<bool>(stream);
+	m_computer = get<bool>(stream);
 	m_funds.read(stream);
 	m_team = get<unsigned char>(stream);
-	if (version < 3)
+	if (version < k_version_with_keys)
 	{
 		for (i = 0; i < k_key_count; i++)
 			m_keys[i] = false;
@@ -806,7 +813,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		for (i = 0; i < k_key_count; i++)
 			m_keys[i] = get<bool>(stream);
 	}
-	if (version < 4)
+	if (version < k_version_with_obelisks)
 	{
 		for (i = 0; i < k_obelisk_color_count; i++)
 			m_obelisk_counts[i] = 0;
@@ -816,7 +823,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		for (i = 0; i < k_obelisk_color_count; i++)
 			m_obelisk_counts[i] = get<unsigned char>(stream);
 	}
-	if (version < 5)
+	if (version < k_version_with_max_level)
 	{
 		m_has_max_level = false;
 		m_max_level = std::numeric_limits<unsigned short>::max();
@@ -829,31 +836,31 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		else
 			m_max_level = std::numeric_limits<unsigned short>::max();
 	}
-	if (version >= 6)
+	if (version >= k_version_with_network_id)
 		m_network_id = get<unsigned long>(stream);
-	if (version < 7)
+	if (version < k_version_with_ai_importance)
 		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
-	if (version < 8)
+	if (version < k_version_with_elimination)
 	{
-		m_is_eliminated = false;
+		m_eliminated = false;
 		m_force_elimination = false;
 	}
 	else
 	{
-		m_is_eliminated = get<bool>(stream);
+		m_eliminated = get<bool>(stream);
 		m_force_elimination = get<bool>(stream);
 	}
-	if (version < 9)
+	if (version < k_version_with_town_boosters)
 		m_seen_town_boosters.reset();
 	else
 		m_seen_town_boosters = get_bitset<k_town_building_count>(stream);
-	if (version < 10)
+	if (version < k_version_with_can_be_human)
 		m_can_be_human = false;
 	else
 		m_can_be_human = get<bool>(stream);
-	if (version < 11)
+	if (version < k_version_with_replay)
 	{
 		m_last_event_tick = m_map->get_event_tick();
 		m_map->record_replay_shroud(m_replay_terrain, m_replay_shroud);
@@ -864,7 +871,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		if (!m_replay_shroud.read(stream) || !m_replay_terrain.read(stream))
 			return false;
 	}
-	if (version < 12)
+	if (version < k_version_with_password)
 	{
 		m_has_password = false;
 		m_password = "";
@@ -884,7 +891,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 VA(0x007e2c40, 0xd7)
 bool t_player::has_lost() const
 {
-	if (m_is_eliminated || m_force_elimination)
+	if (m_eliminated || m_force_elimination)
 		return true;
 	if (!m_towns->empty() || !m_caravans.empty())
 		return false;
@@ -918,7 +925,7 @@ bool t_player::has_lost() const
 VA(0x007e2d20, 0x7)
 bool t_player::is_eliminated() const
 {
-	return m_is_eliminated;
+	return m_eliminated;
 }
 
 VA(0x007e2d30, 0x4b)
@@ -989,7 +996,7 @@ int t_player::get_total_army_experience() const
 	{
 		t_sanctuary* sanctuary = dynamic_cast<t_sanctuary*>(m_objects[i].get());
 
-		if (sanctuary != 0)
+		if (sanctuary != NULL)
 			result += sanctuary->get_experience_value();
 	}
 	return result;
@@ -1239,7 +1246,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 		for (artifact = enum_add(k_artifact_none, 1); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
@@ -1399,13 +1406,13 @@ void t_player::remove_lighthouse(t_lighthouse* lighthouse)
 VA(0x007e3b80, 0x8)
 void t_player::clear_map()
 {
-	m_map = 0;
+	m_map = NULL;
 }
 
 VA(0x007e3b90, 0x160)
 void t_player::net_send_funds()
 {
-	if (m_map == 0 || m_is_local || m_is_computer || m_is_eliminated || !m_map->get_current_player().is_local())
+	if (m_map == NULL || m_local || m_computer || m_eliminated || !m_map->get_current_player().is_local())
 		return;
 	try
 	{
@@ -1544,7 +1551,7 @@ void t_player::set_to_computer()
 {
 	clear_password();
 	set_local_flag(true);
-	m_is_computer = true;
+	m_computer = true;
 }
 
 VA(0x007e4380, 0x13)
@@ -1581,7 +1588,7 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 	if (data.marker.get_existing_data(point).enemy_near)
 	{
 		is_blocked = true;
-		if (data.enemy_near != 0)
+		if (data.enemy_near != NULL)
 			*data.enemy_near = true;
 	}
 }
@@ -1600,25 +1607,25 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 	int              best_distance;
 	int              i;
 
-	assert(map != 0);
-	assert(player != 0);
+	assert(map != NULL);
+	assert(player != NULL);
 
 	t_adventure_enemy_marker marker(*map);
 
 	minimum_distance *= minimum_distance;
-	if (army != 0)
+	if (army != NULL)
 	{
 		if (army->is_boat())
 			army = &empty_army;
 		marker.set_army(army);
 		marker.initialize();
 	}
-	best_town = 0;
-	if (enemy_near != 0)
+	best_town = NULL;
+	if (enemy_near != NULL)
 		*enemy_near = false;
-	if (no_space != 0)
+	if (no_space != NULL)
 		*no_space = false;
-	if (too_near != 0)
+	if (too_near != NULL)
 		*too_near = false;
 	for (i = 0; i < map->get_player_count(); i++)
 	{
@@ -1645,13 +1652,13 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 
 			if (distance < minimum_distance)
 			{
-				if (too_near != 0)
+				if (too_near != NULL)
 					*too_near = true;
 				continue;
 			}
-			if (best_town != 0 && distance > best_distance)
+			if (best_town != NULL && distance > best_distance)
 				continue;
-			if (army != 0)
+			if (army != NULL)
 			{
 				bool                                       is_enemy_near = false;
 				t_handler_2<t_adv_map_point const&, bool&> filter;
@@ -1664,10 +1671,10 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 				{
 					if (is_enemy_near)
 					{
-						if (enemy_near != 0)
+						if (enemy_near != NULL)
 							*enemy_near = true;
 					}
-					else if (no_space != 0)
+					else if (no_space != NULL)
 						*no_space = true;
 					continue;
 				}
@@ -1689,7 +1696,7 @@ void t_player::force_elimination()
 VA(0x007e4880, 0xb2)
 void t_player::eliminate()
 {
-	m_is_eliminated = true;
+	m_eliminated = true;
 	clear_password();
 }
 

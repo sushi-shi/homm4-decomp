@@ -23,12 +23,12 @@ namespace
 
 	t_object_registration<t_adv_sign> k_registration(k_adv_object_sign);
 
-	t_external_string const k_default_text("blank_message.misc");
+	t_external_string const k_text_blank_message("blank_message.misc");
 }
 
 VA(0x0046d950, 0x15f)
 t_adv_sign::t_adv_sign(std::string const& model_name)
-	: t_stationary_adventure_object(model_name), m_text(k_default_text)
+	: t_stationary_adventure_object(model_name), m_text(k_text_blank_message)
 {
 }
 
@@ -37,10 +37,10 @@ VA(0x0046db80, 0x230)
 void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                   t_adventure_frame* frame)
 {
-	if (army->get_owner() == 0 || army->get_owner()->is_computer())
+	if (army->get_owner() == NULL || army->get_owner()->is_computer())
 		return;
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 	m_was_read[army->get_owner_number()] = true;
 	dialog->set_text(m_text, k_justify_left);

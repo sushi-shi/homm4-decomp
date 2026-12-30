@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_placed_event_trigger.h"
 
@@ -11,7 +11,7 @@ namespace
 	int const k_version = 1;
 
 	t_editor_adv_object_type_registration<t_editor_placed_event_trigger> const k_event_trigger_registration(k_adv_object_event_trigger);
-	t_editor_adv_object_type_registration<t_editor_placed_event_trigger> const k_pandoras_box_registration(k_adv_object_pandoras_box);
+	t_editor_adv_object_type_registration<t_editor_placed_event_trigger> const k_pandora_registration(k_adv_object_pandoras_box);
 }
 
 VA(0x005823e0, 0x24)

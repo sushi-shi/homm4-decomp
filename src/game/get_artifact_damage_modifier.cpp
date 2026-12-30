@@ -436,7 +436,7 @@ int get_artifact_damage(t_creature_stack const& stack, bool ranged)
 	t_hero const*    hero = stack.get_hero();
 	std::vector<int> damage;
 
-	if (hero == 0)
+	if (hero == NULL)
 		return 0;
 	return get_artifact_damage(*hero, ranged, damage);
 }
@@ -679,11 +679,11 @@ namespace
 }
 
 DATA_AT(0x00abad58)
-static t_external_string const k_already_known("damage_modifier_already_known.misc");
+static t_external_string const k_text_already_known("damage_modifier_already_known.misc");
 DATA_AT(0x00abad40)
-static t_external_string const k_insufficient_skill("damage_modifier_insufficient_skill.misc");
+static t_external_string const k_text_insufficient_skill("damage_modifier_insufficient_skill.misc");
 DATA_AT(0x00abad28)
-static t_external_string const k_learned("damage_modifier_learned.misc");
+static t_external_string const k_text_learned("damage_modifier_learned.misc");
 
 VA(0x007260a0, 0x2fb)
 bool t_parchment_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)
@@ -696,7 +696,7 @@ bool t_parchment_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)
 	if (!m_message.empty())
 		m_message += "\n";
 	if (m_hero.in_spellbook(spell))
-		m_message += k_already_known;
+		m_message += k_text_already_known;
 	else if (!m_hero.learn_spell(spell))
 	{
 		t_town_type alignment = get_spell_alignment(spell);
@@ -705,12 +705,12 @@ bool t_parchment_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)
 
 		skill.type = t_skill_type(alignment + k_skill_life);
 		skill.mastery = t_skill_mastery(level - 1);
-		m_message += k_insufficient_skill;
+		m_message += k_text_insufficient_skill;
 		m_message = replace_keywords(m_message, skill);
 	}
 	else
 	{
-		m_message += k_learned;
+		m_message += k_text_learned;
 		m_used = true;
 	}
 	m_message = replace_keywords(m_message, &m_hero);
@@ -724,7 +724,7 @@ bool use_parchment(t_hero& hero, t_artifact const& artifact, std::string* messag
 	t_parchment_visitor visitor(hero);
 
 	artifact.accept(visitor);
-	if (message != 0)
+	if (message != NULL)
 		*message = visitor.get_message();
 	return visitor.used();
 }
@@ -807,7 +807,7 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 	t_effect_presence_visitor visitor(type);
 	bool                      result = hero.accept(visitor);
 
-	if (result && artifact != 0)
+	if (result && artifact != NULL)
 		*artifact = visitor.get_artifact();
 	return result;
 }
@@ -815,7 +815,7 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 VA(0x00726780, 0x12)
 bool has_seamans_hat(t_hero const& hero)
 {
-	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
+	return has_effect(hero, k_artifact_effect_seamans_hat, NULL);
 }
 
 VA(0x00726820, 0x15)

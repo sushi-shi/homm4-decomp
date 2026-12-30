@@ -20,14 +20,14 @@
 DATA_AT(0x00acebf0)
 static t_bitmap_group_cache const k_bitmaps("dialog.split_creatures");
 DATA_AT(0x00acebd8)
-static t_external_string const k_text_title("split_creatures.dialog");
+static t_external_string const k_text_split_creatures("split_creatures.dialog");
 
 VA(0x00872ef0, 0xe48)
 t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int source_count, int dest_count,
                                                    t_adventure_frame* frame, int source_minimum, int dest_minimum)
-	: t_dialog_box(0), t_adventure_frame_listener(frame)
+	: t_dialog_box(NULL), t_adventure_frame_listener(frame)
 {
-	m_type = type;
+	m_creature_type = type;
 	m_dest_count = dest_count;
 	m_total = source_count + dest_count;
 	m_dest_minimum = dest_minimum;
@@ -50,7 +50,7 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 	t_window*              window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	std::string            text;
 
-	text = replace_keywords(k_text_title, "%creatures", get_traits(type).plural_name);
+	text = replace_keywords(k_text_split_creatures, "%creatures", get_traits(type).plural_name);
 	add_text(text, "title");
 
 	rect = m_bitmaps->find("left_box")->get_rect();

@@ -24,7 +24,7 @@ t_creature_icon_window::t_creature_icon_window(t_screen_rect const& rect, t_wind
 	t_window* ring_window = new t_bitmap_layer_window(ring, t_screen_point(0, 0), this, false); // the parent keeps it
 
 	set_size_from_children();
-	if (creature != 0)
+	if (creature != NULL)
 		set_creature(creature, as_living);
 }
 

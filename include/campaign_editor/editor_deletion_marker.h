@@ -23,8 +23,18 @@ public:
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;
 
+	// The name that a script calls it by.
+	std::string const& get_marker_name() const
+	{
+		return m_marker_name;
+	}
+	void set_marker_name(std::string const& name)
+	{
+		m_marker_name = name;
+	}
+
 private:
-	std::string m_name;
-};
+	std::string m_marker_name;
+}; // SIZE(t_editor_deletion_marker, 0x28)
 
 #endif

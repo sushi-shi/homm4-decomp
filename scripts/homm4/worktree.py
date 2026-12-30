@@ -56,12 +56,34 @@ def share(tree: Path) -> int:
     return saved
 
 
+def inputs() -> dict[str, str]:
+    """Pass the staged copies through init, with any image override resolved in the calling tree."""
+    options = {}
+    for key, row in SPEC["inputs"].items():
+        given = os.environ.get(row["env"]) if key == "retail" or "image" in row else None
+        path = Path(given).expanduser().resolve() if given else ROOT / row["path"]
+        if given or path.is_file():
+            options[row["option"]] = str(path)
+    return options
+
+
 def new(tree: Path, branch: str, start: str) -> None:
+    options = inputs()
+    editors = {row["image"]: ["--exe", options[row["option"]]] for row in SPEC["inputs"].values()
+               if "image" in row and row["option"] in options}
+    for row in SPEC["inputs"].values():
+        if (headers := row.get("headers")) and row["image"] in editors and (ROOT / headers["path"]).is_dir():
+            editors[row["image"]] += [headers["option"], str(ROOT / headers["path"])]
+    game = SPEC["inputs"]["retail"]["option"] in options
+    if not game and not editors:
+        raise SystemExit("[worktree] stage a game or editor executable with `homm4 init` first")
     git(ROOT, "worktree", "add", "-b", branch, str(tree), start)
-    options = [part for row in SPEC["inputs"].values() if (ROOT / row["path"]).is_file()
-               for part in (row["option"], str(ROOT / row["path"]))]
-    shell(tree, "homm4", "init", *options)
-    shell(tree, "homm4", "configure")
+    if game:
+        shell(tree, "homm4", "init", *(part for pair in options.items() for part in pair))
+        shell(tree, "homm4", "configure")
+    for key, given in editors.items():
+        shell(tree, "homm4", "--image", key, "init", *given)
+        shell(tree, "homm4", "--image", key, "configure")
     share(tree)
     print(f"[worktree] ready: cd {tree} && nix develop .#build")
 

@@ -55,7 +55,7 @@ protected:
 		t_text_window*               text;
 	}; // SIZE(t_hero_window, 0xc)
 
-	void change_spell_set_visibility(bool visible); // of the page m_page
+	void change_spell_set_visibility(bool visible); // of the page m_current_page
 	void close_click(t_button* button);
 	void create_buttons(t_screen_point origin);
 	void create_detail_page();
@@ -73,11 +73,11 @@ protected:
 	void set_hero_list(t_creature_array const& creatures);
 	void spell_click(t_button* button, t_spell spell);
 
-	t_army const*                m_army; // the visiting one, or 0
+	t_army const*                m_army; // the visiting one, or NULL
 	t_cached_ptr<t_bitmap_group> m_background_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	int                          m_page;
-	t_spell                      m_spell;
+	int                          m_current_page;
+	t_spell                      m_current_spell;
 	t_window*                    m_detail_window;
 	t_cached_ptr<t_bitmap_group> m_frame_bitmaps;
 	t_hero_window                m_hero_windows[k_hero_window_count];
@@ -87,7 +87,7 @@ protected:
 	t_button*                    m_last_hero_button;
 	t_button*                    m_last_page_button;
 	t_button*                    m_last_spell_button;
-	int                          m_description_height;
+	int                          m_max_description_height;
 	t_button*                    m_next_hero_button;
 	t_button*                    m_next_page_button;
 	t_button*                    m_next_spell_button;

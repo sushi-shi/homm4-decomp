@@ -11,7 +11,7 @@ VA(0x00597e50, 0xfb)
 t_bitmap_layer_window::t_bitmap_layer_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent, bool use_layer_origin)
 	: t_window(k_opaque, parent), m_bitmap(bitmap)
 {
-	if (bitmap == 0)
+	if (bitmap == NULL)
 	{
 		init(t_screen_rect(point.x, point.y, point.x, point.y));
 		return;
@@ -33,12 +33,12 @@ void t_bitmap_layer_window::set_bitmap(t_bitmap_layer const* bitmap, bool use_la
 
 	if (use_layer_origin)
 	{
-		if (m_bitmap != 0)
+		if (m_bitmap != NULL)
 			point -= m_bitmap->get_rect().top_left();
 	}
 	else
 	{
-		if (bitmap != 0)
+		if (bitmap != NULL)
 			point -= bitmap->get_rect().top_left();
 	}
 	set_bitmap(bitmap, point);
@@ -59,7 +59,7 @@ void t_bitmap_layer_window::set_bitmap(t_bitmap_layer const* bitmap, t_screen_po
 
 	set_visible(false);
 	m_bitmap = bitmap;
-	if (bitmap == 0)
+	if (bitmap == NULL)
 		rect = t_screen_rect(point.x, point.y, point.x, point.y);
 	else
 	{
@@ -82,7 +82,7 @@ bool t_bitmap_layer_window::is_contained(t_screen_point point) const
 		return false;
 	if (m_transparency == k_opaque)
 		return true;
-	if (m_bitmap == 0)
+	if (m_bitmap == NULL)
 		return false;
 	return m_bitmap->contains(point + m_bitmap->get_rect().top_left());
 }
@@ -90,7 +90,7 @@ bool t_bitmap_layer_window::is_contained(t_screen_point point) const
 VA(0x00598170, 0x110)
 void t_bitmap_layer_window::paint(t_paint_surface& surface)
 {
-	if (m_bitmap == 0)
+	if (m_bitmap == NULL)
 		return;
 
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();

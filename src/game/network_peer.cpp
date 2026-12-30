@@ -26,7 +26,7 @@ VA(0x007aa580, 0x240)
 t_network_peer::t_network_peer(t_message_handler handler, void* context)
 	: m_host_player_id(0)
 {
-	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Peer, 0, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Peer,
+	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Peer, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Peer,
 	                                  reinterpret_cast<void**>(&m_peer));
 
 	if (FAILED(result))
@@ -50,18 +50,18 @@ t_network_peer::~t_network_peer()
 
 void t_network_peer::close()
 {
-	if (m_peer != 0)
+	if (m_peer != NULL)
 	{
 		m_peer->Close(0);
 		m_peer->Release();
-		m_peer = 0;
+		m_peer = NULL;
 	}
 }
 
 VA(0x007aabd0, 0x2c)
 bool t_network_peer::cancel_async_operation(unsigned long operation)
 {
-	if (m_peer == 0 || operation == 0)
+	if (m_peer == NULL || operation == 0)
 		return false;
 	return SUCCEEDED(m_peer->CancelAsyncOperation(operation, DPNCANCEL_ALL_OPERATIONS));
 }
@@ -70,10 +70,10 @@ VA(0x007aac00, 0x4e)
 bool t_network_peer::connect(t_network_application_description const& description, t_network_address const& address,
                              unsigned long* operation) const
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
-	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0, operation,
+	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), NULL, NULL, NULL, NULL, 0, NULL, NULL, operation,
 	                                 DPNCONNECT_OKTOQUERYFORADDRESSING);
 
 	return SUCCEEDED(result);
@@ -82,7 +82,7 @@ bool t_network_peer::connect(t_network_application_description const& descriptio
 VA(0x007aac50, 0xb8)
 bool t_network_peer::set_player_name(std::string const& name)
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
 	int length = name.length();
@@ -97,16 +97,16 @@ bool t_network_peer::set_player_name(std::string const& name)
 	info.dwSize = sizeof(info);
 	info.dwInfoFlags = DPNINFO_NAME;
 	info.pwszName = m_player_name.get();
-	return SUCCEEDED(m_peer->SetPeerInfo(&info, 0, 0, DPNSETPEERINFO_SYNC));
+	return SUCCEEDED(m_peer->SetPeerInfo(&info, NULL, NULL, DPNSETPEERINFO_SYNC));
 }
 
 VA(0x007aad10, 0x43)
 bool t_network_peer::host(t_network_application_description const& description, t_network_address const& address) const
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
-	HRESULT result = m_peer->Host(description.get_description(), address.get_address_list(), 1, 0, 0, 0,
+	HRESULT result = m_peer->Host(description.get_description(), address.get_address_list(), 1, NULL, NULL, NULL,
 	                              DPNHOST_OKTOQUERYFORADDRESSING);
 
 	return SUCCEEDED(result);
@@ -117,7 +117,7 @@ VA(0x007aad60, 0x7ca)
 bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                           bool returns_at_once)
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
 	int                 size = message->size();
@@ -153,7 +153,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 			g_network_send_log.flush();
 		}
 
-		HRESULT result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation,
+		HRESULT result = m_peer->SendTo(player_id, &description, 1, 0, NULL, &operation,
 		                                DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK | DPNSEND_PRIORITY_HIGH);
 
 		if (FAILED(result))
@@ -203,9 +203,9 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		HRESULT   result;
 
 		if (returns_at_once)
-			result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation, DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
+			result = m_peer->SendTo(player_id, &description, 1, 0, NULL, &operation, DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
 		else
-			result = m_peer->SendTo(player_id, &description, 1, 0, 0, 0,
+			result = m_peer->SendTo(player_id, &description, 1, 0, NULL, NULL,
 			                        DPNSEND_SYNC | DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
 		if (FAILED(result))
 		{
@@ -225,12 +225,12 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 VA(0x007ab530, 0x16f)
 bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_info& result) const
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
 	DWORD size = 0;
 
-	HRESULT hresult = m_peer->GetPeerInfo(player_id, 0, &size, 0);
+	HRESULT hresult = m_peer->GetPeerInfo(player_id, NULL, &size, 0);
 
 	if (hresult != DPNERR_BUFFERTOOSMALL)
 		return false;
@@ -274,7 +274,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
-		if ((data != 0 && data->is_started) || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+		if ((data != NULL && data->is_started) || memcmp(&position->session_id, &description->guidInstance, sizeof(GUID)) == 0)
 		{
 			m_hosts.erase(position);
 			break;
@@ -288,19 +288,19 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 	t_owned_array<char> name(new char[length]);
 
 	std::copy(wide_name, wide_name + length, name.get());
-	info.name = name.get();
+	info.session_name = name.get();
 	info.ping = message->dwRoundTripLatencyMS / 2;
 	info.player_count = description->dwCurrentPlayers;
-	info.id = description->guidInstance;
+	info.session_id = description->guidInstance;
 	info.address.set(message->pAddressSender, true);
 
 	IDirectPlay8Address* address = message->pAddressSender;
 
-	if (address != 0)
+	if (address != NULL)
 		address->AddRef();
-	if (data == 0)
+	if (data == NULL)
 	{
-		info.map_difficulty = 0;
+		info.map_difficulty = k_difficulty_novice;
 		info.map_name = "Not selected";
 		info.is_started = false;
 		info.has_password = false;
@@ -321,9 +321,9 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 }
 
 VA(0x007abab0, 0x31)
-bool t_network_peer::set_session_description(t_network_application_description const& description) const
+bool t_network_peer::set_application_description(t_network_application_description const& description) const
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return false;
 
 	HRESULT result = m_peer->SetApplicationDesc(description.get_description(), 0);
@@ -337,7 +337,7 @@ bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned 
 	m_hosts.clear();
 
 	HRESULT result = m_peer->EnumHosts(t_network_application_description(false).get_description(), address.get_address(),
-	                                   address.get_address(), 0, 0, 0, 0, 0, 0, operation,
+	                                   address.get_address(), NULL, 0, 0, 0, 0, NULL, operation,
 	                                   DPNENUMHOSTS_OKTOQUERYFORADDRESSING);
 
 	return result == DPNSUCCESS_PENDING || result == DPN_OK;
@@ -388,14 +388,14 @@ t_network_peer::t_player_map const& t_network_peer::get_players() const
 }
 
 VA(0x007abe70, 0xf6)
-std::auto_ptr<t_network_application_description> t_network_peer::get_session_description() const
+std::auto_ptr<t_network_application_description> t_network_peer::get_application_description() const
 {
-	if (m_peer == 0)
+	if (m_peer == NULL)
 		return std::auto_ptr<t_network_application_description>();
 
 	DWORD size = 0;
 
-	m_peer->GetApplicationDesc(0, &size, 0);
+	m_peer->GetApplicationDesc(NULL, &size, 0);
 	if (size == 0)
 		return std::auto_ptr<t_network_application_description>();
 
@@ -408,8 +408,8 @@ std::auto_ptr<t_network_application_description> t_network_peer::get_session_des
 VA(0x007abf70, 0x1b)
 void t_network_peer::destroy_peer(unsigned long player_id)
 {
-	if (m_peer != 0)
-		m_peer->DestroyPeer(player_id, 0, 0, 0);
+	if (m_peer != NULL)
+		m_peer->DestroyPeer(player_id, NULL, 0, 0);
 }
 
 void t_network_peer::set_host_player_id(unsigned long player_id)

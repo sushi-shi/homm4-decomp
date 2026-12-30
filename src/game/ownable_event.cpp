@@ -58,7 +58,7 @@ inline int to_continuous_event_standard_base_map_format_version(int)
 VA(0x007d2d70, 0x6d)
 bool t_ownable_event::ownership_test(t_player const* owner) const
 {
-	if (owner == 0)
+	if (owner == NULL)
 		return m_players.test(k_player_gray);
 	if (owner->is_computer())
 	{

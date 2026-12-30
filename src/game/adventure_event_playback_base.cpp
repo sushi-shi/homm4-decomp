@@ -8,7 +8,7 @@
 
 VA(0x00498de0, 0x97)
 t_adventure_event_playback_base::t_adventure_event_playback_base(t_adventure_map* map, t_handler handler)
-	: t_idle_processor(1, 20), m_handler(handler), m_map(map)
+	: t_idle_processor(1, k_minimum_idle_delay), m_handler(handler), m_map(map)
 {
 }
 

@@ -34,7 +34,7 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_fr
 	t_counted_ptr<t_abstract_script_action> result = construct(stream);
 
 	if (!result->read_from_map(stream, version))
-		return 0;
+		return NULL;
 	return result;
 }
 
@@ -44,7 +44,7 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct(st
 	t_counted_ptr<t_abstract_script_action> result = construct(stream);
 
 	if (!result || !result->read(stream, version))
-		return 0;
+		return NULL;
 	return result;
 }
 
@@ -54,15 +54,15 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::construct(std:
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return 0;
+		return NULL;
 
 	t_script_action_type type = get_script_action_type(keyword);
 
 	if (type < 0 || type >= k_script_action_type_count)
-		return 0;
+		return NULL;
 	// Every type must have entered its factory by now.
 	assert(std::find(g_factory_ptr_table, g_factory_ptr_table + k_script_action_type_count,
-	                 static_cast<t_factory const*>(0))
+	                 static_cast<t_factory const*>(NULL))
 	       == g_factory_ptr_table + k_script_action_type_count);
 	return g_factory_ptr_table[type]->create();
 }
@@ -100,7 +100,7 @@ bool t_abstract_script_action::pending_removal()
 VA(0x00410d00, 0x6)
 int t_abstract_script_action::get_version()
 {
-	return 6;
+	return k_current_script_version;
 }
 
 VA(0x00410d10, 0x92)
@@ -212,6 +212,6 @@ VA(0x004111f0, 0x16)
 t_abstract_script_action::t_factory::t_factory(t_script_action_type type)
 {
 	assert(type >= 0 && type < k_script_action_type_count);
-	assert(g_factory_ptr_table[type] == 0);
+	assert(g_factory_ptr_table[type] == NULL);
 	g_factory_ptr_table[type] = this;
 }

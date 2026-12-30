@@ -62,6 +62,13 @@ public:
 class t_string_table_const_iterator
 {
 public:
+	// It has no place yet, like a pointer without a value.
+	//
+	// Evidence: nothing in the game uses it. translate_text of the campaign editor declares its
+	// result with it, and gives it a place inside of a block that ends the life of the name.
+	t_string_table_const_iterator()
+	{
+	}
 	t_string_table_const_iterator(t_string_table const& table, unsigned int index)
 		: m_table(&table), m_index(index)
 	{

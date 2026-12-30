@@ -186,7 +186,7 @@ void t_dialog_full_army::check_drag_drop(t_creature_array_window::t_drag_drop_va
 
 	t_drag_creature* drag = dynamic_cast<t_drag_creature*>(data.object);
 
-	if (drag != 0)
+	if (drag != NULL)
 	{
 		if (drag->get_source_window() == data.window)
 		{
@@ -195,12 +195,12 @@ void t_dialog_full_army::check_drag_drop(t_creature_array_window::t_drag_drop_va
 		}
 		if (drag->get_drag_source() == m_army_window)
 		{
-			if (drag->get_data()->get_hero() != 0)
+			if (drag->get_data()->get_hero() != NULL)
 				valid = false;
 		}
 		else
 		{
-			if ((*data.window->get_army())[data.slot].get_hero() != 0)
+			if ((*data.window->get_army())[data.slot].get_hero() != NULL)
 				valid = false;
 		}
 	}
@@ -238,7 +238,7 @@ bool create_army(t_creature_array& army, t_creature_array& creatures)
 
 	t_adventure_map* map = army.get_map();
 
-	if (map == 0)
+	if (map == NULL)
 		return false;
 
 	t_counted_ptr<t_army> new_army = new t_army(&creatures);
@@ -300,7 +300,7 @@ bool t_full_army_listener::process_message(t_counted_ptr<t_network_message> mess
 VA(0x006b5dc0, 0x418)
 void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures)
 {
-	if (player == 0)
+	if (player == NULL)
 		return;
 	if (player->is_computer())
 		create_army(army, creatures);
@@ -345,14 +345,14 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 VA(0x006b61e0, 0x6f)
 static bool can_create_army(t_creature_array& army, t_adv_map_point& position)
 {
-	if (army.get_owner() == 0)
+	if (army.get_owner() == NULL)
 		return false;
 	if (!army.get_owner()->can_create_army())
 		return false;
 
 	t_adventure_object* object = army.get_adventure_object();
 
-	if (object == 0)
+	if (object == NULL)
 		return false;
 	return object->find_adjacent_space(position, army, false);
 }

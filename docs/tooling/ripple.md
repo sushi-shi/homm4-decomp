@@ -9,8 +9,8 @@
 
 `source-complete-3.0` is read-only, and it is the default branch of the
 repository. Each export removes the matching machinery and proves that a
-fresh checkout still reproduces the original game link. This checks the
-executable, including its original bugs.
+fresh checkout still reproduces the original links of the game and of the
+campaign editor. This checks both executables, including their original bugs.
 
 **Engine keeps Complete compatible.** Keep hand edits small: every line
 that differs from source can conflict with the next export. A stronger type
@@ -25,11 +25,12 @@ repaired there: correct it on decomp and run the full sequence.
 decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
-`new-world` is the game for Linux and the browser. It has one build with a
-modern compiler, without Visual C++ 6.0 and Wine, and keeps the feel and the
-rules of the original rather than its last digits. The engine branch keeps
-both compilers, so that a change can be compared with the original there
-before it goes on.
+`new-world` is the game and the campaign editor for Linux and the browser. It
+has one build with a modern compiler, without Visual C++ 6.0 and Wine, and
+keeps the feel and the rules of the original rather than its last digits. Of
+the original editor it takes the files that know maps and leaves the window of
+MFC (its `docs/porting.md`). The engine branch keeps both compilers, so that a
+change can be compared with the original there before it goes on.
 [config/branches.toml](../../config/branches.toml) defines each step. The
 [ripple skill](../../.agents/skills/ripple/SKILL.md) covers the publication
 procedure.
@@ -74,7 +75,8 @@ file the command must write and its digest; `needs` names a path the tree
 must have for the check to apply (the C++17 build of the engine needs
 `cmake/clang-cl.cmake`, which arrives with that build). A check runs as from
 a fresh shell: only `HOME`, `USER`, the locale, `TERM`, `TZ`, Nix's own
-variables and `CMAKE_BUILD_PARALLEL_LEVEL` pass through, and `PATH` without
+variables, `CMAKE_BUILD_PARALLEL_LEVEL` and `HOMM4_DATA` (an installed game,
+which the tests of `new-world` read if it is named) pass through, and `PATH` without
 its `/nix/store` entries, so the build shell's toolchain, Wine prefix and
 compiler variables cannot stand in for the flake's.
 
@@ -82,8 +84,12 @@ compiler variables cannot stand in for the flake's.
 |---|---|---|
 | decomp -> source | `nix run .#exact -- heroes4.exe` writes `heroes4-gog.exe` with the digest of the original | the exact build of a fresh clone gives the original, byte for byte |
 | decomp -> source | `nix run . -- heroes4.exe` | the usual build, which tells LINK nothing, links |
+| decomp -> source | `nix run . -- campaign_editor.exe` | so does that of the campaign editor, with nothing of the game's executable |
+| decomp -> source | `nix run .#exact -- campaign_editor.exe` writes `campaign_editor.exe` with the digest of the original | the exact build gives the original editor, byte for byte, as `homm4 --image editor link --exact` does here |
 | source -> engine | `nix run . -- heroes4.exe` | the engine builds with Visual C++ 6.0 |
+| source -> engine | `nix run . -- campaign_editor.exe` | so does its campaign editor, which only that compiler builds: Objective Toolkit is compiled code of Visual C++ 6.0 |
 | source -> engine | `nix run .#cxx17 -- heroes4.exe`, once the branch has it | and as C++17 |
+| engine -> new-world | `nix run .` | the game and the campaign editor build for Linux and pass their tests; those that open maps run only with `HOMM4_DATA` |
 
 ## status
 
@@ -118,8 +124,11 @@ homm4 ripple export [--push] [--fetch]
 ```
 
 Run it in a checkout of `decomp-complete-3.0` (the branch, not a lane
-branch or a detached HEAD) with nothing uncommitted or untracked, and with
-the tables that `homm4 clean` reads in `build/`. It:
+branch or a detached HEAD) with nothing uncommitted or untracked, with
+the tables that `homm4 clean` reads in `build/`, and with both executables
+staged and the editor's objects built (`homm4 --image editor build`): the
+[tables of its libraries](clean-source.md#the-campaign-editor) come from
+them. It:
 
 1. with `--push`, fetches decomp and source and refuses when the decomp
    commit is not on `origin` yet (push decomp first) or when `origin`'s
@@ -128,8 +137,9 @@ the tables that `homm4 clean` reads in `build/`. It:
    `git branch source-complete-3.0 origin/source-complete-3.0`). Both
    refusals come before any generation;
 2. runs `homm4 clean --publish source-complete-3.0`, which adds the generated
-   commit on top of the local source branch (or changes nothing when it
-   already has this tree), and checks that the tip records HEAD;
+   commit on top of the local source branch, and checks that the tip records
+   HEAD. A decomp commit that changes nothing there, such as one of a tool,
+   gives a commit with the same tree: the record is what `status` reads;
 3. clones the local source branch (`--depth 1`) into
    `build/ripple/export-<time>/clone` and runs the edge's checks there;
 4. on success removes the run directory and, with `--push`, searches the
@@ -139,8 +149,8 @@ the tables that `homm4 clean` reads in `build/`. It:
    for inspection and exits 1.
 
 Output and check logs go to the terminal and to
-`build/ripple/export-<time>.log`. The checks compile the whole game twice
-under Wine; run it with `nice -n 19` on a shared machine and set
+`build/ripple/export-<time>.log`. The checks compile the game and the campaign
+editor twice under Wine; run it with `nice -n 19` on a shared machine and set
 `CMAKE_BUILD_PARALLEL_LEVEL` to bound the build. A run in a scratch clone
 whose `origin` is a bare repository beside it, with a file test in place of
 the two builds:
@@ -249,16 +259,3 @@ and after the commit there:
 [ripple] pushed engine-complete-3.0 a72ce3134..794b2f824 to origin
 ```
 
-## Tests
-
-`scripts/homm4/ripple/test_ripple.py` builds temporary repositories with a
-local bare repository as `origin`; the export's generator and every check
-are stubs, so nothing compiles and nothing goes to the network. It holds
-only what guards against a wrong push or a lost edit: the refusals of the
-export, a failed check that puts the branch back, a merge that keeps the
-engine's own commit, a conflict that leaves its checkout, and both kinds of
-search before a push.
-
-```sh
-PYTHONPATH=scripts python3 -m unittest homm4.ripple.test_ripple
-```

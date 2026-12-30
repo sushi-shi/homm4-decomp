@@ -12,13 +12,12 @@ bool t_script_set_player_message::read_from_map(std::streambuf& stream, int vers
 	return t_script_player_action::read_from_map(stream, version) && read_string16(stream, m_text);
 }
 
-// The files before version 6 have no text.
 VA(0x00834820, 0x69)
 bool t_script_set_player_message::read(std::streambuf& stream, int version)
 {
 	if (!t_script_player_action::read(stream, version))
 		return false;
-	if (version >= 6 && !read_string16(stream, m_text))
+	if (version >= k_script_version_with_message_text && !read_string16(stream, m_text))
 		return false;
 	return true;
 }
@@ -37,7 +36,7 @@ VA(0x00834920, 0x14e)
 void t_script_set_loss_condition_text::do_action(t_adventure_map* map, t_player* player,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return;
 	map->set_loss_condition_string(player->get_color(), get_text());
 }
@@ -46,7 +45,7 @@ VA(0x00834a70, 0x14e)
 void t_script_set_win_condition_text::do_action(t_adventure_map* map, t_player* player,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return;
 	map->set_victory_condition_string(player->get_color(), get_text());
 }

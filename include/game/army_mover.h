@@ -32,7 +32,7 @@ class t_army_mover : public t_idle_processor_no_delay, public t_counted_object
 {
 public:
 	// With only_today the army stops where its movement ends. The path finder knows the enemies
-	// near the way; it may be 0.
+	// near the way; it may be NULL.
 	t_army_mover(t_adventure_map_window* window, t_army* army, bool only_today, t_adventure_path_finder const* path_finder);
 	virtual ~t_army_mover();
 

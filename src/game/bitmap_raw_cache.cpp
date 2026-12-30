@@ -11,7 +11,7 @@ char const* t_bitmap_raw_cache_data::get_prefix() const
 VA(0x00599a50, 0x8d)
 t_bitmap_raw_16* t_bitmap_raw_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_bitmap_raw_16* result = 0;
+	t_bitmap_raw_16* result = NULL;
 	t_bitmap_raw_24  bitmap;
 
 	if (bitmap.read(stream, handler))
@@ -40,11 +40,11 @@ namespace
 	// stays empty, since the scaling was never written.
 	t_bitmap_raw_16* t_scaled_bitmap_raw_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
-		t_bitmap_raw_16* result = 0;
+		t_bitmap_raw_16* result = NULL;
 		t_bitmap_raw_24  bitmap;
 
 		if (!bitmap.read(stream, handler))
-			return 0;
+			return NULL;
 		result = new t_bitmap_raw_16;
 		return result;
 	}
@@ -52,7 +52,7 @@ namespace
 
 VA(0x00599ae0, 0xc4)
 t_bitmap_raw_cache::t_bitmap_raw_cache(std::string const& name)
-	: t_abstract_cache<t_bitmap_raw_16>(0)
+	: t_abstract_cache<t_bitmap_raw_16>(NULL)
 {
 	set(new t_bitmap_raw_cache_data(name));
 }

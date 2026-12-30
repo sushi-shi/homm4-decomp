@@ -80,6 +80,7 @@ public:
 
 	virtual ~t_abstract_bitmap() = 0;
 
+	void          draw_to(t_abstract_bitmap<t_pixel>& dest) const;
 	t_screen_rect get_rect() const;
 
 protected:
@@ -108,7 +109,7 @@ t_screen_rect t_abstract_bitmap<t_pixel>::get_rect() const
 
 template <class t_pixel>
 t_abstract_bitmap<t_pixel>::t_abstract_bitmap()
-	: m_width(0), m_height(0), m_pitch(0), m_data_ptr(0)
+	: m_width(0), m_height(0), m_pitch(0), m_data_ptr(NULL)
 {
 }
 
@@ -187,5 +188,16 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 // has to lie in the source.
 void draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point,
           t_abstract_bitmap<unsigned short> const& source, t_screen_rect const& source_rect);
+
+// Copy the whole picture to the origin of another.
+//
+// Evidence: the editor uses this for 16-bit pictures at 0x41c810, 0x41dbe0 and 0x499f90.
+// In all three a member gives the call of the rectangle constructor inside get_rect and
+// the same order of the arguments of draw. The name and which bitmap owns it are ours.
+template <class t_pixel>
+inline void t_abstract_bitmap<t_pixel>::draw_to(t_abstract_bitmap<t_pixel>& dest) const
+{
+	::draw(dest, t_screen_point(0, 0), *this, get_rect());
+}
 
 #endif

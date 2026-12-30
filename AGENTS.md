@@ -22,6 +22,16 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
   `docs/matching/README.md`.
 
+## Campaign editor
+
+Recover the editor on `decomp-complete-3.0` alongside the game. Select it with
+`homm4 --image editor`, including for `init --exe FILE`, `build --fast UNIT`, `sema`, `vc6` and `status`.
+Use `config/units.editor.toml` and the editor's tables in `config/retail/editor/` and `config/symbols/editor/`.
+Keep shared definitions in one place. Their source claims belong to the game. The editor's addresses
+come from [placements](docs/tooling/images.md). For an editor-specific definition use a plain `VA` in
+`src/campaign_editor/` or `include/campaign_editor/`. Compare affected units separately in both images
+when editing a shared file. Only a full build without a selection runs both images.
+
 ## The order of the work
 
 The project's owner decides the order. Four lines of work run side by side:
@@ -37,11 +47,10 @@ The project's owner decides the order. Four lines of work run side by side:
 While you work, build only the units you change. Whoever merges the branches runs the checks, once for each upload and not after
 each change, because they take minutes of a shared machine:
 
-    homm4 build                   every unit, with the report
+    homm4 build                   game and editor, each with its own report
     homm4 status check            no function lost its best score without a change of its text
     homm4 vc6 check               our model of the compiler still says what the compiler does
     homm4 parity DATA MAPS        the game's readers against those in Rust; after a change to a reader or a format crate
-    PYTHONPATH=scripts python3 -m unittest discover -s scripts/homm4 -t scripts      the tools
 
 ## Matching loop
 
@@ -71,7 +80,7 @@ each change, because they take minutes of a shared machine:
 
 ## Experiment lifetime
 
-- Tests only where a mistake would silently change a score or the ledger.
+- No unit tests for the tools: they slowed the work down. The checks above are the test, on the real programs.
 - A mismatch disappears only when its cause is known.
 - Record a failed attempt beside the function only if it saves the next person work.
 - One-off searches, scripts and their results stay in `build/`. Commit recovered C++, short evidence and tools
@@ -126,6 +135,10 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
   player's function, stood above the branch in which the computer's hero gets experience and Necromancy raises skeletons. If the meaning is
   not proven, choose a neutral name. A comment about what the player sees needs the code, a text or a table as its proof, not a name.
 - A type is `bool` where the decorated name says so, and receives `true` or `false`.
+- Use `NULL` for null pointers in the game and the editor, including defaults and assertions, unless the original text is
+  proven: an assert that the debug map quotes keeps its words, `assert(m_cache != 0)`. Keep numeric zeros, character
+  terminators and file sentinels in their own types. See [null pointer constants](docs/cleanup/null-constants.md) and
+  `homm4 null-constants`.
 - No C-style casts. Use an enum type where the decorated name proves one.
 - [Naming conventions](docs/matching/naming.md) says what proves a name and in which order the witnesses count.
 
@@ -200,6 +213,6 @@ name a file there in words.
 - A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.
-- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files
-  or SDK binaries.
+- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files,
+  SDK binaries or the headers of Objective Toolkit, which `homm4 --image editor init` fetches.
 - The [lane-integration](.agents/skills/lane-integration/SKILL.md) skill says what to look at when branches are merged.

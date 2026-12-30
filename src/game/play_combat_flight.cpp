@@ -18,7 +18,7 @@
 VA(0x007dd400, 0x281)
 t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_point_3d const& end,
                                            t_handler_1<t_combat_creature&> handler)
-	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_handler(handler),
+	: t_counted_idle_processor(k_minimum_idle_delay), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_handler(handler),
 	  m_end(end)
 {
 	t_battlefield& battlefield = m_battlefield;
@@ -99,9 +99,9 @@ void t_play_combat_flight::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
-				if (battlefield.get_tower(position >> 4, m_creature.get_footprint()) != 0)
+				if (battlefield.get_tower(position >> k_subcell_shift, m_creature.get_footprint()) != NULL)
 					m_creature.place_in_tower();
-				assert(m_sound == 0);
+				assert(m_sound == NULL);
 				m_handler(m_creature);
 				return;
 			}
@@ -124,7 +124,7 @@ void t_play_combat_flight::on_idle()
 		}
 		position += advance();
 		m_battlefield.move_object(m_creature, position);
-		if (m_shadow != 0)
+		if (m_shadow != NULL)
 		{
 			t_map_point_3d shadow_position = m_creature.get_footprint_center() + t_map_point_2d(2, 2);
 
@@ -145,13 +145,13 @@ void t_play_combat_flight::on_idle()
 					battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 				else
 					battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
-				if (m_shadow != 0)
+				if (m_shadow != NULL)
 					battlefield.remove_object(m_shadow);
 				m_creature.enable_shadow(true);
-				if (m_sound != 0)
+				if (m_sound != NULL)
 				{
 					m_sound->stop(true);
-					m_sound = 0;
+					m_sound = NULL;
 				}
 			}
 			else
@@ -170,7 +170,7 @@ void t_play_combat_flight::compute_next_waypoint()
 	t_map_point_3d              point;
 	std::vector<t_map_point_3d> points;
 	t_map_point_3d              start(0, 0, 0);
-	t_abstract_combat_object*   obstacle = 0;
+	t_abstract_combat_object*   obstacle = NULL;
 	int                         waypoint_step = 0;
 	int                         first_step;
 	t_map_point_3d              waypoint; // Dead in retail (never read)
@@ -184,13 +184,13 @@ void t_play_combat_flight::compute_next_waypoint()
 	if (m_steps < m_distance.row)
 		m_steps = m_distance.row;
 
-	int step_count = m_steps >> 4;
+	int step_count = m_steps >> k_subcell_shift;
 
 	waypoint_step = step_count;
 	m_waypoint = m_end;
-	m_distance <<= 4;
+	m_distance <<= k_subcell_shift;
 	points.push_back(position);
-	m_obstacle = 0;
+	m_obstacle = NULL;
 	for (int i = 0; i < step_count; i++)
 	{
 		position += advance();
@@ -206,10 +206,10 @@ void t_play_combat_flight::compute_next_waypoint()
 			position.height = height;
 			waypoint_step = i + 1;
 			m_waypoint = position;
-			m_obstacle = 0;
+			m_obstacle = NULL;
 		}
 
-		t_abstract_combat_object* tallest = get_tallest_object(position >> 4);
+		t_abstract_combat_object* tallest = get_tallest_object(position >> k_subcell_shift);
 
 		if (tallest != obstacle || i + 1 == step_count)
 		{
@@ -221,7 +221,7 @@ void t_play_combat_flight::compute_next_waypoint()
 				if (obstacle == *iterator)
 					break;
 			}
-			if (obstacle != 0 && iterator == end)
+			if (obstacle != NULL && iterator == end)
 			{
 				int middle;
 
@@ -352,7 +352,7 @@ void t_play_combat_flight::compute_distances(int frame)
 	}
 	else
 	{
-		if (m_obstacle != 0)
+		if (m_obstacle != NULL)
 			m_passed_obstacles.push_back(m_obstacle);
 		if (m_waypoint != m_end && distance > waypoint_distance)
 			m_frames_left = (m_frames_left * waypoint_distance + distance - 1) / distance;
@@ -372,7 +372,7 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               covered = footprint.get();
-	t_abstract_combat_object* result = 0;
+	t_abstract_combat_object* result = NULL;
 	int                       result_height;
 	int                       height = 0;
 
@@ -399,7 +399,7 @@ t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2
 				assert(iterator->get() != m_shadow);
 
 				height = (*iterator)->get_position().height + (*iterator)->get_height();
-				if (result != 0 && height < result_height)
+				if (result != NULL && height < result_height)
 					continue;
 				result = *iterator;
 				result_height = height;

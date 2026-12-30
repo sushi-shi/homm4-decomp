@@ -6,11 +6,13 @@ would: could we have written this in 2002? It finds what no search knows, such a
 says more than the code does, or a comment that the code contradicts.
 
 ```sh
-homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
+homm4 debt --unread        # the files that nobody has read whole as they are now, and how many are done
+homm4 debt --read FILE...  # after reading them again: their rows get the hash of the present text
 ```
 
-**All files have been read whole**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
-until it has its row.
+**All files have been read whole once**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
+until it has its row, and one that changed since it was read counts as unread again. That holds for 900 files, 517 of them changed
+by the pass that wrote `NULL` for null pointers; the [second round](audit.md#the-second-round) reads them again.
 
 ## How a file is read
 
@@ -19,7 +21,7 @@ decides first: 10,486 of 12,986 functions have its size and all its calls at the
 what is left to judge is names, constants and comments. The others get the full look.
 
 - [config/reviews/files.tsv](../../config/reviews/files.tsv) has a row for each file that was read: its functions, how many
-  changed, and in a few words what is left. A file gets its row only when all of it was read.
+  changed, in a few words what is left, and the hash of its text. A file gets its row, or a new hash, only when all of it was read.
 - A verdict other than "natural" stands with its reason beside the function in `config/inlines/read`
   (`homm4 sema inlines FUNCTION --read --note "..."`).
 - What stays open, and why, goes into the table below.
@@ -31,10 +33,7 @@ what is left to judge is names, constants and comments. The others get the full 
 | `combat_creature.cpp`, its includes | In the debug build the first variable of the file has the number 76, ours has 74: behind `battlefield_size.h` stands one header more that uses up two numbers | No call, type or constant of the unit points to a particular one |
 | `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | The debug map lacks the class and `homm4 order` finds no difference: only the Mac version speaks for the move |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `layer_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
-| `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
-| `0x0077ed10` `t_map_renderer::t_impl::dirty` | The include of `surface_description.h` in `map_renderer.cpp`: nothing there needs the header | Without it the function is not exact. It lacks only symbols in front of it, and no function of 2002 is missing in the unit: [levers.md](levers.md) |
-| `k_view_cell_shift`, `k_view_cell_size` in `map_renderer.cpp` and `abstract_adventure_map.cpp` | Both files keep the size of a cell for themselves; `abstract_adventure_map.h` would be the place | `abstract_adventure_map.cpp` was in other hands, and every file that sees the header has to be compiled again |
 | `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | This review does not move definitions |
 | `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |
 | `t_password_challenge_listener::wait_for_passwords` `0x007d8e80`, `t_password_entry_listener::wait_for_passwords` `0x007da6f0` | the loop of `is_finished` is written out a second time | the original has it so: the Mac version lacks the second test of `m_is_cancelled`, and a call of `is_finished` is refused by both compilers |
@@ -44,7 +43,8 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_combat_results_listener::apply_results` | `bool is_over` is a local for one test. `battlefield.cpp` and `run_combat.cpp` ask `if (!map->is_game_over())` | The plain test exchanges two operands in the last loop, also with the rest inside of the `if` as there |
 | `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
 | `t_simulated_combat::record_results` | the debug build has two calls more: one in front of the loop that revives the heroes, one behind the loop with `consolidate()` | Complete has no trace of them, and nothing says which functions they were |
-| `k_map_needs_addition` in `hero_portrait.h` | Three sources read that header only for this text. Its sister `k_map_needs_second_addition` stands in `installed_expansion.h`, where it belongs too | `hero.cpp` would need one include more and the others one less |
+| `k_text_gathering_storm_required_error` in `hero_portrait.h` | Three sources read that header only for this text. Its sister `k_text_x2_required_error` stands in `installed_expansion.h`, where it belongs too | `hero.cpp` would need one include more and the others one less |
+| `check_carryin_data` | declared in `campaign_file_header.h`, defined in `main_menu.cpp` | A declaration that moves to another header changes the number of names in front of everything behind it |
 | `0x006ee140` `t_dialog_password::ok_clicked` | its last two statements are the body of `close_with_result(1)` | the call in their place is not exact: it takes the budget from the copy of the text in front of it. `cancel_clicked` is therefore written the same way, although there the call gives the same code |
 
 ## Errors of the original

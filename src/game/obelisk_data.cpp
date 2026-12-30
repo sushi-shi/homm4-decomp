@@ -5,7 +5,9 @@
 #include <limits>
 
 #include "default_obelisk_rewards.h"
+#include "map_version.h"
 #include "obelisk_reward.h"
+#include "saved_game_version.h"
 #include "streambuf_operators.h"
 
 namespace
@@ -29,7 +31,7 @@ void t_obelisk_data::clear_needed_count()
 VA(0x007c60a0, 0x29a)
 bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int saved_game_version)
 {
-	if (saved_game_version >= 10)
+	if (saved_game_version >= k_saved_game_version_with_obelisk_data)
 	{
 		unsigned short version = get<unsigned short>(stream);
 
@@ -39,15 +41,15 @@ bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int sav
 
 		unsigned short count = get<unsigned short>(stream);
 
-		m_rewards.clear();
-		m_rewards.reserve(count);
+		m_reward_list.clear();
+		m_reward_list.reserve(count);
 		while (count != 0)
 		{
 			t_counted_ptr<t_obelisk_reward> reward = t_obelisk_reward::read(stream);
 
-			if (reward.get() == 0)
+			if (reward.get() == NULL)
 				return false;
-			m_rewards.push_back(reward);
+			m_reward_list.push_back(reward);
 			count--;
 		}
 	}
@@ -62,7 +64,7 @@ bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int sav
 VA(0x007c6340, 0x2cb)
 bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version)
 {
-	if (map_format_version < 13)
+	if (map_format_version < k_map_version_with_obelisk_data)
 	{
 		clear_needed_count();
 		set_reward_list_to_defaults(color);
@@ -81,15 +83,15 @@ bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream
 	{
 		unsigned short count = get<unsigned short>(stream);
 
-		m_rewards.clear();
-		m_rewards.reserve(count);
+		m_reward_list.clear();
+		m_reward_list.reserve(count);
 		while (count != 0)
 		{
 			t_counted_ptr<t_obelisk_reward> reward = t_obelisk_reward::read_from_map(stream);
 
-			if (reward.get() == 0)
+			if (reward.get() == NULL)
 				return false;
-			m_rewards.push_back(reward);
+			m_reward_list.push_back(reward);
 			count--;
 		}
 	}
@@ -101,8 +103,8 @@ bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream
 VA(0x007c6610, 0xeb)
 void t_obelisk_data::set_reward_list_to_defaults(t_obelisk_color color)
 {
-	m_rewards.clear();
-	m_rewards.push_back(new t_obelisk_reward_artifact(k_default_obelisk_artifact[color], 1));
+	m_reward_list.clear();
+	m_reward_list.push_back(new t_obelisk_reward_artifact(k_default_obelisk_artifact[color], 1));
 }
 
 VA(0x007c6700, 0xd8)
@@ -110,11 +112,11 @@ bool t_obelisk_data::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, k_version);
 	put<unsigned short>(stream, m_needed_count);
-	put<unsigned short>(stream, m_rewards.size());
+	put<unsigned short>(stream, m_reward_list.size());
 
 	std::vector<t_counted_ptr<t_obelisk_reward> >::const_iterator reward;
 
-	for (reward = m_rewards.begin(); reward != m_rewards.end(); ++reward)
+	for (reward = m_reward_list.begin(); reward != m_reward_list.end(); ++reward)
 	{
 		if (!(*reward)->write(stream))
 			return false;

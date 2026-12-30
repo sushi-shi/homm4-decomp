@@ -21,7 +21,7 @@ class t_dialog_mana_vortex : public t_window, public t_adventure_frame_listener
 public:
 	t_dialog_mana_vortex(t_window* parent, t_adventure_frame* frame);
 
-	// The second army can be 0.
+	// The second army can be NULL.
 	// Without a result type in the original too, so that it returns int.
 	init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
 	            std::string const& text, std::string const& result_text);

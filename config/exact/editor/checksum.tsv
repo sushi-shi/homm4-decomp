@@ -1,0 +1,3 @@
+# GENERATED: `homm4 --image editor link --exact --write` records the editor link decisions. These tables describe the current comparison with the original editor.
+# The functions at the places where LINK merges more or less of ours than in the original: rva is the place there.
+rva	unit	name

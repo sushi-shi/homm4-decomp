@@ -200,7 +200,7 @@ VA(0x0069de70, 0x1c)
 void t_dialog_choose_lord::close_dialog()
 {
 	if (is_open())
-		cancel_clicked(0);
+		cancel_clicked(NULL);
 }
 
 void t_dialog_choose_lord::cancel_clicked(t_button* button)
@@ -287,7 +287,7 @@ void t_dialog_choose_lord::update_display(int index)
 
 	t_counted_ptr<t_abstract_town> town = hero->get_nobility_town();
 
-	if (town.get() != 0)
+	if (town.get() != NULL)
 		m_displays[index].town->set_text(town->get_name());
 	else
 		m_displays[index].town->set_visible(false);

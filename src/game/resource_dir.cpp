@@ -15,21 +15,23 @@
 
 namespace
 {
-	DATA_AT(0x00a78cb4)
-	static char g_read_mode[] = "rb"; // not the string of add_resource_file
-
 	DATA_AT(0x00ac1a00)
 	static t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
+//
+// Evidence: the game has a second "rb" for this function alone (0x00a78cb4), and so has every
+// version since 1.0. No campaign editor has it: LINK dropped the text together with the function,
+// so it was a literal, but not the one of add_resource_file. With the second zero it has a name
+// of its own.
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
-	t_counted_ptr<t_os_file> no_file(0);
+	t_counted_ptr<t_os_file> no_file(NULL);
 	t_resource_entry const*  entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return no_file;
 
 	std::string file_name = entry->m_file->get_filename();
@@ -39,7 +41,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 
 	t_counted_ptr<t_os_file> file(new t_os_file);
 
-	if (!file->open(file_name.c_str(), g_read_mode))
+	if (!file->open(file_name.c_str(), "rb\0"))
 		return no_file;
 	return file;
 }
@@ -49,7 +51,7 @@ int find_resource_offset(std::string name)
 {
 	t_resource_entry const* entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return -1;
 	return entry->m_offset;
 }
@@ -209,7 +211,7 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory& di
 	std::map<std::string, int, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
 
 	if (index == directory.m_indices.end())
-		return 0;
+		return NULL;
 	return &directory.m_entries[index->second];
 }
 

@@ -4,13 +4,13 @@
 
 class t_external_string;
 
-// 0 for the game itself, 1 for The Gathering Storm, 2 for Winds of War. This one always says 2.
+// A t_expansion_version, and in this program always k_winds_of_war.
 //
 // Evidence: 0x00435c80, whose body several functions share, and what its callers do
-// with it. The name is ours.
+// with it. expansion_version.h says why it is an int.
 int get_installed_expansion();
 
-// Evidence: our name for the text "x2_required_error"
-extern t_external_string const k_map_needs_second_addition;
+// The text "x2_required_error".
+extern t_external_string const k_text_x2_required_error;
 
 #endif

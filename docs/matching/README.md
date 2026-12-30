@@ -105,6 +105,10 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
   6,000 ordinary functions only five equal pairs are left. So the copy that a vftable or a call names also says
   whether the function was ordinary or inline. A call to a folded function may go to an address with another name. If
   the bodies are equal *and* there is a reason why ours was folded there, add a row to `config/retail/folds.tsv`.
+  The five pairs lead to a static variable or function of their own object, and such functions LINK never folds. So a pair that
+  stands twice has a static below it, and one that was folded has none. The copies of an inline function or of a template that
+  LINK kept in a later object than the first one that calls the address had another name than those in front: another type, or a
+  function of each file.
 - **A tier C name** in `config/symbols/functions.tsv` may be wrong. A claim in the source replaces it.
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.
@@ -762,6 +766,11 @@ Open is `script_target_type.h`. In `script_army_boolean_expression`, `script_adj
 function template for all kinds of targets *and* the header completes `t_read_script_target_from_map_helper` for the army, the hero
 and the stack. Either alone, explicit specializations, `friend`, a typedef and a base class do not do it. What the header had there is
 not known.
+The campaign editor says the same of the function: its copy for a player (0x5a2bb0) stands among the class templates of the headers, between
+the ranges of the materials and the actions, where a function template stands that `t_read_script_target_from_map_helper` asks for.
+Written so, with the number of targets from `t_script_target_count`, it stands there in ours too. The 31 units of the game that read the
+header stay in order and exact but for one function: `choose_next_month_creature` (0x4d8ef0) exchanges two loads, since the header has
+another number of symbols then. One more would do. So the header stays as it is until it is known which.
 
 ## What .bss says
 
@@ -774,12 +783,28 @@ An object that reads the precompiled header with `/Yu` lists its uninitialized v
 3. The static variable of an `inline` function is a common symbol: LINK puts all of them behind the units, from `0x00ad3a78` on.
    So the address of a function's static variable says whether the function was `inline`.
 
+4. A local static that no statement uses, or only an `assert` of the debug build, leaves nothing. An unused static of the file, one of an
+   unused function and one in a branch that is never taken keep their place.
+
+Without `/Yu` all of them keep it, in every mode of optimization (measured with one table of each kind). So a gap in `.bss` of the
+campaign editor to which nothing refers, and which the game does not have, is a forgotten local static. `artifact_properties` has one.
+But look at the order of the known variables first: where LINK dropped the function that uses them, only their sum shows, and it follows from
+the names. In `direction` a guard in front of an array of points takes 8 bytes, behind it one. The guard's name is known, so the sum says
+whether the array's name comes behind it: `offsets` does, `s_offsets` does not. The campaign editors measure this twice, since those of
+May and June 2002 align a class of 8 bytes or more to 4 and all others to 8.
+
 Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
 the names. A namespace has a table of its own with 256 places, which stands at the place of the namespace's own name. The hash is
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 Of two names with the same place the one declared later comes first.
+What moves the number in the name of a guard, and what the number of the scope in the name of a local static says about blocks, stands in
+[counters.md](../vc6/counters.md#the-number-of-the-scope).
+
+A variable of the editor that does not stand where the original has it is a question to its name, or to the headers in front of the unit if
+it is a guard. [The page of the exact link](../todos/order-of-sections.editor.md#uninitialized-variables) lists them all by unit, and until
+they are answered [the exact link](../reference/exact-link.md#uninitialized-variables) tells LINK the places.
 
 ### Names and scopes from the programs without `/Yu`
 
@@ -808,6 +833,8 @@ text's key into one pattern and count how many of the names are in the order of 
 | `combat_spell`, the actions | `k_combat_action_<key>` | 4 of 4 | - | unnamed namespace, two others global |
 | `options_dialog`, the check boxes | `k_text_<key>` | 7 of 9 | - | unnamed namespace, four others global |
 | `puzzle_window` | `k_text_<key>` | 4 of 4 | - | unnamed namespace |
+| `hero`, the pronouns | `k_text_<key>` | 8 of 8 | 6 | global |
+| `luck_icon_window`, `morale_icon_window` | `k_text_<key>`, `k_text_<key>_help` | 6 of 6 | 4 | global |
 | `dialog_caravan_initial` | `k_caravan_initial_<key>`, `k_hot_key_<key>`, `k_bitmaps` | 9 of 9 | - | unnamed namespace |
 
 `k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
@@ -819,7 +846,7 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **A single name proves nothing.** One name fits a gap of ten places by chance once in a hundred times, and a list of words
   always has some that fit. With one free word beside the parts of the key, 3,582 names fit where chance gives 3,666.
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
-  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
+  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_high_score_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
   Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
   989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
@@ -839,6 +866,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   would fit and what was tried. [`homm4 name-guess`](#looking-for-a-name) finds them.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
+
+The **static member of a class** has its whole decorated name as key: `?k_nobility_town_position_not_in_use@t_hero@@1U...` has the place
+351, and its neighbours in `hero` leave 349 to 423. `homm4 name-guess` still takes the bare name there, and says that it does not fit.
 
 The **static variable of a function** stands in the table of 1,024 too, but its key is the whole decorated name without the leading
 underscore, with `@@YI` for a function, and with the number of the unnamed namespace in that very build. The guard `$S30` beside it
@@ -1165,6 +1195,7 @@ nothing else. So:
 | `<iostream>` | no | the initializers of `ios_base::Init`, which only 43 units have |
 | `tile_size.h`, `battlefield_size.h`, every header with a constant that has a constructor | no | they would leave an initializer in that object and none in the units |
 | `combat_object_model.h`, `compressed_buffer.h`, `abstract_file.h`, `compressed_filter.h`, `resource_file_dir.h`, `bitmap_group.h` | not behind `<string>` | the original compiles an inline function of theirs in front of a function of the unit whose place in `ex` is lower than the end of `<string>` |
+| `<algorithm>`, or `<list>` together with `<set>` | not likely | with either the [editor's functions](../vc6/counters.md#which-headers-could-be-missing) that turn with the names in front are wrong; `<map>` and `<vector>` would put two right |
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
@@ -1192,7 +1223,8 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, three [flagged](../cleanup/levers.md) headers, `<stddef.h>` (below) and `<map>` with `<vector>` (for two functions of the
+[editor](../vc6/counters.md#which-headers-could-be-missing)), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
@@ -1286,6 +1318,12 @@ in two rows (measured with small sources):
 2. classes with a member function defined outside of the class, together with function templates and the members of
    `std::_Tree`, in the order in which they are asked for.
 
+The second row is one row for all of them: a class takes its place where it is completed, a function template where it is first
+asked for, whichever comes first in the text. In the editor's `editor_script_action_subtypes` the factories stand behind the actions of
+the header and in front of `describe_set_variable` (0x5a3620, 0x5a3f00), because the object that completes them stands above the
+function that asks for the other. A member with its body in the class stands in front of the other members of its class even there:
+`get_type` of the common base of the actions (0x5a1fa0, 0x4b3430).
+
 In a class of the second row a constructor with its body in the class still stands in the first: `t_cached_ptr` has its
 copy constructor there, and its destructor in the second. A static data member defined outside does not move a class to
 the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
@@ -1334,6 +1372,27 @@ LINK dropped that function, no address shows whether the original had a call the
 `homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of
 `t_adventure_tile::is_blocked` is `get_point_indices`, which is dropped. Our call had 47 left and cost 45, so it became a
 copy, and the function moved to its next user. In the original it is a call, so it costs 48 or more there.
+
+**An ordinary function that LINK dropped** leaves what it alone needed first. The compiler copies a short constructor into every
+caller, so nothing refers to the function itself, but the virtual table that it sets has been written behind it, and with it the
+deleting destructor. So where the destructors of a class stand in front of its first method, its constructors are ordinary functions
+there: 23 dialogs of `create_script_action` show it. The same holds for what a function throws or names. The copy of an
+exception stands behind `OnInitDialog` and not behind the two constructors that contain the `throw` (0x4a1dd0), so both call one
+function that stands there. A string stands between the type information of two classes (0x7ea2b4), so a method of the first names it
+and not the class template behind them.
+
+**The place of a member tells when its class was complete, not only where the body stands.** The second row goes by the completion of the
+classes, and a class can have its turn while another one waits. In `create_script_expression` `DoDataExchange` of two dialogs stands
+behind the members of the expression that their own `get_expression` makes (0x4c2220, 0x4c26e0). So the expression's class was complete
+in front of the dialog's, and something that needs only its definition stands above. The copy constructor of an exception tells the same,
+because a virtual function's body is read when its class is complete: 0x4c5490 and 0x4c5770 stand in front of the panes. And where a
+whole class template stands a round too early, as the numeric pane does there (0x4c1ac0), an ordinary function has asked for it, which LINK
+dropped. Factories that stand together by type, and not all of one kind behind each other, are one template with a table of its
+arguments: an explicit specialization for each is complete where it is written.
+
+**The first function of a unit** is compiled after none, which decides some shared exits
+([the function before](../vc6/control-flow.md#the-function-before-decides)). `quote` (0x598be0) opens the interval of its unit and is
+right only behind a function without a frame by EBP: `what()` of the exception, which LINK merged with others.
 
 **A virtual function that only adjustors name** stands behind the first of its own adjustors, and that order is chance (below).
 `get_owner_number` and `get_position` in `abstract_town` are out of order for this reason alone.
@@ -1621,7 +1680,7 @@ All `script_*` units are exact. What decided about their code again and again:
 ## What the units of heroes, armies, towns and maps showed
 
 - `homm4 vc6 predict-inline` says "N sites more" when the original has more calls that can be copied. Nearly always that
-  is a getter: `get_class()` for `m_class`. The same is true when the scratch registers EAX, ECX and EDX are off by one
+  is a getter: `get_class()` for `m_hero_class`. The same is true when the scratch registers EAX, ECX and EDX are off by one
   from some load on.
 - `sema diff --asm` masks numbers. A function at 99.9% without a difference there has a wrong constant, slot or name.
 - `if (a) return x; if (b) return x; return y;` and `if (a || b) return x; return y;` lay out their blocks differently.

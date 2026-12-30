@@ -127,6 +127,8 @@ rules in [inliner.md](inliner.md). That of the passes over jumps belongs to `hom
 that of registers and the frame to `homm4.vc6.allocation` and to [regalloc.md](regalloc.md), that of the ranks to
 `homm4.vc6.symbols`.
 
+What stands in front of a function counts in three ways, and each decides something else: [counters.md](counters.md).
+
 Two variables of the environment change what it does. `VC6_FEED` names the files of an earlier first pass: the compiler in
 `build/vc6/<compiler>/back/` has no first pass and starts from them. `VC6_FORCE` names a file with decisions to take
 differently, for [state-oracle.md](state-oracle.md) alone. No object that is made this way leaves `build/vc6/`.

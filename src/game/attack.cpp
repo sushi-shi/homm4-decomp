@@ -25,9 +25,9 @@
 DATA_AT(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");
 DATA_AT(0x00aa0b58)
-static t_external_string const k_text_devour("combat_action.devour");
+static t_external_string const k_combat_action_devour("combat_action.devour");
 DATA_AT(0x00aa0b40)
-static t_external_string const k_text_freeze("combat_action.freeze_enemy");
+static t_external_string const k_combat_action_freeze_enemy("combat_action.freeze_enemy");
 
 VA(0x00554320, 0x12d)
 static std::string get_effect_text(t_spell spell)
@@ -89,7 +89,7 @@ namespace
 	VA(0x00552490, 0x170)
 	void t_devour::operator()()
 	{
-		t_combat_action_message message(m_attacker, k_text_devour, k_combat_action_message_priority_2);
+		t_combat_action_message message(m_attacker, k_combat_action_devour, k_combat_action_message_priority_normal);
 		t_handler_1<t_window*>  handler = new t_devour_end(m_battlefield, m_target, m_count, message);
 
 		m_battlefield.start_animation(m_target, k_spell_devour, handler, message);
@@ -127,7 +127,7 @@ namespace
 	VA(0x00552930, 0x112)
 	void t_fire_shield::execute(t_window* window)
 	{
-		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_normal);
 
 		m_target->add_damage(m_damage, m_source, false, false, message);
 		m_target->check_flinch(message);
@@ -142,7 +142,7 @@ namespace
 			return;
 
 		t_handler_1<t_window*>  handler;
-		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_normal);
 
 		handler = new t_delay_effect(this);
 		m_battlefield.start_animation(*m_source, m_spell, handler, message);
@@ -154,7 +154,7 @@ static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_pt
 {
 	if (target->get_number() > 0)
 	{
-		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_2);
+		t_combat_action_message message(*attacker, k_combat_action_freeze_enemy, k_combat_action_message_priority_normal);
 
 		target->set_spell(k_spell_frozen, message, 0, k_spell_source_cast);
 
@@ -209,7 +209,7 @@ void t_attack::check_random_curse()
 
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target == 0)
+	if (target == NULL)
 		return;
 
 	std::list<t_spell> candidates;
@@ -244,7 +244,7 @@ void t_attack::check_random_curse()
 }
 
 DATA_AT(0x00aa0b28)
-static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
+static t_external_string const k_combat_action_stone_gaze("combat_action.stone_gaze");
 
 VA(0x005532c0, 0x179)
 static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count)
@@ -253,7 +253,7 @@ static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counte
 		count = target->get_number();
 	if (count > 0)
 	{
-		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_2);
+		t_combat_action_message            message(*attacker, k_combat_action_stone_gaze, k_combat_action_message_priority_normal);
 		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
 		t_battlefield&                     battlefield = target->get_battlefield();
 
@@ -274,7 +274,7 @@ void t_attack::check_stone_gaze()
 
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target == 0)
+	if (target == NULL)
 		return;
 
 	int count = 0;
@@ -319,7 +319,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 {
 	t_hero const* hero = attacker->get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	std::vector<int> damage;
@@ -335,7 +335,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 	}
 	if (damage[k_damage_fire] > 0 && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int fire_damage = target->modify_spell_damage(0, damage[k_damage_fire], k_spell_fire_aura_effect);
+		int fire_damage = target->modify_spell_damage(NULL, damage[k_damage_fire], k_spell_fire_aura_effect);
 
 		battlefield.add_action(new t_fire_shield(battlefield, target, attacker, fire_damage, k_spell_firebreathing), true);
 	}
@@ -358,7 +358,7 @@ void t_attack::resolve()
 {
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target != 0 && m_attacker->is_active(k_spell_poison_attack) && can_affect(*m_attacker, k_spell_poison, *target))
+	if (target != NULL && m_attacker->is_active(k_spell_poison_attack) && can_affect(*m_attacker, k_spell_poison, *target))
 	{
 		int damage = m_attacker->get_effect_power(k_spell_poison_attack);
 
@@ -366,7 +366,7 @@ void t_attack::resolve()
 			damage >>= 1;
 		target->add_poison(damage, *m_attacker);
 	}
-	if (!m_is_ranged && target != 0)
+	if (!m_is_ranged && target != NULL)
 	{
 		if (target->has_ability(k_ability_fire_shield) && can_affect(k_spell_fire_shield, *m_attacker))
 		{
@@ -380,7 +380,7 @@ void t_attack::resolve()
 		{
 			int damage = target->get_effect_power(k_spell_holy_retribution);
 
-			damage = m_attacker->modify_spell_damage(0, damage, k_spell_holy_retribution);
+			damage = m_attacker->modify_spell_damage(NULL, damage, k_spell_holy_retribution);
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
 				                          true);
@@ -394,7 +394,7 @@ void t_attack::resolve()
 		return;
 	check_random_curse();
 	check_stone_gaze();
-	if (target != 0)
+	if (target != NULL)
 	{
 		if (m_attacker->has_ability(k_ability_weakness) && target->is_living_creature())
 			cast_and_mirror(m_attacker, target, k_spell_weakness, "");
@@ -410,14 +410,14 @@ void t_attack::resolve()
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
-				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_2);
+				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_normal);
 
 				m_battlefield->start_animation(*target, k_spell_stun, message);
 				target->set_spell(k_spell_stun, message, 0, k_spell_source_cast);
 			}
 		}
 	}
-	if (!m_is_ranged && target != 0)
+	if (!m_is_ranged && target != NULL)
 	{
 		if (m_attacker->has_ability(k_ability_aging))
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
@@ -470,7 +470,7 @@ void t_attack::resolve()
 		                                         k_combat_random_hypnotize) < 3
 		    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 		{
-			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
+			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_normal);
 
 			target->set_spell(k_spell_short_hypnotism, message, 0, k_spell_source_cast);
 			m_battlefield->start_animation(*target, k_spell_short_hypnotism, message);
@@ -480,7 +480,7 @@ void t_attack::resolve()
 		{
 			t_combat_action_message message(*m_attacker,
 			                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
-			                                k_combat_action_message_priority_2);
+			                                k_combat_action_message_priority_normal);
 
 			m_attacker->set_binding(*target, message);
 		}
@@ -496,7 +496,7 @@ void t_attack::resolve()
 		{
 			int damage = m_attacker->get_effect_power(k_spell_firebreathing);
 
-			damage = target->modify_spell_damage(0, damage, k_spell_fire_aura_effect);
+			damage = target->modify_spell_damage(NULL, damage, k_spell_fire_aura_effect);
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 		}
 	}
@@ -529,7 +529,7 @@ namespace
 }
 
 DATA_AT(0x00aa0b10)
-static t_external_string const k_text_vampirism("combat_action.vampirism");
+static t_external_string const k_combat_action_vampirism("combat_action.vampirism");
 
 // Half of the damage heals the attacker and brings its dead back to life, a quarter if the target
 // is protected from death.
@@ -544,7 +544,7 @@ void t_attack::check_vampirism()
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 	t_battlefield&     battlefield = *m_battlefield;
 
-	if (target == 0 || !target->is_living_creature())
+	if (target == NULL || !target->is_living_creature())
 		return;
 	if (!m_attacker->has_ability(k_ability_vampire) && !m_attacker->is_active(k_spell_vampiric_touch))
 		return;
@@ -562,7 +562,7 @@ void t_attack::check_vampirism()
 	}
 
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*m_attacker, k_text_vampirism, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_attacker, k_combat_action_vampirism, k_combat_action_message_priority_normal);
 
 	handler = new t_vampirism(*m_battlefield, *m_attacker, hits);
 	battlefield.start_animation(*m_attacker, k_spell_vampirism, handler, message);

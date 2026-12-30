@@ -47,13 +47,13 @@ char const* k_map_size_icon_names[] = {"small", "medium", "large", "x_large"};
 } // namespace
 
 DATA_AT(0x00ab82d8)
-static t_bitmap_group_cache k_campaign_bitmaps("dialog.campaign");
+static t_bitmap_group_cache g_campaign_bitmaps("dialog.campaign");
 DATA_AT(0x00ab82d0)
 static t_bitmap_group_cache k_epilogue_bitmaps("dialog.campaign_epilogue");
 DATA_AT(0x00ab82c8)
-static t_bitmap_group_cache k_difficulty_icons("icons.difficulty_60");
+static t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60");
 DATA_AT(0x00ab82c0)
-static t_bitmap_group_cache k_map_size_icons("icons.map_size");
+static t_bitmap_group_cache g_map_size_icons("icons.map_size");
 DATA_AT(0x00ab82a8)
 extern t_external_string const k_text_guards_move("guards_move.shared");
 DATA_AT(0x00ab8290)
@@ -70,7 +70,7 @@ t_bitmap_group_cache& get_cache(t_scenario_cut_scene_image_id id)
 {
 	static t_owned_ptr<t_bitmap_group_cache> caches[k_scenario_cut_scene_image_count];
 
-	if (caches[id].get() == 0)
+	if (caches[id].get() == NULL)
 	{
 		std::string name;
 
@@ -86,30 +86,30 @@ t_bitmap_group_cache& get_cache(t_scenario_cut_scene_image_id id)
 VA(0x00678180, 0x1bd)
 t_scenario_dialog::t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, int scenario,
                                      bool is_prologue, t_adventure_map* map)
-	: t_window(k_invisible, parent), m_map(map), m_difficulty(k_difficulty_intermediate), m_header(header),
+	: t_window(k_invisible, parent), m_map(map), m_difficulty(k_difficulty_intermediate), m_file_header(header),
 	  m_guards_can_move(true), m_scenario(scenario), m_parent_window(parent), m_is_pause_pressed(false),
 	  m_is_paused(false), m_is_prologue(is_prologue)
 {
-	m_voice_text = 0;
-	m_voice_over = 0;
+	m_voice_text = NULL;
+	m_voice_over = NULL;
 	initialize();
 }
 
 VA(0x00678590, 0x184)
 void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 {
-	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_player_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
+	m_player_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_player_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
 	m_difficulty_text->set_text(k_difficult_balloon_help[difficulty]);
-	if (m_difficulty_left_button.get() != 0)
+	if (m_difficulty_left_button.get() != NULL)
 	{
 		if (m_difficulty == k_difficulty_novice)
 			m_difficulty_left_button->enable(false);
 		else
 			m_difficulty_left_button->enable(true);
 	}
-	if (m_difficulty_right_button.get() != 0)
+	if (m_difficulty_right_button.get() != NULL)
 	{
 		if (m_difficulty == k_difficulty_champion)
 			m_difficulty_right_button->enable(false);
@@ -128,8 +128,8 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 	t_help_block const&   help = get_help_block("campaign");
 	t_bitmap_layer const* layer = m_bitmaps->find((base_name + "_pressed").c_str());
 
-	if (layer == 0)
-		return 0;
+	if (layer == NULL)
+		return NULL;
 	rect = layer->get_rect();
 	origin = rect.top_left();
 	rect -= origin;
@@ -161,7 +161,7 @@ void t_scenario_dialog::add_tab(char const* name, std::string const& text, std::
 {
 	t_toggle_button* button = add_tab(name, text, help_name, pressed);
 
-	if (button == 0)
+	if (button == NULL)
 		return;
 	button->set_click_handler(bound_handler(*this, handler));
 	m_tabs.add(button);
@@ -176,8 +176,8 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 	t_cached_ptr<t_font>  font;
 	t_bitmap_layer const* layer = m_bitmaps->find(layer_name);
 
-	if (layer == 0)
-		return 0;
+	if (layer == NULL)
+		return NULL;
 	rect = layer->get_rect();
 	if (size_is_height)
 		font = get_font(size);
@@ -186,7 +186,7 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 
 	t_window* text_parent;
 
-	if (parent == 0)
+	if (parent == NULL)
 		text_parent = this;
 	else
 		text_parent = parent;
@@ -278,7 +278,7 @@ void t_scenario_dialog::create_icons()
 	t_screen_rect                 rect;
 	t_help_block const&           help = get_help_block("campaign");
 	t_help_block const&           shared_help = get_help_block("shared");
-	t_map_header const&           map_header = m_header->get_map_header(m_scenario);
+	t_map_header const&           map_header = m_file_header->get_map_header(m_scenario);
 	t_bitmap_layer const*         layer;
 	t_window*                     window;
 	t_screen_point                origin = -m_background->get_screen_rect().top_left(); // Dead in retail (never read)
@@ -310,10 +310,10 @@ void t_scenario_dialog::create_icons()
 	layer = m_bitmaps->find("player_difficulty_box");
 	if (layer)
 	{
-		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background);
+		m_player_difficulty_box = new t_bitmap_layer_window(layer, point, m_background);
 		point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
-		m_difficulty_icon = new t_bitmap_group_window(m_difficulty_icons, point, 0, m_difficulty_box);
-		set_help(m_difficulty_icon, help, "player_difficulty");
+		m_player_difficulty_icon = new t_bitmap_group_window(m_difficulty_icons, point, 0, m_player_difficulty_box);
+		set_help(m_player_difficulty_icon, help, "player_difficulty");
 	}
 	if (m_is_prologue)
 	{
@@ -362,7 +362,7 @@ void t_scenario_dialog::create_text()
 	t_bitmap_layer const* layer;
 	t_text_window*        text_window;
 
-	t_map_header const& map_header = m_header->get_map_header(m_scenario);
+	t_map_header const& map_header = m_file_header->get_map_header(m_scenario);
 
 	title = map_header.name;
 	if (m_is_prologue)
@@ -395,13 +395,13 @@ void t_scenario_dialog::create_text()
 	if (m_is_prologue)
 	{
 		rect = m_bitmaps->find("creature_guard_text")->get_rect() + origin;
-		m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
-		m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		m_guard_text->set_center_horizontal();
+		m_guards_text = new t_text_window(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
+		m_guards_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		m_guards_text->set_center_horizontal();
 		if (m_guards_can_move)
-			m_guard_text->set_text(k_text_guards_move);
+			m_guards_text->set_text(k_text_guards_move);
 		else
-			m_guard_text->set_text(k_text_guards_dont_move);
+			m_guards_text->set_text(k_text_guards_dont_move);
 		rect = m_bitmaps->find("player_difficulty_text")->get_rect() + origin;
 		m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
 		m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -422,9 +422,9 @@ static t_external_string const k_text_scenario_details("scenario_details.campaig
 VA(0x0067b740, 0x48f)
 void t_scenario_dialog::initialize()
 {
-	t_map_header const& map_header = m_header->get_map_header(m_scenario); // Dead in retail (never read)
+	t_map_header const& map_header = m_file_header->get_map_header(m_scenario); // Dead in retail (never read)
 
-	if (m_scenario > 0 && m_map != 0)
+	if (m_scenario > 0 && m_map != NULL)
 		m_difficulty = m_map->get_player_difficulty();
 	g_old_music_volume = get_music_volume();
 
@@ -436,15 +436,15 @@ void t_scenario_dialog::initialize()
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
 	init_voice_over();
-	assert(m_header != 0);
+	assert(m_file_header != NULL);
 	if (m_is_prologue)
-		m_bitmaps = k_campaign_bitmaps.get();
+		m_bitmaps = g_campaign_bitmaps.get();
 	else
 		m_bitmaps = k_epilogue_bitmaps.get();
 	if (m_is_prologue)
 	{
-		m_difficulty_icons = k_difficulty_icons.get();
-		m_map_size_icons = k_map_size_icons.get();
+		m_difficulty_icons = g_difficulty_icons.get();
+		m_map_size_icons = g_map_size_icons.get();
 	}
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
@@ -485,7 +485,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 {
 	t_screen_point      origin(0, 0); // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign");
-	t_map_header const& map_header = m_header->get_map_header(m_scenario);
+	t_map_header const& map_header = m_file_header->get_map_header(m_scenario);
 
 	m_scenario_details_window = new t_window(get_client_rect(), k_invisible, this);
 
@@ -513,7 +513,7 @@ void t_scenario_dialog::create_scenario_details_controls()
 VA(0x0067c460, 0x21d)
 void t_scenario_dialog::create_scenario_info_controls()
 {
-	t_map_header const& map_header = m_header->get_map_header(m_scenario);
+	t_map_header const& map_header = m_file_header->get_map_header(m_scenario);
 
 	m_scenario_info_window = new t_window(get_client_rect(), k_invisible, this);
 	add_text(map_header.description.c_str(), "map_description", k_label_font_size, true, false,
@@ -596,7 +596,7 @@ void t_scenario_dialog::replay_clicked(t_button* button)
 VA(0x0067c810, 0x26d)
 void t_scenario_dialog::play_voice_over_sound()
 {
-	t_map_header const& map_header = m_header->get_map_header(m_scenario);
+	t_map_header const& map_header = m_file_header->get_map_header(m_scenario);
 
 	if (m_voice_over)
 		m_voice_over->stop(true);
@@ -618,13 +618,13 @@ void t_scenario_dialog::play_voice_over_sound()
 
 		t_cached_ptr<t_sound> sound = cache.get();
 
-		if (sound->m_sound.get() != 0)
+		if (sound->m_sound.get() != NULL)
 			m_voice_over = sound->play(0);
 
-		t_abstract_sound* data = sound->m_sound.get();
+		t_abstract_sound* abstract_sound = sound->m_sound.get();
 
-		m_voice_over_time = static_cast<double>(data->get_size())
-			/ (data->get_bits_per_sample() * data->get_channels() * data->get_samples_per_second() / 8);
+		m_voice_over_time = static_cast<double>(abstract_sound->get_size())
+			/ (abstract_sound->get_bits_per_sample() * abstract_sound->get_channels() * abstract_sound->get_samples_per_second() / 8);
 		m_has_voice_over = true;
 	}
 	else
@@ -640,12 +640,12 @@ void t_scenario_dialog::guard_clicked(t_button* button)
 	set_guard_move_preference(m_guards_can_move);
 	if (m_guards_can_move)
 	{
-		m_guard_text->set_text(k_text_guards_move);
+		m_guards_text->set_text(k_text_guards_move);
 		set_help(button, shared_help, "guards_pressed");
 	}
 	else
 	{
-		m_guard_text->set_text(k_text_guards_dont_move);
+		m_guards_text->set_text(k_text_guards_dont_move);
 		set_help(button, shared_help, "guards_released");
 	}
 }
@@ -749,7 +749,7 @@ void t_multi_scenario_dialog::player_difficulty_left_clicked(t_button* button)
 	if (m_difficulty < k_difficulty_novice)
 		m_difficulty = k_difficulty_novice;
 	set_difficulty(m_difficulty);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->set_player_difficulty(m_difficulty);
 }
 
@@ -760,7 +760,7 @@ void t_multi_scenario_dialog::player_difficulty_right_clicked(t_button* button)
 	if (m_difficulty >= k_difficulty_count)
 		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->set_player_difficulty(m_difficulty);
 }
 

@@ -44,7 +44,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
 	t_counted_ptr<t_creature_stack> m_leaders[2];
 	t_creature_array*               m_losses;
-	t_window*                       m_window;
+	t_window*                       m_window; // Dead in retail (never read)
 	bool                            m_is_defender;
 	t_combat_result                 m_result;
 	t_text_window*                  m_title;

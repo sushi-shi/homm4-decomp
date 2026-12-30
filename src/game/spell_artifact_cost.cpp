@@ -10,6 +10,17 @@
 #include "string_insensitive_compare.h"
 #include "table.h"
 
+namespace
+{
+	// The columns of the table of the costs.
+	enum t_cost_column
+	{
+		k_column_artifact_type,
+		k_column_spell_level,
+		k_column_cost
+	};
+}
+
 static int const k_level_count = 5;
 
 DATA_AT(0x00ac70c8)
@@ -42,8 +53,7 @@ static void fill_gaps(int* costs)
 	}
 }
 
-// The columns are the artifact, the level and the cost. A level that is missing costs twice as
-// much as the one below it.
+// A level that is missing costs twice as much as the one below it.
 VA(0x0085f0c0, 0x228)
 void initialize()
 {
@@ -57,7 +67,7 @@ void initialize()
 	row = table->begin();
 	while (row != table->end())
 	{
-		std::string name = (*row)[0];
+		std::string name = (*row)[k_column_artifact_type];
 		int*        costs = NULL;
 
 		if (string_insensitive_compare(name, k_scroll_name) == 0)
@@ -66,10 +76,10 @@ void initialize()
 			costs = g_parchment_costs;
 		if (costs != NULL)
 		{
-			int level = atoi((*row)[1].c_str());
+			int level = atoi((*row)[k_column_spell_level].c_str());
 
 			if (level >= 1 && level <= k_level_count)
-				costs[level - 1] = atoi((*row)[2].c_str());
+				costs[level - 1] = atoi((*row)[k_column_cost].c_str());
 		}
 		++row;
 	}

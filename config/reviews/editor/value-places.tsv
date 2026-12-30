@@ -139,7 +139,7 @@ local t_dock_bar::CalcFixedLayout::border	1	-	1	number	counter or start value
 local t_dock_bar::CalcFixedLayout::border	2	-	1	number	counter or start value
 local t_dock_bar::CalcFixedLayout::fixed_count	0	-	1	number	counter or start value
 local t_dock_bar::CalcFixedLayout::horizontal_border	0	-	3	number	counter or start value
-local t_dock_bar::CalcFixedLayout::i	-1	-	1	no name	-1: none yet
+local t_dock_bar::CalcFixedLayout::i	-1	-	1	index	no row has changed yet; the reader asks for the sign
 local t_dock_bar::CalcFixedLayout::index	0	-	2	number	counter or start value
 local t_dock_bar::CalcFixedLayout::max_horizontal_border	0	-	2	number	counter or start value
 local t_dock_bar::CalcFixedLayout::max_vertical_border	0	-	2	number	counter or start value
@@ -157,8 +157,8 @@ local t_dock_bar::CalcFixedLayout::total_vertical_border	0	-	1	number	counter or
 local t_edit_adv_object_palette_dialog::OnInitDialog::item	-1	-	1	library	-1: InsertItem failed; commctrl.h has no name
 local t_editor_adv_spell_artifact::read::version	0	-	1	version	
 local t_editor_army::read::version	1	-	1	version	
-local t_editor_army::t_impl::t_impl::summary_only	0	-	1	no name	whether only the first stack follows, one byte of the file
-local t_editor_army::t_impl::t_impl::summary_only	1	-	1	no name	whether only the first stack follows, one byte of the file
+local t_editor_army::t_impl::t_impl::summary_only	0	-	1	number	a yes or no of the file, in a byte that may hold anything else, too
+local t_editor_army::t_impl::t_impl::summary_only	1	-	1	number	a yes or no of the file, in a byte that may hold anything else, too
 local t_editor_army_troops::read_stack::version	0	-	1	version	
 local t_editor_carryover_hero::read::version	1	-	1	version	
 local t_editor_carryover_hero::read::version	2	k_version	1	version	the newest version has a name, what came with this one has none
@@ -237,7 +237,7 @@ local t_multi_scenario_campaign_doc_body::export_text::index	0	-	1	number	counte
 local t_obstacle_brush_properties_dialog::enable_controls::count	1	-	2	amount	
 local t_obstacle_brush_properties_dialog::save_layer::fill_factor	100	-	1	amount	
 local t_obstacle_brush_properties_dialog::save_layer::outer_extension	0	-	1	amount	
-local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	original	-1: no layer of the brush, as in the map of the layers. An enumerator in obstacle_brush_layer_map.h turns read 0x5e4ac0 of map_window (99.993); a constant holds there, but goes by its address into this function and four of the renderers
+local t_obstacle_paint_brush::create_layer_map::layer_number	-1	-	1	named	t_obstacle_brush_layer_map::k_no_layer
 local t_obstacle_paint_brush::create_layer_map::total_width	1	-	1	geometry	
 local t_obstacle_paint_brush::read::count	0	-	1	number	counter or start value
 local t_obstacle_paint_brush_layer::paint::cell_count	0	-	1	number	counter or start value
@@ -251,10 +251,10 @@ member -::t_adjust_population_dialog_base::m_dwelling_number	0	-	1	index
 member -::t_adjustment_action_dialog::m_maximum	99	k_maximum_adjustment	0	named	names only, no bare number
 member -::t_adjustment_action_dialog::m_minimum	1	-	7	amount	
 member -::t_army_properties_sheet::m_ok_button_disable_count	0	-	3	number	counter or start value
-member -::t_cell::change_stamp	-1	-	1	no name	-1: no stamp yet
-member -::t_cell::heap_index	-1	-	6	no name	-1: not in the heap
+member -::t_cell::change_stamp	-1	-	1	named	k_no_stamp
+member -::t_cell::heap_index	-1	-	6	named	k_not_in_heap
 member -::t_cell::minimum	0	-	1	amount	
-member -::t_cell::stamp	-1	-	1	no name	-1: no stamp yet
+member -::t_cell::stamp	-1	-	1	named	k_no_stamp
 member -::t_choose_position_page::m_portrait_index	0	-	2	number	counter or start value
 member -::t_creature_action_dialog_base::m_quantity	1	-	1	amount	
 member -::t_general_page::m_is_multiplayer	0	-	1	number	BOOL to bool, `!= 0` in the whole editor
@@ -265,7 +265,7 @@ member -::t_hero_sheet::m_ok_button_disable_count	0	-	3	number	counter or start 
 member -::t_internal_player_info::m_object_count	0	-	1	number	counter or start value
 member -::t_internal_player_info::m_other_alignment_count	0	-	1	number	counter or start value
 member -::t_internal_player_info::m_town_count	0	-	1	number	counter or start value
-member -::t_limit::heap_index	-1	-	5	no name	-1: not in the heap
+member -::t_limit::heap_index	-1	-	5	named	k_not_in_heap
 member -::t_limit::height	0	-	1	geometry	
 member -::t_mini_map_inner_window::m_map_id	-1	-	2	no name	-1: no map
 member -::t_multi_scenario_body_impl::m_position	0	-	1	number	counter or start value
@@ -341,7 +341,7 @@ member t_editor_hero::m_level	0	-	4	named	k_hero_level_from_skills
 member t_editor_hero::m_portrait_id	-1	-	4	named	k_random_portrait
 member t_editor_multi_scenario_campaign::t_impl::m_map_ids	-1	-	1	no name	-1: no map
 member t_editor_multi_scenario_campaign::t_impl::m_map_ids	0	-	2	number	an id, or the range of all ids
-member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	-1	-	1	no name	-1: no map
+member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	-1	-	1	library	-1: no tab is chosen, as CTabCtrl::SetCurSel takes it; commctrl.h has no name
 member t_editor_multi_scenario_campaign::t_impl::t_map_info::position	0	-	2	index	
 member t_editor_obelisk_marker::m_radius	0	-	3	amount	
 member t_editor_obelisk_reward::m_amount	1	-	3	amount	
@@ -352,7 +352,7 @@ member t_editor_script_adjust_population_base::m_adjustment	1	-	1	amount
 member t_editor_script_creature_action_base::m_quantity	1	-	1	amount	
 member t_editor_script_numeric_literal::m_value	0	-	2	amount	
 member t_editor_timed_event::m_first_occurrence	1	-	2	amount	
-member t_editor_timed_event::m_recurrence_interval	0	-	1	no name	0: the event comes only once
+member t_editor_timed_event::m_recurrence_interval	0	-	1	named	k_never_recurs
 member t_elevation_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
 member t_elevation_tool_options_dialog::m_max_distance	1	-	1	index	number of a size in the list of the tool
 member t_eraser_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
@@ -365,14 +365,14 @@ member t_map_point_2d::column	-1	-	10	geometry
 member t_map_point_2d::column	0	-	17	geometry	
 member t_map_point_2d::column	1	-	19	geometry	
 member t_map_point_2d::column	2	-	1	geometry	
-member t_map_point_2d::column	4	k_tiles_per_metatile	1	coincidence	size of a brush, not the tiles of a metatile
+member t_map_point_2d::column	4	k_tiles_per_metatile	1	geometry	the side of a brush of 4 by 4, one of four sizes; not the tiles of a metatile
 member t_map_point_2d::column	8	-	1	geometry	
 member t_map_point_2d::column	16	k_subtile_count	0	named	names only, no bare number
 member t_map_point_2d::row	-1	-	11	geometry	
 member t_map_point_2d::row	0	-	24	geometry	
 member t_map_point_2d::row	1	-	13	geometry	
 member t_map_point_2d::row	2	-	1	geometry	
-member t_map_point_2d::row	4	k_tiles_per_metatile	1	coincidence	size of a brush, not the tiles of a metatile
+member t_map_point_2d::row	4	k_tiles_per_metatile	1	geometry	the side of a brush of 4 by 4, one of four sizes; not the tiles of a metatile
 member t_map_point_2d::row	8	-	1	geometry	
 member t_map_point_2d::row	16	k_subtile_count	0	named	names only, no bare number
 member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
@@ -410,7 +410,7 @@ member t_script_event_properties_sheet::m_ok_button_disable_count	0	-	3	number	c
 member t_single_scenario_campaign_doc_body::t_impl::m_position	0	-	1	number	counter or start value
 member t_single_scenario_campaign_doc_body::t_impl::m_saved_position	0	-	1	index	
 member t_static_vector::m_first	0	k_building_not_built	2	number	0 in every element
-member t_timed_event_properties_general_page::m_recurrence_interval	0	-	1	no name	0: the event comes only once
+member t_timed_event_properties_general_page::m_recurrence_interval	0	-	1	named	k_never_recurs
 parameter -::add_artifact_count(count)	1	-	1	amount	
 parameter -::add_type(type)	0	k_road_none k_rock_none	0	named	names only, no bare number
 parameter -::digit_count(number)	0	-	1	number	counter or start value
@@ -713,7 +713,7 @@ result t_adv_object_listing_window_base::t_impl::hit_test()	-1	-	4	named	t_adv_o
 result t_counted_set::erase()	0	-	1	amount	
 result t_counted_set::erase()	1	-	1	amount	
 result t_deflate_filter::close()	-1	EOF	5	named	EOF, for which its two callers ask
-result t_dialog_template_data::find_item()	-1	-	2	no name	-1: no such control or line
+result t_dialog_template_data::find_item()	-1	-	2	named	t_dialog_template_data::k_no_item
 result t_editor_global_continuous_event_traits::get_base_version()	0	-	1	version	
 result t_editor_global_continuous_event_traits::get_version()	0	-	1	version	
 result t_editor_global_placed_event_traits::get_version()	1	-	1	version	
@@ -732,7 +732,7 @@ result t_editor_ownable_timed_event_traits::get_version()	0	-	1	version
 result t_editor_ownable_triggerable_event_traits::get_base_version()	0	-	1	version	
 result t_editor_ownable_triggerable_event_traits::get_ownable_version()	0	-	1	version	
 result t_editor_ownable_triggerable_event_traits::get_version()	0	-	1	version	
-result t_editor_school_base::get_minimum_allowed_skills()	1	k_hut_skill_count	2	coincidence	at least one skill; not the one skill that a hut teaches
+result t_editor_school_base::get_minimum_allowed_skills()	1	k_hut_skill_count	2	named	k_institute_skill_count, k_hut_skill_count
 result t_main_frame::OnCreate()	-1	-	4	library	-1: failed; the OnCreate functions of MFC write the bare number themselves
 result t_main_frame::OnCreate()	0	-	1	number	answer to a message: handled
 result t_main_frame::on_tool_bar_window_notify()	0	-	1	number	answer to a message: handled

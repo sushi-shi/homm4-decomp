@@ -49,7 +49,7 @@ t_window::t_window(t_screen_rect const& rect, t_transparency transparency, t_win
 {
 	g_window_count++;
 	m_is_open = false;
-	m_is_visible = false;
+	m_visible = false;
 	m_has_mouse = false;
 	m_is_invalid = false;
 	m_transparency = transparency;
@@ -68,7 +68,7 @@ t_window::t_window(t_transparency transparency, t_window* parent)
 {
 	g_window_count++;
 	m_is_open = false;
-	m_is_visible = false;
+	m_visible = false;
 	m_has_mouse = false;
 	m_is_invalid = false;
 	m_transparency = transparency;
@@ -92,7 +92,7 @@ void t_window::init(t_screen_rect const& rect)
 {
 	if (m_is_open)
 		return;
-	m_is_visible = true;
+	m_visible = true;
 	if (m_parent == NULL)
 	{
 		g_main_window = this;
@@ -172,9 +172,9 @@ void t_window::move_screen_rect(t_screen_rect const& rect, bool move_children)
 	if (old_rect == new_rect)
 		return;
 
-	bool was_visible = m_is_visible;
+	bool was_visible = m_visible;
 
-	if (m_is_open && m_is_visible)
+	if (m_is_open && m_visible)
 		set_visible(false);
 	// Windows puts a minimized window there; such a place is not kept.
 	minimized_rect = t_screen_rect(-32000, -32000, -32000, -32000);
@@ -233,10 +233,10 @@ void t_window::remove_from_drawing()
 void t_window::close_window()
 {
 	m_is_open = false;
-	m_is_visible = false;
+	m_visible = false;
 	m_cursor = NULL;
 	m_parent = NULL;
-	m_transparent_regions.clear();
+	m_obscured_regions.clear();
 	remove_from_drawing();
 }
 
@@ -245,11 +245,11 @@ void t_window::close_window()
 VA(0x0071f490, 0x91)
 void t_window::set_visible(bool visible)
 {
-	if (m_is_visible != visible)
+	if (m_visible != visible)
 	{
 		if (m_drop_shadow != NULL)
 			m_drop_shadow->set_visible(visible);
-		m_is_visible = visible;
+		m_visible = visible;
 		if (m_is_open && m_parent != NULL)
 			m_parent->invalidate(m_parent->to_client(m_screen_rect));
 		on_visibility_change();
@@ -289,7 +289,7 @@ void t_window::close(bool for_children)
 	t_window_list::iterator end;
 	t_window_list           windows;
 
-	m_transparent_regions.clear();
+	m_obscured_regions.clear();
 	windows.push_back(this);
 	set_visible(false);
 	on_close();
@@ -372,7 +372,7 @@ void t_window::move_before(t_window_list::iterator position)
 	if (next == position)
 		return;
 
-	bool was_visible = m_is_visible;
+	bool was_visible = m_visible;
 
 	set_visible(false);
 
@@ -389,7 +389,7 @@ void t_window::move_before(t_window_list::iterator position)
 // Dead in retail (never called), like the function below.
 void t_window::remove_regions(t_clip_list& list, t_screen_rect const& rect) const
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 
 	t_screen_rect visible_rect = intersection(m_screen_rect, rect);
@@ -410,7 +410,7 @@ void t_window::remove_regions(t_clip_list& list, t_screen_rect const& rect) cons
 // change to the window.
 void t_window::get_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect) const
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 
 	t_screen_rect visible_rect = intersection(m_screen_rect, rect);
@@ -442,10 +442,10 @@ void t_window::set_visible_regions(t_clip_list& list, t_window_clip_list& window
 	t_screen_rect                   visible_rect = intersection(m_screen_rect, rect);
 	t_window_list::reverse_iterator child;
 
-	if (!m_is_visible || list.empty())
+	if (!m_visible || list.empty())
 	{
 		m_visible_regions.clear();
-		m_transparent_regions.clear();
+		m_obscured_regions.clear();
 		for (child = m_children.rbegin(); child != m_children.rend(); child++)
 			(*child)->set_visible_regions(m_visible_regions, windows, visible_rect);
 		return;
@@ -454,8 +454,8 @@ void t_window::set_visible_regions(t_clip_list& list, t_window_clip_list& window
 		(*child)->set_visible_regions(list, windows, visible_rect);
 	m_visible_regions = list;
 	m_visible_regions.intersect(visible_rect);
-	m_transparent_regions = windows;
-	m_transparent_regions.intersect(m_visible_regions);
+	m_obscured_regions = windows;
+	m_obscured_regions.intersect(m_visible_regions);
 	if (m_transparency == k_transparent)
 		windows.add(m_visible_regions, this);
 	else if (m_transparency == k_opaque)
@@ -468,13 +468,13 @@ void t_window::set_visible_regions(t_clip_list& list, t_window_clip_list& window
 VA(0x0071fc80, 0x2e)
 void t_window::clear_obscured_regions()
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 
 	t_window_list::iterator child = m_children.begin();
 	t_window_list::iterator end = m_children.end();
 
-	m_transparent_regions.clear();
+	m_obscured_regions.clear();
 	for (; child != end; ++child)
 		(*child)->clear_obscured_regions();
 }
@@ -494,7 +494,7 @@ void t_window::on_size_change(t_screen_rect const& rect)
 VA(0x0071fcb0, 0x57)
 void t_window::invalidate()
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 	invalidate(to_client(m_screen_rect));
 }
@@ -502,7 +502,7 @@ void t_window::invalidate()
 VA(0x0071fd10, 0x8e)
 void t_window::invalidate(t_screen_rect const& rect)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 
 	t_clip_list region = rect;
@@ -514,7 +514,7 @@ void t_window::invalidate(t_screen_rect const& rect)
 // Dead in retail (never called): the same for a region.
 void t_window::invalidate(t_clip_list const& list)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 
 	t_clip_list region = list;
@@ -526,7 +526,7 @@ void t_window::invalidate(t_clip_list const& list)
 VA(0x0071fda0, 0x1bf)
 void t_window::invalidate_screen_region(t_clip_list const& list, bool for_parent)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return;
 	if (!intersect(m_screen_rect, list.get_extent()))
 		return;
@@ -696,7 +696,7 @@ void t_window::paint_changes(t_screen_rect& rect)
 
 	m_invalid_region.offset(origin);
 	m_invalid_region.intersect(m_visible_regions);
-	windows = m_transparent_regions;
+	windows = m_obscured_regions;
 	windows.intersect(m_invalid_region);
 	subtract(m_invalid_region, windows);
 	for (region = m_invalid_region.begin(); region != m_invalid_region.end(); region++)
@@ -754,7 +754,7 @@ void t_window::paint_windows(t_screen_rect& rect)
 		window = g_invalid_windows.front();
 		g_invalid_windows.pop_front();
 		window->m_is_invalid = false;
-		if (window->m_is_visible)
+		if (window->m_visible)
 			window->paint_changes(rect);
 	}
 	g_main_window->clear_obscured_regions();
@@ -783,7 +783,7 @@ bool t_window::is_contained(t_screen_point point) const
 VA(0x00720910, 0xca)
 t_window* t_window::get_child(t_screen_point point, bool even_if_hidden)
 {
-	if (!m_is_visible && !even_if_hidden)
+	if (!m_visible && !even_if_hidden)
 		return NULL;
 	if (!is_contained(point))
 		return NULL;
@@ -1108,7 +1108,7 @@ void t_window::set_size_from_children()
 VA(0x00721860, 0x42)
 bool t_window::menu_click(int item)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return false;
 
 	t_window_list::iterator child = get_children_begin();
@@ -1125,7 +1125,7 @@ bool t_window::menu_click(int item)
 VA(0x007218b0, 0x9f)
 bool t_window::key_down(t_key_event event)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return false;
 
 	t_window_list::iterator child = get_children_begin();
@@ -1142,7 +1142,7 @@ bool t_window::key_down(t_key_event event)
 VA(0x00721950, 0x42)
 bool t_window::key_press(char character)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return false;
 
 	t_window_list::iterator child = get_children_begin();
@@ -1159,7 +1159,7 @@ bool t_window::key_press(char character)
 VA(0x007219a0, 0x9f)
 bool t_window::key_up(t_key_event event)
 {
-	if (!m_is_visible)
+	if (!m_visible)
 		return false;
 
 	t_window_list::iterator child = get_children_begin();

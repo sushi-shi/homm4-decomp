@@ -246,7 +246,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 	{
 		t_combat_window* window = m_battlefield.get_combat_window();
 
-		if (!window->is_network_game() || m_battlefield.is_computer_controlled(*m_caster))
+		if (!window->is_networked_combat() || m_battlefield.is_computer_controlled(*m_caster))
 			return;
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_cast_spell);

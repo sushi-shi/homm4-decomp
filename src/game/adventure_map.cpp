@@ -1505,7 +1505,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.map_difficulty = get_map_difficulty();
-	header.difficulty = get_player_difficulty();
+	header.player_difficulty = get_player_difficulty();
 	header.description = get_map_description();
 	header.guards_can_move = guards_can_move();
 	header.is_network_game = is_network();
@@ -1955,11 +1955,12 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
 	random = t_random_number_generator(header.random_seed);
-	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
+	initialize(header.size, header.level_count, header.terrain_random_seed, header.player_difficulty,
+	           header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
 	set_map_difficulty(header.map_difficulty);
-	m_player_difficulty = header.difficulty;
+	m_player_difficulty = header.player_difficulty;
 	set_map_description(header.description);
 	m_password_protected = header.is_password_protected;
 	m_current_player_number = get<signed char>(stream);
@@ -3466,8 +3467,8 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 	return artifacts[i];
 }
 
-// Evidence: the debug build does not test the expansion. Its distances from call to call ask for the
-// copy of the count.
+// Evidence: the debug build does not test the expansion. Its distances from call to call ask
+// for the copy of the count.
 VA(0x004d9c30, 0x2b4)
 t_artifact_type t_adventure_map::get_random_potion()
 {
@@ -5772,7 +5773,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 
 	t_inflate_filter               stream(buffer);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
-	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
+	                                                         header.player_difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
 	if (!map->read(stream, handler, NULL))

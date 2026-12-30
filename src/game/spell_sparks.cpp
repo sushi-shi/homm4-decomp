@@ -335,7 +335,7 @@ bool t_spell_sparks::left_click(t_screen_point const& point)
 		return false;
 	m_target = creature;
 	m_destination = angle.position;
-	if (m_battlefield.get_combat_window()->is_network_game())
+	if (m_battlefield.get_combat_window()->is_networked_combat())
 		initiate_remote_casting();
 	move_to_attack(angle.position);
 	return true;

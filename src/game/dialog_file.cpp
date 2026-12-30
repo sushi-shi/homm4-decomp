@@ -398,14 +398,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (!read_string16(stream, header.description))
 		return false;
 	if (header.version < k_saved_game_version_with_difficulty)
-		header.difficulty = k_difficulty_novice;
+		header.player_difficulty = k_difficulty_novice;
 	else if (header.version < k_saved_game_version_with_valid_difficulty)
 	{
-		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
-		header.difficulty = k_difficulty_novice;
+		header.player_difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
+		header.player_difficulty = k_difficulty_novice;
 	}
 	else
-		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
+		header.player_difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (header.version < k_saved_game_version_with_turn_limit)
 		header.turn_duration = 0;
 	else if (header.version < k_saved_game_version_with_turn_duration)
@@ -490,7 +490,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put(stream, header.terrain_random_seed);
 	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
-	put<unsigned char>(stream, header.difficulty);
+	put<unsigned char>(stream, header.player_difficulty);
 	put<unsigned long>(stream, header.turn_duration);
 	put<unsigned char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);

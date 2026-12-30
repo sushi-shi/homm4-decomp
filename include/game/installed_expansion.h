@@ -10,7 +10,7 @@ class t_external_string;
 // with it. expansion_version.h says why it is an int.
 int get_installed_expansion();
 
-// Evidence: our name for the text "x2_required_error"
-extern t_external_string const k_map_needs_second_addition;
+// The text "x2_required_error".
+extern t_external_string const k_text_x2_required_error;
 
 #endif

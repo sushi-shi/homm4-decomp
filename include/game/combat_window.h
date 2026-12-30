@@ -96,7 +96,7 @@ public:
 		return m_battlefield_window;
 	}
 	t_battlefield_terrain_map* get_terrain_map();
-	bool                       is_network_game() const
+	bool                       is_networked_combat() const
 	{
 		return m_is_networked_combat;
 	}

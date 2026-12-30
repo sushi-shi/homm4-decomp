@@ -689,7 +689,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 		                        data.town_names[defender + k_town_for_surrender]);
 		if (yes_no_dialog(text, true))
 		{
-			if (!window->is_network_game() || window->net_request_surrender())
+			if (!window->is_networked_combat() || window->net_request_surrender())
 			{
 				battlefield.surrender();
 				return true;
@@ -706,7 +706,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	text = replace_keywords(text, "%town_name", data.town_names[defender + k_town_for_retreat]);
 	if (!yes_no_dialog(text, true))
 		return false;
-	if (window->is_network_game())
+	if (window->is_networked_combat())
 		window->net_send_retreat();
 	if (defender)
 		window->force_combat_termination(k_combat_result_defender_retreated);
@@ -739,7 +739,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 
 			if (!result)
 			{
-				if (window->is_network_game())
+				if (window->is_networked_combat())
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
 

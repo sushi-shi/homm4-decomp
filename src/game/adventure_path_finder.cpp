@@ -593,8 +593,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		// a shorter way to the cell was found since
 		if (step.from.adjusted_move_cost > data.adjusted_move_cost)
 			continue;
-		// Evidence: the debug build has two assertions here, and their words are ours. Its tests are
-		// 3 and 9 bytes shorter than these, 12 and 8 bytes.
+		// Evidence: the debug build has two assertions here, and their words are ours. Its tests
+		// are 3 and 9 bytes shorter than these, 12 and 8 bytes.
 		assert(data.is_reached);
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);

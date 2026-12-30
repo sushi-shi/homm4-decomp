@@ -32,7 +32,7 @@ namespace
 		{ k_missile_spear, "spear" },
 		{ k_missile_spittle, "spittle" },
 		{ k_missile_thorn, "thorn" },
-		{ k_missile_fireball_2, "fireball" },
+		{ k_missile_catapult_fireball, "fireball" },
 	};
 	int const              k_missile_keyword_count = ELEMENTS_OF(k_missile_keywords);
 }
@@ -59,7 +59,7 @@ bool is_parabolic(t_missile_type type)
 	{
 		t_missile_type const k_parabolic[] = {
 			k_missile_arrow,  k_missile_axe,   k_missile_boulder, k_missile_heavy_bolt, k_missile_pebble,
-			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_fireball_2,
+			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_catapult_fireball,
 		};
 		int const            k_parabolic_count = ELEMENTS_OF(k_parabolic);
 

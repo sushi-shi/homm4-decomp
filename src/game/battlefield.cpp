@@ -3044,7 +3044,7 @@ VA(0x0056c9d0, 0x1d4)
 void t_battlefield::right_click(t_screen_point const& point)
 {
 	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
-	    && (!m_combat_window->is_network_game() || m_state != k_combat_state_turn_start || !m_waits_for_remote_action))
+	    && (!m_combat_window->is_networked_combat() || m_state != k_combat_state_turn_start || !m_waits_for_remote_action))
 		return;
 	if (m_is_dialog_delay)
 		return;
@@ -4205,7 +4205,7 @@ t_mouse_window* t_battlefield::get_new_cursor(t_screen_point point)
 	if (m_acting_creature == NULL)
 		return result;
 	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
-	    && !(m_combat_window->is_network_game() && m_state == k_combat_state_turn_start && m_waits_for_remote_action))
+	    && !(m_combat_window->is_networked_combat() && m_state == k_combat_state_turn_start && m_waits_for_remote_action))
 		return result;
 	if (m_is_dialog_delay)
 		return result;
@@ -4656,7 +4656,7 @@ void t_battlefield::end_combat()
 	m_combat_window->close();
 	if (m_combat_window->is_remote(false))
 	{
-		if (!m_combat_window->is_network_game())
+		if (!m_combat_window->is_networked_combat())
 		{
 			try
 			{
@@ -4877,10 +4877,10 @@ void t_battlefield::choose_action()
 
 	t_combat_window* combat_window = m_combat_window;
 
-	if (!combat_window->is_network_game()
+	if (!combat_window->is_networked_combat()
 	    || (!combat_window->is_remote(m_acting_creature->get_controller()) && !m_action_is_announced && m_action_id != 0))
 		set_random_seed(random());
-	if (combat_window->is_network_game())
+	if (combat_window->is_networked_combat())
 	{
 		if (!m_action_is_announced)
 		{
@@ -5054,7 +5054,7 @@ VA(0x00574970, 0x277)
 void t_battlefield::begin_spell(t_map_point_2d const& target)
 {
 	assert(m_spell);
-	if (m_state == k_combat_state_player_turn && m_combat_window->is_network_game())
+	if (m_state == k_combat_state_player_turn && m_combat_window->is_networked_combat())
 		m_spell->initiate_remote_casting();
 
 	t_handler_1<t_combat_creature&> handler;
@@ -5078,7 +5078,7 @@ VA(0x00574c60, 0x3a7)
 void t_battlefield::begin_spell(t_combat_creature const* target)
 {
 	assert(m_spell);
-	if (m_state == k_combat_state_player_turn && m_combat_window->is_network_game())
+	if (m_state == k_combat_state_player_turn && m_combat_window->is_networked_combat())
 		m_spell->initiate_remote_casting();
 
 	t_handler_1<t_combat_creature&> handler;

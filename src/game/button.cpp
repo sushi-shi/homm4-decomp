@@ -19,9 +19,9 @@ VA(0x005a0010, 0x569)
 t_button::t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent, std::string const& text)
 	: t_window(k_opaque, parent), m_bitmaps(bitmaps)
 {
-	m_is_pressed = false;
-	m_is_disabled = false;
-	m_is_highlighted = false;
+	m_pressed = false;
+	m_disabled = false;
+	m_highlighted = false;
 	m_current_image = NULL;
 	if (bitmaps != NULL)
 	{
@@ -59,9 +59,9 @@ VA(0x005a07d0, 0x1c3)
 t_button::t_button(t_screen_point point, t_window* parent)
 	: t_window(k_opaque, parent)
 {
-	m_is_pressed = false;
-	m_is_disabled = false;
-	m_is_highlighted = false;
+	m_pressed = false;
+	m_disabled = false;
+	m_highlighted = false;
 	m_current_image = NULL;
 	init(t_screen_rect(point.x, point.y, point.x, point.y));
 }
@@ -122,11 +122,11 @@ t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 VA(0x005a0c00, 0x196)
 bool t_button::key_down(t_key_event event)
 {
-	if (m_is_pressed || m_is_disabled)
+	if (m_pressed || m_disabled)
 		return false;
 	if (check_hotkeys(m_hotkeys, event))
 	{
-		m_is_pressed = false;
+		m_pressed = false;
 		set_image();
 		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		m_click_handler(this);
@@ -146,9 +146,9 @@ bool t_button::key_press(char character)
 VA(0x005a0dd0, 0x10c)
 void t_button::left_button_down(t_mouse_event const& event)
 {
-	if (m_is_pressed || m_is_disabled)
+	if (m_pressed || m_disabled)
 		return;
-	m_is_pressed = true;
+	m_pressed = true;
 	set_image();
 	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 	m_down_click_handler(this);
@@ -157,11 +157,11 @@ void t_button::left_button_down(t_mouse_event const& event)
 VA(0x005a0ee0, 0x3a)
 void t_button::left_button_up(t_mouse_event const& event)
 {
-	if (!m_is_pressed)
+	if (!m_pressed)
 		return;
-	m_is_pressed = false;
+	m_pressed = false;
 	set_image();
-	if (!m_is_disabled)
+	if (!m_disabled)
 		m_click_handler(this);
 }
 
@@ -186,10 +186,10 @@ void t_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse
 {
 	if (is_child(new_window))
 		return;
-	if (m_is_pressed || m_is_highlighted)
+	if (m_pressed || m_highlighted)
 	{
-		m_is_pressed = false;
-		m_is_highlighted = false;
+		m_pressed = false;
+		m_highlighted = false;
 		set_image();
 		m_leaving_handler(this);
 	}
@@ -198,13 +198,13 @@ void t_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse
 VA(0x005a0fe0, 0x5e)
 void t_button::mouse_move(t_mouse_event const& event)
 {
-	if (m_is_disabled || m_is_highlighted)
+	if (m_disabled || m_highlighted)
 		return;
 	if (event.screen_point != get_mouse_screen_position())
 		return;
 	if (get_drag_object() != NULL)
 		return;
-	m_is_highlighted = true;
+	m_highlighted = true;
 	set_image();
 }
 
@@ -268,13 +268,13 @@ void t_button::set_image()
 	t_window* old_image = m_current_image;
 
 	m_current_image = NULL;
-	if (m_is_disabled && m_disabled_image != NULL)
+	if (m_disabled && m_disabled_image != NULL)
 		m_current_image = m_disabled_image;
-	else if (m_is_pressed && m_is_highlighted && m_highlighted_pressed_image != NULL)
+	else if (m_pressed && m_highlighted && m_highlighted_pressed_image != NULL)
 		m_current_image = m_highlighted_pressed_image;
-	else if (m_is_pressed && m_pressed_image != NULL)
+	else if (m_pressed && m_pressed_image != NULL)
 		m_current_image = m_pressed_image;
-	else if (m_is_highlighted && m_highlighted_image != NULL)
+	else if (m_highlighted && m_highlighted_image != NULL)
 		m_current_image = m_highlighted_image;
 	else
 		m_current_image = m_released_image;
@@ -295,18 +295,18 @@ void t_button::set_image()
 VA(0x005a1340, 0x1c)
 void t_button::set_highlighted(bool highlighted)
 {
-	if (highlighted == m_is_highlighted)
+	if (highlighted == m_highlighted)
 		return;
-	m_is_highlighted = highlighted;
+	m_highlighted = highlighted;
 	set_image();
 }
 
 VA(0x005a1360, 0x1c)
 void t_button::set_pressed(bool pressed)
 {
-	if (pressed == m_is_pressed)
+	if (pressed == m_pressed)
 		return;
-	m_is_pressed = pressed;
+	m_pressed = pressed;
 	set_image();
 }
 

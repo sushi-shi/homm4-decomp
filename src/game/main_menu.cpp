@@ -630,10 +630,10 @@ t_menu_button::t_menu_button(t_screen_point point, int index, t_main_menu* menu)
 VA(0x0076cdf0, 0x5e)
 void t_menu_button::mouse_move(t_mouse_event const& event)
 {
-	bool was_highlighted = m_is_highlighted;
+	bool was_highlighted = m_highlighted;
 
 	t_button::mouse_move(event);
-	if (!was_highlighted && m_is_highlighted)
+	if (!was_highlighted && m_highlighted)
 		m_menu->select(m_index);
 }
 
@@ -1107,8 +1107,8 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_game_application::set_cursor_visible(false);
 	try
 	{
-		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
-		                          header.guards_can_move, header.expansion);
+		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.player_difficulty,
+		                          header.turn_duration, header.guards_can_move, header.expansion);
 		result = map->read(filter, handler, players);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)

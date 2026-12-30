@@ -406,9 +406,9 @@ void t_network_join::join_clicked(t_button* button)
 	if (server.expansion > get_installed_expansion())
 	{
 		if (server.expansion == k_gathering_storm)
-			ok_dialog(k_map_needs_addition);
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 

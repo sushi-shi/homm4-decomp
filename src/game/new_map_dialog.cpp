@@ -46,7 +46,7 @@
 DATA_AT(0x00ac0488) extern t_bitmap_group_cache const k_new_map_bitmaps("dialog.new_game");
 DATA_AT(0x00ac0480) t_bitmap_group_cache g_difficulty_icons("difficulty_icons");
 DATA_AT(0x00ac0478) static t_bitmap_group_cache const k_map_type_icons("icons.map_type");
-DATA_AT(0x00ac0460) extern t_external_string const k_map_needs_second_addition("x2_required_error");
+DATA_AT(0x00ac0460) extern t_external_string const k_text_x2_required_error("x2_required_error");
 
 static int const k_line_count = 10;
 
@@ -1087,9 +1087,9 @@ void t_new_map_dialog::file_double_clicked(int line)
 	if (expansion > get_installed_expansion())
 	{
 		if (expansion == k_gathering_storm)
-			ok_dialog(k_map_needs_addition);
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 	set_visible(false);
@@ -1113,9 +1113,9 @@ void t_new_map_dialog::begin(t_button* button)
 	if (expansion > get_installed_expansion())
 	{
 		if (expansion == k_gathering_storm)
-			ok_dialog(k_map_needs_addition);
+			ok_dialog(k_text_gathering_storm_required_error);
 		else
-			ok_dialog(k_map_needs_second_addition);
+			ok_dialog(k_text_x2_required_error);
 		return;
 	}
 	set_visible(false);

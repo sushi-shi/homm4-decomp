@@ -67,7 +67,7 @@ protected:
 	t_cached_ptr<t_scrollbar_bitmaps> m_bitmaps;
 	t_screen_rect                     m_rect; // where the thumb moves
 	t_handler_2<t_scrollbar*, int>    m_handler; // gets the new position
-	bool                              m_is_dragging;
+	bool                              m_dragging;
 	t_screen_point                    m_drag_point; // where the mouse holds the thumb
 	int                               m_min_value;
 	int                               m_max_value;

@@ -9,7 +9,6 @@
 #include <map>
 
 #include "adv_object_palette_group.h"
-#include "objective_toolkit.h"
 #include "shared_ptr.h"
 
 class t_adv_object_palette_window;

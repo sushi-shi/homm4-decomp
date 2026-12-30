@@ -1,9 +1,9 @@
 # Objective Toolkit and Foundation in the Windows editor
 
 The [Windows link](../reference/editor-libraries.md#linking-the-stingray-libraries)
-takes the libraries from the original campaign editor. This inventory documents
-the ABI of the [editor's declarations](../../include/campaign_editor/objective_toolkit.h).
-The portable editor uses neither library.
+takes the libraries from the original campaign editor, and the editor's sources read
+[the vendor's headers](../reference/editor-libraries.md#the-toolkits-headers). This inventory says what the
+program holds of the library. The portable editor uses neither library.
 
 ## Which functions belong to the libraries
 
@@ -25,12 +25,6 @@ page are RVAs in `campaign_editor.exe`.
 - [toolkit-virtuals.tsv](../../config/retail/editor/toolkit-virtuals.tsv): the 4,308 slots of the virtual tables. 1,815 are
   slots of an MFC class and have MFC's name; 2,481 are the toolkit's own and have none.
 - [toolkit-headers.tsv](../../config/retail/editor/toolkit-headers.tsv): the header of 31 classes.
-- [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv): each name of ours in the editor's header of the toolkit, with
-  the published name and its witness, the vendor's class reference or user's guide, or MFC where the toolkit reworked a function
-  of MFC. The header has the published names since 29 December 2026, with their signatures, and `differed:` in the last column says
-  what had been wrong in ours. Three places still differ, and `differs:` says why: in two of them the program passes another default than
-  the reference, which is of a later version. 220 names stay ours, because neither witness has the thing. No header or source of
-  the vendor enters the repository.
 - [library-objects.tsv](../../config/retail/editor/library-objects.tsv) and
   [library-zones.tsv](../../config/retail/editor/library-zones.tsv): what stands around the toolkit.
 
@@ -45,15 +39,12 @@ page are RVAs in `campaign_editor.exe`.
 | a virtual function that an MFC class declares | MFC's own table in `NAFXCW.LIB`, by slot | certain |
 | a message handler's message | the class's message map in the program | certain; the handler's name is ours |
 | keys, window messages, class names of windows | the texts that the code names: `ToolBarInfoEx`, `WM_SECTOOLBARWNDNOTIFY`, `Stingray::WM_SYSCOMMANDEX` | certain |
-| identifiers of resources | the numbers in the program's resources: dialogs from 20500, texts from 20526 and 43004 | the numbers certain, their names ours |
-| the header of a class, public members, which of them are virtual | the vendor's published class reference of a later version | likely, and certain where the function at the slot does what the reference says: `documented` in toolkit-names.tsv |
-| a function that the toolkit took from MFC and reworked | MFC's source, read beside it | certain for the code, likely for the name: `MFC equal` in toolkit-names.tsv |
-| everything else | ours | says so |
+| identifiers of resources | the vendor's `secres.h`, by the numbers in the program's resources: dialogs from 20500, texts from 20526 and 43004 | certain |
+| everything else of a class: functions, members, headers | the vendor's headers, whose sizes, virtual tables and message maps are the program's | certain where the program shows it; an inline function or a type that leaves no trace can be 7.01's |
 
 Released DLLs of the toolkit, which other programs shipped, export their functions by number. They give the classes, sizes and
-virtual tables of 6.02, 6.03, 7.1, 7.11 and 8.01, which fixed the version, and no name of a member. The names of
-slots come from the class reference: for `SECListBoxEditor`, `SECShortcutBar` and `SECToolBarManager` it lists the virtual functions
-in the order of their slots.
+virtual tables of 6.02, 6.03, 7.0, 7.1, 7.11 and 8.01, which fixed the version, and no name of a member. Their functions stand in the order of
+the objects, so two versions can be compared by code: that shows what came between 7.0 and 7.1.
 
 ## The classes in the order of the code
 
@@ -146,13 +137,11 @@ used through the shortcut bar).
 
 The Toolkit's dialog, menu, toolbar and string resources are in
 `vendor/objective-toolkit/resources/`. The Windows editor derives from Toolkit
-classes. Their declarations must preserve the virtual slots and the MFC message
-map chain even when no editor function calls a method directly. For example,
-the main frame needs `SECMDIFrameWnd::OnCreateClient` when opening a map.
+classes, with the vendor's declarations. An override needs the vendor's signature: `t_mini_dock_frame_window::RecalcLayout`
+takes a `CPoint`, and with two numbers in its place it was a function of its own that the frame never called.
 
 ## What is open
 
-- 7.0 or 7.01: a released DLL of 7.0.000 agrees in every class size. No DLL of 7.01 was found.
 - The borders of the 48 objects, and which of them are the Foundation Library's.
-- The names of the toolkit's own 2,481 slots, of its non-virtual functions and of all its variables.
+- What 7.01 declared more than 7.0 without a trace in the program or in the DLL of 7.0.
 - The compiler's options beyond what the code shows, and the version of MFC's headers that the library was built with.

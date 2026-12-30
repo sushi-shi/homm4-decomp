@@ -77,6 +77,15 @@ def toolchain_includes(compiler: str) -> list[str]:
     return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", {}).get(compiler, [])
 
 
+def fetched_includes() -> dict[str, Path]:
+    """The image's headers that are not ours to publish (homm4.core.fetched): folder on drive C: -> where `homm4 init` put it."""
+    if (row := image.pin().get("headers")) is None:
+        return {}
+    if not (ROOT / row["path"]).is_dir():
+        raise SystemExit(f"the {row['name']} are not here: `{image.command()} init` fetches them")
+    return {drive: ROOT / row["path"] / folder for drive, folder in row["drive"].items()}
+
+
 def find_ci(directory: Path, name: str) -> Path:
     """The file of this name in any case: the discs spell names in capitals."""
     for path in directory.iterdir():

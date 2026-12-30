@@ -4,12 +4,19 @@
 
 #include "fixed_size_control_bar.h"
 
+// Two things of the toolkit that its headers do not declare: the colors and sizes of the system,
+// and a function that moves a window by DeferWindowPos, or at once if there is no list. The name
+// of the function is ours.
+extern SEC_AUX_DATA secData;
+void AFXAPI sec_reposition_window(AFX_SIZEPARENTPARAMS* layout, HWND window, RECT const* rect,
+                                  UINT flags);
+
 IMPLEMENT_DYNCREATE(t_dock_bar, SECDockBar)
 
 BEGIN_MESSAGE_MAP(t_dock_bar, SECDockBar)
 END_MESSAGE_MAP()
 
-// Evidence: VC6 puts position.x first in both sums with s_edge_width (+0x880 and +0xec6)
+// Evidence: VC6 puts position.x first in both sums with ClientEdge::cx (+0x880 and +0xec6)
 // when the flags and border precede position. Their grouping is chosen, not proven.
 VA(0x004db080, 0x145c)
 CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
@@ -39,7 +46,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 	int row_begin = 0;
 	BOOL is_after_splitters = FALSE;
 	BOOL is_first_splitter = TRUE;
-	int border = g_sec_system_data.bWin4 ? 2 : 1;
+	int border = secData.bWin4 ? 2 : 1;
 	int horizontal_border = 0;
 	int vertical_border = 0;
 	int max_horizontal_border = 0;
@@ -64,8 +71,8 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 	if (!m_bLayoutQuery)
 	{
-		begin_splitters();
-		begin_client_edges();
+		BeginRecycleSplitters();
+		BeginRecycleEdges();
 	}
 
 	int index = 0;
@@ -77,7 +84,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 		if (bar == NULL && entry == NULL)
 		{
 			row_begin = index;
-			set_shares(index, m_changed_bar, &resizable_count, &fixed_count);
+			NormalizeRow(index, m_pBarDocked, resizable_count, fixed_count);
 		}
 
 		int count = resizable_count + fixed_count;
@@ -212,8 +219,8 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 				if (!m_bFloating)
 				{
-					bar_size = bar->CalcDynamicLayout((mode & LM_HORZ) ? max_size.cx - (count - 1) * s_splitter_width
-					                                                   : max_size.cy - (count - 1) * s_splitter_height,
+					bar_size = bar->CalcDynamicLayout((mode & LM_HORZ) ? max_size.cx - (count - 1) * Splitter::cx
+					                                                   : max_size.cy - (count - 1) * Splitter::cy,
 					                                  mode | LM_COMMIT);
 				}
 				else
@@ -242,12 +249,12 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 				is_first_row = FALSE;
 				if (horizontal)
 				{
-					row_length += (count - 1) * s_splitter_width - max_horizontal_border;
+					row_length += (count - 1) * Splitter::cx - max_horizontal_border;
 					size.cx = __max(size.cx, position.x + row_length);
 				}
 				else
 				{
-					row_length += (count - 1) * s_splitter_height - max_vertical_border;
+					row_length += (count - 1) * Splitter::cy - max_vertical_border;
 					size.cy = __max(size.cy, position.y + row_length);
 				}
 
@@ -275,15 +282,16 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 							if (m_dwStyle & CBRS_ALIGN_TOP)
 							{
 								if (!m_bLayoutQuery)
-									add_client_edge(FALSE, 0, position.y, max_size.cx, position.y + s_edge_height);
-								position.y += s_edge_height;
+									AddClientEdge(ClientEdge::Horizontal, 0, position.y, max_size.cx,
+									              position.y + ClientEdge::cy);
+								position.y += ClientEdge::cy;
 							}
 							else
 							{
 								if (!m_bLayoutQuery)
-									add_splitter(FALSE, FALSE, 0, position.y, max_size.cx,
-									             position.y + s_splitter_height, row_begin);
-								position.y += s_splitter_height;
+									AddSplitter(Splitter::RowSplitter, Splitter::Horizontal, 0, position.y,
+									            max_size.cx, position.y + Splitter::cy, row_begin);
+								position.y += Splitter::cy;
 							}
 						}
 						else
@@ -291,16 +299,17 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 							if (m_dwStyle & CBRS_ALIGN_LEFT)
 							{
 								if (!m_bLayoutQuery)
-									add_client_edge(TRUE, position.x, 0, position.x + s_edge_width,
-									                max_size.cy + position.y);
-								position.x += s_edge_width;
+									AddClientEdge(ClientEdge::Vertical, position.x, 0, position.x + ClientEdge::cx,
+									              max_size.cy + position.y);
+								position.x += ClientEdge::cx;
 							}
 							else
 							{
 								if (!m_bLayoutQuery)
-									add_splitter(FALSE, TRUE, position.x, 0, position.x + s_splitter_width,
-									             max_size.cy - max_vertical_border, row_begin);
-								position.x += s_splitter_width;
+									AddSplitter(Splitter::RowSplitter, Splitter::Vertical, position.x, 0,
+									            position.x + Splitter::cx, max_size.cy - max_vertical_border,
+									            row_begin);
+								position.x += Splitter::cx;
 							}
 						}
 					}
@@ -325,7 +334,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 								else
 									mode |= LM_VERTDOCK;
 
-								CControlBar* next_bar = get_next_visible_bar(i);
+								CControlBar* next_bar = NextVisibleBarThisRow(i);
 								CRect rect;
 
 								if (horizontal)
@@ -351,9 +360,9 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 									if (next_bar != NULL)
 									{
-										add_splitter(TRUE, TRUE, rect.right, rect.top, rect.right + s_splitter_width,
-										             rect.top + row_height, i);
-										position.x += s_splitter_width;
+										AddSplitter(Splitter::BarSplitter, Splitter::Vertical, rect.right, rect.top,
+										            rect.right + Splitter::cx, rect.top + row_height, i);
+										position.x += Splitter::cx;
 									}
 								}
 								else
@@ -378,9 +387,10 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 									if (next_bar != NULL)
 									{
-										add_splitter(TRUE, FALSE, rect.left, rect.bottom, rect.left + row_height,
-										             rect.bottom + s_splitter_height, i);
-										position.y += s_splitter_height;
+										AddSplitter(Splitter::BarSplitter, Splitter::Horizontal, rect.left,
+										            rect.bottom, rect.left + row_height, rect.bottom + Splitter::cy,
+										            i);
+										position.y += Splitter::cy;
 									}
 								}
 
@@ -422,16 +432,17 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 								if (m_dwStyle & CBRS_ALIGN_TOP)
 								{
 									if (!m_bLayoutQuery)
-										add_splitter(FALSE, FALSE, 0, position.y + row_height, max_size.cx,
-										             position.y + row_height + s_splitter_height, row_begin);
-									position.y += s_splitter_height;
+										AddSplitter(Splitter::RowSplitter, Splitter::Horizontal, 0,
+										            position.y + row_height, max_size.cx,
+										            position.y + row_height + Splitter::cy, row_begin);
+									position.y += Splitter::cy;
 								}
 								else
 								{
 									if (!m_bLayoutQuery)
-										add_client_edge(FALSE, 0, position.y + row_height, max_size.cx,
-										                position.y + row_height + s_edge_height);
-									position.y += s_edge_height;
+										AddClientEdge(ClientEdge::Horizontal, 0, position.y + row_height, max_size.cx,
+										              position.y + row_height + ClientEdge::cy);
+									position.y += ClientEdge::cy;
 								}
 							}
 							else
@@ -442,18 +453,19 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 									{
 										int x = offset + position.x;
 
-										add_splitter(FALSE, TRUE, x + row_height, 0, x + row_height + s_splitter_width,
-										             max_size.cy - 2 * max_vertical_border, row_begin);
+										AddSplitter(Splitter::RowSplitter, Splitter::Vertical, x + row_height, 0,
+										            x + row_height + Splitter::cx,
+										            max_size.cy - 2 * max_vertical_border, row_begin);
 									}
-									position.x += s_splitter_width;
+									position.x += Splitter::cx;
 								}
 								else
 								{
 									if (!m_bLayoutQuery)
-										add_client_edge(TRUE, position.x + row_height, 0,
-										                position.x + row_height + s_edge_width,
-										                max_size.cy + position.y);
-									position.x += s_edge_width;
+										AddClientEdge(ClientEdge::Vertical, position.x + row_height, 0,
+										              position.x + row_height + ClientEdge::cx,
+										              max_size.cy + position.y);
+									position.x += ClientEdge::cx;
 								}
 							}
 							break;
@@ -593,10 +605,10 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 	{
 		if (layout.hDWP != NULL)
 			::EndDeferWindowPos(layout.hDWP);
-		end_splitters();
-		end_client_edges();
+		EndRecycleSplitters();
+		EndRecycleEdges();
 		if (first_changed_row >= 0)
-			redraw_rows_from(first_changed_row);
+			InvalidateToRow(first_changed_row);
 	}
 
 	CRect rect;
@@ -609,14 +621,14 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 	if ((!stretch || horizontal) && size.cy != 0)
 		size.cy += rect.top - rect.bottom;
 
-	if (!m_bFloating && g_sec_shows_tabs)
+	if (!m_bFloating && m_bBorderClientEdge)
 	{
 		if (m_dwStyle & CBRS_ALIGN_TOP)
 			size.cy += border;
 		if (m_dwStyle & CBRS_ALIGN_LEFT)
 			size.cx += border;
 	}
-	m_changed_bar = NULL;
+	m_pBarDocked = NULL;
 
 	if (total_count == 0)
 	{
@@ -721,7 +733,7 @@ void t_mini_dock_frame_window::RecalcLayout(BOOL notify)
 }
 
 VA(0x004dc970, 0x131)
-void t_mini_dock_frame_window::move_and_recalc_layout(int x, int y, BOOL notify)
+void t_mini_dock_frame_window::RecalcLayout(CPoint point, BOOL notify)
 {
 	if (!m_bInRecalcLayout)
 	{
@@ -735,7 +747,7 @@ void t_mini_dock_frame_window::move_and_recalc_layout(int x, int y, BOOL notify)
 			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposQuery, &rect, &rect, FALSE);
 			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder, &rect);
 			CalcWindowRect(&rect);
-			SetWindowPos(NULL, x, y, rect.Width(), rect.Height(), SWP_NOACTIVATE | SWP_NOZORDER);
+			SetWindowPos(NULL, point.x, point.y, rect.Width(), rect.Height(), SWP_NOACTIVATE | SWP_NOZORDER);
 		}
 		else
 			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder);

@@ -29,7 +29,7 @@ had not looked at. Proven names, types and texts are left alone; the numbers are
 | 12. Casts | A reason for each family | 425 | 425 | [casts.md](casts.md) |
 | 13. Compiler expansions | Loops turned round, guards and whole-object copies written out | 162 | 104 | `homm4 debt --sites "compiler expansion"` |
 | 14. Unions, variable arguments, functions of MFC written out | Is each one real? | 6 | 7 | few, each read |
-| 15. Names of the toolkit | What does the vendor's published class reference call it? | - | 451 | [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv) |
+| 15. Names of the toolkit | What does the vendor call it? | - | 0 | the editor reads the vendor's own [headers](../reference/editor-libraries.md#the-toolkits-headers) |
 | 16. Second reading | Every file that changed since it was read, and every chosen form | 446 | 66 | `homm4 debt --unread`, `--sites "chosen form"` |
 
 The two columns are the counts of the census. The commands give the present state, and not every one asks quite the same:

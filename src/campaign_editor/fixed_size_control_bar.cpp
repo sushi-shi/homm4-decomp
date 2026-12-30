@@ -6,6 +6,9 @@
 
 #include "constructor_failure.h"
 
+// The toolkit's colors and sizes of the system. Its headers do not declare the variable.
+extern SEC_AUX_DATA secData;
+
 namespace
 {
 	// Drags a bar that keeps its size: what the user drags has the same form everywhere.
@@ -28,10 +31,10 @@ namespace
 	void move_to_point(CRect& rect, CPoint point)
 	{
 		int dx = (point.x < rect.left) ? (point.x - rect.left)
-		         : (point.x > rect.right) ? (point.x - rect.right + g_sec_system_data.cxBorder2)
+		         : (point.x > rect.right) ? (point.x - rect.right + secData.cxBorder2)
 		                                  : 0;
 		int dy = (point.y < rect.top) ? (point.y - rect.top)
-		         : (point.y > rect.bottom) ? (point.y - rect.bottom + g_sec_system_data.cxBorder2)
+		         : (point.y > rect.bottom) ? (point.y - rect.bottom + secData.cxBorder2)
 		                                   : 0;
 		rect.OffsetRect(dx, dy);
 	}
@@ -40,9 +43,9 @@ namespace
 	void t_dock_context::StartDrag(CPoint point)
 	{
 		m_bDragging = TRUE;
-		m_start_point = point;
-		m_last_index = -1;
-		AfxGetMainWnd()->SendMessage(WM_SETMESSAGESTRING, k_sec_drag_help_id);
+		m_ptStartDrag = point;
+		m_nPosDockingRow = -1;
+		AfxGetMainWnd()->SendMessage(WM_SETMESSAGESTRING, IDS_SEC_STARTDOCKING);
 
 		InitLoop();
 
@@ -59,10 +62,8 @@ namespace
 
 		CMiniFrameWnd::CalcBorders(&m_rectFrameDragHorz);
 		CMiniFrameWnd::CalcBorders(&m_rectFrameDragVert);
-		m_rectFrameDragHorz.InflateRect(-g_sec_system_data.cxBorder2,
-		                                -g_sec_system_data.cyBorder2);
-		m_rectFrameDragVert.InflateRect(-g_sec_system_data.cxBorder2,
-		                                -g_sec_system_data.cyBorder2);
+		m_rectFrameDragHorz.InflateRect(-secData.cxBorder2, -secData.cyBorder2);
+		m_rectFrameDragVert.InflateRect(-secData.cxBorder2, -secData.cyBorder2);
 
 		move_to_point(m_rectDragHorz, point);
 		move_to_point(m_rectDragVert, point);
@@ -82,7 +83,7 @@ namespace
 		if (m_dwOverDockStyle != 0
 		    && (!m_pBar->IsFloating()
 		        || (m_pBar->IsFloating()
-		            && abs(m_ptLast.y - m_start_point.y) + abs(m_ptLast.x - m_start_point.x) > k_drag_threshold)))
+		            && abs(m_ptLast.y - m_ptStartDrag.y) + abs(m_ptLast.x - m_ptStartDrag.x) > k_drag_threshold)))
 		{
 			SECDockContext::EndDrag();
 			return;
@@ -200,14 +201,14 @@ CSize t_fixed_size_control_bar::CalcDynamicLayout(int length, DWORD mode)
 
 	if (m_dwExStyle & CBRS_EX_GRIPPER)
 	{
-		size.cx += 2 * m_GripperInfo.m_border;
-		size.cy += 2 * m_GripperInfo.m_border;
+		size.cx += 2 * m_GripperInfo.m_nGripperOffSidePadding;
+		size.cy += 2 * m_GripperInfo.m_nGripperOffSidePadding;
 		if (!IsFloating())
 		{
 			if (mode & LM_HORZ)
-				size.cx += m_GripperInfo.get_horizontal_size() - m_GripperInfo.m_border;
+				size.cx += m_GripperInfo.GetWidth() - m_GripperInfo.m_nGripperOffSidePadding;
 			else
-				size.cy += m_GripperInfo.get_vertical_size() - m_GripperInfo.m_border;
+				size.cy += m_GripperInfo.GetHeight() - m_GripperInfo.m_nGripperOffSidePadding;
 		}
 	}
 	else if (m_dwExStyle & CBRS_EX_BORDERSPACE)
@@ -232,16 +233,18 @@ void t_fixed_size_control_bar::GetInsideRect(CRect& rect) const
 	BOOL horizontal = m_dwStyle & CBRS_ORIENT_HORZ;
 	if (m_dwExStyle & CBRS_EX_GRIPPER)
 	{
-		rect.left += m_GripperInfo.m_border;
-		rect.top += m_GripperInfo.m_border;
-		rect.right -= m_GripperInfo.m_border;
-		rect.bottom -= m_GripperInfo.m_border;
+		rect.left += m_GripperInfo.m_nGripperOffSidePadding;
+		rect.top += m_GripperInfo.m_nGripperOffSidePadding;
+		rect.right -= m_GripperInfo.m_nGripperOffSidePadding;
+		rect.bottom -= m_GripperInfo.m_nGripperOffSidePadding;
 		if (!IsFloating())
 		{
 			if (horizontal)
-				rect.left += m_GripperInfo.get_horizontal_size() - m_GripperInfo.m_border;
+				rect.left += const_cast<SECGripperInfo&>(m_GripperInfo).GetWidth()
+				             - m_GripperInfo.m_nGripperOffSidePadding;
 			else
-				rect.top += m_GripperInfo.get_vertical_size() - m_GripperInfo.m_border;
+				rect.top += const_cast<SECGripperInfo&>(m_GripperInfo).GetHeight()
+				            - m_GripperInfo.m_nGripperOffSidePadding;
 		}
 	}
 	else if (m_dwExStyle & CBRS_EX_BORDERSPACE)
@@ -261,22 +264,21 @@ void t_fixed_size_control_bar::DrawBorders(CDC* dc, CRect& rect)
 
 	if (m_dwExStyle & CBRS_EX_COOLBORDERS)
 	{
-		COLORREF color = (m_dwStyle & CBRS_BORDER_3D) ? g_sec_system_data.clrBtnHilite
-		                                                  : g_sec_system_data.clrBtnShadow;
+		COLORREF color = (m_dwStyle & CBRS_BORDER_3D) ? secData.clrBtnHilite : secData.clrBtnShadow;
 
 		if (m_dwStyle & CBRS_BORDER_LEFT)
 			dc->FillSolidRect(0, 0, 1, rect.Height() - 1, color);
 		if (m_dwStyle & CBRS_BORDER_TOP)
 			dc->FillSolidRect(0, 0, rect.Width() - 1, 1, color);
 		if (m_dwStyle & CBRS_BORDER_RIGHT)
-			dc->FillSolidRect(rect.right, 1, -1, rect.Height() - 2, g_sec_system_data.clrBtnShadow);
+			dc->FillSolidRect(rect.right, 1, -1, rect.Height() - 2, secData.clrBtnShadow);
 		if (m_dwStyle & CBRS_BORDER_BOTTOM)
-			dc->FillSolidRect(0, rect.bottom, rect.Width() - 1, -1, g_sec_system_data.clrBtnShadow);
+			dc->FillSolidRect(0, rect.bottom, rect.Width() - 1, -1, secData.clrBtnShadow);
 
 		if (!m_pDockContext)
 		{
-			dc->FillSolidRect(0, 0, rect.Width(), 1, g_sec_system_data.clrBtnShadow);
-			dc->FillSolidRect(0, 1, rect.Width(), 1, g_sec_system_data.clrBtnHilite);
+			dc->FillSolidRect(0, 0, rect.Width(), 1, secData.clrBtnShadow);
+			dc->FillSolidRect(0, 1, rect.Width(), 1, secData.clrBtnHilite);
 		}
 	}
 	else if (!rect.IsRectEmpty())

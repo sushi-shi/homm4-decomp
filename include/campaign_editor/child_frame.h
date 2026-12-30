@@ -6,7 +6,6 @@
 #define CHILD_FRAME_H
 
 #include "minimization_noticer.h"
-#include "objective_toolkit.h"
 #include "owned_ptr.h"
 
 class t_campaign_view;

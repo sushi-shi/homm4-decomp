@@ -167,14 +167,36 @@ In `abstract_adventure_map` the editor's six known variables stand at their addr
 `t_copy_on_write_ptr` or one inline static in the text of the unit, and nothing names it.
 
 **A forced shift is not a real one.** `symbols` of `homm4 vc6 states` moves the numbers of the variables alone, and real declarations move those of the functions
-behind them, too. For the two functions of `town_properties` both give the same answer. For `read` of `map_window` the forced shift allows 16 of 64 distances.
-Compiled with 0 to 63 typedefs, 16 and 40 are right: the first is among the 16, the second is not. So a set from a forced shift is a hint, and only a compile decides.
+behind them, too. For the two functions of `town_properties` both give the same answer. For `read` of `map_window` they
+differ, so a set from a forced shift is a hint, and only a compile decides. It also matters where the declarations stand ([below](#the-headers-of-the-toolkit)).
 
-**What the numbers of the windows say is not known.** The first object of the program asks for the Toolkit's library behind `<string>`, so the real `stdafx.h`
-read the Toolkit's headers, which we do not have. Each class of MFC's kind has one to three static members, so the guards of all units with
-`stdafx.h` have numbers that are too low with us by a sum that nobody knows.
+## The headers of the Toolkit
 
-The windows cannot tell the sum either. For each of 2,700 sums the whole `.bss` of all units with `stdafx.h` was laid out and compared with the original's
-addresses. The best sum for the units that do not read our stand-in for the Toolkit's header is 183, and with the units shifted against each other at random a sum as
-good appears in 14 of 100 runs; for the units that read it in 90 of 100. Most of the guards there stand in functions whose names are ours. `main_frame` and `map_window` each
-get two more guards in order with 10 fewer or 50 more, one answer as said above, and no variable more at its address: by chance.
+The first object of the program asks for the Toolkit's library behind `<string>`, so the original's `stdafx.h` read the Toolkit's headers, and since
+30 December 2026 ours does ([where they come from](../reference/editor-libraries.md#the-toolkits-headers)). They bring the names at the end of
+`stdafx.h` from 75,852 to 97,322 and the numbers from 210 to 449. Before that a header of ours with what the editor uses stood there.
+
+**The names agree, and that says little.** `read` 0x5e4ac0 of `map_window` is the only function of the 98 sources with `stdafx.h` that asks for more than a few of
+the 64 distances. Compiled with 0 to 63 typedefs behind the Toolkit's headers, it is the original's with 23 of them. The function
+`save_undo_state` 0x469a80 excludes one distance and `on_adv_object_moved` 0x433600 two. Names in front of `map_window`'s own text, modulo 64:
+
+| `stdafx.h` | names | modulo 64 | `read` |
+| --- | ---: | ---: | --- |
+| the five components, with `<afxdtctl.h>` | 116,265 | 41 | no |
+| **the five components, without it** | 115,917 | 13 | **yes** |
+| the same, also without `<afxdisp.h>` | 115,854 | 14 | yes |
+| the five components, 7.01 with the Pro edition's blocks but with the lines that 7.01 added, and `<afxdtctl.h>` | 116,275 | 51 | no |
+| the plain edition of 7.01 and `<afxdtctl.h>` | 115,623 | 39 | no |
+
+`<afxdtctl.h>` stood in our `stdafx.h` for the number of names alone: one function in the window of the small map asked for that or for `<afxdisp.h>`. With the
+real headers it does not ask any more. A sixth component changes the count by any number, and of 43 that compile about half would do. So the five are the
+plain choice, those that the editor uses, and nothing more is claimed for them.
+
+**An earlier answer is withdrawn.** With typedefs at the end of our own header, which `map_window` reached only through `main_frame.h`, 16 and 40 names more
+were right and nothing else. The Toolkit's real headers stand in front of all others, so that answer held for its own place alone.
+
+**The numbers do not agree, and nobody knows why.** The whole `.bss` of the 23 units with `stdafx.h` that have guards was laid out for each sum from 100 fewer to
+100 more. With ours 61 variables stand at the original's distance from each other, with 4 more 70, and more than half of the 201 sums give more than ours. Of
+the 11 guards in functions whose names are proven, constructors and handlers of MFC, 4 stand between the right neighbours, 6 with one more and 9 with 168 more. No sum
+satisfies all: most guards stand in functions whose names are ours, so either names are wrong or a unit has another number of its own. One name of a
+variable is now certain, `s_class_string`: of 108 names for the text of a window's class it is the only sensible one that puts all five on the right side of `k_tile_size`.

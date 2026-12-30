@@ -3,6 +3,7 @@
 #
 #   campaign_editor.exe, yours --tools/retail_inputs.py--> retail/campaign_editor/res/       icons, bitmaps, cursors, the type library
 #                                                          retail/campaign_editor/*.lib      Objective Toolkit, which it was linked with
+#   public repositories ------tools/editor_headers.py----> retail/campaign_editor/headers/   the headers of Objective Toolkit
 
 if(NOT EXISTS "${HOMM4_EDITOR_EXE}")
   message(FATAL_ERROR "HOMM4_EDITOR_EXE: there is no ${HOMM4_EDITOR_EXE}")
@@ -14,6 +15,19 @@ endif()
 set(HEROES4_PROGRAM campaign_editor)
 set(HEROES4_ORIGINAL "${HOMM4_EDITOR_EXE}")
 set(HEROES4_CUT "${HOMM4_RETAIL_DIR}/campaign_editor")
+
+# The headers, before anything is compiled. A folder that has them already is only checked.
+set(HOMM4_EDITOR_HEADERS "$ENV{HOMM4_EDITOR_HEADERS}" CACHE PATH "A folder with the headers of Objective Toolkit; empty to fetch them with git")
+set(_editor_headers "${HEROES4_CUT}/headers")
+set(_editor_given "")
+if(HOMM4_EDITOR_HEADERS)
+  set(_editor_given --from "${HOMM4_EDITOR_HEADERS}")
+endif()
+execute_process(COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/editor_headers.py" --out "${_editor_headers}" ${_editor_given}
+                RESULT_VARIABLE _editor_result)
+if(NOT _editor_result EQUAL 0)
+  message(FATAL_ERROR "The campaign editor needs the headers of Objective Toolkit: git could not fetch them, or HOMM4_EDITOR_HEADERS has others.")
+endif()
 
 # The libraries, which src/campaign_editor/CMakeLists.txt names, and the list of all files, which retail_inputs.py writes last.
 set(_editor_taken "${HEROES4_CUT}/taken.txt")
@@ -37,7 +51,7 @@ if(HOMM4_VC6WINE_SHIMS)
 endif()
 
 if(HOMM4_EXACT)
-  set(HEROES4_ENVIRONMENT "VC6WINE_PROGRAM=campaign_editor.exe")
+  set(HEROES4_ENVIRONMENT "VC6WINE_PROGRAM=campaign_editor.exe" "VC6WINE_HEADERS=${_editor_headers}")
   set(HEROES4_EXACT_INPUTS cmake/vc6-wine.py cmake/campaign_editor/exact-lines.tsv cmake/campaign_editor/build-times.tsv)
   file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/campaign_editor/exact-link/*.tsv")
   list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/")
@@ -47,12 +61,16 @@ endif()
 
 # heroes4_mfc(<target>)
 #
-# The target can read the headers of MFC. On Windows the command prompt of Visual C++ names their folder; in the exact build
-# cmake/vc6-wine.py does, only for the compiler that has them, and behind the compiler's own headers.
+# The target can read the headers of MFC and of Objective Toolkit. On Windows the command prompt of Visual C++ names the folder of the
+# first; in the exact build cmake/vc6-wine.py names all of them, only for the compiler that has MFC, and behind the compiler's own headers.
 function(heroes4_mfc target)
-  if(HOMM4_VC6WINE_SHIMS AND NOT HOMM4_EXACT)
+  if(HOMM4_EXACT)
+    return()
+  endif()
+  if(HOMM4_VC6WINE_SHIMS)
     target_include_directories(${target} PRIVATE "${HOMM4_MSVC_DIR}/mfc/INCLUDE")
   endif()
+  target_include_directories(${target} PRIVATE "${HEROES4_CUT}/headers/atl" "${HEROES4_CUT}/headers/stingray")
 endfunction()
 
 # heroes4_library(<target> <name>)

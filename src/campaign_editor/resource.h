@@ -10,6 +10,7 @@
 #define IDR_CAMPAIGN                                 129
 
 // Texts.
+#define IDS_COMMAND                                  201
 #define IDS_FATAL_ERROR                              61216
 
 // The three states of a check box in t_disabled_check_listbox.

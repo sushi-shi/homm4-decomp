@@ -1,13 +1,13 @@
 # Written by `homm4 --image editor link-diff --write --image build/editor/link/exact`; do not edit. The linked program against the original, at the same file offsets.
-# linked: 2026-12-30 from bec1a0dcd
+# linked: 2026-12-30 from 5b229c56c with changes
 # same    equal bytes, of `bytes`
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
 # beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
 #         0 for what holds neither.
 part	same	bytes	size	our_size	memory	our_memory	beside	unknown
 headers	4096	4096	4096	4096	0	0	0	0
-.text	3264502	3264512	3264512	3264512	3261775	3261775	2884022	371929
-.rdata	778240	778240	778240	778240	775690	775690	657745	114413
+.text	3264512	3264512	3264512	3264512	3261775	3261775	2881714	367891
+.rdata	778240	778240	778240	778240	775690	775690	657729	114413
 .data	270336	270336	270336	270336	528168	528168	247748	22060
 .rsrc	196608	196608	196608	196608	195024	195024	0	0
-whole file	4513782	4513792	4513792	4513792	0	0	0	0
+whole file	4513792	4513792	4513792	4513792	0	0	0	0

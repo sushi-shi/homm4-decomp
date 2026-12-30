@@ -15,7 +15,7 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
                                                                      t_adv_object_palette_group& group)
 	: m_group(group)
 {
-	if (!Create(parent, WS_CHILD | WS_VISIBLE | SEC_OBS_VERT | SEC_OBS_ANIMATESCROLL))
+	if (!Create(parent, WS_CHILD | WS_VISIBLE | SEC_OBS_VERT | SEC_OBS_ANIMATESCROLL, SEC_DEFAULT_ID))
 		throw t_constructor_failure<t_adv_object_palette_group_window>();
 	ModifyStyleEx(0, WS_EX_CLIENTEDGE);
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);

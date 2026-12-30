@@ -331,17 +331,20 @@ def bindings(program: Pe, spans: list[Part], destinations: set[int], given: set[
 # LINK scans Foundation before the first reference to it. Toolkit brings
 # in those references and more MFC and CRT members. On the next pass LINK
 # takes these members before Foundation. See library-zones.tsv.
-# objective_toolkit.h requests the two libraries in this order.
-LIBRARIES = ("foundation.lib", "toolkit.lib")
+# The Toolkit's headers request the two libraries in this order and by these names.
+FOUNDATION, TOOLKIT = "sfl103.lib", "ot701.lib"
+#: The library of toolkit-sections.tsv, which names the member too, by the name of the file.
+LIBRARIES = {FOUNDATION: "foundation", TOOLKIT: "toolkit"}
 
 
 def make(program: Pe) -> dict[str, list[coff.Coff]]:
     """The members of the two libraries: one with all that the program has, and in the Toolkit's those that only count."""
     spans = apart(parts(), program)
     objects = {name: coff.Coff(symbols=coff.signature(COMPILER)) for name in LIBRARIES}
+    file_of = {library: name for name, library in LIBRARIES.items()}
     owner = {}
     for part in spans:
-        library = part.library + ".lib"
+        library = file_of[part.library]
         obj = objects[library]
         obj.sections.append(part.section(program))
         owner[part] = library, len(obj.sections)
@@ -420,10 +423,10 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
     # A weak alias refers to the surviving name. Its auxiliary records occupy
     # symbol indices, so the aliases come last.
     aliases = []
-    toolkit = objects["toolkit.lib"]
+    toolkit = objects[TOOLKIT]
     for rva in sorted(define):
         if not address(rva)[0]:
-            target = symbol("toolkit.lib", rva)
+            target = symbol(TOOLKIT, rva)
             aliases.extend((other, target) for other in sorted(define[rva]))
     places = dict(zip(map(id, toolkit.symbols), accumulate((1 + len(item.aux) // 18 for item in toolkit.symbols), initial=0)))
     counted = [f"stingray_object_{number}" for number in range(len(LIBRARIES) + 1, OBJECTS + 1)]
@@ -449,14 +452,14 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         objects[library].sections[index - 1].data = bytes(data[part])
     # Where one of the vendor's objects ends is not known. LINK met 48, so the others stand here with nothing but their mark.
     empty = [coff.Coff(symbols=[*coff.signature(COMPILER), coff.Symbol(name, 0, -1, 0, coff.EXTERNAL)]) for name in counted]
-    return {"foundation.lib": [objects["foundation.lib"]], "toolkit.lib": [toolkit, *empty]}
+    return {FOUNDATION: [objects[FOUNDATION]], TOOLKIT: [toolkit, *empty]}
 
 
 def write(folder: Path) -> None:
     files = make(original())
     count = sections = 0
     for name, members in files.items():
-        stem = Path(name).stem
+        stem = LIBRARIES[name]
         coff.archive(folder / name, [(f"{stem}{number or ''}.obj", obj.write()) for number, obj in enumerate(members)])
         count += sum(len(s.relocations) for s in members[0].sections)
         sections += len(members[0].sections)

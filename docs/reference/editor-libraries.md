@@ -120,7 +120,7 @@ editor's comparisons.
 
 ## The toolkit
 
-**It is Stingray's Objective Toolkit, the Pro edition of a version 7.0.** The program registers a window message under the
+**It is Stingray's Objective Toolkit 7.0, the Pro edition.** The program registers a window message under the
 name `Stingray::WM_SYSCOMMANDEX`, two of the classes stand in the namespace `stingray::foundation`, and the others begin with
 `SEC`. The product's name and the version are nowhere in the program: no text, no version resource of its own. The version follows
 from what released DLLs of the toolkit show, which other programs of that time shipped, and from the maker's own pages of 2000 to 2002:
@@ -132,8 +132,8 @@ from what released DLLs of the toolkit show, which other programs of that time s
 | docking views, the scripted forms and Microsoft Agent are there | the Pro edition: the maker gave these to the plain edition only with 7.11, of September 2001 |
 | the editor of March 2002 has the same 48 objects | not 8.0, which came in June 2002 |
 
-A released DLL of 7.0.000 (June 2000) agrees with the editor: all 47 comparable classes have the expected sizes. 7.01 stays
-possible, since no DLL of it was found and class sizes may not tell the two apart. The second stretch,
+A released DLL of 7.0.000 (June 2000) agrees with the editor: all 47 comparable classes have the expected sizes. It is not 7.01,
+whose [headers](#the-toolkits-headers) make `SECCustomToolBar` 4 bytes larger, as 7.1 does. The second stretch,
 with `SECWndPlugIn` and `SECMemDC`, is the Foundation Library that belongs to it, a library of its own, compiled for speed.
 
 Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, which the maker names as the least it supports; its installation offered
@@ -172,6 +172,48 @@ list of windows, a tip of the day, and those of parts such as scripted forms and
 
 Beside these the editor creates the toolkit's toolbars, menu bar and status bar as they are.
 
+## The Toolkit's headers
+
+The editor's `stdafx.h` reads the Toolkit's own headers. They are the vendor's and not ours to publish, so they are in no branch of this
+repository: `homm4 --image editor init` fetches them from where they are public and accepts only files with the digest of
+`config/project.toml`, `[inputs.editor-3_0.headers]` ([fetched.py](../../scripts/homm4/core/fetched.py)).
+
+No public place has the headers of 7.0 Pro. They are put together from three:
+
+| From | What |
+| --- | --- |
+| the plain edition of 7.01, `_SEC_VER 0x0701`, Foundation `0x0103` | all files of `Toolkit` and `Foundation` |
+| the Pro edition of 8.02, which keeps what the plain edition lacks in blocks `#ifdef OTPRO` | those blocks of `swinmdi.h` and `secopt.h`, and `smsgfilt.h`, `secres_pro.h` and `BWDef.h`, which defines `OTPRO` |
+| a tree of Visual C++ 6.0 | `atlconv.h` and `atldef.h`, which MFC's `<afxconv.h>` reads and the service pack in our toolchain does not have |
+
+**What proves them.** Every number below is of the program (30 December 2026):
+
+| Compared | 7.01 as it is | put together |
+| --- | --- | --- |
+| sizes of objects, from MFC's records of `DECLARE_DYNAMIC` | wrong for `SECMDIFrameWnd` (344, the program has 396), `SECMDIChildWnd` (208 and 232), `SECCustomToolBar` (424 and 420) and the seven classes that derive from them | all 45 that these files declare are equal |
+| virtual tables: how many places, and which class last replaced the function at each | the frames lack the Pro edition's functions (`SECWorkbook` has 102 places and not 107), and `SECListBaseC` has one too many | 3,745 places of 85 classes agree |
+| message maps | `SECListBoxEditor` handles one message more | all agree |
+| the editor's own functions | | 14,301 of 14,301 are exact, and the forced link is the original file |
+
+With the other headers of 8.02's Pro edition, which nothing reads here, it is 4,070 places of 94 classes, and one size is wrong:
+`SECMultiDocTemplate`, 16 bytes larger there as in 7.1.
+
+**What 7.01 added** to the files that the editor reads: `SECCustomToolBar::m_nMaxBtnHeight` (the constructor at 0x6923ce sets two numbers
+between the button maps and the buttons, not three), `SECListBaseC::OnSpaceKeyPressed` (slot 236) and
+`SECListBoxEditor::OnEnable` (its message map has five rows). `without` in `config/project.toml` takes these three lines out. The DLLs of
+7.0 and 7.1 say the same: they export 7,897 and 8,097 functions in the order of the objects, and compared by their code no other
+function of a class in these files came between the two, only copies of MFC's templates. What leaves no trace in a DLL, an inline function, a typedef or an enumeration, can still be another one in 7.0.
+
+**Which of them `stdafx.h` read** the program does not prove. `secall.h`, the vendor's header for all of the Toolkit, is out: it brings a
+copy of `zlib.h`, and three sources with `stdafx.h` read the game's own through `compressed_filter.h`. So it was the headers of single
+components, `ot_*.h`; ours are those of the five that the editor uses. [counters.md](../vc6/counters.md#the-headers-of-the-toolkit) has what the numbers of
+names and guards say.
+
+**What the headers do not declare**: the variable `secData` with the colors and sizes of the system, whose class they have, and the
+function at 0x68c72e that moves a window by `DeferWindowPos`. The Toolkit's own sources name both, and the editor copied
+`SECDockBar::CalcFixedLayout` from there. `secData` is the vendor's name: the published source of Eudora, built with 5.01, declares it. The
+function's name is ours.
+
 ## The order of loading
 
 LINK loads an object of a library for the first name that it needs of it, and what it loads goes to the end of `.text`, of the
@@ -199,11 +241,11 @@ imports behind those of the editor's own objects all 515 places of the 13 tables
 ## Linking the Stingray libraries
 
 The Windows link requires the user's original `campaign_editor.exe`. Matching static
-libraries for Objective Toolkit and Foundation are absent from this SDK. A DLL with
+libraries for Objective Toolkit and Foundation are nowhere public. A DLL with
 matching class sizes cannot supply this static link.
 
 [The reader](../../scripts/homm4/build/stingray.py) verifies the executable against the
-size and digest in `config/project.toml`, then stages `toolkit.lib` and `foundation.lib` under
+size and digest in `config/project.toml`, then stages `ot701.lib` and `sfl103.lib`, as the headers ask for them, under
 `build/editor/link/` from the [16 section ranges](../../config/retail/editor/toolkit-sections.tsv).
 These include the status bar code among the named MFC sections, exception handlers,
 RTTI, static initializers and data. Two adjacent getters for OLE classes remain in MFC.
@@ -242,7 +284,7 @@ defined. The original class records, library sections, Windows imports and sourc
 placements identify external references. The few virtuals LINK folded into another
 library refer to that definition by alias. The SDK supplies MFC as usual.
 
-Both staged objects have the mark of the toolkit's compiler. 46 more in `toolkit.lib` have nothing else: LINK met 48.
+Both staged objects have the mark of the toolkit's compiler. 46 more in `ot701.lib` have nothing else: LINK met 48.
 
 The binary input never enters the repository or the source score. The
 [class and slot inventory](../todos/objective-toolkit.md) documents the interface
@@ -261,5 +303,6 @@ functions included. Where the stock LINK keeps another copy, [fold.tsv](../../co
 
 ## What is not known
 
-- Whether the toolkit is 7.0 or 7.01, the borders of its objects, and the names of the virtual functions that it introduced.
+- The borders of the toolkit's objects.
+- Which of the toolkit's headers the original's `stdafx.h` read, and what else 7.01 declared more than 7.0 that no program shows.
 - Which file of the editor is the one that left nothing in the program.

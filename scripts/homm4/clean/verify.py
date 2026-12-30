@@ -42,6 +42,8 @@ DEBUG = (coff.FILE, coff.FUNCTION)
 
 def compile_tree(build: Path, target: str | None, **more: object) -> None:
     settings = {ORIGINAL: ROOT / image.pin()["path"], "HOMM4_MSVC_DIR": toolchain("msvc6-sp5"), "HOMM4_DIRECTX_DIR": directx(), **more}
+    if headers := image.pin().get("headers"):
+        settings["HOMM4_EDITOR_HEADERS"] = ROOT / headers["path"]
     for command in (["cmake", "-S", str(OUT), "-B", str(build), "-G", "Ninja", *(f"-D{name}={value}" for name, value in settings.items())],
                     ["cmake", "--build", str(build), "-j", str(JOBS), *(["--target", target] if target else [])]):
         # The usual build runs in the prefix that the environment names. Ours is in its build folder, never the one of the home folder.

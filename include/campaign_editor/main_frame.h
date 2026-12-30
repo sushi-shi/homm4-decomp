@@ -11,8 +11,6 @@
 #include <string>
 #include <vector>
 
-#include "objective_toolkit.h"
-
 #include "campaign_doc.h"
 #include "campaign_view.h"
 #include "elevation_tool_options_dialog.h"

@@ -102,8 +102,8 @@ static double const k_two_pi = k_pi * 2;
 DATA_AT(0x00a981d0)
 static double const k_wander_angle = k_pi * 0.49f;
 
-// The angle of each direction as offset_to_direction measures it: 0 is down the map and a positive
-// one to the right. Nothing reads the last one, which is the first direction again.
+// The angle of each direction as offset_to_direction measures it: 0 is southwest on the screen, and
+// it grows by way of the south. Nothing reads the last one, which is the first direction again.
 DATA_AT(0x00a98208)
 static double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                         -k_three_quarters_pi, -k_pi };

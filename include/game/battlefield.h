@@ -527,7 +527,8 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
-	// In which directions a creature cannot go from a cell without a fight.
+	// In which directions a step from the cell costs a creature at least a quarter of a turn more,
+	// because the cell is in the reach of an enemy. Straight towards the enemy and away is free.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
 	bool                                has_gate() const;

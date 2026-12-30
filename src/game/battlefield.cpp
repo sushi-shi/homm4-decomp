@@ -847,12 +847,13 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 	}
 }
 
-// The outermost cells cannot be entered, and the corner at the top is cut off.
+// The first and the last cell of each row cannot be entered, and neither can a strip along the
+// whole upper edge.
 //
 // The map has only the cells that the view shows. From one column to the next it goes to the lower
 // right, from one row to the next to the lower left, each time by half of a cell of 32 x 16 pixels.
-// So cells with the same sum of row and column lie beside each other, and what is cut off is a
-// strip along the whole upper edge:
+// So cells with the same sum of row and column lie beside each other, and a limit for the sum cuts
+// the strip off:
 //
 //     row 37, column 0            row 0, column 37
 //               +------------------------+

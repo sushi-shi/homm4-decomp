@@ -249,12 +249,14 @@ void t_combat_area_shader::draw_to(unsigned long time, t_abstract_bitmap<unsigne
 		m_layer->draw_to(bitmap, position, get_alpha());
 }
 
+static int const k_shader_depth = 10000; // the name is ours
+
 // Drawn after what lies on the ground, which has k_underlay_depth in its depth, and before all that
 // stands, whose depth is 0 or less. So it need not be an underlay itself.
 VA(0x005e87c0, 0x6)
 int t_combat_area_shader::get_depth() const
 {
-	return 10000;
+	return k_shader_depth;
 }
 
 int t_combat_area_shader::get_footprint_size() const

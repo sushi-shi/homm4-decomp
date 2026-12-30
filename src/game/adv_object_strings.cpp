@@ -15,6 +15,17 @@
 
 namespace
 {
+	// The columns of the table. Its headings call the first three "Major Type", "Minor Type" and
+	// "Subtype".
+	enum t_string_column
+	{
+		k_column_type,
+		k_column_major_subtype,
+		k_column_minor_subtype,
+		k_column_keyword,
+		k_column_text
+	};
+
 	// The texts by their keywords.
 	class t_string_map : public std::map<std::string, std::string, t_string_insensitive_less>
 	{
@@ -167,13 +178,14 @@ namespace
 		{
 			if (row->size() == 0)
 				continue;
-			type_keyword = (*row)[0];
+			type_keyword = (*row)[k_column_type];
 			if (type_keyword.empty())
 				continue;
 			type = get_adv_object_type(type_keyword);
 			if (type == k_adv_object_nothing)
 				continue;
-			(*this)[type].add((*row)[1], (*row)[2], (*row)[3], (*row)[4]);
+			(*this)[type].add((*row)[k_column_major_subtype], (*row)[k_column_minor_subtype], (*row)[k_column_keyword],
+			                  (*row)[k_column_text]);
 		}
 	}
 }

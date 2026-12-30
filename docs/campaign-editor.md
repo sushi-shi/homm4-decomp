@@ -16,7 +16,8 @@ nix run . -- /path/to/heroes4.exe /path/to/campaign_editor.exe
 
 The editor names its integers like the game ([Integer types](integer-types.md)).
 A header of its own that uses the names includes `fixed_ints.h`, and
-`stdafx.h` gives them to every source.
+`stdafx.h` gives them to every source that reads it. The sources of the map's
+model read no `stdafx.h`; they have the names from their own headers.
 
 ## Objective Toolkit
 
@@ -25,9 +26,14 @@ are not published. [cut.py](../tools/heroes4/cut.py) makes them again out of
 your own `campaign_editor.exe`, by the tables in
 [cmake/campaign_editor](../cmake/campaign_editor). They hold places, sizes and
 names, and no byte of the program.
-[objective_toolkit.h](../include/campaign_editor/objective_toolkit.h) declares
-what the editor uses. The linker finds the functions of the library by their
-decorated names, so the types in that header stay as they are.
+
+The editor's sources read the library's own headers. They belong to its maker
+and are not in this repository: [editor_headers.py](../tools/editor_headers.py)
+fetches them with git from public repositories at pinned commits, when the
+build is configured, and accepts only the files with the pinned digest.
+`-DHOMM4_EDITOR_HEADERS=FOLDER` takes them from a folder instead. The linker
+finds the functions of the library by their decorated names, so an override of
+one of them keeps the types that the header has.
 
 ## With Clang
 

@@ -210,6 +210,7 @@ there finds its place here. These files are named otherwise:
 | `document`, `campaign_io` | `campaign_doc` |
 | `map_view`, `paint`, `elevation`, `objects`, `drag_drop` | `map_window`, `mini_map_window`, the options of the tools |
 | `edit_object`, `object_properties` | `edit_adv_object` and the dialogs of signs, prisons, garrisons and owners |
+| `edit_adventure_map`, `map_choices`, `artifact_priorities` | `edit_adventure_map` |
 | `events`, `edit_event` | the lists and the sheets of the events |
 | `script_actions` and its two parts, `script_expressions` | `create_script_action`, `create_script_expression` |
 | `inventory` | the lists of troops and artifacts, the choice of a spell, the owner, the patrol, the portrait |

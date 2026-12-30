@@ -110,6 +110,10 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   `0x00715820`)
 - **The gate of a citadel can sound destroyed and stand.** One blow takes 50 points at most off it, and the sound goes by the
   whole blow. (read, `0x005C0D10`)
+- **The sound of Armageddon ends with two clicks**, about half a second apart. The game plays a long sound in pieces of two
+  seconds and fills the last one up with zeros. For most sounds that is silence, but this one has 8 bits, and there 0 is the
+  lowest value and not the middle. All others of this kind are too short, begin again at their end, or are never played. (measured
+  in the sounds, `0x0085C8F0`)
 - **Sorrow gives a Crusader the worst morale there is**, though the text of the class says that the Crusader always has the best. The
   Mirth of the class cannot be ended, so both spells stand side by side, and the game asks for Sorrow first. A hero with the Harmonic
   Chainmail has the same. Mirth does not help, the hero "already has that spell". The Bard keeps the best luck under Misfortune.

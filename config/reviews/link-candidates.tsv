@@ -123,7 +123,7 @@ order?	map_renderer	a member of t_map_renderer, editor 0x5dea20, 0x1e bytes					
 decided	adv_object_icon_type	get_adv_object_type_info_table				1	ordinary: as an inline function it changes the code
 decided	ai_combat_data_cache	add_creatures_for_point				1	ordinary: as an inline function it changes the order, data
 decided	artifact_cost	t_cost_visitor::t_cost_visitor				1	ordinary: as an inline function it changes the order
-decided	campaign_position_choice	t_campaign_position_choice::clear_custom_text				1	the campaign editor has it in the order of the source, in front of read; an inline one would stand behind its first user
+decided	campaign_position_choice	t_campaign_position_choice::clear_custom_help				1	the campaign editor has it in the order of the source, in front of read; an inline one would stand behind its first user
 decided	caravan_memory_cache	t_caravan_memory_cache::t_caravan_memory_cache				1	ordinary: as an inline function it changes the order
 decided	chat_window	t_hidden_button::t_hidden_button				1	ordinary: as an inline function it changes the order, data
 decided	cloud_animation	t_boulder_animation::t_boulder_animation				1	ordinary: as an inline function it changes the order

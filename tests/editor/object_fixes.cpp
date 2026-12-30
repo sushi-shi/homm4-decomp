@@ -62,10 +62,10 @@ namespace
 			auto& genders = general.get<Combo>(IDC_GENDER);
 
 			check(same_portrait(general, -1) && !spin.isEnabled() && general.control(IDC_NAME).text() == k_unknown_str.get(),
-			      "A hero of the game's choice has a portrait.");
+         "A hero of the game's choice has a portrait.");
 			check(general.get<Edit>(IDC_NAME).isReadOnly() && general.control(IDC_NAME).isEnabled()
-			      && general.get<Edit>(IDC_BIOGRAPHY).isReadOnly() && general.control(IDC_BIOGRAPHY).isEnabled(),
-			      "The texts that come with the portrait can be typed in, or cannot be read.");
+         && general.get<Edit>(IDC_BIOGRAPHY).isReadOnly() && general.control(IDC_BIOGRAPHY).isEnabled(),
+         "The texts that come with the portrait can be typed in, or cannot be read.");
 			press(general, IDC_CUSTOM_PORTRAIT);
 			check(same_portrait(general, portraits[0]) && general.control(IDC_NAME).text() == name_of(portraits[0]), "Wrong first portrait.");
 			check(spin.stepAfter(10) == 1, "The portraits go by faster and faster.");
@@ -78,14 +78,14 @@ namespace
 			check(same_portrait(general, get_portrait_ids(k_hero_class_knight, true)[0]), "The other gender has the same portrait.");
 			choose(general, IDC_GENDER, genders.itemWith(k_gender_unknown));
 			check(same_portrait(general, -1) && !general.get<Button>(IDC_CUSTOM_PORTRAIT).check()
-			      && !general.control(IDC_CUSTOM_PORTRAIT).isEnabled(), "A hero of any gender has a portrait.");
+         && !general.control(IDC_CUSTOM_PORTRAIT).isEnabled(), "A hero of any gender has a portrait.");
 			choose(general, IDC_GENDER, genders.itemWith(k_gender_female));
 			press(general, IDC_CUSTOM_PORTRAIT);
 			step(general, IDC_PORTRAIT_SPIN, 1);
 			press(dialog, IDOK);
 		});
 		check(editor::edit_hero(hero, bench.context) && hero.get_portrait_id() == portraits[1] && hero.get_name().empty(),
-		      "The hero has another portrait.");
+        "The hero has another portrait.");
 	}
 
 	// OK waits for a name and a biography of more than blanks. An empty one, typed and deleted again, is none.
@@ -101,7 +101,7 @@ namespace
 
 			press(general, IDC_CUSTOM_HERO_NAME);
 			check(!ok.isEnabled() && general.control(IDC_NAME).text().empty() && general.control(IDC_NAME).hasFocus(),
-			      "The new name does not wait for the player.");
+         "The new name does not wait for the player.");
 			type(general, IDC_NAME, "  ");
 			check(!ok.isEnabled(), "A name of blanks was accepted.");
 			type(general, IDC_NAME, "Emilia");
@@ -125,7 +125,7 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(!editor::edit_hero(hero, bench.context) && hero.get_biography() == "Born at sea.\r\nNever at home.",
-		      "Looking at a hero changed the biography.");
+        "Looking at a hero changed the biography.");
 	}
 
 	// The rows of the open menu, with a "*" for the mark.
@@ -177,7 +177,7 @@ namespace
 			auto& list = skills.get<List>(IDC_HERO_SKILLS);
 
 			check(!list.isEnabled() && !skills.control(IDC_EXP_LEVEL).isEnabled() && skills.control(IDC_EXP_LEVEL).text() == "1",
-			      "The skills of the class can be changed.");
+         "The skills of the class can be changed.");
 			press(skills, IDC_CUSTOM_EXP_LEVEL);
 			check(skills.control(IDC_EXP_LEVEL).hasFocus(), "The level does not wait for the player.");
 			type(skills, IDC_EXP_LEVEL, "99");
@@ -186,10 +186,10 @@ namespace
 			check(skills.control(IDC_NEW_BUTTON).isEnabled() && !skills.control(IDC_EDIT_BUTTON).isEnabled(), "Wrong buttons.");
 			choose(skills, IDC_HERO_SKILLS, list.itemWith(start.type));
 			check(skills.control(IDC_EDIT_BUTTON).isEnabled() && !skills.control(IDC_REMOVE_BUTTON).isEnabled(),
-			      "A skill of the class can be removed.");
+         "A skill of the class can be removed.");
 			press(skills, IDC_EDIT_BUTTON);
 			check(list.itemText(list.itemWith(start.type)) == get_name(t_skill(start.type, next))
-			      && list.selectedData(k_skill_none) == start.type, "The menu did not change the mastery.");
+         && list.selectedData(k_skill_none) == start.type, "The menu did not change the mastery.");
 			check(!skills.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "Remove All wants to take a skill of the class.");
 			list.doubleClick();
 			press(skills, IDC_NEW_BUTTON);
@@ -221,15 +221,15 @@ namespace
 			auto& list = dialog.get<List>(IDC_SELECT_SKILL_SKILLS);
 
 			check(dialog.id() == IDD_SELECT_SKILL && dialog.radio(IDC_SELECT_SKILL_BASIC) == k_mastery_basic && list.selected() == -1
-			      && !dialog.control(IDOK).isEnabled(), "The choice of a skill begins with one.");
+         && !dialog.control(IDOK).isEnabled(), "The choice of a skill begins with one.");
 			check(list.itemText(list.itemWith(k_skill_offense))
-			      == replace_keywords(k_secondary_skill_fmt_str, "%primary", get_name(get_primary_skill(k_skill_offense)), "%secondary",
-			                          get_name(k_skill_offense)), "A secondary skill has no primary skill in front.");
+         == replace_keywords(k_secondary_skill_fmt_str, "%primary", get_name(get_primary_skill(k_skill_offense)), "%secondary",
+                             get_name(k_skill_offense)), "A secondary skill has no primary skill in front.");
 			choose(dialog, IDC_SELECT_SKILL_SKILLS, list.itemWith(k_skill_offense));
 			press(dialog, IDOK);
 		});
 		check(editor::edit_hero(hero, bench.context) && hero.get_level() == k_maximum_hero_level && hero.get_skills()
-		      && (*hero.get_skills())[start.type] == next && bench.player.isDone(), "The hero has other skills.");
+        && (*hero.get_skills())[start.type] == next && bench.player.isDone(), "The hero has other skills.");
 
 		// Retail bug: another class takes the skills only if the player sees them.
 		for (bool looks : { false, true })
@@ -290,7 +290,7 @@ namespace
 			choose(page, IDC_EQUIPPED_ARTIFACTS, right);
 			dialog.pressKey({ Key::Delete, 0 });
 			check(list.itemText(right).ends_with("\t" + k_empty_slot_str.get()) && list.selected() == right
-			      && !page.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "The Delete key left the weapon.");
+         && !page.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "The Delete key left the weapon.");
 			choose(page, IDC_EQUIPPED_ARTIFACTS, left);
 			press(page, IDC_NEW_EDIT_BUTTON);
 
@@ -300,7 +300,7 @@ namespace
 			press(bag, IDC_NEW_BUTTON);
 			// Retail bug: Remove hears nothing of the new artifact.
 			check(artifacts.selected() == 0 && !bag.control(IDC_REMOVE_BUTTON).isEnabled() && bag.control(IDC_REMOVE_ALL_BUTTON).isEnabled(),
-			      "Remove was enabled by itself.");
+         "Remove was enabled by itself.");
 			choose(bag, IDC_ARTIFACT_LIST, 0);
 			check(bag.control(IDC_REMOVE_BUTTON).isEnabled(), "Remove does not work.");
 			press(dialog, IDOK);
@@ -309,7 +309,7 @@ namespace
 		bench.player.then(has_slots(k_artifact_slot_left_hand));
 		bench.player.then(has_slots(k_artifact_slot_both_hands));
 		check(editor::edit_hero(hero, bench.context) && !hero.get_artifact(k_artifact_slot_right_hand)
-		      && hero.get_artifact(k_artifact_slot_left_hand) && hero.get_artifact_count() == 1, "The hero has other artifacts.");
+        && hero.get_artifact(k_artifact_slot_left_hand) && hero.get_artifact_count() == 1, "The hero has other artifacts.");
 	}
 
 	void edit_bonuses()
@@ -329,8 +329,8 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(editor::edit_hero(hero, bench.context) && hero.get_bonus(t_editor_hero::k_bonus_attack) == k_maximum_hero_bonus
-		      && hero.get_bonus(t_editor_hero::k_bonus_defense) == 7 && hero.get_bonus(t_editor_hero::k_bonus_speed) == 3
-		      && hero.get_bonus(t_editor_hero::k_bonus_spell_points) == 0, "The hero has other bonuses.");
+        && hero.get_bonus(t_editor_hero::k_bonus_defense) == 7 && hero.get_bonus(t_editor_hero::k_bonus_speed) == 3
+        && hero.get_bonus(t_editor_hero::k_bonus_spell_points) == 0, "The hero has other bonuses.");
 	}
 
 	void edit_creatures()
@@ -344,10 +344,10 @@ namespace
 			check(dialog.control(IDC_CREATURE_QUANTITY).text() == "20", "Wrong quantity.");
 			press(dialog, IDC_CREATURE_CUSTOM_QUANTITY);
 			check(dialog.control(IDC_CREATURE_QUANTITY).text().empty() && !dialog.control(IDC_CREATURE_QUANTITY_SPIN).isEnabled(),
-			      "The game's quantity has a number.");
+         "The game's quantity has a number.");
 			press(dialog, IDC_CREATURE_CUSTOM_QUANTITY);
 			check(dialog.control(IDC_CREATURE_QUANTITY).text() == "1" && dialog.control(IDC_CREATURE_QUANTITY).hasFocus(),
-			      "The new quantity does not wait for the player.");
+         "The new quantity does not wait for the player.");
 			type(dialog, IDC_CREATURE_QUANTITY, "99999");
 			dialog.control(IDC_CREATURE_TYPE).focus();
 			check(dialog.control(IDC_CREATURE_QUANTITY).text() == "32767", "The quantity was not limited.");
@@ -418,7 +418,7 @@ namespace
 			press(dialog, IDCANCEL);
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && window.command(ID_EDIT_UNDO)
-		      && !editor_test::object_of<t_editor_army>(*window.current(), id).get_troops().is_empty(), "Undo left the army without troops.");
+        && !editor_test::object_of<t_editor_army>(*window.current(), id).get_troops().is_empty(), "Undo left the army without troops.");
 	}
 
 	void edit_town()
@@ -434,7 +434,7 @@ namespace
 
 			press(general, IDC_CUSTOM_TOWN_NAME);
 			check(dialog.control(IDOK).isEnabled() && general.control(IDC_NAME).hasFocus() && general.control(IDC_NAME).text().empty(),
-			      "A name that nobody typed was asked for.");
+         "A name that nobody typed was asked for.");
 			press(dialog, IDOK);
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && name().empty(), "The town got a name.");
@@ -457,7 +457,7 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && name() == "Steadwick", "The town has another name.");
 		check(editor_test::object_of<t_editor_town>(*editor_test::reread(*window.current()), id).get_given_name() == "Steadwick",
-		      "The file has another name.");
+        "The file has another name.");
 		check(window.command(ID_EDIT_UNDO) && name().empty(), "Undo left the name.");
 	}
 
@@ -527,7 +527,7 @@ namespace
 			auto& general = tab(dialog, IDD_TOWN_PROPERTIES);
 
 			check(!general.control(IDC_LINK_PLAYER_COLOR).isEnabled() && general.control(IDC_ALIGNMENT).text() == k_unknown_str.get(),
-			      "The town has a kind.");
+         "The town has a kind.");
 			press(general, IDC_LINK_TOWN_TO_PLAYER);
 			choose(general, IDC_LINK_PLAYER_COLOR, general.get<Combo>(IDC_LINK_PLAYER_COLOR).itemWith(k_player_green));
 			choose(general, IDC_OWNER, general.get<Combo>(IDC_OWNER).itemWith(k_player_red));
@@ -538,7 +538,7 @@ namespace
 		auto const& saved = editor_test::object_of<t_editor_random_town>(*again, id);
 
 		check(saved.get_link_type() == k_link_player && saved.get_linked_player() == k_player_green && saved.get_owner() == k_player_red,
-		      "The town has the kind of another player.");
+        "The town has the kind of another player.");
 		// The priority alone is a change too.
 		session.player.then([](Dialog& dialog) {
 			check(tab(dialog, IDD_TOWN_PROPERTIES).get<Combo>(IDC_LINK_PLAYER_COLOR).selectedData(-1) == k_player_green, "Wrong player.");
@@ -547,7 +547,7 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && town().get_ai_importance() == k_ai_importance_vital, "The town has another priority.");
 		check(window.command(ID_EDIT_UNDO) && town().get_ai_importance() == k_ai_importance_normal
-		      && town().get_link_type() == k_link_player, "Undo took more than the priority.");
+        && town().get_link_type() == k_link_player, "Undo took more than the priority.");
 		window.view().select(id);
 		session.player.then([](Dialog& dialog) {
 			press(tab(dialog, IDD_TOWN_PROPERTIES), IDC_LINK_TOWN_TO_PLAYER);
@@ -577,7 +577,7 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && custom() != before, "The garrison did not change.");
 		check(editor_test::object_of<t_editor_garrisoned_adv_object>(*editor_test::reread(*window.current()), id).has_garrison() != before,
-		      "The file has the old garrison.");
+        "The file has the old garrison.");
 		check(window.command(ID_EDIT_UNDO) && custom() == before, "Undo left the garrison.");
 	}
 
@@ -600,7 +600,7 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && spell() == after && after != before, "The scroll has another spell.");
 		check(editor_test::object_of<t_editor_adv_spell_artifact>(*editor_test::reread(*window.current()), id).get_spell() == after,
-		      "The file has another spell.");
+        "The file has another spell.");
 		check(window.command(ID_EDIT_UNDO) && spell() == before, "Undo left the spell.");
 	}
 

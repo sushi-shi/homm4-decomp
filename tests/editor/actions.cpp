@@ -158,7 +158,7 @@ namespace
 		desk.then([reason](Dialog& message) {
 			check(message.id() != IDD_CREATE_SCRIPT_ACTION, "Nothing was refused.");
 			bool found = std::any_of(message.children().begin(), message.children().end(),
-			                         [&](Control* control) { return control->text() == reason; });
+                            [&](Control* control) { return control->text() == reason; });
 
 			check(found, "Another message than \"" + reason + "\".");
 			press(message, IDOK);
@@ -246,7 +246,7 @@ namespace
 					i32 index = kinds.itemWith(kind);
 
 					check((index != -1) == available(kind, where), "Kind " + number(kind) + " is offered in place " + number(where)
-					      + " or not, against the rules.");
+           + " or not, against the rules.");
 					if (index == -1)
 					{
 						press(dialog, IDCANCEL);
@@ -334,7 +334,7 @@ namespace
 			// The same dialog for another kind begins anew.
 			choose_kind(dialog, k_script_increase_speed);
 			check(fields(dialog, IDD_SCRIPT_ADJUST_HERO_ATTRIBUTE).control(IDC_SCRIPT_ADJUSTMENT).text() == "1",
-			      "Another kind kept the amount.");
+         "Another kind kept the amount.");
 			choose_kind(dialog, k_script_remove_script);
 			press(dialog, IDCANCEL);
 		});
@@ -364,7 +364,7 @@ namespace
 		auto const& text = as<t_editor_script_set_player_message<k_script_set_loss_condition_text>>(reread(*action));
 
 		check(text.get_target() == player(k_player_green) && text.get_text() == "Hold the gate.\nOr else.",
-		      "Wrong text for a loss.");
+        "Wrong text for a loss.");
 		check(action->get_description(desk.map).find("Hold the gate....") != std::string::npos, "The description shows no first line.");
 		desk.then([](Dialog& dialog) {
 			check(fields(dialog).control(IDC_SCRIPT_PLAYER_MESSAGE).text() == "Hold the gate.\nOr else.", "The text is not shown.");
@@ -374,7 +374,7 @@ namespace
 		});
 		check(desk.edit(action, k_script_context_army_and_enemy), "The victory did not change.");
 		check(as<t_editor_script_simple_player_action<k_script_win>>(action).get_target() == k_script_player_target_opposing,
-		      "Another player wins.");
+        "Another player wins.");
 	}
 
 	// Numbers go back into their range when the focus leaves them, and with OK.
@@ -464,7 +464,7 @@ namespace
 		auto const& raised = as<t_editor_script_increase_skill>(reread(*action));
 
 		check(raised.get_skill_type() == k_skill_estates && raised.get_adjustment() == k_skill_mastery_count
-		      && raised.get_target() == k_script_hero_target_this_army_any, "Another skill rises.");
+        && raised.get_target() == k_script_hero_target_this_army_any, "Another skill rises.");
 		desk.then([](Dialog& dialog) {
 			choose_kind(dialog, k_script_give_skill);
 			auto& panel = fields(dialog);
@@ -490,7 +490,7 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(desk.edit(action, k_script_context_adv_object) && as<t_editor_script_give_spell>(reread(*action)).get_spell() == k_spell_haste,
-		      "Another spell is taught.");
+        "Another spell is taught.");
 	}
 
 	void give_and_take()
@@ -508,7 +508,7 @@ namespace
 			press(bag, IDC_NEW_BUTTON);
 			press(bag, IDC_NEW_BUTTON);
 			check(bag.get<List>(IDC_ARTIFACT_LIST).selected() == 1 && !bag.control(IDC_REMOVE_BUTTON).isEnabled()
-			      && bag.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "Adding artifacts leaves other buttons than in the original.");
+         && bag.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "Adding artifacts leaves other buttons than in the original.");
 			choose(bag, IDC_ARTIFACT_LIST, 0);
 			press(bag, IDC_REMOVE_BUTTON);
 			check(bag.get<List>(IDC_ARTIFACT_LIST).count() == 1, "The list of artifacts did not change.");
@@ -524,13 +524,13 @@ namespace
 		auto const& artifacts = as<t_editor_script_artifact_action<k_script_give_artifacts>>(reread(*action));
 
 		check(artifacts.get_artifact_count() == 1 && artifacts.get_artifact(0).get_type() == k_artifact_adamantine_armor
-		      && artifacts.get_target() == k_script_stack_target_opposing_army, "Other artifacts were given.");
+        && artifacts.get_target() == k_script_stack_target_opposing_army, "Other artifacts were given.");
 		// All artifacts go again, and Cancel keeps them.
 		desk.then([](Dialog& dialog) {
 			auto& bag = fields(dialog).get<Dialog>(IDD_SCRIPT_ARTIFACT_LIST);
 
 			check(bag.get<List>(IDC_ARTIFACT_LIST).itemText(0) == get_artifact_type_name(k_artifact_adamantine_armor),
-			      "The artifact is not shown.");
+         "The artifact is not shown.");
 			press(bag, IDC_REMOVE_ALL_BUTTON);
 			press(dialog, IDCANCEL);
 		});
@@ -555,14 +555,14 @@ namespace
 		auto const& materials = as<t_editor_script_material_action<k_script_take_materials>>(reread(*action)).get_materials();
 
 		check(materials[k_gold] == 9999999 && materials[k_gems] == 99999 && materials[k_mercury] == 2 && materials[k_ore] == 7
-		      && !materials[k_wood] && !materials[k_crystal] && !materials[k_sulfur], "Other materials were taken.");
+        && !materials[k_wood] && !materials[k_crystal] && !materials[k_sulfur], "Other materials were taken.");
 
 		desk.then([](Dialog& dialog) {
 			choose_kind(dialog, k_script_take_creatures);
 			auto& panel = fields(dialog);
 
 			check(panel.get<Combo>(IDC_CREATURE_TYPE).itemText(panel.get<Combo>(IDC_CREATURE_TYPE).itemWith(k_creature_archangel))
-			      == get_creature_name(k_creature_archangel, 2, false, false), "The creatures are not named as several.");
+         == get_creature_name(k_creature_archangel, 2, false, false), "The creatures are not named as several.");
 			choose_item(panel, IDC_SCRIPT_TARGET, k_script_army_target_garrison);
 			choose_item(panel, IDC_CREATURE_TYPE, k_creature_black_dragon);
 			type(panel, IDC_CREATURE_QUANTITY, "0");
@@ -576,19 +576,19 @@ namespace
 		auto const& creatures = as<t_editor_script_creature_action<k_script_take_creatures>>(reread(*action));
 
 		check(creatures.get_quantity() == 9999 && creatures.get_creature_type() == k_creature_black_dragon
-		      && creatures.get_target() == k_script_army_target_garrison, "Other creatures were taken.");
+        && creatures.get_target() == k_script_army_target_garrison, "Other creatures were taken.");
 
 		desk.then([](Dialog& dialog) {
 			choose_kind(dialog, k_script_change_owner);
 			auto& owners = fields(dialog).get<Combo>(IDC_SCRIPT_OWNER);
 
 			check(owners.count() == k_player_color_count && owners.text() == get_editor_player_name(k_player_gray),
-			      "The owners do not begin with nobody.");
+         "The owners do not begin with nobody.");
 			choose_item(fields(dialog), IDC_SCRIPT_OWNER, k_player_purple);
 			press(dialog, IDOK);
 		});
 		check(desk.edit(action, k_script_context_garrison)
-		      && as<t_editor_script_change_owner>(reread(*action)).get_owner_color() == k_player_purple, "Another owner.");
+        && as<t_editor_script_change_owner>(reread(*action)).get_owner_color() == k_player_purple, "Another owner.");
 	}
 
 	// The names of the map are offered, and any other is taken.
@@ -619,7 +619,7 @@ namespace
 			check(fields(dialog).control(IDC_SCRIPT_DELETION_MARKER_NAME).text() == marker, "The marker is not shown.");
 			choose_kind(dialog, k_script_trigger_event);
 			check(fields(dialog).get<Combo>(IDC_EVENT_NAME).count() == count(context.get_triggerable_event_names()),
-			      "Not all events are offered.");
+         "Not all events are offered.");
 			type(fields(dialog), IDC_EVENT_NAME, "The last stand");
 			press(dialog, IDOK);
 		});
@@ -642,23 +642,23 @@ namespace
 				check(panel.get<Combo>(IDC_SCRIPT_BUILDING).selected() == 0, "The buildings do not begin with the first.");
 				choose_item(panel, IDC_SCRIPT_BUILDING, building);
 				check(panel.control(IDC_SCRIPT_BUILDING).text() == get_building_name(context.get_town_type(), building),
-				      "The building has another name.");
+          "The building has another name.");
 				press(dialog, IDOK);
 			});
 			action = nothing();
 			check(editor::edit_action(action, k_script_context_town, context)
-			      && as<t_editor_script_build_building>(reread(*action)).get_building() == building, "Another building.");
+         && as<t_editor_script_build_building>(reread(*action)).get_building() == building, "Another building.");
 			return count;
 		};
 
 		check(buildings(desk.haven, k_building_abbey) != buildings(desk.map, k_building_mage_guild_5),
-		      "A random town has the buildings of a haven.");
+        "A random town has the buildings of a haven.");
 		desk.then([&](Dialog& dialog) {
 			choose_kind(dialog, k_script_decrease_population);
 			auto& panel = fields(dialog);
 
 			check(panel.get<Combo>(IDC_SCRIPT_DWELLING).count() == 8
-			      && panel.control(IDC_SCRIPT_DWELLING).text() == get_building_name(k_town_life, k_building_dwelling_1), "Wrong dwellings.");
+         && panel.control(IDC_SCRIPT_DWELLING).text() == get_building_name(k_town_life, k_building_dwelling_1), "Wrong dwellings.");
 			choose_item(panel, IDC_SCRIPT_DWELLING, 6);
 			type(panel, IDC_SCRIPT_ADJUSTMENT, "0");
 			panel.control(IDC_SCRIPT_DWELLING).focus();
@@ -720,9 +720,9 @@ namespace
 		auto const& set = as<t_editor_script_set_numeric_variable>(reread(*action));
 
 		check(set.get_variable_name() == "battles_won" && set.get_expression().equals(t_editor_script_numeric_literal(12)),
-		      "Another variable was set.");
+        "Another variable was set.");
 		check(desk.map.get_numeric_variable_names().find("battles_won") != desk.map.get_numeric_variable_names().end()
-		      && desk.map.get_boolean_variable_names().empty(), "The other dialogs do not know the variable.");
+        && desk.map.get_boolean_variable_names().empty(), "The other dialogs do not know the variable.");
 		desk.then([](Dialog& dialog) {
 			check(fields(dialog).get<Combo>(IDC_VARIABLE_NAME).count() == 1, "The next dialog does not offer the variable.");
 			choose_kind(dialog, k_script_set_boolean_variable);
@@ -734,14 +734,14 @@ namespace
 			press(dialog, IDCANCEL);
 		});
 		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION, k_script_boolean_variable,
-		                [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
+                  [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
 		check(!desk.edit(action, k_script_context_global), "Cancel changed the variable.");
 		check(!desk.map.get_boolean_variable_names().empty(), "The variable is forgotten.");
 		// An expression of a map stays when the name changes.
 		action = std::make_unique<t_editor_script_set_boolean_variable>("met_gem", std::make_unique<t_editor_script_boolean_variable>("won"));
 		desk.then([](Dialog& dialog) {
 			check(fields(dialog).control(IDC_VARIABLE_EXPRESSION).text() == t_editor_script_boolean_variable("won").get_description(),
-			      "The new value is not shown.");
+         "The new value is not shown.");
 			type(fields(dialog), IDC_VARIABLE_NAME, "met_her");
 			press(dialog, IDOK);
 		});
@@ -749,7 +749,7 @@ namespace
 		auto const& renamed = as<t_editor_script_set_boolean_variable>(reread(*action));
 
 		check(renamed.get_variable_name() == "met_her" && renamed.get_expression().equals(t_editor_script_boolean_variable("won")),
-		      "The new value changed.");
+        "The new value changed.");
 	}
 
 	// Makes the action of a dialog that opened over another one a win for a player.
@@ -781,7 +781,7 @@ namespace
 			type(panel, IDC_SCRIPT_QUESTION, "Will you\r\nyield?");
 			press(panel, IDC_EDIT_TRUE_SUBACTION);
 			check(panel.control(IDC_TRUE_SUBACTION).text().find(get_target_name(player(k_player_red)))
-			      != std::string::npos, "The action for yes is not shown.");
+         != std::string::npos, "The action for yes is not shown.");
 			press(panel, IDC_EDIT_FALSE_SUBACTION);
 			press(dialog, IDOK);
 		});
@@ -792,7 +792,7 @@ namespace
 		auto const& question = as<t_editor_script_question>(again);
 
 		check(question.get_text() == "Will you\r\nyield?" && is_win(question.get_true_subaction(), k_player_red)
-		      && is_win(question.get_false_subaction(), k_player_teal), "Another question.");
+        && is_win(question.get_false_subaction(), k_player_teal), "Another question.");
 
 		desk.then([](Dialog& dialog) {
 			choose_kind(dialog, k_script_conditional);
@@ -802,20 +802,20 @@ namespace
 			check(!condition.empty(), "The condition is not shown.");
 			press(panel, IDC_EDIT_SCRIPT_CONDITION);
 			check(panel.control(IDC_SCRIPT_CONDITION).text() == t_editor_script_boolean_variable("met_gem").get_description()
-			      && panel.control(IDC_SCRIPT_CONDITION).text() != condition, "The new condition is not shown.");
+         && panel.control(IDC_SCRIPT_CONDITION).text() != condition, "The new condition is not shown.");
 			press(panel, IDC_EDIT_FALSE_SUBACTION);
 			press(dialog, IDOK);
 		});
 		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION, k_script_boolean_variable,
-		                [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
+                  [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
 		then_win(desk, k_player_blue);
 		check(desk.edit(action, k_script_context_global), "Nothing depends on the condition.");
 		again = reread(*action);
 		auto const& conditional = as<t_editor_script_conditional>(again);
 
 		check(conditional.get_condition().equals(t_editor_script_boolean_variable("met_gem"))
-		      && is_win(conditional.get_false_subaction(), k_player_blue)
-		      && conditional.get_true_subaction().equals(t_editor_script_sequence()), "Another condition.");
+        && is_win(conditional.get_false_subaction(), k_player_blue)
+        && conditional.get_true_subaction().equals(t_editor_script_sequence()), "Another condition.");
 	}
 
 	void order_actions()
@@ -834,7 +834,7 @@ namespace
 				check(list.count() == i32(colors.size()), "The list has " + number(list.count()) + " actions.");
 				for (auto color : colors)
 					check(list.itemText(place++).find(get_target_name(player(color)))
-					      != std::string::npos, "The actions are in another order.");
+           != std::string::npos, "The actions are in another order.");
 			};
 
 			check(!usable(), "There is something to edit in an empty list.");
@@ -872,7 +872,7 @@ namespace
 		auto const& sequence = as<t_editor_script_sequence>(again);
 
 		check(sequence.get_subaction_count() == 2 && is_win(sequence.get_subaction(0), k_player_purple)
-		      && is_win(sequence.get_subaction(1), k_player_green), "The actions have another order than in the list.");
+        && is_win(sequence.get_subaction(1), k_player_green), "The actions have another order than in the list.");
 		desk.then([](Dialog& dialog) {
 			auto& panel = fields(dialog);
 
@@ -880,7 +880,7 @@ namespace
 			press(panel, IDC_REMOVE_BUTTON);
 			press(panel, IDC_REMOVE_BUTTON);
 			check(!panel.control(IDC_REMOVE_BUTTON).isEnabled() && !panel.control(IDC_EDIT_BUTTON).isEnabled(),
-			      "There is something to remove in an empty list.");
+         "There is something to remove in an empty list.");
 			press(dialog, IDCANCEL);
 		});
 		check(!desk.edit(action, k_script_context_global) && sequence.get_subaction_count() == 2, "Cancel removed the actions.");
@@ -916,7 +916,7 @@ namespace
 		auto const& message = as<t_editor_script_display_text>(again);
 
 		check(message.get_text() == "Three gems\nfor you." && message.get_subaction_count() == 1
-		      && message.get_subaction(0).get_type() == k_script_give_materials, "Another message.");
+        && message.get_subaction(0).get_type() == k_script_give_materials, "Another message.");
 	}
 
 	void fight()
@@ -963,8 +963,8 @@ namespace
 		auto const* stack = dynamic_cast<t_editor_creature_stack const*>(combat.get_opponents().get_stack(3));
 
 		check(combat.get_target() == k_script_army_target_garrison && stack && stack->get_quantity() == 12
-		      && stack->get_creature_type() == k_creature_black_dragon && is_win(combat.get_true_subaction(), k_player_red)
-		      && is_win(combat.get_false_subaction(), k_player_blue), "Another battle.");
+        && stack->get_creature_type() == k_creature_black_dragon && is_win(combat.get_true_subaction(), k_player_red)
+        && is_win(combat.get_false_subaction(), k_player_blue), "Another battle.");
 		desk.then([](Dialog& dialog) {
 			auto& panel = fields(dialog);
 			auto& troops = panel.get<Dialog>(IDD_SCRIPT_COMBAT_TROOPS).get<Dialog>(IDD_COMBAT_TROOPS);
@@ -998,7 +998,7 @@ namespace
 			// The map calls the events of a hero those of an army. The Events page of the hero has the right place.
 			if (!read(action, where))
 				check(where == k_script_context_army && read(action, k_script_context_hero),
-				      "The panel does not offer what a map has: " + action.get_description(m_map));
+          "The panel does not offer what a map has: " + action.get_description(m_map));
 			if (auto* list = dynamic_cast<t_editor_script_sequence_base const*>(&action))
 				for (i32 i = 0; i < list->get_subaction_count(); ++i)
 					receive(list->get_subaction(i), where);
@@ -1153,9 +1153,9 @@ namespace
 		i32 const count = dynamic_cast<t_editor_script_display_text const&>(*original).get_subaction_count();
 
 		check(script.get_text() == "Beware of the editor." && script.get_subaction_count() == count + 1
-		      && script.get_subaction(count).get_type() == k_script_give_materials, "The map lost the script.");
+        && script.get_subaction(count).get_type() == k_script_give_materials, "The map lost the script.");
 		check(window.command(ID_EDIT_UNDO) && script_of(document).equals(*original) && !window.hasChanges(),
-		      "The script could not be undone.");
+        "The script could not be undone.");
 	}
 
 	// The scripts of a town know its buildings.
@@ -1188,14 +1188,14 @@ namespace
 			choose(panel_of(pane), IDC_SCRIPT_BUILDING, buildings.count() - 1);
 			building = t_town_building(buildings.selectedData(k_building_none));
 			check(building >= k_building_seminary && buildings.text() == get_building_name(town, building),
-			      "The script does not know the town.");
+         "The script does not know the town.");
 			press(event, IDOK);
 		});
 		check(window.command(ID_EDIT_PROPERTIES) && session.player.isDone(), "The town's dialog did not open.");
 		check(script_of(*editor_test::reread(*window.current())).equals(t_editor_script_build_building(building)),
-		      "The town lost the script.");
+        "The town lost the script.");
 		check(window.command(ID_EDIT_UNDO) && script_of(*window.current()).equals(*original) && !window.hasChanges(),
-		      "The town's script could not be undone.");
+        "The town's script could not be undone.");
 	}
 }
 

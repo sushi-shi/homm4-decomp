@@ -212,7 +212,7 @@ namespace
 		for (auto const& misfit : misfits(window))
 			if (misfit.control->isVisible())
 				find("cut: " + quoted(*misfit.control) + ", \"" + misfit.text + "\" needs " + std::to_string(misfit.needed) + " of "
-				     + std::to_string(misfit.room));
+         + std::to_string(misfit.room));
 		if (window.text().empty() || window.text().starts_with('%'))
 			find("title \"" + window.text() + "\"");
 		for (auto const& [control, place] : shown)

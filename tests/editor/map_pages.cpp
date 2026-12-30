@@ -141,7 +141,7 @@ namespace
 						if (page->id() != IDD_MAP_PROPERTIES_EVENTS)
 							found.push_back(page->id());
 					check(std::equal(pages.begin(), pages.end(), found.begin()) && found.size() == pages.size() + campaign
-					      && (!campaign || found.back() == IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS), "The pages have another order.");
+           && (!campaign || found.back() == IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS), "The pages have another order.");
 					count = sheet.pages().size();
 					title = sheet.pages()[i]->text();
 					check(!title.empty() && title[0] != '%', "A page has no title.");
@@ -151,7 +151,7 @@ namespace
 				run(session, ID_CAMPAIGN_MAP_PROPERTIES);
 				// As in the original, the artifacts that the game has no longer lose their marks for the carryover of a new map.
 				check(session.window.current()->modified() == old || (campaign && i == count - 1),
-				      "The page " + title + " changed the map by itself.");
+          "The page " + title + " changed the map by itself.");
 			}
 		}
 	}
@@ -187,8 +187,8 @@ namespace
 		auto const again = reread(document);
 
 		check(map_of(*again).get_map_name() == "Two\\Rivers" && map_of(*again).get_map_description() == "One line\nand another"
-		      && map_of(*again).get_carryover_description() == "Bring Emilia." && map_of(*again).get_map_difficulty() == 4
-		      && map_of(*again).get_is_multiplayer() != multiplayer, "The file has other texts of the map.");
+        && map_of(*again).get_carryover_description() == "Bring Emilia." && map_of(*again).get_map_difficulty() == 4
+        && map_of(*again).get_is_multiplayer() != multiplayer, "The file has other texts of the map.");
 		run(session, ID_EDIT_UNDO);
 		check(document.map().get_map_name() == old && !document.modified(), "The map's name could not be undone.");
 	}
@@ -227,7 +227,7 @@ namespace
 		auto const again = reread(document);
 
 		check(!map_of(*again).is_standard_victory_condition_enabled() && map_of(*again).get_loss_condition() == "Lose Emilia."
-		      && map_of(*again).get_victory_condition() == "Find the gate.\nOpen it.", "The file has another end of the map.");
+        && map_of(*again).get_victory_condition() == "Find the gate.\nOpen it.", "The file has another end of the map.");
 		run(session, ID_EDIT_UNDO);
 		check(map_of(document).is_standard_victory_condition_enabled() && !map_of(document).get_custom_loss_condition_enabled(), "The end of the map could not be undone.");
 	}
@@ -269,8 +269,8 @@ namespace
 			auto& rewards = page.get<List>(IDC_REWARD_LIST);
 			auto buttons = [&page](bool add, bool change) {
 				check(page.control(IDC_ADD_ARTIFACT_REWARD).isEnabled() == add && page.control(IDC_ADD_MATERIAL_REWARD).isEnabled() == add
-				      && page.control(IDC_REWARD_LIST).isEnabled() == add && page.control(IDC_EDIT_REWARD).isEnabled() == change
-				      && page.control(IDC_DELETE_REWARD).isEnabled() == change, "Wrong buttons for the rewards.");
+          && page.control(IDC_REWARD_LIST).isEnabled() == add && page.control(IDC_EDIT_REWARD).isEnabled() == change
+          && page.control(IDC_DELETE_REWARD).isEnabled() == change, "Wrong buttons for the rewards.");
 			};
 
 			check(page.get<Combo>(IDC_OBELISK_COLOR).count() == k_obelisk_color_count, "Wrong number of colors.");
@@ -312,14 +312,14 @@ namespace
 			choose_value(page, IDC_OBELISK_COLOR, k_obelisk_gold);
 			choose_value(page, IDC_OBELISK_COLOR, k_obelisk_green);
 			check(rewards.count() == 2 && page.control(IDC_NEEDED_COUNT).text() == "3" && page.get<Button>(IDC_HAS_NEEDED_COUNT).check(),
-			      "The page forgot a color.");
+         "The page forgot a color.");
 			press(dialog, IDOK);
 		});
 		expect(session, k_error_obelisk_no_reward_str);
 		session.player.then([](Dialog& material) { press(material, IDCANCEL); });
 		session.player.then([](Dialog& material) {
 			check(material.text() == k_material_reward_create_title_str.get() && material.control(IDC_REWARD_AMOUNT).text() == "3000"
-			      && value_of(material, IDC_REWARD_MATERIAL) == k_gold, "A new material does not begin with 3000 gold.");
+         && value_of(material, IDC_REWARD_MATERIAL) == k_gold, "A new material does not begin with 3000 gold.");
 			type(material, IDC_REWARD_AMOUNT, "0");
 			check(!material.control(IDOK).isEnabled(), "Nothing can be a reward.");
 			type(material, IDC_REWARD_AMOUNT, "12");
@@ -334,13 +334,13 @@ namespace
 		session.player.then([](Dialog& material) { press(material, IDOK); });
 		session.player.then([](Dialog& artifacts) {
 			check(value_of(artifacts, IDC_ARTIFACT_LIST) == k_artifact_adamantine_shield && artifacts.control(IDC_CREATE_ARTIFACT_AMOUNT).text() == "2",
-			      "The dialog does not show the artifacts that there are.");
+         "The dialog does not show the artifacts that there are.");
 			type(artifacts, IDC_CREATE_ARTIFACT_AMOUNT, "5");
 			press(artifacts, IDOK);
 		});
 		session.player.then([](Dialog& material) {
 			check(material.text() == k_material_reward_edit_title_str.get() && material.control(IDC_REWARD_AMOUNT).text() == "12"
-			      && value_of(material, IDC_REWARD_MATERIAL) == k_mercury, "The dialog does not show the material that there is.");
+         && value_of(material, IDC_REWARD_MATERIAL) == k_mercury, "The dialog does not show the material that there is.");
 			type(material, IDC_REWARD_AMOUNT, "77");
 			press(material, IDOK);
 		});
@@ -356,8 +356,8 @@ namespace
 
 		check(data.has_custom_rewards() && data.get_needed_count() == 3 && data.get_reward_list().size() == 2, "The file has other rewards.");
 		check(data.get_reward_list().front().get_type() == k_obelisk_reward_material && data.get_reward_list().front().get_material() == k_mercury
-		      && data.get_reward_list().front().get_amount() == 77 && data.get_reward_list().back().get_amount() == 5
-		      && std::as_const(*data.get_reward_list().back().get_artifact()).get_type() == k_artifact_adamantine_shield, "The file has other rewards.");
+        && data.get_reward_list().front().get_amount() == 77 && data.get_reward_list().back().get_amount() == 5
+        && std::as_const(*data.get_reward_list().back().get_artifact()).get_type() == k_artifact_adamantine_shield, "The file has other rewards.");
 		check(!map_of(*again).get_obelisk_data(k_obelisk_gold).has_needed_count(), "Another color needs a number.");
 
 		// Back to what the game gives.
@@ -371,11 +371,11 @@ namespace
 		});
 		run(session, ID_CAMPAIGN_MAP_PROPERTIES);
 		check(!map_of(document).get_obelisk_data(k_obelisk_green).has_custom_rewards()
-		      && !map_of(document).get_obelisk_data(k_obelisk_green).has_needed_count(), "The rewards are still the author's.");
+        && !map_of(document).get_obelisk_data(k_obelisk_green).has_needed_count(), "The rewards are still the author's.");
 		run(session, ID_EDIT_UNDO);
 		run(session, ID_EDIT_UNDO);
 		check(map_of(document).get_obelisk_data(k_obelisk_green).get_reward_list() == old.get_reward_list() && !document.modified(),
-		      "The rewards could not be undone.");
+        "The rewards could not be undone.");
 
 		// The pages with a mistake come to the front, although nobody has opened them.
 		document.map().get_obelisk_data(k_obelisk_gold).set_reward_list({});
@@ -416,7 +416,7 @@ namespace
 				choose_value(page, IDC_CHOICE_PLAYER, color);
 				map_of(document).get_player_info(color).get_legal_alignments(legal);
 				check(page.control(IDC_CUSTOM_ALIGNMENTS).isEnabled() == (legal.count() > 1)
-				      && (legal.count() > 1 || !page.get<Button>(IDC_CUSTOM_ALIGNMENTS).check()), "A player without a choice has one.");
+          && (legal.count() > 1 || !page.get<Button>(IDC_CUSTOM_ALIGNMENTS).check()), "A player without a choice has one.");
 				if (page.get<Button>(IDC_HUMAN_CHECKBOX).check())
 					press(page, IDC_HUMAN_CHECKBOX);
 			}
@@ -442,7 +442,7 @@ namespace
 		auto const& info = map_of(*again).get_player_info(present[1]);
 
 		check(info.can_be_human() && !map_of(*again).get_player_info(present[0]).can_be_human() && info.has_max_level() && info.get_max_level() == 4
-		      && info.get_ai_importance() == k_ai_importance_vital, "The file has other players.");
+        && info.get_ai_importance() == k_ai_importance_vital, "The file has other players.");
 		run(session, ID_EDIT_UNDO);
 		check(!document.modified(), "The players could not be undone.");
 
@@ -584,7 +584,7 @@ namespace
 			std::set<std::vector<u32>> pictures;
 
 			check(!images.isEnabled() && !page.control(IDC_CUT_SCENE_VOICE_OVER).isEnabled() && !page.control(IDC_CUT_SCENE_MESSAGE).isEnabled()
-			      && picture.image().pixels.empty(), "A map without a prologue has the fields of one.");
+         && picture.image().pixels.empty(), "A map without a prologue has the fields of one.");
 			press(page, IDC_ENABLE_CUT_SCENE);
 			check(images.selected() == 0 && page.get<Combo>(IDC_CUT_SCENE_VOICE_OVER).selected() == 0, "The first picture is not selected.");
 			for (i32 i = 0; i < images.count(); ++i)
@@ -592,7 +592,7 @@ namespace
 				choose(page, IDC_CUT_SCENE_IMAGE_LIST, i);
 				// Some have a line less.
 				check(picture.image().width == 192 && (picture.image().height == 154 || picture.image().height == 153),
-				      "The picture " + images.itemText(i) + " is missing.");
+          "The picture " + images.itemText(i) + " is missing.");
 				pictures.insert(picture.image().pixels);
 			}
 			std::cout << images.count() << " scenes, " << pictures.size() << " different pictures, "
@@ -616,14 +616,14 @@ namespace
 
 		check(prologue && *prologue == t_editor_scenario_cut_scene_info("Once upon a time", k_scenario_cut_scene_image_might_intro,
 		                                                               k_scenario_cut_scene_voice_over_might_a_prologue)
-		      && !map_of(*again).get_epilogue(), "The file has another story.");
+        && !map_of(*again).get_epilogue(), "The file has another story.");
 		session.player.then([&](Dialog& dialog) {
 			auto& page = page_of(dialog, k_adventure_map_prologue_page_title_str);
 
 			check(value_of(page, IDC_CUT_SCENE_IMAGE_LIST) == k_scenario_cut_scene_image_might_intro
-			      && value_of(page, IDC_CUT_SCENE_VOICE_OVER) == k_scenario_cut_scene_voice_over_might_a_prologue
-			      && page.control(IDC_CUT_SCENE_MESSAGE).text() == "Once upon a time" && page.get<Picture>(IDC_CUT_SCENE_IMAGE).image().width == 192,
-			      "The page shows another prologue.");
+         && value_of(page, IDC_CUT_SCENE_VOICE_OVER) == k_scenario_cut_scene_voice_over_might_a_prologue
+         && page.control(IDC_CUT_SCENE_MESSAGE).text() == "Once upon a time" && page.get<Picture>(IDC_CUT_SCENE_IMAGE).image().width == 192,
+         "The page shows another prologue.");
 			press(page, IDC_ENABLE_CUT_SCENE);
 			press(dialog, IDOK);
 		});
@@ -693,8 +693,8 @@ namespace
 			press(dialog, IDOK); // no positions
 			press(positions, IDC_HUMAN_CHECKBOX);
 			check(picture.image().pixels != editor::portrait_picture(-1).pixels && positions.control(IDC_BALLOON_HELP).text() == positions.control(IDC_RIGHT_CLICK_TEXT).text()
-			      && !positions.control(IDC_BALLOON_HELP).text().empty() && !positions.control(IDC_BALLOON_HELP).isEnabled(),
-			      "The portrait does not have the name of its hero.");
+         && !positions.control(IDC_BALLOON_HELP).text().empty() && !positions.control(IDC_BALLOON_HELP).isEnabled(),
+         "The portrait does not have the name of its hero.");
 			press(dialog, IDOK); // one position
 			choose_value(positions, IDC_HERO_CLASS, k_hero_class_thief);
 			choose_value(positions, IDC_GENDER, false);
@@ -716,8 +716,8 @@ namespace
 			step(positions, IDC_MAX_HUMAN_POSITIONS_SPIN, -1);
 			choose_value(positions, IDC_CHOICE_PLAYER, k_player_red);
 			check(value_of(positions, IDC_HERO_CLASS) == k_hero_class_thief && value_of(positions, IDC_GENDER) == false
-			      && positions.get<Spin>(IDC_PORTRAIT_SPIN).position() == 1 && positions.control(IDC_BALLOON_HELP).text() == balloon,
-			      "The page forgot a position.");
+         && positions.get<Spin>(IDC_PORTRAIT_SPIN).position() == 1 && positions.control(IDC_BALLOON_HELP).text() == balloon,
+         "The page forgot a position.");
 			press(dialog, IDOK);
 		});
 		expect(session, k_error_campaign_no_name_str);
@@ -749,15 +749,15 @@ namespace
 
 		check(read.get_name() == "The Long Road" && read.get_description() == "First\nSecond", "The file has another name of the campaign.");
 		check(read.has_carryout() && read.has_carryin() && read.get_carryin_campaigns().size() == 2 && read.get_carryin_campaigns()[0] == "Two"
-		      && read.get_carryin_campaigns()[1] == "Four", "The file has other campaigns.");
+        && read.get_carryin_campaigns()[1] == "Four", "The file has other campaigns.");
 		check(choice.is_enabled() && choice.get_text() == "Who are you?" && choice.get_max_human_positions() == 2 && choice.is_enabled(k_player_red)
-		      && choice.get_portrait(k_player_red) == portraits.at(1) && !choice.has_custom_help(k_player_red) && !choice.is_enabled(k_player_blue),
-		      "The file has another choice of positions.");
+        && choice.get_portrait(k_player_red) == portraits.at(1) && !choice.has_custom_help(k_player_red) && !choice.is_enabled(k_player_blue),
+        "The file has another choice of positions.");
 		check(choice.is_enabled(k_player_teal) && choice.has_custom_help(k_player_teal) && choice.get_help_balloon_text(k_player_teal) == "The wise one"
-		      && choice.get_right_click_text(k_player_teal) == "Knows much.", "The file has other texts of a position.");
+        && choice.get_right_click_text(k_player_teal) == "Knows much.", "The file has other texts of a position.");
 		run(session, ID_EDIT_UNDO);
 		check(document.multiple()->get_name() == old && !document.multiple()->has_carryin() && !document.multiple()->get_choice().is_enabled(),
-		      "The campaign could not be undone.");
+        "The campaign could not be undone.");
 
 		// A file can have a position without a portrait.
 		t_campaign_position_choice damaged;
@@ -866,8 +866,8 @@ namespace
 			check(ask_bad_type(old_type, new_type, "model", source) == k_bad_type_change_all, "The palette did not take the type.");
 		}
 		check(ask_bad_type(old_type, new_type, "model", k_adv_object_source_paste_test) == k_bad_type_change_all
-		      && ask_bad_type(old_type, new_type, "model", k_adv_object_source_drag) == k_bad_type_skip && session.player.isDone(),
-		      "A silent source asked.");
+        && ask_bad_type(old_type, new_type, "model", k_adv_object_source_drag) == k_bad_type_skip && session.player.isDone(),
+        "A silent source asked.");
 	}
 }
 

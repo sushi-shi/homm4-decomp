@@ -117,7 +117,7 @@ namespace
 		});
 		session.desktop.pressKey({ Key::Enter, 0 });
 		check(dynamic_cast<t_editor_town_base&>(palette.get_object(0)).get_given_name() == "From the palette"
-		      && !window.current()->can_undo(), "The object of the palette did not change.");
+        && !window.current()->can_undo(), "The object of the palette did not change.");
 		bool opened = false;
 
 		session.player.then([&](Dialog& dialog) {
@@ -133,11 +133,11 @@ namespace
 		auto first = name_of(palette, 0);
 
 		check(window.command(ID_EDIT_COPY) && window.command(ID_EDIT_PASTE) && palette.get_object_count() == count + 1
-		      && list.get_selection() == 1 && name_of(palette, 1) == first && count_objects(map) == 0, "Paste missed the palette.");
+        && list.get_selection() == 1 && name_of(palette, 1) == first && count_objects(map) == 0, "Paste missed the palette.");
 		check(window.command(ID_EDIT_CUT) && palette.get_object_count() == count && list.get_selection() == -1
-		      && !window.state(ID_EDIT_CUT).enabled, "Cut left the object in the palette.");
+        && !window.state(ID_EDIT_CUT).enabled, "Cut left the object in the palette.");
 		check(window.command(ID_PASTE_OBJECT) && palette.get_object_count() == count + 1 && list.get_selection() == count,
-		      "Without a selection the object goes to the end.");
+        "Without a selection the object goes to the end.");
 		session.desktop.pressKey({ Key::Delete, 0 });
 		check(palette.get_object_count() == count, "Delete left the object.");
 
@@ -160,10 +160,10 @@ namespace
 
 		drag(list, point_of(list, 0), list, point_of(list, 2));
 		check(palette.get_object_count() == count && &palette.get_object(2) == moved && name_of(palette, 0) == second
-		      && name_of(palette, 1) == third && list.get_selection() == 2, "The object did not move in the palette.");
+        && name_of(palette, 1) == third && list.get_selection() == 2, "The object did not move in the palette.");
 		drag(list, point_of(list, 2), list, point_of(list, 0), kControl);
 		check(palette.get_object_count() == count + 1 && name_of(palette, 0) == first && &palette.get_object(3) == moved
-		      && list.get_selection() == 0, "Ctrl did not copy in the palette.");
+        && list.get_selection() == 0, "Ctrl did not copy in the palette.");
 
 		// To the map: a copy, and with Shift the object itself.
 		Point middle{ view.client().width / 2, view.client().height / 2 };
@@ -172,7 +172,7 @@ namespace
 		i32 id = view.selected();
 
 		check(count_objects(map) == 1 && id != -1 && palette.get_object_count() == count + 1 && view.hasFocus(),
-		      "The object did not go to the map.");
+        "The object did not go to the map.");
 		drag(list, point_of(list, 0), view, { middle.x, middle.y - 200 }, kShift);
 		check(count_objects(map) == 2 && palette.get_object_count() == count, "Shift left the object in the palette.");
 		// From the map: the object itself, and with Ctrl a copy.
@@ -191,7 +191,7 @@ namespace
 		check(count_objects(map) == 2 && palette.get_object_count() == count + 1 && list.get_selection() == 1, "Ctrl did not copy.");
 		drag(view, handle, list, point_of(list, 0));
 		check(count_objects(map) == 1 && palette.get_object_count() == count + 2 && list.get_selection() == 0,
-		      "The object stayed on the map.");
+        "The object stayed on the map.");
 		check(window.command(ID_EDIT_UNDO) && count_objects(map) == 2, "Undo did not bring it back to the map.");
 		// Beside both nothing happens.
 		drag(view, handle, view, { view.client().width + 40, 10 });
@@ -289,8 +289,8 @@ namespace
 		auto& mine = metagroup.get_group(0);
 
 		check(metagroup.get_group_count() == groups + 1 && mine.get_name() == "Mine" && mine.get_palette_count() == 2
-		      && mine.get_palette(0).get_name() == "Second" && mine.get_palette(1).get_name() == "First"
-		      && mine.get_palette(1).get_object_count() == 1, "The new group is not as it was made.");
+        && mine.get_palette(0).get_name() == "Second" && mine.get_palette(1).get_name() == "First"
+        && mine.get_palette(1).get_object_count() == 1, "The new group is not as it was made.");
 		// The main window shows it.
 		auto& area = dynamic_cast<editor::t_work_area&>(*window.contents());
 		auto& boxes = area.palettes.get<Combo>(1);
@@ -306,7 +306,7 @@ namespace
 				choose(static_cast<Dialog&>(*child), 1, 1);
 			}
 		check(area.palettes.get_active_window() && area.palettes.get_active_window()->get_num_objects() == 1,
-		      "The main window does not show the palette.");
+        "The main window does not show the palette.");
 
 		// Cancel keeps what the page has done, as in the original. Reset reads the installed palettes.
 		session.player.then([groups](Dialog& dialog) {
@@ -322,7 +322,7 @@ namespace
 			check(page.palettes().get<List>(editor::k_list_box).count() == 1, "The palette did not go.");
 			press(page.groups(), editor::k_list_box_delete);
 			check(list.count() == groups && list.selected() == 0
-			      && page.palettes().get<List>(editor::k_list_box).count() > 1, "The next group did not come in its place.");
+         && page.palettes().get<List>(editor::k_list_box).count() > 1, "The next group did not come in its place.");
 			press(dialog, IDCANCEL);
 		});
 		check(window.command(ID_VIEW_CUSTOMIZE) && metagroup.get_group_count() == groups, "The group did not go.");
@@ -339,7 +339,7 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(window.command(ID_VIEW_CUSTOMIZE) && metagroup.get_group_count() == groups && boxes.selected() == 0,
-		      "The installed palettes did not come back.");
+        "The installed palettes did not come back.");
 	}
 
 	// The palettes are written when the editor goes, and read when it comes again.
@@ -355,15 +355,15 @@ namespace
 			name = palette.get_object(0).get_name();
 			dynamic_cast<t_editor_town_base&>(palette.get_object(0)).set_given_name("Written");
 			check(session.window.onClose() && std::ifstream(platform::file_to_write("Data/current.aop")).good(),
-			      "The palettes were not written.");
+         "The palettes were not written.");
 		}
 		{
 			t_session session;
 			auto& palette = session.window.get_adv_object_palette_metagroup().get_group(0).get_palette(0);
 
 			check(palette.get_object(0).get_name() == name
-			      && dynamic_cast<t_editor_town_base&>(palette.get_object(0)).get_given_name() == "Written",
-			      "The palettes did not come back.");
+         && dynamic_cast<t_editor_town_base&>(palette.get_object(0)).get_given_name() == "Written",
+         "The palettes did not come back.");
 		}
 		platform::delete_file("Data/current.aop");
 	}

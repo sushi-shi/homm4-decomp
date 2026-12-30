@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "dialogs/Script.h"
 #include "dialogs/WindowPainter.h"
 

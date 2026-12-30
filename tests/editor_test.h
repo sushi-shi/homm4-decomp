@@ -21,6 +21,7 @@
 #include <memory>
 #include <string>
 
+#include "fixed_ints.h"
 #include "dialogs/Layout.h"
 #include "dialogs/Script.h"
 #include "document.h"

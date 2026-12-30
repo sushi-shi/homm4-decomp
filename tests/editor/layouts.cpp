@@ -50,7 +50,7 @@ namespace
 		i32 missing = 0;
 		auto see = [&](std::string const& text) {
 			if (!text.starts_with('%') || text.starts_with("%type_name") || text.starts_with("%Type_name")
-			    || without_text.contains({ shape.id, text }))
+       || without_text.contains({ shape.id, text }))
 				return;
 			std::cout << "  " << shape.id << " " << name << " has no text for " << text << '\n';
 			++missing;
@@ -101,7 +101,7 @@ static editor_test::t_test const test("layouts", [] {
 		for (auto const& item : submenu.submenu->items())
 			check(item.kind == MenuItemKind::Separator || !item.text.empty(), "A menu item has no text.");
 	check(menu.items().back().submenu->items().back().command == ID_APP_ABOUT
-	      && menu.items().back().submenu->items().back().text == "&About Campaign Editor...", "The menu's texts are out of step.");
+       && menu.items().back().submenu->items().back().text == "&About Campaign Editor...", "The menu's texts are out of step.");
 	for (auto command : editor::layout.toolbar(IDR_MAINFRAME).commands)
 		check(!command || !editor::command_tip(command).empty(), "No words for button " + std::to_string(command));
 });

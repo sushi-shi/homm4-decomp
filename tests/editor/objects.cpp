@@ -58,7 +58,7 @@ namespace
 	void check_words(Dialog const& dialog)
 	{
 		check(!dialog.text().starts_with('%') && dialog.text().find("%type_name") == std::string::npos
-		      && dialog.text().find("%Type_name") == std::string::npos, "The title has a placeholder: " + dialog.text());
+        && dialog.text().find("%Type_name") == std::string::npos, "The title has a placeholder: " + dialog.text());
 		for (auto const* control : dialog.children())
 			if (auto const* panel = dynamic_cast<Dialog const*>(control); panel && !dynamic_cast<Page const*>(control))
 				check_words(*panel);
@@ -87,7 +87,7 @@ namespace
 		check(window.command(ID_EDIT_PROPERTIES) && now() == before, "Cancel changed the object.");
 		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
 		check(window.command(ID_EDIT_PROPERTIES) && now() == before && document.modified() == modified,
-		      "OK alone changed the object.");
+        "OK alone changed the object.");
 		session.player.then([&](Dialog& dialog) {
 			steps(dialog);
 			press(dialog, IDOK);
@@ -193,7 +193,7 @@ namespace
 	void check_link(Dialog& pane, bool town, bool player)
 	{
 		check(pane.control(IDC_LINK_TOWN_NAME).isEnabled() == town && pane.control(IDC_LINK_PLAYER_COLOR).isEnabled() == player,
-		      "A list of links is not as its button says.");
+        "A list of links is not as its button says.");
 	}
 
 	void link_to_player(Dialog& pane, t_player_color player)
@@ -327,13 +327,13 @@ namespace
 			auto& pane = dialog.get<Dialog>(IDD_CONSERVATORY_SPELLS);
 
 			check(dialog.id() == IDD_CONSERVATORY_PROPERTIES && !pane.control(IDC_SPELL_ALIGNMENT).isEnabled(),
-			      "The alignment of a conservatory can be changed.");
+         "The alignment of a conservatory can be changed.");
 			require_spells(pane);
 		});
 
 		check(count_level(fixed->get_required_spells(), fixed->get_alignment(), 1) == 1
-		      && count_level(fixed->get_potential_spells(), fixed->get_alignment(), 1) == 2
-		      && count_level(fixed->get_required_spells(), fixed->get_alignment(), 5) == 1, "The conservatory has other spells.");
+        && count_level(fixed->get_potential_spells(), fixed->get_alignment(), 1) == 2
+        && count_level(fixed->get_required_spells(), fixed->get_alignment(), 5) == 1, "The conservatory has other spells.");
 
 		id = editor_test::place_new<t_editor_random_conservatory>(session);
 		auto random = change<t_editor_random_conservatory>(session, id, [](Dialog& dialog) {
@@ -350,7 +350,7 @@ namespace
 
 		check_linked(*random, k_player_green);
 		check(count_level(random->get_required_spells(), k_town_chaos, 1) == 1
-		      && count_level(random->get_required_spells(), k_town_order, 1) == 0, "The random conservatory has other spells.");
+        && count_level(random->get_required_spells(), k_town_order, 1) == 0, "The random conservatory has other spells.");
 	}
 
 	// Goes through all skills: the first ones are always taught, the last ones never.
@@ -371,7 +371,7 @@ namespace
 
 		check(dialog.id() == IDD_SCHOOL_PROPERTIES && list.count() > least, "A school with too few skills.");
 		check(dialog.get<Button>(IDI_CHECK_LISTBOX_CHECKED).check() == 1 && dialog.get<Button>(IDI_CHECK_LISTBOX_DISABLED).check() == 2,
-		      "The signs are not explained.");
+        "The signs are not explained.");
 		// From whatever the map has to no skill that is preferred or excluded.
 		for (i32 state : { 1, 2 })
 			for (i32 row = 0; row < list.count(); ++row)
@@ -403,7 +403,7 @@ namespace
 		});
 
 		check(school->get_preferred_skills().count() == 1 && i32(school->get_allowed_skills().count()) == least + 1,
-		      "The school teaches other skills.");
+        "The school teaches other skills.");
 	}
 
 	void edit_schools()
@@ -450,14 +450,14 @@ namespace
 
 		check(altar->get_allowed_skills().count() == 1 && altar->is_skill_allowed(kept), "The altar has other skills.");
 		check(town.empty() || (altar->get_link_type() == k_link_town && altar->get_linked_town_name() == town),
-		      "The altar is not tied to the town.");
+        "The altar is not tied to the town.");
 
 		id = editor_test::open_with(session.window, [](t_editor_adv_object const& object) {
 			return dynamic_cast<t_editor_random_temple const*>(&object) != nullptr;
 		});
 		auto temple = change<t_editor_random_temple>(session, id, [&](Dialog& dialog) {
 			check(dialog.id() == IDD_LINKED_OBJECT_PROPERTIES && dialog.focused()->parent() == &link_pane(dialog),
-			      "The dialog of the temple does not begin with the link.");
+         "The dialog of the temple does not begin with the link.");
 			link_to_player(link_pane(dialog), k_player_purple);
 		});
 
@@ -480,17 +480,17 @@ namespace
 		});
 
 		check(shrine->get_link_type() == k_link_town && shrine->get_linked_town_name() == town && town != old,
-		      "The shrine is not tied to the other town.");
+        "The shrine is not tied to the other town.");
 
 		// Retail bug: the first letters of a town's name are enough for the list.
 		dynamic_cast<t_editor_random_shrine&>(map.get_editor_object(id)).set_linked_town_name(old.substr(0, old.size() - 1));
 		session.window.view().select(id);
 		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
 		check(session.window.command(ID_EDIT_PROPERTIES)
-		      && object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name().starts_with(old.substr(0, old.size() - 1)),
-		      "The shrine lost its town.");
+        && object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name().starts_with(old.substr(0, old.size() - 1)),
+        "The shrine lost its town.");
 		check(object_of<t_editor_random_shrine>(*session.window.current(), id).get_linked_town_name() != old.substr(0, old.size() - 1),
-		      "The shrine is still tied to a town that the map does not have.");
+        "The shrine is still tied to a town that the map does not have.");
 	}
 
 	void edit_names()
@@ -523,7 +523,7 @@ namespace
 			auto const& map = std::as_const(session.window.current()->map());
 
 			check(names.text() == object_of<t_editor_deletion_marker>(*session.window.current(), id).get_marker_name()
-			      && names.count() == count_names(map.get_deletion_marker_names()), "The dialog does not show the marker's name.");
+         && names.count() == count_names(map.get_deletion_marker_names()), "The dialog does not show the marker's name.");
 			choose(dialog, IDC_DELETION_MARKER_NAME, 0);
 			check(names.text() == names.itemText(0), "Choosing a name does not take it.");
 			type(dialog, IDC_DELETION_MARKER_NAME, "Bridge");
@@ -536,7 +536,7 @@ namespace
 			auto const& map = std::as_const(session.window.current()->map());
 
 			check(dialog.get<Combo>(IDC_EVENT_NAME).count() == count_names(map.get_placed_event_names()),
-			      "The placed events of the map are not offered.");
+         "The placed events of the map are not offered.");
 			type(dialog, IDC_EVENT_NAME, "An event to come");
 		});
 
@@ -594,10 +594,10 @@ namespace
 		auto const usual = armies.text();
 
 		check(!minimum.isEnabled() && !page.control(IDC_MAXIMUM_STRENGTH_SPIN).isEnabled() && !usual.empty(),
-		      "The usual strength can be changed.");
+        "The usual strength can be changed.");
 		press(page, IDC_CUSTOM_STRENGTH);
 		check(minimum.isEnabled() && minimum.text() == "1" && maximum.text() == "1" && armies.text().starts_with("1 "),
-		      "A strength of one's own does not begin with one.");
+        "A strength of one's own does not begin with one.");
 		// The number counts when its field loses the focus, and draws the other one along.
 		type(page, IDC_MINIMUM_STRENGTH, "300");
 		check(maximum.text() == "1", "The number counts before it is complete.");
@@ -611,7 +611,7 @@ namespace
 		type(page, IDC_MINIMUM_STRENGTH, "99");
 		step(page, IDC_MINIMUM_STRENGTH_SPIN, 1);
 		check(minimum.text() == "100" && armies.text() != usual && count_lines(armies.text()) == count_lines(usual),
-		      "The arrows do not step the number.");
+        "The arrows do not step the number.");
 		// The Enter key accepts the sheet with the number that is being typed.
 		minimum.focus();
 	}
@@ -641,12 +641,12 @@ namespace
 			for (i32 i = k_creature_air_elemental; i < k_creature_count; ++i)
 				kinds += !is_sea_creature(t_creature_type(i)) && get_traits(t_creature_type(i)).level == 1;
 			check(count_lines(turnToPage(dialog, IDD_RANDOM_MONSTER_STRENGTH).control(IDC_STRENGTH_CONFIGURATIONS).text()) == kinds,
-			      "The page lists other kinds.");
+         "The page lists other kinds.");
 		});
 
 		check(monster->get_minimum_strength() == 100 && monster->get_maximum_strength() == 250, "The monster has another strength.");
 		check(monster->get_patrol_info() && monster->get_patrol_info()->get_type() == t_editor_patrol_info::k_type_wander
-		      && monster->get_patrol_info()->get_radius() == 4, "The monster wanders otherwise.");
+        && monster->get_patrol_info()->get_radius() == 4, "The monster wanders otherwise.");
 		check_linked(*monster, k_player_blue);
 		add_event<t_editor_random_monster>(session, id, IDD_ARMY_EVENTS);
 
@@ -681,7 +681,7 @@ namespace
 
 			check(peasants < 999999999 && page.control(IDC_STRENGTH_CONFIGURATIONS).text().find((peasants > 1 ? "1-" : "")
 			      + std::to_string(peasants) + " " + get_creature_name(k_creature_peasant, peasants, false, false)) != std::string::npos,
-			      "The page lists other peasants.");
+         "The page lists other peasants.");
 			press(dialog, IDCANCEL);
 		});
 		check(session.window.command(ID_EDIT_PROPERTIES), "The random monster's dialog did not open.");
@@ -708,7 +708,7 @@ namespace
 		});
 		session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
 		check(session.window.command(ID_EDIT_PROPERTIES) && session.window.command(ID_CAMPAIGN_NEW_SCENARIO)
-		      && session.window.current()->position() == 1, "There is no second scenario.");
+        && session.window.current()->position() == 1, "There is no second scenario.");
 		i32 id = add_new<t_editor_carryover_hero>(session);
 		auto hero = change<t_editor_carryover_hero>(session, id, [&](Dialog& dialog) {
 			auto& page = editor_test::tab(dialog, IDD_CARRYOVER_HERO_PROPERTIES);
@@ -733,7 +733,7 @@ namespace
 
 		check(hero->get_hero_name() == "Tawni" && hero->get_player_color() == k_player_red, "Another hero comes over.");
 		check(hero->get_patrol_info() && hero->get_patrol_info()->get_type() == t_editor_patrol_info::k_type_guard,
-		      "The hero does not keep guard.");
+        "The hero does not keep guard.");
 		add_event<t_editor_carryover_hero>(session, id, IDD_HERO_EVENTS);
 	}
 
@@ -803,8 +803,8 @@ namespace
 	void check_quest(t_editor_quest_origin_site const& after)
 	{
 		check(after.get_custom_name() == "The Old Well" && after.get_quest_log_entry() == "Bring water.\nTwice."
-		      && after.get_proposal_message() == "Water, please." && after.get_progress_message() == "Still thirsty.",
-		      "The quest has other texts.");
+        && after.get_proposal_message() == "Water, please." && after.get_progress_message() == "Still thirsty.",
+        "The quest has other texts.");
 		check(after.get_triggered_script().get_type() == k_script_disable_std_victory_condition, "Every visit does something else.");
 		check(after.get_completion_condition() == t_editor_script_boolean_variable("has_water"), "The quest has another condition.");
 	}
@@ -826,7 +826,7 @@ namespace
 
 		check_quest(*guard);
 		check(guard->get_completion_question() == "Give the water?" && guard->get_completion_script().get_type() == k_script_win,
-		      "The guard asks or does something else.");
+        "The guard asks or does something else.");
 
 		id = editor_test::open_with<t_editor_seers_hut>(session.window);
 		auto hut = change<t_editor_seers_hut>(session, id, [](Dialog& dialog) {
@@ -838,8 +838,8 @@ namespace
 
 		check_quest(*hut);
 		check(hut->get_completion_question() == "Give the water?" && hut->get_completed_message() == "Thank you."
-		      && hut->get_completion_script().get_type() == k_script_win,
-		      "The seer says something else.");
+        && hut->get_completion_script().get_type() == k_script_win,
+        "The seer says something else.");
 	}
 
 	// A page with a condition that is not complete stays in front, whether the player wants another page or OK.
@@ -864,11 +864,11 @@ namespace
 				auto const& parts = message.children();
 
 				check(std::any_of(parts.begin(), parts.end(), [](Control const* part) { return part->text() == k_invalid_script_variable_name_str.get(); }),
-				      "The message is another one.");
+          "The message is another one.");
 				press(message, IDOK);
 			});
 		check(session.window.command(ID_EDIT_PROPERTIES) && session.player.isDone() && !session.window.hasChanges(),
-		      "The condition was not refused twice.");
+        "The condition was not refused twice.");
 	}
 
 	// Neither the installed maps nor the palettes have an outpost, but the game has its picture.

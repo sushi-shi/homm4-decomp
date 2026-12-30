@@ -34,7 +34,7 @@ namespace
 
 		session.player.then([](Dialog& dialog) {
 			check(dialog.id() == IDD_ENTER_STRING && dialog.text() == "Name" && dialog.control(IDC_ENTER_STRING_PROMPT).text() == "Who?"
-			      && dialog.control(IDC_ENTER_STRING_TEXT).text() == "Emilia", "Wrong question.");
+         && dialog.control(IDC_ENTER_STRING_TEXT).text() == "Emilia", "Wrong question.");
 			type(dialog, IDC_ENTER_STRING_TEXT, "");
 			check(!dialog.control(IDOK).isEnabled(), "An empty text was allowed.");
 			type(dialog, IDC_ENTER_STRING_TEXT, "Gauldoth");
@@ -88,12 +88,12 @@ namespace
 		check(artifact && artifact->get_type() == k_artifact_scroll && amount == 3, "Wrong artifacts.");
 		session.player.then([](Dialog& dialog) {
 			check(dialog.text() == k_artifact_dialog_edit_title_str.get() && dialog.control(IDC_CREATE_ARTIFACT_AMOUNT).text() == "3",
-			      "The dialog does not begin with what there is.");
+         "The dialog does not begin with what there is.");
 			choose(dialog, IDC_ARTIFACT_LIST, dialog.get<List>(IDC_ARTIFACT_LIST).itemWith(k_artifact_adamantine_shield));
 			press(dialog, IDOK);
 		});
 		check(editor::change_artifacts(artifact, amount) && artifact->get_type() == k_artifact_adamantine_shield && amount == 3,
-		      "The artifacts did not change.");
+        "The artifacts did not change.");
 		session.player.then([](Dialog& dialog) {
 			check(!dialog.control(IDC_CREATE_ARTIFACT_AMOUNT).isVisible(), "One artifact needs no number.");
 			press(dialog, IDCANCEL);
@@ -128,7 +128,7 @@ namespace
 		session.player.then([&](Dialog&) {
 			drag(pane, IDC_ARMY_TROOPS_LIST, 0, 3);
 			check(quantity(pane.troops, 0) == 11 && quantity(pane.troops, 3) == 10 && pane.get<List>(IDC_ARMY_TROOPS_LIST).selected() == 3,
-			      "Dragging did not order the troops.");
+         "Dragging did not order the troops.");
 			choose(pane, IDC_ARMY_TROOPS_LIST, 1);
 			press(pane, IDC_NEW_EDIT_BUTTON);
 			check(quantity(pane.troops, 1) == 5, "No creatures were added.");
@@ -184,7 +184,7 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES), "The sign's dialog did not open.");
 		check(editor_test::object_of<t_editor_sign>(*editor_test::reread(*window.current()), id).get_text() == "Beware.",
-		      "The sign lost its text.");
+        "The sign lost its text.");
 		check(window.command(ID_EDIT_UNDO) && !window.hasChanges(), "Undo left the sign changed.");
 
 		// Neither the installed maps nor the palettes have an outpost. A windmill has the same panel for its owner.
@@ -200,9 +200,9 @@ namespace
 		});
 		check(window.command(ID_EDIT_PROPERTIES), "The windmill's dialog did not open.");
 		check(editor_test::object_of<t_editor_windmill>(*editor_test::reread(*window.current()), id).get_owner() == k_player_blue,
-		      "The windmill lost its owner.");
+        "The windmill lost its owner.");
 		check(window.command(ID_EDIT_UNDO) && editor_test::object_of<t_editor_windmill>(*window.current(), id).get_owner() == k_player_gray,
-		      "The windmill's owner could not be undone.");
+        "The windmill's owner could not be undone.");
 
 		editor_test::open_with<t_editor_obelisk>(window);
 		session.player.then([](Dialog& message) {

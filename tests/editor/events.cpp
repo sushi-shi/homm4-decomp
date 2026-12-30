@@ -81,7 +81,7 @@ namespace
 	void check_buttons(Dialog& panel, bool selected, bool any)
 	{
 		check(panel.control(IDC_EDIT_BUTTON).isEnabled() == selected && panel.control(IDC_REMOVE_BUTTON).isEnabled() == selected
-		      && panel.control(IDC_REMOVE_ALL_BUTTON).isEnabled() == any, "The buttons do not fit the list.");
+        && panel.control(IDC_REMOVE_ALL_BUTTON).isEnabled() == any, "The buttons do not fit the list.");
 	}
 
 	std::string title(std::string const& kind)
@@ -106,16 +106,16 @@ namespace
 		press(general, IDC_HUMAN_CHECKBOX);
 		press(general, IDC_COMPUTER_CHECKBOX);
 		check(!general.get<Button>(IDC_HUMAN_CHECKBOX).check() && general.get<Button>(IDC_COMPUTER_CHECKBOX).check(),
-		      "Both kinds of players could be excluded.");
+        "Both kinds of players could be excluded.");
 	}
 
 	template <class t_event>
 	void check_players(t_event const& event)
 	{
 		check(event.get_players().count() == 2 && event.get_players()[k_player_green] && event.get_players()[k_player_blue],
-		      "Wrong players.");
+        "Wrong players.");
 		check(event.get_player_types().count() == 1 && event.get_player_types()[IDC_COMPUTER_CHECKBOX - IDC_HUMAN_CHECKBOX],
-		      "Wrong kinds of players.");
+        "Wrong kinds of players.");
 	}
 
 	void fill_effects(Dialog& sheet)
@@ -130,7 +130,7 @@ namespace
 		type(effects, IDC_WOOD_AMOUNT, std::string(effects.get<Edit>(IDC_WOOD_AMOUNT).limit(), '9'));
 		effects.control(IDC_ORE_AMOUNT).focus();
 		check(effects.control(IDC_WOOD_AMOUNT).text() == std::to_string(get_material_range(k_wood).maximum),
-		      "The number was not limited.");
+        "The number was not limited.");
 		step(effects, IDC_ORE_SPIN, 5);
 	}
 
@@ -138,7 +138,7 @@ namespace
 	{
 		check(event.get_message() == "Snow falls.\nAll is still.", "Wrong message.");
 		check(event.get_materials()[k_gold] == -500 && event.get_materials()[k_wood] == get_material_range(k_wood).maximum
-		      && event.get_materials()[k_ore] == 5 && event.get_materials()[k_gems] == 0, "Wrong materials.");
+        && event.get_materials()[k_ore] == 5 && event.get_materials()[k_gems] == 0, "Wrong materials.");
 	}
 
 	// What the player does in the dialog of one event.
@@ -179,15 +179,15 @@ namespace
 		// A later day and an earlier one.
 		press(panel, IDC_EDIT_BUTTON);
 		check(rows(panel) == std::vector{ row(3, "b"), row(5, "a"), row(9, "c"), row(32767, "d") } && list_of(panel).selected() == 2,
-		      "The event did not go to its new day.");
+        "The event did not go to its new day.");
 		// Retail bug: the search meets the changed event itself, so the event stays.
 		list_of(panel).doubleClick();
 		check(rows(panel) == std::vector{ row(3, "b"), row(5, "a"), row(2, "c"), row(32767, "d") } && list_of(panel).selected() == 2,
-		      "The event found its earlier day.");
+        "The event found its earlier day.");
 		choose(panel, IDC_TIMED_EVENT_LIST, 3);
 		press(panel, IDC_EDIT_BUTTON);
 		check(rows(panel) == std::vector{ row(1, "d"), row(3, "b"), row(5, "a"), row(2, "c") } && list_of(panel).selected() == 0,
-		      "The event did not go to its earlier day.");
+        "The event did not go to its earlier day.");
 
 		choose(panel, IDC_TIMED_EVENT_LIST, 3);
 		panel.root().pressKey({ Key::Delete, 0 });
@@ -208,8 +208,8 @@ namespace
 			auto& general = tab(sheet, page_id);
 
 			check(general.control(IDC_NAME).text() == k_default_timed_event_name_str.get()
-			      && general.control(IDC_FIRST_OCCURRENCE).text() == "1" && general.radio(IDC_NEVER_RECUR) == 0
-			      && !general.control(IDC_RECURRENCE_INTERVAL).isEnabled(), "A new event does not begin with day 1, once.");
+         && general.control(IDC_FIRST_OCCURRENCE).text() == "1" && general.radio(IDC_NEVER_RECUR) == 0
+         && !general.control(IDC_RECURRENCE_INTERVAL).isEnabled(), "A new event does not begin with day 1, once.");
 			type(general, IDC_NAME, " ");
 			check(!sheet.control(IDOK).isEnabled(), "An event could be left without a name.");
 			type(general, IDC_NAME, "d");
@@ -222,7 +222,7 @@ namespace
 			type(general, IDC_RECURRENCE_INTERVAL, "0");
 			press(general, IDC_NEVER_RECUR);
 			check(general.control(IDC_RECURRENCE_INTERVAL).text().empty()
-			      && !general.control(IDC_RECURRENCE_INTERVAL_SPIN).isEnabled(), "An event without a recurrence has an interval.");
+         && !general.control(IDC_RECURRENCE_INTERVAL_SPIN).isEnabled(), "An event without a recurrence has an interval.");
 			press(sheet, IDOK);
 		});
 		player.then([](Dialog& sheet) { press(sheet, IDOK); });
@@ -310,7 +310,7 @@ namespace
 	void check_days(t_editor_timed_event const& event)
 	{
 		check(event.get_name() == "Winter" && event.get_first_occurrence() == 7 && event.get_recurrence_interval() == 7,
-		      "Wrong days of the event.");
+        "Wrong days of the event.");
 	}
 
 	// All four lists of an object. The objects of all four classes have the same functions for their events.
@@ -320,7 +320,7 @@ namespace
 			auto& page = tab(sheet, page_id);
 
 			check(page.get<Combo>(IDC_EVENT_CATEGORY).count() == k_event_category_count
-			      && page.get<Combo>(IDC_EVENT_CATEGORY).selected() == k_event_category_built_in, "Wrong categories.");
+         && page.get<Combo>(IDC_EVENT_CATEGORY).selected() == k_event_category_built_in, "Wrong categories.");
 			auto& built_in = shown_list(page);
 
 			check(list_of(built_in).count() >= 3 && !built_in.control(IDC_EDIT_BUTTON).isEnabled(), "Wrong built-in events.");
@@ -353,7 +353,7 @@ namespace
 		check_effects(built_in);
 		check(object.get_built_in_event(0).get_message().empty(), "The wrong built-in event changed.");
 		check(object.get_timed_events().size() == 1 && object.get_triggerable_events().size() == 1
-		      && object.get_continuous_events().size() == 1, "Events are missing.");
+        && object.get_continuous_events().size() == 1, "Events are missing.");
 		check_days(object.get_timed_events()[0]);
 		check_players(object.get_timed_events()[0]);
 		check_effects(object.get_timed_events()[0]);
@@ -370,7 +370,7 @@ namespace
 	void check_no_events(t_object const& object)
 	{
 		check(object.get_timed_events().empty() && object.get_triggerable_events().empty() && object.get_continuous_events().empty(),
-		      "Undo left events.");
+        "Undo left events.");
 	}
 
 	bool knows_event(editor::t_editor_window& window, std::string const& name)
@@ -450,7 +450,7 @@ namespace
 			i32 const id = editor_test::place_new<t_editor_prison>(session);
 
 			edit_events_of<t_editor_prison>(session, id, IDD_HERO_EVENTS, 3,
-			                                [](t_editor_prison const& prison) -> t_editor_hero const& { return prison.get_hero(); });
+                                   [](t_editor_prison const& prison) -> t_editor_hero const& { return prison.get_hero(); });
 		}
 	}
 
@@ -478,8 +478,8 @@ namespace
 		check_players(events[0]);
 		check_effects(events[0]);
 		check(window.command(ID_EDIT_UNDO)
-		      && editor_test::object_of<t_editor_windmill>(*window.current(), id).get_triggerable_events().empty()
-		      && !knows_event(window, "winter"), "Undo left the windmill's event.");
+        && editor_test::object_of<t_editor_windmill>(*window.current(), id).get_triggerable_events().empty()
+        && !knows_event(window, "winter"), "Undo left the windmill's event.");
 	}
 
 	void edit_map_events()
@@ -495,7 +495,7 @@ namespace
 			auto& page = tab(sheet, IDD_MAP_PROPERTIES_EVENTS);
 
 			check(page.get<Combo>(IDC_EVENT_CATEGORY).count() == 4 && page.get<Combo>(IDC_EVENT_CATEGORY).selected() == k_timed,
-			      "Wrong categories.");
+         "Wrong categories.");
 			order_by_day(shown_list(page));
 			press(shown_list(page), IDC_NEW_BUTTON);
 			for (i32 category : { k_triggerable, k_continuous, k_placed })
@@ -518,7 +518,7 @@ namespace
 		auto const& map = again->map();
 
 		check(map.get_timed_events().size() == 1 && map.get_triggerable_events().size() == 1 && map.get_continuous_events().size() == 1
-		      && map.get_placed_events().size() == 1, "The map lost events.");
+        && map.get_placed_events().size() == 1, "The map lost events.");
 		check_days(map.get_timed_events()[0]);
 		check_players(map.get_timed_events()[0]);
 		check_effects(map.get_timed_events()[0]);
@@ -530,7 +530,7 @@ namespace
 		check_effects(map.get_placed_events()[0]);
 		check(knows_event(window, "winter"), "The map does not know the new event.");
 		check(window.command(ID_EDIT_UNDO) && window.current()->map().get_timed_events().empty() && !knows_event(window, "winter"),
-		      "Undo left the map's events.");
+        "Undo left the map's events.");
 	}
 
 	// The script of an event. A script that lacks something keeps the player on its page.
@@ -570,7 +570,7 @@ namespace
 			});
 		check(editor::edit_event(event, k_script_context_global, context) && player.isDone(), "The event did not change.");
 		check(event.get_script().get_type() == k_script_lose && event.get_message() == "The first line.\n\nThe last line.",
-		      "The event has another script or message.");
+        "The event has another script or message.");
 		player.then([](Dialog& sheet) {
 			auto& kinds = turnToPage(sheet, IDD_EVENT_SCRIPT).get<Dialog>(IDD_SCRIPT_ACTION_PANE).get<Combo>(IDC_ACTION_TYPE);
 

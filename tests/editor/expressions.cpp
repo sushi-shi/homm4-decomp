@@ -175,8 +175,8 @@ namespace
 			});
 			m_script.then([&expression](Dialog& artifacts) {
 				check(artifacts.id() == IDD_CREATE_ARTIFACT
-				      && artifacts.get<List>(IDC_ARTIFACT_LIST).itemData(artifacts.get<List>(IDC_ARTIFACT_LIST).selected()) == k_artifact_adamantine_armor,
-				      "The choice of the artifact does not begin with the one there is.");
+          && artifacts.get<List>(IDC_ARTIFACT_LIST).itemData(artifacts.get<List>(IDC_ARTIFACT_LIST).selected()) == k_artifact_adamantine_armor,
+          "The choice of the artifact does not begin with the one there is.");
 				choose(artifacts, IDC_ARTIFACT_LIST, artifacts.get<List>(IDC_ARTIFACT_LIST).itemWith(expression.get_artifact().get_type()));
 				press(artifacts, IDOK);
 			});
@@ -249,8 +249,8 @@ namespace
 				press(fields, IDC_EDIT_LEFT_EXPRESSION);
 				press(fields, IDC_EDIT_RIGHT_EXPRESSION);
 				check(fields.control(IDC_LEFT_EXPRESSION).text() == expression.get_left_subexpression().get_description()
-				      && fields.control(IDC_RIGHT_EXPRESSION).text() == expression.get_right_subexpression().get_description(),
-				      "The operands have other descriptions.");
+          && fields.control(IDC_RIGHT_EXPRESSION).text() == expression.get_right_subexpression().get_description(),
+          "The operands have other descriptions.");
 			});
 			m_entered = false;
 			enter(expression.get_left_subexpression());
@@ -264,7 +264,7 @@ namespace
 			fill(expression, [&expression](Dialog& fields) {
 				press(fields, IDC_EDIT_SUBEXPRESSION);
 				check(fields.control(IDC_SUBEXPRESSION).text() == expression.get_subexpression().get_description(),
-				      "The operand has another description.");
+          "The operand has another description.");
 			});
 			m_entered = false;
 			enter(expression.get_subexpression());
@@ -405,7 +405,7 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(editor::edit_expression(variable, k_script_context_global, context) && variable->equals(t_editor_script_numeric_variable("Won_battles_2")),
-		      "The dialog did not take the variable from the list.");
+        "The dialog did not take the variable from the list.");
 	}
 
 	// What an existing expression says is in the fields.
@@ -438,15 +438,15 @@ namespace
 		});
 		shown(std::make_unique<t_editor_script_creatures_in_army>(k_script_army_target_garrison, k_creature_mage), [&](Dialog& fields) {
 			check(selected(fields, IDC_SCRIPT_TARGET) == k_script_army_target_garrison && selected(fields, IDC_CREATURE_TYPE) == k_creature_mage,
-			      "Wrong fields of the creatures.");
+         "Wrong fields of the creatures.");
 		});
 		shown(std::make_unique<t_editor_script_can_give_skill>(k_script_hero_target_garrison_any, k_skill_scouting, k_mastery_expert), [&](Dialog& fields) {
 			check(selected(fields, IDC_SCRIPT_TARGET) == k_script_hero_target_garrison_any && selected(fields, IDC_SCRIPT_SKILL) == k_skill_scouting
-			      && fields.radio(IDC_MASTERY_BASIC) == k_mastery_expert, "Wrong fields of a skill.");
+         && fields.radio(IDC_MASTERY_BASIC) == k_mastery_expert, "Wrong fields of a skill.");
 		});
 		shown(std::make_unique<t_editor_script_has_artifact>(k_script_stack_target_opposing_army, create_artifact(k_artifact_adamantine_shield)), [](Dialog& fields) {
 			check(fields.get<Combo>(IDC_SCRIPT_TARGET).text() == get_target_name(k_script_stack_target_opposing_army)
-			      && fields.control(IDC_SCRIPT_ARTIFACT).text() == create_artifact(k_artifact_adamantine_shield)->get_name(), "Wrong fields of an artifact.");
+         && fields.control(IDC_SCRIPT_ARTIFACT).text() == create_artifact(k_artifact_adamantine_shield)->get_name(), "Wrong fields of an artifact.");
 			press(fields, IDC_CHANGE_SCRIPT_ARTIFACT);
 			check(fields.control(IDC_SCRIPT_ARTIFACT).text() == create_artifact(k_artifact_adamantine_shield)->get_name(), "Cancel changed the artifact.");
 		}, [](Dialog& artifacts) { press(artifacts, IDCANCEL); });
@@ -481,7 +481,7 @@ namespace
 			});
 			message(text);
 			check(!editor::edit_expression(condition, k_script_context_garrison, context) && condition->get_type() == k_script_boolean_true,
-			      "A refused condition was taken.");
+         "A refused condition was taken.");
 		};
 
 		refused(k_script_boolean_hero_is_dead, IDC_HERO_NAME, "", k_invalid_script_hero_name_str);
@@ -506,7 +506,7 @@ namespace
 			press(dialog, IDCANCEL);
 		});
 		check(!editor::edit_expression(condition, k_script_context_garrison, context) && context.get_boolean_variable_names().find("ONE_WORD") != context.get_boolean_variable_names().end(),
-		      "The name of the variable is not offered.");
+        "The name of the variable is not offered.");
 		check(context.get_numeric_variable_names().begin() == context.get_numeric_variable_names().end(), "A condition's variable is offered as a number.");
 
 		// A number that is too large becomes the largest one when the focus goes.
@@ -532,7 +532,7 @@ namespace
 			press(dialog, IDOK);
 		});
 		check(editor::edit_expression(value, k_script_context_global, context) && value->equals(t_editor_script_random_number(0, 32767)),
-		      "Wrong limits of a random number.");
+        "Wrong limits of a random number.");
 	}
 
 	// The panel in a page of a quest: every kind in every sort of script, with the targets that such a script has.
@@ -736,7 +736,7 @@ namespace
 		check(editor_test::object_of<t_editor_quest_gate>(*again, id).get_completion_condition().equals(wanted), "The file has another condition.");
 		check(again->map().get_numeric_variable_names().find("keys") != again->map().get_numeric_variable_names().end(), "The map does not know the variable.");
 		check(window.command(ID_EDIT_UNDO) && editor_test::object_of<t_editor_quest_gate>(document, id).get_completion_condition().equals(*old),
-		      "The condition could not be undone.");
+        "The condition could not be undone.");
 	}
 }
 

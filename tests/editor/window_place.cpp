@@ -56,8 +56,8 @@ namespace
 	{
 		check(found.width == wanted.width && found.height == wanted.height, "Another size " + where + ".");
 		check(found.place.has_value() == wanted.place.has_value()
-		      && (!found.place || (found.place->x == wanted.place->x && found.place->y == wanted.place->y)),
-		      "Another place " + where + ".");
+        && (!found.place || (found.place->x == wanted.place->x && found.place->y == wanted.place->y)),
+        "Another place " + where + ".");
 	}
 
 	void write_file(std::string const& text)

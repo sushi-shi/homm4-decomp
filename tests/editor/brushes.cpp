@@ -77,8 +77,8 @@ namespace
 		auto& layers = edit.get<Combo>(IDC_OBSTACLE_BRUSH_LAYERS);
 
 		check(layers.count() == 1 && !edit.control(IDC_DELETE_LAYER).isEnabled() && !edit.control(IDC_LAYER_WIDTH).isEnabled()
-		      && edit.control(IDC_LAYER_FILL_FACTOR).text() == "100" && !edit.control(IDC_OUTER_EXTENSION).isEnabled(),
-		      "A new brush does not have one empty layer.");
+        && edit.control(IDC_LAYER_FILL_FACTOR).text() == "100" && !edit.control(IDC_OUTER_EXTENSION).isEnabled(),
+        "A new brush does not have one empty layer.");
 		// Without a name it is not accepted.
 		press(edit, IDOK);
 		type(edit, IDC_OBSTACLE_BRUSH_NAME, "Test brush");
@@ -90,7 +90,7 @@ namespace
 		drag_from_palette(edit, 0);
 		drag_from_palette(edit, 0);
 		check(edit.get_layer_window().get_num_objects() == 2 && edit.get_palettes_window().get_active_window()->get_num_objects() == count,
-		      "Dragging from the palette did not copy.");
+        "Dragging from the palette did not copy.");
 		// The weight, by the menu.
 		auto& layer = edit.get_layer_window();
 		auto rect = layer.get_object_rect(1);
@@ -106,7 +106,7 @@ namespace
 		type(edit, IDC_LAYER_FILL_FACTOR, "60");
 		press(edit, IDC_ADD_LAYER);
 		check(layers.count() == 2 && layers.selected() == 1 && edit.control(IDC_LAYER_FILL_FACTOR).text() == "100"
-		      && edit.get_layer_window().get_num_objects() == 0 && edit.control(IDC_MOVE_LAYER).isEnabled(), "No second layer.");
+        && edit.get_layer_window().get_num_objects() == 0 && edit.control(IDC_MOVE_LAYER).isEnabled(), "No second layer.");
 		drag_from_palette(edit, 0);
 		press(edit, IDC_EXTEND_PAST_OUTER);
 		type(edit, IDC_OUTER_EXTENSION, "0");
@@ -115,7 +115,7 @@ namespace
 		type(edit, IDC_OUTER_EXTENSION, "3");
 		choose(edit, IDC_OBSTACLE_BRUSH_LAYERS, 0);
 		check(layers.selected() == 0 && edit.control(IDC_LAYER_FILL_FACTOR).text() == "60" && edit.control(IDC_LAYER_WIDTH).isEnabled()
-		      && edit.get_layer_window().get_num_objects() == 2, "The first layer did not come back.");
+        && edit.get_layer_window().get_num_objects() == 2, "The first layer did not come back.");
 		type(edit, IDC_LAYER_WIDTH, "0");
 		press(edit, IDOK);
 		type(edit, IDC_LAYER_WIDTH, "2");
@@ -123,7 +123,7 @@ namespace
 		choose(edit, IDC_OBSTACLE_BRUSH_LAYERS, 1);
 		press(edit, IDC_MOVE_LAYER);
 		check(layers.selected() == 0 && edit.get_layer_window().get_num_objects() == 1
-		      && edit.control(IDC_OUTER_EXTENSION).text() == "3", "The layer did not move.");
+        && edit.control(IDC_OUTER_EXTENSION).text() == "3", "The layer did not move.");
 		// A third one comes and goes.
 		press(edit, IDC_ADD_LAYER);
 		check(layers.count() == 3 && layers.selected() == 1, "No third layer.");
@@ -159,14 +159,14 @@ namespace
 	void check_brush(t_obstacle_paint_brush const& brush)
 	{
 		check(brush.get_name() == "Test brush" && brush.get_description() == "Two layers\nfor a test."
-		      && brush.get_layers().size() == 2, "Wrong brush.");
+        && brush.get_layers().size() == 2, "Wrong brush.");
 		auto const& first = brush.get_layers().front();
 		auto const& second = brush.get_layers().back();
 
 		check(first.get_entries().size() == 1 && first.get_outer_extension() == 3 && first.get_fill_factor() == 100,
-		      "Wrong first layer.");
+        "Wrong first layer.");
 		check(second.get_entries().size() == 2 && second.get_width() == 2 && second.get_fill_factor() == 60
-		      && !second.get_outer_extension(), "Wrong second layer.");
+        && !second.get_outer_extension(), "Wrong second layer.");
 		i32 heavy = 0;
 
 		for (auto const& entry : second.get_entries())
@@ -195,10 +195,10 @@ namespace
 			check(list.count() == installed && list.selected() == 0, "The page does not show the brushes.");
 			press(page, IDC_ADD_OBSTACLE_BRUSH);
 			check(list.count() == installed + 1 && list.selected() == installed && list.itemText(installed) == "Test brush",
-			      "The new brush is not in the list.");
+         "The new brush is not in the list.");
 			press(page, IDC_COPY_OBSTACLE_BRUSH);
 			check(list.count() == installed + 2 && list.itemText(list.selected())
-			      == replace_keywords(k_copied_obstacle_brush_name, "%original_name", "Test brush"), "No copy.");
+         == replace_keywords(k_copied_obstacle_brush_name, "%original_name", "Test brush"), "No copy.");
 			press(page, IDC_DELETE_OBSTACLE_BRUSH);
 			check(list.count() == installed + 2, "No did not keep the brush.");
 			press(page, IDC_DELETE_OBSTACLE_BRUSH);
@@ -230,7 +230,7 @@ namespace
 		});
 		script_new_brush(session.player);
 		std::string question = replace_keywords(k_delete_obstacle_brush_confirm, "%brush_name",
-		                                        replace_keywords(k_copied_obstacle_brush_name, "%original_name", "Test brush"));
+                                          replace_keywords(k_copied_obstacle_brush_name, "%original_name", "Test brush"));
 		std::string overwrite = replace_keywords(k_obstacle_brush_overwrite_existing, "%brush_name", "Test brush");
 		auto type_file = [&](std::string const& path) { session.player.then([path](Dialog& dialog) { typeFile(dialog, path); }); };
 
@@ -341,12 +341,12 @@ namespace
 			area.refresh_brushes();
 			session.player.then([](Dialog& dialog) { press(dialog, IDOK); });
 			check(session.window.command(ID_FILE_NEW) && session.window.command(ID_TOOLS_FOREST_MOUNTAIN_TOOL),
-			      "Without brushes there is no tool.");
+         "Without brushes there is no tool.");
 			auto& tool = area.get<Dialog>(IDD_OBSTACLE_TOOL);
 			auto& view = session.window.view();
 
 			check(tool.get<Combo>(IDC_OBSTACLE_BRUSH).text() == k_no_obstacle_brushes_str.get()
-			      && !tool.control(IDC_PAINT_OBSTACLE_AREA).isEnabled(), "The tool does not say that there are no brushes.");
+         && !tool.control(IDC_PAINT_OBSTACLE_AREA).isEnabled(), "The tool does not say that there are no brushes.");
 			view.movePointer({ view.client().width / 2, view.client().height / 2 }, true);
 			view.pressButton(MouseButton::Left);
 			view.releaseButton(MouseButton::Left);

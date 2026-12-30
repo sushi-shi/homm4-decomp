@@ -365,6 +365,7 @@ namespace editor
 		control(IDC_REMOVE_ALL_BUTTON).enable(!m_artifacts.empty());
 	}
 
+	// Retail bug: the first artifact is selected, but Remove stays disabled until the player clicks on it.
 	void t_backpack::add()
 	{
 		if (auto item = choose_artifact())
@@ -373,7 +374,7 @@ namespace editor
 
 			list.select(list.add(item->get_name()));
 			m_artifacts.emplace_back(std::move(item));
-			update();
+			control(IDC_REMOVE_ALL_BUTTON).enable();
 		}
 	}
 

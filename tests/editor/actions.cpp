@@ -500,6 +500,8 @@ namespace
 			press(dialog, IDOK);
 			press(bag, IDC_NEW_BUTTON);
 			press(bag, IDC_NEW_BUTTON);
+			check(bag.get<List>(IDC_ARTIFACT_LIST).selected() == 1 && !bag.control(IDC_REMOVE_BUTTON).isEnabled()
+			      && bag.control(IDC_REMOVE_ALL_BUTTON).isEnabled(), "Adding artifacts leaves other buttons than in the original.");
 			choose(bag, IDC_ARTIFACT_LIST, 0);
 			press(bag, IDC_REMOVE_BUTTON);
 			check(bag.get<List>(IDC_ARTIFACT_LIST).count() == 1, "The list of artifacts did not change.");

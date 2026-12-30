@@ -1235,8 +1235,8 @@ local -::draw_adventure_tile_4_bit_mask::source_skipped in draw_adventure_tile.c
 local -::draw_adventure_tile_4_bit_mask::source_skipped in draw_adventure_tile.cpp#2	1	-	1	arithmetic	mask
 local -::get_color::color	0	-	1	named	k_black
 local -::get_lit_terrain_color::color	0	-	1	named	k_black
-local -::get_local_player_number::i	-1	-	1	no name	no such player, an index of the players and no color
-local -::get_next_human_player::result	-1	-	1	no name	no such player, an index of the players and no color
+local -::get_local_player_number::i	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+local -::get_next_human_player::result	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 local -::get_power::result	0	-	1	number	
 local -::initialize_transition_ids::i	0	-	1	number	
 local -::initialize_transition_ids::id	0	-	1	number	
@@ -1598,7 +1598,7 @@ local scale_bitmap_layer::row_num	0	-	1	geometry
 local scale_bitmap_layer::y	0	-	1	geometry	
 local select_skill_from_set::choice	0	-	1	number	
 local set_alignment::count	0	-	1	number	
-local set_loaded_game_players::last_id	0	-	1	no name	a network id, 0: nobody
+local set_loaded_game_players::last_id	0	-	1	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 local set_pixel_masks::bit	0	-	3	number	
 local set_pixel_masks::bit	32768	-	1	number	
 local should_retreat::time	2	-	1	number	
@@ -1613,7 +1613,7 @@ local t_abstract_creature::get_range_effect::result	4	-	1	number	the damage is d
 local t_abstract_town::get_towndwelling_count::result	0	-	1	number	
 local t_abstract_town::get_towndwelling_count::result	5	-	1	number	
 local t_abstract_town::read_events::script_version	0	-	1	version	
-local t_adv_abandoned_mine::activate_trigger::player_number	-1	-	1	no name	a number of a player, -1: nobody
+local t_adv_abandoned_mine::activate_trigger::player_number	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 local t_adv_abandoned_mine::place::income	500	-	1	amount	k_gold_income and k_material_income of mine.cpp are the same, but stand in that file
 local t_adv_abandoned_mine::place::income	1000	-	1	amount	k_gold_income and k_material_income of mine.cpp are the same, but stand in that file
 local t_adv_abandoned_mine::read_continuous_events_from_map::count	0	-	1	number	
@@ -1719,7 +1719,7 @@ local t_adventure_frame::evaluate_victory_condition::live_count	0	-	2	number
 local t_adventure_frame::evaluate_victory_condition::live_count	1	-	1	number	
 local t_adventure_frame::evaluate_victory_condition::text_count	0	-	1	number	
 local t_adventure_frame::net_map_delta::day	0	-	1	amount	
-local t_adventure_frame::net_map_delta::player_id	0	-	1	no name	a network id, 0: nobody
+local t_adventure_frame::net_map_delta::player_id	0	-	1	number	start value, like the number of the player and the day beside it; the message brings all three
 local t_adventure_frame::net_map_delta::player_number	0	-	1	index	the first player
 local t_adventure_frame::process_arriving_caravans::ally_count	1	-	1	amount	
 local t_adventure_frame::process_arriving_caravans::dropped_full_count	1	-	1	amount	
@@ -2701,7 +2701,7 @@ member t_adventure_ai::m_army_count	0	-	2	number
 member t_adventure_ai::m_buildable_mage_guild_level	-1	-	1	number	-1: not looked at yet
 member t_adventure_ai::m_buildable_mage_guild_level	0	-	1	number	a level; 0: none
 member t_adventure_ai::m_current_position_index	-1	-	1	index	-1: none yet
-member t_adventure_ai::m_current_team	-1	-	1	no name	a team, -1: none
+member t_adventure_ai::m_current_team	-1	-	1	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_adventure_ai::m_hero_count	0	-	2	number	
 member t_adventure_ai::m_move_number	0	-	1	number	
 member t_adventure_ai::m_spell_immunity_levels	0	-	1	number	
@@ -2713,13 +2713,13 @@ member t_adventure_event_base::m_end_time	0	-	1	amount
 member t_adventure_event_base::m_event_tick	0	-	1	number	a counter
 member t_adventure_event_base::m_global_id	0	-	1	no name	a global id, 0: no object
 member t_adventure_event_base::m_player_number	0	-	1	index	the first player
-member t_adventure_event_set_owner::m_new_owner	-1	-	1	no name	a number of a player, -1: nobody
+member t_adventure_event_set_owner::m_new_owner	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_adventure_event_spells_effect::m_army_id	0	-	3	no name	a global id, 0: no army
 member t_adventure_frame::m_border_distance	0	-	1	amount	
 member t_adventure_frame::m_border_distance	5	-	1	amount	
 member t_adventure_frame::m_scroll_step	25	-	1	amount	
-member t_adventure_frame::m_team_view	-1	-	2	no name	a team, -1: everything is visible; k_team_view_nothing is 6
-member t_adventure_frame::m_winning_team	-1	-	2	no name	a team, -1: none
+member t_adventure_frame::m_team_view	-1	-	2	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+member t_adventure_frame::m_winning_team	-1	-	2	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_adventure_global_id_factory::m_counter	1	k_first_global_id	1	number	k_first_global_id is the same, but stands in adventure_map.cpp
 member t_adventure_global_id_factory::m_counter	2147483648	-	1	number	the first id of a game without a counter
 member t_adventure_map::m_current_player_number	0	-	3	index	the first player
@@ -2740,7 +2740,7 @@ member t_adventure_map::m_turn_time	0	-	3	number
 member t_adventure_map::m_victory_timer	-1	-	2	no name	-1: no timer runs
 member t_adventure_map::m_victory_timer	1	-	2	number	
 member t_adventure_map::m_victory_timer	3	-	1	number	days
-member t_adventure_map::m_winning_team	-1	-	10	no name	a team, -1: none
+member t_adventure_map::m_winning_team	-1	-	10	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_adventure_map::t_object_node::next	-1	-	4	no name	-1: no object; k_no_object stands in the editor alone
 member t_adventure_map::t_object_node::previous	-1	-	3	no name	-1: no object; k_no_object stands in the editor alone
 member t_adventure_map_view_cell::t_object_subimage_info::object_id	-1	-	5	no name	-1: no object; k_no_object stands in the editor alone
@@ -2790,7 +2790,7 @@ member t_army::m_initial_growth	-1	-	1	amount	not computed yet
 member t_army::m_initial_growth	0	-	1	amount	
 member t_army::m_initial_hero_experience	-1	-	1	amount	not computed yet
 member t_army::m_initial_hero_experience	0	-	1	amount	
-member t_army::m_owner_number	-1	-	2	no name	the number of no player (neutral); k_player_none is a color and does not fit
+member t_army::m_owner_number	-1	-	2	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_army::m_partial_movement	0	-	2	amount	
 member t_army::m_scouting_range	0	-	1	amount	scouting range, in cells
 member t_army_dialog_base::m_backpack_offset	0	-	3	index	first artifact of the backpack in sight
@@ -2880,7 +2880,7 @@ member t_campaign_position_choice::m_max_human_positions	1	-	1	amount
 member t_campaign_position_choice::t_position::portrait	-1	-	1	named	k_no_portrait
 member t_caravan::m_arrival_day	-1	-	5	number	no day: only the town counts for the search
 member t_caravan::m_id	0	-	2	named	k_no_caravan_id
-member t_caravan::m_owner_number	-1	-	5	no name	the number of no player; k_player_none is a color and does not fit
+member t_caravan::m_owner_number	-1	-	5	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_carryover_hero::m_patrol_radius	-1	-	1	named	k_unlimited_patrol_radius
 member t_castle_window::m_creature_count	0	-	1	amount	
 member t_char_ptr_pair::value	0	k_ability_3_headed_attack k_ai_spell_blessing k_artifact_adamantine_armor k_artifact_item k_artifact_slot_bow k_bank_pirate_islands k_combat_actor_action_block k_creature_air_elemental k_frequency_never k_mastery_basic k_missile_armageddon k_obstacle_autumn_tree k_skill_tactics k_spell_acid	57	transport	hero_portrait.cpp: group of images, in the order of the towns; the table names no kind
@@ -3365,7 +3365,7 @@ member t_combat_path_data::cost	0	-	5	amount	cost
 member t_combat_path_data::direction	1	-	1	arithmetic	odd directions are diagonal steps
 member t_combat_path_map::m_footprint_size	0	-	1	geometry	size of the footprint
 member t_combat_spell::m_backpack_index	-1	-	1	index	-1: not from the backpack
-member t_combat_window::m_remote_opponent_player_id	0	-	2	no name	0: nobody at the other end (network id)
+member t_combat_window::m_remote_opponent_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_composite_transition_mask::m_columns	4294967295	-	1	arithmetic	all bits of a column
 member t_counted_object::m_reference_count	0	-	3	number	references
 member t_creature::m_fraction	0	-	4	number	1/256 of a creature
@@ -3379,7 +3379,7 @@ member t_creature_array_window::m_selected_slot	-1	-	8	no name	-1: no slot chose
 member t_creature_array_window::m_selected_slot	0	-	2	index	first slot
 member t_creature_array_window::m_transfer_cost	0	-	26	amount	movement for a transfer
 member t_creature_array_window::t_creature_windows::m_transfer_charge	0	-	9	amount	movement
-member t_creature_array_wrapper::m_owner_number	-1	-	2	no name	-1: no owner, a player number (int); k_player_none is a color
+member t_creature_array_wrapper::m_owner_number	-1	-	2	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_creature_bank::m_empty_days	0	-	1	number	days
 member t_creature_bank::m_value	0	-	1	amount	value
 member t_creature_influence_bonus::defense	0	-	2	amount	bonuses
@@ -3475,7 +3475,7 @@ member t_graphics_mode::height	1024	-	1	named	k_high_resolution_height
 member t_graphics_mode::width	800	-	1	named	k_low_resolution_width
 member t_graphics_mode::width	1024	-	1	named	k_medium_resolution_width
 member t_graphics_mode::width	1280	-	1	named	k_high_resolution_width
-member t_hero::m_ai_player_number	-1	-	2	no name	-1: no player number; k_player_none is a color
+member t_hero::m_ai_player_number	-1	-	2	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_hero::m_ai_spell_offense	-1	-	2	number	-1 and 0: nothing computes it
 member t_hero::m_ai_spell_offense	0	-	1	number	-1 and 0: nothing computes it
 member t_hero::m_biography_id	-1	-	2	named	k_no_biography
@@ -3537,7 +3537,7 @@ member t_mage_guild_window::m_current_page	0	-	5	index	page of a list
 member t_mage_guild_window::m_current_page	1	-	1	index	page of a list
 member t_mage_guild_window::m_first_hero	0	-	1	index	first of a list
 member t_magi_hut::m_old_level	-1	-	1	number	start value; activate_trigger() sets the level before anything reads it
-member t_magi_hut::m_team	-1	-	2	no name	-1: no team
+member t_magi_hut::m_team	-1	-	2	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_map_header::human_player_count	0	-	2	number	
 member t_map_header::human_player_count	1	-	4	number	
 member t_map_header::human_team_count	0	-	1	number	
@@ -3610,7 +3610,7 @@ member t_map_point_2d::row	85	-	9	geometry
 member t_map_point_2d::row	91	-	1	geometry	
 member t_map_point_3d::height	0	-	20	geometry	
 member t_map_renderer::t_impl::m_last_update_time	0	-	2	amount	
-member t_map_renderer::t_impl::m_team_view	-1	-	1	no name	-1: no team; k_team_view_nothing (6) is another view
+member t_map_renderer::t_impl::m_team_view	-1	-	1	original	k_team_view_everything in abstract_adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_map_renderer::t_impl::m_view_level	0	-	3	named	k_map_level_surface
 member t_material_amount::amount	0	-	1	number	
 member t_metatile_map::t_impl::m_metatiles_per_level	0	-	1	number	
@@ -3631,15 +3631,15 @@ member t_network_join::m_selected_row	0	-	1	geometry
 member t_network_join::m_server_ids	0	-	1	named	k_no_server
 member t_network_manager::m_async_operation	0	-	2	named	k_no_async_operation
 member t_network_manager::m_host_search_operation	0	-	2	named	k_no_async_operation
-member t_network_manager::m_local_player_id	0	-	2	no name	0: no player of DirectPlay
+member t_network_manager::m_local_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_network_manager::t_partial_message::bytes_left	0	-	1	geometry	
-member t_network_peer::m_host_player_id	0	-	2	no name	0: no player of DirectPlay
+member t_network_peer::m_host_player_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_network_peer::m_player_name	0	-	1	number	end of a text
-member t_network_setup::m_host_id	0	-	1	no name	0: no player of DirectPlay
+member t_network_setup::m_host_id	0	-	1	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_network_setup::m_player_count	0	-	2	amount	
-member t_network_setup::m_player_ids	0	-	2	no name	0: no player of DirectPlay
+member t_network_setup::m_player_ids	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_network_setup::t_player_panel::m_alignment	0	-	6	index	first choice in the list of alignments
-member t_network_setup::t_player_panel::m_network_id	0	-	2	no name	0: no player of DirectPlay
+member t_network_setup::t_player_panel::m_network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_new_map_dialog::m_selected_item	0	-	1	index	first of a list
 member t_new_map_dialog::m_top_line	0	-	3	index	first line
 member t_new_map_options_dialog::m_team_numbers	-1	-	1	named	k_no_team_number
@@ -3650,7 +3650,7 @@ member t_obstacle_weight::weight	1	-	2	number
 member t_options_dialog::m_resolution	800	-	3	named	k_low_resolution_width
 member t_options_dialog::m_resolution	1024	-	3	named	k_medium_resolution_width
 member t_options_dialog::m_resolution	1280	-	3	named	k_high_resolution_width
-member t_owned_adv_object::m_owner	-1	-	4	no name	-1: no owner; a player number, k_player_none is a color
+member t_owned_adv_object::m_owner	-1	-	4	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_owned_adv_object::m_scouting_range	0	-	1	amount	range
 member t_paletted_layer::m_data	0	-	2	original	the color 0 of a table is not drawn with one bit of transparency. A name in bitmap_layer.h, as a constant or an enumerator at four places, turns init_dialog 0x6962a0 (99.836), the constant create_garrison_window 0x6b7410, too
 member t_path_step::direction	1	-	2	arithmetic	odd directions go over a corner
@@ -3790,12 +3790,12 @@ member t_player::m_fractional_funds	256	-	1	arithmetic
 member t_player::m_funds	0	-	18	number	
 member t_player::m_last_event_tick	0	-	1	number	no tick yet
 member t_player::m_lighthouse_count	0	-	1	number	
-member t_player::m_network_id	0	-	2	no name	0: no player of DirectPlay
+member t_player::m_network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_player::m_obelisk_counts	0	-	3	number	
 member t_player::m_quests_completed	0	-	1	number	
-member t_player::m_team	-1	-	17	no name	-1: no team
+member t_player::m_team	-1	-	17	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_player::m_team	0	-	2	number	start value; teams of new players count on from it
-member t_player_setup::network_id	0	-	2	no name	0: no player of DirectPlay
+member t_player_setup::network_id	0	-	2	original	k_no_network_player in network_manager.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_playing_sound::m_priority	0	-	1	number	lowest priority
 member t_playing_sound::m_type	0	-	3	no name	type of a sound; only ever 0 and nobody asks
 member t_production_option::count	0	-	1	number	
@@ -3847,7 +3847,7 @@ member t_ring_place::row	1	-	30	index	table: row of the picture of a ring
 member t_ring_place::row	2	-	30	index	table: row of the picture of a ring
 member t_saved_combat::m_seed	0	-	1	amount	
 member t_saved_game_header::scenario_number	0	-	1	index	first scenario
-member t_saved_game_header::teams	1	-	1	no name	number of the team that all players get
+member t_saved_game_header::teams	1	-	1	number	the number of a team, one for all players of a saved game that has no teams
 member t_saved_game_header::turn_duration	0	-	2	amount	milliseconds, 0 without a limit
 member t_saved_game_header::version	58	k_current_version k_saved_game_version_with_position_choice	0	named	no bare number; newest version and what came with it
 member t_scenario_dialog::m_scenario	0	-	2	index	first scenario
@@ -4014,7 +4014,7 @@ member t_town::m_tavern_delay	1	-	1	number
 member t_town::m_training_grounds_id	-1	-	3	no name	no id yet
 member t_town_list_window::m_first_visible	0	-	2	number	
 member t_town_list_window::m_selected	-1	-	3	named	t_town_list_window::k_no_town
-member t_town_list_window::m_team	-1	-	1	no name	no team that looks
+member t_town_list_window::m_team	-1	-	1	original	k_no_team in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 member t_town_prison_window::m_first_prisoner	0	-	1	number	
 member t_town_prison_window::m_highlighted_frame	0	-	1	number	
 member t_town_prison_window::m_selected_prisoner	0	-	1	index	first prisoner
@@ -4619,7 +4619,7 @@ parameter t_adventure_map::is_ramp_open(direction)	1	-	1	arithmetic	the lowest b
 parameter t_adventure_map::read_events(version)	1	-	1	version	
 parameter t_adventure_map::remove_visibility(scouting_range)	0	-	1	amount	a range in cells
 parameter t_adventure_object::ai_value(move_cost)	1	-	1	amount	
-parameter t_adventure_object::on_owner_changed(old_player_number)	-1	-	2	no name	a number of a player, -1: nobody
+parameter t_adventure_object::on_owner_changed(old_player_number)	-1	-	2	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 parameter t_adventure_object::preplacement(pass)	0	-	5	number	the pass
 parameter t_adventure_path::read(version)	-1	-	2	no name	a version, -1: the path of an old network message
 parameter t_adventure_path_finder::push(move_cost)	0	-	6	number	
@@ -5087,8 +5087,8 @@ result -::compute_power()	0	-	1	number	no strength
 result -::continuous_event_details::to_base_map_format_version()	0	-	1	version	
 result -::do_apply_lighting()	0	-	2	named	k_black
 result -::do_compare()	0	-	72	amount	
-result -::get_local_player_number()	-1	-	1	no name	no such player, an index of the players and no color
-result -::get_next_human_player()	-1	-	3	no name	no such player, an index of the players and no color
+result -::get_local_player_number()	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+result -::get_next_human_player()	-1	-	3	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 result -::get_passability_color()	0	-	1	named	k_black
 result -::placed_event_details::to_discrete_event_map_format_version()	0	-	1	version	version of the base part, without a name
 result -::placed_event_details::to_player_filtered_map_format_version()	0	-	1	version	version of the base part, without a name
@@ -5252,10 +5252,10 @@ result t_abstract_file::filesize()	0	-	3	amount	bytes
 result t_abstract_script_expression_base::evaluate()	0	-	8	number	what a script gets
 result t_adv_dwelling::get_population()	1	-	3	amount	
 result t_adv_object_image_base::get_frame_count()	1	-	2	amount	
-result t_adv_object_map_info::get_owner_number()	-1	-	3	no name	a number of a player, -1: nobody
+result t_adv_object_map_info::get_owner_number()	-1	-	3	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 result t_adventure_ai::get_mage_guild_level()	0	-	1	number	a level
-result t_adventure_frame::get_displayed_player_number()	-1	-	1	no name	a number of a player, -1: nobody
-result t_adventure_map::get_player_number()	-1	-	1	no name	a number of a player, -1: nobody
+result t_adventure_frame::get_displayed_player_number()	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
+result t_adventure_map::get_player_number()	-1	-	1	original	k_no_player_number in adventure_map.h would be its name; choose_next_month_creature (0x4d8ef0) does not bear that many names in front of it
 result t_adventure_map::get_team_lighthouse_count()	0	-	1	amount	
 result t_adventure_map_window::adv_object_hit_test()	-1	-	6	no name	-1: no object; k_no_object stands in the editor alone
 result t_adventure_object::get_attack_range()	0	-	2	amount	a range in cells

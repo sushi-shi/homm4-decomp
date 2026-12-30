@@ -634,6 +634,14 @@ namespace
 			throw new t_campaign_file_save_failure();
 	}
 
+	// The file of a campaign. The head is not compressed, a map is:
+	//
+	//   0            10        14        15
+	//   +------------+---------+---------+--------------------------------------
+	//   | H4CAMPAIGN | version |    1    | campaign of several maps
+	//   +------------+---------+---------+--------------------------------------
+	//   | H4CAMPAIGN | version |    0    | one map
+	//   +------------+---------+---------+--------------------------------------
 	VA(0x00463270, 0x129)
 	void save_campaign(std::streambuf& stream, t_editor_campaign& campaign, std::string const& name)
 	{
@@ -2072,6 +2080,17 @@ namespace
 
 // The map at the current position is in the campaign. Each undo or redo trades it
 // with the adjacent map in the history.
+//
+// After three changes, with the maps A to D in the order of time:
+//
+//                 in the campaign     history     position
+//                        D             A B C          3
+//   undo                 C             A B D          2
+//   undo                 B             A C D          1
+//   redo                 C             A B D          2
+//
+// So the maps in front of the position are older than the one in the campaign, the others newer. A
+// new change removes the newer ones.
 class t_single_scenario_campaign_doc_body::t_impl : private t_uncopyable
 {
 public:

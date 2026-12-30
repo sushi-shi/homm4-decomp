@@ -156,6 +156,11 @@ public:
 	std::string                m_name;
 	bool                       m_is_name_set;
 	std::string                m_description;
+	// A map keeps its number when it moves to another place in the campaign. The two lists lead
+	// from one to the other:
+	//
+	//   m_map_ids               2  0  3        the numbers, by the places 0 to 2
+	//   m_map_info.position     1  -  0  2     the places, by the numbers 0 to 3; 1 is free
 	std::vector<t_map_info>    m_map_info; // by the numbers of the maps
 	std::vector<int>           m_map_ids;  // in the order in which they are played
 	bool                       m_has_carryin;
@@ -454,6 +459,20 @@ void t_editor_multi_scenario_campaign::set_name(std::string const& name, bool is
 	impl.m_is_name_set = is_set;
 }
 
+// A campaign of several maps in the file. Each map is compressed for itself, so its length is known
+// only behind it:
+//
+//   version | name | description | carry-in, [names] | carry-out | position choice | count
+//
+//   +----------+----------+-----+-------+-------+-----
+//   | length 0 | length 1 | ... | map 0 | map 1 | ...
+//   +----------+----------+-----+-------+-------+-----
+//        ^          ^               |       |
+//        +----------|---------------+       |
+//                   +-----------------------+
+//
+// The lengths are zeros at first and get their numbers when all maps are written. They have four
+// bytes each, the version and the count two.
 VA(0x00570050, 0x437)
 bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 {

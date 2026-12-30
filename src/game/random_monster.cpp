@@ -207,7 +207,7 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
 VA(0x007f3d20, 0x17)
 void t_random_random_monster::get_default_experience_range(int& minimum, int& maximum) const
 {
-	get_random_monster_experience_range(3, minimum, maximum);
+	get_random_monster_experience_range(k_random_monster_level, minimum, maximum);
 }
 
 VA(0x007f3d40, 0x17)

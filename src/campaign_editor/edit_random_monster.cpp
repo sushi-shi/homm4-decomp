@@ -384,7 +384,7 @@ namespace
 	VA(0x00530d40, 0x16)
 	void t_random_random_strength_page::get_experience_range(int& minimum, int& maximum) const
 	{
-		get_random_monster_experience_range(3, minimum, maximum);
+		get_random_monster_experience_range(k_random_monster_level, minimum, maximum);
 	}
 
 	// Evidence: folded with an equal function of another class at 0x563d70.

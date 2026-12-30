@@ -75,6 +75,17 @@ std::string Toolbar::label(i32 command) const
     return tip.empty() ? std::to_string(command) : tip;
 }
 
+void Toolbar::setBox(i32 command, Combo& box, i32 width)
+{
+    m_boxes[command] = { &box, width };
+}
+
+Combo* Toolbar::box(i32 command) const
+{
+    const auto found = m_boxes.find(command);
+    return found == m_boxes.end() ? nullptr : found->second.combo;
+}
+
 // A picture stands in its button twice as large as it is.
 std::vector<Rect> Toolbar::places(i32 width) const
 {
@@ -89,8 +100,10 @@ std::vector<Rect> Toolbar::places(i32 width) const
             x += 2 * kSpace;
             continue;
         }
-        const i32 inner = m_pictures.pixels.empty() ? Desktop::current().painter().textWidth(label(command))
-                                                    : 2 * m_pictureWidth;
+        const auto box = m_boxes.find(command);
+        const i32 inner = box != m_boxes.end()        ? box->second.width
+                          : m_pictures.pixels.empty() ? Desktop::current().painter().textWidth(label(command))
+                                                      : 2 * m_pictureWidth;
         const i32 button = inner + 2 * kSpace;
         if (x > 0 && x + button > width) {
             if (m_commands[places.size() - 1] == 0)

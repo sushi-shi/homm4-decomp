@@ -182,15 +182,16 @@ void ControlPainter::watchPointer(Canvas& canvas, const Area& client)
     if (ImGui::IsMousePosValid())
         at = { static_cast<i32>(std::floor((io.MousePos.x - client.from.x) / g_scale)),
                static_cast<i32>(std::floor((io.MousePos.y - client.from.y) / g_scale)) };
-    if (at != memory.pointer || over != memory.isOver) {
+    const u32 modifiers = modifiersNow();
+    if (at != memory.pointer || over != memory.isOver || (captured && modifiers != memory.modifiers)) {
         memory.pointer = at;
         memory.isOver = over;
-        act(m_window, [&canvas, at, over] { canvas.movePointer(at, over); });
+        memory.modifiers = modifiers;
+        act(m_window, [&canvas, at, over, modifiers] { canvas.movePointer(at, over, modifiers); });
     }
 
     if (desktop.captured() ? !captured : !over && !ImGui::IsItemDeactivated())
         return;
-    const u32 modifiers = modifiersNow();
     const struct {
         ImGuiMouseButton from;
         MouseButton to;
@@ -203,7 +204,7 @@ void ControlPainter::watchPointer(Canvas& canvas, const Area& client)
         else if (ImGui::IsMouseClicked(button.from))
             act(m_window, [&canvas, to = button.to, modifiers] { canvas.pressButton(to, modifiers); });
         if (ImGui::IsMouseReleased(button.from))
-            act(m_window, [&canvas, to = button.to] { canvas.releaseButton(to); });
+            act(m_window, [&canvas, to = button.to, modifiers] { canvas.releaseButton(to, modifiers); });
     }
     const i32 notches = static_cast<i32>(io.MouseWheel > 0 ? std::ceil(io.MouseWheel) : std::floor(io.MouseWheel));
     if (notches != 0)

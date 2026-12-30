@@ -306,12 +306,24 @@ void ControlPainter::paintButton(Button& button, const Area& area)
 
     if (button.kind() == Kind::PushButton) {
         const bool isDefault = usable && m_front && button.parent()->isDefault(button);
-        fill(area, !usable ? ImU32{ color::Off } : touch.held ? ImU32{ color::ButtonHeld }
+        fill(area, !usable ? ImU32{ color::Off } : touch.held || button.check() ? ImU32{ color::ButtonHeld }
                    : touch.hovered ? ImU32{ color::ButtonHovered } : ImU32{ color::Button }, scaled(4));
         frame(area, isDefault ? ImU32{ color::Accent } : borderColor(usable), scaled(4));
         if (focused)
             frame(shrunk(area, 2), color::Accent, scaled(3));
-        drawCaption(padded(area, kPadding, kPadding), button.text(), { textColor(usable), 0.5f });
+        if (button.image().pixels.empty()) {
+            drawCaption(padded(area, kPadding, kPadding), button.text(), { textColor(usable), 0.5f });
+            return;
+        }
+        // As large as the button has room for, a whole number of times its size.
+        const ImVec2 picture(static_cast<float>(button.image().width), static_cast<float>(button.image().height));
+        const float grow = std::max(1.0f, std::floor(std::min((area.width() - scaled(kPadding)) / picture.x,
+                                                              (area.height() - scaled(kPadding)) / picture.y)));
+        const ImVec2 corner(std::floor((area.from.x + area.to.x - picture.x * grow) / 2),
+                            std::floor((area.from.y + area.to.y - picture.y * grow) / 2));
+        ImGui::GetWindowDrawList()->AddImage(texture(button, button.image(), button.version()), corner,
+                                             { corner.x + picture.x * grow, corner.y + picture.y * grow }, { 0, 0 }, { 1, 1 },
+                                             usable ? IM_COL32_WHITE : IM_COL32(255, 255, 255, 90));
         return;
     }
 
@@ -852,6 +864,13 @@ void ControlPainter::paintTable(Table& table, const Area& area)
                 });
             if (touch.twice)
                 act(m_window, [&table] { table.doubleClick(); });
+            if (touch.pressed)
+                memory.dragged = index;
+            else if (memory.dragged == index && touch.held && ImGui::IsMouseDragging(ImGuiMouseButton_Left)) {
+                memory.dragged = -1;
+                act(m_window, [&table, index] { table.dragOut(index); });
+            } else if (memory.dragged == index && touch.released)
+                memory.dragged = -1;
         }
         if (memory.scrolls != table.scrolls()) {
             memory.scrolls = table.scrolls();
@@ -923,6 +942,21 @@ float ControlPainter::paintToolbar(Toolbar& toolbar, ImVec2 origin, float width)
             continue;
         }
         const std::string tip = main.tip(command);
+        if (Combo* box = toolbar.box(command)) {
+            ++number;
+            const float top = std::floor((button.from.y + button.to.y - scaled(kComboHeight)) / 2);
+            const Area area{ { button.from.x + scaled(kPadding), top },
+                             { button.to.x - scaled(kPadding), top + scaled(kComboHeight) } };
+            ImGui::PushID(command);
+            paintCombo(*box, area);
+            ImGui::PopID();
+            if (ImGui::IsMouseHoveringRect(area.from, area.to) && ImGui::IsWindowHovered()) {
+                m_pointed = command;
+                if (!tip.empty() && !m_listOpen)
+                    ImGui::SetTooltip("%s", toUtf8(tip).c_str());
+            }
+            continue;
+        }
         const bool pictured = !toolbar.pictures().pixels.empty();
         const CommandState state = main.state(command);
         ImGui::PushID(command);

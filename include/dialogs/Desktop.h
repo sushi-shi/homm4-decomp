@@ -54,9 +54,22 @@ public:
     // The text on the system's clipboard, or on one of the painter's own.
     virtual void setClipboard(const std::string& text) { m_clipboard = text; }
     virtual const std::string& clipboard() { return m_clipboard; }
+    // Bytes of the program's own on the same clipboard, under a type like
+    // "application/x-thing". They are empty if it holds something else.
+    virtual void setClipboardData(const std::string& type, const std::string& bytes)
+    {
+        m_clipboardType = type;
+        m_clipboardData = bytes;
+    }
+    virtual std::string clipboardData(const std::string& type)
+    {
+        return type == m_clipboardType ? m_clipboardData : std::string();
+    }
 
 protected:
     std::string m_clipboard;
+    std::string m_clipboardType;
+    std::string m_clipboardData;
 };
 
 class Desktop {

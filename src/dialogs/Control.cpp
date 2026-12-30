@@ -177,6 +177,12 @@ Image imageFrom15Bit(const u16* pixels, i32 width, i32 height, i32 pitch)
     return image;
 }
 
+void Button::setImage(Image image)
+{
+    m_image = std::move(image);
+    ++m_version;
+}
+
 void Picture::setImage(Image image)
 {
     m_image = std::move(image);

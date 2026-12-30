@@ -64,11 +64,12 @@ bool Canvas::hasCapture() const
     return Desktop::current().captured() == this;
 }
 
-void Canvas::movePointer(Point at, bool over)
+void Canvas::movePointer(Point at, bool over, u32 modifiers)
 {
     const bool left = m_over && !over;
     m_pointer = at;
     m_over = over;
+    m_modifiers = modifiers;
     if (over || hasCapture())
         onPointerMoved(at);
     if (left)

@@ -56,7 +56,8 @@ private:
         // Whether the list of a combo was open, and the item it scrolled to.
         bool wasOpen = false;
         i32 scrolledTo = -1;
-        // The item of a list that the pointer holds, -1 for none.
+        // The item of a list or the row of a table that the pointer holds, -1
+        // for none.
         i32 dragged = -1;
         SDL_Texture* texture = nullptr;
         u32 version = 0;
@@ -64,6 +65,7 @@ private:
         // the scroll bar that the pointer holds.
         Point pointer;
         bool isOver = false;
+        u32 modifiers = 0;
         float grip = 0;
     };
 

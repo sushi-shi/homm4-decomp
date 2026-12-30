@@ -101,6 +101,9 @@ public:
     Point pointer() const { return m_pointer; }
     // Whether the pointer is on the client area and nothing covers it there.
     bool isPointerOver() const { return m_over; }
+    // The keys Shift, Ctrl and Alt when the player last did something with the
+    // pointer. A canvas that has captured it hears of them as of a move.
+    u32 modifiers() const { return m_modifiers; }
 
     // The pointer is this canvas's alone, wherever it goes, until
     // releaseCapture, another canvas's capture or a dialog that opens.
@@ -113,9 +116,17 @@ public:
     virtual void onPaint(Drawing& drawing) = 0;
 
     // The player's. A button counts where the pointer is.
-    void movePointer(Point at, bool over);
-    void pressButton(MouseButton button, u32 modifiers = 0) { onButtonDown(button, modifiers); }
-    void releaseButton(MouseButton button) { onButtonUp(button); }
+    void movePointer(Point at, bool over, u32 modifiers = 0);
+    void pressButton(MouseButton button, u32 modifiers = 0)
+    {
+        m_modifiers = modifiers;
+        onButtonDown(button, modifiers);
+    }
+    void releaseButton(MouseButton button, u32 modifiers = 0)
+    {
+        m_modifiers = modifiers;
+        onButtonUp(button);
+    }
     // The left button goes down again soon after a click at the same place.
     void doubleClick() { onDoubleClick(); }
     // Towards the player is negative.
@@ -145,6 +156,7 @@ private:
     std::string m_tip;
     Point m_pointer;
     bool m_over = false;
+    u32 m_modifiers = 0;
 };
 
 }

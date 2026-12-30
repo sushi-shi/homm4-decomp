@@ -1021,6 +1021,9 @@ t_player::t_garrison_list const& t_player::get_garrisons() const
 	return m_garrisons;
 }
 
+// For ai_calculate_reserved_funds: the income of no day counts. The name is ours.
+static int const k_no_day = -1;
+
 VA(0x007e2ee0, 0x19b)
 void t_player::ai_start_turn(t_adventure_map& map)
 {
@@ -1062,7 +1065,7 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	}
 	ai_calculate_artifact_values();
 	ai_calculate_resource_demand(map.get_day());
-	ai_calculate_reserved_funds(-1);
+	ai_calculate_reserved_funds(k_no_day);
 }
 
 // Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes
@@ -1191,7 +1194,7 @@ void t_player::ai_calculate_reserved_funds(int day)
 
 	t_material_array funds = m_funds;
 
-	if (day != -1)
+	if (day != k_no_day)
 		funds += get_income(day);
 	m_ai_discretionary_funds = funds - m_ai_reserved_funds;
 

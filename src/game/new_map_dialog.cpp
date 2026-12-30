@@ -342,7 +342,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_multi_scenario_dialog> scenario_dialog
 			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, NULL);
 
-		if (scenario_dialog->run_modal() == 0)
+		if (scenario_dialog->run_modal() == t_multi_scenario_dialog::k_result_cancel)
 			return NULL;
 		dialog->close();
 		paint_windows();

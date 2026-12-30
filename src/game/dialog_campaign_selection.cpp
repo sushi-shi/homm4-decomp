@@ -299,7 +299,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 		}
 		else
 			create_default_player_setup_vector(m_file_header->get_map_header(0)).swap(m_player_setups);
-		m_modal_result = 1;
+		m_modal_result = k_result_begin;
 		close();
 	}
 	else

@@ -206,7 +206,7 @@ void t_scenario_dialog::begin_clicked(t_button* button)
 	if (m_voice_over)
 		m_voice_over->fade_out(true);
 	close();
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 }
 
 VA(0x00679200, 0x2f)

@@ -453,15 +453,15 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d start;
 	t_map_point_2d end;
 
-	start.row = k_combat_start_position[k_formation_loose][0][0].row;
-	start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-	                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+	start.row = k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].row;
+	start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].column,
+	                                          k_combat_start_position[k_formation_loose][k_combat_side_attacker][6].column, 0, 0,
 	                                          k_combat_random_path_start);
-	end.row = k_combat_start_position[k_formation_loose][1][0].row;
+	end.row = k_combat_start_position[k_formation_loose][k_combat_side_defender][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][1][0].column,
-	                                        k_combat_start_position[k_formation_loose][1][6].column, 0, 0,
+	end.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_defender][0].column,
+	                                        k_combat_start_position[k_formation_loose][k_combat_side_defender][6].column, 0, 0,
 	                                        k_combat_random_path_end);
 	cut_path(start, end, width);
 }
@@ -476,9 +476,9 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d start;
 		t_map_point_2d end;
 
-		start.row = k_combat_start_position[k_formation_loose][0][0].row;
-		start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-		                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+		start.row = k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].row;
+		start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][k_combat_side_attacker][0].column,
+		                                          k_combat_start_position[k_formation_loose][k_combat_side_attacker][6].column, 0, 0,
 		                                          k_combat_random_gate_path_start);
 		end.row = m_castle_row + k_wide_path_size / 2;
 		end.column = m_battlefield.get_gate_position().column + k_wide_path_size / 2;

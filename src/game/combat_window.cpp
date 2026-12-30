@@ -36,6 +36,7 @@
 #include "combat_creature_icon.h"
 #include "combat_escape_data.h"
 #include "combat_random_number_generator.h"
+#include "combat_side.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
 #include "combat_start_position.h"
@@ -308,7 +309,7 @@ namespace
 		t_combat_context*           m_context;
 		t_combat_window*            m_window;
 		bool                        m_is_garrison;
-		int                         m_dampener_bonuses[2];
+		int                         m_dampener_bonuses[k_combat_side_count];
 		t_combat_escape_data const* m_escape_data;
 		t_town_type                 m_town_type;
 		t_town_image_level          m_castle_level;
@@ -340,7 +341,7 @@ namespace
 		: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
 		  m_town_type(town_type), m_castle_level(castle_level)
 	{
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < k_combat_side_count; i++)
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 

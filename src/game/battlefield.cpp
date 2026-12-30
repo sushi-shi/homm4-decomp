@@ -57,6 +57,7 @@
 #include "combat_path_finder.h"
 #include "combat_reader.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "combat_sounds.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
@@ -440,8 +441,8 @@ t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defen
 	t_window* window = t_window::get_main_window();
 
 	m_view_size = compute_view_size_id(window->get_client_rect().bottom_right());
-	m_armies[0] = attacker;
-	m_armies[1] = defender;
+	m_armies[k_combat_side_attacker] = attacker;
+	m_armies[k_combat_side_defender] = defender;
 	initialize(seed);
 }
 
@@ -455,8 +456,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
-	m_armies[0] = context.get_attacker();
-	m_armies[1] = context.get_defender();
+	m_armies[k_combat_side_attacker] = context.get_attacker();
+	m_armies[k_combat_side_defender] = context.get_defender();
 	initialize(seed);
 	m_combat_window = window;
 	m_is_sea_battle = is_sea_battle;
@@ -480,7 +481,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 		town_type = k_town_none;
 	}
 	initialize_map(context, map, castle, preset_maps, town_type);
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
 		if (m_magic_dampener_bonus[i] < 0)
@@ -501,8 +502,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
 {
-	m_armies[0] = context.get_attacker();
-	m_armies[1] = context.get_defender();
+	m_armies[k_combat_side_attacker] = context.get_attacker();
+	m_armies[k_combat_side_defender] = context.get_defender();
 	initialize(seed);
 	m_combat_window = window;
 	m_is_sea_battle = is_sea_battle;
@@ -519,7 +520,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 			castle = get_castle(castle_level, town_type);
 	}
 	initialize_map(context, map, castle, preset_maps, town_type);
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_magic_dampener_bonus[i] = magic_dampener_bonus[i];
 		if (m_magic_dampener_bonus[i] < 0)
@@ -548,7 +549,7 @@ void t_battlefield::initialize(int seed)
 	m_action_is_announced = false;
 	m_waits_for_remote_action = false;
 	m_is_dialog_delay = false;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		m_players[i] = m_armies[i]->get_owner();
 		m_auto_combat[i] = false;
@@ -599,7 +600,7 @@ void t_battlefield::initialize(int seed)
 	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), k_normal_animation_speed, m_spell_cursor);
 
 	m_animation_count = 0;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		t_abstract_grail_data_source const& source = m_armies[i]->get_grail_data();
 
@@ -1779,7 +1780,8 @@ void t_battlefield::set_buttons()
 		m_combat_window->enable_all_buttons(false);
 		m_combat_window->show_cancel_spell_button(false);
 		if (m_state != k_combat_state_ended
-		    && ((m_combat_window->is_local(false) && m_auto_combat[0]) || (m_combat_window->is_local(true) && m_auto_combat[1])))
+		    && ((m_combat_window->is_local(false) && m_auto_combat[k_combat_side_attacker])
+		        || (m_combat_window->is_local(true) && m_auto_combat[k_combat_side_defender])))
 			m_combat_window->enable_auto_combat(true);
 		return;
 	}
@@ -3693,9 +3695,9 @@ void t_battlefield::select_next_creature()
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
 			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
-			if (m_used_town_gate[0])
+			if (m_used_town_gate[k_combat_side_attacker])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
-			else if (m_used_town_gate[1])
+			else if (m_used_town_gate[k_combat_side_defender])
 				m_combat_window->set_result(k_combat_result_defender_used_town_gate);
 			else if (!attacker_lives && !defender_lives)
 				m_combat_window->set_result(k_combat_result_both_lost);
@@ -4562,9 +4564,9 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	else
 		defender = !is_local;
 	if (attacker)
-		m_auto_combat[0] = enabled;
+		m_auto_combat[k_combat_side_attacker] = enabled;
 	if (defender)
-		m_auto_combat[1] = enabled;
+		m_auto_combat[k_combat_side_defender] = enabled;
 	set_buttons();
 	if (enabled)
 	{
@@ -4693,12 +4695,12 @@ void t_battlefield::end_combat()
 	t_combat_context*                context = m_combat_window->get_context();
 	t_creature_array*                losses = context->get_losses();
 	t_player**                       players = get_players();
-	t_counted_ptr<t_creature_stack>  leaders[2];
+	t_counted_ptr<t_creature_stack>  leaders[k_combat_side_count];
 	bool                             keeps_artifacts = context->keeps_artifacts();
 	t_creature_array**               armies = get_armies();
 
-	leaders[0] = &m_armies[0]->get_leader();
-	leaders[1] = &m_armies[1]->get_leader();
+	leaders[k_combat_side_attacker] = &m_armies[k_combat_side_attacker]->get_leader();
+	leaders[k_combat_side_defender] = &m_armies[k_combat_side_defender]->get_leader();
 	stop_music();
 	// Retail bug: the wands of those who have left by Town Gate, in m_escaped_creatures, are not
 	// filled. A wand that was used before begins the next combat with what was left. The artifacts
@@ -4723,7 +4725,7 @@ void t_battlefield::end_combat()
 		creature->record_losses(losses);
 		creature->update_original_army(armies);
 	}
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		if (players[i] == NULL || players[i]->is_computer())
 			m_armies[i]->consolidate();
@@ -4766,7 +4768,7 @@ void t_battlefield::end_combat()
 		run_result_scripts(*context, losses, result);
 		if (!map->is_game_over())
 		{
-			for (int i = 0; i < 2; i++)
+			for (int i = 0; i < k_combat_side_count; i++)
 			{
 				for (int place = 0; place < t_creature_array::k_size; place++)
 					(*armies[i])[place].clear_temporary_bonuses();
@@ -5441,7 +5443,7 @@ void t_battlefield::initialize_morale()
 	t_combat_creature_list::iterator position = m_creatures.begin();
 	t_combat_creature_list::iterator stop = m_creatures.end();
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < k_combat_side_count; i++)
 	{
 		m_original_hits[i] = 0;
 		m_morale_changes[i] = 0;
@@ -5459,22 +5461,22 @@ void t_battlefield::update_morale()
 {
 	t_combat_creature_list::iterator position = m_creatures.begin();
 	t_combat_creature_list::iterator stop = m_creatures.end();
-	int                              hits[2];
-	int                              losses[2];
+	int                              hits[k_combat_side_count];
+	int                              losses[k_combat_side_count];
 	int                              i;
 
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		hits[i] = 0;
 	for (; position != stop; position++)
 		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		losses[i] = 0;
 		if (hits[i] >= m_original_hits[i])
 			continue;
 		losses[i] = (hits[i] - m_original_hits[i]) * 10 / m_original_hits[i];
 	}
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		int change = losses[i] - losses[1 - i];
 
@@ -6252,17 +6254,17 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	if (version < k_battlefield_version_with_magic_dampener)
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 			m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
 	}
 	else
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 			m_magic_dampener_bonus[i] = get<unsigned char>(stream);
 	}
 	if (version < k_battlefield_version_with_sanctuary_limits)
 	{
-		bool                             has_sanctuary[2];
+		bool                             has_sanctuary[k_combat_side_count];
 		t_combat_creature_list::iterator position;
 
 		memset(has_sanctuary, 0, sizeof(has_sanctuary));
@@ -6271,7 +6273,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 			if ((*position)->is_active(k_spell_sanctuary))
 				has_sanctuary[(*position)->belongs_to_defender()] = true;
 		}
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 		{
 			if (has_sanctuary[i])
 			{
@@ -6287,7 +6289,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	}
 	else
 	{
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_combat_side_count; i++)
 		{
 			m_sanctuary_speeds[i] = get<int>(stream);
 			m_sanctuary_turns[i] = get<int>(stream);
@@ -6410,9 +6412,9 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	for (stationary_object = m_castle_objects.begin(); stationary_object != m_castle_objects.end(); ++stationary_object)
 		writer.write(*stationary_object);
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 		put<unsigned char>(stream, m_magic_dampener_bonus[i]);
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_combat_side_count; i++)
 	{
 		put<int>(stream, m_sanctuary_speeds[i]);
 		put<int>(stream, m_sanctuary_turns[i]);

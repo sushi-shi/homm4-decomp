@@ -5,6 +5,7 @@
 #ifndef COMBAT_START_POSITION_H
 #define COMBAT_START_POSITION_H
 
+#include "combat_side.h"
 #include "map_point_2d.h"
 
 // For each t_formation_type, for the attacker and for the defender, and for each place in the army:
@@ -33,6 +34,6 @@
 //     castle  row 25                             3
 //             row 36                 1                      5
 //             row 43  0                2                4                6
-extern t_map_point_2d const k_combat_start_position[][2][7];
+extern t_map_point_2d const k_combat_start_position[][k_combat_side_count][7];
 
 #endif

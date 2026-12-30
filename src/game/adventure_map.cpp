@@ -108,6 +108,10 @@ namespace
 {
 	int const k_gateway_type_count = 6;
 
+	// For what is not there. The names are ours.
+	int const k_no_saved_game_version = -1; // a new map
+	int const k_no_victory_timer = -1;      // no team has all towns
+
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
@@ -586,14 +590,14 @@ void t_adventure_map::initialize()
 	m_replay_object_caches = new t_adventure_object_cache_manager;
 	m_replay_caravan_caches = new t_caravan_cache_manager;
 	m_winning_team = k_no_team;
-	m_victory_timer = -1;
+	m_victory_timer = k_no_victory_timer;
 	m_cheater = false;
 	m_is_replay_map = false;
 	m_event_tick = 0;
 	m_is_neutral_turn = false;
 	m_danger_is_valid = false;
 	memset(m_spell_counts, 0, sizeof(m_spell_counts));
-	m_saved_game_version = -1;
+	m_saved_game_version = k_no_saved_game_version;
 	m_is_processing_new_day = false;
 	m_turn_time = 0;
 	m_password_protected = false;
@@ -2123,7 +2127,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		//
 		// Evidence: the Russian 1.0 writes 47, 2.2 writes 57.
 		m_standard_victory_condition = which_team_owns_all_towns() != k_no_team;
-		m_victory_timer = -1;
+		m_victory_timer = k_no_victory_timer;
 		m_winning_team = k_no_team;
 	}
 	else

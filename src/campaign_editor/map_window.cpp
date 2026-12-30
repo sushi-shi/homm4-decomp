@@ -701,7 +701,7 @@ namespace
 		return write(buffer, *m_data) && buffer.pubsync() != -1;
 	}
 
-	// The ground of a tile whose upper left corner on the screen is given.
+	// The outline of a tile whose upper left corner on the screen is given.
 	//
 	// Only its outline is drawn: of each column the first and the last pixel (o), and nothing of
 	// what is between them (.). A corner with a height stands that much higher than here:
@@ -823,7 +823,7 @@ namespace
 		return table[point.column][point.row];
 	}
 
-	// One of the two tiles beside an edge has an object on it. The ground has to stay flat there.
+	// One of the two tiles beside an edge is blocked. The ground has to stay flat there.
 	//
 	// The edge starts at the corner @ and goes in an even direction. k_offsets has the tiles on
 	// both sides of it, as what to add to the row and the column of the corner:

@@ -48,7 +48,7 @@ class t_campaign_window : public CWnd,
 public:
 	virtual ~t_campaign_window();
 
-	virtual int                 get_map_id() const = 0; // of the map that is shown, or -1
+	virtual int                 get_map_id() const = 0; // of the map that is shown, or k_no_map
 	virtual t_map_window*       get_map_window() = 0;
 	virtual t_map_window const* get_map_window() const = 0;
 	virtual void                on_minimize();
@@ -160,14 +160,14 @@ void t_campaign_window::on_campaign_map_properties()
 {
 	int map_id = get_map_id();
 
-	if (map_id != -1)
+	if (map_id != k_no_map)
 		m_doc_body.edit_map_properties(this, map_id);
 }
 
 VA(0x0048f390, 0x22)
 void t_campaign_window::on_update_campaign_map_properties(CCmdUI* command)
 {
-	command->Enable(get_map_id() != -1);
+	command->Enable(get_map_id() != k_no_map);
 }
 
 VA(0x0048f3c0, 0xbe)
@@ -243,14 +243,14 @@ t_single_scenario_campaign_window::t_single_scenario_campaign_window(CWnd* paren
 
 	if (!CreateEx(0, s_class_string, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_single_scenario_campaign_window>();
-	m_map_window = create_map_window(this, 0);
+	m_map_window = create_map_window(this, k_only_map);
 	GetClientRect(&rect);
 	m_map_window->MoveWindow(&rect);
 }
 
 int t_single_scenario_campaign_window::get_map_id() const
 {
-	return 0;
+	return k_only_map;
 }
 
 t_map_window* t_single_scenario_campaign_window::get_map_window()
@@ -327,7 +327,7 @@ private:
 	t_editor_campaign const&                   m_campaign;
 	t_owned_ptr<CTabCtrl>                      m_tab_control;
 	std::map<int, t_shared_ptr<t_map_window> > m_map_windows; // by the numbers of the maps
-	int                                        m_map_id;      // of the map that is shown, or -1
+	int                                        m_map_id;      // of the map that is shown, or k_no_map
 	t_map_window*                              m_map_window;
 	CFont                                      m_font;
 }; // SIZE(t_multi_scenario_campaign_window, 0x8c)
@@ -376,7 +376,7 @@ t_multi_scenario_campaign_window::t_multi_scenario_campaign_window(CWnd* parent,
                                                                    t_multi_scenario_campaign_doc_body& doc_body,
                                                                    int minimized_count)
 	: t_campaign_window(client, doc_body, minimized_count), m_doc_body(doc_body), m_campaign(doc_body.get_campaign()),
-	  m_map_id(-1), m_map_window(NULL)
+	  m_map_id(k_no_map), m_map_window(NULL)
 {
 	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 	CRect                rect;
@@ -418,7 +418,7 @@ void t_multi_scenario_campaign_window::select_map(int map_id)
 
 	t_map_window* window;
 
-	if (map_id != -1)
+	if (map_id != k_no_map)
 	{
 		int position = m_campaign.get_map_position(map_id);
 
@@ -499,7 +499,7 @@ void t_multi_scenario_campaign_window::add_map(int map_id)
 
 	insert_tab(map_id, m_campaign.get_map_position(map_id));
 	m_map_windows.insert(std::make_pair(map_id, window));
-	if (m_map_id == -1)
+	if (m_map_id == k_no_map)
 		get_client().on_map_selected(*this, map_id);
 }
 
@@ -519,7 +519,7 @@ void t_multi_scenario_campaign_window::on_add_scenario()
 {
 	int map_id = m_doc_body.create_map();
 
-	if (map_id != -1)
+	if (map_id != k_no_map)
 		get_client().on_map_selected(*this, map_id);
 }
 
@@ -532,7 +532,7 @@ void t_multi_scenario_campaign_window::on_campaign_properties()
 VA(0x004906c0, 0x12)
 void t_multi_scenario_campaign_window::on_export_scenario()
 {
-	if (m_map_id != -1)
+	if (m_map_id != k_no_map)
 		m_doc_body.export_map(m_map_id);
 }
 
@@ -541,7 +541,7 @@ void t_multi_scenario_campaign_window::on_import_scenario()
 {
 	int map_id = m_doc_body.import_map();
 
-	if (map_id != -1)
+	if (map_id != k_no_map)
 		get_client().on_map_selected(*this, map_id);
 }
 
@@ -569,7 +569,7 @@ void t_multi_scenario_campaign_window::on_map_properties_changed(int map_id)
 VA(0x00490780, 0x34)
 void t_multi_scenario_campaign_window::on_move_scenario_backward()
 {
-	if (m_map_id == -1)
+	if (m_map_id == k_no_map)
 		return;
 
 	int new_position = m_campaign.get_map_position(m_map_id) + 1;
@@ -581,7 +581,7 @@ void t_multi_scenario_campaign_window::on_move_scenario_backward()
 VA(0x004907c0, 0x26)
 void t_multi_scenario_campaign_window::on_move_scenario_forward()
 {
-	if (m_map_id == -1)
+	if (m_map_id == k_no_map)
 		return;
 
 	int new_position = m_campaign.get_map_position(m_map_id) - 1;
@@ -593,7 +593,7 @@ void t_multi_scenario_campaign_window::on_move_scenario_forward()
 VA(0x004907f0, 0x26)
 void t_multi_scenario_campaign_window::on_remove_scenario()
 {
-	if (m_map_id != -1)
+	if (m_map_id != k_no_map)
 		m_doc_body.remove_map(m_map_id);
 }
 
@@ -616,7 +616,7 @@ void t_multi_scenario_campaign_window::on_removing_map(int map_id)
 			new_map_id = m_campaign.get_map_id(position);
 		}
 		else
-			new_map_id = -1;
+			new_map_id = k_no_map;
 		get_client().on_map_selected(*this, new_map_id);
 	}
 	m_tab_control->DeleteItem(m_campaign.get_map_position(map_id));
@@ -633,7 +633,7 @@ void t_multi_scenario_campaign_window::on_tab_selected(NMHDR* header, LRESULT* r
 	m_tab_control->GetItem(selected_position, &item);
 	get_client().on_map_selected(*this, item.lParam);
 
-	int position = m_map_id != -1 ? m_campaign.get_map_position(m_map_id) : -1;
+	int position = m_map_id != k_no_map ? m_campaign.get_map_position(m_map_id) : -1;
 
 	if (m_tab_control->GetCurSel() != position)
 		m_tab_control->SetCurSel(position);
@@ -652,25 +652,25 @@ void t_multi_scenario_campaign_window::on_undo()
 
 void t_multi_scenario_campaign_window::on_update_export_scenario(CCmdUI* command)
 {
-	command->Enable(m_map_id != -1);
+	command->Enable(m_map_id != k_no_map);
 }
 
 VA(0x00490a70, 0x4d)
 void t_multi_scenario_campaign_window::on_update_move_scenario_backward(CCmdUI* command)
 {
-	command->Enable(m_map_id != -1 && m_campaign.get_map_position(m_map_id) < m_campaign.get_map_count() - 1);
+	command->Enable(m_map_id != k_no_map && m_campaign.get_map_position(m_map_id) < m_campaign.get_map_count() - 1);
 }
 
 VA(0x00490ac0, 0x34)
 void t_multi_scenario_campaign_window::on_update_move_scenario_forward(CCmdUI* command)
 {
-	command->Enable(m_map_id != -1 && m_campaign.get_map_position(m_map_id) > 0);
+	command->Enable(m_map_id != k_no_map && m_campaign.get_map_position(m_map_id) > 0);
 }
 
 VA(0x00490b00, 0x1d)
 void t_multi_scenario_campaign_window::on_update_remove_scenario(CCmdUI* command)
 {
-	command->Enable(m_map_id != -1);
+	command->Enable(m_map_id != k_no_map);
 }
 
 VA(0x00490b20, 0x12)

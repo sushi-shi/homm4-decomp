@@ -108,7 +108,7 @@ int t_editor_single_scenario_campaign::get_map_count() const
 VA(0x0056ead0, 0x5)
 int t_editor_single_scenario_campaign::get_map_id(int position) const
 {
-	return 0;
+	return k_only_map;
 }
 
 int t_editor_single_scenario_campaign::get_map_position(int map_id) const

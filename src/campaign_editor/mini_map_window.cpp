@@ -41,7 +41,7 @@ public:
 		m_renderer.reset();
 		m_document->get_body().remove_viewer(*this);
 		m_document = NULL;
-		m_map_id = -1;
+		m_map_id = k_no_map;
 		m_adventure_map = NULL;
 		Invalidate(FALSE);
 		UpdateWindow();
@@ -158,7 +158,7 @@ DWORD const t_mini_map_inner_window::k_extended_style = WS_EX_CLIENTEDGE;
 
 VA(0x005fe7f0, 0x1a1)
 t_mini_map_inner_window::t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client)
-	: m_window(window), m_client(client), m_document(NULL), m_map_id(-1), m_adventure_map(NULL), m_is_dragging(false)
+	: m_window(window), m_client(client), m_document(NULL), m_map_id(k_no_map), m_adventure_map(NULL), m_is_dragging(false)
 {
 	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 

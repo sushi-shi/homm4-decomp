@@ -218,7 +218,7 @@ public:
 	virtual void save(std::streambuf& stream, std::string const& name);
 
 	void add_viewer(t_multi_scenario_campaign_doc_body_viewer& viewer);
-	// The functions that add a map ask for it, and return its number, or -1.
+	// The functions that add a map ask for it, and return its number, or k_no_map.
 	int                                     create_map();
 	void                                    edit_campaign_properties(CWnd* parent);
 	void                                    export_map(int map_id);

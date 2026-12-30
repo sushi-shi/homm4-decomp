@@ -1186,7 +1186,7 @@ void t_main_frame::on_activated(t_campaign_view& view, bool activated)
 
 		int map_id = view.get_map_id();
 
-		if (map_id != -1)
+		if (map_id != k_no_map)
 			show_map(view, map_id);
 		else
 			clear_map();
@@ -1327,7 +1327,7 @@ void t_main_frame::on_map_selected(t_campaign_view& view, int map_id)
 	view.select_map(map_id);
 	if (&view == m_view)
 	{
-		if (map_id != -1)
+		if (map_id != k_no_map)
 			show_map(view, map_id);
 		else
 			clear_map();

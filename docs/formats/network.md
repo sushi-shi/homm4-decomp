@@ -23,20 +23,21 @@ in pieces, first    1:u8   packed size:u32   unpacked size:i32   zlib data, up t
 ```
 
 ```text
- message       number:i32   fields                                     what the game writes and reads
-                  |
-                  |  zlib, the best packing
-                  v
- stream        78 DA ............................
-               |               |              |
-               v               v              v
- packets       1 size size z   1 z            1 z                      first 9 bytes and the payload, then 1 and the payload
+ message    | number:i32 | fields ...                          |     what the game writes and reads
+                              |
+                              |  zlib, its best packing
+                              v
+ stream     | 78 DA ...                                        |
+              |                      |                   |
+              v                      v                   v
+ packets    | 1 | size | size | payload |   | 1 | payload |   | 1 | what is left |
+             <----- 9 ------->               1                 1                      bytes in front
 
- "Hello" in the setup
- message       06 00 00 00   05 00 "Hello"                             11 bytes
- stream        78 DA 63 63 60 60 60 65 F0 48 CD C9 C9 07 00 05 F7 02 00                19 bytes
- in pieces     01   13 00 00 00   0B 00 00 00   stream                 28 bytes, one packet
- in one piece  00   0B 00 00 00   stream                               24 bytes, only in the running game
+ "Hello" in the setup, in pieces, and in the running game, in one piece
+ message     06 00 00 00   05 00 "Hello"         11 bytes       06 00 00 00   05 00 "Hello"   00       12 bytes
+ packet      01   13 00 00 00   0B 00 00 00                     00   0C 00 00 00
+             78 DA 63 63 60 60 60 65 F0 48                      78 DA 63 63 60 60 60 65 F0 48
+             CD C9 C9 07 00 05 F7 02 00          28 bytes       CD C9 C9 67 00 00 07 F7 02 00          25 bytes
 ```
 
 A map that is packed to 1,000 bytes needs three packets with a payload of 450: 9 + 450, 1 + 450 and 1 + 100 bytes.

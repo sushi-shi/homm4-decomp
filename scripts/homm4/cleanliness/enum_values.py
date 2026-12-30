@@ -3,12 +3,16 @@
 
     build/shared/values/ (enum_sites.py) ------+--> homm4 enums --by-value, --value N, --duplicates, --cross-file, --mixed
     the texts, for the lines that are shown ---+--> build/gen/enums/     names.tsv, places.tsv, numbers.tsv
+    config/reviews/value-places.tsv <--> homm4 enums --write             what somebody decided about each place
 
 A place is a destination: a member, a parameter, a result, a variable, an array. A value and a place together make a group, with the
 names and the bare numbers that bring this value there. A domain is an enumeration, or the constants or the macros of one scope of a
 file. Two things are leads: names of two domains in a group, and a name beside a bare number. Neither is a proof.
 
-Every bare number is counted once, by CLASSES, also a 0 and a 1. Nothing is left out for being small or for having a review.
+Every bare number is counted once, by CLASSES, also a 0 and a 1. Nothing is left out for being small or for having a verdict.
+
+A row of the table is a place with one value: the names that bring it there, how many bare numbers do, the verdict and why. The last two
+are written by hand. A place that gets another name or one more bare number after its verdict becomes `check`, which counts as none.
 """
 from __future__ import annotations
 
@@ -20,10 +24,29 @@ from functools import cache
 from typing import NamedTuple
 
 from homm4.cleanliness import enum_sites, scan
-from homm4.core import cpp_tokens, image, tsv
+from homm4.core import cpp_tokens, image, tables, tsv
 from homm4.core.project import ROOT
 
 REPORTS = ROOT / image.path("build/gen/enums")
+TABLE = ROOT / image.path("config/reviews/value-places.tsv")
+#: What somebody decided about the bare numbers of a place.
+VERDICTS = {
+    "named": "each has its name now, or there was none without one",
+    "partly": "some have it; why says what keeps the others",
+    "no name": "a kind of thing for which there is no name; why says what the value means",
+    "type": "an int that should be an enumeration; why has the witness",
+    "original": "a name fits, but with it a function is not the original's",
+    "number": "a counter, an id, a flag, a start value",
+    "amount": "how many, how much, how long",
+    "geometry": "a place or a size on the screen or on the map",
+    "length": "the elements of an array",
+    "version": "of a file or a part of it, without a name",
+    "index": "a place in a list",
+    "arithmetic": "part of a calculation",
+    "transport": "the place carries anything",
+    "coincidence": "the name that has this value there means something else",
+}
+UNDECIDED = ("", "check")
 #: A place that takes values of more domains than this says nothing about any of them: a general argument of a dialog.
 TRANSPORT = 6
 SMALL = (-1, 0, 1, 2, 3)
@@ -148,6 +171,23 @@ class Values:
         self.members = defaultdict(set)                     # (domain, value) -> names
         for usr, name in self.names.items():
             self.members[name.domain, name.value].add(usr)
+        self.labels = self.told_apart()                     # place -> how it is called
+
+    def told_apart(self) -> dict[str, str]:
+        """`local draw::count` is a name of several functions: then the file stands behind it, and `#2` for the next one in the file."""
+        first, called = {}, defaultdict(list)
+        for (key, _), group in self.groups.items():
+            place = min(site[:3] for sites in (group.numbers, *group.names.values()) for site in sites)
+            first[key] = min(place, first.get(key, place))
+        for key in first:
+            called[self.describe(key)].append(key)
+        labels, count = {}, Counter()
+        for text, keys in called.items():
+            for key in sorted(keys, key=first.get):
+                label = text if len(keys) == 1 else f"{text} in {first[key][0].rpartition('/')[2]}"
+                count[label] += 1
+                labels[key] = label if count[label] == 1 else f"{label}#{count[label]}"
+        return labels
 
     def final(self, key: str) -> str:
         """The place that this one is only another name of."""
@@ -165,6 +205,9 @@ class Values:
     # what a place is ----------------------------------------------------------------------------------------------------
 
     def show(self, key: str) -> str:
+        return self.labels[key]
+
+    def describe(self, key: str) -> str:
         base, *behind = key.split("\t")
         what, text, *_ = self.shown[base]
         if not behind:
@@ -307,7 +350,80 @@ def write(values: Values, leads: list[Group]) -> None:
     tsv.write(REPORTS / "numbers.tsv", ["file", "line", "column", "value", "text", "class", "place", "source"], found)
 
 
-def show_group(values: Values, group: Group) -> None:
+def reviewed(values: Values, leads: list[Group]) -> tuple[list[tuple], dict[tuple, tuple[str, str]], list[str]]:
+    """The rows of the table, (place, value) -> verdict and why, and a line for each verdict that became `check` or lost its place. One that
+    is named goes silently: the place has one name now and no bare number."""
+    old = {(row["place"], int(row["value"])): row for row in tables.rows(TABLE)}
+    for (place, value), row in old.items():
+        if row["verdict"] not in (*UNDECIDED, *VERDICTS):
+            raise SystemExit(f"[enums] {TABLE.relative_to(ROOT)}: {place} = {value}: {row['verdict']!r} is none of {', '.join(VERDICTS)}")
+    here = {(values.show(group.key), group.value) for group in leads}
+    moved = defaultdict(list)                               # another place of the same name came or went, and the file behind it with it
+    for (place, value), row in old.items():
+        if (place, value) not in here:
+            moved[re.sub(r" in [\w.]+(#\d+)?$", "", place), value].append(row)
+    rows, found, lines = [], {}, []
+    for group in leads:
+        place = values.show(group.key), group.value
+        names, bare = sorted({values.names[usr].name for usr in group.names}), len({site[:3] for site in group.numbers})
+        row = old.get(place)
+        if row is None and len(moved[values.describe(group.key), group.value]) == 1:
+            row = moved[values.describe(group.key), group.value].pop()
+        verdict, why = (row["verdict"], row["why"]) if row else ("", "")
+        if verdict not in UNDECIDED:
+            changes = [f"{name} is new" for name in names if name not in row["names"].split()]
+            if bare > int(row["bare"]):
+                changes.append(f"{bare} bare number{'s' * (bare > 1)} instead of {row['bare']}")
+            if changes:
+                why = f"{', '.join(changes)}; it was {verdict}{': ' * bool(why)}{why}"
+                verdict = "check"
+                lines.append(f"{place[0]} = {place[1]}: {why}")
+        found[group.key, group.value] = verdict, why
+        rows.append((*place, " ".join(names) or "-", bare, verdict, why))
+    lines += [f"{row['place']} = {row['value']} is gone; its verdict was {row['verdict']}{': ' * bool(row['why'])}{row['why']}"
+              for group in moved.values() for row in group if row["verdict"] not in (*UNDECIDED, "named")]
+    return sorted(rows), found, lines
+
+
+def write_table(rows: list[tuple]) -> None:
+    banner = (f"Written by `{image.command()} enums --write`: every place that gets a bare number, or one value by names of two domains,\n"
+              "docs/cleanup/enums-constants.md. Only `verdict` and `why` are written by hand, and the command keeps them.\n"
+              "Empty: nobody has decided. `check`: another name or one more bare number came after the verdict.")
+    tsv.write(TABLE, ["place", "value", "names", "bare", "verdict", "why"], rows, banner)
+
+
+def tally(verdicts: list[str]) -> str:
+    counts = Counter(verdicts)
+    judged = sum(count for verdict, count in counts.items() if verdict not in UNDECIDED)
+    return (f"{judged:,} judged, {counts['']:,} without a verdict, {counts['check']:,} to check"
+            + "".join(f"{', ' if at else ': '}{count:,} {verdict}" for at, (verdict, count) in
+                      enumerate((verdict, count) for verdict, count in counts.most_common() if verdict not in UNDECIDED)))
+
+
+def open_places() -> int:
+    """The places without a verdict, one line for each."""
+    values = Values()
+    leads = values.leads()
+    _, verdicts, _ = reviewed(values, leads)
+    for group in leads:
+        verdict, why = verdicts[group.key, group.value]
+        if verdict in UNDECIDED:
+            sites = sorted(group.numbers) or sorted(site for found in group.names.values() for site in found)
+            print(f"{values.show(group.key)} = {group.value}: {len(group.numbers)} bare; {sites[0].place()}" + f"; {why}" * bool(why))
+    print(f"[enums] {len(leads):,} places: {tally([verdict for verdict, _ in verdicts.values()])}")
+    return 0
+
+
+def rewrite() -> None:
+    values = Values()
+    rows, _, lines = reviewed(values, values.leads())
+    for line in lines:
+        print(f"[enums] {line}", file=sys.stderr)
+    write_table(rows)
+    print(f"[enums] {TABLE.relative_to(ROOT)}: {len(rows):,} places: {tally([row[4] for row in rows])}")
+
+
+def show_group(values: Values, group: Group, verdict: tuple[str, str] = ("", "")) -> None:
     def sites(found: set[Site]) -> None:
         tables = Counter(site.file for site in found if site.role == "table")
         for file, count in sorted(tables.items()):
@@ -318,7 +434,8 @@ def show_group(values: Values, group: Group) -> None:
             print(f"        {file}:{line}  {role}{' in an assert' * asserted}  {lines(file)[line - 1].strip()}")
 
     nature = values.nature(group.key)
-    print(f"{group.files():3} files  {group.value}  {values.show(group.key)}" + f"  [{nature}]" * (nature != "kind"))
+    print(f"{group.files():3} files  {group.value}  {values.show(group.key)}" + f"  [{nature}]" * (nature != "kind")
+          + (f"  {verdict[0]}{': ' * bool(verdict[1])}{verdict[1]}" if verdict[0] else "  no verdict"))
     for usr, found in sorted(group.names.items(), key=lambda row: values.names[row[0]]):
         print(f"    {values.names[usr].name}  {values.names[usr].domain}")
         sites(found)
@@ -347,27 +464,32 @@ def run(args) -> int:
     write(values, leads)
     if values.errors:
         print(f"[enums] clang refuses {len(values.errors)} places: {', '.join(sorted(values.errors)[:3])}", file=sys.stderr)
-    if args.cross_file or args.mixed or args.min_files is not None:
-        return show_places(values, leads, args)
-    return show_values(values, leads, args)
+    _, verdicts, _ = reviewed(values, leads)
+    leads.sort(key=lambda group: verdicts[group.key, group.value][0] not in UNDECIDED)          # what nobody has judged first
+    if args.cross_file or args.mixed or args.place or args.min_files is not None:
+        return show_places(values, leads, verdicts, args)
+    return show_values(values, leads, verdicts, args)
 
 
-def show_places(values: Values, leads: list[Group], args) -> int:
-    least = 2 if args.min_files is None else args.min_files
+def show_places(values: Values, leads: list[Group], verdicts: dict[tuple, tuple[str, str]], args) -> int:
+    least = args.min_files if args.min_files is not None else 1 if args.place else 2
     leads = [group for group in leads if group.files() >= least and (not args.value or group.value in args.value)
-             and (not args.mixed or values.mixed(group))]
+             and (not args.mixed or values.mixed(group)) and (not args.place or args.place in values.show(group.key))
+             and (not args.open or verdicts[group.key, group.value][0] in UNDECIDED)]
     if args.json:
-        print(json.dumps([record(values, group) for group in leads], indent=1))
+        print(json.dumps([record(values, group) | dict(zip(("verdict", "why"), verdicts[group.key, group.value])) for group in leads],
+                         indent=1))
         return 0
     if args.summary:
         spread(values, leads)
     else:
         for group in leads:
-            show_group(values, group)
+            show_group(values, group, verdicts[group.key, group.value])
     natures = Counter(values.nature(group.key) for group in leads)
     small = sum(group.value in SMALL for group in leads)
     print(f"[enums] {len(leads)} places in {least} or more files, {small} of them with a value from -1 to 3: "
           + ", ".join(f"{count} {nature}" for nature, count in natures.most_common()))
+    print(f"[enums] {tally([verdicts[group.key, group.value][0] for group in leads])}")
     return 0
 
 
@@ -388,7 +510,7 @@ def spread(values: Values, leads: list[Group]) -> None:
         print(f"  {what:<44}" + "".join(f"{counts[what][step]:>12,}" for step in steps) + f"{sum(counts[what].values()):>8,}")
 
 
-def show_values(values: Values, leads: list[Group], args) -> int:
+def show_values(values: Values, leads: list[Group], verdicts: dict[tuple, tuple[str, str]], args) -> int:
     known, places, bare = values.known(), defaultdict(list), defaultdict(list)
     for group in leads:
         places[group.value].append(group)
@@ -422,13 +544,15 @@ def show_values(values: Values, leads: list[Group], args) -> int:
                             print(f"        {file}:{line}  {lines(file)[line - 1].strip()}")
                 for group in places[row["value"]]:
                     if group.names:
-                        show_group(values, group)
+                        show_group(values, group, verdicts[group.key, group.value])
     if not args.value:
         table(values)
     print(f"[enums] {len(rows)} values with {sum(len(row['names']) for row in rows):,} names, "
           f"{sum(row['domains'] > 1 for row in rows)} of them named in more than one domain, and {sum(row['bare'] for row in rows):,} bare "
           f"numbers; at {sum(row['two domains meet'] for row in rows)} places two domains bring the same value, at "
           f"{sum(row['a name meets a number'] for row in rows)} a name and a bare number")
+    print(f"[enums] {sum(len(places[value]) for value in shown):,} places: "
+          f"{tally([verdicts[group.key, group.value][0] for value in shown for group in places[value]])}")
     if not args.value:
         print(f"[enums] {unseen(values)} numbers stand where clang shows none; {len(values.unknown)} constants get their value in the "
               f"running program. {REPORTS.relative_to(ROOT)}/ has names.tsv, places.tsv and numbers.tsv")

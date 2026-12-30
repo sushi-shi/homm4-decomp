@@ -2,8 +2,9 @@
 
   homm4 enums                    how many there are, how many a witness names, and how many have a verdict
   homm4 enums NAME...            the rows of these enumerations, by the last part of the name or by one of the values
-  homm4 enums --open             the rows without a verdict
-  homm4 enums --write            the rows into config/reviews/enums.tsv; --image editor: config/reviews/editor/enums.tsv
+  homm4 enums --open             the rows without a verdict, then the places without one (below)
+  homm4 enums --write            the rows into config/reviews/enums.tsv, the places into config/reviews/value-places.tsv; with
+                                 --image editor into config/reviews/editor/
 
 By value, over all enumerators, constants, macros and bare numbers (enum_values.py):
 
@@ -14,6 +15,8 @@ By value, over all enumerators, constants, macros and bare numbers (enum_values.
                                  bare number or by names of two domains
   homm4 enums --mixed            of these the ones where a bare number stands and a name is there for it
   homm4 enums --min-files N      so many files instead of two; with 1 also what stands in one file
+  homm4 enums --place TEXT       the places with this text in their name, `m_modal_result`
+  ... --open                     of the places only those without a verdict; without --open they come first
   ... --summary                  the counts alone; --json: everything
 
     build/shared/debt/ (scan.py)    every enumeration with its values --+
@@ -54,7 +57,7 @@ from homm4.core.project import ROOT
 
 TABLE = ROOT / image.path("config/reviews/enums.tsv")
 VERDICT = re.compile(r"canonical|retain|constant|unresolved|check|reuse [\w:{}#-]+")
-UNDECIDED = ("", "check")
+UNDECIDED = enum_values.UNDECIDED
 OURS, NAMELESS = "ours", "no name"
 #: Another block has so many of the words of this one, or this one so many of its.
 ALIKE = 0.5
@@ -152,17 +155,18 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", nargs="*")
     parser.add_argument("--open", action="store_true")
-    parser.add_argument("--write", action="store_true", help=f"write {TABLE.relative_to(ROOT)}")
+    parser.add_argument("--write", action="store_true", help=f"write {TABLE.relative_to(ROOT)} and {enum_values.TABLE.name} beside it")
     by_value = parser.add_argument_group("by value")
     by_value.add_argument("--by-value", action="store_true")
     by_value.add_argument("--value", action="append", type=lambda text: int(text, 0), metavar="N")
     for option in ("--duplicates", "--cross-file", "--mixed"):
         by_value.add_argument(option, action="store_true")
     by_value.add_argument("--min-files", type=int, metavar="N")
+    by_value.add_argument("--place", metavar="TEXT")
     for option in ("--summary", "--json"):
         by_value.add_argument(option, action="store_true")
     args = parser.parse_args(argv)
-    if args.by_value or args.value or args.duplicates or args.cross_file or args.mixed or args.min_files is not None:
+    if args.by_value or args.value or args.duplicates or args.cross_file or args.mixed or args.place or args.min_files is not None:
         return enum_values.run(args)
     blocks = every()
     rows, lines = reviewed(blocks)
@@ -176,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         for file, name, _, proof, leads, verdict, _ in rows:
             if verdict in UNDECIDED:
                 print(f"{file}: {name}: {proof}; {leads}")
+        enum_values.open_places()
     for line in lines:
         print(f"[enums] {line}", file=sys.stderr)
     if args.write:
@@ -183,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
                   "Only `verdict` and `why` are written by hand, and the command keeps them. verdict: canonical, retain, constant,\n"
                   "unresolved, reuse ENUM. Empty: nobody has decided. `check`: the values changed after the verdict.")
         tsv.write(TABLE, ["file", "enum", "values", "proof", "leads", "verdict", "why"], rows, banner)
+        enum_values.rewrite()
     if not args.name and not args.open:
         proofs = Counter(block.proof if block.proof in (OURS, NAMELESS) else "proven" for block in blocks)
         judged = sum(row[5] not in UNDECIDED for row in rows)

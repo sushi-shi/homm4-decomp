@@ -129,6 +129,39 @@ about every unit, a minute for the game and five for the editor; after that only
 **The small values count like the others.** A 0, 1, 2 or 3 is a kind as often as a 7, so nothing is left out for being small, and the
 table of `--summary` has a column for each of them. `homm4 debt` shows bare numbers from 3 on only.
 
+### The verdict on each place
+
+[config/reviews/value-places.tsv](../../config/reviews/value-places.tsv) has a row for every place with one of its values, and
+[the editor's table](../../config/reviews/editor/value-places.tsv) those with a place in its own files: the place, the value, the names
+that bring it there, how many bare numbers do, the verdict and why. A row has no line of a file, so that it stays when the source is
+edited. Where two functions have the same name, the file stands behind the place, and `#2` for the second one there.
+
+| Verdict | The bare numbers of the place |
+| --- | --- |
+| `named` | there are none; names of several domains meet here, and that is right |
+| `partly` | some have their name now, and `why` says what keeps the others |
+| `no name` | they are a kind of thing for which there is no name. `why` says what the value means, from the code |
+| `type` | the place is an `int` and should be an enumeration |
+| `original` | a name fits, but with it a function is not the original's |
+| `version` | a version of a file or of a part of it, and what came with it has no name |
+| `number`, `amount`, `geometry`, `length`, `index`, `arithmetic` | they are no kind of thing |
+| `transport` | the place carries anything |
+| `coincidence` | the name that has this value there means something else |
+
+`homm4 enums --write` writes both this table and that of the enumerations, and keeps `verdict` and `why`, which are written by hand. If
+another name or one more bare number comes to a place after its verdict, it becomes `check` and tells what changed. A place whose numbers
+all got the name of one domain leaves the table. `homm4 enums --open` prints what has no verdict, and the other commands show it first:
+
+```sh
+homm4 enums --place m_modal_result      # the places with this text in their name, with each line of the source
+homm4 enums --cross-file --open         # of the places in two files or more those without a verdict
+homm4 enums --by-value --summary        # also how many places have which verdict
+```
+
+On 30 December 2026 all 7,467 places of both programs were read, and 530 numbers got their names. So a number that stays bare has been asked
+for its meaning. `no name` is the list to begin with when somebody looks for a kind of thing that the authors must have had a word
+for: `grep -P '\tno name\t' config/reviews/value-places.tsv`.
+
 Equal numbers prove nothing here either. Two dialogs may both give a 1 back and mean different things. Look at who makes the value and who
 reads it. Read a name in an assert as proven only where the debug map has the text.
 

@@ -262,7 +262,8 @@ ask for 13 to 40 in front of `get_alignment_name`. So `town_properties` lacks 20
 versions: four editors, linked in April, June, September and December 2002, have the same two frames. What is missing has no static objects, since the
 numbers 14 and 16 of the guards are those of October 2002 and fit their places in `.bss`. Of the headers that `skill_properties` and
 `artifact_properties` read beside the same ones, `string_pair.h` or `pointer_cache.h` alone would do, but so would `<algorithm>`, `<bitset>`
-and about a third of all headers. Nothing in the unit uses one of them, so none is in the source.
+and about a third of all headers. Nothing in the unit uses one of them, so none is in the source. `<map>` and `<vector>` in the common header would do it
+for both functions and leave every other function of both programs as it is ([the calculation](../vc6/counters.md#which-headers-could-be-missing)).
 
 `set_requirements` 0x853f00 and `set_properties` 0x853850 have our code in Complete, in 1.0, in 1.1 and in the editor. Only the Chinese
 edition asks for more names in front, 7, 8 or 32, and it takes the same number for both. One form gives 7: `external_string.h` with

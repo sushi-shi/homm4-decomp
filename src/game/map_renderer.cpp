@@ -173,6 +173,13 @@ namespace
 		init();
 	}
 
+	inline t_shroud_bitmap const& get_shroud_texture()
+	{
+		static t_shroud_bitmap instance;
+
+		return instance;
+	}
+
 	t_bitmap_layer const& find(t_bitmap_group const& group, char const* name)
 	{
 		t_bitmap_layer const* layer = group.find(name);
@@ -714,13 +721,6 @@ namespace
 			dest_line = dest.advance_line(dest_line);
 			source_line = src.advance_line(source_line);
 		}
-	}
-
-	inline t_shroud_bitmap const& get_shroud_texture()
-	{
-		static t_shroud_bitmap instance;
-
-		return instance;
 	}
 
 	// Moves what the rectangle holds by the given distance. What was there before

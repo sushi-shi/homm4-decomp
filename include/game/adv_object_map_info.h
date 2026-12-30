@@ -19,6 +19,10 @@ class t_town;
 
 enum t_town_image_level : i32;
 
+// The number of a player in the list of the map, where there is none: the owner of what no player
+// owns, or the next human player if there is no other. k_player_none is a color.
+i32 const k_no_player_number = -1;
+
 class t_adv_object_map_info
 {
 public:

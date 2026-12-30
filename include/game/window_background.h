@@ -1,4 +1,17 @@
 // A window with a frame around it.
+//
+// Nine pictures make it for every size. Those of the edges are repeated from the left or from the
+// top, and the last one is cut off where the corner begins.
+//
+//      +-------------+--------+--------+----+--------------+
+//      |  top_left   |  top   |  top   | to |  top_right   |
+//      +-------------+--------+--------+----+--------------+
+//      |    left     |                      |    right     |
+//      +-------------+  background, across  +--------------+
+//      |    left     |  and down            |    right     |
+//      +-------------+--------+--------+----+--------------+
+//      | bottom_left | bottom | bottom | bo | bottom_right |
+//      +-------------+--------+--------+----+--------------+
 #ifndef WINDOW_BACKGROUND_H
 #define WINDOW_BACKGROUND_H
 
@@ -12,11 +25,17 @@ class t_button;
 class t_window_background : public t_window
 {
 public:
+	enum t_result : i32 // of the buttons that a key presses
+	{
+		k_result_cancel, // Escape
+		k_result_ok      // Enter
+	};
+
 	t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_window* parent);
 	t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_screen_rect const& rect, t_window* parent);
 
-	// The button closes the window with that result. Escape presses the button with the result 0
-	// and enter the one with 1.
+	// The button closes the window with that result. Escape presses the button with k_result_cancel
+	// and Enter the one with k_result_ok.
 	void add_close_button(t_button* button, i32 result);
 	void close_click(t_button* button);
 	void close_click_result(t_button* button, i32 result);

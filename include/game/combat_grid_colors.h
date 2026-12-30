@@ -5,6 +5,14 @@
 #include "fixed_ints.h"
 #include "terrain_type.h"
 
+// The two kinds of squares, like those of a chessboard.
+enum t_grid_square_kind : i32
+{
+	k_odd_squares,
+	k_even_squares,
+	k_square_kind_count
+};
+
 struct t_combat_grid_color
 {
 	bool           is_transparent;
@@ -14,7 +22,7 @@ struct t_combat_grid_color
 struct t_combat_grid_colors
 {
 	i32                 alpha; // 0 to 15
-	t_combat_grid_color colors[2]; // of the odd and of the even cells, like a chessboard
+	t_combat_grid_color colors[k_square_kind_count];
 };
 
 t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool on_bridge);

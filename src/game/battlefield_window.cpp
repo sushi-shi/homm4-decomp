@@ -568,12 +568,12 @@ void t_battlefield_window::show_combat_grid(bool show)
 		t_combat_grid_colors const& colors = get_combat_grid_colors(terrain, location.on_bridge);
 		i32                         size = m_battlefield->get_size();
 		t_combat_area_shader_map    map(size);
-		u8               color_numbers[2];
+		u8               color_numbers[k_square_kind_count];
 
-		for (u32 i = 0; i < 2; i++)
+		for (u32 i = 0; i < k_square_kind_count; i++)
 		{
 			if (colors.colors[i].is_transparent)
-				color_numbers[i] = 0;
+				color_numbers[i] = t_combat_area_shader_map::k_no_color;
 			else
 				color_numbers[i] = map.add_color(colors.colors[i].color);
 		}

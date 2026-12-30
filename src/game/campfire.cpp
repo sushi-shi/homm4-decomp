@@ -25,7 +25,7 @@ t_campfire::t_campfire(t_stationary_adventure_object const& object)
 	: t_stationary_adventure_object(object)
 {
 	m_gold = random(3, 5) * 100;
-	m_material.material = random(1, k_gems);
+	m_material.material = random(k_wood, k_gems);
 	m_material.amount = m_gold / 100;
 	if (m_material.material <= k_ore)
 		m_material.amount *= 2;

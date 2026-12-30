@@ -37,6 +37,9 @@ extern std::ofstream g_network_receive_log;
 i32 const k_network_connected = 0;
 i32 const k_network_invalid_password = 0x80158410;
 
+// The number of an operation that DirectPlay goes on with after the call, while none runs.
+u32 const k_no_async_operation = 0;
+
 class t_network_peer
 {
 public:

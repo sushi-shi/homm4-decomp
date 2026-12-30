@@ -14,7 +14,7 @@ namespace
 }
 
 t_editor_timed_event::t_editor_timed_event()
-	: t_editor_named_event(k_default_timed_event_name_str), m_first_occurrence(1), m_recurrence_interval(0)
+	: t_editor_named_event(k_default_timed_event_name_str), m_first_occurrence(1), m_recurrence_interval(k_never_recurs)
 {
 }
 

@@ -16,11 +16,15 @@ class t_battlefield;
 class t_compound_object_model;
 class t_object_segment;
 
+// The numbers of the objects of a battlefield begin with 1.
+i32 const k_no_stationary_object_id = 0;
+
 class t_stationary_combat_object : public t_abstract_combat_object, public t_idle_processor
 {
 public:
 	t_stationary_combat_object(t_battlefield& battlefield) // for a saved game
-		: t_abstract_combat_object(&battlefield), t_idle_processor(1, k_minimum_idle_delay), m_battlefield(battlefield), m_id(0)
+		: t_abstract_combat_object(&battlefield), t_idle_processor(1, k_minimum_idle_delay), m_battlefield(battlefield),
+		  m_id(k_no_stationary_object_id)
 	{
 	}
 	t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& cache, bool has_id);

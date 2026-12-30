@@ -31,6 +31,10 @@ protected:
 	}
 };
 
+// The numbers of no map and of the only map of a single scenario.
+i32 const k_no_map = -1;
+i32 const k_only_map = 0;
+
 // A map keeps its number for as long as it is in the campaign; its position is its place in the
 // order in which the maps are played.
 class t_editor_campaign : private t_uncopyable

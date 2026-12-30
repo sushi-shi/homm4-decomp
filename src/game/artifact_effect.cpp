@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string.h>
 
+#include "artifact_combination.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
 #include "artifact_props.h"
@@ -127,6 +128,30 @@ bool t_artifact_effect::accept(t_artifact_effect_visitor& visitor)
 	return visitor.visit(*this);
 }
 
+// How an effect stands in a file, behind the byte with its kind that the artifact writes:
+//
+//      +--------+---+--------------+-------- - -
+//      | target | 0 |    amount    | the part of the class
+//      +--------+---+--------------+-------- - -
+//          1      1         4        bytes
+//
+//      t_aligned_bonus_base        alignment 1, hit points 2, speed 1
+//      t_movement                  land 1, sea 1
+//      t_combat                    melee 1, ranged 1
+//      t_creature_growth           4 for each of 4 levels
+//      t_fragment                  artifact 2, count 1
+//      t_damage_bonus_base         melee 1, ranged 1, additional bonus 2, levels 1, type 1
+//      t_income                    4 for each of 7 materials
+//      t_single_spell              spell 2, the same for t_cast_once_in_combat_base
+//      t_spell_with_attack_base    spell 2, melee 1, ranged 1
+//      t_spell_charges_base        spell 2, spell points 2, points per round 1
+//      t_skill_effect              skill 2
+//      t_give_ability              ability 1
+//      t_spell_list_effect         count 2, then 2 for each spell
+//      t_spell_cost_base           the same, then percentage 1
+//
+// t_combined_effect has no target and no amount, but count 2, each effect with its kind, then
+// count 2 and 1 for each artifact.
 bool t_artifact_effect::write(std::streambuf& stream) const
 {
 	put<u8>(stream, m_target);
@@ -560,29 +585,29 @@ bool t_combined_effect::read(std::streambuf& stream)
 			{
 			case k_artifact_cloak_of_darkness:
 			case k_artifact_ring_of_light:
-				m_set = 0;
+				m_set = k_combination_light_and_darkness;
 				break;
 			case k_artifact_necklace_of_balance:
 			case k_artifact_flame_of_chaos:
 			case k_artifact_ice_scales:
-				m_set = 1;
+				m_set = k_combination_balance;
 				break;
 			case k_artifact_tiger_armor:
 			case k_artifact_tiger_helm:
 			case k_artifact_frost_hammer:
-				m_set = 2;
+				m_set = k_combination_tiger;
 				break;
 			case k_artifact_harmonic_chainmail:
 			case k_artifact_necklace_of_muses:
 			case k_artifact_aiffes_mandolin:
-				m_set = 3;
+				m_set = k_combination_music;
 				break;
 			case k_artifact_archmages_hat:
 			case k_artifact_staff_of_disruption:
 			case k_artifact_wayfaring_boots:
 			case k_artifact_ring_of_flares:
 			case k_artifact_angelfeather_cloak:
-				m_set = 4;
+				m_set = k_combination_archmage;
 				break;
 			}
 		}

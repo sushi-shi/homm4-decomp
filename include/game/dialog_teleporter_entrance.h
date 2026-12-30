@@ -22,10 +22,15 @@ class t_text_window;
 class t_dialog_teleporter_entrance : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum
+	{
+		k_no_exit = -1 // is chosen by the player
+	};
+
 	t_dialog_teleporter_entrance(t_adventure_frame* frame);
 
 	virtual void close_dialog();
-	i32          get_selected_exit(); // -1 if the player chose none
+	i32          get_selected_exit(); // k_no_exit if the player chose none
 	void         init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, i32 selected,
                           std::string const& title, std::string const& text);
 

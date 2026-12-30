@@ -148,6 +148,13 @@ bool t_transition_set::write(std::streambuf& stream) const
 	return true;
 }
 
+// One byte with the number of sets, and then each set. What stands behind the double line comes
+// once for each mask of the set:
+//
+//      +--------+------+-------++------+------+------------+
+//      | length | name | count || code | bits |   pixels   |
+//      +--------+------+-------++------+------+------------+
+//           2    length    4        4      1    160 or 544   bytes
 bool read(std::streambuf& stream, t_transition_set_array& array)
 {
 	i32 count = stream.sbumpc();

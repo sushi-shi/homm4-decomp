@@ -1071,7 +1071,7 @@ i32 t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	if (is_spell_active(k_spell_pathfinding))
-		return 100;
+		return k_basic_terrain_cost;
 	return t_creature_stack::get_army_move_cost(terrain);
 }
 

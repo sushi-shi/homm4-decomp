@@ -45,7 +45,7 @@ public:
 		bool        sources[k_spell_source_count];
 	};
 
-	// `place` is the place in the original army, -1 for summoned creatures.
+	// `place` is that in the original army, t_creature_array::k_no_slot for summoned creatures.
 	// `magic_dampener` is what the building of that name adds to the resistance, in percent.
 	t_abstract_combat_creature(t_creature_stack* stack, i32 place, bool defender, i32 magic_dampener);
 
@@ -74,7 +74,7 @@ public:
 	virtual i32                          get_hit_points() const;
 	virtual i32                          get_luck() const;
 	virtual i32                          get_maximum_spell_points() const;
-	virtual std::string                  get_name(bool with_article, i32 count = -1) const;
+	virtual std::string                  get_name(bool with_article, i32 count = k_whole_stack) const;
 	virtual i32                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer> get_portrait(i32 size, bool as_living) const;
@@ -123,7 +123,7 @@ public:
 			return 0;
 		return bodies;
 	}
-	i32  get_spell_power(t_spell spell, i32 number = -1) const;
+	i32  get_spell_power(t_spell spell, i32 number = k_whole_stack) const;
 	bool has_artifact_immunity(t_spell spell, std::string* artifact_name) const;
 	bool has_moved() const
 	{
@@ -170,7 +170,7 @@ protected:
 	bool                            m_has_retaliated;
 	i32                             m_magic_resistance; // in percent
 	i32                             m_number;
-	i32                             m_original_place; // in the army, -1 for summoned creatures
+	i32                             m_original_place; // in the army, k_no_slot for summoned creatures
 	i32                             m_permanent_deaths;
 	i32                             m_shots;
 	t_immunity_map                  m_spell_immunities; // of the artifacts of the creature itself

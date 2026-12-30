@@ -78,7 +78,7 @@ t_adventure_object_memory_cache_refrence::t_adventure_object_memory_cache_refren
 {
 	m_cache = NULL;
 	m_cache_manager = NULL;
-	m_global_id_for_cache = 0;
+	m_global_id_for_cache = k_no_global_id;
 }
 
 t_adventure_object_memory_cache_refrence::~t_adventure_object_memory_cache_refrence()
@@ -90,7 +90,7 @@ t_adventure_object_memory_cache_refrence::~t_adventure_object_memory_cache_refre
 	}
 	m_cache = NULL;
 	m_cache_manager = NULL;
-	m_global_id_for_cache = 0;
+	m_global_id_for_cache = k_no_global_id;
 }
 
 void t_adventure_object_memory_cache_refrence::set_adventure_manager_for_memory_cache(t_adventure_map* map)
@@ -215,7 +215,7 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_adventure_object_memory_cache> cache = new t_adventure_object_memory_cache;
-		u32                                   global_id = 0;
+		u32                                   global_id = k_no_global_id;
 
 		global_id = read_adventure_global_id(stream);
 

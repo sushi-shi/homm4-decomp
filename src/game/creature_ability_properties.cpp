@@ -10,6 +10,14 @@
 
 namespace
 {
+	// The columns of the table of the abilities.
+	enum t_ability_column : i32
+	{
+		k_column_keyword,
+		k_column_name,
+		k_column_help_text
+	};
+
 	t_char_ptr_pair k_ability_keywords[] = {
 		{ k_ability_3_headed_attack, "3_headed_attack" },
 		{ k_ability_aging, "aging" },
@@ -136,18 +144,18 @@ namespace
 		row++;
 		for (row = table->begin(); row != table->end(); row++)
 		{
-			if ((*row)[0].empty())
+			if ((*row)[k_column_keyword].empty())
 				continue;
 
-			t_creature_ability ability = k_ability_map[(*row)[0]];
+			t_creature_ability ability = k_ability_map[(*row)[k_column_keyword]];
 
 			if (ability < 0)
 				continue;
 
 			t_ability_property& property = m_properties[ability];
 
-			property.name = (*row)[1];
-			property.help = (*row)[2];
+			property.name = (*row)[k_column_name];
+			property.help = (*row)[k_column_help_text];
 		}
 	}
 

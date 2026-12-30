@@ -126,6 +126,12 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(k_small_portrait_size, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);
 
+		// The picture of the ring by the layout of the row and the place in the army:
+		//
+		//      i                   0             1 .. 5     6
+		//      k_layout_single     left          middle     right
+		//      k_layout_upper      top_left      top        top_right
+		//      k_layout_lower      bottom_left   bottom     bottom_right
 		i32 row = k_ring_places[layout][i].row;
 		i32 column = k_ring_places[layout][i].column;
 
@@ -277,7 +283,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, i32 ind
 	t_creature_stack*               creature = &(*army)[index];
 	t_counted_ptr<t_creature_stack> reference = creature;
 	i32                             number = creature->get_number();
-	i32                             experience = creature->get_experience_value(-1);
+	i32                             experience = creature->get_experience_value(k_whole_stack);
 	t_creature_type                 type = creature->get_creature_type();
 	t_creature_type                 new_type;
 	i32                             new_experience;

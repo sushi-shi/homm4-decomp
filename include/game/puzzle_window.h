@@ -20,6 +20,9 @@ class t_idle_processor;
 class t_player;
 class t_text_window;
 
+// Instead of a t_obelisk_color: the window shows no picture until the player clicks on a color.
+i32 const k_no_obelisk_color = -1;
+
 class t_puzzle_window : public t_window, public t_adventure_frame_listener
 {
 public:
@@ -32,7 +35,7 @@ public:
 protected:
 	void close_click(t_button* button);
 	void display_artifact_location();
-	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is NULL for the first color
+	void obelisk_clicked(t_button* button, t_obelisk_color color); // NULL from the constructor, for its color
 	void reveal_picture(i32 count, i32* order);                    // the order is not used
 
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
@@ -43,7 +46,7 @@ protected:
 	std::vector<t_counted_ptr<t_window> > m_pieces;
 	std::vector<t_blended_bitmap_window*> m_fading_pieces;
 	t_player*                             m_player;
-	i32                                   m_selected_color; // -1 for none
+	i32                                   m_selected_color; // or k_no_obelisk_color
 	t_adventure_treasure_map*             m_treasure_map; // NULL until the place of the artifact is known
 	t_text_window*                        m_text_window;
 };

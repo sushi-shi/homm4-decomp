@@ -24,6 +24,7 @@
 #include "building_traits.h"
 #include "caravan.h"
 #include "combat_escape_data.h"
+#include "combat_side.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -40,6 +41,7 @@
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_ptr.h"
+#include "patrol_radius.h"
 #include "player.h"
 #include "player_color.h"
 #include "production_option.h"
@@ -86,8 +88,8 @@ static double const k_three_quarters_pi = k_pi * 0.75;
 static double const k_two_pi = k_pi * 2;
 static double const k_wander_angle = k_pi * 0.49f;
 
-// The angle of each direction as offset_to_direction measures it: 0 is down the map and a positive
-// one to the right. Nothing reads the last one, which is the first direction again.
+// The angle of each direction as offset_to_direction measures it: 0 is southwest on the screen, and
+// it grows by way of the south. Nothing reads the last one, which is the first direction again.
 static double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                         -k_three_quarters_pi, -k_pi };
 
@@ -96,7 +98,7 @@ namespace
 
 bool is_fixed_army(t_creature_array const& army)
 {
-	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
+	return army.get_patrol_radius() != k_unlimited_patrol_radius || army.get_importance() != k_ai_importance_normal;
 }
 
 void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
@@ -204,6 +206,14 @@ bool should_neutral_army_attack(t_creature_array const& army, t_creature_array c
 t_external_string const k_next_player("next_player.misc");
 
 // The direction from a cell to another one, and its angle.
+//
+// The numbers of the directions as they lie on the screen, each with its angle in parts of pi:
+//
+//                  7 north -3/4
+//      6 northwest -1/2        0 northeast 1
+//     5 west -1/4                   1 east 3/4
+//      4 southwest 0           2 southeast 1/2
+//                  3 south 1/4
 i32 offset_to_direction(i32 row_offset, i32 column_offset, double& angle)
 {
 	double whole;
@@ -406,6 +416,13 @@ t_progress_handler* t_ai_progress_bar::get_handler()
 	return m_bar;
 }
 
+// The cells of a map with n rows and columns, each part row by row, if the map has two levels:
+//
+//      0            n * n        2 * n * n     3 * n * n     4 * n * n
+//     +-------------+-------------+-------------+-------------+
+//     |   level 0   |   level 1   |   level 0   |   level 1   |
+//     +-------------+-------------+-------------+-------------+
+//              the ground                  on bridges
 i32 get_map_index(t_adventure_map& map, t_adv_map_point const& point)
 {
 	return ((point.on_bridge * map.get_num_levels() + point.level) * map.get_size() + point.row) * map.get_size() + point.column;
@@ -429,7 +446,7 @@ t_adventure_map* t_ai_army::get_map() const
 i32 t_ai_army::get_owner_number() const
 {
 	if (m_map == NULL || m_player == NULL)
-		return -1;
+		return k_no_player_number;
 	return m_map->get_player_number(m_player->get_color());
 }
 
@@ -481,7 +498,7 @@ struct t_creation_comparison
 
 t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_bounties_are_counted(false), m_current_army(NULL), m_current_army_data(NULL),
-	  m_current_danger(0), m_ignore_pathing_danger(false), m_current_position_index(-1), m_current_army_value(0), m_current_team(-1), m_current_player(NULL),
+	  m_current_danger(0), m_ignore_pathing_danger(false), m_current_position_index(-1), m_current_army_value(0), m_current_team(k_no_team), m_current_player(NULL),
 	  m_has_explored(false), m_has_alternate_destination(false), m_mover(NULL), m_hero_count(0), m_land_coverage(0),
 	  m_unknown_168(-1), m_last_army(NULL), m_logging(false), m_map(map), m_move_number(0), m_path_finder(map),
 	  m_progress_handler(NULL), m_rough_coverage(0), m_spell_immunity_levels(0)
@@ -913,7 +930,8 @@ void t_adventure_ai::calculate_threat()
 		// patrol and not its radius.
 		if (army.get() == m_current_army
       || (owner != NULL && (owner->get_team() == m_current_player->get_team() || owner->is_eliminated()))
-      || army->empty() || army->is_graveyard() || (owner == NULL && army->get_patrol_type() == -1))
+      || army->empty() || army->is_graveyard()
+      || (owner == NULL && army->get_patrol_type() == k_unlimited_patrol_radius))
 			continue;
 
 		std::list<t_adv_map_point> const& points = get_cache().get_danger_points(&m_map, army);
@@ -1356,6 +1374,17 @@ void t_adventure_ai::mark_object_on_value_map(t_adventure_object const& object, 
 
 // The objects that the army can reach. If there is danger, cells without it are destinations too,
 // and so are cells that the player has not seen yet.
+//
+// The danger is the part of its value that the army would lose, added up for all enemies:
+//
+//      0           0.2                  0.95   1
+//     +-------------+---------------------+----+---->
+//                   |                     |    |
+//                   |                     |    +- a way that costs so much is not taken, unless
+//                   |                     |       the army or the player is lost anyway
+//                   |                     +- a place is too dangerous, together with the way to it;
+//                   |                        an army that stands there counts as lost
+//                   +- an army that stands there looks for safe cells, too
 void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& destinations, i32 movement, bool keep_values)
 {
 #line 1419
@@ -1727,9 +1756,11 @@ void t_adventure_ai::clear_shipyards()
 		t_adventure_tile* tile = m_marked_shipyards.back();
 
 		m_marked_shipyards.pop_back();
-		tile->ai_set_can_build_ship(false, -1);
+		tile->ai_set_can_build_ship(false, k_no_object);
 	}
 }
+
+static i32 const k_no_safe_step = -1; // the army would end each step in danger
 
 // Shortens the path so that the army does not end its turn in danger.
 void t_adventure_ai::trim_path(t_adv_map_point const& destination)
@@ -1737,7 +1768,7 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 	i32   movement = m_current_army->get_movement();
 	float danger = m_path_finder.get_existing_data(m_current_position).danger + m_current_danger;
 	bool  is_dangerous = danger >= 1.0f;
-	i32   safe_step = -1;
+	i32   safe_step = k_no_safe_step;
 	i32   first_step = m_current_path.size() - 1; // the path begins at the destination
 	i32   i;
 
@@ -1774,13 +1805,13 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 	apply_trim(safe_step, i, destination);
 }
 
-// Leaves out the part of the path before the step; -1 if no step is safe. The path was looked at
-// down to last_step; -1 if that was all of it.
+// Leaves out the part of the path before the step, or before none for k_no_safe_step. The path was
+// looked at down to last_step; -1 if that was all of it.
 void t_adventure_ai::apply_trim(i32 step, i32 last_step, t_adv_map_point const& destination)
 {
 	if (step == 0 || impending_defeat() || ignore_pathing_danger())
 		return;
-	if (step == -1)
+	if (step == k_no_safe_step)
 	{
 		if (last_step == -1)
 		{
@@ -1828,7 +1859,7 @@ void t_adventure_ai::log_path(i32 trimmed_step)
                           step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
 		}
 		m_log << '\n';
-		if (trimmed_step != -1)
+		if (trimmed_step != k_no_safe_step)
 			m_log << format_string("Triming path: %d\n", trimmed_step);
 		m_log.flush();
 	}
@@ -2125,7 +2156,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
 		if (target == k_wander_nowhere)
 		{
-			if (direction != -1)
+			if (direction != k_no_wander_direction)
 			{
 				direction = new_direction;
 				army.ai_set_wander_direction(direction);
@@ -2147,11 +2178,11 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 				direction = offset_to_direction(row_offset, column_offset, angle);
 			}
 		}
-		else if (direction == -1)
+		else if (direction == k_no_wander_direction)
 			direction = new_direction;
 	} while (is_changed && tries++ < 2);
 
-	i32 chance = army.get_patrol_radius() == -1 ? 3 : 2;
+	i32 chance = army.get_patrol_radius() == k_unlimited_patrol_radius ? 3 : 2;
 
 	// Now and then it stays where it is.
 	if (target == k_wander_free_cell && random(0, chance) == 0)
@@ -2195,7 +2226,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 {
 	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	new_direction = -1;
+	new_direction = k_no_wander_direction;
 
 	std::list<t_adv_map_point> reachable;
 	t_adventure_path_finder    path_finder(m_map);
@@ -2233,7 +2264,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 		i32 patrol_radius = army.get_patrol_radius();
 
-		if (patrol_radius != -1)
+		if (patrol_radius != k_unlimited_patrol_radius)
 		{
 			patrol_radius *= patrol_radius;
 
@@ -2255,7 +2286,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 			if (only_enemies || enemy_cost != -1 || data.enemy_near)
 				continue;
 
-			if (direction != -1 && !any_direction)
+			if (direction != k_no_wander_direction && !any_direction)
 			{
 				double difference = k_direction_angles[direction];
 
@@ -2284,7 +2315,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 						continue;
 				}
 			}
-			if (direction != -1 || any_direction)
+			if (direction != k_no_wander_direction || any_direction)
 				possible_destinations.push_back(point);
 			else
 				direction_destinations[point_direction].push_back(point);
@@ -2338,7 +2369,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	i32 greatest_count = 0;
 	i32 i = 0;
 
-	new_direction = 0;
+	new_direction = k_direction_northeast;
 	for (i = 1; i < k_direction_count; i++)
 	{
 		if (counts[new_direction] <= counts[i])
@@ -2365,7 +2396,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	if (direction_choices != 0)
 		new_direction = best_directions[direction_choices > 1 ? random(0, direction_choices - 1) : 0];
 	else
-		new_direction = 0;
+		new_direction = k_direction_northeast;
 	if (enemy_cost != -1)
 	{
 		if (enemy_player != NULL)
@@ -2380,7 +2411,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	else
 	{
 		std::vector<t_adv_map_point>& candidates =
-			direction == -1 && !any_direction ? direction_destinations[new_direction] : possible_destinations;
+			direction == k_no_wander_direction && !any_direction ? direction_destinations[new_direction]
+			                                                     : possible_destinations;
 		i32 count = candidates.size();
 
 		if (count == 0)
@@ -3034,7 +3066,7 @@ bool t_adventure_ai::impending_defeat() const
 				return true;
 		}
 	}
-	return m_map.get_winning_team() != -1;
+	return m_map.get_winning_team() != k_no_team;
 }
 
 bool t_adventure_ai::ignore_pathing_danger() const
@@ -4350,7 +4382,7 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 			{
 				m_army->swap(stack, index);
 				if (m_other.get() != NULL)
-					m_other->add(stack, -1);
+					m_other->add(stack, t_creature_array::k_any_slot);
 			}
 			option.count -= count;
 			m_hired_creatures[option.type] += count;
@@ -4362,7 +4394,7 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 			stack->process_new_day(NULL, false, NULL, day);
 			m_army->swap(stack, index);
 			if (m_other.get() != NULL)
-				m_other->add(stack, -1);
+				m_other->add(stack, t_creature_array::k_any_slot);
 		}
 		if (option.count == 0)
 			m_options.erase(iter);
@@ -4401,33 +4433,39 @@ void supplement_army(t_town& town, t_creature_array& army, t_creature_array& oth
 
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender)
 {
-	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
+	t_creature_array*    armies[k_combat_side_count] = { const_cast<t_creature_array*>(attacker),
+	                                                     const_cast<t_creature_array*>(defender) };
 	t_combat_escape_data escape_data;
 
-	escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), NULL, NULL);
+	escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, armies[k_combat_side_defender]->get_position(),
+                        NULL, NULL);
 
-	t_simulated_combat combat(*armies[0], armies[0]->get_owner(), attacker->get_magic_dampener_bonus(), *armies[1],
-                           armies[1]->get_owner(), defender->get_magic_dampener_bonus(), *armies[0]->get_map(),
-                           armies[1]->get_position(), NULL, escape_data);
+	t_simulated_combat combat(*armies[k_combat_side_attacker], armies[k_combat_side_attacker]->get_owner(),
+                           attacker->get_magic_dampener_bonus(), *armies[k_combat_side_defender],
+                           armies[k_combat_side_defender]->get_owner(), defender->get_magic_dampener_bonus(),
+                           *armies[k_combat_side_attacker]->get_map(), armies[k_combat_side_defender]->get_position(), NULL,
+                           escape_data);
 
-	set_combat_effectiveness(combat, *armies[0], *armies[1]);
+	set_combat_effectiveness(combat, *armies[k_combat_side_attacker], *armies[k_combat_side_defender]);
 	combat.run();
 	return combat.query_combat_value();
 }
 
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker)
 {
-	t_creature_array*    armies[2] = { const_cast<t_creature_array*>(attacker), const_cast<t_creature_array*>(defender) };
+	t_creature_array*    armies[k_combat_side_count] = { const_cast<t_creature_array*>(attacker),
+	                                                     const_cast<t_creature_array*>(defender) };
 	t_adv_map_point      position = at_attacker ? attacker->get_position() : defender->get_position();
 	t_combat_escape_data escape_data;
 
-	escape_data.find_towns(armies[0]->get_map(), armies, position, NULL, NULL);
+	escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, position, NULL, NULL);
 
-	t_simulated_combat combat(*armies[0], armies[0]->get_owner(), attacker->get_magic_dampener_bonus(), *armies[1],
-                           armies[1]->get_owner(), defender->get_magic_dampener_bonus(), *armies[0]->get_map(), position, NULL,
-                           escape_data);
+	t_simulated_combat combat(*armies[k_combat_side_attacker], armies[k_combat_side_attacker]->get_owner(),
+                           attacker->get_magic_dampener_bonus(), *armies[k_combat_side_defender],
+                           armies[k_combat_side_defender]->get_owner(), defender->get_magic_dampener_bonus(),
+                           *armies[k_combat_side_attacker]->get_map(), position, NULL, escape_data);
 
-	set_combat_effectiveness(combat, *armies[0], *armies[1]);
+	set_combat_effectiveness(combat, *armies[k_combat_side_attacker], *armies[k_combat_side_defender]);
 	combat.run();
 	return combat.query_value_drop();
 }
@@ -4441,9 +4479,9 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 	std::list<t_creature_array*>::iterator end = enemies->end();
 	i32                                    magic_dampener = army->get_magic_dampener_bonus();
 	t_owned_ptr<t_creature_array>          copy(ai_deep_copy_of_creature_array(*army));
-	t_creature_array*                      armies[2];
+	t_creature_array*                      armies[k_combat_side_count];
 
-	armies[0] = copy.get();
+	armies[k_combat_side_attacker] = copy.get();
 
 	float start_value = copy->ai_value();
 
@@ -4451,11 +4489,12 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 	{
 		t_creature_array* enemy_army = *iter++;
 
-		armies[1] = enemy_army;
+		armies[k_combat_side_defender] = enemy_army;
 
 		t_combat_escape_data escape_data;
 
-		escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), NULL, NULL);
+		escape_data.find_towns(armies[k_combat_side_attacker]->get_map(), armies, armies[k_combat_side_defender]->get_position(), NULL,
+                         NULL);
 
 		t_simulated_combat combat(*copy, copy->get_owner(), magic_dampener, *enemy_army, enemy_army->get_owner(),
                             enemy_army->get_magic_dampener_bonus(), *army->get_map(), enemy_army->get_position(), NULL, escape_data);

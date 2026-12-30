@@ -33,13 +33,18 @@ namespace editor
 	public:
 		class t_impl;
 
+		enum
+		{
+			k_no_selection = -1 // no object is chosen, or none is under the mouse
+		};
+
 		explicit t_adv_object_listing_window_base(u32 style = 0);
 		~t_adv_object_listing_window_base() override;
 
 		t_screen_point             get_cell_size() const; // with the frame and the space around the picture
 		t_screen_rect              get_object_rect(i32 index) const;
 		t_editor_adv_object const* get_selected_object() const;
-		i32                        get_selection() const; // -1 for none
+		i32                        get_selection() const; // or k_no_selection
 		void                       offset_selection(i32 offset);
 		void                       redraw();
 		void                       select_object(i32 index);

@@ -31,6 +31,12 @@ extern t_external_string const k_text_guards_dont_move;
 class t_scenario_dialog : public t_window
 {
 public:
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_begin
+	};
+
 	t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, i32 scenario, bool is_prologue,
                    t_adventure_map* map);
 

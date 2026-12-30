@@ -124,7 +124,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell)
 	max_spell_points = 0;
 	slot = k_artifact_slot_none;
 	potion_count = 0;
-	backpack_index = -1;
+	backpack_index = k_not_in_backpack;
 }
 
 t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points,
@@ -136,7 +136,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, i32 new_spel
 	max_spell_points = new_max_spell_points;
 	slot = new_slot;
 	potion_count = 0;
-	backpack_index = -1;
+	backpack_index = k_not_in_backpack;
 }
 
 // Which members it names is ours, not proven.
@@ -306,7 +306,7 @@ void t_spellbook_window::blessings_click(t_button* button)
 
 void t_spellbook_window::close_click(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_close;
 	close();
 }
 
@@ -318,7 +318,7 @@ void t_spellbook_window::close_dialog()
 
 void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_data const* data)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_cast;
 	m_selected_spell = *data;
 	close();
 }
@@ -658,7 +658,7 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	icon_bounds = m_frames->find("spell_icon")->get_rect();
 	spell_rect = m_bitmaps->find("spell_1_row_1")->get_rect();
 	position = spell_rect.top_left();
-	artifact_offset = (spell_rect.size() - t_screen_point(44, 44)) / 2;
+	artifact_offset = (spell_rect.size() - t_screen_point(k_artifact_icon_size, k_artifact_icon_size)) / 2;
 	spell_rect -= position;
 	columns[0] = t_screen_point(0, 0);
 	rows[0] = position - origin;
@@ -677,6 +677,15 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 		row_name = format_string("row_%i", i + 1);
 		rows[i] = m_bitmaps->find(row_name)->get_rect().top_left() - origin;
 	}
+	// The numbers of the entries on the page:
+	//
+	//                columns[0]   columns[1]
+	//      rows[0]        0            1
+	//      rows[1]        2            3
+	//      rows[2]        4            5
+	//      rows[3]        6            7
+	//      rows[4]        8            9
+	//      rows[5]       10           11
 	i = 0;
 	for (row = 0; row < k_spells_per_page / 2; row++)
 	{
@@ -798,7 +807,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 		return;
 
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
-		add_artifact(m_creature->get_artifact(slot), slot, -1, tester);
+		add_artifact(m_creature->get_artifact(slot), slot, k_not_in_backpack, tester);
 
 	i32 i = m_creature->get_backpack_count();
 
@@ -1117,7 +1126,9 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_frame = new t_bitmap_layer_window(NULL, rect.top_left(), this, false);
 	rect += icon_rect.top_left();
 	m_spell_icon = new t_spell_icon_window(k_spell_none, rect, this);
-	m_artifact_icon = new t_artifact_icon(rect.top_left() + (rect.size() - t_screen_point(44, 44)) / 2, this);
+	m_artifact_icon = new t_artifact_icon(rect.top_left()
+	                                          + (rect.size() - t_screen_point(k_artifact_icon_size, k_artifact_icon_size)) / 2,
+                                       this);
 	rect = m_bitmaps->find("icon_silhouette")->get_rect() - point;
 	m_icon_window = new t_blended_bitmap_window(NULL, rect.top_left(), this, true, 4);
 	m_spell = k_spell_none;

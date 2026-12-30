@@ -7,11 +7,14 @@
 #include "fixed_ints.h"
 #include "discrete_event.h"
 
+// The interval of an event that happens only once.
+i32 const k_never_recurs = 0;
+
 class t_timed_event : public t_discrete_event
 {
 public:
 	t_timed_event()
-		: m_first_occurrence(0), m_recurrence_interval(0)
+		: m_first_occurrence(0), m_recurrence_interval(k_never_recurs)
 	{
 	}
 	virtual ~t_timed_event() = 0;
@@ -29,7 +32,7 @@ protected:
 
 private:
 	i32 m_first_occurrence;    // counted from 1; 0 for never
-	i32 m_recurrence_interval; // 0 if it happens only once
+	i32 m_recurrence_interval; // or k_never_recurs
 };
 
 inline t_timed_event::~t_timed_event()

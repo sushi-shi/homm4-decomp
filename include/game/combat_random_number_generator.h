@@ -64,12 +64,16 @@ enum t_combat_random_purpose : i32
 	k_combat_random_purpose_count       = 44
 };
 
+// The numbers of the creatures of a combat begin with 1.
+i32 const k_no_battlefield_id = 0;
+
 class t_combat_random_number_generator
 {
 public:
 	t_combat_random_number_generator(i32 seed, t_battlefield const* battlefield);
 
-	// 0 to 32767. The ids are those of two creatures, 0 for none, or a row and a column.
+	// 0 to 32767. The ids are those of two creatures, k_no_battlefield_id for none, or a row and a
+	// column.
 	i32 operator()(i32 id_1, i32 id_2, t_combat_random_purpose purpose);
 	// 0 to count - 1
 	template <class t_number>

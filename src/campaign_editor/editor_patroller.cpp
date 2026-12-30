@@ -1,6 +1,7 @@
 #include "fixed_ints.h"
 #include "editor_patroller.h"
 
+#include "patrol_radius.h"
 #include "streambuf_operators.h"
 
 bool read(std::streambuf& stream, t_editor_patrol_info& info)

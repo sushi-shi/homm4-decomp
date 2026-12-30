@@ -60,7 +60,7 @@ void t_owned_adv_object::initialize(t_adventure_map& map)
 		get_owner()->add_object(this);
 	setup_flag_color();
 	if (m_owner >= 0)
-		on_owner_changed(m_owner, -1);
+		on_owner_changed(m_owner, k_no_player_number);
 }
 
 void t_owned_adv_object::place(t_adventure_map& map, t_adv_map_point const& point)

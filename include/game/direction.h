@@ -1,4 +1,18 @@
 // The eight directions of the maps, clockwise on the screen.
+//
+// The number of each and its step as (row, column). Rows run down to the left and columns down to
+// the right, so an even direction goes over an edge of the tile, half a tile across and half a tile
+// up or down, and an odd one over a corner, a whole tile straight on:
+//
+//                        7 north (-1, -1)
+//                               /\
+//     6 northwest (0, -1)      /  \      0 northeast (-1, 0)
+//                             /    \
+//     5 west (1, -1)         <      >    1 east (-1, 1)
+//                             \    /
+//     4 southwest (1, 0)       \  /      2 southeast (0, 1)
+//                               \/
+//                        3 south (1, 1)
 #ifndef DIRECTION_H
 #define DIRECTION_H
 

@@ -263,6 +263,12 @@ static void trim(t_attack_angle_list& angles, i32 movement)
 // The distance is that of the centers, in sixteenths of a cell, and half a cell is given away: a
 // creature of 3 cells that reaches 2 may stand 2 * 16 + 24 + 8 + 24 = 88 from another of 3 cells.
 // For one on a tower the size of the tower counts.
+//
+//      center of the creature                      center of the target
+//          @---------+-------------------+-----+---------@
+//          |   24    |      2 * 16       |  8  |   24    |
+//             half         the reach      half     half
+//           its size                     a cell  the size
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)
 {
@@ -604,8 +610,8 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 void t_ai_combat_data_cache::generate_total_combat_values()
 {
-	m_total_combat_values[0] = 0.0;
-	m_total_combat_values[1] = 0.0;
+	m_total_combat_values[k_combat_side_attacker] = 0.0;
+	m_total_combat_values[k_combat_side_defender] = 0.0;
 
 	t_combat_creature_list::iterator iter;
 	t_combat_creature_list::iterator end;

@@ -13,6 +13,16 @@
 #include <list>
 #include <vector>
 
+// The root stands alone, the other nodes in one list. The four children of a node stand together,
+// and all that lies below the first child comes before what lies below the second:
+//
+//                                    root
+//                 +-----------+-------+-------+-----------+
+//      child      top_left    top_right   bottom_left     bottom_right
+//                 0           1               2           3
+//      below it
+//      2 levels   4 .. 7      8 .. 11     12 .. 15        16 .. 19
+//      3 levels   4 .. 23     24 .. 43    44 .. 63        64 .. 83
 struct t_quadtree_node
 {
 	t_screen_rect                                 area;

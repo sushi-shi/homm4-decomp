@@ -47,6 +47,11 @@ public:
 	void         update();
 
 protected:
+	enum
+	{
+		k_no_town = -1 // chosen in the list
+	};
+
 	// The windows of a town.
 	struct t_item
 	{
@@ -73,7 +78,7 @@ protected:
 	std::vector<t_item>                  m_items;
 	t_counted_ptr<t_town_list>           m_towns;
 	i32                                  m_first_visible;
-	i32                                  m_selected; // -1 for none
+	i32                                  m_selected; // or k_no_town
 	t_handler_1<t_town*>                 m_select_handler;
 	t_handler_1<t_town*>                 m_double_click_handler;
 	t_counted_ptr<t_scrollbar>           m_scrollbar; // NULL if there is none

@@ -3,6 +3,7 @@
 #include "network_peer.h"
 
 #include "constructor_failure.h"
+#include "network_manager.h"
 #include "platform/notice.h"
 
 std::ofstream g_network_send_log;
@@ -10,7 +11,7 @@ std::ofstream g_network_receive_log;
 bool g_network_log_enabled = false;
 
 t_network_peer::t_network_peer()
-	: m_host_player_id(0)
+	: m_host_player_id(k_no_network_player)
 {
 	platform::report("network", "nothing carries the messages of a network game yet");
 		throw t_constructor_failure<t_network_peer>();

@@ -35,9 +35,11 @@ namespace
 
 namespace
 {
-	// The limits of a volume in DirectSound, in hundredths of a decibel: silence and the full volume.
+	// The limits of a volume in DirectSound, in hundredths of a decibel: silence and the full volume, and
+	// the balance of a sound in the middle.
 	i32 const DSBVOLUME_MIN = -10000;
 	i32 const DSBVOLUME_MAX = 0;
+	i32 const DSBPAN_CENTER = 0;
 
 	class t_sound_player;
 
@@ -257,6 +259,11 @@ t_sound_header::t_sound_header()
 }
 
 // A version of 16 bits, then the numbers. The game knows version 0 only.
+//
+//      0         2      3          4                    8      12        14
+//      +---------+------+----------+--------------------+------+---------+
+//      | version | bits | channels | samples per second | size | unknown |
+//      +---------+------+----------+--------------------+------+---------+
 bool t_sound_header::read(std::streambuf& stream)
 {
 	i32 version = get<u16>(stream);
@@ -389,7 +396,7 @@ namespace
 	i32 t_sound_player::get_balance() const
 	{
 		if (!m_is_playing)
-			return 0;
+			return DSBPAN_CENTER;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
@@ -537,6 +544,10 @@ namespace
 	}
 
 	// Writes samples into a part of the buffer, and silence behind the end of the sound.
+	//
+	// Retail bug: the silence is always 0. In samples of 8 bits that is the lowest value, and the
+	// middle is 128. So the end of such a sound jumps to the edge, and back when the player stops,
+	// if the sound is longer than the buffer and does not loop.
 	void t_sound_player::fill_buffer(i32 start, i32 end)
 	{
 		i32           size = end - start;
@@ -624,6 +635,15 @@ namespace
 
 		u32 play_position;
 
+		// The buffer holds four seconds of a long sound and plays round and round. While one half
+		// is heard, the other one is filled; the state says which half the player waits for:
+		//
+		//      0                  m_half_size          m_buffer_size
+		//      +-------------------+-------------------+
+		//      | playing > > >     | fill_second_half  |   k_play_state_first_half
+		//      +-------------------+-------------------+
+		//      | fill_first_half   | playing > > >     |   k_play_state_second_half
+		//      +-------------------+-------------------+
 		if (m_is_streamed)
 		{
 			switch (m_state)
@@ -674,6 +694,10 @@ namespace
 	double const k_log_2 = 0.69314718055994530942;
 }
 
+// Each halving of the volume takes 1000 hundredths of a decibel away:
+//
+//      volume       0      1     12     25     50    100
+//      result  -10000  -6643  -3058  -2000  -1000      0
 i32 get_millibel_volume(i32 volume)
 {
 	if (volume <= 0)

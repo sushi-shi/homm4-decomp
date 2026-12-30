@@ -12,6 +12,11 @@
 class t_combat_area_shader_map
 {
 public:
+	enum
+	{
+		k_no_color // of a cell that stays as it is: the shader does not draw its pixels
+	};
+
 	t_combat_area_shader_map(i32 size);
 
 	static t_map_rect_2d const k_no_bounds; // of a map without colors

@@ -75,6 +75,7 @@
 #include "kingdom_overview_window.h"
 #include "main_menu.h"
 #include "main_window.h"
+#include "map_level.h"
 #include "memory_manager.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -105,6 +106,7 @@
 #include "saved_game_header.h"
 #include "scenario_info_window.h"
 #include "score_computer.h"
+#include "screen_resolution.h"
 #include "scroll_menu.h"
 #include "scrollbar.h"
 // Nothing here names a shroud remover.
@@ -270,7 +272,7 @@ namespace
 	{
 		u32 player_id = get_network_manager()->get_local_player_id();
 		i32           count = map->get_player_count();
-		i32           result = -1;
+		i32           result = k_no_player_number;
 
 		for (i32 i = 0; i < count; i++)
 		{
@@ -298,7 +300,7 @@ namespace
 				break;
 			if (result == player_number)
 			{
-				result = -1;
+				result = k_no_player_number;
 				break;
 			}
 		}
@@ -335,11 +337,11 @@ t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
 	m_input_handler->set_input_handler(cancel_handler);
 	switch (parent->get_width())
 	{
-	case 1024:
+	case k_medium_resolution_width:
 		m_bink_pos.x = 112;
 		m_bink_pos.y = 84;
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bink_pos.x = 240;
 		m_bink_pos.y = 212;
 		break;
@@ -397,10 +399,10 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	m_bink_window->set_end_handler(handler);
 	switch (parent->get_width())
 	{
-	case 1024:
+	case k_medium_resolution_width:
 		bitmaps = g_win_lose_window_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		bitmaps = g_win_lose_window_1280.get();
 		break;
 	default:
@@ -610,7 +612,7 @@ void t_adventure_frame::initialize()
 
 	header.version = get_saved_game_version();
 	m_map->set_event_header(header);
-	m_team_view = -1;
+	m_team_view = k_team_view_everything;
 	m_selected_army = NULL;
 	m_selected_town = NULL;
 
@@ -670,7 +672,7 @@ void t_adventure_frame::start_new_game(t_counted_ptr<t_adventure_map> map)
 	initialize();
 	update();
 	if (get_network_manager()->is_active())
-		net_send_full_update(0, true);
+		net_send_full_update(k_all_network_players, true);
 	m_map->get_ai().start_game();
 	m_map->process_timed_events(this);
 	if (map->is_game_over())
@@ -1365,7 +1367,7 @@ void t_adventure_frame::spellbook_click(t_button* button)
 	t_cached_grail_data_source grail_data(army->get_grail_data());
 
 	window = new t_spellbook_window(&(*army)[slot], this, this, grail_data, t_spellbook_window::k_open_adventure_spells);
-	if (window->run_modal() == 0)
+	if (window->run_modal() == t_spellbook_window::k_result_close)
 		return;
 	cast_adventure_spell(*army, slot, window->get_selected_spell(), NULL);
 }
@@ -1400,13 +1402,13 @@ void t_adventure_frame::set_resolution(i32 resolution)
 		windows.push_back(*child);
 	switch (resolution)
 	{
-	case 800:
+	case k_low_resolution_width:
 		m_bitmaps = g_adventure_interface_800.get();
 		break;
-	case 1024:
+	case k_medium_resolution_width:
 		m_bitmaps = g_adventure_interface_1024.get();
 		break;
-	case 1280:
+	case k_high_resolution_width:
 		m_bitmaps = g_adventure_interface_1280.get();
 		break;
 	}
@@ -1418,7 +1420,7 @@ void t_adventure_frame::set_resolution(i32 resolution)
 	t_bitmap_layer const* layer;
 	t_window*             window;
 
-	if (resolution == 800)
+	if (resolution == k_low_resolution_width)
 	{
 		m_resources_bar = new t_button(origin, this);
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
@@ -1461,7 +1463,7 @@ void t_adventure_frame::set_resolution(i32 resolution)
 
 	t_help_block const& help = get_help_block("shared");
 
-	if (resolution == 1280)
+	if (resolution == k_high_resolution_width)
 	{
 		t_window* icon;
 
@@ -1478,7 +1480,7 @@ void t_adventure_frame::set_resolution(i32 resolution)
 		set_help(icon, help, "spell_points");
 		m_icons.push_back(icon);
 	}
-	if (resolution == 800)
+	if (resolution == k_low_resolution_width)
 	{
 		set_visible_materials(m_materials, false);
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar);
@@ -2233,7 +2235,7 @@ void t_adventure_frame::start_human_turn()
 			return;
 		}
 	}
-	else if (victory_team != -1)
+	else if (victory_team != k_no_team)
 	{
 		i32 days = m_map->get_victory_timer();
 
@@ -2313,7 +2315,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	t_counted_ptr<t_dialog_save_game> dialog;
 
 	dialog = new t_dialog_save_game(parent);
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_dialog_save_game::k_result_cancel)
 		return false;
 
 	std::string  name = dialog->get_file_name();
@@ -2459,21 +2461,21 @@ void t_adventure_frame::options()
 
 	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_options_dialog::k_result_cancel)
 		return;
 	switch (dialog->get_resolution())
 	{
-	case 800:
-		::set_resolution(800, 600, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 800, 600));
+	case k_low_resolution_width:
+		::set_resolution(k_low_resolution_width, k_low_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_low_resolution_width, k_low_resolution_height));
 		break;
-	case 1024:
-		::set_resolution(1024, 768, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1024, 768));
+	case k_medium_resolution_width:
+		::set_resolution(k_medium_resolution_width, k_medium_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_medium_resolution_width, k_medium_resolution_height));
 		break;
-	case 1280:
-		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
-		move(t_screen_rect(0, 0, 1280, 1024));
+	case k_high_resolution_width:
+		::set_resolution(k_high_resolution_width, k_high_resolution_height, true, dialog->get_screen_mode());
+		move(t_screen_rect(0, 0, k_high_resolution_width, k_high_resolution_height));
 		break;
 	}
 	m_map_window->enable_animation(show_adventure_animations());
@@ -2508,7 +2510,7 @@ t_creature_array* t_adventure_frame::get_selected_creatures() const
 i32 t_adventure_frame::get_selected_creature_slot() const
 {
 	if (get_selected_creatures() == NULL)
-		return -1;
+		return t_creature_array::k_no_slot;
 	return m_army_window->get_selected_slot();
 }
 
@@ -2583,7 +2585,7 @@ void t_adventure_frame::update_buttons()
 			m_underground_button->enable(false);
 		}
 	}
-	else if (m_map_window->get_view_level() == 0)
+	else if (m_map_window->get_view_level() == k_map_level_surface)
 	{
 		if (m_surface_button)
 			m_surface_button->set_visible(false);
@@ -2722,7 +2724,7 @@ void t_adventure_frame::show_army_dialog(t_army* army)
 	if (m_map_window->get_object_mover() != NULL)
 		return;
 	m_map_window->clear_spell_targeter();
-	run_army_dialog(army, NULL, -1, true, t_handler());
+	run_army_dialog(army, NULL, t_creature_array::k_no_slot, true, t_handler());
 }
 
 void t_adventure_frame::run_army_dialog(t_army* left_army, t_army* right_army, i32 selected, bool triggers_events,
@@ -2872,7 +2874,7 @@ void t_adventure_frame::main_menu()
 void t_adventure_frame::do_quit(t_button* button)
 {
 	net_drop(NULL);
-	t_game_application::exit(0);
+	t_game_application::exit(EXIT_SUCCESS);
 }
 
 void t_adventure_frame::do_save_and_quit(t_button* button)
@@ -2906,7 +2908,7 @@ void t_adventure_frame::quit()
 
 	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel_quit);
 
-	g_quit_dialog->add_close_button(cancel_button, 0);
+	g_quit_dialog->add_close_button(cancel_button, t_basic_dialog::k_result_cancel);
 	set_help(cancel_button, help, "cancel_quit");
 	g_quit_dialog->set_title(k_text_quit);
 	g_quit_dialog->open();
@@ -3186,7 +3188,7 @@ void t_adventure_frame::game_menu(t_button* button)
 
 		i32 slot = m_army_window->get_selected_slot();
 
-		if (slot != -1)
+		if (slot != t_creature_array::k_no_slot)
 		{
 			t_hero* hero = m_selected_army->get_creatures()[slot].get_hero();
 
@@ -3357,6 +3359,13 @@ void t_adventure_frame::replay_turn()
 
 static u32 const k_no_sender = 0; // the messages of the connection itself
 
+// The columns of k_creature_cheats.
+enum t_creature_cheat_column : i32
+{
+	k_creature_cheat_command,
+	k_creature_cheat_type
+};
+
 // The creatures of the cheat menu. Rows of t_cheat_command and t_creature_type: VC6 would put an
 // array of structures at a multiple of 8.
 static i32 const k_creature_cheats[][2] = {
@@ -3455,9 +3464,9 @@ bool create_creature_cheat(i32 command, t_creature_array& army)
 {
 	for (i32 i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (k_creature_cheats[i][0] == command)
+		if (k_creature_cheats[i][k_creature_cheat_command] == command)
 		{
-			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][k_creature_cheat_type]);
 			t_creature_traits const& traits = get_traits(type);
 
 			if (traits.expansion <= get_installed_expansion())
@@ -3497,11 +3506,11 @@ void disable_newer_creature_cheats()
 {
 	for (i32 i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][k_creature_cheat_type]);
 		t_creature_traits const& traits = get_traits(type);
 
 		if (traits.expansion > get_installed_expansion())
-			enable_menu_item(k_creature_cheats[i][0], false);
+			enable_menu_item(k_creature_cheats[i][k_creature_cheat_command], false);
 	}
 }
 
@@ -3708,7 +3717,7 @@ bool t_adventure_frame::menu_click(i32 item)
 				if (get_enable_shroud())
 					set_team_view();
 				else
-					set_team_view(-1);
+					set_team_view(k_team_view_everything);
 				reset_pathfinder();
 			}
 			check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
@@ -4337,7 +4346,7 @@ void t_adventure_frame::puzzle_window()
 		return;
 	}
 
-	t_counted_ptr<t_puzzle_window> window = new t_puzzle_window(this, this, &m_map->get_local_player(), -1);
+	t_counted_ptr<t_puzzle_window> window = new t_puzzle_window(this, this, &m_map->get_local_player(), k_no_obelisk_color);
 
 	window->run_modal();
 }
@@ -4627,6 +4636,16 @@ void t_adventure_frame::process_queued_messages()
 	} while (!m_map->is_game_over() && player_id != m_map->get_current_player().get_network_id());
 }
 
+// The message comes twice. The first one says at once which team has won, and the second brings the
+// map as well, whole or as what has changed in m_map_image:
+//
+//      +---+------+
+//      | 1 | team |
+//      +---+------+---+------+---------+
+//      | 0 | team | 1 | size | the map |
+//      +---+------+---+------+---------+
+//      | 0 | team | 0 | the changes    |
+//      +---+------+---+----------------+
 void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 {
 	bool is_result_only = false; // the map follows with a second message
@@ -4826,7 +4845,7 @@ void t_adventure_frame::net_drop_player(u32 player_id)
 
 		i32 next = get_next_human_player(m_map, i);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 		for (j = 0; j < count; j++)
 		{
@@ -4842,7 +4861,7 @@ void t_adventure_frame::net_drop_player(u32 player_id)
 	{
 		i32 next = get_next_human_player(m_map, i);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 		for (j = 0; j < count; j++)
 		{
@@ -4859,12 +4878,12 @@ void t_adventure_frame::net_drop_player(u32 player_id)
 	{
 		i32 local_player_number = get_local_player_number(m_map);
 
-		if (local_player_number == -1)
+		if (local_player_number == k_no_player_number)
 			return;
 
 		i32 next = get_next_human_player(m_map, local_player_number);
 
-		if (next == -1)
+		if (next == k_no_player_number)
 			return;
 
 		u32 local_id = get_network_manager()->get_local_player_id();
@@ -4915,7 +4934,7 @@ void t_adventure_frame::net_send_begin_turn(i32 player_number)
 
 		*message << player_number;
 		*message << m_map->get_day();
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 
@@ -4970,7 +4989,7 @@ void t_adventure_frame::net_send_delta_update(u32 player_id, bool returns_at_onc
 	create_diff(*m_map_image, *image, *message);
 	m_map_image.swap(image);
 
-	bool is_sent = get_network_manager()->send(0, message, false, returns_at_once);
+	bool is_sent = get_network_manager()->send(k_all_network_players, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -4987,7 +5006,7 @@ void t_adventure_frame::net_handoff_turn(u32 player_id, bool returns_at_once)
 	if (m_send_full_update)
 	{
 		m_send_full_update = false;
-		net_send_full_update(0, returns_at_once);
+		net_send_full_update(k_all_network_players, returns_at_once);
 	}
 	else
 		net_send_delta_update(player_id, returns_at_once);
@@ -5010,7 +5029,7 @@ void t_adventure_frame::net_send_player_retired(i32 player_number)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_retired);
 
 		put<u8>(*message, player_number);
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 
@@ -5090,7 +5109,7 @@ void t_adventure_frame::set_view_level(i32 level)
 			m_surface_button->set_visible(false);
 		return;
 	}
-	if (level == 1)
+	if (level == k_map_level_underground)
 	{
 		if (m_surface_button)
 		{
@@ -5140,7 +5159,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		return;
 	if (get_enable_auto_play())
 	{
-		i32 team = -1;
+		i32 team = k_no_team;
 		i32 winner = 0;
 		i32 count = m_map->get_player_count();
 
@@ -5158,7 +5177,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				{
 					live_count++;
 					winner = i;
-					if (team == -1)
+					if (team == k_no_team)
 						team = player.get_team();
 					else if (team != player.get_team())
 						return;
@@ -5166,7 +5185,7 @@ void t_adventure_frame::evaluate_victory_condition()
 			}
 		}
 		if (live_count == 0)
-			game_over(k_game_over_lost, -1, true);
+			game_over(k_game_over_lost, k_no_team, true);
 		else
 		{
 			team = m_map->get_player(winner).get_team();
@@ -5178,7 +5197,7 @@ void t_adventure_frame::evaluate_victory_condition()
 	{
 		i32  count = m_map->get_player_count();
 		i32  text_count = 0;
-		i32  team = -1; // of the last player that still plays
+		i32  team = k_no_team; // of the last player that still plays
 		bool turn_ends = false;
 
 		for (i = 0; i < count; i++)
@@ -5240,7 +5259,7 @@ void t_adventure_frame::evaluate_victory_condition()
 					i32                              player_number = m_map->get_player_number(player.get_color());
 
 					put<u8>(*network_message, player_number);
-					get_network_manager()->send(0, network_message);
+					get_network_manager()->send(k_all_network_players, network_message);
 					m_is_out_of_game[player_number] = true;
 					if (!player.is_computer())
 					{
@@ -5304,7 +5323,7 @@ void t_adventure_frame::evaluate_victory_condition()
 			dialog->run_modal();
 		}
 		if (only_computers)
-			game_over(k_game_over_lost, -1, true);
+			game_over(k_game_over_lost, k_no_team, true);
 		else if (!m_map->get_standard_victory_condition())
 		{
 			if (turn_ends && !m_map->is_game_over())
@@ -5336,34 +5355,34 @@ void t_adventure_frame::evaluate_victory_condition()
 					// Who has all towns wins some days later.
 					i32 owner = m_map->which_team_owns_all_towns();
 
-					if (owner != -1)
+					if (owner != k_no_team)
 					{
-						if (m_map->get_winning_team() == -1)
+						if (m_map->get_winning_team() == k_no_team)
 						{
 							ok_dialog(k_victory_initiated, false);
 							m_map->set_winning_team(owner);
 						}
 					}
-					else if (m_map->get_winning_team() != -1)
+					else if (m_map->get_winning_team() != k_no_team)
 					{
 						// Retail bug: the text is for the team that had all towns ("Your opponent
 						// has taken steps to undermine your victory"). Here the one who took a town
 						// back reads it, and the other is told nothing. Below, for a computer
 						// player, the team is asked.
 						ok_dialog(k_victory_terminated, false);
-						m_map->set_winning_team(-1);
+						m_map->set_winning_team(k_no_team);
 					}
 				}
 			}
-			else if (m_map->get_winning_team() != -1)
+			else if (m_map->get_winning_team() != k_no_team)
 			{
 				i32 owner = m_map->which_team_owns_all_towns();
 
-				if (owner == -1)
+				if (owner == k_no_team)
 				{
 					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_victory_terminated, false);
-					m_map->set_winning_team(-1);
+					m_map->set_winning_team(k_no_team);
 				}
 			}
 			if (turn_ends && !m_map->is_game_over())
@@ -5455,7 +5474,7 @@ void t_adventure_frame::game_over(t_game_over_result result, i32 team, bool noti
 
 				put<u8>(*message, true);
 				*message << team;
-				get_network_manager()->send(0, message);
+				get_network_manager()->send(k_all_network_players, message);
 			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
@@ -5481,13 +5500,13 @@ void t_adventure_frame::game_over(t_game_over_result result, i32 team, bool noti
 				m_map->write(*image, handler, NULL);
 				create_diff(*m_map_image, *image, *message);
 
-				bool is_sent = get_network_manager()->send(0, message);
+				bool is_sent = get_network_manager()->send(k_all_network_players, message);
 
 				if (!is_sent)
 					return;
 			}
 			// Retail bug: a changed map goes twice.
-			get_network_manager()->send(0, message);
+			get_network_manager()->send(k_all_network_players, message);
 		}
 	}
 	m_map->set_game_over(true);
@@ -5571,7 +5590,7 @@ void t_adventure_frame::center_view_on_selected_creature()
 void t_adventure_frame::hide_player_info()
 {
 	set_team_view(k_team_view_nothing);
-	set_view_level(0);
+	set_view_level(k_map_level_surface);
 	assert(m_map_window != NULL);
 	m_map_window->move_view(t_screen_point(0, 0));
 	m_materials.set_visible(false);
@@ -5606,7 +5625,7 @@ i32 t_adventure_frame::get_displayed_day() const
 	i32 player_number = get_displayed_player_number();
 
 	// The players behind the current one had their last turn the day before.
-	if (player_number == -1 || player_number > m_map->get_current_player_number())
+	if (player_number == k_no_player_number || player_number > m_map->get_current_player_number())
 		day--;
 	return day;
 }
@@ -5710,7 +5729,7 @@ void t_adventure_frame::net_send_hold_updates(bool held)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_hold_updates);
 
 		put<bool>(*message, held);
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 

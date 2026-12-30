@@ -313,7 +313,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 
 	for (i = 0; i < t_castle_creature_window::k_ability_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
+		rect = t_screen_rect(0, 0, k_skill_icon_size, k_skill_icon_size);
 		point = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
 		rect += point;
 		rect += origin;
@@ -456,7 +456,7 @@ void t_castle_window::recruit_creatures(t_button* button, i32 index)
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_recruit_dialog::k_result_cancel)
 	{
 		play_music(music);
 		return;
@@ -488,7 +488,7 @@ void t_castle_window::recruit_portal(t_button* button)
 	if (!check_garrison_space(m_town, type))
 		return;
 	dialog = new t_dialog_creature_portal(this, m_frame, m_town, funds, m_discount);
-	if (dialog->run_modal() != 0)
+	if (dialog->run_modal() != t_dialog_creature_portal::k_result_cancel)
 	{
 		t_creature_type selected_type = dialog->get_creature_type();
 

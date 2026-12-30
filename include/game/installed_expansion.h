@@ -3,6 +3,7 @@
 #define INSTALLED_EXPANSION_H
 
 #include "fixed_ints.h"
+#include "expansion_version.h"
 
 class t_external_string;
 

@@ -12,16 +12,18 @@
 static u16 const k_caravan_version_with_id = 3;
 static u16 const k_caravan_version = k_caravan_version_with_id;
 
+static u32 const k_no_caravan_id = 0; // the map counts from 1
+
 t_caravan::t_caravan(t_adventure_map* map, i32 arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
                      i32 owner_number)
-	: m_arrival_day(arrival_day), m_destination(destination), m_id(0), m_map(map),
+	: m_arrival_day(arrival_day), m_destination(destination), m_id(k_no_caravan_id), m_map(map),
 	  m_origin_name(origin != NULL ? origin->get_name() : ""), m_owner_number(owner_number)
 {
 }
 
 void t_caravan::assign_id()
 {
-	if (m_id == 0)
+	if (m_id == k_no_caravan_id)
 		m_id = m_map->get_new_caravan_id();
 }
 

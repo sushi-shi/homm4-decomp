@@ -124,6 +124,15 @@ bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 }
 
 // Columns that stay keep their depth, the others get 0.
+//
+// Column 0 begins at x 0, and what lies left of that has negative numbers:
+//
+//     x         -64     -32      0       32      64
+//                |  -2   |  -1   |   0   |   1   |
+//     old rect         +--------------+                -40 .. 20: columns -2, -1, 0
+//     depths         a       b       c
+//     new rect              +----------------+         -20 .. 45: columns -1, 0, 1
+//     depths                 b       c       0
 void t_overlay_adv_object_image_base_base::on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect)
 {
 	i32 old_left = get_left_col(old_rect.left);

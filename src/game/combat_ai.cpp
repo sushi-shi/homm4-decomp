@@ -582,7 +582,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 			return false;
 
 		case k_difficulty_intermediate:
-			if (battlefield.get_random()(100, 0, defender, k_combat_random_ai_retreat) >= 50)
+			if (battlefield.get_random()(100, k_no_battlefield_id, defender, k_combat_random_ai_retreat) >= 50)
 				return false;
 			break;
 		}

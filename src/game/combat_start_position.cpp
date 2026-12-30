@@ -1,7 +1,7 @@
 #include "precompiled.h"
 #include "combat_start_position.h"
 
-t_map_point_2d const k_combat_start_position[][2][7] =
+t_map_point_2d const k_combat_start_position[][k_combat_side_count][7] =
 {
 	{ // k_formation_loose
 		{

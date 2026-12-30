@@ -40,7 +40,7 @@ struct t_spellbook_window_data
 	t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points, t_artifact_slot new_slot);
 	t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points, i32 new_backpack_index);
 
-	i32             backpack_index; // of the artifact, or -1
+	i32             backpack_index; // of the artifact, or k_not_in_backpack
 	bool            is_artifact;
 	i32             potion_count; // 0 if it is no potion
 	t_artifact_slot slot;         // of the artifact, or -1
@@ -59,6 +59,12 @@ public:
 class t_spellbook_window : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_close,
+		k_result_cast
+	};
+
 	enum t_open_mode : i32
 	{
 		k_open_all_spells,

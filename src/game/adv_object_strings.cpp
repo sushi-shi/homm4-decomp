@@ -15,6 +15,17 @@
 
 namespace
 {
+	// The columns of the table. Its headings call the first three "Major Type", "Minor Type" and
+	// "Subtype".
+	enum t_string_column : i32
+	{
+		k_column_type,
+		k_column_major_subtype,
+		k_column_minor_subtype,
+		k_column_keyword,
+		k_column_text
+	};
+
 	// The texts by their keywords.
 	class t_string_map : public std::map<std::string, std::string, t_string_insensitive_less>
 	{
@@ -74,7 +85,7 @@ namespace
 
 	void t_minor_type_strings::add(std::string const& minor_keyword, std::string const& keyword, std::string const& text)
 	{
-		i32 subtype = -1;
+		i32 subtype = k_no_subtype;
 
 		if (!minor_keyword.empty())
 			subtype = m_properties->get_subtype_value(minor_keyword);
@@ -117,7 +128,7 @@ namespace
 	void t_major_type_strings::add(std::string const& major_keyword, std::string const& minor_keyword,
                                 std::string const& keyword, std::string const& text)
 	{
-		i32 subtype = -1;
+		i32 subtype = k_no_subtype;
 
 		if (!major_keyword.empty())
 			subtype = get_adv_object_type_properties(m_type).get_subtype_value(major_keyword);
@@ -162,13 +173,14 @@ namespace
 		{
 			if (row->size() == 0)
 				continue;
-			type_keyword = (*row)[0];
+			type_keyword = (*row)[k_column_type];
 			if (type_keyword.empty())
 				continue;
 			type = get_adv_object_type(type_keyword);
 			if (type == k_adv_object_nothing)
 				continue;
-			(*this)[type].add((*row)[1], (*row)[2], (*row)[3], (*row)[4]);
+			(*this)[type].add((*row)[k_column_major_subtype], (*row)[k_column_minor_subtype], (*row)[k_column_keyword],
+                     (*row)[k_column_text]);
 		}
 	}
 }

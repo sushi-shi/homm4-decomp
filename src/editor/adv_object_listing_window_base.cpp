@@ -120,7 +120,7 @@ public:
 	t_screen_point get_grid_size(i32 width) const; // the columns and the rows in a window of this width
 	t_screen_rect  get_object_rect(i32 index) const;
 	i32            get_scroll_pos() const;
-	i32            hit_test(t_screen_point const& point) const; // -1 beside the pictures
+	i32            hit_test(t_screen_point const& point) const; // or k_no_selection beside the pictures
 	t_drop_effect  on_drag_enter(t_data_object const& data_object, u32 key_state, dialogs::Point point);
 	t_drop_effect  on_drag_over(u32 key_state, dialogs::Point point);
 	bool           on_drop(t_drop_effect effect, dialogs::Point point);
@@ -295,7 +295,7 @@ void bit_blt(t_abstract_bitmap<u16>& bitmap, t_screen_point const& pos, t_abstra
 }
 
 editor::t_adv_object_listing_window_base::t_impl::t_impl(t_adv_object_listing_window_base& window)
-	: m_window(window), m_selection(-1), m_is_own_object(false), m_was_moved(false), m_moves_by_default(true)
+	: m_window(window), m_selection(k_no_selection), m_is_own_object(false), m_was_moved(false), m_moves_by_default(true)
 {
 }
 
@@ -489,7 +489,7 @@ i32 editor::t_adv_object_listing_window_base::t_impl::get_scroll_pos() const
 i32 editor::t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& point) const
 {
 	if (!is_point_in_rect(point, get_client_rect()))
-		return -1;
+		return k_no_selection;
 
 	t_screen_point cell_size = m_window.get_cell_size();
 	i32            scroll_pos = get_scroll_pos();
@@ -498,18 +498,18 @@ i32 editor::t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point co
 	i32            num_columns = get_grid_size(get_client_rect().width()).x;
 
 	if (column >= num_columns)
-		return -1;
+		return k_no_selection;
 
 	i32 index = row * num_columns + column;
 
 	if (index >= m_window.get_num_objects())
-		return -1;
+		return k_no_selection;
 
 	t_screen_point rest(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y);
 	t_screen_rect  rect(k_margin_size, k_frame_size * 2 + m_window.get_image_size());
 
 	if (!is_point_in_rect(rest, rect))
-		return -1;
+		return k_no_selection;
 	return index;
 }
 
@@ -664,7 +664,7 @@ void editor::t_adv_object_listing_window_base::t_impl::select_object(i32 index)
 	if (index == old_selection)
 		return;
 	m_selection = index;
-	if (m_selection != -1)
+	if (m_selection != k_no_selection)
 		ensure_visible(m_selection);
 	redraw();
 }
@@ -787,7 +787,7 @@ void editor::t_adv_object_listing_window_base::onButtonDown(dialogs::MouseButton
 	i32 index = impl.hit_test(t_screen_point(pointer().x, pointer().y));
 
 	impl.select_object(index);
-	if (button != dialogs::MouseButton::Left || index == -1)
+	if (button != dialogs::MouseButton::Left || index == k_no_selection)
 		return;
 
 	t_data_object source;
@@ -826,7 +826,7 @@ void editor::t_adv_object_listing_window_base::onButtonUp(dialogs::MouseButton b
 		return;
 	}
 	// Windows opens the menu when the right button comes up.
-	if (button != dialogs::MouseButton::Right || impl.m_selection == -1)
+	if (button != dialogs::MouseButton::Right || impl.m_selection == k_no_selection)
 		return;
 	i32 command = track_adv_object_menu(impl.m_context_menu_handler);
 
@@ -859,7 +859,7 @@ void editor::t_adv_object_listing_window_base::onPointerMoved(dialogs::Point poi
 
 	i32 index = impl.hit_test(t_screen_point(point.x, point.y));
 
-	setTip(index != -1 ? get_adv_object(index).get_name() : "");
+	setTip(index != k_no_selection ? get_adv_object(index).get_name() : "");
 }
 
 void editor::t_adv_object_listing_window_base::onCaptureLost()
@@ -887,7 +887,7 @@ bool editor::t_adv_object_listing_window_base::press(dialogs::KeyPress press)
 		OnEditDelete();
 		return true;
 	case dialogs::Key::Enter:
-		if (impl.m_selection == -1)
+		if (impl.m_selection == k_no_selection)
 			return false;
 		OnEditProperties();
 		return true;
@@ -895,7 +895,7 @@ bool editor::t_adv_object_listing_window_base::press(dialogs::KeyPress press)
 	case dialogs::Key::Down:
 	case dialogs::Key::Left:
 	case dialogs::Key::Right:
-		if (impl.m_selection != -1)
+		if (impl.m_selection != k_no_selection)
 		{
 			t_screen_point grid_size = impl.get_grid_size(impl.get_client_rect().width());
 			i32            row = impl.m_selection / grid_size.x;
@@ -946,7 +946,7 @@ void editor::t_adv_object_listing_window_base::onDoubleClick()
 {
 	if (on_pressed)
 		on_pressed();
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
@@ -1003,19 +1003,19 @@ void editor::t_adv_object_listing_window_base::begin_drag(t_data_object data_obj
 
 void editor::t_adv_object_listing_window_base::OnEditProperties()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		m_impl->edit_object(m_impl->m_selection);
 }
 
 void editor::t_adv_object_listing_window_base::OnEditDelete()
 {
-	if (m_impl->m_selection != -1)
+	if (m_impl->m_selection != k_no_selection)
 		remove_adv_object(m_impl->m_selection);
 }
 
 t_editor_adv_object const* editor::t_adv_object_listing_window_base::get_selected_object() const
 {
-	if (m_impl->m_selection == -1)
+	if (m_impl->m_selection == k_no_selection)
 		return nullptr;
 	return &get_adv_object(m_impl->m_selection);
 }
@@ -1027,7 +1027,7 @@ void editor::t_adv_object_listing_window_base::OnEditCut()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	if (copy_to_clipboard(get_adv_object(impl.m_selection)))
 		remove_adv_object(impl.m_selection);
@@ -1040,7 +1040,7 @@ void editor::t_adv_object_listing_window_base::OnEditCopy()
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_selection == -1)
+	if (impl.m_selection == k_no_selection)
 		return;
 	copy_to_clipboard(get_adv_object(impl.m_selection));
 }
@@ -1058,7 +1058,7 @@ void editor::t_adv_object_listing_window_base::OnEditPaste()
 	i32 selection = get_selection();
 	i32 index;
 
-	if (selection == -1)
+	if (selection == k_no_selection)
 		index = get_num_objects();
 	else
 	{

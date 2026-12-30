@@ -18,7 +18,6 @@
 #include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "editor_deletion_marker.h"
-#include "editor_event_lists.h"
 #include "editor_hero_holder.h"
 #include "editor_ownable_adv_object.h"
 #include "editor_script_action.h"
@@ -34,6 +33,8 @@
 #include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "isometric_map.h"
+#include "map_level.h"
+#include "map_size.h"
 #include "map_version.h"
 #include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
@@ -67,7 +68,6 @@ namespace
 	char const k_prologue_info_tag[] = "prologue_info";
 	char const k_epilogue_info_tag[] = "epilogue_info";
 
-	i32 const k_no_object = -1;
 	i32 const k_bits_per_byte = 8;
 
 	// In version 10 the single script event list has a version for each entry.
@@ -117,6 +117,13 @@ namespace
 
 	// The corners of the tiles in blocks of 12 by 12. There is one more of them than of the
 	// tiles in each direction.
+	//
+	// The numbers of the blocks run down the rows first. With three blocks on a side:
+	//
+	//     column    0-11   12-23   24-35
+	//   row  0-11     0       3       6
+	//       12-23     1       4       7       the second level goes on with 9
+	//       24-35     2       5       8
 	class t_vertex_map
 	{
 	public:
@@ -216,6 +223,16 @@ namespace
 	};
 
 	// The objects in blocks of 16, these in blocks of 16, and so on.
+	//
+	// The number of an object says where it stands. Each part of it is the index in one list, which
+	// leads to the next one, and the last list has the objects themselves:
+	//
+	//    bit      12 | 11      8 | 7       4 | 3       0
+	//   +------------+-----------+-----------+-----------+
+	//   |  m_infos   |  level_1  |  level_2  |  level_3  |
+	//   +------------+-----------+-----------+-----------+
+	//
+	// A change after the map was copied copies only the lists on this way.
 	class t_object_info_array
 	{
 	public:
@@ -411,7 +428,7 @@ namespace
 		{
 			t_level_map_point_2d point;
 
-			point.level = 1;
+			point.level = k_map_level_underground;
 			for (point.row = 0; point.row < m_tiles.get_size(); point.row++)
 			{
 				i32 const row_end = m_tiles.get_row_end(point.row);
@@ -737,6 +754,14 @@ namespace
 		t_tile_map                                m_tiles;
 		t_vertex_map                              m_vertices;
 		t_object_info_array                       m_object_infos;
+		// The objects of the map are a list, and so are the numbers that are free again. The arrows
+		// are next_id and previous_id of t_object_info, and -1 is the end:
+		//
+		//   m_first_object_id --> 2 <--> 0 <--> 4 <-- m_last_object_id
+		//   m_free_object_id  --> 3 ---> 1
+		//
+		// A new object takes the first free number, or the next one behind all others if there is
+		// none. It goes to the end of the list, and so does an object that is moved.
 		i32                                       m_first_object_id;
 		i32                                       m_last_object_id;
 		i32                                       m_free_object_id; // the first of a list of the free ones
@@ -796,9 +821,10 @@ namespace
 				result.size = get<u16>(stream);
 			else
 			{
-				// A byte is too small for the size of the largest maps.
+				// A byte is too small for the size of the largest maps: 304 was stored as 48. No map is
+				// smaller than a small one.
 				result.size = get<u8>(stream);
-				if (result.size < 76)
+				if (result.size < k_small_map_size)
 					result.size += 256;
 			}
 			result.num_levels = get<u8>(stream);
@@ -1992,7 +2018,7 @@ t_editor_adventure_map::t_editor_adventure_map(i32 size, i32 num_levels)
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
-		t_terrain_type const terrain = point.level == 0 ? k_terrain_grass : k_terrain_subterranean;
+		t_terrain_type const terrain = point.level == k_map_level_surface ? k_terrain_grass : k_terrain_subterranean;
 		i32 const            map_size = get_size();
 
 		for (point.row = 0; point.row < map_size; point.row++)
@@ -2496,6 +2522,14 @@ t_abstract_adventure_tile_vertex const& t_editor_adventure_map::get_tile_vertex(
 	return m_impl->m_vertices.get(point);
 }
 
+// The corners of a tile, as what to add to its row and column. The next row lies down to the left,
+// the next column down to the right:
+//
+//               top
+//               0,0
+//     left  1,0     0,1  right
+//               1,1
+//             bottom
 t_quad<t_abstract_adventure_tile_vertex&> t_editor_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point)
 {
 	t_impl&                           impl = *m_impl;
@@ -2934,7 +2968,7 @@ void t_editor_adventure_map::set_num_levels(i32 num_levels)
 		t_level_map_point_2d point;
 		i32 const            size = get_size();
 
-		point.level = 1;
+		point.level = k_map_level_underground;
 		for (point.row = 0; point.row < size; point.row++)
 		{
 			i32 row_start = get_row_start(point.row);
@@ -3086,6 +3120,28 @@ namespace
 	}
 }
 
+// A map in the file:
+//
+//   0         2           4      6        7      11
+//   +---------+-----------+------+--------+------+------
+//   | version | expansion | size | levels | seed | ...
+//   +---------+-----------+------+--------+------+------
+//
+// What follows has parts of any length, in this order:
+//
+//   players, name, difficulty, description, teams
+//   custom conditions, standard victory, cut scenes, carryover description, multiplayer
+//   events of the map: timed, triggerable, continuous, placed
+//   obelisks, more data of the players
+//   what is allowed: artifacts, heroes, skills, spells
+//   carryover artifacts, AI importance of artifacts, parchments and scrolls
+//   count of the objects, and each object behind its row, column and level
+//   tiles
+//   heights of the corners, a byte each
+//
+// Tiles and corners stand level by level and row by row, and a row has only what belongs to the map
+// (get_row_start).
+//
 // Ours, not proven: the asserts, which the game's t_adventure_map::write() has at the same places,
 // the braces and the two references of the last loops.
 bool t_editor_adventure_map::write(std::streambuf& stream) const

@@ -33,6 +33,22 @@ namespace
 		k_file_count
 	};
 
+	// The columns of the table of the artifacts.
+	enum t_artifact_column : i32
+	{
+		k_column_keyword,
+		k_column_file,
+		k_column_name,
+		k_column_name_with_article,
+		k_column_slot,
+		k_column_cost,
+		k_column_level,
+		k_column_help_text,
+		k_column_pickup_text,
+		k_column_history_text,
+		k_column_allowed_by_default
+	};
+
 	struct t_artifact_properties
 	{
 		t_artifact_file     file;
@@ -176,7 +192,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 		{
 			if (row->size() == 0)
 				continue;
-			keyword = (*row)[0];
+			keyword = (*row)[k_column_keyword];
 			if (keyword.empty())
 				continue;
 
@@ -189,18 +205,18 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 
 			if (properties.is_cut)
 				continue;
-			properties.file = read_file_id((*row)[1]);
-			properties.name = (*row)[2];
-			properties.name_with_article = (*row)[3];
-			properties.slot = get_artifact_slot((*row)[4]);
-			properties.cost = atoi((*row)[5].c_str());
-			properties.level = get_artifact_level((*row)[6]);
-			properties.help_text = (*row)[7];
-			properties.pickup_text = (*row)[8];
-			properties.history_text = (*row)[9];
+			properties.file = read_file_id((*row)[k_column_file]);
+			properties.name = (*row)[k_column_name];
+			properties.name_with_article = (*row)[k_column_name_with_article];
+			properties.slot = get_artifact_slot((*row)[k_column_slot]);
+			properties.cost = atoi((*row)[k_column_cost].c_str());
+			properties.level = get_artifact_level((*row)[k_column_level]);
+			properties.help_text = (*row)[k_column_help_text];
+			properties.pickup_text = (*row)[k_column_pickup_text];
+			properties.history_text = (*row)[k_column_history_text];
 
 			// Any mark in the last column allows it.
-			std::string  text = (*row)[10];
+			std::string  text = (*row)[k_column_allowed_by_default];
 			u32 position;
 
 			for (position = 0; position < text.size() && isspace(text[position]); position++)

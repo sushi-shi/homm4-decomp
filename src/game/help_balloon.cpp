@@ -96,10 +96,10 @@ void t_help_balloon::paint(t_paint_surface& surface)
 		t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 
 		rect -= surface_rect.top_left();
-		draw_horizontal(*bitmap, rect.top_left(), rect.right, 0);
-		draw_vertical(*bitmap, rect.top_left(), rect.bottom, 0);
-		draw_horizontal(*bitmap, rect.bottom_left() - t_screen_point(0, 1), rect.right, 0);
-		draw_vertical(*bitmap, rect.top_right() - t_screen_point(1, 0), rect.bottom, 0);
+		draw_horizontal(*bitmap, rect.top_left(), rect.right, k_black);
+		draw_vertical(*bitmap, rect.top_left(), rect.bottom, k_black);
+		draw_horizontal(*bitmap, rect.bottom_left() - t_screen_point(0, 1), rect.right, k_black);
+		draw_vertical(*bitmap, rect.top_right() - t_screen_point(1, 0), rect.bottom, k_black);
 		++rect.left;
 		++rect.top;
 		--rect.right;

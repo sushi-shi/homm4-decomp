@@ -10,6 +10,7 @@
 
 #include "cached_ptr.h"
 #include "hero_class_properties.h"
+#include "hero_ids.h"
 #include "hero_portrait.h"
 #include "pointer_cache.h"
 #include "streambuf_operators.h"
@@ -18,10 +19,23 @@
 
 namespace
 {
+	// The columns of the table of the heroes.
+	enum t_hero_column : i32
+	{
+		k_column_keyword,
+		k_column_name,
+		k_column_sex,
+		k_column_class,
+		k_column_biography,
+		k_column_allowed_by_default,
+		k_column_fighter_model,
+		k_column_archer_model
+	};
+
 	struct t_hero_biography
 	{
 		std::string  keyword;
-		i32          portrait_id; // -1 without one
+		i32          portrait_id; // less than 0 without one
 		std::string  name;
 		bool         is_male;
 		bool         is_generic; // can stand for a hero of every class
@@ -55,7 +69,7 @@ namespace
 
 	std::vector<t_hero_biography> g_default_heroes;
 	t_pointer_cache<t_table>      g_hero_table("heroes");
-	std::vector<i32>              g_portrait_to_biography_id_table; // the place in the table for each portrait, or -1
+	std::vector<i32>              g_portrait_to_biography_id_table; // the place in the table for each portrait
 
 	// The table has a line of titles and then one for each hero: keyword, name, sex, class or
 	// "generic", biography, a mark if maps allow the hero by default, and the names of two models.
@@ -67,35 +81,35 @@ namespace
 		t_hero_biography              biography;
 		i32                           i;
 		std::vector<t_hero_biography> biographies;
-		std::vector<i32>              portrait_biographies(get_hero_portrait_count(), -1);
+		std::vector<i32>              portrait_biographies(get_hero_portrait_count(), k_no_biography);
 		std::string                   prefix = "hero.";
 
 		for (++row; row != table->end(); ++row)
 		{
-			if ((*row)[0].empty())
+			if ((*row)[k_column_keyword].empty())
 				continue;
-			biography.keyword = (*row)[0];
+			biography.keyword = (*row)[k_column_keyword];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
-			biography.name = (*row)[1];
-			biography.is_male = platform::stricmp((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = platform::stricmp((*row)[3].c_str(), "generic") == 0;
-			biography.hero_class = get_hero_class((*row)[3]);
-			biography.text = (*row)[4];
+			biography.name = (*row)[k_column_name];
+			biography.is_male = platform::stricmp((*row)[k_column_sex].c_str(), "male") == 0;
+			biography.is_generic = platform::stricmp((*row)[k_column_class].c_str(), "generic") == 0;
+			biography.hero_class = get_hero_class((*row)[k_column_class]);
+			biography.text = (*row)[k_column_biography];
 
-			std::string allowed = (*row)[5];
+			std::string allowed = (*row)[k_column_allowed_by_default];
 
 			for (i = 0; i < allowed.size() && isspace(allowed[i]); i++)
 				;
 			biography.is_allowed = i < allowed.size();
-			if (row->size() > 7)
+			if (row->size() > k_column_archer_model)
 			{
-				biography.model_name = prefix + (*row)[6];
-				biography.ranged_model_name = prefix + (*row)[7];
+				biography.model_name = prefix + (*row)[k_column_fighter_model];
+				biography.ranged_model_name = prefix + (*row)[k_column_archer_model];
 			}
 			if (biography.portrait_id >= 0)
 			{
 				assert(biography.portrait_id < portrait_biographies.size());
-				assert(portrait_biographies[biography.portrait_id] == -1);
+				assert(portrait_biographies[biography.portrait_id] == k_no_biography);
 				portrait_biographies[biography.portrait_id] = biographies.size();
 				biography.is_available = is_hero_portrait_available(biography.portrait_id);
 			}
@@ -141,7 +155,7 @@ t_default_hero_list::t_default_hero_list()
 // none names a portrait, so all are available, and best always gets a value.
 t_default_hero t_default_hero_list::get_generic(i32 portrait_id) const
 {
-	assert(g_portrait_to_biography_id_table[portrait_id] != -1);
+	assert(g_portrait_to_biography_id_table[portrait_id] != k_no_biography);
 
 	i32                     original_id = g_portrait_to_biography_id_table[portrait_id];
 	t_hero_biography const& original = g_default_heroes[original_id];

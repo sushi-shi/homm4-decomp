@@ -15,6 +15,13 @@
 class t_dialog_password : public t_window
 {
 public:
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_given_up = -1, // by another player, for whose password the game waits
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_password(bool is_new, t_player_color color, t_window* parent);
 	virtual ~t_dialog_password();
 
@@ -23,7 +30,7 @@ public:
 		return m_password;
 	}
 
-	void close_with_result(i32 result); // -1 when another player has given up
+	void close_with_result(i32 result);
 
 private:
 	void cancel_clicked();

@@ -12,6 +12,7 @@
 #include "map_renderer.h"
 #include "platform/file.h"
 #include "streambuf_operators.h"
+#include "tile_height.h"
 #include "tile_size.h"
 
 namespace
@@ -61,7 +62,6 @@ namespace
 	i32 const BI_RGB = 0;
 
 	char const k_file_name[] = "entire_map.bmp";
-	i32 const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 
 	std::unique_ptr<t_abstract_bitmap<u16> >
 	t_entire_map_bitmap_creater::operator()(t_abstract_adventure_map const& map, i32 level)
@@ -70,7 +70,9 @@ namespace
 
 		m_map_renderer = &map_renderer;
 		map_renderer.set_view_level(level);
-		map_renderer.move_view(t_screen_point(0, -k_top_margin), map.get_view_size() + t_screen_point(0, k_top_margin));
+		// The picture begins this far above the map, because high ground is drawn there.
+		map_renderer.move_view(t_screen_point(0, -k_max_tile_height),
+                         map.get_view_size() + t_screen_point(0, k_max_tile_height));
 		assert(m_back_buffer.get() != NULL);
 		map_renderer.move_view(t_screen_point(0, 0), t_screen_point(0, 0));
 		assert(m_back_buffer.unique());

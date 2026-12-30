@@ -2,10 +2,13 @@
 #ifndef ARTIFACT_ICON_H
 #define ARTIFACT_ICON_H
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "window.h"
 
 class t_bitmap_layer_cache_window;
+
+i32 const k_artifact_icon_size = 44; // both ways, in pixels
 
 class t_artifact_icon : public t_window
 {

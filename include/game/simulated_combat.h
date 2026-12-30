@@ -9,6 +9,7 @@
 #include "adv_map_point.h"
 #include "artifact.h"
 #include "combat_result.h"
+#include "combat_side.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
@@ -86,23 +87,23 @@ protected:
 	t_simulated_combat_creature* select_next_creature(bool last_defender);
 
 	// Pairs are for the attacker and for the defender.
-	t_creature_array*                         m_armies[2];
+	t_creature_array*                         m_armies[k_combat_side_count];
 	t_artifact_list                           m_artifacts;
 	t_simulated_combat_creature_list          m_creatures;
-	t_owned_ptr<t_abstract_grail_data_source> m_grail_data[2];
-	bool                                      m_has_casters[2];
-	t_counted_ptr<t_creature_stack>           m_leaders[2];
+	t_owned_ptr<t_abstract_grail_data_source> m_grail_data[k_combat_side_count];
+	bool                                      m_has_casters[k_combat_side_count];
+	t_counted_ptr<t_creature_stack>           m_leaders[k_combat_side_count];
 	bool                                      m_keeps_artifacts; // those who lose do
 	t_adv_map_point                           m_location;
-	t_creature_array                          m_losses[2];
-	i32                                       m_magic_dampener[2];
-	t_player*                                 m_players[2];
+	t_creature_array                          m_losses[k_combat_side_count];
+	i32                                       m_magic_dampener[k_combat_side_count];
+	t_player*                                 m_players[k_combat_side_count];
 	t_combat_escape_data const&               m_escape_data;
 	t_combat_result                           m_result;
 	bool                                      m_at_sea;
-	bool                                      m_spellcasting_enabled[2];
-	double                                    m_defense[2]; // factors for each side
-	double                                    m_offense[2];
+	bool                                      m_spellcasting_enabled[k_combat_side_count];
+	double                                    m_defense[k_combat_side_count]; // factors for each side
+	double                                    m_offense[k_combat_side_count];
 	t_town*                                   m_town;
 	i32                                       m_turns;
 };

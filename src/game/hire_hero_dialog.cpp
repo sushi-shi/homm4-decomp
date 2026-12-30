@@ -111,14 +111,14 @@ t_hire_hero_dialog::t_hire_hero_dialog(i32 const* costs, i32 gold, t_adventure_m
 	m_cost_window->set_center_horizontal();
 	layer = m_bitmaps->find("buy_button");
 	m_buy_button = new t_button(k_buy_button.get(), layer->get_rect().top_left(), this, "");
-	add_close_button(m_buy_button, 1);
+	add_close_button(m_buy_button, k_result_ok);
 	set_help(m_buy_button, help, "purchase");
 	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	layer = m_bitmaps->find("ok_button");
 
 	t_button* button = new t_button(k_close_button.get(), layer->get_rect().top_left(), this, "");
 
-	add_close_button(button, 0);
+	add_close_button(button, k_result_cancel);
 	set_help(button, help, "cancel"); // Retail bug: the table has only a row "ok", so the button has no help
 	button->add_hotkey(t_key_event(k_key_escape));
 	layer = m_bitmaps->find("might_highlight");

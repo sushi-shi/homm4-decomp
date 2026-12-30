@@ -112,10 +112,10 @@ bool t_caravan_sorting_predicate::operator()(t_counted_ptr<t_caravan> const& lef
 // The caravan that stands before all others to the town.
 t_caravan_set::iterator t_caravan_set::get_lower_bound_of_destination(t_town* town)
 {
-	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, -1));
+	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, k_no_player_number));
 }
 
 t_caravan_set::const_iterator t_caravan_set::get_lower_bound_of_destination(t_town* town) const
 {
-	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, -1));
+	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, k_no_player_number));
 }

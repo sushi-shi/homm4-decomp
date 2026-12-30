@@ -8,6 +8,7 @@
 #include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adv_object_type.h"
+#include "combat_side.h"
 
 class t_adventure_map;
 class t_creature_array;
@@ -72,10 +73,10 @@ struct t_combat_escape_data
 	// Beside the towns, where the army goes.
 	t_adv_map_point             positions[k_escape_town_count];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
-	i32                         gold[2]; // what the player has; set only if a surrender is possible
-	t_escape_status             retreat_status[2];
-	t_escape_status             surrender_status[2];
-	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
+	i32                         gold[k_combat_side_count]; // what the player has; set only if a surrender is possible
+	t_escape_status             retreat_status[k_combat_side_count];
+	t_escape_status             surrender_status[k_combat_side_count];
+	t_town_gate_status          town_gate_status[k_combat_side_count];
 	u32                town_ids[k_escape_town_count]; // the numbers that the map gives its objects
 	std::string                 town_names[k_escape_town_count];
 };

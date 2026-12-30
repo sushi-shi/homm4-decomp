@@ -14,6 +14,9 @@
 
 struct t_mouse_event;
 
+// The picture of a skill or an ability in most windows, "icons.skills...52".
+i32 const k_skill_icon_size = 52;
+
 class t_skill_icon : public t_bitmap_layer_window
 {
 public:

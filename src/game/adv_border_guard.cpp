@@ -79,7 +79,7 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 	dialog->set_text(get_text("Accepted"));
 	dialog->add_cancel_button();
 	dialog->add_ok_button();
-	dialog->set_default_result(0);
+	dialog->set_default_result(t_basic_dialog::k_result_cancel);
 	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();

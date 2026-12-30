@@ -12,6 +12,7 @@ game's source", says why each rule is there.
 
   enum t_x                 ->  enum t_x : i32      every named enum, declared or defined
   std::_cpp_min, _cpp_max  ->  std::min, std::max
+  std::_BADOFF             ->  std::streamoff(-1)
   stricmp(...)             ->  platform::stricmp(...), and so strnicmp, memicmp, _vsnprintf,
                                with platform/runtime.h
   std::auto_ptr<t_x>       ->  std::unique_ptr<t_x>, and std::auto_ptr<t_x>(NULL) or (0) -> std::unique_ptr<t_x>()
@@ -46,7 +47,7 @@ TOKEN = re.compile(r"""
   | (?P<other>.)
 """, re.VERBOSE | re.DOTALL | re.MULTILINE)
 
-WORDS = {"_cpp_min": "min", "_cpp_max": "max"}
+WORDS = {"_cpp_min": "min", "_cpp_max": "max", "_BADOFF": "streamoff(-1)"}
 # Functions that only the Microsoft runtime has. The platform has them with the same results.
 RUNTIME = {"stricmp": "stricmp", "_stricmp": "stricmp", "_strcmpi": "stricmp", "strnicmp": "strnicmp",
            "_strnicmp": "strnicmp", "memicmp": "memicmp", "_memicmp": "memicmp", "_vsnprintf": "vsnprintf"}

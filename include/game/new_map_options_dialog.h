@@ -61,6 +61,12 @@ struct t_player_setup_controls
 class t_new_map_options_dialog : public t_window
 {
 public:
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_begin
+	};
+
 	t_new_map_options_dialog(t_window* parent, t_map_header const& header);
 
 	bool get_guards_move() const

@@ -45,6 +45,8 @@ extern i32 g_green_red_blue_16_bit_mask_shifted;
 
 void set_pixel_masks(u16 red_mask, u16 green_mask, u16 blue_mask);
 
+u16 const k_black = 0; // in each layout
+
 inline u16 convert_to_16_bit(i32 red, i32 green, i32 blue)
 {
 	return ((red << g_red_16_bit_shift) & g_red_16_bit_mask) | ((green << g_green_16_bit_shift) & g_green_16_bit_mask)
@@ -118,6 +120,13 @@ inline i32 alpha_2(i32 color)
 }
 
 // A color with a quarter of its brightness, 4 of 16 parts.
+//
+// The masks leave out the lowest bits of each part, so that none of them gets into the next part
+// when the color is shifted. On a screen with 5, 6 and 5 bits:
+//
+//     the color             r r r r r g g g g g g b b b b b
+//     g_alpha_half_mask     r r r r . g g g g g . b b b b .     then one bit to the right
+//     g_alpha_4th_mask      r r r . . g g g g . . b b b . .     then two
 inline i32 alpha_4(i32 color)
 {
 	return (color & g_alpha_4th_mask) >> 2;
@@ -130,6 +139,13 @@ inline i32 alpha_8(i32 color)
 }
 
 // Mixes a color into another one; an opacity of 15 covers it.
+//
+// It counts in sixteenths, so 8 to 15 become 9 to 16. Red and blue are mixed in one number: between
+// them is the place of green, which is mixed for itself, and there the product finds room.
+//
+//     red and blue             rrrrr......bbbbb
+//     16 times as much     rrrrrrrrr..bbbbbbbbb
+//     what is kept         rrrrr......bbbbb....     then four bits to the right
 inline i32 alpha_blend16(i32 background, i32 color, i32 opacity)
 {
 	if (opacity == 0)

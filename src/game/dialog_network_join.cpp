@@ -209,7 +209,7 @@ t_network_join::t_network_join(t_window* parent)
 	m_player_count_windows.resize(k_row_array_size);
 	m_server_name_windows.resize(k_row_array_size);
 	m_is_tcp_ip = false;
-	m_selected_id = 0;
+	m_selected_id = k_no_server;
 	m_first_server = 0;
 
 	t_screen_rect rect;
@@ -362,7 +362,7 @@ void t_network_join::on_close()
 
 void t_network_join::join_clicked(t_button* button)
 {
-	if (m_selected_id == 0)
+	if (m_selected_id == k_no_server)
 	{
 		ok_dialog(k_text_no_selection);
 		return;
@@ -395,7 +395,7 @@ void t_network_join::join_clicked(t_button* button)
 	get_network_manager()->terminate();
 	set_config_value(k_player_name_value, name);
 	m_password = m_password_edit->get_text();
-	m_modal_result = 1;
+	m_modal_result = k_result_join;
 	close();
 }
 
@@ -548,7 +548,7 @@ void t_network_join::clear_servers()
 {
 	for (i32 row = 1; row <= k_visible_row_count; row++)
 	{
-		m_server_ids[row] = 0;
+		m_server_ids[row] = k_no_server;
 		m_difficulty_windows[row]->set_visible(false);
 		m_map_name_windows[row]->set_visible(false);
 		m_ping_windows[row]->set_visible(false);

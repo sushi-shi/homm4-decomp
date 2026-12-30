@@ -105,7 +105,7 @@ public:
 	virtual void                     update_state();
 	virtual bool                     write_object(std::streambuf& stream) const;
 
-	i32               ai_get_wander_direction() const; // less than 0 for none
+	i32               ai_get_wander_direction() const; // or k_no_wander_direction
 	void              ai_set_wander_direction(i32 direction);
 	float             ai_value() const
 	{

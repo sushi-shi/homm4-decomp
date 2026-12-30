@@ -1,4 +1,14 @@
 // Four values, one for each corner of a tile.
+//
+// The four of the tile at (row, column), as the maps of vertices number them:
+//
+//                         top (row, column)
+//                                /\
+//                               /  \
+//     left (row + 1, column)   <    >   right (row, column + 1)
+//                               \  /
+//                                \/
+//                     bottom (row + 1, column + 1)
 #ifndef QUAD_H
 #define QUAD_H
 

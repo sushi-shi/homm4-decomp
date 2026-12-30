@@ -47,6 +47,11 @@ struct t_server_info
 class t_network_join : public t_window, public t_network_message_processor
 {
 public:
+	enum t_result : i32 // what run_modal() returns, 0 without a game to join
+	{
+		k_result_join = 1
+	};
+
 	t_network_join(t_window* parent);
 
 	std::string const& get_password() const;
@@ -60,6 +65,12 @@ private:
 	{
 		k_visible_row_count = 6, // the numbers of the rows begin with 1
 		k_row_array_size
+	};
+
+	// The id in a row without a game, and while no game is selected.
+	enum
+	{
+		k_no_server = 0
 	};
 
 	void           back_clicked(t_button* button);
@@ -98,7 +109,7 @@ private:
 	i32                                  m_unknown_e4; // Unused
 	std::vector<t_bitmap_group_window*>  m_difficulty_windows;
 	bool                                 m_is_tcp_ip;
-	std::vector<i32>                     m_server_ids; // of the rows, 0 in an empty one
+	std::vector<i32>                     m_server_ids; // of the rows
 	t_screen_point                       m_offset;     // from the pictures to the dialog
 	std::string                          m_password;
 	t_text_edit_window*                  m_password_edit;

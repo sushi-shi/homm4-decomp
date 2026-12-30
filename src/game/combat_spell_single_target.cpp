@@ -2410,6 +2410,12 @@ double get_poison_value(t_combat_creature const& target, i32 poison)
 
 	i32          damage = turns * poison;
 	i32          hits = target.get_total_hits();
+	// By the number of turns n: the mean of n numbers that begin with 1 and of which each is 0.8 of
+	// the one before. So the damage of a later turn counts for less.
+	//
+	//     turns       1    2     3      4       5
+	//     a turn      1   0.8   0.64   0.512   0.41
+	//     the mean    1   0.9   0.81   0.74    0.67
 	double const factors[] = {1.0, 1.0, 0.9, 0.81, 0.74, 0.67, 0.61, 0.56, 0.52, 0.48};
 
 	if (damage > hits)

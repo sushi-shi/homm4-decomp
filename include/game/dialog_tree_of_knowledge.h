@@ -31,6 +31,12 @@ enum t_tree_of_knowledge_price : i32
 class t_dialog_tree_of_knowledge : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_close,
+		k_result_buy
+	};
+
 	t_dialog_tree_of_knowledge(t_adventure_frame* frame);
 
 	std::vector<i32>     get_gained_experience(); // of the heroes below, in their order

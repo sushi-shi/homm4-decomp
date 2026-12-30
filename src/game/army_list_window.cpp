@@ -18,8 +18,6 @@
 
 #include <math.h>
 
-static i32 const k_max_movement = 1500; // the bar is full with 15 cells
-
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
 
 t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* parent, bool hide_empty_rings)
@@ -30,7 +28,7 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 	m_scrollbar = NULL;
 	m_hide_empty_rings = hide_empty_rings;
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_army;
 
 	t_screen_point        portrait_point = m_bitmaps->find("portrait")->get_rect().top_left();
 	t_bitmap_layer const* background = m_bitmaps->find("empty_background");
@@ -99,14 +97,14 @@ void t_army_list_window::attach(t_scrollbar* scrollbar)
 
 void t_army_list_window::set_scrollbar()
 {
-	i32 limits; // 1: the first army is in sight, 2: the last
+	i32 limits;
 
 	if (m_first_visible == 0)
-		limits = 1;
+		limits = k_shows_first_army;
 	else
 		limits = 0;
 	if (m_first_visible == get_max_index())
-		limits |= 2;
+		limits |= k_shows_last_army;
 	m_limit_handler(limits);
 	if (m_scrollbar)
 	{
@@ -154,7 +152,7 @@ void t_army_list_window::removed(i32 index)
 	if (index <= m_first_visible && m_first_visible > 0)
 		m_first_visible--;
 	if (index == m_selected)
-		m_selected = -1;
+		m_selected = k_no_army;
 	if (index <= m_selected && m_selected >= 0)
 		m_selected--;
 	set_scrollbar();
@@ -169,7 +167,7 @@ void t_army_list_window::set_army_array(t_army_array* armies)
 	armies->attach(this);
 	m_armies = armies;
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_army;
 	update();
 }
 
@@ -232,11 +230,14 @@ void t_army_list_window::update()
 		if (value < army->get_next_step_cost())
 			value = 0;
 		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", value / k_basic_terrain_cost));
-		set_bar_height(value, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
+		set_bar_height(value, k_full_bar_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
 		// The strength grows with the logarithm of the experience: the bar is empty
 		// at 100 and full at 18,000.
+		//
+		//     experience   100   366   1342   4914   18000
+		//     bar          0     1/4   1/2    3/4    full
 		value = army->get_creatures().get_experience_value();
 		value = (log(value) - log(100.0)) * 1000.0;
 

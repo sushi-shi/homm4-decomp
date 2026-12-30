@@ -168,7 +168,7 @@ void t_adv_tree_of_knowledge::initialize(t_adventure_map& map)
 
 void t_adv_tree_of_knowledge::set_cost_type()
 {
-	m_cost_type = random(0, 1);
+	m_cost_type = random(k_tree_of_knowledge_price_gold, k_tree_of_knowledge_price_gems);
 }
 
 i32 t_adv_tree_of_knowledge::get_version() const

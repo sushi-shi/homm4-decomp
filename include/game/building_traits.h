@@ -5,12 +5,15 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "creature_type.h"
 #include "material_array.h"
 #include "town_building.h"
 #include "town_image_level.h"
 #include "town_type.h"
 #include "two_way_facing.h"
+
+i32 const k_library_count = 2; // of a town, one for each of the two neighboring alignments
 
 struct t_building_traits
 {

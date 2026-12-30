@@ -10,13 +10,18 @@
 #include "map_point_2d.h"
 #include "vector_set.h"
 
-// A negative number stands for no layer.
 class t_obstacle_brush_layer_map : public t_counted_object
 {
 public:
+	// The layer of a tile that the brush does not cover.
+	enum
+	{
+		k_no_layer = -1
+	};
+
 	// Never called: only the campaign editor makes one. No tile has a layer yet.
 	t_obstacle_brush_layer_map(i32 size, i32 levels, i32 max_layer)
-		: m_layers(size, levels, 1, -1), m_max_layer(max_layer)
+		: m_layers(size, levels, 1, k_no_layer), m_max_layer(max_layer)
 	{
 	}
 

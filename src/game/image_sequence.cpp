@@ -394,6 +394,14 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 // "base_shadow" lies under all frames and makes the sequence one with a base; any other layer is
 // left out. It fails when two layers want to be the picture, or the shadow, of the same frame,
 // and when no layer names a frame.
+//
+//     layers                       frame_info    0  1  2
+//       0  "frame 1 3"               frame       0  2  0
+//       1  "shadow 1 2 3"            shadow      1  1  1
+//       2  "frame 2"
+//       3  "base_shadow"           m_base_shadow 3
+//
+// The numbers in the names count from 1.
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 {
 	t_bitmap_group_24::const_iterator layer;
@@ -402,8 +410,8 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	t_screen_rect                     base_frame_rect;
 
 	m_sequence_type = k_sequence_simple;
-	m_base_frame = -1;
-	m_base_shadow = -1;
+	m_base_frame = k_no_base_layer;
+	m_base_shadow = k_no_base_layer;
 	m_draw_base_frame = true;
 	for (layer = frames.begin(); layer != frames.end(); layer++)
 	{
@@ -475,9 +483,9 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	compute_extents(new_frames, frame_info, m_frame_extent, m_shadow_extent);
 	m_frames.swap(new_frames);
 	m_frame_info_vector.swap(frame_info);
-	if (m_base_shadow != -1)
+	if (m_base_shadow != k_no_base_layer)
 		m_shadow_extent = get_extent(m_shadow_extent, base_shadow_rect);
-	if (m_base_frame != -1)
+	if (m_base_frame != k_no_base_layer)
 		m_frame_extent = get_extent(m_frame_extent, base_frame_rect);
 	if (m_frame_info_vector.size() == 0)
 		return false;

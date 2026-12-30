@@ -95,7 +95,7 @@ public:
 	virtual i32                                get_maximum_spell_points() const;
 	virtual t_missile_type                     get_missile_type() const;
 	virtual i32                                get_morale(t_creature_array const& army) const;
-	virtual std::string                        get_name(bool with_article, i32 count = -1) const;
+	virtual std::string                        get_name(bool with_article, i32 count = k_whole_stack) const;
 	virtual i32                                get_number() const;
 	virtual float                              get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(i32 size, bool as_living) const;

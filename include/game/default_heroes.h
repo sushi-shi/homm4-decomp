@@ -15,7 +15,7 @@
 struct t_default_hero
 {
 	std::string  biography;
-	i32          biography_id; // the place in the table, -1 for a hero of the map
+	i32          biography_id; // the place in the table, or k_no_biography
 	t_hero_class hero_class;
 	bool         is_male;
 	std::string  name;

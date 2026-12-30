@@ -106,6 +106,6 @@ void t_dialog_save_game::finish()
 		if (!yes_no_dialog(question))
 			return;
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }

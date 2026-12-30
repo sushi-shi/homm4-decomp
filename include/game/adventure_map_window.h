@@ -57,7 +57,7 @@ public:
 	t_adventure_map_window(t_screen_rect const& rect, t_adventure_frame* frame);
 	virtual ~t_adventure_map_window();
 
-	i32                    adv_object_hit_test(t_screen_point const& point) const; // -1 for none
+	i32                    adv_object_hit_test(t_screen_point const& point) const; // k_no_object for none
 	void                   check_enemy_attack(t_army* army, t_handler handler);
 	void                   clear_enemy_attack();
 	void                   clear_spell_targeter();

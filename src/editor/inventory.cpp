@@ -26,6 +26,7 @@
 #include "editor_player_name.h"
 #include "get_editor_army_stack_description.h"
 #include "hero_portrait.h"
+#include "patrol_radius.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
 

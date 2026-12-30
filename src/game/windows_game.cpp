@@ -59,7 +59,9 @@ static t_screen_point g_desktop_size(1600, 1200);
 static bool g_is_inactive = true;
 
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
-	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
+	{ k_low_resolution_width, k_low_resolution_height, false },
+	{ k_medium_resolution_width, k_medium_resolution_height, false },
+	{ k_high_resolution_width, k_high_resolution_height, false }
 };
 
 static t_key_code_pair k_key_codes[] = {
@@ -503,6 +505,9 @@ static void create_back_buffer()
 }
 
 i32 const k_windows_key_count = 256;
+// The keys that count as characters, from the blank on.
+i32 const k_first_character_key = ' ';
+i32 const k_last_character_key = 127;
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is
 // asked. So on the number pad minus counts as the point, the point as the slash, and the slash as
@@ -515,7 +520,7 @@ static t_key_code translate_key_code(i32 windows_key)
 
 	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
-	if (windows_key >= 32 && windows_key <= 127)
+	if (windows_key >= k_first_character_key && windows_key <= k_last_character_key)
 		return static_cast<t_key_code>(windows_key);
 	if (!is_initialized)
 	{
@@ -566,7 +571,7 @@ static void window_handler(platform::t_event const& input)
 			return;
 
 		case platform::k_event_close:
-				t_game_application::exit(0);
+				t_game_application::exit(EXIT_SUCCESS);
 			return;
 
 		case platform::k_event_key_down:
@@ -688,7 +693,7 @@ static t_owned_ptr<t_direct_surface_16> g_direct_paint_buffer;
 i32 game_main(char const* command_line)
 {
 	if (g_windows_game == 0)
-		return 0;
+		return EXIT_SUCCESS;
 	g_windows_game->create_arguments_map(command_line);
 	g_windows_game->create_window();
 #ifdef _DEBUG
@@ -711,7 +716,7 @@ i32 game_main(char const* command_line)
 		g_game_graphics_modes[i].is_available = true;
 	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height));
 	g_windows_game->run();
-	return 0;
+	return EXIT_SUCCESS;
 }
 t_screen_rect get_main_window_rect()
 {
@@ -836,7 +841,7 @@ void set_resolution(i32 width, i32 height, bool repaint, bool full_screen)
 void fatal_error(std::string const& message)
 {
 	platform::show_notice(message.c_str(), "Fatal Error");
-	exit(0);
+	exit(EXIT_SUCCESS);
 }
 
 std::string get_current_folder()

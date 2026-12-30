@@ -29,7 +29,7 @@ private:
 	i32              m_maximum_strength; // in peasants; 0 for the range of the level
 	i32              m_minimum_strength;
 	t_patrol_type    m_patrol_type;
-	i32              m_patrol_radius; // -1 without a limit
+	i32              m_patrol_radius; // or k_unlimited_patrol_radius
 };
 
 // Of any level.

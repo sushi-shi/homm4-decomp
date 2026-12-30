@@ -138,7 +138,7 @@ t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure
 			for (point.column = row_start; point.column < row_end; ++point.column)
 			{
 				double distance = distances.get(point);
-				i32    layer_number = -1;
+				i32    layer_number = t_obstacle_brush_layer_map::k_no_layer;
 
 				layer = m_layers.begin();
 				while (distance > k_first_tile_distance)

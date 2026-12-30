@@ -333,7 +333,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_multi_scenario_dialog> scenario_dialog
 			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, NULL);
 
-		if (scenario_dialog->run_modal() == 0)
+		if (scenario_dialog->run_modal() == t_multi_scenario_dialog::k_result_cancel)
 			return NULL;
 		dialog->close();
 		paint_windows();
@@ -357,7 +357,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_new_map_options_dialog> options_dialog;
 
 		options_dialog = new t_new_map_options_dialog(t_window::get_main_window(), header.get_map_header(0));
-		if (options_dialog->run_modal() == 0)
+		if (options_dialog->run_modal() == t_new_map_options_dialog::k_result_cancel)
 			return NULL;
 		dialog->close();
 		paint_windows();
@@ -924,6 +924,13 @@ void t_new_map_dialog::read_directory(std::string const& path)
 // that are switched on. A column that is off gets an x of -100, which hides its heading and its
 // texts. The name takes all that is left, and a dividing line shows only if it does not lie
 // left of the first column.
+//
+//     0                 x                                         m_line_rect.right
+//     |                 |                                                         |
+//     | name            | size | difficulty | players | humans | allies | map type |
+//
+// Each `|` between two columns is a dividing line, and the columns right of the name all have the
+// width m_column_width.
 void t_new_map_dialog::set_columns()
 {
 	i32 line_width = m_vertical_lines.front()->get_width();
@@ -1060,6 +1067,13 @@ void t_new_map_dialog::file_clicked(i32 line)
 	m_description_window->set_text(text);
 }
 
+// What run_modal() returns.
+enum
+{
+	k_result_cancel,
+	k_result_begin
+};
+
 void t_new_map_dialog::file_double_clicked(i32 line)
 {
 	i32 index = m_top_line + line;
@@ -1095,7 +1109,7 @@ void t_new_map_dialog::file_double_clicked(i32 line)
 			return;
 		}
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
@@ -1126,13 +1140,13 @@ void t_new_map_dialog::begin(t_button* button)
 			return;
 		}
 	}
-	m_modal_result = 1;
+	m_modal_result = k_result_begin;
 	close();
 }
 
 void t_new_map_dialog::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
@@ -1142,7 +1156,7 @@ void t_new_map_dialog::scenario_details(t_button* button)
 		= new t_new_game_details_dialog(m_show_size, m_show_difficulty, m_show_players, m_show_humans, m_show_allies,
 	                                    m_show_map_type, get_parent());
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_new_game_details_dialog::k_result_cancel)
 		return;
 	m_show_size = dialog->size_checked();
 	m_show_difficulty = dialog->difficulty_checked();

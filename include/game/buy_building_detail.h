@@ -2,6 +2,7 @@
 #ifndef BUY_BUILDING_DETAIL_H
 #define BUY_BUILDING_DETAIL_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "cached_ptr.h"
 #include "town_building.h"
@@ -16,7 +17,12 @@ class t_town;
 class t_buy_building_detail : public t_window, public t_adventure_frame_listener
 {
 public:
-	// The result of run_modal is 1 if the player buys the building.
+	enum t_result : i32 // what run_modal() returns
+	{
+		k_result_cancel,
+		k_result_buy
+	};
+
 	t_buy_building_detail(t_town* town, t_town_building building, t_window* parent, t_adventure_frame* frame);
 
 	virtual void close_dialog();

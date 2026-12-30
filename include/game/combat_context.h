@@ -6,6 +6,7 @@
 
 #include "fixed_ints.h"
 #include "adv_map_point.h"
+#include "combat_side.h"
 #include "counted_object.h"
 #include "creature_array.h"
 
@@ -97,7 +98,7 @@ protected:
 	t_creature_array*                        m_defender;
 	t_ownable_garrisonable_adv_object const* m_garrison;
 	t_adv_map_point                          m_location;
-	t_creature_array                         m_losses[2];
+	t_creature_array                         m_losses[k_combat_side_count];
 	t_town*                                  m_town;
 	bool                                     m_was_cursor_visible;
 };

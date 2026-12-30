@@ -1,48 +1,205 @@
-// The actions of the scripts. Their dialogs are still to be ported: the panel shows what the script does, and keeps it.
+// The choice of what a script does: the panel for an action, and the dialog around it.
 #include "precompiled.h"
 
 #include "scripts.h"
 
-#include "dialogs/Dialog.h"
-#include "editor_layout.h"
+#include <cassert>
+#include <utility>
+
+#include "campaign_editor_strings.h"
+#include "editor_window.h"
+#include "inventory.h"
+#include "script_actions.h"
 
 namespace
 {
 	using namespace dialogs;
+	using editor::t_action_fields;
+	using editor::t_action_set;
+	using editor::t_script_place;
 
-	enum : i32 { k_action = 1 };
+	using t_action_ptr = std::unique_ptr<t_editor_script_action>;
 
-	ControlTemplate const controls[] = {
-		{ Kind::Text, IDC_STATIC, { 0, 0, 216, 20 }, 0, "Editing scripts is not ported yet. The script stays as it is:" },
-		{ Kind::Edit, k_action, { 0, 24, 216, 161 }, kLines | kReadOnly, "" },
+	t_external_string const* const k_action_names[k_script_action_type_count] = {
+		&k_script_action_build_building_str,
+		&k_script_action_change_owner_str,
+		&k_script_action_clear_loss_condition_text_str,
+		&k_script_action_clear_loss_message_str,
+		&k_script_action_clear_victory_condition_text_str,
+		&k_script_action_clear_victory_message_str,
+		&k_script_action_combat_str,
+		&k_script_action_conditional_str,
+		&k_script_action_decrease_cur_spell_points_str,
+		&k_script_action_decrease_damage_str,
+		&k_script_action_decrease_luck_str,
+		&k_script_action_decrease_max_hit_points_str,
+		&k_script_action_decrease_max_spell_points_str,
+		&k_script_action_decrease_morale_str,
+		&k_script_action_decrease_population_str,
+		&k_script_action_decrease_speed_str,
+		&k_script_action_delete_adv_objects_str,
+		&k_script_action_disable_std_victory_condition_str,
+		&k_script_action_display_text_str,
+		&k_script_action_enable_std_victory_condition_str,
+		&k_script_action_give_artifacts_str,
+		&k_script_action_give_creatures_str,
+		&k_script_action_give_materials_str,
+		&k_script_action_give_skill_str,
+		&k_script_action_give_spell_str,
+		&k_script_action_increase_cur_movement_str,
+		&k_script_action_increase_cur_spell_points_str,
+		&k_script_action_increase_damage_str,
+		&k_script_action_increase_experience_str,
+		&k_script_action_increase_experience_level_str,
+		&k_script_action_increase_luck_str,
+		&k_script_action_increase_max_hit_points_str,
+		&k_script_action_increase_max_spell_points_str,
+		&k_script_action_increase_morale_str,
+		&k_script_action_increase_population_str,
+		&k_script_action_increase_skill_str,
+		&k_script_action_increase_speed_str,
+		&k_script_action_no_op_str,
+		&k_script_action_lose_str,
+		&k_script_action_question_str,
+		&k_script_action_remove_script_str,
+		&k_script_action_remove_this_adv_object_str,
+		&k_script_action_sequence_str,
+		&k_script_action_set_boolean_variable_str,
+		&k_script_action_set_loss_condition_text_str,
+		&k_script_action_set_loss_message_str,
+		&k_script_action_set_numeric_variable_str,
+		&k_script_action_set_victory_condition_text_str,
+		&k_script_action_set_victory_message_str,
+		&k_script_action_take_artifacts_str,
+		&k_script_action_take_creatures_str,
+		&k_script_action_take_materials_str,
+		&k_script_action_trigger_event_str,
+		&k_script_action_win_str,
 	};
-	DialogTemplate const shape = { IDD_SCRIPT_ACTION_PANE, "script_action_pane", 216, 185, kInside, "", controls };
 
-	class t_shown_action : public editor::t_action_pane
+	std::unique_ptr<t_action_fields> make_fields(t_script_action_type type, t_script_place const& place,
+	                                             t_editor_script_action const* action)
+	{
+		static auto const makers = [] {
+			editor::t_fields_makers all{};
+
+			editor::add_simple_fields(all);
+			editor::add_nested_fields(all);
+			return all;
+		}();
+
+		assert(makers[type]);
+		return makers[type](place, action);
+	}
+
+	class t_pane : public editor::t_action_pane
 	{
 	public:
-		t_shown_action(t_editor_script_action const& action, t_edit_script_context_info const& context)
-			: t_script_pane(shape), m_action(action.clone())
+		// nullptr for a new action.
+		t_pane(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action, t_action_set const& allowed)
+			: t_script_pane(IDD_SCRIPT_ACTION_PANE), m_place(place), m_type(type), m_allowed(allowed),
+			  m_fields(make_fields(type, place, action))
 		{
-			control(k_action).setText(action.get_description(context));
+			onSelect(IDC_ACTION_TYPE, &t_pane::change_type);
 		}
 
-		bool apply() override { return true; }
-		std::unique_ptr<t_editor_script_action> value() const override { return m_action->clone(); }
+		void onInit() override
+		{
+			auto& kinds = get<Combo>(IDC_ACTION_TYPE);
+
+			for (auto type = k_script_build_building; type < k_script_action_type_count; enum_incr(type))
+				if (m_allowed[type] && available(type, m_place.where))
+					editor::add_choice(kinds, *k_action_names[type], type);
+			kinds.select(kinds.itemWith(m_type));
+			editor::place_panel(*this, IDC_PANE, *m_fields);
+		}
+
+		bool apply() override { return m_fields->apply(); }
+		t_action_ptr value() const override { return m_fields->value(); }
 
 	private:
-		std::unique_ptr<t_editor_script_action> m_action;
+		// Another kind begins anew. Nothing of the last one stays.
+		void change_type()
+		{
+			auto type = m_type;
+
+			editor::take_choice(*this, IDC_ACTION_TYPE, type);
+			if (type == m_type)
+				return;
+			auto fields = make_fields(type, m_place, nullptr);
+
+			editor::place_panel(*this, m_fields->id(), *fields);
+			m_fields = std::move(fields);
+			m_type = type;
+		}
+
+		t_script_place m_place;
+		t_script_action_type m_type;
+		t_action_set m_allowed;
+		std::unique_ptr<t_action_fields> m_fields;
+	};
+
+	class t_action_dialog : public Dialog
+	{
+	public:
+		t_action_dialog(t_script_place const& place, t_script_action_type type, t_editor_script_action const* action,
+		                t_action_set const& allowed)
+			: Dialog(IDD_CREATE_SCRIPT_ACTION), m_pane(place, type, action, allowed)
+		{
+			editor::translate_dialog(*this);
+		}
+
+		void onInit() override { editor::place_panel(*this, IDC_PANE, m_pane); }
+
+		void onOK() override
+		{
+			if (m_pane.apply())
+				Dialog::onOK();
+		}
+
+		t_action_ptr value() const { return m_pane.value(); }
+
+	private:
+		t_pane m_pane;
 	};
 }
 
-std::unique_ptr<editor::t_action_pane> editor::action_pane(t_editor_script_action const& action, t_script_context,
-                                                          t_edit_script_context_info const& context)
+namespace editor
 {
-	return std::make_unique<t_shown_action>(action, context);
-}
+	t_action_ptr create_action(t_script_place const& place, t_action_set const& allowed)
+	{
+		t_action_dialog dialog(place, k_script_no_op, nullptr, allowed);
 
-bool editor::edit_action(std::unique_ptr<t_editor_script_action>&, t_script_context, t_edit_script_context_info const&)
-{
-	messageBox("Editing scripts is not ported yet.", translate_caption("%title", "create_script_action"));
-	return false;
+		return dialog.run() == IDOK ? dialog.value() : nullptr;
+	}
+
+	bool edit_action(t_action_ptr& action, t_script_place const& place, t_action_set const& allowed)
+	{
+		t_action_dialog dialog(place, action->get_type(), action.get(), allowed);
+
+		if (dialog.run() != IDOK)
+			return false;
+		auto changed = dialog.value();
+
+		if (changed->equals(*action))
+			return false;
+		action = std::move(changed);
+		return true;
+	}
+
+	bool edit_action(t_action_ptr& action, t_script_context where, t_edit_script_context_info const& context)
+	{
+		return edit_action(action, { where, context }, t_action_set().set());
+	}
+
+	std::unique_ptr<t_action_pane> action_pane(t_editor_script_action const& action, t_script_context where,
+	                                          t_edit_script_context_info const& context)
+	{
+		return std::make_unique<t_pane>(t_script_place{ where, context }, action.get_type(), &action, t_action_set().set());
+	}
+
+	void refuse_action(std::string const& reason)
+	{
+		messageBox(reason, k_window_title, Buttons::OK, Sign::Warning);
+	}
 }

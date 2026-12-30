@@ -81,3 +81,22 @@ The scores of each function are in [config/match_baseline.tsv](../config/match_b
 </details>
 
 <!-- match-score:end -->
+
+## Campaign editor
+
+The functions of `campaign_editor.exe` that are compiled from the sources. Objective Toolkit and Foundation, which the editor's
+link takes out of the original, stand outside the scores. `homm4 --image editor status update --write-readme` writes the figures.
+
+<!-- editor-match-score:start -->
+
+[Last checkpoint](../config/match_baseline.editor.tsv) for 2,348,616 bytes of code.
+
+| Score                   | Functions exact | Weighted by size |
+| :---------------------- | --------------: | ---------------: |
+| Per-function best (MAX) | 14,301 / 14,301 |          100.00% |
+| Last build (CUR)        | 14,301 / 14,301 |          100.00% |
+
+<!-- editor-match-score:end -->
+
+`homm4 --image editor link --exact` gives the original file, byte for byte, with the
+[decisions LINK is told](../config/exact/editor).

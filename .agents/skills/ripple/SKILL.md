@@ -20,7 +20,7 @@ bug fixes and C++17 work go directly to `engine-complete-3.0`. Keep Complete
 behavior, file formats, network compatibility and original bugs by default.
 Gate targeted fixes behind opt-in compile-time switches and build both
 settings. Send a mistake of the reconstruction that is found downstream to
-decomp. What only Linux or the browser needs goes to `new-world`.
+decomp. What only Linux, the Mac or the browser needs goes to `new-world`.
 
 ## Order
 

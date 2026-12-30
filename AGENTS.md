@@ -195,8 +195,8 @@ Choose the first branch that owns the change.
 - `engine-complete-3.0` takes small, hand-written C++ improvements, fixed compiler warnings and steps toward C++17. Machine code
   may change. Preserve Complete behavior, including bugs, and compatibility with maps, saves, campaigns and network peers. Keep
   any targeted bug fix behind an opt-in compile-time switch and build both settings.
-- `new-world` is the game for Linux and the browser, with one modern build. Keep the feel and the rules of the original, and
-  its maps and saves readable.
+- `new-world` is the game and the campaign editor for Linux, the Mac and the browser, with one modern build. Keep the feel and
+  the rules of the original, and its maps and saves readable.
 
 Follow [config/branches.toml](config/branches.toml) with [`homm4 ripple`](docs/tooling/ripple.md) and the
 [ripple skill](.agents/skills/ripple/SKILL.md). Run `export`, `merge engine`, then `merge new-world`. Publish each step before the next. Preserve

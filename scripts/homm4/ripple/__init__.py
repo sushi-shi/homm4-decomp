@@ -11,8 +11,9 @@ downstream:
 * export (decomp -> source): `homm4 clean --publish` adds a generated commit
   on top of the source branch, recording the decomp commit as
   `Source-Commit:`; a fresh clone of it must pass the edge's checks;
-* merge (source -> engine): the branch merges its immediate upstream and runs
-  its own checks. Only the export requires exact bytes;
+* merge (source -> engine): the branch merges its immediate upstream, keeps
+  its own version of the edge's `own` files and runs its own checks. Only the
+  export requires exact bytes;
 * none: reported, never acted on.
 
 `status` prints one line per edge: whether the downstream branch has
@@ -96,6 +97,7 @@ class Edge:
     checks: tuple[Check, ...] = ()
     note: str = ""
     merge_with: str | None = None    # a script of the downstream branch
+    own: tuple[str, ...] = ()        # files a merge leaves as the downstream branch has them
 
     @property
     def planned(self) -> bool:
@@ -174,7 +176,10 @@ def load(text: str) -> Graph:
                 raise RippleError(f"{CONFIG}: a {kind} edge has no `merge_with`")
             checks.insert(0, Check(f"{script} check", (sys.executable, "-I", script, "check"),
                                    needs=script))
-        edges.append(Edge(up, down, kind, tuple(checks), entry.get("note", ""), script))
+        if "own" in entry and kind != "merge":
+            raise RippleError(f"{CONFIG}: `own` belongs to a merge edge, not {kind}")
+        edges.append(Edge(up, down, kind, tuple(checks), entry.get("note", ""), script,
+                          tuple(entry.get("own", ()))))
     return Graph(data.get("remote", "origin"), branches, tuple(edges))
 
 
@@ -764,6 +769,19 @@ def conflicted(git: Git, tree: Path) -> list[str]:
 
 # ------------------------------------------------------------------ merge
 
+def keep_own(git: Git, edge: Edge, up: str, tree: Path, log) -> None:
+    """Undo what an unfinished merge did to the files in `edge.own`. Git can also
+    merge such a file without a conflict, and then it has parts of both."""
+    for path in edge.own:
+        if git.run("cat-file", "-e", f"HEAD:{path}", cwd=tree, check=False).returncode:
+            continue
+        changed = git.out("diff", "--name-only", f"HEAD...{up}", "--", path, cwd=tree)
+        git.run("checkout", "HEAD", "--", path, cwd=tree)
+        if changed:
+            log(f"{edge.down.ref} keeps its own {path}; {edge.up.ref} changed it, so look "
+                "whether something applies here too")
+
+
 def start_merge(git: Git, edge: Edge, tree: Path, up: str, message: str,
                 log) -> subprocess.CompletedProcess:
     """Merge `up` in `tree` and commit it; exit 1 leaves conflicts there.
@@ -774,7 +792,13 @@ def start_merge(git: Git, edge: Edge, tree: Path, up: str, message: str,
     changes meet, and leaves the merge uncommitted.
     """
     if not (edge.merge_with and (tree / edge.merge_with).is_file()):
-        return git.run("merge", "--no-ff", "--no-edit", "-m", message, up, cwd=tree, check=False)
+        done = git.run("merge", "--no-ff", "--no-commit", "-m", message, up, cwd=tree, check=False)
+        if operation_in_progress(git, tree) is None:
+            return done
+        keep_own(git, edge, up, tree, log)
+        if conflicted(git, tree):
+            return subprocess.CompletedProcess(done.args, 1, done.stdout, done.stderr)
+        return git.run("commit", "-q", "--no-edit", cwd=tree, check=False)
     log(f"merging with {edge.merge_with} of {edge.down.ref}")
     done = subprocess.run([sys.executable, "-I", edge.merge_with, "merge", up], cwd=tree,
                           text=True, capture_output=True)
@@ -784,6 +808,7 @@ def start_merge(git: Git, edge: Edge, tree: Path, up: str, message: str,
     # `git commit` after a conflict takes the message from here.
     Path(git.out("rev-parse", "--path-format=absolute", "--git-path", "MERGE_MSG",
                  cwd=tree)).write_text(message + "\n")
+    keep_own(git, edge, up, tree, log)
     if done.returncode or conflicted(git, tree):
         return subprocess.CompletedProcess(done.args, 1, done.stdout, done.stderr)
     return git.run("commit", "-q", "--no-edit", cwd=tree, check=False)

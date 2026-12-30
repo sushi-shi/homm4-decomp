@@ -1,43 +1,69 @@
 # homm4-decomp
 
 This repository reconstructs the C++ source of Heroes of Might and Magic IV
-Complete 3.0 from the released Windows program. Every function compiles to the
-machine code of the original with the original compiler. The game is identical
-to the English GOG release, byte for byte, once the linker is given
-[what only chance decided in the original](docs/reference/exact-link.md).
+Complete 3.0 from the released Windows programs. Every function of the game
+and of the campaign editor compiles to the machine code of the original with
+the original compiler. The game is identical to the English GOG release, byte
+for byte, once the linker is given
+[what only chance decided in the original](docs/reference/exact-link.md). The
+campaign editor is too; its link also takes the two libraries of Objective
+Toolkit out of your copy.
 
 This branch, `decomp-complete-3.0`, is where that work happens. It has the
 source with the original addresses, the evidence behind it and the tools that
-compare it with the original.
+compare it with the originals.
 
-The [campaign editor](#campaign-editor) is the second program on this branch.
-Its reconstruction is in progress. Both programs compile the same sources
-where they share code, each with its own compiler flags and addresses.
-
-**To read, build or play the game, use
+**To play the game on Linux, the Mac or in the browser, use
+[`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world), which
+is not finished yet. To read or build the source, use
 [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0).**
 
-You need your own copy of the original program. The repository contains no
+You need your own copies of the original programs. The repository contains no
 game files.
 
 ## Branches
 
+```text
+decomp-complete-3.0 (you are here)
+    |
+    | export
+    v
+source-complete-3.0
+    |
+    | merge
+    v
+engine-complete-3.0
+    |
+    | merge
+    v
+new-world
+```
+
+An **export** generates the whole branch from the one above it, so nobody edits
+it by hand. A **merge** brings the new commits over.
+
 | Branch | Contents |
 | --- | --- |
-| `decomp-complete-3.0` | The reconstruction, its evidence and tools |
-| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch |
+| `decomp-complete-3.0` | The reconstruction of Complete 3.0, the English version that GOG sells, with its evidence and tools. Every function of the game and of the campaign editor is identical to the original. |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools. Its exact build still gives the original programs. It is the repository's default branch. |
 | [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
-| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | The game for Linux and the browser. Not ready to play yet. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | The game and the campaign editor for Linux, the Mac and the browser. Not finished yet. |
 
-They are merged in that order, so a fix made here reaches the others.
+A fix made here follows the arrows and reaches the branches below.
 [How changes move between branches](docs/tooling/ripple.md)
 
 ## Getting started
 
-You need [Nix](https://nixos.org/download) with flakes enabled and
-`heroes4.exe` from the English GOG release.
+You need [Nix](https://nixos.org/download) with flakes enabled and these files:
+
+| Variable | File |
+| --- | --- |
+| `HOMM4_EXE` | `heroes4.exe` from the English GOG release |
+| `HOMM4_EDITOR_EXE` | `campaign_editor.exe` from the same release, for work on the editor |
 
 ```sh
+git clone --branch decomp-complete-3.0 https://github.com/sushi-shi/homm4-decomp
+cd homm4-decomp
 nix develop .#build
 export HOMM4_EXE=/path/to/heroes4.exe
 homm4 init
@@ -59,54 +85,19 @@ The second file must be identical to the original as its linker wrote it, and
 the command checks that. Everything it writes is in `build/`, which Git
 ignores.
 
-## Campaign editor
-
-Use your copy of `campaign_editor.exe` from English GOG Complete 3.0.
-You can work on the editor alone in a fresh checkout. For example, compare
-the list box that handles the Delete key with the original function at
-`0x005cb000`.
+The campaign editor is the second program on this branch. Put
+`--image editor` in front of a command to work on it:
 
 ```sh
-nix develop .#build
 homm4 --image editor init --exe /path/to/campaign_editor.exe
-homm4 --image editor build --fast listbox_with_delete_handler
-homm4 --image editor sema diff 0x005cb000 --summary
-homm4 --image editor status functions --unit listbox_with_delete_handler
+homm4 --image editor build
+homm4 --image editor link --exact    # the original file, byte for byte
 ```
 
 `init` also fetches the headers of Objective Toolkit, a library that the
-editor was built with. They belong to its maker and are not in this repository.
-
-<!-- editor-match-score:start -->
-
-[Last checkpoint](config/match_baseline.editor.tsv) for 2,348,616 bytes of code.
-
-| Score                   | Functions exact | Weighted by size |
-| :---------------------- | --------------: | ---------------: |
-| Per-function best (MAX) | 14,301 / 14,301 |          100.00% |
-| Last build (CUR)        | 14,301 / 14,301 |          100.00% |
-
-<!-- editor-match-score:end -->
-
-The [image guide](docs/tooling/images.md) covers shared code, placements
-and checkpoints. `homm4 build --fast UNIT` targets the game by default.
-A full `homm4 build` checks both programs. Use `homm4 build --skip-image editor`
-for a game-only checkout.
-
-To build and link the Windows editor after `init`, run
-
-```sh
-homm4 --image editor build
-homm4 --image editor link
-homm4 --image editor link-diff
-```
-
-The result and the linker's map are in `build/editor/link/`. The editor uses your
-original executable for the two commercial Stingray libraries and binary resources.
-The [link guide](docs/tooling/images.md#linking-the-editor) explains the inputs.
-`homm4 --image editor link --exact` gives the original file, byte for byte, with the
-[decisions LINK is told](config/exact/editor). The function scores
-above cover the compiled sources. They exclude Objective Toolkit and Foundation.
+editor was built with. They belong to its maker and are not in this
+repository. [Images](docs/tooling/images.md) covers the code that both
+programs share and how the editor is linked.
 
 ## Working on a function
 
@@ -130,7 +121,7 @@ wherever both projects have them.
 ## Documentation
 
 - [All pages](docs/README.md)
-- [Match scores](docs/scores.md)
+- [Match scores](docs/scores.md) of both programs
 - [Source written only to please the compiler](docs/cleanup/levers.md), which
   still needs a natural form
 - [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md)
@@ -148,7 +139,7 @@ executable. The other releases supply evidence for the game.
 | File | Version | Compiler |
 | --- | --- | --- |
 | `heroes4.exe` | Complete 3.0, English, GOG, December 2002 | Visual C++ 6.0 SP5 |
-| `campaign_editor.exe` | [Campaign editor](#campaign-editor) of the same release. It also has [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete) | Visual C++ 6.0 SP5 |
+| `campaign_editor.exe` | The campaign editor of the same release. It also has [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete) | Visual C++ 6.0 SP5 |
 | `heroes4.exe` | Complete 3.0, Traditional Chinese: a [second target](docs/matching/second-target.md) | Visual C++ 6.0 without a service pack |
 | `heroes4.exe` | 1.1, Simplified Chinese | Visual C++ 6.0 SP5 |
 | `heroes4.exe` | 2.2, English. It tells `homm4 mac` what changed between the versions | Visual C++ 6.0 SP5 |

@@ -191,8 +191,8 @@ def write_image(key: str, whole: Total) -> bool:
     """Only the selected editor's block. Its ledger has no game link or library statistics."""
     start, end = (f"<!-- {key}-match-score:{side} -->" for side in ("start", "end"))
     content = "\n".join([start, "",
-        f"[Last checkpoint](config/match_baseline.{key}.tsv) for {whole.bytes:,} bytes of code.", "",
+        f"[Last checkpoint](../config/match_baseline.{key}.tsv) for {whole.bytes:,} bytes of code.", "",
         *table("lrr", ("Score", "Functions exact", "Weighted by size"),
                *((title, f"{whole.exact[field]:,} / {whole.count:,}", f"{percent(whole.weighted[field])}%")
                  for title, field in (("Per-function best (MAX)", "max"), ("Last build (CUR)", "cur")))), "", end])
-    return replace(ROOT / "README.md", start, end, content)
+    return replace(PAGE, start, end, content)

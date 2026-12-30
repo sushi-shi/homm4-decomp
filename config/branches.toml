@@ -6,7 +6,8 @@
 # A branch is `ref = "<branch name>"`, or `planned = true` until it exists.
 # An edge's kind says how its downstream branch takes the upstream's work:
 #   export  generated from the upstream (`homm4 clean --publish`)
-#   merge   merges the upstream tip
+#   merge   merges the upstream tip. `own` lists the files that describe a branch:
+#           the downstream branch keeps its version of them
 #   none    shares history but is not kept in step; reported only
 # `merge_with` names a script of the downstream branch for its merges: it puts
 # the upstream's code into the branch's spelling first.
@@ -31,7 +32,7 @@ about = "Small C++ improvements and optional bug fixes of the game and its campa
 
 [branch.new-world]
 ref = "new-world"
-about = "Linux and the browser, with one modern build and without Visual C++ 6.0. Keep the feel and the rules of the original, and its maps and saves."
+about = "The game and the campaign editor for Linux, the Mac and the browser, with one modern build and without Visual C++ 6.0. Keep the feel and the rules of the original, and its maps and saves."
 
 [[edge]]
 from = "decomp"
@@ -69,6 +70,7 @@ to = "engine"
 kind = "merge"
 # The engine names its integers by size (docs/integer-types.md there).
 merge_with = "tools/fixed_ints.py"
+own = ["README.md", "AGENTS.md"]
 
 # Check that both programs still build as the engine evolves. Only the
 # generated source above must reproduce the original links.
@@ -93,6 +95,7 @@ kind = "merge"
 # That branch is standard C++20 (docs/porting.md there). Of the campaign editor
 # it takes the part that names no MFC, for an editor of its own.
 merge_with = "tools/standard_cxx.py"
+own = ["README.md", "AGENTS.md"]
 
 [[edge.check]]
 name = "Linux build and its tests"

@@ -212,7 +212,7 @@ def update(write_readme: bool = False) -> int:
         pages = f", {page.PAGE.relative_to(ROOT)}, {open_functions.PAGE.relative_to(ROOT)}"
     elif write_readme:
         page.write_image(image.KEY, whole)
-        pages = ", README.md"
+        pages = f", {page.PAGE.relative_to(ROOT)}"
     ledger.write(rows)
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "

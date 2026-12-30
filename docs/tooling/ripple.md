@@ -6,11 +6,30 @@
 | --- | --- |
 | Correct a reconstruction, recover a name, improve the matching tools or fix an export | `decomp-complete-3.0` |
 | Improve the shared C++ in small steps, silence a compiler warning, add an optional bug fix or work toward C++17 | `engine-complete-3.0` |
+| Change what only Linux, the Mac or the browser needs, or the source at large | `new-world` |
 
-`source-complete-3.0` is read-only, and it is the default branch of the
-repository. Each export removes the matching machinery and proves that a
-fresh checkout still reproduces the original links of the game and of the
-campaign editor. This checks both executables, including their original bugs.
+`source-complete-3.0` is read-only. Each export removes the matching
+machinery and proves that a fresh checkout still reproduces the original
+links of the game and of the campaign editor. This checks both executables,
+including their original bugs.
+
+`source-complete-3.0` is also the default branch on GitHub. Its README is the
+front page of the repository, and a plain `git clone` or a new pull request
+starts from it. To work on the reconstruction, name its branch:
+
+```sh
+git clone --branch decomp-complete-3.0 https://github.com/sushi-shi/homm4-decomp
+gh pr create --base decomp-complete-3.0
+```
+
+`Fixes #N` in a commit or a pull request closes the issue only when it reaches
+the default branch. No hand-made commit does: an export is one new commit
+without the history of `decomp-complete-3.0`, and nothing goes back from engine
+or New World into source. Close the issue by hand when the fix is published:
+
+```sh
+gh issue close N --comment "Fixed in COMMIT"
+```
 
 **Engine keeps Complete compatible.** Keep hand edits small: every line
 that differs from source can conflict with the next export. A stronger type
@@ -25,7 +44,7 @@ repaired there: correct it on decomp and run the full sequence.
 decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
-`new-world` is the game and the campaign editor for Linux and the browser. It
+`new-world` is the game and the campaign editor for Linux, the Mac and the browser. It
 has one build with a modern compiler, without Visual C++ 6.0 and Wine, and
 keeps the feel and the rules of the original rather than its last digits. Of
 the original editor it takes the files that know maps and leaves the window of
@@ -55,11 +74,12 @@ exists. `[[edge]]` joins two branches with a `kind`:
 | Kind | Edge today | The downstream branch takes upstream's work by |
 |---|---|---|
 | `export` | decomp -> source | `homm4 clean --publish`: one generated commit on top of the last, recording `Source-Commit: <decomp commit>` ([clean-source.md](clean-source.md#publishing)) |
-| `merge` | source -> engine | a Git merge of the immediate upstream tip that keeps downstream work, made by the branch's own script where `merge_with` names one ([merge](#merge)) |
+| `merge` | source -> engine, engine -> new-world | a Git merge of the immediate upstream tip that keeps downstream work, made by the branch's own script where `merge_with` names one ([merge](#merge)) |
 | `none` | none | nothing: reported only |
 
-An export or merge edge lists its checks, each run in a fresh checkout of
-the result:
+A merge edge can list the files that describe a branch as `own`: the
+downstream branch keeps its version of them ([merge](#merge)). An export or
+merge edge lists its checks, each run in a fresh checkout of the result:
 
 ```toml
 [[edge.check]]
@@ -235,27 +255,11 @@ no digest of the original: machine code may change there.
   check is `SCRIPT check`, which finds types that somebody wrote in the old
   way, also while resolving a conflict. `docs/integer-types.md` on the engine
   branch explains the script. A branch without it is merged as usual.
+- **Files that differ on purpose.** `README.md` and `AGENTS.md` describe their
+  own branch, so each merge edge lists them as `own` and the receiving branch
+  keeps its version, also where Git would merge the two without a conflict. The
+  command says when the upstream changed one of them: carry over by hand what
+  applies.
 - **Failed check.** The checkout and merge stay local for inspection.
   Correct the problem on the branch that owns it and run the step again.
-
-In the scratch clone the engine's README, which is written by hand, met the
-export's:
-
-```text
-[ripple] created local engine-complete-3.0 from origin at a72ce3134
-[ripple] STOPPED: merging source-complete-3.0 fecc83aca into engine-complete-3.0 conflicts in 1 file(s):
-[ripple]   README.md
-[ripple] resolve them in .../build/ripple/merge-engine and `git commit` there, then run `homm4 ripple merge engine-complete-3.0` again for the check
-```
-
-and after the commit there:
-
-```text
-[ripple] reusing .../build/ripple/merge-engine
-[ripple] engine-complete-3.0 794b2f824 already contains source-complete-3.0 fecc83aca
-[ripple] check the tree has its build: passed
-[ripple] check C++17 build: skipped (cmake/clang-cl.cmake is not in the tree)
-[ripple] removed .../build/ripple/merge-engine
-[ripple] pushed engine-complete-3.0 a72ce3134..794b2f824 to origin
-```
 

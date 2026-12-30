@@ -6,7 +6,6 @@
 #ifndef DOCK_BAR_H
 #define DOCK_BAR_H
 
-#include "objective_toolkit.h"
 #include "owned_ptr.h"
 
 class t_dock_bar : public SECDockBar
@@ -47,7 +46,7 @@ public:
 
 	virtual BOOL Create(CWnd* parent, DWORD bar_style);
 	virtual void RecalcLayout(BOOL notify = TRUE);
-	virtual void move_and_recalc_layout(int x, int y, BOOL notify);
+	virtual void RecalcLayout(CPoint point, BOOL notify = TRUE);
 
 protected:
 	afx_msg void OnClose();

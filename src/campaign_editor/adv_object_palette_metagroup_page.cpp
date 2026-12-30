@@ -11,7 +11,6 @@
 #include "adv_object_palette_metagroup.h"
 #include "campaign_editor_strings.h"
 #include "edit_adv_object_palette_dialog.h"
-#include "objective_toolkit.h"
 #include "resource.h"
 
 namespace

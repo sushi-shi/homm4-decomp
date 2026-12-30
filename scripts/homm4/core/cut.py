@@ -7,7 +7,7 @@ and what LINK has to fill in anew. They hold places, sizes and names, and no byt
     toolkit-names.tsv       | what the object defines and needs, in its order  |
     toolkit-fields.tsv      | the 4 bytes at 0x1c: the address of a name       |
                                         |
-    the program  -- the bytes there, with the addend in each field --> toolkit.lib, foundation.lib
+    the program  -- the bytes there, with the addend in each field --> ot701.lib, sfl103.lib
 
 An object is `library/member`, or a file name alone for one that stands by itself on LINK's line. `place` is the address in the
 program; `-` for data that is all zero, `fields` for a section in which LINK fills in everything, and a text in quotes for itself.

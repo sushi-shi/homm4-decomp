@@ -2409,7 +2409,7 @@ END
 
 STRINGTABLE
 BEGIN
-    201, "Command"
+    IDS_COMMAND, "Command"
 END
 
 STRINGTABLE

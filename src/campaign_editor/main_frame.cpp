@@ -64,9 +64,6 @@ static UINT const k_tool_bar_window_notify = RegisterWindowMessage("WM_SECTOOLBA
 namespace
 {
 
-// The high word of the first argument for a box that has just been created.
-UINT const k_tool_bar_window_created = 0x101;
-
 UINT const k_mini_map_id = 0xe805;
 UINT const k_tool_options_id = 0xe806;
 UINT const k_adv_object_palettes_id = 0xe807;
@@ -88,12 +85,10 @@ char const k_last_layout_version_key[] = "last_layout_version";
 char const k_bar_state_key[] = "bar_state";
 
 // The buttons of the toolbar that are boxes.
-SECBtnMapEntry const k_button_infos[] = {
-    {RUNTIME_CLASS(SECComboBtn), ID_TOOLS_PLAYER, 0x30000000, IDC_CHOICE_PLAYER, CBS_DROPDOWNLIST | WS_VSCROLL,
-     150, 40, 450, 0},
-    {RUNTIME_CLASS(SECComboBtn), ID_EDIT_FIND_OBJECT_TYPE, 0x30000000, IDC_FIND_OBJECT_TYPE,
-     CBS_DROPDOWNLIST | WS_VSCROLL, 150, 40, 450, 0},
-    {NULL}};
+BEGIN_BUTTON_MAP(k_button_infos)
+	COMBO_BUTTON(ID_TOOLS_PLAYER, IDC_CHOICE_PLAYER, SEC_TBBS_VCENTER, CBS_DROPDOWNLIST | WS_VSCROLL, 150, 40, 450)
+	COMBO_BUTTON(ID_EDIT_FIND_OBJECT_TYPE, IDC_FIND_OBJECT_TYPE, SEC_TBBS_VCENTER, CBS_DROPDOWNLIST | WS_VSCROLL, 150, 40, 450)
+END_BUTTON_MAP()
 
 VA(0x005cb260, 0x221)
 std::auto_ptr<t_adv_object_palette_metagroup> load_adv_object_palettes(std::string const& directory)
@@ -180,8 +175,8 @@ t_main_frame::t_main_frame(UINT id, std::string const& directory)
 	m_pControlBarManager = m_owned_tool_bar_manager.get();
 	m_owned_menu_bar.reset(new SECMDIMenuBar);
 	m_pMenuBar = m_owned_menu_bar.get();
-	EnableBmpMenus(TRUE, TRUE);
-	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
+	EnableBmpMenus();
+	if (!LoadFrame(id))
 		throw t_constructor_failure<t_main_frame>("");
 	t_map_window::add_static_state_viewer(this);
 }
@@ -323,7 +318,7 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		if (!m_status_bar->SetIndicators(k_status_bar_indicators, ELEMENTS_OF(k_status_bar_indicators)))
 			return -1;
 		m_pFloatingFrameClass = RUNTIME_CLASS(t_mini_dock_frame_window);
-		m_dock_bar_class = RUNTIME_CLASS(t_dock_bar);
+		m_pDockBarClass = RUNTIME_CLASS(t_dock_bar);
 		EnableDocking(CBRS_ALIGN_ANY);
 		m_owned_tool_bar_manager->SetMenuInfo(2, IDR_MAINFRAME, IDR_CAMPAIGN);
 		m_owned_tool_bar_manager->SetDefaultDockState();
@@ -620,11 +615,11 @@ void t_main_frame::on_customize()
 	tool_bars_page.SetManager(m_owned_tool_bar_manager.get());
 	sheet.AddPage(&tool_bars_page);
 
-	SECToolBarCmdPage commands_page;
+	SECToolBarCmdPage commands_page(IDD_TOOLBAR_CUSTOMIZE, IDS_COMMAND);
 
 	commands_page.SetManager(m_owned_tool_bar_manager.get());
 	commands_page.DefineBtnGroup(k_standard_button_group_name_str.c_str(), m_num_tool_bar_ids, m_tool_bar_ids.get());
-	commands_page.add_menu_group(k_menu_group_name_str.c_str());
+	commands_page.DefineMenuGroup(k_menu_group_name_str.c_str());
 	sheet.AddPage(&commands_page);
 
 	t_adv_object_palette_metagroup_page palettes_page(
@@ -816,7 +811,7 @@ void t_main_frame::set_find_index(int index)
 
 		for (int i = 0; i < count; i++)
 		{
-			SECStdBtn* button = bar->get_button(i);
+			SECStdBtn* button = bar->m_btns[i];
 
 			if (button->m_nID == ID_EDIT_FIND_OBJECT_TYPE)
 			{
@@ -986,7 +981,7 @@ LRESULT t_main_frame::on_tool_bar_window_notify(WPARAM wParam, LPARAM lParam)
 	switch (id)
 	{
 	case IDC_CHOICE_PLAYER:
-		if (code == k_tool_bar_window_created)
+		if (code == SECWndBtn::WndInit)
 		{
 			set_tool_bar_font(*box);
 			insert_item(*box, k_gray_player_name_str, k_player_gray);
@@ -1002,7 +997,7 @@ LRESULT t_main_frame::on_tool_bar_window_notify(WPARAM wParam, LPARAM lParam)
 		}
 		break;
 	case IDC_FIND_OBJECT_TYPE:
-		if (code == k_tool_bar_window_created && get_installed_expansion() >= k_winds_of_war)
+		if (code == SECWndBtn::WndInit && get_installed_expansion() >= k_winds_of_war)
 		{
 			set_tool_bar_font(*box);
 			box->ResetContent();
@@ -1436,7 +1431,7 @@ void t_main_frame::on_player_changed(t_player_color old_player, t_player_color n
 
 		for (int i = 0; i < count; i++)
 		{
-			SECStdBtn* button = bar->get_button(i);
+			SECStdBtn* button = bar->m_btns[i];
 
 			if (button->m_nID == ID_TOOLS_PLAYER)
 			{

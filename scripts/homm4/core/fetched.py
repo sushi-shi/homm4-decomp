@@ -1,12 +1,12 @@
 """homm4.core.fetched - headers that a program needs and that are not ours to publish.
 
-    [inputs.*.headers] of config/project.toml   parts     folders of public repositories at pinned commits: files as they are
+    [inputs.*.headers] of the pins              parts     folders of public repositories at pinned commits: files as they are
                                                 blocks    files of which only the blocks `#ifdef NAME` are taken: they go into the
                                                           file of that name in the part in front, behind the line they stood behind
                                                 without   lines that a file has not in the version we need
         --> `path`, with a folder for each `into`, and a digest over all files
 
-Standard library and git, and nothing of homm4: the source branch gets this file as tools/heroes4/fetched.py (homm4.clean.source).
+The pins stand in config/project.toml, in the source branch in tools/heroes4/project.py. Standard library and git alone.
 
 The digest is that of `sha256sum` over the output of `sha256sum`, with the paths in the order of their bytes:
 
@@ -93,7 +93,7 @@ def fetch(row: dict, folder: Path) -> None:
 
 def stage(row: dict, target: Path, given: Path | None = None) -> None:
     """Have the headers in `target`: those that are there, else the ones of a folder, else from their repositories."""
-    if given is None and digest(target) == row["sha256"]:
+    if digest(target) == row["sha256"]:
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as name:

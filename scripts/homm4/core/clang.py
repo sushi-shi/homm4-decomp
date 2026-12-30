@@ -15,11 +15,11 @@ from pathlib import Path
 from clang import cindex
 
 from homm4.core import image
-from homm4.core.project import ROOT, SPEC, directx, includes, toolchain, toolchain_includes
+from homm4.core.project import ROOT, SPEC, directx, fetched_includes, includes, toolchain, toolchain_includes
 
 MIRROR = ROOT / image.path("build/gen/clang-include")
 #: Part of the mirror's stamp: raise it when a patch changes.
-VERSION = "5"
+VERSION = "7"
 
 DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
 
@@ -86,6 +86,13 @@ std::string get_description(t_editor_script_numeric_expression const&);
 """
 
 
+def typed_lists(text: str) -> str:
+    """Two lists of lists for given types still name the parameters of the template that they stand for."""
+    def given(match: re.Match) -> str:
+        return re.sub(r"\bBASE_CLASS\b", match[1], re.sub(r"\bTYPE\b", match[2], match[0]))
+    return re.sub(r"\bclass CTypedPtrList<(\w+), (\w+ ?\*)>.*?\n};", given, text, flags=re.S)
+
+
 PATCHES = {
     "algorithm": lambda text: declared(text, "for_each", r"_[A-Z]\w*", "merge"),
     "xutility": lambda text: declared(text, "equal", "mismatch"),
@@ -102,7 +109,7 @@ PATCHES = {
                                       r"typename _Bfn::\1", text),
     "iterator": lambda text: text.replace("(_X, _C::iterator(_I))", "(_X, typename _C::iterator(_I))"),
     "sstream": string_streams, "fstream": file_streams, "deque": deque, "vector": vector,
-    "afxwin.h": message_maps,
+    "afxwin.h": message_maps, "afxtempl.h": typed_lists,
     "afxmsg_.h": lambda text: re.sub(r"&(?=memberFxn\b|On\w+)", "&_MessageMapOwner::type::", text),
     "afxwin1.inl": lambda text: re.sub(r" CMenu::operator(?=[=!]=)", " BOOL CMenu::operator", text),
     "afxcom_.h": lambda text: text.replace("::_CIP<_Interface, _IID>()", "::_CIP()"),
@@ -119,12 +126,23 @@ if not image.IS_GAME:
     })
 
 
+def bought(text: str) -> str:
+    """A header of a bought library. They name each other in any case and with backslashes, and the mirror has lower-case names. VC6
+    also takes a function or a member without a type, which is int, a class declared by its full name, `friend class` with a typedef
+    and `using` for operators that no class of the library has."""
+    text = re.sub(r"^[ \t]*#[ \t]*include\b[^\n]*", lambda match: match[0].replace("\\", "/").lower(), text, flags=re.M)
+    text = re.sub(r"^class stingray::foundation::(\w+);", r"namespace stingray { namespace foundation { class \1; } }", text, flags=re.M)
+    text = re.sub(r"^((?:inline|[ \t]+virtual|[ \t]+static)[ \t]+)(?=(?:\w+::)?\w+(?:\(\) const)?(?:;|\s*$))", r"\1int ", text, flags=re.M)
+    return text.replace("friend class _thisClass;", "friend _thisClass;").replace("using stingray::foundation::operator>>;", "")
+
+
 @cache
 def mirror() -> Path:
     compiler = SPEC["toolchain"]["default"]
     vc = toolchain(compiler)
-    folders = [directx() / "include", vc / "include", *(vc / path for path in toolchain_includes(compiler))]
-    stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), VERSION, ""])
+    fetched = list(fetched_includes().values())
+    folders = [directx() / "include", vc / "include", *(vc / path for path in toolchain_includes(compiler)), *fetched]
+    stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), image.pin().get("headers", {}).get("sha256", ""), VERSION, ""])
     if stamp.is_file() and stamp.read_text() == wanted:
         return MIRROR
     fresh = MIRROR.with_name(f".{MIRROR.name}.{os.getpid()}")
@@ -132,7 +150,7 @@ def mirror() -> Path:
         target = fresh / file.relative_to(folder).as_posix().lower()
         if file.is_file() and not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
-            if patch := PATCHES.get(target.relative_to(fresh).as_posix()):
+            if patch := PATCHES.get(target.relative_to(fresh).as_posix()) or (bought if folder in fetched else None):
                 target.write_text(patch(file.read_text("latin-1").replace("\r\n", "\n")), "latin-1")
             else:
                 target.symlink_to(file)
@@ -183,7 +201,7 @@ def for_clang(text: str) -> str:
         # Direct initialization leaves both names at their offsets if the semicolon takes the next tab.
         text = text.replace("std::string  name = m_name;\n\t", "std::string  name ( m_name)\n;")
         # In DrawItem VC6 accepts 0 beside the LONG of a CSize. Clang needs the two template arguments to agree.
-        text = text.replace("maximum(0, (cyItem - sizeCheck.cy)", "maximum(0L,(cyItem - sizeCheck.cy)")
+        text = text.replace("maximum(0, (height - size.cy)", "maximum(0L,(height - size.cy)")
     return LENT.sub(r"\1 ", GLOBAL.sub(r"\1  ", text))
 
 

@@ -6,8 +6,6 @@
 #ifndef FIXED_SIZE_CONTROL_BAR_H
 #define FIXED_SIZE_CONTROL_BAR_H
 
-#include "objective_toolkit.h"
-
 class t_fixed_size_control_bar : public SECControlBar
 {
 public:

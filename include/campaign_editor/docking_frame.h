@@ -5,7 +5,6 @@
 #ifndef DOCKING_FRAME_H
 #define DOCKING_FRAME_H
 
-#include "objective_toolkit.h"
 #include "shared_ptr.h"
 
 class t_docking_frame : public SECControlBar

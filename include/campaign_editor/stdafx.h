@@ -2,22 +2,22 @@
 // objects, events, armies and scripts of a map, need none and do not read it.
 //
 // Evidence: the compiler numbers what stands in front of a unit's variables, and with MFC the count
-// is past 200. A guard with two digits stands behind k_tile_size in .bss, one with three in front of
-// it. In editor_campaign, editor_garrisoned_adv_object, editor_ownable_garrisoned_adv_object and
+// is past 200. A guard with two digits stands behind k_tile_size in .bss, one with three in front
+// of it. In editor_campaign, editor_garrisoned_adv_object, editor_ownable_garrisoned_adv_object and
 // editor_town they stand behind, and t_editor_adventure_map::read (0x54fdd0) has the original's
 // frame only without MFC. In campaign_editor, campaign_doc and all windows with such guards they
 // stand in front, and in obstacle_paint_brush_list too (docs/vc6/counters.md).
 //
-// Chosen, not proven: the file name and common headers follow MFC's AppWizard.
+// Chosen, not proven: the file name and the headers of MFC, those of its AppWizard without
+// afxdtctl.h, whose controls the editor does not use.
 //
 // Evidence: the 32-byte object at 0x00637940 holds only the initializer of ctype<wchar_t>::id.
 // Like the object of the game's precompiled header it falls in alphabetical order, here between
 // standard_c_file and streambuf_operators.
 //
-// Evidence: AppWizard also writes afxdisp.h and afxdtctl.h. The order of the operands of
-// `renderer->get_view_level() >= map.get_num_levels()` in the window of the small map (0x005ff560)
-// follows from the number of functions that the headers declare in front, and it is the original's
-// with either of the two and not without them. No other function of the editor changes.
+// Evidence: the clipboard's reader in map_window (0x005e4ac0) has the original's frame without
+// afxdtctl.h and not with it. The number of names in front of a function decides that, modulo 64,
+// and 23 of the 64 numbers would do, so it says little by itself (docs/vc6/counters.md).
 #ifndef STDAFX_H
 #define STDAFX_H
 
@@ -30,7 +30,6 @@
 #include <afxwin.h>
 #include <afxext.h>
 #include <afxdisp.h>
-#include <afxdtctl.h>
 #include <afxcmn.h>
 
 // Chosen, not proven: <string> accounts for the initializer of ctype<wchar_t>::id in
@@ -41,16 +40,26 @@
 // neither MFC nor this common header.
 #include <string>
 
-// The headers of the bought toolkit ask for its two libraries, as MFC's headers do for theirs. We
-// have none of them; objective_toolkit.h declares what the editor uses. The names of the files are
-// ours.
+// The bought Objective Toolkit: the header of each component that the editor uses. They ask for its
+// two libraries, as MFC's do for theirs. Where the headers come from says
+// docs/reference/editor-libraries.md.
+//
+// Chosen, not proven: the components one by one.
+//
+// Evidence: not secall.h, which reads all of the toolkit. Its compressed files bring a copy of
+// zlib.h, and campaign_doc, main_frame and obstacle_brush_customize_page read the game's through
+// compressed_filter.h: they do not compile behind it.
 //
 // Evidence: LINK looked through the toolkit behind the C++ runtime, which <string> asks for, and
 // in front of OLDNAMES.LIB, which the first object of the program asks for at its end: the Rich
 // header has the toolkit's compiler in front of the one of OLDNAMES.LIB. The Foundation Library's
-// objects stand behind the toolkit's, which first name them, so it was looked through before.
-#pragma comment(lib, "foundation.lib")
-#pragma comment(lib, "toolkit.lib")
+// objects stand behind the toolkit's, which first name them, so it was looked through before. The
+// real headers ask for both in this order.
+#include "toolkit\ot_dockingwindows.h"
+#include "toolkit\ot_listboxedit.h"
+#include "toolkit\ot_shortcutbar.h"
+#include "toolkit\ot_toolbar.h"
+#include "toolkit\ot_wdi.h"
 
 // Evidence: this one is ours, not the original's.
 #include "va.h"

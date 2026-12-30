@@ -78,9 +78,9 @@ public:
 	{
 		m_fill_factor = fill_factor;
 	}
-	// Retail bug: the dialog lets the reach go up to 255, and paint asks t_ring_calculator for a ring
-	// of twice that plus one. Its tables end at a diameter of 205, so a reach above 102 reads
-	// behind them.
+	// Retail bug: the dialog lets the reach go up to 255, and paint asks t_ring_calculator for a
+	// ring of twice that plus one. Its tables end at a diameter of 205, so a reach above 102
+	// reads behind them.
 	void set_outer_extension(int outer_extension)
 	{
 		m_outer_extension = outer_extension;

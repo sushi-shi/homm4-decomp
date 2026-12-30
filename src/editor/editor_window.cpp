@@ -7,83 +7,99 @@
 #include <fstream>
 #include <iostream>
 #include <iterator>
-#include <stdexcept>
 #include <set>
+#include <stdexcept>
 #include <utility>
 
+#include "adv_object_menu.h"
+#include "adv_object_palette_metagroup_page.h"
+#include "adv_object_strings.h"
+#include "adv_object_type_properties.h"
 #include "campaign_editor_strings.h"
+#include "campaign_io.h"
+#include "compressed_filter.h"
 #include "dialogs/FileDialog.h"
 #include "dialogs/WindowPainter.h"
 #include "editor_adv_object.h"
+#include "editor_adv_object_io.h"
+#include "editor_clipboard.h"
 #include "editor_layout.h"
+#include "editor_player_name.h"
 #include "editor_resources/Artwork.h"
+#include "expansion_version.h"
+#include "expansion_version_visitor.h"
+#include "format_string.h"
 #include "idle_processor.h"
+#include "installed_expansion.h"
+#include "objects.h"
+#include "obstacle_brush_customize_page.h"
+#include "obstacle_paint_brush_list.h"
+#include "pending_file.h"
 #include "platform/file.h"
+#include "prompt_for_file_name.h"
 #include "properties.h"
+#include "settings.h"
 
 namespace
 {
 	namespace fs = std::filesystem;
 	using namespace dialogs;
 
-	std::string own_maps()
+	// The words of the original's resources and of MFC.
+	char const k_campaign_filter_name[] = "Heroes 4 Campaign Files (*.h4c)";
+	char const k_campaign_extension[] = ".h4c";
+	char const k_text_extension[] = ".txt";
+	char const k_new_document_name[] = "h4cmp";
+	char const k_customize_title[] = "Customize";
+
+	// The panes behind the one for the messages: where the mouse stands, and the level that is shown.
+	i32 const k_row_pane = 1;
+	i32 const k_column_pane = 2;
+	i32 const k_level_pane = 3;
+
+	i32 const k_tool_bar_box_width = 140;
+
+	// The commands that choose a player.
+	i32 const k_player_commands[k_player_color_count] = {
+	    ID_PLAYER_RED, ID_PLAYER_BLUE, ID_PLAYER_GREEN, ID_PLAYER_ORANGE, ID_PLAYER_PURPLE, ID_PLAYER_TEAL, ID_PLAYER_GRAY};
+
+	enum : i32
 	{
-		return fs::path(platform::file_to_write("Maps/Untitled.h4c")).parent_path().string();
-	}
+		ID_FILE_MRU_FILE2 = ID_FILE_MRU_FIRST + 1,
+		ID_FILE_MRU_FILE3,
+		ID_FILE_MRU_FILE4
+	};
 
-	enum class t_file { campaign, text };
+	i32 const k_recent_commands[editor::k_recent_files] = { ID_FILE_MRU_FIRST, ID_FILE_MRU_FILE2, ID_FILE_MRU_FILE3,
+	                                                        ID_FILE_MRU_FILE4 };
 
-	std::optional<std::string> choose_file(std::string const& title, bool save, std::string const& name = {},
-	                                       t_file type = t_file::campaign)
+	void report(std::string const& text)
 	{
-		FileQuestion question;
-
-		question.purpose = save ? FileQuestion::Purpose::Save : FileQuestion::Purpose::Open;
-		question.title = title;
-		if (type == t_file::text)
-			question.filters = { { "Text files (*.txt)", "txt" }, { "All files", "" } };
-		else
-			question.filters = { { "Heroes IV campaigns and maps (*.h4c)", "h4c" }, { "All files", "" } };
-		std::string const installed = platform::installed_maps();
-		std::string const own = own_maps();
-
-		question.folder = save || type == t_file::text || !fs::is_directory(installed) ? own : installed;
-		question.name = name;
-		question.places.push_back({ "My maps", own });
-		if (fs::is_directory(installed))
-			question.places.push_back({ "Installed maps", installed });
-
-		auto path = askForFile(question);
-
-		if (path && save && platform::belongs_to_installation(*path))
-		{
-			messageBox("Choose a location outside the installed game to keep its original maps intact.", title,
-			           Buttons::OK, Sign::Warning);
-			return std::nullopt;
-		}
-		return path;
+		std::cerr << text << '\n';
+		messageBox(text, editor::k_window_title, Buttons::OK, Sign::Warning);
 	}
 
 	void report(std::exception const& error)
 	{
 		std::string text = error.what();
 
-		if (text.empty() || text == "std::exception")
-			text = "Could not read the campaign. Check that the file is complete and uses this game's objects.";
-		std::cerr << text << '\n';
-		messageBox(text, editor::k_window_title, Buttons::OK, Sign::Error);
+		report(text.empty() || text == "std::exception" ? k_failed_to_load_campaign_file_str.get() : text);
 	}
 
-	// The pictures of the toolbar and the program's icon, if the installation has the original editor.
-	Image load_artwork(Toolbar& toolbar)
+	std::vector<u8> read_program()
 	{
 		std::ifstream stream(platform::file_to_read("campaign_editor.exe"), std::ios::binary);
 
-		if (!stream)
+		return std::vector<u8>(std::istreambuf_iterator<char>(stream), {});
+	}
+
+	// The pictures of the toolbar and the program's icon, if the installation has the original editor.
+	Image load_artwork(std::vector<u8> const& program, Toolbar& toolbar)
+	{
+		if (program.empty())
 			return {};
-		std::vector<u8> bytes(std::istreambuf_iterator<char>(stream), {});
 		i32 count = std::count_if(toolbar.commands().begin(), toolbar.commands().end(), [](i32 id) { return id != 0; });
-		auto result = editorresources::readArtwork(std::move(bytes), IDR_MAINFRAME, count);
+		auto result = editorresources::readArtwork(program, IDR_MAINFRAME, count);
 
 		if (auto* artwork = std::get_if<editorresources::Artwork>(&result))
 		{
@@ -97,30 +113,75 @@ namespace
 		std::cerr << std::get<editorresources::Problem>(result).text << " Using text buttons.\n";
 		return {};
 	}
+
+	std::unique_ptr<t_adv_object_palette_metagroup> load_adv_object_palettes()
+	{
+		auto result = std::make_unique<t_adv_object_palette_metagroup>();
+
+		editor::load_palettes(*result);
+		return result;
+	}
+
+	// The menu has one line for the files opened last. Here come the others.
+	void add_recent_files(Menu& menu)
+	{
+		auto& items = menu.items();
+		auto first = std::find_if(items.begin(), items.end(), [](auto const& item) { return item.command == ID_FILE_MRU_FIRST; });
+		size_t place = first - items.begin();
+
+		for (size_t i = 1; i < editor::k_recent_files; ++i)
+		{
+			MenuItem item;
+
+			item.command = k_recent_commands[i];
+			items.insert(items.begin() + place + i, std::move(item));
+		}
+	}
+
+	std::string without_tab(std::string text)
+	{
+		std::erase(text, '\t');
+		return text;
+	}
 }
 
 namespace editor
 {
 	t_editor_window::t_editor_window()
-		: MainWindow(k_window_title, IDR_CAMPAIGN, IDR_MAINFRAME), m_area(*this), m_toolbar(addToolbar(IDR_MAINFRAME))
+		: MainWindow(k_window_title, IDR_CAMPAIGN, IDR_MAINFRAME),
+		  m_adv_object_palette_metagroup((read_settings(), load_obstacle_brushes(), fill_object_names(), load_adv_object_palettes())),
+		  m_area(*this, *m_adv_object_palette_metagroup), m_boxes(*this), m_toolbar(addToolbar(IDR_MAINFRAME))
 	{
 		label_menu(menu());
+		add_recent_files(menu().submenu(0));
 		setContents(m_area);
-		m_icon = load_artwork(m_toolbar);
+
+		auto program = read_program();
+
+		m_icon = load_artwork(program, m_toolbar);
+		if (!program.empty())
+			m_area.set_obstacle_pictures(editorresources::readButtonPictures(
+				std::move(program), { 430, 417, 414, 415 })); // IDI_FILL_OBSTACLE_AREA, IDB_OBSTACLE_BRUSH_INFO, _PAINT_, _ERASE_
+		m_toolbar.setBox(ID_TOOLS_PLAYER, m_boxes.player_box(), k_tool_bar_box_width);
+		m_toolbar.setBox(ID_EDIT_FIND_OBJECT_TYPE, m_boxes.find_box(), k_tool_bar_box_width);
 		m_toolbar.show();
-		statusBar().addPane(170);
-		statusBar().addPane(142);
+		statusBar().addPane(80);
+		statusBar().addPane(80);
+		statusBar().addPane(80);
 
 		i32 const commands[] = { ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_CLOSE, ID_FILE_SAVE, ID_FILE_SAVE_AS, ID_FILE_MRU_FIRST,
+		                ID_FILE_MRU_FILE2, ID_FILE_MRU_FILE3, ID_FILE_MRU_FILE4,
 		                ID_APP_EXIT, ID_APP_ABOUT, ID_HELP_USING, ID_EDIT_UNDO, ID_EDIT_REDO, ID_VIEW_TILE_GRID,
 		                ID_VIEW_PASSABILITY, ID_VIEW_UNDERGROUND, ID_VIEW_ANIMATION, ID_VIEW_TOOLBAR, ID_VIEW_STATUS_BAR,
 		                ID_VIEW_MINI_MAP, ID_CAMPAIGN_MAP_PROPERTIES, ID_CAMPAIGN_CAMPAIGN_PROPERTIES, ID_CAMPAIGN_NEW_SCENARIO,
 		                ID_CAMPAIGN_REMOVE_SCENARIO, ID_CAMPAIGN_IMPORT_SCENARIO, ID_CAMPAIGN_EXPORT_SCENARIO,
 		                ID_CAMPAIGN_MOVE_SCENARIO_FORWARD, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD, ID_CAMPAIGN_ADD_SECOND_LEVEL,
-		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL,
+		                ID_VIEW_TOOL_OPTIONS, ID_VIEW_CUSTOMIZE, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL,
 		                ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_FOREST_MOUNTAIN_TOOL,
 		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_EDIT_PROPERTIES, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE,
 		                ID_EDIT_CUT, ID_EDIT_COPY, ID_EDIT_PASTE, ID_PASTE_OBJECT, ID_VIEW_OBJECT_PALETTES, ID_TOOLS_PLAYER,
+		                ID_PLAYER_RED, ID_PLAYER_BLUE, ID_PLAYER_GREEN, ID_PLAYER_ORANGE, ID_PLAYER_PURPLE, ID_PLAYER_TEAL,
+		                ID_PLAYER_GRAY,
 		                ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_SELECTED_TYPE, ID_EDIT_FIND_NEXT, ID_EDIT_FIND_PREVIOUS,
 		                ID_FILE_IMPORT_TEXT, ID_FILE_EXPORT_TEXT };
 
@@ -138,59 +199,9 @@ namespace editor
 			});
 			onStates(id, id, &t_editor_window::update);
 		}
-		view().indicate = [this] { indicate(); };
-		view().inspect = [this] {
-			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL && !view().holding())
-				command(ID_EDIT_PROPERTIES);
-		};
-		view().press_left = [this](u32 modifiers) {
-			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL)
-				begin_drag(modifiers);
-			else if (m_area.tool() == ID_TOOLS_ELEVATION_TOOL)
-			{
-				if (auto center = view().vertex_at_pointer())
-					m_elevation.emplace(*m_document, *center, view().pointer().y, m_area.elevation());
-			}
-			else
-			{
-				m_stroke.emplace(*m_document, m_area.paint(), m_area.brush_side());
-				paint();
-			}
-			indicate();
-		};
-		view().drag = [this] { paint(); };
-		view().release_left = [this](bool drop) {
-			if (view().holding())
-				finish_drag(drop);
-			if (m_stroke || m_elevation)
-			{
-				m_elevation.reset();
-				m_stroke.reset();
-				update_lists();
-			}
-		};
-		auto& grid = m_area.palettes.grid;
-
-		grid.picked = [this] {
-			m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
-			place_from_palette();
-		};
-		grid.dragged = [this](Point point) {
-			auto map_point = m_area.from_grid(point);
-
-			if (map_point.x < view().rect().width && !view().holding())
-				place_from_palette();
-			view().drag_object(map_point);
-		};
-		grid.dropped = [this](Point point) {
-			auto map_point = m_area.from_grid(point);
-
-			if (!view().holding())
-				place_from_palette();
-			view().drag_object(map_point);
-			finish_drag(true);
-		};
-		grid.cleared = [this] { view().cancel_drag(); };
+		connect_view();
+		connect_palettes();
+		apply_layout();
 		update_lists();
 	}
 
@@ -199,14 +210,83 @@ namespace editor
 		view().attach(nullptr);
 	}
 
+	void t_editor_window::connect_view()
+	{
+		view().indicate = [this] { indicate(); };
+		view().edit_object = [this] { command(ID_EDIT_PROPERTIES); };
+		view().get_player = [this] { return get_player(); };
+		view().clicked = [this](i32 id) {
+			m_map_is_active = id != -1;
+			indicate();
+		};
+		view().open_menu = [] { track_adv_object_menu(); };
+		view().place_object = [this](std::unique_ptr<t_editor_adv_object> object, t_level_map_point_2d const& pos) {
+			m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+			place_object(std::move(object), pos);
+			view().focus();
+		};
+		view().move_object = [this](i32 id, t_level_map_point_2d const& pos) {
+			editor::move_object(*m_document, id, pos);
+			update_lists();
+		};
+		view().remove_object = [this](i32 id) {
+			view().select(-1);
+			delete_object(*m_document, id);
+			update_lists();
+		};
+		view().press_tool = [this] {
+			m_map_is_active = false;
+			if (m_area.tool() == ID_TOOLS_ELEVATION_TOOL)
+			{
+				if (auto center = view().vertex_at_pointer())
+					m_elevation.emplace(*m_document, *center, view().pointer().y, m_area.elevation());
+			}
+			else if (auto what = m_area.paint())
+				m_stroke.emplace(*m_document, *what, m_area.brush_side());
+			paint();
+			indicate();
+		};
+		view().drag_tool = [this] { paint(); };
+		view().release_tool = [this] {
+			paint();
+			m_elevation.reset();
+			m_stroke.reset();
+			update_lists();
+		};
+	}
+
+	// Not in the original: after a click on an object of a palette the next click on the map places it.
+	void t_editor_window::connect_palettes()
+	{
+		m_area.palettes.set_window_handler([this](t_adv_object_palette_window& window) {
+			window.on_pressed = [this] { view().cancel_drag(); };
+			window.on_clicked = [this, &window] {
+				auto const* object = window.get_selected_object();
+
+				if (!object || !m_document || !m_document->has_map())
+					return;
+				if (!t_expansion_version_visitor().is_supported(*object))
+				{
+					statusBar().setText(0, "This object needs an expansion that is not installed.");
+					return;
+				}
+				auto copy = copy_object(*object);
+
+				set_owner(*copy, m_player);
+				m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+				view().hold_object(std::move(copy));
+			};
+		});
+	}
+
 	std::string t_editor_window::title() const
 	{
 		if (!m_document)
 			return k_window_title;
-		std::string title = m_document->map().get_map_name();
+		std::string title = m_document->has_map() ? m_document->map().get_map_name() : std::string();
 
 		if (m_document->multiple())
-			title = m_document->multiple()->get_name() + " / " + title;
+			title = m_document->multiple()->get_name() + (title.empty() ? "" : " / ") + title;
 		if (m_document->modified())
 			title += " *";
 		return title + " - " + k_window_title;
@@ -219,12 +299,11 @@ namespace editor
 
 	std::string t_editor_window::tip(i32 id) const
 	{
-		if (!m_toolbar.pictures().pixels.empty())
+		if (!m_toolbar.pictures().pixels.empty() || id == ID_TOOLS_PLAYER || id == ID_EDIT_FIND_OBJECT_TYPE)
 			return command_tip(id);
 		// The words on the buttons, as short as they can be.
 		switch (id)
 		{
-		case ID_TOOLS_PLAYER: return "Player";
 		case ID_TOOLS_SELECTION_TOOL: return "Select";
 		case ID_TOOLS_TERRAIN_TOOL: return "Terrain";
 		case ID_TOOLS_ROAD_TOOL: return "Road";
@@ -246,7 +325,7 @@ namespace editor
 	{
 		try
 		{
-			if (auto own = dialogs::ownFile(path, own_maps()))
+			if (auto own = dialogs::ownFile(path, get_maps_folder()))
 				open(*own);
 		}
 		catch (std::exception const& error)
@@ -267,10 +346,19 @@ namespace editor
 				return;
 			}
 		}
-		auto campaign = open_campaign(absolute);
+		std::unique_ptr<t_editor_campaign> campaign;
 
+		try
+		{
+			campaign = editor::open_campaign(absolute);
+		}
+		catch (t_campaign_file_error const& error)
+		{
+			report(error.text(dialogs::shownPath(absolute)));
+			return;
+		}
 		insert(std::make_unique<t_document>(std::move(campaign), absolute));
-		m_recent = absolute;
+		get_settings().add_recent_file(absolute);
 	}
 
 	void t_editor_window::insert(std::unique_ptr<t_document> document)
@@ -283,6 +371,7 @@ namespace editor
 	{
 		if (index < 0 || size_t(index) >= m_documents.size())
 			return;
+		remember_view();
 		m_document = m_documents[index].get();
 		reset_view();
 	}
@@ -291,13 +380,28 @@ namespace editor
 	{
 		if (!m_document || position < 0 || position >= m_document->campaign().get_map_count())
 			return;
+		remember_view();
 		m_document->select(position);
 		reset_view();
 	}
 
-	void t_editor_window::reset_view(bool keep_view)
+	void t_editor_window::remember_view()
 	{
-		view().attach(m_document ? &m_document->map() : nullptr, keep_view);
+		if (m_document && m_document->has_map())
+			m_views[{ m_document, m_document->map_id() }] = view().state();
+	}
+
+	// Shows the scenario of the document as it was when it was in front the last time.
+	void t_editor_window::reset_view()
+	{
+		if (m_document && m_document->has_map())
+		{
+			auto state = m_views.find({ m_document, m_document->map_id() });
+
+			view().attach(&m_document->map(), state == m_views.end() ? std::nullopt : std::optional(state->second));
+		}
+		else
+			view().attach(nullptr);
 		update_lists();
 	}
 
@@ -312,24 +416,29 @@ namespace editor
 	void t_editor_window::indicate()
 	{
 		auto& bar = statusBar();
+		std::string row = without_tab(k_row_coordinate_label_str);
+		std::string column = without_tab(k_column_coordinate_label_str);
+		std::string level = without_tab(k_level_coordinate_label_str);
 
 		bar.setText(0, "Ready");
-		bar.setText(1, "");
-		bar.setText(2, "");
-		if (!m_document)
-			return;
-		auto const& map = std::as_const(m_document->map());
-		i32 id = view().object_at_pointer();
+		if (m_document && m_document->has_map())
+		{
+			auto const& map = std::as_const(m_document->map());
+			i32 id = view().object_at_pointer();
 
-		if (id == -1)
-			id = view().selected();
-		if (id != -1)
-			bar.setText(0, map.get_editor_object(id).get_name());
-		else
-			bar.setText(0, map.get_map_name());
-		if (auto tile = view().tile_at_pointer())
-			bar.setText(1, "Row " + std::to_string(tile->row) + ", column " + std::to_string(tile->column));
-		bar.setText(2, std::to_string(map.get_size()) + (view().level() ? "   Underground" : "   Surface"));
+			if (id == -1)
+				id = view().selected();
+			bar.setText(0, id != -1 ? map.get_editor_object(id).get_name() : map.get_map_name());
+			if (auto tile = view().tile_at_pointer())
+			{
+				row += std::to_string(tile->row + 1);
+				column += std::to_string(tile->column + 1);
+			}
+			level += std::to_string(view().level() + 1);
+		}
+		bar.setText(k_row_pane, row);
+		bar.setText(k_column_pane, column);
+		bar.setText(k_level_pane, level);
 	}
 
 	bool t_editor_window::hasChanges() const
@@ -337,29 +446,40 @@ namespace editor
 		return std::any_of(m_documents.begin(), m_documents.end(), [](auto const& doc) { return doc->modified(); });
 	}
 
+	// All questions come before the first file is closed.
 	bool t_editor_window::onClose()
 	{
-		while (m_document)
-			if (!close_document())
+		for (size_t i = 0; i < m_documents.size(); ++i)
+			if (!save_modified(*m_documents[i]))
 				return false;
+		DestroyWindow();
+		while (m_document)
+			close_document();
 		return true;
 	}
 
-	bool t_editor_window::close_document()
+	bool t_editor_window::save_modified(t_document& document)
 	{
-		if (m_document->modified())
+		if (!document.modified())
+			return true;
+		switch (dialogs::messageBox("Save changes to " + dialogs::textOfPath(document.name()) + "?", k_window_title,
+		                            dialogs::Buttons::YesNoCancel, dialogs::Sign::Warning))
 		{
-			auto answer = dialogs::messageBox("Save changes to " + m_document->map().get_map_name() + "?",
-			                                  k_window_title, dialogs::Buttons::YesNoCancel, dialogs::Sign::Question);
-
-			if (answer == IDCANCEL || (answer == IDYES && !save(false)))
-				return false;
+		case IDYES: return save(document, false);
+		case IDNO: return true;
+		default: return false;
 		}
+	}
+
+	void t_editor_window::close_document()
+	{
 		view().attach(nullptr);
+		std::erase_if(m_views, [this](auto const& entry) { return entry.first.first == m_document; });
+		if (m_find_map.first == m_document)
+			m_find_map = { nullptr, -1 };
 		std::erase_if(m_documents, [this](auto const& doc) { return doc.get() == m_document; });
 		m_document = m_documents.empty() ? nullptr : m_documents.back().get();
 		reset_view();
-		return true;
 	}
 
 	void t_editor_window::new_document()
@@ -375,271 +495,67 @@ namespace editor
 			campaign = std::make_unique<t_editor_multi_scenario_campaign>(size, levels);
 		else
 			campaign = std::make_unique<t_editor_single_scenario_campaign>(size, levels);
-		insert(std::make_unique<t_document>(std::move(campaign)));
+		insert(std::make_unique<t_document>(std::move(campaign), std::string(),
+		                                    k_new_document_name + std::to_string(++m_document_count)));
 	}
 
-	bool t_editor_window::save(bool save_as)
+	bool t_editor_window::save(t_document& document, bool save_as)
 	{
+		std::string path = document.path();
+
+		if (save_as || path.empty() || platform::belongs_to_installation(path))
+		{
+			std::string name = path.empty() ? document.name() + k_campaign_extension : document.name();
+
+			if (!prompt_for_file_name(name, k_campaign_filter_name, k_campaign_extension, false, path))
+				return false;
+		}
 		try
 		{
-			std::string path = m_document->path();
-
-			if (save_as || path.empty() || platform::belongs_to_installation(path))
-			{
-				auto answer = choose_file("Save As", true, path.empty() ? "Untitled.h4c" : fs::path(path).filename().string());
-
-				if (!answer)
-					return false;
-				path = *answer;
-			}
-			m_document->save(path);
-			dialogs::fileWritten(path);
-			m_recent = path;
-			update_lists();
-			return true;
+			document.save(path);
 		}
 		catch (std::exception const& error)
 		{
-			report(error);
+			std::cerr << error.what() << '\n';
+			report(format_string(k_failed_to_save_campaign_file_fmt_str.get(), dialogs::shownPath(path).c_str()));
 			return false;
 		}
-	}
-
-	void t_editor_window::fill_obstacles(t_obstacle_paint_brush const& brush)
-	{
-		if (!fill_area(*m_document, brush, m_area.palettes.player()))
-			dialogs::messageBox(k_failed_to_paint_obstacles_warning.c_str(), brush.get_name(),
-			                    dialogs::Buttons::OK, dialogs::Sign::Warning);
+		dialogs::fileWritten(path);
+		get_settings().add_recent_file(path);
 		update_lists();
+		return true;
 	}
 
-	void t_editor_window::add_scenario()
+	void t_editor_window::show_toolbar(bool visible)
 	{
-		if (auto options = new_map_options(false))
-		{
-			m_document->add(t_editor_adventure_map(options->size, options->levels));
-			reset_view();
-		}
+		m_toolbar.show(visible);
 	}
 
-	void t_editor_window::remove_scenario()
+	void t_editor_window::apply_layout()
 	{
-		if (dialogs::messageBox("Remove " + m_document->map().get_map_name() + " from this campaign?",
-		                        k_window_title, dialogs::Buttons::YesNo, dialogs::Sign::Question) == IDYES)
-		{
-			view().attach(nullptr);
-			m_document->remove();
-			reset_view();
-		}
+		auto const& settings = get_settings();
+
+		show_toolbar(settings.toolbar);
+		statusBar().show(settings.status_bar);
+		m_area.overview.show(settings.overview);
+		m_area.show_options(settings.tool_options);
+		m_area.show_palettes(settings.palettes);
 	}
 
-	void t_editor_window::import_scenario()
+	void t_editor_window::set_player(t_player_color player)
 	{
-		if (auto path = choose_file("Import Scenario", false))
-		{
-			m_document->add(open_scenario(*path)->get_map());
-			reset_view();
-		}
+		m_player = player;
+		m_boxes.player_box().select(m_boxes.player_box().itemWith(player));
 	}
 
-	void t_editor_window::export_scenario()
+	void t_editor_window::place_object(std::unique_ptr<t_editor_adv_object> object, t_level_map_point_2d const& pos)
 	{
-		if (auto path = choose_file("Export Scenario", true, "Scenario.h4c"))
-		{
-			t_editor_single_scenario_campaign single(m_document->map());
-
-			save_campaign(*path, single);
-			dialogs::fileWritten(*path);
-		}
-	}
-
-	void t_editor_window::begin_drag(u32 modifiers)
-	{
-		if (view().holding())
-		{
-			view().drag_object(view().pointer());
-			return;
-		}
-		i32 id = view().object_at_pointer();
-
-		view().select(id);
-		if (id == -1)
-			return;
-		m_moving = modifiers & dialogs::kControl ? -1 : id;
-		m_drag_start = view().pointer();
-		view().hold_object(copy_object(std::as_const(m_document->map()).get_editor_object(id)), id);
-	}
-
-	void t_editor_window::place_from_palette()
-	{
-		m_moving = -1;
-		m_drag_start.reset();
-		view().hold_object(m_area.palettes.make_object());
-		if (!view().holding())
-			statusBar().setText(0, "This object needs an expansion that is not installed.");
-	}
-
-	void t_editor_window::finish_drag(bool drop)
-	{
-		bool place = drop && !m_drag_start && view().drop_allowed();
-
-		m_drag_start.reset();
-		if (place)
-		{
-			auto position = view().drop_position();
-			auto object = view().take_held();
-
-			if (m_moving >= 0)
-				move_object(*m_document, m_moving, position);
-			else
-			{
-				m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
-				view().select(place_object(*m_document, std::move(object), position));
-			}
-			update_lists();
-		}
-		else
-			view().cancel_drag();
-		m_area.palettes.grid.clear_selection();
-		m_moving = -1;
-	}
-
-	void t_editor_window::copy_selection()
-	{
-		auto& map = std::as_const(m_document->map());
-
-		m_clipboard = copy_object(map.get_editor_object(view().selected()));
-	}
-
-	void t_editor_window::translate(bool write)
-	{
-		auto name = std::filesystem::path(m_document->path()).stem().string();
-		auto path = choose_file(write ? "Export Campaign Text" : "Import Campaign Text", write,
-		                        name.empty() ? "Untitled.txt" : name + ".txt", t_file::text);
-
-		if (!path)
-			return;
-		if (write)
-		{
-			m_document->export_text(*path);
-			dialogs::fileWritten(*path);
-			return;
-		}
-		view().attach(nullptr);
-		try
-		{
-			m_document->import_text(*path);
-		}
-		catch (...)
-		{
-			reset_view(true);
-			throw;
-		}
-		reset_view(true);
-	}
-
-	void t_editor_window::find_type()
-	{
-		enum : i32 { k_types = 1'200 };
-		static ControlTemplate const controls[] = {
-			{ Kind::List, k_types, { 7, 7, 164, 151 }, kTabStop, "" },
-			{ Kind::PushButton, IDOK, { 64, 164, 50, 14 }, kDefault, "&Find" },
-			{ Kind::PushButton, IDCANCEL, { 121, 164, 50, 14 }, 0, "Cancel" }
-		};
-		static DialogTemplate const shape = { 0, "Find Object Type", 178, 185, 0, "Find Object Type", controls };
-		Dialog dialog(shape);
-		auto& types = dialog.get<List>(k_types);
-		auto& map = std::as_const(m_document->map());
-		std::set<std::string> names;
-
-		for (i32 id = map.get_first_object_id(); id != -1; id = map.get_next_object_id(id))
-			if (!is_system_object(map, id))
-				names.insert(map.get_editor_object(id).get_name());
-		if (names.empty())
-		{
-			statusBar().setText(0, "There are no objects on this map.");
-			return;
-		}
-		for (auto const& name : names)
-		{
-			auto index = types.add(name);
-
-			if (index == 0 || name == m_find)
-				types.select(index);
-		}
-		dialog.on(Event::DoubleClick, k_types, [&dialog](i32, i32) {
-			dialog.close(IDOK);
-			return true;
-		});
-		if (dialog.run() == IDOK && types.selected() >= 0)
-		{
-			m_find = types.itemText(types.selected());
-			find(true, true);
-		}
-	}
-
-	void t_editor_window::find(bool forward, bool from_start)
-	{
-		if (m_find.empty())
-		{
-			find_type();
-			return;
-		}
-		auto& map = std::as_const(m_document->map());
-		i32 first = forward ? map.get_first_object_id() : map.get_last_object_id();
-		auto next = [&](i32 id) {
-			i32 after = forward ? map.get_next_object_id(id) : map.get_prev_object_id(id);
-
-			return after == -1 ? first : after;
-		};
-
-		if (first == -1)
-			return;
-		i32 start = from_start || view().selected() == -1 ? first : next(view().selected());
-		i32 id = start;
-
-		do
-		{
-			if (!is_system_object(map, id) && map.get_editor_object(id).get_name() == m_find)
-			{
-				m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
-				view().show_object(id);
-				indicate();
-				return;
-			}
-			id = next(id);
-		} while (id != start);
-		statusBar().setText(0, "No " + m_find + " on this map.");
-	}
-
-	void t_editor_window::paste()
-	{
-		auto position = view().paste_position();
-
-		if (!can_place(m_document->map(), *m_clipboard, position))
-		{
-			statusBar().setText(0, "This object cannot be pasted on rock terrain.");
-			return;
-		}
-		m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
-		view().set_level(position.level);
-		view().select(place_object(*m_document, copy_object(*m_clipboard), position));
-		view().focus();
+		view().select(editor::place_object(*m_document, std::move(object), pos));
 		update_lists();
 	}
 
 	void t_editor_window::paint()
 	{
-		if (view().holding())
-		{
-			auto point = view().pointer();
-
-			if (m_drag_start && std::abs(point.x - m_drag_start->x) < 4 && std::abs(point.y - m_drag_start->y) < 4)
-				return;
-			m_drag_start.reset();
-			view().drag_object(point);
-			return;
-		}
 		if (m_elevation)
 			m_elevation->drag(view().pointer().y);
 		auto position = view().brush_position();
@@ -648,28 +564,582 @@ namespace editor
 			m_stroke->visit(*position);
 	}
 
+	void t_editor_window::paint_obstacles(t_obstacle_paint_brush const& brush)
+	{
+		if (!fill_area(*m_document, brush, m_player))
+			dialogs::messageBox(k_failed_to_paint_obstacles_warning, k_window_title, dialogs::Buttons::OK, dialogs::Sign::Warning);
+		update_lists();
+	}
+
+	void t_editor_window::erase_obstacle_areas()
+	{
+		for (auto& document : m_documents)
+			clear_obstacle_areas(*document);
+		// All windows lose their selection with the tool.
+		for (auto& [key, state] : m_views)
+			state.selected_object_id = -1;
+	}
+
+	void t_editor_window::fill_object_names()
+	{
+		std::set<std::string> names;
+
+		for (i32 number = 0; number < k_adv_object_type_count; ++number)
+		{
+			auto type = t_adv_object_type(number);
+			t_adv_object_type_properties const& properties = get_adv_object_type_properties(type);
+
+			if (!properties.has_subtypes())
+			{
+				t_qualified_adv_object_type qualified_type(type);
+
+				names.insert(get_name(qualified_type));
+			}
+			else
+				for (i32 major_subtype = 0; properties.get_subtype_count() > major_subtype; major_subtype++)
+				{
+					t_adv_object_major_subtype_properties const& subtype_properties =
+					    properties.get_subtype_properties(major_subtype);
+
+					if (!subtype_properties.has_subtypes())
+					{
+						t_qualified_adv_object_type qualified_type(type, major_subtype);
+
+						names.insert(get_name(qualified_type));
+					}
+					else
+						for (i32 minor_subtype = 0; subtype_properties.get_subtype_count() > minor_subtype; minor_subtype++)
+						{
+							t_qualified_adv_object_type qualified_type(type, major_subtype, minor_subtype);
+
+							names.insert(get_name(qualified_type));
+						}
+				}
+		}
+		names.erase("");
+		m_object_names.assign(names.begin(), names.end());
+	}
+
+	void t_editor_window::load_obstacle_brushes()
+	{
+		load_brushes(g_obstacle_paint_brushes);
+	}
+
+	// Makes the type of that name the one that is looked for.
+	t_editor_window::t_type_search_result t_editor_window::set_find_type(std::string const& name)
+	{
+		if (name == m_object_names[m_find_index])
+			return k_type_is_selected;
+
+		auto found = std::find(m_object_names.begin(), m_object_names.end(), name);
+
+		if (found != m_object_names.end())
+		{
+			set_find_index(found - m_object_names.begin());
+			return k_type_found;
+		}
+		return k_type_not_found;
+	}
+
+	bool t_editor_window::match_object(i32 object_id)
+	{
+		t_editor_adventure_map const& adventure_map = m_document->map();
+
+		t_editor_adv_object const& object = adventure_map.get_editor_object(object_id);
+
+		if (object.get_name() == m_object_names[m_find_index])
+		{
+			view().select(object_id);
+			view().center_on_object(object_id);
+			m_find_start_id = object_id;
+			indicate();
+			return true;
+		}
+		return false;
+	}
+
+	// The original has one object for all maps, and goes back to the one before it when that is removed. It also uses the
+	// number on a map of another window, which may not have such an object; here the search begins anew then.
+	void t_editor_window::check_find_start()
+	{
+		t_editor_adventure_map const& adventure_map = m_document->map();
+		std::pair<t_document const*, i32> const map{ m_document, m_document->map_id() };
+
+		if (m_find_map != map)
+			m_find_start_id = -1;
+		m_find_map = map;
+		if (m_find_start_id == -1)
+			return;
+
+		i32 before = -1;
+		i32 last = -1;
+
+		for (i32 id = adventure_map.get_first_object_id(); id != -1; id = adventure_map.get_next_object_id(id))
+		{
+			if (id == m_find_start_id)
+				return;
+			if (adventure_map.get_editor_object(id).get_name() != m_object_names[m_find_index])
+				continue;
+			if (id < m_find_start_id)
+				before = id;
+			last = id;
+		}
+		m_find_start_id = before != -1 ? before : last;
+	}
+
+	void t_editor_window::find_next()
+	{
+		if (get_installed_expansion() < k_winds_of_war || !m_document || !m_document->has_map())
+			return;
+
+		t_editor_adventure_map const& adventure_map = m_document->map();
+
+		if (adventure_map.get_first_object_id() == -1)
+			return;
+		check_find_start();
+
+		bool found = false;
+
+		if (m_find_start_id == -1)
+		{
+			m_find_start_id = adventure_map.get_first_object_id();
+			found = match_object(m_find_start_id);
+		}
+		if (!found && adventure_map.get_last_object_id() != m_find_start_id)
+		{
+			i32 object_id = adventure_map.get_next_object_id(m_find_start_id);
+
+			while (adventure_map.get_last_object_id() != object_id)
+			{
+				found = match_object(object_id);
+				if (found)
+					break;
+				object_id = adventure_map.get_next_object_id(object_id);
+			}
+			if (!found)
+				found = match_object(object_id);
+		}
+		if (!found)
+		{
+			i32 object_id = adventure_map.get_first_object_id();
+
+			while (object_id != m_find_start_id)
+			{
+				found = match_object(object_id);
+				if (found)
+					break;
+				object_id = adventure_map.get_next_object_id(object_id);
+			}
+			if (!found && !match_object(m_find_start_id))
+				m_find_start_id = -1;
+		}
+	}
+
+	void t_editor_window::set_find_index(i32 index)
+	{
+		if (get_installed_expansion() < k_winds_of_war)
+			return;
+
+		m_boxes.find_box().select(index);
+		m_find_index = index;
+		m_find_start_id = -1;
+		find_next();
+	}
+
+	// Retail bug: a search that begins anew goes past the last object of the map, even if it is of the type.
+	void t_editor_window::find_previous()
+	{
+		if (get_installed_expansion() < k_winds_of_war || !m_document || !m_document->has_map())
+			return;
+
+		t_editor_adventure_map const& adventure_map = m_document->map();
+		bool                          found = false;
+
+		if (adventure_map.get_first_object_id() == -1)
+			return;
+		check_find_start();
+		if (m_find_start_id == -1)
+		{
+			m_find_start_id = adventure_map.get_last_object_id();
+			found = match_object(m_find_start_id);
+		}
+		if (adventure_map.get_first_object_id() != m_find_start_id)
+		{
+			i32 object_id = adventure_map.get_prev_object_id(m_find_start_id);
+
+			while (adventure_map.get_first_object_id() != object_id)
+			{
+				found = match_object(object_id);
+				if (found)
+					break;
+				object_id = adventure_map.get_prev_object_id(object_id);
+			}
+			if (!found)
+				found = match_object(object_id);
+		}
+		if (!found)
+		{
+			i32 object_id = adventure_map.get_last_object_id();
+
+			while (object_id != m_find_start_id)
+			{
+				found = match_object(object_id);
+				if (found)
+					break;
+				object_id = adventure_map.get_prev_object_id(object_id);
+			}
+			if (!found && !match_object(m_find_start_id))
+				m_find_start_id = -1;
+		}
+	}
+
+	// Retail bug: an object of a palette is not looked for, because no palette says that it is active, and an object of the
+	// map only if it has been clicked.
+	void t_editor_window::on_find_selected_type()
+	{
+		if (get_installed_expansion() < k_winds_of_war || !m_document || !m_document->has_map())
+			return;
+		if (!m_map_is_active)
+			return;
+
+		i32 object_id = view().selected();
+
+		if (object_id == -1)
+			return;
+
+		t_editor_adventure_map const& adventure_map = m_document->map();
+
+		if (set_find_type(adventure_map.get_editor_object(object_id).get_name()) == k_type_is_selected)
+			find_next();
+	}
+
+	// The original's sheet begins with two pages of the toolkit for the buttons of the toolbar.
+	void t_editor_window::on_customize()
+	{
+		dialogs::Sheet sheet(k_customize_title);
+		t_adv_object_palette_metagroup_page palettes_page(*m_adv_object_palette_metagroup, [this] { reset_adv_object_palettes(); });
+
+		sheet.addPage(palettes_page);
+
+		t_obstacle_brush_customize_page brushes_page(*m_adv_object_palette_metagroup);
+
+		if (get_installed_expansion() >= k_winds_of_war)
+			sheet.addPage(brushes_page);
+		if (sheet.run() == IDOK)
+		{
+			if (brushes_page.is_modified())
+				m_area.refresh_brushes();
+		}
+	}
+
+	// What is written when the main window goes: the palettes and the layout.
+	void t_editor_window::DestroyWindow()
+	{
+		try
+		{
+			write_player_file("Data/current.aop",
+			                  [this](std::filebuf& file) { return m_adv_object_palette_metagroup->write(file); });
+		}
+		catch (std::exception const& error)
+		{
+			std::cerr << error.what() << '\n';
+		}
+
+		auto& settings = get_settings();
+
+		settings.toolbar = m_toolbar.isVisible();
+		settings.status_bar = statusBar().isVisible();
+		settings.overview = m_area.overview.isVisible();
+		settings.tool_options = m_area.shows_options();
+		settings.palettes = m_area.shows_palettes();
+		if (auto* painter = dynamic_cast<dialogs::WindowPainter*>(&dialogs::Desktop::current().painter()))
+			settings.window = painter->size();
+		write_settings();
+	}
+
+	void t_editor_window::reset_adv_object_palettes()
+	{
+		std::filebuf file;
+
+		if (file.open(platform::file_to_read("Data/default.aop"), std::ios::in | std::ios::binary) != nullptr)
+			m_adv_object_palette_metagroup->read(file);
+	}
+
+	void t_editor_window::on_add_second_level()
+	{
+		if (get_installed_expansion() < k_winds_of_war || !m_document || !m_document->has_map())
+			return;
+
+		t_editor_adventure_map const& adventure_map = m_document->map();
+
+		switch (adventure_map.get_num_levels())
+		{
+		case 1:
+			switch (dialogs::messageBox(k_query_create_second_level_str, k_caption_create_second_level_str,
+			                            dialogs::Buttons::OKCancel))
+			{
+			case IDOK:
+				remember_view();
+				view().attach(nullptr);
+				m_document->set_num_levels(2);
+				reset_view();
+				break;
+			}
+			break;
+		case 2:
+			switch (dialogs::messageBox(k_query_destroy_second_level_str, k_caption_destroy_second_level_str,
+			                            dialogs::Buttons::OKCancel))
+			{
+			case IDOK:
+				if (view().level() == 1)
+					view().set_level(0);
+				if (view().selected() != -1 && adventure_map.get_object_pos(view().selected()).level == 1)
+					view().select(-1);
+				remember_view();
+				view().attach(nullptr);
+				m_document->set_num_levels(1);
+				reset_view();
+				break;
+			}
+			break;
+		}
+	}
+
+	void t_editor_window::on_player_tool()
+	{
+		dialogs::Menu menu{ dialogs::Rows<dialogs::MenuItemTemplate>() };
+
+		append_menu(menu, k_player_commands[k_player_gray], k_gray_player_name_str);
+		for (i32 player = k_player_red; player < k_max_players; ++player)
+			append_menu(menu, k_player_commands[player], get_editor_player_name(t_player_color(player)));
+		dialogs::runContextMenu(menu);
+	}
+
+	void t_editor_window::on_add_scenario()
+	{
+		if (auto options = new_map_options(false))
+		{
+			remember_view();
+			m_document->add(t_editor_adventure_map(options->size, options->levels));
+			reset_view();
+		}
+	}
+
+	void t_editor_window::on_import_scenario()
+	{
+		std::string path;
+
+		if (!prompt_for_file_name(std::string(), k_campaign_filter_name, k_campaign_extension, true, path, "Import Scenario"))
+			return;
+		std::unique_ptr<t_editor_single_scenario_campaign> campaign;
+
+		try
+		{
+			campaign = open_scenario(path);
+		}
+		catch (t_campaign_file_error const& error)
+		{
+			report(error.text(dialogs::shownPath(path)));
+			return;
+		}
+		remember_view();
+		m_document->add(campaign->get_map());
+		reset_view();
+	}
+
+	// The original asks nothing here. Undo brings the scenario back.
+	void t_editor_window::on_remove_scenario()
+	{
+		view().attach(nullptr);
+		m_views.erase({ m_document, m_document->map_id() });
+		m_document->remove();
+		reset_view();
+	}
+
+	void t_editor_window::on_export_scenario()
+	{
+		auto const& map = m_document->map();
+		std::string name;
+		std::string path;
+
+		if (map.is_map_name_set())
+			name = map.get_map_name() + k_campaign_extension;
+		if (!prompt_for_file_name(name, k_campaign_filter_name, k_campaign_extension, false, path, "Export Scenario"))
+			return;
+		t_editor_single_scenario_campaign campaign(map);
+
+		try
+		{
+			save_campaign(path, campaign);
+		}
+		catch (std::exception const& error)
+		{
+			std::cerr << error.what() << '\n';
+			report(format_string(k_failed_to_save_campaign_file_fmt_str.get(), dialogs::shownPath(path).c_str()));
+			return;
+		}
+		dialogs::fileWritten(path);
+	}
+
+	void t_editor_window::on_file_export_text()
+	{
+		std::string path;
+
+		if (!prompt_for_file_name(fs::path(m_document->name()).stem().string() + k_text_extension, k_text_file_filter_name_str,
+		                          k_text_extension, false, path))
+			return;
+		m_document->export_text(path);
+		dialogs::fileWritten(path);
+	}
+
+	void t_editor_window::on_file_import_text()
+	{
+		std::string path;
+
+		if (!prompt_for_file_name(fs::path(m_document->name()).stem().string() + k_text_extension, k_text_file_filter_name_str,
+		                          k_text_extension, true, path))
+			return;
+		remember_view();
+		view().attach(nullptr);
+		try
+		{
+			m_document->import_text(path);
+		}
+		catch (...)
+		{
+			reset_view();
+			throw;
+		}
+		reset_view();
+	}
+
+	void t_editor_window::on_edit_undo_or_redo(bool undo)
+	{
+		remember_view();
+		view().attach(nullptr);
+		if (undo)
+			m_document->undo();
+		else
+			m_document->redo();
+		for (auto& [key, state] : m_views)
+			if (key.first == m_document)
+				state.selected_object_id = -1;
+		reset_view();
+
+		auto& campaign = m_document->campaign();
+
+		for (i32 i = 0; i < campaign.get_map_count(); ++i)
+			if (campaign.get_map(campaign.get_map_id(i)).has_obstacle_area())
+			{
+				m_area.set_tool(ID_TOOLS_FOREST_MOUNTAIN_TOOL);
+				break;
+			}
+		update_lists();
+	}
+
+	void t_editor_window::OnEditDelete()
+	{
+		i32 object = view().selected();
+
+		if (object != -1)
+		{
+			view().select(-1);
+			delete_object(*m_document, object);
+			update_lists();
+		}
+	}
+
+	void t_editor_window::OnEditCut()
+	{
+		if (copy_to_clipboard(std::as_const(m_document->map()).get_editor_object(view().selected())))
+			OnEditDelete();
+	}
+
+	void t_editor_window::OnEditCopy()
+	{
+		copy_to_clipboard(std::as_const(m_document->map()).get_editor_object(view().selected()));
+	}
+
+	// Pastes at the mouse or, if that is not on the map, beside the selected object or in the middle of
+	// the window.
+	//
+	// Retail bug: an object whose model has another type now is not pasted, and nothing says why. In a palette there is a
+	// question.
+	void t_editor_window::paste(bool at_mouse)
+	{
+		auto object = paste_from_clipboard(k_adv_object_source_paste_test);
+
+		if (object == nullptr)
+			return;
+
+		bool is_visible;
+		auto pos = view().paste_position(at_mouse, is_visible);
+
+		m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+		if (pos.level != view().level())
+			view().set_level(pos.level);
+		place_object(std::move(object), pos);
+		view().focus();
+		if (!is_visible)
+			view().center_on_object(view().selected());
+	}
+
+	t_adv_object_palette_window* t_editor_window::focused_palette() const
+	{
+		auto* window = m_area.palettes.isVisible() ? m_area.palettes.get_active_window() : nullptr;
+
+		return window && window->hasFocus() ? window : nullptr;
+	}
+
 	void t_editor_window::perform(i32 id)
 	{
+		auto* palette = focused_palette();
+
 		switch (id)
 		{
 		case ID_FILE_NEW: new_document(); break;
-		case ID_FILE_EXPORT_TEXT: translate(true); break;
-		case ID_FILE_IMPORT_TEXT: translate(false); break;
-		case ID_EDIT_FIND_OBJECT_TYPE: find_type(); break;
-		case ID_EDIT_FIND_SELECTED_TYPE:
-			m_find = std::as_const(m_document->map()).get_editor_object(view().selected()).get_name();
-			find(true);
+		case ID_FILE_EXPORT_TEXT: on_file_export_text(); break;
+		case ID_FILE_IMPORT_TEXT:
+			try
+			{
+				on_file_import_text();
+			}
+			catch (std::exception const& error)
+			{
+				report(error);
+			}
 			break;
-		case ID_EDIT_FIND_NEXT:
-		case ID_EDIT_FIND_PREVIOUS: find(id == ID_EDIT_FIND_NEXT); break;
+		case ID_EDIT_FIND_OBJECT_TYPE: set_find_index(m_boxes.find_box().selected()); break;
+		case ID_EDIT_FIND_SELECTED_TYPE: on_find_selected_type(); break;
+		case ID_EDIT_FIND_NEXT: find_next(); break;
+		case ID_EDIT_FIND_PREVIOUS: find_previous(); break;
 		case ID_FILE_OPEN:
-			if (auto path = choose_file("Open Campaign or Scenario", false))
-				open(*path);
+		{
+			std::string path;
+
+			if (prompt_for_file_name(std::string(), k_campaign_filter_name, k_campaign_extension, true, path))
+				open(path);
 			break;
-		case ID_FILE_MRU_FIRST: open(m_recent); break;
-		case ID_FILE_CLOSE: close_document(); break;
+		}
+		case ID_FILE_MRU_FIRST:
+		case ID_FILE_MRU_FILE2:
+		case ID_FILE_MRU_FILE3:
+		case ID_FILE_MRU_FILE4:
+		{
+			std::string path = get_settings().recent_files.at(id - ID_FILE_MRU_FIRST);
+
+			// As MFC does it, a file that cannot be opened leaves the menu.
+			if (!fs::exists(path))
+				std::erase(get_settings().recent_files, path);
+			open(path);
+			break;
+		}
+		case ID_FILE_CLOSE:
+			if (save_modified(*m_document))
+				close_document();
+			break;
 		case ID_FILE_SAVE:
-		case ID_FILE_SAVE_AS: save(id == ID_FILE_SAVE_AS); break;
+		case ID_FILE_SAVE_AS: save(*m_document, id == ID_FILE_SAVE_AS); break;
 		case ID_APP_EXIT:
 			if (onClose())
 				close();
@@ -690,57 +1160,85 @@ namespace editor
 			dialogs::messageBox("Open a Heroes IV .h4c map, or create a scenario or campaign.\n\n"
 			                    "Drag the overview to move, or use the right mouse button on the map. "
 			                    "Use the wheel to scroll and Shift+wheel to move sideways.\n\n"
-			                    "Use Map Properties to edit the scenario. Save As writes a separate copy of an installed map.",
+			                    "Use Map Properties to edit the scenario. Save As writes a separate copy of an installed map.\n\n"
+			                    "The original's help is campaign_editor_help.chm in the folder of the game.",
 			                    k_window_title);
 			break;
 		case ID_EDIT_UNDO:
-		case ID_EDIT_REDO:
-			view().attach(nullptr);
-			if (id == ID_EDIT_UNDO)
-				m_document->undo();
-			else
-				m_document->redo();
-			reset_view(true);
-			break;
+		case ID_EDIT_REDO: on_edit_undo_or_redo(id == ID_EDIT_UNDO); break;
 		case ID_VIEW_UNDERGROUND:
 			view().set_level(1 - view().level());
 			indicate();
 			break;
-		case ID_VIEW_TILE_GRID: view().show_grid(m_grid = !m_grid); break;
-		case ID_VIEW_PASSABILITY: view().show_passability(m_passability = !m_passability); break;
+		case ID_VIEW_TILE_GRID: view().show_grid(!view().shows_grid()); break;
+		case ID_VIEW_PASSABILITY: view().show_passability(!view().shows_passability()); break;
 		case ID_VIEW_ANIMATION: view().animate(m_animation = !m_animation); break;
-		case ID_VIEW_TOOLBAR: m_toolbar.show(!m_toolbar.isVisible()); break;
+		case ID_VIEW_TOOLBAR: show_toolbar(!m_toolbar.isVisible()); break;
 		case ID_VIEW_STATUS_BAR: statusBar().show(!statusBar().isVisible()); break;
-		case ID_VIEW_MINI_MAP:
-			m_area.overview.show(!m_area.overview.isVisible());
-			m_area.onSize();
-			break;
+		case ID_VIEW_MINI_MAP: m_area.show_overview(!m_area.overview.isVisible()); break;
 		case ID_VIEW_TOOL_OPTIONS: m_area.show_options(!m_area.shows_options()); break;
 		case ID_VIEW_OBJECT_PALETTES: m_area.show_palettes(!m_area.shows_palettes()); break;
-		case ID_TOOLS_PLAYER:
-			m_area.show_palettes(true);
-			m_area.palettes.select_player();
+		case ID_VIEW_CUSTOMIZE: on_customize(); break;
+		case ID_TOOLS_PLAYER: on_player_tool(); break;
+		case ID_PLAYER_RED:
+		case ID_PLAYER_BLUE:
+		case ID_PLAYER_GREEN:
+		case ID_PLAYER_ORANGE:
+		case ID_PLAYER_PURPLE:
+		case ID_PLAYER_TEAL:
+		case ID_PLAYER_GRAY:
+			set_player(t_player_color(std::find(std::begin(k_player_commands), std::end(k_player_commands), id)
+			                          - std::begin(k_player_commands)));
+			break;
+		case ID_EDIT_CUT:
+			if (palette)
+				palette->OnEditCut();
+			else
+				OnEditCut();
+			break;
+		case ID_EDIT_COPY:
+			if (palette)
+				palette->OnEditCopy();
+			else
+				OnEditCopy();
 			break;
 		case ID_EDIT_PASTE:
-		case ID_PASTE_OBJECT: paste(); break;
-		case ID_EDIT_COPY: copy_selection(); break;
-		case ID_CAMPAIGN_NEW_SCENARIO: add_scenario(); break;
-		case ID_CAMPAIGN_REMOVE_SCENARIO: remove_scenario(); break;
-		case ID_CAMPAIGN_IMPORT_SCENARIO: import_scenario(); break;
-		case ID_CAMPAIGN_EXPORT_SCENARIO: export_scenario(); break;
+			if (palette)
+				palette->OnEditPaste();
+			else
+				paste(false);
+			break;
+		case ID_PASTE_OBJECT:
+			if (palette)
+				palette->OnPasteObject();
+			else
+				paste(true);
+			break;
+		case ID_EDIT_DELETE:
+			if (palette)
+				palette->OnEditDelete();
+			else
+				OnEditDelete();
+			break;
+		case ID_EDIT_PROPERTIES:
+			if (palette)
+				palette->OnEditProperties();
+			else
+			{
+				edit_object_properties(*m_document, view().selected());
+				update_lists();
+			}
+			break;
+		case ID_CAMPAIGN_NEW_SCENARIO: on_add_scenario(); break;
+		case ID_CAMPAIGN_REMOVE_SCENARIO: on_remove_scenario(); break;
+		case ID_CAMPAIGN_IMPORT_SCENARIO: on_import_scenario(); break;
+		case ID_CAMPAIGN_EXPORT_SCENARIO: on_export_scenario(); break;
 		case ID_CAMPAIGN_MOVE_SCENARIO_FORWARD:
 		case ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD:
 			m_document->move(id == ID_CAMPAIGN_MOVE_SCENARIO_FORWARD ? -1 : 1);
 			update_lists();
 			break;
-		case ID_CAMPAIGN_ADD_SECOND_LEVEL:
-			m_document->remember();
-			view().attach(nullptr);
-			m_document->map().set_num_levels(2);
-			reset_view(true);
-			view().set_level(1);
-			indicate();
-			break;
+		case ID_CAMPAIGN_ADD_SECOND_LEVEL: on_add_second_level(); break;
 		case ID_CAMPAIGN_CAMPAIGN_PROPERTIES:
 			edit_campaign_properties(*m_document);
 			update_lists();
@@ -749,23 +1247,6 @@ namespace editor
 			edit_map_properties(*m_document);
 			update_lists();
 			break;
-		case ID_EDIT_PROPERTIES:
-			edit_object_properties(*m_document, view().selected());
-			update_lists();
-			break;
-		case ID_EDIT_CUT:
-		case ID_EDIT_DELETE:
-		{
-			i32 object = view().selected();
-
-			if (id == ID_EDIT_CUT)
-				copy_selection();
-
-			view().select(-1);
-			delete_object(*m_document, object);
-			update_lists();
-			break;
-		}
 		case ID_TOOLS_FOREST_MOUNTAIN_TOOL:
 		case ID_TOOLS_ELEVATION_TOOL:
 		case ID_TOOLS_TERRAIN_TOOL:
@@ -773,7 +1254,6 @@ namespace editor
 		case ID_TOOLS_ROCK_TERRAIN_TOOL:
 		case ID_TOOLS_ERASER:
 		case ID_TOOLS_SELECTION_TOOL:
-			m_area.palettes.grid.clear_selection();
 			m_area.set_tool(id);
 			update_lists();
 			break;
@@ -794,6 +1274,9 @@ namespace editor
 	{
 		auto* doc = m_document;
 		auto* campaign = doc ? doc->multiple() : nullptr;
+		bool has_map = doc && doc->has_map();
+		bool has_x2 = get_installed_expansion() >= k_winds_of_war;
+		auto* palette = focused_palette();
 
 		switch (id)
 		{
@@ -801,45 +1284,80 @@ namespace editor
 		case ID_FILE_OPEN:
 		case ID_APP_EXIT:
 		case ID_APP_ABOUT:
+		case ID_VIEW_CUSTOMIZE:
+		case ID_TOOLS_PLAYER:
 		case ID_HELP_USING: break;
 		case ID_FILE_MRU_FIRST:
-			state.hidden = m_recent.empty();
-			state.enabled = !m_recent.empty();
-			state.text = dialogs::textOfPath(fs::path(m_recent).filename().string());
+		case ID_FILE_MRU_FILE2:
+		case ID_FILE_MRU_FILE3:
+		case ID_FILE_MRU_FILE4:
+		{
+			auto const& files = get_settings().recent_files;
+			size_t place = id - ID_FILE_MRU_FIRST;
+
+			state.enabled = place < files.size();
+			state.hidden = !state.enabled && place > 0;
+			if (state.enabled)
+				state.text = "&" + std::to_string(place + 1) + " " + dialogs::textOfPath(fs::path(files[place]).filename().string());
+			break;
+		}
+		case ID_PLAYER_RED:
+		case ID_PLAYER_BLUE:
+		case ID_PLAYER_GREEN:
+		case ID_PLAYER_ORANGE:
+		case ID_PLAYER_PURPLE:
+		case ID_PLAYER_TEAL:
+		case ID_PLAYER_GRAY:
+			state.isChoice = true;
+			state.checked = k_player_commands[m_player] == id;
 			break;
 		case ID_EDIT_FIND_OBJECT_TYPE:
+		case ID_EDIT_FIND_SELECTED_TYPE:
 		case ID_EDIT_FIND_PREVIOUS:
-		case ID_EDIT_FIND_NEXT: state.enabled = doc && doc->map().get_first_object_id() != -1; break;
+		case ID_EDIT_FIND_NEXT: state.enabled = has_map && has_x2; break;
 		case ID_EDIT_UNDO: state.enabled = doc && doc->can_undo(); break;
 		case ID_EDIT_REDO: state.enabled = doc && doc->can_redo(); break;
 		case ID_VIEW_UNDERGROUND:
-			state.enabled = doc && doc->map().get_num_levels() > 1;
-			state.checked = view().level() != 0;
+			state.enabled = has_map && doc->map().get_num_levels() > 1;
+			state.checked = has_map && view().level() != 0;
 			break;
-		case ID_VIEW_TILE_GRID: state.checked = m_grid; break;
-		case ID_VIEW_PASSABILITY: state.checked = m_passability; break;
+		case ID_VIEW_TILE_GRID:
+			state.enabled = has_map;
+			state.checked = has_map && view().shows_grid();
+			break;
+		case ID_VIEW_PASSABILITY:
+			state.enabled = has_map;
+			state.checked = has_map && view().shows_passability();
+			break;
 		case ID_VIEW_ANIMATION: state.checked = m_animation; break;
 		case ID_VIEW_TOOLBAR: state.checked = m_toolbar.isVisible(); break;
 		case ID_VIEW_STATUS_BAR: state.checked = statusBar().isVisible(); break;
 		case ID_VIEW_MINI_MAP: state.checked = m_area.overview.isVisible(); break;
-		case ID_CAMPAIGN_ADD_SECOND_LEVEL: state.enabled = doc && doc->map().get_num_levels() == 1; break;
-		case ID_CAMPAIGN_MOVE_SCENARIO_FORWARD: state.enabled = campaign && doc->position() > 0; break;
-		case ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD:
-			state.enabled = campaign && doc->position() + 1 < campaign->get_map_count();
+		case ID_CAMPAIGN_ADD_SECOND_LEVEL:
+			state.enabled = has_map && has_x2;
+			if (state.enabled)
+				state.text = doc->map().get_num_levels() == 1 ? k_caption_create_second_level_str : k_caption_destroy_second_level_str;
 			break;
-		case ID_CAMPAIGN_REMOVE_SCENARIO: state.enabled = campaign && campaign->get_map_count() > 1; break;
+		case ID_CAMPAIGN_MOVE_SCENARIO_FORWARD: state.enabled = campaign && has_map && doc->position() > 0; break;
+		case ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD:
+			state.enabled = campaign && has_map && doc->position() + 1 < campaign->get_map_count();
+			break;
+		case ID_CAMPAIGN_REMOVE_SCENARIO:
+		case ID_CAMPAIGN_EXPORT_SCENARIO: state.enabled = campaign && has_map; break;
 		case ID_CAMPAIGN_NEW_SCENARIO:
 		case ID_CAMPAIGN_IMPORT_SCENARIO:
-		case ID_CAMPAIGN_EXPORT_SCENARIO:
 		case ID_CAMPAIGN_CAMPAIGN_PROPERTIES: state.enabled = campaign != nullptr; break;
+		case ID_CAMPAIGN_MAP_PROPERTIES: state.enabled = has_map; break;
 		case ID_VIEW_OBJECT_PALETTES: state.checked = m_area.shows_palettes(); break;
 		case ID_EDIT_PASTE:
-		case ID_PASTE_OBJECT: state.enabled = doc && m_clipboard; break;
-		case ID_EDIT_FIND_SELECTED_TYPE:
+		case ID_PASTE_OBJECT: state.enabled = (palette || has_map) && can_paste_from_clipboard(); break;
 		case ID_EDIT_CUT:
 		case ID_EDIT_COPY:
+			state.enabled = supports_object_clipboard()
+			             && (palette ? palette->get_selection() != -1 : has_map && view().selected() != -1);
+			break;
 		case ID_EDIT_PROPERTIES:
-		case ID_EDIT_DELETE: state.enabled = doc && view().selected() != -1; break;
+		case ID_EDIT_DELETE: state.enabled = palette ? palette->get_selection() != -1 : has_map && view().selected() != -1; break;
 		case ID_VIEW_TOOL_OPTIONS: state.checked = m_area.shows_options(); break;
 		case ID_TOOLS_FOREST_MOUNTAIN_TOOL:
 		case ID_TOOLS_ELEVATION_TOOL:
@@ -848,7 +1366,7 @@ namespace editor
 		case ID_TOOLS_ROCK_TERRAIN_TOOL:
 		case ID_TOOLS_ERASER:
 		case ID_TOOLS_SELECTION_TOOL:
-			state.enabled = doc && (id != ID_TOOLS_FOREST_MOUNTAIN_TOOL || m_area.has_brushes());
+			state.enabled = id != ID_TOOLS_FOREST_MOUNTAIN_TOOL || has_x2;
 			state.isChoice = true;
 			state.checked = m_area.tool() == id;
 			break;

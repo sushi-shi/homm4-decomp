@@ -3,9 +3,12 @@
 #include "map_view.h"
 
 #include <algorithm>
+#include <cstdlib>
+#include <utility>
 
 #include "draw_terrain.h"
 #include "editor_adventure_map.h"
+#include "expansion_version_visitor.h"
 #include "paint.h"
 #include "footprint.h"
 #include "objects.h"
@@ -42,34 +45,46 @@ namespace editor
 		show();
 	}
 
-	void t_map_view::attach(t_editor_adventure_map* map, bool keep_view)
+	void t_map_view::attach(t_editor_adventure_map* map, std::optional<t_view_state> const& state)
 	{
 		if (hasCapture())
 			releaseCapture();
 		cancel_drag();
+		setTip("");
 		if (overview)
 			overview->attach(nullptr);
 		m_renderer.reset();
 		m_bitmap = nullptr;
 		m_map = map;
 		m_brush.reset();
-		m_selection = -1;
+		m_selected_object_id = -1;
 		if (!map)
 			return;
 
+		t_view_state shown;
+
+		if (state)
+			shown = *state;
+		else
+			shown.position = map->get_view_size() / 2 - t_screen_point(client().width, client().height) / 2;
+		m_position = shown.position;
+		m_level = std::min(shown.level, map->get_num_levels() - 1);
+		m_grid = shown.grid;
+		m_passability = shown.passability;
 		m_renderer = std::make_unique<t_map_renderer>(*this, *map);
 		m_renderer->enable_animation(m_animation);
 		m_renderer->set_view_grid(m_grid);
 		m_renderer->set_view_passability(m_passability);
 		if (overview)
 			overview->attach(map);
-		if (!keep_view)
-		{
-			m_position = map->get_view_size() / 2 - t_screen_point(client().width, client().height) / 2;
-			m_level = 0;
-		}
-		set_level(std::min(m_level, map->get_num_levels() - 1));
+		set_level(m_level);
+		m_selected_object_id = shown.selected_object_id;
 		resize();
+	}
+
+	t_view_state t_map_view::state() const
+	{
+		return { m_position, m_level, m_selected_object_id, m_grid, m_passability };
 	}
 
 	void t_map_view::resize()
@@ -110,128 +125,200 @@ namespace editor
 			move(point - m_renderer->get_view_size() / 2);
 	}
 
+	// Retail bug: the selected object stays selected on the level that is out of sight, and Delete removes it there.
 	void t_map_view::set_level(i32 level)
 	{
 		if (!m_renderer || level < 0 || level >= m_map->get_num_levels())
 			return;
-		m_selection = -1;
 		cancel_drag();
 		m_level = level;
 		m_renderer->set_view_level(level);
 		m_brush.reset();
+		track_brush();
 	}
 
 	void t_map_view::select(i32 id)
 	{
-		m_selection = id;
+		m_selected_object_id = id;
 	}
 
-	void t_map_view::show_object(i32 id)
+	void t_map_view::center_on_object(i32 id)
 	{
 		t_level_map_point_2d pos = m_map->get_object_pos(id);
 
+		center(m_map->get_screen_point(pos));
 		set_level(pos.level);
-		select(id);
-		auto rect = m_renderer->get_adv_object_extent(id);
-
-		center(m_position + rect.top_left() + rect.size() / 2);
 	}
 
-	t_level_map_point_2d t_map_view::paste_position() const
+	t_level_map_point_2d t_map_view::paste_position(bool at_mouse, bool& is_visible) const
 	{
-		if (auto point = tile_at_pointer())
-			return *point;
-		if (m_selection != -1)
+		t_level_map_point_2d pos;
+
+		is_visible = at_mouse;
+		if (is_visible)
 		{
-			auto point = m_map->get_object_pos(m_selection);
-
-			for (i32 distance : { 2, 1 })
+			if (isPointerOver())
 			{
-				auto other = point + t_map_point_2d(0, distance);
+				t_screen_point screen_point = m_renderer->clamp_to_map(pixels(pointer()));
 
-				if (m_map->is_valid(other))
-					return other;
+				if (m_renderer->tile_hit_test(screen_point, pos))
+					pos.level = m_level;
+				else
+					is_visible = false;
 			}
-			return point;
+			else
+				is_visible = false;
 		}
-		t_map_point_2d tile;
-		auto center = m_renderer->clamp_to_map(m_renderer->get_view_size() / 2);
+		if (!is_visible)
+		{
+			if (m_selected_object_id != -1)
+			{
+				pos = m_map->get_object_pos(m_selected_object_id);
+				for (i32 distance = 2; distance > 0; distance--)
+				{
+					if (m_map->is_valid(pos + t_map_point_2d(0, distance)))
+					{
+						pos.column += distance;
+						break;
+					}
+				}
+			}
+			else
+			{
+				pos.level = m_level;
+				t_screen_point screen_point(client().width / 2, client().height / 2);
 
-		if (!m_renderer->tile_hit_test(center, tile))
-			tile = t_map_point_2d(0, m_map->get_row_start(0));
-		return { tile, m_level };
+				screen_point = m_renderer->clamp_to_map(screen_point);
+				if (!m_renderer->tile_hit_test(screen_point, pos))
+				{
+					pos.row = 0;
+					pos.column = m_map->get_row_start(0);
+				}
+			}
+		}
+		return pos;
 	}
 
-	void t_map_view::hold_object(std::unique_ptr<t_editor_adv_object> object, i32 from)
+	void t_map_view::hold_object(std::unique_ptr<t_editor_adv_object> object)
 	{
 		cancel_drag();
 		if (!object)
 			return;
-		if (from != -1)
-		{
-			t_screen_point position = m_map->get_screen_point(m_map->get_object_pos(from)) - m_position;
+		t_screen_rect rect = object->get_rect();
 
-			position.y -= m_map->get_object_height(from);
-			m_drag_offset = pixels(pointer()) - position;
-		}
-		else
-		{
-			auto bounds = object->get_rect();
-
-			m_drag_offset = (bounds.top_left() + bounds.bottom_right()) / 2;
-		}
-		m_held = std::move(object);
+		m_drag_offset = t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
+		m_dragged_object = std::move(object);
 	}
 
-	void t_map_view::drag_object(dialogs::Point point)
+	// Where the object would go. Its middle follows the pointer in sixteenths of a tile, so that it can be held anywhere
+	// on its picture, even above its base.
+	void t_map_view::set_drag_pos(dialogs::Point point)
 	{
-		if (m_drop)
-		{
-			m_drop.reset();
-			++m_version;
-		}
-		if (!m_held || !m_renderer || point.x < 0 || point.y < 0 || point.x >= client().width || point.y >= client().height)
-			return;
+		t_screen_point pos = pixels(point) - m_drag_offset;
+		t_map_point_2d size = m_dragged_object->get_footprint().get_size();
 
-		// Follow the middle of the footprint in subtiles. The player can
-		// grab an object anywhere on its picture, even above its base.
-		auto position = pixels(point) - m_drag_offset;
-		auto size = m_held->get_footprint().get_size();
+		pos.x += (size.column - size.row) * k_adventure_tile_width / 4;
+		pos.y += (size.row + size.column) * k_adventure_tile_height / 4;
+		pos = m_renderer->clamp_to_map(pos);
 
-		position.x += (size.column - size.row) * k_adventure_tile_width / 4;
-		position.y += (size.row + size.column) * k_adventure_tile_height / 4;
 		t_map_point_2d subtile;
 
-		if (!m_renderer->subtile_hit_test(m_renderer->clamp_to_map(position), subtile))
-			return;
+		m_renderer->subtile_hit_test(pos, subtile);
 		subtile -= size * 8;
-		t_level_map_point_2d tile((subtile + t_map_point_2d(8, 8)) >> 4, m_level);
+		m_drag_pos = (subtile + t_map_point_2d(8, 8)) >> 4;
+		m_can_place = can_place(*m_map, *m_dragged_object, t_level_map_point_2d(*m_drag_pos, m_level));
+		++m_version;
+	}
 
-		if (can_place(*m_map, *m_held, tile))
-		{
-			m_drop = tile;
-			++m_version;
-		}
+	void t_map_view::clear_drag_object()
+	{
+		m_dragged_object.reset();
+		m_preview.reset();
+		m_drag_pos.reset();
+		m_can_place = false;
+		++m_version;
 	}
 
 	void t_map_view::cancel_drag()
 	{
-		m_held.reset();
-		m_preview.reset();
-		m_drop.reset();
-		++m_version;
+		m_drag_drop.cancel();
+		clear_drag_object();
 	}
 
-	std::unique_ptr<t_editor_adv_object> t_map_view::take_held()
+	t_drop_effect t_map_view::get_drop_effect(u32 key_state, bool is_own) const
 	{
-		auto object = std::move(m_held);
-
-		cancel_drag();
-		return object;
+		if (!m_can_place)
+			return k_drop_effect_none;
+		if ((!is_own && !(key_state & dialogs::kShift)) || (key_state & dialogs::kControl))
+			return k_drop_effect_copy;
+		return k_drop_effect_move;
 	}
 
+	t_drop_effect t_map_view::on_drag_enter(t_data_object const& data_object, u32 key_state, dialogs::Point point)
+	{
+		if (!m_renderer || !t_expansion_version_visitor().is_supported(*data_object.object))
+			return k_drop_effect_none;
+		clear_drag_object();
+
+		auto object = copy_object(*data_object.object);
+
+		if (data_object.source != m_map)
+			set_owner(*object, get_player());
+
+		t_screen_rect rect = object->get_rect();
+
+		m_drag_offset = data_object.offset ? *data_object.offset
+		                                   : t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
+		m_dragged_object = std::move(object);
+		return on_drag_over(data_object, key_state, point);
+	}
+
+	void t_map_view::on_drag_leave()
+	{
+		clear_drag_object();
+	}
+
+	t_drop_effect t_map_view::on_drag_over(t_data_object const& data_object, u32 key_state, dialogs::Point point)
+	{
+		if (!m_dragged_object)
+			return k_drop_effect_none;
+		set_drag_pos(point);
+		return get_drop_effect(key_state, data_object.source == m_map);
+	}
+
+	bool t_map_view::on_drop(t_data_object const& data_object, t_drop_effect effect, dialogs::Point point)
+	{
+		if (!m_dragged_object)
+			return false;
+		set_drag_pos(point);
+
+		t_level_map_point_2d pos(*m_drag_pos, m_level);
+		auto object = std::move(m_dragged_object);
+
+		clear_drag_object();
+		if (!(effect & k_drop_effect_move) || data_object.source != m_map)
+			place_object(std::move(object), pos);
+		else
+			m_drag_pos = pos; // for the source, which hears of the move next
+		return true;
+	}
+
+	void t_map_view::set_selecting(bool enabled)
+	{
+		m_selects = enabled;
+		setTip("");
+	}
+
+	// The square stays around the same middle.
 	void t_map_view::set_brush(i32 side)
 	{
+		if (m_brush && side)
+		{
+			m_brush->row -= (side - m_brush_side) / 2;
+			m_brush->column -= (side - m_brush_side) / 2;
+			m_brush_side = side;
+			return;
+		}
 		m_brush_side = side;
 		m_brush.reset();
 		track_brush();
@@ -241,14 +328,16 @@ namespace editor
 	// oscillating as the pointer crosses the edge of a raised tile.
 	void t_map_view::track_brush()
 	{
-		if (!m_renderer || !m_brush_side || !isPointerOver() || !m_bitmap.get())
+		if (!m_renderer || !m_brush_side || !(isPointerOver() || hasCapture()) || !m_bitmap.get())
 		{
 			m_brush.reset();
 			return;
 		}
 		t_map_point_2d subtile;
+		// A stroke goes on at the edge while the pointer is beyond it.
+		dialogs::Point point{ std::clamp(pointer().x, 0, client().width - 1), std::clamp(pointer().y, 0, client().height - 1) };
 
-		if (!m_renderer->subtile_hit_test(m_renderer->clamp_to_map(pixels(pointer())), subtile))
+		if (!m_renderer->subtile_hit_test(m_renderer->clamp_to_map(pixels(point)), subtile))
 		{
 			m_brush.reset();
 			return;
@@ -356,26 +445,23 @@ namespace editor
 		if (m_renderer && m_bitmap.get())
 		{
 			m_renderer->update(m_bitmap->get_rect());
-			if (m_held && m_drop)
+			if (m_dragged_object && m_drag_pos)
 			{
-				auto position = m_map->get_screen_point(*m_drop) - m_position;
+				auto position = m_map->get_screen_point(*m_drag_pos) - m_position;
 
-				position.y -= m_map->compute_height(*m_held, *m_drop);
+				position.y -= m_map->compute_height(*m_dragged_object, t_level_map_point_2d(*m_drag_pos, m_level));
 				if (!m_preview || m_preview->get_width() != m_bitmap->get_width() || m_preview->get_height() != m_bitmap->get_height())
 					m_preview = std::make_unique<t_memory_bitmap<u16>>(m_bitmap->get_width(), m_bitmap->get_height());
 				m_bitmap->draw_to(*m_preview);
-				auto clip = m_preview->get_rect() - position;
-
-				m_held->draw_shadow_to(0, clip, *m_preview, position);
-				m_held->draw_to(0, clip, *m_preview, position);
+				m_dragged_object->draw_to(0, m_preview->get_rect() - position, *m_preview, position);
 				draw(drawing, *m_preview, m_version);
 			}
 			else
 				draw(drawing, *m_bitmap, m_version);
 			if (m_brush)
 				draw_brush(drawing);
-			if (m_selection != -1)
-				outline(drawing, m_renderer->get_adv_object_extent(m_selection));
+			if (m_selected_object_id != -1)
+				outline(drawing, m_renderer->get_adv_object_extent(m_selected_object_id));
 		}
 		else
 			drawing.text(client(), "New scenario or campaign (Ctrl+N)     Open map (Ctrl+O)", 0xffeeeeee);
@@ -410,70 +496,188 @@ namespace editor
 		return -1;
 	}
 
-	void t_map_view::onButtonDown(dialogs::MouseButton button, u32 modifiers)
+	void t_map_view::onButtonDown(dialogs::MouseButton button, u32)
 	{
 		if (!m_renderer || hasCapture())
 			return;
 		focus();
-		track_brush();
+		m_grip = t_grip::none;
+		m_grip_button = button;
+		m_grip_point = pointer();
 		if (button == dialogs::MouseButton::Left)
 		{
-			capture();
-			if (press_left)
-				press_left(modifiers);
+			OnLButtonDown(pointer());
+			return;
 		}
-		else
+		if (button == dialogs::MouseButton::Right)
 		{
-			m_pan_origin = m_position + pixels(pointer());
-			capture();
+			if (m_dragged_object)
+			{
+				cancel_drag();
+				return;
+			}
+			if (m_selects)
+				select(object_at_pointer());
 		}
+		// Not in the original: the button drags the map. The menu opens if it stays where it is.
+		m_grip = t_grip::scrolling;
+		m_grip_position = m_position;
+		m_has_scrolled = false;
+		capture();
+	}
+
+	void t_map_view::OnLButtonDown(dialogs::Point point)
+	{
+		if (m_dragged_object)
+		{
+			m_grip = t_grip::placing;
+			capture();
+			return;
+		}
+		if (!m_selects)
+		{
+			track_brush();
+			m_grip = t_grip::tool;
+			capture();
+			press_tool();
+			return;
+		}
+		select(object_at_pointer());
+		clicked(m_selected_object_id);
+		if (m_selected_object_id == -1)
+			return;
+
+		i32 object_id = m_selected_object_id;
+		t_data_object data;
+
+		data.object = copy_object(std::as_const(*m_map).get_editor_object(object_id));
+		data.source_type = &typeid(t_map_view);
+		data.source = m_map;
+
+		t_screen_point position = m_map->get_screen_point(m_map->get_object_pos(object_id)) - m_renderer->get_view_pos();
+
+		position.y -= m_map->get_object_height(object_id);
+		data.offset = pixels(point) - position;
+		m_drag_drop.do_drag_drop(*this, std::move(data), k_drop_effect_copy | k_drop_effect_move,
+		                         [this, object_id](t_drop_effect effect) {
+			auto drop_pos = std::exchange(m_drag_pos, std::nullopt);
+
+			if (effect & k_drop_effect_move)
+			{
+				if (drop_pos)
+					move_object(object_id, t_level_map_point_2d(*drop_pos, m_level));
+				else
+					remove_object(object_id);
+			}
+		});
 	}
 
 	void t_map_view::onPointerMoved(dialogs::Point point)
 	{
 		if (!m_renderer)
 			return;
+		auto last_mouse_pos = std::exchange(m_last_mouse_pos, point);
+
 		track_brush();
-		if (m_pan_origin)
-			move(*m_pan_origin - pixels(point));
-		else if (hasCapture() && drag)
-			drag();
-		else if (m_held)
-			drag_object(point);
+		if (m_drag_drop.is_active())
+			m_drag_drop.on_pointer_moved();
+		else if (hasCapture())
+		{
+			switch (m_grip)
+			{
+			case t_grip::tool: drag_tool(); break;
+			case t_grip::placing: set_drag_pos(point); break;
+			case t_grip::scrolling:
+				if (std::abs(point.x - m_grip_point.x) >= 4 || std::abs(point.y - m_grip_point.y) >= 4)
+					m_has_scrolled = true;
+				if (m_has_scrolled)
+					move(m_grip_position - (pixels(point) - pixels(m_grip_point)));
+				break;
+			case t_grip::none: break;
+			}
+		}
+		else
+		{
+			if (m_dragged_object)
+				set_drag_pos(point);
+			// Shift alone moves the map with the pointer.
+			if (modifiers() == dialogs::kShift && last_mouse_pos)
+				move(m_position - (pixels(point) - pixels(*last_mouse_pos)));
+		}
+		i32 object_id = m_selects && !hasCapture() && !m_dragged_object ? object_at_pointer() : -1;
+
+		setTip(object_id != -1 ? std::as_const(*m_map).get_editor_object(object_id).get_name() : "");
 		if (indicate)
 			indicate();
 	}
 
 	void t_map_view::onPointerLeft()
 	{
-		m_brush.reset();
-		if (m_held)
-			drag_object({ -1, -1 });
+		m_last_mouse_pos.reset();
+		setTip("");
+		if (!hasCapture())
+		{
+			m_brush.reset();
+			m_drag_pos.reset();
+			m_can_place = false;
+			++m_version;
+		}
 		if (indicate)
 			indicate();
 	}
 
 	void t_map_view::onButtonUp(dialogs::MouseButton button)
 	{
-		if (hasCapture())
+		if (m_drag_drop.is_active())
 		{
-			m_releasing = button == dialogs::MouseButton::Left;
-			releaseCapture();
-			m_releasing = false;
+			if (button == dialogs::MouseButton::Left)
+				m_drag_drop.on_button_up();
+			else
+				m_drag_drop.cancel();
+			return;
 		}
+		if (!hasCapture() || button != m_grip_button)
+			return;
+		auto grip = m_grip;
+
+		releaseCapture();
+		if (grip == t_grip::placing)
+		{
+			set_drag_pos(pointer());
+			if (m_can_place)
+			{
+				t_level_map_point_2d pos(*m_drag_pos, m_level);
+				auto object = std::move(m_dragged_object);
+
+				clear_drag_object();
+				place_object(std::move(object), pos);
+			}
+			else
+				clear_drag_object();
+		}
+		else if (grip == t_grip::scrolling && button == dialogs::MouseButton::Right && !m_has_scrolled
+		         && m_selected_object_id != -1)
+			open_menu();
 	}
 
 	void t_map_view::onCaptureLost()
 	{
-		if (!m_pan_origin && release_left)
-			release_left(m_releasing);
-		m_pan_origin.reset();
+		m_drag_drop.cancel();
+		if (std::exchange(m_grip, t_grip::none) == t_grip::tool)
+			release_tool();
+		track_brush();
+	}
+
+	void t_map_view::onKey(dialogs::KeyPress press)
+	{
+		if (press.key == dialogs::Key::Escape && (m_drag_drop.is_active() || m_grip == t_grip::placing))
+			releaseCapture();
 	}
 
 	void t_map_view::onDoubleClick()
 	{
-		if (m_renderer && inspect)
-			inspect();
+		if (m_renderer && m_selects && !m_dragged_object && m_selected_object_id != -1)
+			edit_object();
 	}
 
 	void t_map_view::onWheel(i32 notches, u32 modifiers)
@@ -504,8 +708,8 @@ namespace editor
 		switch (press.key)
 		{
 		case dialogs::Key::Enter:
-			if (m_selection != -1 && inspect)
-				inspect();
+			if (m_selects && m_selected_object_id != -1)
+				edit_object();
 			return true;
 		case dialogs::Key::Left: pos.x -= k_tile_size.x; break;
 		case dialogs::Key::Right: pos.x += k_tile_size.x; break;

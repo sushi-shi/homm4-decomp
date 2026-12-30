@@ -14,6 +14,10 @@ namespace editorresources
 
 	// Only the DIB strip and window icons are read from the resource directory.
 	Result<Artwork> readArtwork(std::vector<u8> file, i32 mainFrame, i32 buttons);
+
+	// The pictures of buttons in dialogs: the largest of an icon if there is one with the number, or else the bitmap, whose
+	// grey ground is transparent. A picture that is not there or damaged is empty.
+	std::vector<Picture> readButtonPictures(std::vector<u8> file, std::vector<i32> const& numbers);
 }
 
 #endif

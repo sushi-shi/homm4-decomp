@@ -10,6 +10,7 @@
 
 #include "campaign_io.h"
 #include "objects.h"
+#include "pending_file.h"
 #include "translation.h"
 
 namespace
@@ -23,38 +24,6 @@ namespace
 			return std::make_unique<t_editor_multi_scenario_campaign>(*multiple);
 		return std::make_unique<t_editor_single_scenario_campaign>(campaign.get_map(campaign.get_map_id(0)));
 	}
-
-	// A failed write must leave the previous version intact. Reserve a private
-	// directory on the same volume so that the last step can be a rename.
-	class t_pending_file
-	{
-	public:
-		explicit t_pending_file(fs::path const& destination)
-		{
-			for (u32 i = 0; i < 100; ++i)
-			{
-				m_folder = destination.parent_path() / (".h4editor-" + std::to_string(i));
-				m_file = m_folder / "document";
-				if (fs::create_directory(m_folder))
-					return;
-			}
-			throw std::runtime_error("Cannot reserve a file for saving.");
-		}
-
-		~t_pending_file()
-		{
-			std::error_code error;
-
-			fs::remove(m_file, error);
-			fs::remove(m_folder, error);
-		}
-
-		fs::path const& path() const { return m_file; }
-
-	private:
-		fs::path m_folder;
-		fs::path m_file;
-	};
 }
 
 std::unique_ptr<t_editor_campaign> editor::open_campaign(std::string const& path)
@@ -77,15 +46,10 @@ std::unique_ptr<t_editor_single_scenario_campaign> editor::open_scenario(std::st
 
 void editor::save_campaign(std::string const& path, t_editor_campaign& campaign)
 {
-	t_pending_file pending(path);
-	std::filebuf output;
-
-	if (!output.open(pending.path(), std::ios::out | std::ios::binary))
-		throw std::runtime_error("Cannot write " + path);
-	write_campaign(output, campaign, fs::path(path).stem().string());
-	if (!output.close())
-		throw std::runtime_error("Could not finish saving " + path);
-	fs::rename(pending.path(), path);
+	write_file(path, [&](std::filebuf& output) {
+		write_campaign(output, campaign, fs::path(path).stem().string());
+		return true;
+	});
 }
 
 // What a campaign has besides its maps.
@@ -302,16 +266,12 @@ void editor::t_document::redo()
 
 void editor::t_document::export_text(std::string const& path) const
 {
-	t_pending_file pending(path);
-	std::ofstream out(pending.path(), std::ios::binary);
+	write_file(path, [&](std::filebuf& output) {
+		std::ostream out(&output);
 
-	if (!out)
-		throw std::runtime_error("Cannot write " + path);
-	write_translation(out, campaign());
-	out.close();
-	if (!out)
-		throw std::runtime_error("Could not finish saving " + path);
-	fs::rename(pending.path(), path);
+		write_translation(out, campaign());
+		return bool(out);
+	});
 }
 
 void editor::t_document::import_text(std::string const& path)

@@ -48,4 +48,41 @@ namespace editorresources
             return Problem{ damaged.what() };
         }
     }
+
+    std::vector<Picture> readButtonPictures(std::vector<u8> file, std::vector<i32> const& numbers)
+    {
+        std::vector<Picture> pictures(numbers.size());
+        auto result = ProgramFile::read(std::move(file));
+        auto* program = std::get_if<ProgramFile>(&result);
+        for (size_t place = 0; program && place < numbers.size(); ++place)
+        {
+            try
+            {
+                auto& picture = pictures[place];
+                if (auto* group = program->find(kIconGroupType, numbers[place]))
+                {
+                    Reader directory(program->data(*group));
+                    for (u32 i = 0; i < directory.u16At(4); ++i)
+                    {
+                        auto* item = program->find(kIconType, directory.u16At(6 + 14 * i + 12));
+                        if (!item)
+                            continue;
+                        auto icon = readIcon(program->data(*item));
+                        if (icon.picture.width >= picture.width)
+                            picture = std::move(icon.picture);
+                    }
+                }
+                else if (auto* bitmap = program->find(kBitmapType, numbers[place]))
+                {
+                    picture = readBitmap(program->data(*bitmap));
+                    makeTransparent(picture, kOpaque | 0xc0c0c0);
+                }
+            }
+            catch (Damaged const&)
+            {
+                pictures[place] = {};
+            }
+        }
+        return pictures;
+    }
 }

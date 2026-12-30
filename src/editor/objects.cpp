@@ -278,7 +278,7 @@ namespace editor
 	{
 		auto& map = document.map();
 
-		if (!object || !can_place(map, *object, pos))
+		if (!object)
 			return -1;
 		auto heights = ground_for(map, *object, pos);
 
@@ -291,6 +291,7 @@ namespace editor
 		else
 			t_map_renderer::on_adv_object_placed(map, id, pos.level, changes.tiles, changes.objects);
 		t_mini_map_renderer::on_adv_object_placed(map, id);
+		t_mini_map_renderer::on_terrain_changed(map, pos.level, changes.tiles);
 		return id;
 	}
 
@@ -315,6 +316,7 @@ namespace editor
 		else
 			t_map_renderer::on_adv_object_moved(map, id, pos.level, changes.tiles, changes.objects);
 		t_mini_map_renderer::on_adv_object_moved(map, id);
+		t_mini_map_renderer::on_terrain_changed(map, pos.level, changes.tiles);
 		return true;
 	}
 

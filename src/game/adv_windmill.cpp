@@ -6,6 +6,7 @@
 #include "adventure_sounds.h"
 #include "army.h"
 #include "basic_dialog.h"
+#include "calendar.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
@@ -20,7 +21,6 @@ namespace
 {
 	int const k_map_version = 2;
 	int const k_version = 1;
-	int const k_days_in_week = 7;
 
 	t_object_registration<t_adv_windmill> const k_registration(k_adv_object_windmill);
 
@@ -97,7 +97,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 		}
 		set_owner(army->get_owner_number());
 	}
-	if (army->get_owner() == 0)
+	if (army->get_owner() == NULL)
 	{
 		if (army->is_local_human())
 			play_music(music);
@@ -109,7 +109,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 	{
 		std::string                   text;
 		std::string                   title; // Unused
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 		if (m_days_left == 0)
 		{

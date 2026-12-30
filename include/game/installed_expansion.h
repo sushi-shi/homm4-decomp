@@ -4,9 +4,10 @@
 
 class t_external_string;
 
-// 0 for the game itself, 1 for The Gathering Storm, 2 for Winds of War. This one always says 2.
+// A t_expansion_version, and in this program always k_winds_of_war.
 int get_installed_expansion();
 
-extern t_external_string const k_map_needs_second_addition;
+// The text "x2_required_error".
+extern t_external_string const k_text_x2_required_error;
 
 #endif

@@ -19,6 +19,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "random.h"
 #include "simple_dialog.h"
 #include "sound.h"
@@ -95,7 +96,7 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	text_window->set_center_horizontal();
 	center.y = text_rect.bottom + 5;
 
-	rect = t_screen_rect(0, 0, 52, 52);
+	rect = t_screen_rect(0, 0, k_small_portrait_size, k_small_portrait_size);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, &stack, false);
 
@@ -118,7 +119,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool              has_unaffected = false; // Never read
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
-	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
+	t_basic_dialog*   dialog = new t_basic_dialog(NULL); // Retail bug: for an army of the computer it is never deleted
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -209,7 +210,7 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	t_army*     army = frame->get_selected_army();
 	std::string text;
 
-	if (army == 0)
+	if (army == NULL)
 		text = get_text("help.pray.some");
 	else
 	{
@@ -241,7 +242,7 @@ std::string t_adv_temple::get_balloon_help() const
 	std::string        text;
 
 	text = get_name();
-	if (army == 0)
+	if (army == NULL)
 		return text;
 
 	t_temple_result result = get_result(army, get_alignment(), get_type());

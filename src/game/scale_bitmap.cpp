@@ -44,7 +44,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 		return;
 
 	unsigned char const* data = layer.get_data() + row->offset;
-	unsigned char const* alpha_ptr = 0;
+	unsigned char const* alpha_ptr = NULL;
 	int                  alpha_shift;
 	int                  pixel_weight = scale * amount;
 	int                  max_weight = amount << k_scale_shift;
@@ -320,6 +320,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 	if (rows.size() > 0)
 		result_row = rows[0];
 	memset(scan_line.begin(), 0, scan_line.size() * sizeof(t_int_pixel));
+
 	int                 amount;
 	t_bitmap_row const* source;
 	int                 x;

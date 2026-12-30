@@ -27,4 +27,6 @@ enum t_terrain_type
 	k_terrain_count
 };
 
+int const k_basic_terrain_count = k_terrain_subterranean + 1; // get_basic_terrain() gives one of these
+
 #endif

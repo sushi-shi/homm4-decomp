@@ -11,7 +11,7 @@
 
 void t_network_application_description::initialize(bool can_migrate_host)
 {
-	if (m_description.get() == 0)
+	if (m_description.get() == NULL)
 		m_description.reset(new char[sizeof(DPN_APPLICATION_DESC)]);
 	memset(m_description.get(), 0, sizeof(DPN_APPLICATION_DESC));
 	get_description()->dwSize = sizeof(DPN_APPLICATION_DESC);
@@ -24,16 +24,16 @@ t_network_application_description::t_network_application_description(bool can_mi
 	initialize(can_migrate_host);
 }
 
-t_network_application_description::t_network_application_description(std::string const& name, bool can_migrate_host)
+t_network_application_description::t_network_application_description(std::string const& session_name, bool can_migrate_host)
 {
 	initialize(can_migrate_host);
 
-	int length = name.length();
+	int length = session_name.length();
 
-	m_name.reset(new unsigned short[length + 1]);
-	std::copy(name.begin(), name.end(), m_name.get());
-	m_name[length] = 0;
-	get_description()->pwszSessionName = m_name.get();
+	m_session_name.reset(new unsigned short[length + 1]);
+	std::copy(session_name.begin(), session_name.end(), m_session_name.get());
+	m_session_name[length] = 0;
+	get_description()->pwszSessionName = m_session_name.get();
 }
 
 t_network_application_description::t_network_application_description(unsigned long size)
@@ -44,7 +44,7 @@ t_network_application_description::t_network_application_description(unsigned lo
 }
 
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
-                                                             int map_difficulty, bool has_password, int expansion)
+                                                             t_difficulty map_difficulty, bool has_password, int expansion)
 {
 	int name_size = map_name.length() + 1;
 	int size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;
@@ -81,8 +81,8 @@ void t_network_application_description::set_max_players(int max_players)
 
 t_network_application_data* t_network_application_description::get_application_data() const
 {
-	if (m_description.get() == 0)
-		return 0;
+	if (m_description.get() == NULL)
+		return NULL;
 	return static_cast<t_network_application_data*>(get_description()->pvApplicationReservedData);
 }
 

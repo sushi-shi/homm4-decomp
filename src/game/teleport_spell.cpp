@@ -50,7 +50,7 @@ void t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	if (m_battlefield.check_resistance(*m_battlefield.get_acting_creature(), *target, m_spell))
 	{
 		t_handler               handler;
-		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 		m_battlefield.set_spell(this);
 		play_sound();
@@ -104,9 +104,9 @@ bool t_teleport_spell::left_click(t_screen_point const& point)
 	{
 		t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 
-		if (creature == 0)
+		if (creature == NULL)
 			return false;
-		if (!can_cast_on(creature, 0))
+		if (!can_cast_on(creature, NULL))
 			return false;
 		m_target = creature;
 		m_path_finder.reset(new t_combat_path_finder(*creature, false));
@@ -150,15 +150,15 @@ void t_teleport_spell::initiate_remote_casting()
 void t_teleport_spell::move_creature()
 {
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_target->clear_influence();
 	if (m_target->is_in_tower())
 		m_target->remove_from_tower();
-	battlefield.move_object(*m_target, m_destination << 4);
-	if (battlefield.get_tower(m_destination, m_target->get_footprint()) != 0)
+	battlefield.move_object(*m_target, m_destination << k_subcell_shift);
+	if (battlefield.get_tower(m_destination, m_target->get_footprint()) != NULL)
 		m_target->place_in_tower();
 	m_target->set_influence();
 	m_target->fade_in(message);
-	battlefield.set_spell(0);
+	battlefield.set_spell(NULL);
 }

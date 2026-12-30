@@ -1,0 +1,13 @@
+#ifndef EDIT_SHRINE_H
+#define EDIT_SHRINE_H
+
+class CWnd;
+class t_edit_adv_object_context;
+class t_editor_random_shrine;
+class t_editor_shrine;
+
+// Shows the properties of the object in a dialog. True if the object was changed.
+bool edit_shrine(CWnd* parent, t_editor_random_shrine& object, t_edit_adv_object_context const& context);
+bool edit_shrine(CWnd* parent, t_editor_shrine& object, t_edit_adv_object_context const& context);
+
+#endif

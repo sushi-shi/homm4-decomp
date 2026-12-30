@@ -68,8 +68,8 @@ public:
 protected:
 	t_adventure_event_playback_base* m_playback;
 	unsigned int                     m_event_tick;
-	int                              m_type; // a t_adventure_event_type
-	unsigned int                     m_object_id;
+	int                              m_event_type; // a t_adventure_event_type
+	unsigned int                     m_global_id;
 	bool                             m_is_finished;
 	bool                             m_is_valid;
 	int                              m_player_number;

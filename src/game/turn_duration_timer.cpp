@@ -16,7 +16,7 @@
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	: t_idle_processor(0, 250), m_frame(frame), m_seconds(0), m_suspend_count(0)
 {
-	if (frame == 0)
+	if (frame == NULL)
 		return;
 	m_map = frame->get_map();
 	m_last_time = get_time();
@@ -36,16 +36,16 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 
 t_turn_duration_timer::~t_turn_duration_timer()
 {
-	if (m_window != 0)
+	if (m_window != NULL)
 	{
 		m_window->close();
-		m_window = 0;
+		m_window = NULL;
 	}
 }
 
 void t_turn_duration_timer::on_idle()
 {
-	if (m_map == 0 || m_suspend_count > 0)
+	if (m_map == NULL || m_suspend_count > 0)
 		return;
 
 	unsigned long time = get_time();
@@ -64,7 +64,7 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 {
 	if (is_suspended)
 	{
-		if (m_suspend_count++ == 0 && m_map != 0)
+		if (m_suspend_count++ == 0 && m_map != NULL)
 		{
 			unsigned long time = get_time();
 
@@ -80,7 +80,7 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 
 void t_turn_duration_timer::on_time_expired()
 {
-	if (m_frame->get_map_window()->get_object_mover() != 0)
+	if (m_frame->get_map_window()->get_object_mover() != NULL)
 		return; // the turn ends when the army stands
 	m_suspend_count = 1;
 	m_frame->force_end_turn();
@@ -88,7 +88,7 @@ void t_turn_duration_timer::on_time_expired()
 
 void t_turn_duration_timer::update_text()
 {
-	if (m_map == 0)
+	if (m_map == NULL)
 		return;
 
 	unsigned long time = m_map->get_turn_time();

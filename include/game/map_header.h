@@ -5,7 +5,9 @@
 #include <streambuf>
 #include <string>
 
+#include "difficulty.h"
 #include "external_string.h"
+#include "map_version.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
 #include "town_type_set.h"
@@ -21,14 +23,14 @@ public:
 	std::string               name;
 	std::string               description;
 	int                       version;            // from 20 to 29
-	int                       expansion;          // from 28: the addition to the game that the map needs
+	int                       expansion;          // from 28: the t_expansion_version that the map needs
 	int                       size;               // rows, and columns
 	int                       level_count;
 	long                      terrain_random_seed;
 	int                       player_count;
 	int                       human_player_count; // the most that can be
 	int                       human_team_count;   // teams that a human can play in
-	int                       difficulty;
+	t_difficulty              difficulty;
 	std::string               victory_condition;
 	std::string               loss_condition;
 	bool                      standard_victory_condition;         // from 25, else true

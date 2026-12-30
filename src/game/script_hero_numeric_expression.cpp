@@ -9,16 +9,16 @@
 
 int t_script_hero_experience_level::evaluate(t_expression_context_hero const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, context.hero, context.army, context.other_army);
 
-	return hero != 0 ? hero->get_level() : 0;
+	return hero != NULL ? hero->get_level() : 0;
 }
 
 int t_script_hero_experience_level::evaluate(t_expression_context_town const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), context.army, NULL, NULL, context.other_army);
 
-	return hero != 0 ? hero->get_level() : 0;
+	return hero != NULL ? hero->get_level() : 0;
 }
 
 int t_script_hero_experience_level::evaluate(t_expression_context_object const& context) const
@@ -29,9 +29,9 @@ int t_script_hero_experience_level::evaluate(t_expression_context_object const& 
 
 int t_script_hero_experience_level::evaluate(t_expression_context_army const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, NULL, context.army, context.other_army);
 
-	return hero != 0 ? hero->get_level() : 0;
+	return hero != NULL ? hero->get_level() : 0;
 }
 
 int t_script_hero_experience_level::evaluate(t_expression_context_global const& context) const
@@ -66,16 +66,16 @@ bool t_script_hero_skill_mastery::write(std::streambuf& stream) const
 
 int t_script_hero_skill_mastery::evaluate(t_expression_context_hero const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, context.hero, context.army, context.other_army);
 
-	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
+	return hero != NULL ? hero->get_skill(get_skill_type()) : 0;
 }
 
 int t_script_hero_skill_mastery::evaluate(t_expression_context_town const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), context.army, NULL, NULL, context.other_army);
 
-	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
+	return hero != NULL ? hero->get_skill(get_skill_type()) : 0;
 }
 
 int t_script_hero_skill_mastery::evaluate(t_expression_context_object const& context) const
@@ -86,9 +86,9 @@ int t_script_hero_skill_mastery::evaluate(t_expression_context_object const& con
 
 int t_script_hero_skill_mastery::evaluate(t_expression_context_army const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, NULL, context.army, context.other_army);
 
-	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
+	return hero != NULL ? hero->get_skill(get_skill_type()) : 0;
 }
 
 int t_script_hero_skill_mastery::evaluate(t_expression_context_global const& context) const

@@ -100,18 +100,18 @@ static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender)
 	return false;
 }
 
-// For one that cannot do anything from a distance. Returns 0 without a castle, if an enemy is in
+// For one that cannot do anything from a distance. Returns NULL without a castle, if an enemy is in
 // it, or if there is no place to go.
 t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_combat_creature const& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
 
 	if (battlefield.get_castle_level() == k_town_image_village)
-		return 0;
+		return NULL;
 	if (creature.has_ability(k_ability_ranged) || creature.has_damage_spells())
-		return 0;
+		return NULL;
 	if (has_creatures_in_castle(battlefield, !creature.get_controller()))
-		return 0;
+		return NULL;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Never read
 	t_combat_path_finder&   path_finder = creature.get_path_finder(false);
@@ -151,21 +151,21 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 		}
 	}
 	if (!found)
-		return 0;
+		return NULL;
 	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_battlefield_id());
 }
 
-// For one that shoots or casts spells. Returns 0 if there is no free tower.
+// For one that shoots or casts spells. Returns NULL if there is no free tower.
 t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_combat_creature const& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
 
 	if (battlefield.get_castle_level() != k_town_image_castle)
-		return 0;
+		return NULL;
 	if (creature.is_in_tower())
-		return 0;
+		return NULL;
 	if (!creature.has_ability(k_ability_ranged) && !creature.has_damage_spells())
-		return 0;
+		return NULL;
 
 	t_stationary_combat_object_list::iterator iter = battlefield.castle_begin();
 	t_stationary_combat_object_list::iterator end = battlefield.castle_end();
@@ -183,7 +183,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 		if (object->get_obstacle_type() != k_obstacle_castle_tower)
 			continue;
 		point = object->get_footprint_center();
-		point >>= 4;
+		point >>= k_subcell_shift;
 		point.row -= half_size;
 		point.column -= half_size;
 
@@ -203,7 +203,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 		best_point = point;
 	}
 	if (!found)
-		return 0;
+		return NULL;
 
 	double damage = (creature.get_damage_low() + creature.get_damage_high()) * 0.25;
 	double weight = creature.get_damage_increase_ai_value(damage);
@@ -212,18 +212,18 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 	return new t_combat_ai_move_action(battlefield, best_point, weight, creature.get_battlefield_id());
 }
 
-// For one that shoots or casts spells. Returns 0 if there is an enemy in the
+// For one that shoots or casts spells. Returns NULL if there is an enemy in the
 // castle or no place to go.
 t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat_creature const& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
 
 	if (battlefield.get_castle_level() == k_town_image_village)
-		return 0;
+		return NULL;
 	if (!creature.has_ability(k_ability_ranged) && !creature.has_damage_spells())
-		return 0;
+		return NULL;
 	if (has_creatures_in_castle(battlefield, !creature.get_controller()))
-		return 0;
+		return NULL;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Never read
 	t_combat_path_finder&   path_finder = creature.get_path_finder(false);
@@ -266,7 +266,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 		}
 	}
 	if (!found)
-		return 0;
+		return NULL;
 	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_battlefield_id());
 }
 
@@ -276,12 +276,12 @@ void generate_move_actions(t_combat_ai& ai)
 	t_counted_ptr<t_abstract_combat_ai_action> action;
 
 	action = generate_hide_in_castle_action(actor);
-	if (action != 0)
+	if (action != NULL)
 		ai.consider_action(action);
 	action = generate_move_to_tower_action(actor);
-	if (action != 0)
+	if (action != NULL)
 		ai.consider_action(action);
 	action = generate_move_to_wall_action(actor);
-	if (action != 0)
+	if (action != NULL)
 		ai.consider_action(action);
 }

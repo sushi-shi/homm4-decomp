@@ -21,6 +21,8 @@ class t_window;
 struct t_key_event;
 struct t_mouse_event;
 
+int const k_drop_shadow_distance = 5; // of a drop shadow from its window, to the right and down
+
 class t_window : public t_counted_object, private t_uncopyable
 {
 public:
@@ -155,7 +157,7 @@ private:
 	t_window_list::iterator       m_position; // among the children of the parent
 	bool                          m_has_mouse;
 	bool                          m_is_open;
-	t_window_clip_list            m_transparent_regions;
+	t_window_clip_list            m_obscured_regions;
 
 protected:
 	t_window*                     m_parent; // the dialog for the score of a campaign reads it
@@ -163,7 +165,7 @@ protected:
 private:
 	std::string                   m_right_click_text;
 	t_screen_rect                 m_screen_rect;
-	bool                          m_is_visible;
+	bool                          m_visible;
 	t_clip_list                   m_visible_regions;
 };
 
@@ -241,7 +243,7 @@ inline bool t_window::is_open() const
 
 inline bool t_window::is_visible() const
 {
-	return m_is_visible;
+	return m_visible;
 }
 
 inline void t_window::set_help_balloon_text(std::string const& text)
@@ -266,14 +268,14 @@ inline t_screen_rect t_window::to_client(t_screen_rect const& rect) const
 
 inline t_screen_point t_window::to_parent(t_screen_point const& point) const
 {
-	if (m_parent != 0)
+	if (m_parent != NULL)
 		return m_parent->to_client(point);
 	return point;
 }
 
 inline t_screen_rect t_window::to_parent(t_screen_rect const& rect) const
 {
-	if (m_parent != 0)
+	if (m_parent != NULL)
 		return m_parent->to_client(rect);
 	return rect;
 }

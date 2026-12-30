@@ -15,8 +15,8 @@ t_abstract_combat_object::t_abstract_combat_object(t_battlefield* battlefield)
 	m_alpha = k_opaque_alpha;
 	m_maximum_alpha = k_opaque_alpha;
 	m_shadow_displacement = 0;
-	m_list_position = t_combat_object_list::iterator(0);
-	m_is_on_draw_list = false;
+	m_list_position = t_combat_object_list::iterator(NULL);
+	m_on_draw_list = false;
 }
 
 t_combat_object_base::~t_combat_object_base()
@@ -30,7 +30,7 @@ t_combat_footprint const& t_combat_object_base::get_footprint() const
 
 t_map_point_2d t_combat_object_base::get_footprint_center(t_map_point_2d const& position) const
 {
-	t_map_point_2d result = position << 4;
+	t_map_point_2d result = position << k_subcell_shift;
 	int            half_size = get_half_footprint_size();
 
 	result.row += half_size;
@@ -77,18 +77,18 @@ t_map_rect_2d t_combat_object_base::get_cell_rect() const
 
 t_compound_object* t_abstract_combat_object::get_compound_object() const
 {
-	return 0;
+	return NULL;
 }
 
 t_attackable_object* t_abstract_combat_object::get_attackable_object()
 {
-	return 0;
+	return NULL;
 }
 
 int t_abstract_combat_object::get_depth() const
 {
 	int            footprint_size = get_footprint_size();
-	int            size = footprint_size << 4;
+	int            size = footprint_size << k_subcell_shift;
 	t_map_point_2d position = get_position();
 	int            depth = -(position.row + position.column + size);
 
@@ -111,7 +111,7 @@ void t_abstract_combat_object::on_battlefield_destruction()
 {
 	t_attackable_object* object = get_attackable_object();
 
-	if (object != 0)
+	if (object != NULL)
 		object->on_battlefield_destruction_attackable_object();
 }
 
@@ -202,7 +202,7 @@ void t_abstract_combat_object::fade_out(t_battlefield& battlefield, t_handler ha
 
 void t_abstract_combat_object::clear_fader()
 {
-	m_fader = 0;
+	m_fader = NULL;
 }
 
 void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
@@ -211,7 +211,7 @@ void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
 	if (alpha == get_alpha())
 		return;
 	m_alpha = alpha;
-	if (get_list_position() != 0)
+	if (get_list_position() != NULL)
 		battlefield.invalidate(*this);
 }
 

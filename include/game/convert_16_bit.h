@@ -77,6 +77,8 @@ inline t_pixel_24 convert_to_24_bit(unsigned short color)
 // Mixes a color into another one, each of the three parts by itself.
 //
 // Never called.
+//
+// Ours, not proven: the name and the body.
 inline int alpha_blend16_by_channel(int background, int color, int opacity)
 {
 	int blue = background & g_blue_16_bit_mask;

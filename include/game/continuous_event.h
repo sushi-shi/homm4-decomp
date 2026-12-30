@@ -15,7 +15,7 @@ protected:
 	bool read_from_map(std::streambuf& stream, int map_format_version);
 
 private:
-	std::string m_name;
+	std::string m_name; // Never read
 };
 
 inline t_continuous_event::~t_continuous_event()

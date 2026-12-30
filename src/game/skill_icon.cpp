@@ -8,14 +8,14 @@
 #include "skill_properties.h"
 
 t_skill_icon::t_skill_icon(t_screen_rect const& rect, t_window* parent)
-	: t_bitmap_layer_window(0, rect.top_left(), parent)
+	: t_bitmap_layer_window(NULL, rect.top_left(), parent)
 {
 	m_size = rect.height();
 	initialize();
 }
 
 t_skill_icon::t_skill_icon(t_skill const& skill, t_screen_rect const& rect, t_window* parent)
-	: t_bitmap_layer_window(0, rect.top_left(), parent)
+	: t_bitmap_layer_window(NULL, rect.top_left(), parent)
 {
 	m_size = rect.height();
 	initialize();
@@ -27,7 +27,7 @@ void t_skill_icon::initialize()
 	m_skill.type = k_skill_none;
 	m_skill.mastery = k_mastery_none;
 	m_ability = k_ability_none;
-	m_mastery_window = new t_bitmap_layer_window(0, t_screen_point(0, 0), this);
+	m_mastery_window = new t_bitmap_layer_window(NULL, t_screen_point(0, 0), this);
 }
 
 void t_skill_icon::set_ability(t_creature_ability ability)
@@ -38,10 +38,10 @@ void t_skill_icon::set_ability(t_creature_ability ability)
 	m_skill.mastery = k_mastery_none;
 	m_ability = ability;
 	m_mastery_window->set_visible(false);
-	m_mastery_window->set_bitmap(0, false);
+	m_mastery_window->set_bitmap(NULL, false);
 	if (m_ability == k_ability_none)
 	{
-		set_bitmap(0, false);
+		set_bitmap(NULL, false);
 		set_help_balloon_text("");
 		return;
 	}
@@ -61,7 +61,7 @@ void t_skill_icon::set_skill(t_skill const& skill)
 	m_ability = k_ability_none;
 	if (skill.type == k_skill_none || skill.mastery == k_mastery_none)
 	{
-		set_bitmap(0, false);
+		set_bitmap(NULL, false);
 		set_help_balloon_text("");
 		return;
 	}
@@ -80,8 +80,8 @@ void t_skill_icon::set_skill(t_skill const& skill)
 
 void t_skill_icon::right_button_up(t_mouse_event const& event)
 {
-	if (!m_popup_text.empty())
-		show_popup_text(m_popup_text, this);
+	if (!m_custom_popup_text.empty())
+		show_popup_text(m_custom_popup_text, this);
 	else if (m_skill.type != k_skill_none)
 		show_popup_text(::get_help_text(m_skill), this);
 	else if (m_ability != k_ability_none)

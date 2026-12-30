@@ -45,7 +45,7 @@ class t_army_dialog_base : public t_bitmap_layer_window,
                            public t_adventure_frame_listener
 {
 public:
-	// The army may be 0.
+	// The army may be NULL.
 	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot);
 
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* window);
@@ -127,11 +127,11 @@ protected:
 	t_counted_ptr<t_window>                m_unknown_174; // Unused
 	t_counted_ptr<t_window>                m_unknown_178; // Unused
 	int                                    m_backpack_offset;
-	t_scrollbar*                           m_scrollbar;
+	t_scrollbar*                           m_backpack_scrollbar;
 	bool                                   m_potions_are_hidden; // they stand behind the other artifacts
 	t_counted_ptr<t_window>                m_unknown_188;        // Unused
 	t_counted_ptr<t_text_window>           m_class_text;
-	t_combat_model_window*                 m_model_window;
+	t_combat_model_window*                 m_combat_model_window;
 	t_creature_array*                      m_creatures;
 	t_counted_ptr<t_bitmap_layer_window>   m_creature_background;
 	t_counted_ptr<t_text_window>           m_creature_text;
@@ -148,12 +148,12 @@ protected:
 	t_counted_ptr<t_text_window>           m_hit_points_text;
 	t_counted_ptr<t_bitmap_layer_window>   m_hero_background;
 	t_counted_ptr<t_bitmap_layer_window>   m_hero_inventory;
-	t_cached_ptr<t_bitmap_group>           m_inventory_bitmaps;
+	t_cached_ptr<t_bitmap_group>           m_hero_inventory_bitmaps;
 	t_window_list                          m_hero_windows; // seen while a hero is selected
 	t_counted_ptr<t_button>                m_hide_potions_button; // the picture seen while they are hidden
 	t_counted_ptr<t_button>                m_show_potions_button; // the picture seen while the potions show
 	t_counted_ptr<t_bitmap_layer_window>   m_slot_highlights[k_artifact_slot_hero_count];
-	bool                                   m_army_is_active; // the arrow keys move in the row of the army
+	bool                                   m_is_army_active; // the arrow keys move in the row of the army
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_counted_ptr<t_text_window>           m_melee_attack_text;
 	t_counted_ptr<t_bitmap_layer_window>   m_melee_attack_icon;
@@ -164,7 +164,7 @@ protected:
 	t_button*                              m_move_tombstone_down_button;
 	t_button*                              m_move_tombstone_up_button;
 	t_button*                              m_move_up_button;
-	t_counted_ptr<t_text_window>           m_move_text;
+	t_counted_ptr<t_text_window>           m_movement_text;
 	t_counted_ptr<t_text_window>           m_name_text;
 	t_bitmap_layer_cache_window*           m_portrait_window;
 	t_counted_ptr<t_button>                m_portrait_button;

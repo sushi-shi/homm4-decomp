@@ -46,7 +46,7 @@ private:
 	t_adventure_map*                       m_map;
 	t_counted_ptr<t_town>                  m_town;
 	t_town_window*                         m_town_window; // Never read
-	t_counted_ptr<t_creature_array_window> m_caravan_windows[k_visible_count];
+	t_counted_ptr<t_creature_array_window> m_visible_caravan_windows[k_visible_count];
 	t_counted_ptr<t_creature_array_window> m_visiting_window;
 };
 

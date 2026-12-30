@@ -1,0 +1,17 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# Functions with the same code that lead to other such functions. The linker makes one of them or not by their order in its list.
+# These stand in front of all others of their length, in this order. docs/exact-build.md says what the exact link does with it. unit: the source file without its ending.
+unit	name
+editor_scenario_cut_scene_info	??1?$t_image_names@$0DH@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_image_names@$0DF@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_image_names@$0DI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$09@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BB@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BA@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_image_names@$0DJ@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DM@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DD@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0CK@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0CD@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0P@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ

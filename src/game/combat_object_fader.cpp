@@ -39,5 +39,5 @@ void t_combat_object_fader::on_idle()
 	animation_ended();
 	m_end_handler();
 	m_battlefield.update_state();
-	m_object = 0;
+	m_object = NULL;
 }

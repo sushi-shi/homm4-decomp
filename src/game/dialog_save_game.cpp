@@ -48,7 +48,7 @@ t_dialog_save_game::t_dialog_save_game(t_window* parent) : t_dialog_file(k_bitma
 
 std::string t_dialog_save_game::get_file_name() const
 {
-	return m_directory + m_edit_window->get_text() + ".h4s";
+	return m_folder + m_edit_window->get_text() + ".h4s";
 }
 
 void t_dialog_save_game::select_file(t_file_dialog_data& data)

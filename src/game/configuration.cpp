@@ -54,7 +54,7 @@ bool t_registry_key::get_int(char const* name, int& value) const
 {
 	DWORD type;
 	DWORD size = sizeof(int);
-	long  result = RegQueryValueEx(m_key, name, 0, &type, reinterpret_cast<BYTE*>(&value), &size);
+	long  result = RegQueryValueEx(m_key, name, NULL, &type, reinterpret_cast<BYTE*>(&value), &size);
 
 	if (result != ERROR_SUCCESS)
 		return false;
@@ -69,14 +69,14 @@ bool t_registry_key::get_string(char const* name, std::string& value) const
 {
 	DWORD type;
 	DWORD size = 0;
-	long  result = RegQueryValueEx(m_key, name, 0, &type, 0, &size);
+	long  result = RegQueryValueEx(m_key, name, NULL, &type, NULL, &size);
 
 	if (result != ERROR_SUCCESS)
 		return false;
 	if (type != REG_SZ)
 		return false;
 	value.resize(size);
-	result = RegQueryValueEx(m_key, name, 0, &type, reinterpret_cast<BYTE*>(value.begin()), &size);
+	result = RegQueryValueEx(m_key, name, NULL, &type, reinterpret_cast<BYTE*>(value.begin()), &size);
 	if (result != ERROR_SUCCESS)
 		return false;
 	return true;
@@ -102,7 +102,7 @@ void t_registry_key::open(HKEY parent, char const* name)
 {
 	DWORD disposition;
 
-	RegCreateKeyEx(parent, name, 0, "", REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, 0, &m_key, &disposition);
+	RegCreateKeyEx(parent, name, 0, "", REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, NULL, &m_key, &disposition);
 }
 
 }

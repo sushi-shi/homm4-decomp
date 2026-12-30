@@ -41,7 +41,7 @@ public:
 protected:
 	void add_reference(t_abstract_cache_base* cache) const
 	{
-		if (cache != 0)
+		if (cache != NULL)
 		{
 			cache->m_lock.lock();
 			cache->add_reference();
@@ -50,7 +50,7 @@ protected:
 	}
 	void remove_reference(t_abstract_cache_base* cache) const
 	{
-		if (cache != 0)
+		if (cache != NULL)
 		{
 			cache->m_lock.lock();
 			cache->remove_reference();
@@ -107,8 +107,8 @@ private:
 template <class t_type>
 t_cached_ptr<t_type>::t_cached_ptr()
 {
-	m_cache = 0;
-	m_data = 0;
+	m_cache = NULL;
+	m_data = NULL;
 }
 
 template <class t_type>
@@ -204,8 +204,8 @@ public:
 	virtual ~t_abstract_cache();
 
 	bool is_valid() const;
-	// The pointer is 0 if the data cannot be made.
-	t_cached_ptr<t_type> get(t_progress_handler* handler = 0) const;
+	// The pointer is NULL if the data cannot be made.
+	t_cached_ptr<t_type> get(t_progress_handler* handler = NULL) const;
 	int                  get_load_cost() const; // what get() adds to the progress of the handler
 
 	bool operator==(t_abstract_cache const& other) const;
@@ -243,7 +243,7 @@ bool t_abstract_cache<t_type>::operator==(t_abstract_cache const& other) const
 template <class t_type>
 bool t_abstract_cache<t_type>::is_valid() const
 {
-	return m_cache != 0;
+	return m_cache != NULL;
 }
 
 template <class t_type>
@@ -266,7 +266,7 @@ t_cached_ptr<t_type> t_abstract_cache<t_type>::get(t_progress_handler* handler) 
 	m_cache->add_reference();
 
 	t_type*                        data = m_cache->do_get(handler);
-	t_abstract_cache_data<t_type>* cache = data != 0 ? m_cache : 0;
+	t_abstract_cache_data<t_type>* cache = data != NULL ? m_cache : NULL;
 	t_cached_ptr<t_type>           result(data, cache);
 
 	m_cache->remove_reference();

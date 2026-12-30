@@ -9,6 +9,8 @@
 
 class t_idle_list;
 
+int const k_minimum_idle_delay = 20; // who asks for less gets this; most want to be called as often as that
+
 // All times are in milliseconds.
 class t_idle_processor
 {
@@ -53,7 +55,7 @@ protected:
 	unsigned long                          m_delay;
 	t_counted_ptr<t_idle_list>             m_active_processors; // sorted by their next times
 	t_counted_ptr<t_idle_list>             m_running_processors;
-	std::list<t_idle_processor*>::iterator m_position; // among the active ones; 0 while it is not one of them
+	std::list<t_idle_processor*>::iterator m_position; // among the active ones; NULL while it is not one of them
 	unsigned long                          m_next_time;
 	unsigned long                          m_suspend_count;
 };

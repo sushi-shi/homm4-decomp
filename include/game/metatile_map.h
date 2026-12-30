@@ -116,10 +116,10 @@ public:
 	t_tile_info(t_tile_info const& other);
 	t_tile_info& operator=(t_tile_info const& other)
 	{
-		t_tile_info temp(other);
+		t_tile_info copy(other);
 
-		m_metatile_points.swap(temp.m_metatile_points);
-		std::swap(m_metatile_point_count, temp.m_metatile_point_count);
+		m_metatile_points.swap(copy.m_metatile_points);
+		std::swap(m_metatile_point_count, copy.m_metatile_point_count);
 		return *this;
 	}
 

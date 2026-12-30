@@ -40,7 +40,7 @@ void t_script_adjust_attribute::add_icons(t_basic_dialog*                       
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 	{
 		if (m_attribute == k_stat_luck)
 			dialog->add_luck(get_adjustment());
@@ -52,15 +52,15 @@ void t_script_adjust_attribute::add_icons(t_basic_dialog*                       
 void t_script_adjust_attribute::make_adjustment(t_creature_stack* stack,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_adjust_attribute_execution_context(stack != 0);
-	if (stack != 0)
+	execution = new t_adjust_attribute_execution_context(stack != NULL);
+	if (stack != NULL)
 		stack->add_bonus(m_attribute, get_adjustment());
 }
 
 void t_script_adjust_attribute::make_adjustment(t_creature_array* army,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_adjust_attribute_execution_context(army != 0);
-	if (army != 0)
+	execution = new t_adjust_attribute_execution_context(army != NULL);
+	if (army != NULL)
 		army->add_bonus(m_attribute, get_adjustment());
 }

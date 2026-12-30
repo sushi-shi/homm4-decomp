@@ -10,6 +10,8 @@
 #include "screen_point.h"
 #include "window.h"
 
+int const k_full_volume = 100; // in percent
+
 class t_bink_window : public t_idle_processor, public t_window
 {
 public:

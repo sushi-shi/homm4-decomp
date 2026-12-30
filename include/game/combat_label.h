@@ -50,7 +50,7 @@ public:
 	t_map_point_3d compute_position(bool avoids_others) const;
 	void           set_selected(bool selected)
 	{
-		m_is_selected = selected;
+		m_selected = selected;
 	}
 
 private:
@@ -73,7 +73,7 @@ private:
 	t_screen_point               m_status_offset;
 	t_bitmap_layer const*        m_mana_bar;
 	t_screen_point               m_offset; // puts the middle of the picture at the position
-	bool                         m_is_selected;
+	bool                         m_selected;
 	t_screen_rect                m_text_rect;
 };
 

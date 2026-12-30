@@ -18,7 +18,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner()
 t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* object, int player_number)
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
-	m_object_id = object->get_global_id();
+	m_global_id = object->get_global_id();
 	m_new_owner = player_number;
 	m_old_owner = object->get_owner_number();
 	m_kind = k_owned_object;
@@ -28,7 +28,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* obj
 t_adventure_event_set_owner::t_adventure_event_set_owner(t_army* army, int player_number)
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
-	m_object_id = army->get_global_id();
+	m_global_id = army->get_global_id();
 	m_new_owner = player_number;
 	m_old_owner = army->get_owner_number();
 	m_kind = k_army;
@@ -36,7 +36,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner(t_army* army, int playe
 
 void t_adventure_event_set_owner::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
 	set_owner(object, m_new_owner);
 	m_end_time = get_time();
@@ -44,37 +44,37 @@ void t_adventure_event_set_owner::execute_event(t_adventure_map* map, t_saved_ga
 
 void t_adventure_event_set_owner::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
 	set_owner(object, m_old_owner);
 }
 
 void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int player_number)
 {
-	if (object == 0)
+	if (object == NULL)
 		return;
 
 	switch (m_kind)
 	{
-		case k_army:
-		{
-			t_army* army = dynamic_cast<t_army*>(object);
+	case k_army:
+	{
+		t_army* army = dynamic_cast<t_army*>(object);
 
-			if (army == 0)
-				return;
-			army->set_owner(player_number);
-			break;
-		}
+		if (army == NULL)
+			return;
+		army->set_owner(player_number);
+		break;
+	}
 
-		case k_owned_object:
-		{
-			t_owned_adv_object* owned_object = dynamic_cast<t_owned_adv_object*>(object);
+	case k_owned_object:
+	{
+		t_owned_adv_object* owned_object = dynamic_cast<t_owned_adv_object*>(object);
 
-			if (owned_object == 0)
-				return;
-			owned_object->set_owner(player_number);
-			break;
-		}
+		if (owned_object == NULL)
+			return;
+		owned_object->set_owner(player_number);
+		break;
+	}
 	}
 }
 

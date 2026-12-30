@@ -12,25 +12,25 @@
 static int const k_compound_object_version = 0;
 
 t_compound_object::t_compound_object()
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 	m_is_animated = true;
-	m_is_removed = false;
+	m_removed = false;
 }
 
 t_compound_object::t_compound_object(t_battlefield& battlefield)
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 	m_is_animated = true;
-	m_is_removed = false;
+	m_removed = false;
 }
 
 t_compound_object::t_compound_object(t_combat_object_model_cache const& cache)
-	: t_idle_processor(1, 20), m_model(cache.get())
+	: t_idle_processor(1, k_minimum_idle_delay), m_model(cache.get())
 {
 	m_model_name = cache.get_name();
 	m_is_animated = true;
-	m_is_removed = false;
+	m_removed = false;
 	m_is_underlay = m_model->get_segments()[0]->is_underlay();
 }
 
@@ -84,7 +84,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	double                                               scale = battlefield.get_model_scale();
 	int                                                  index;
 
-	m_is_removed = false;
+	m_removed = false;
 	base = battlefield.subcell_to_screen_point(m_position);
 	index = m_segments.size();
 	if (index >= segments.size())
@@ -94,7 +94,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 
 	object->set_segment(segment);
 	position = m_position + segment->get_segment_offset();
-	offset = t_map_point_3d(segment->get_segment_offset() >> 4, 0);
+	offset = t_map_point_3d(segment->get_segment_offset() >> k_subcell_shift, 0);
 	screen_position = get_base_point(offset, scale) + base;
 	battlefield.place_object(object, position);
 	object->set_screen_position(screen_position);
@@ -110,13 +110,13 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 
 void t_compound_object::remove(t_battlefield& battlefield)
 {
-	if (m_is_removed)
+	if (m_removed)
 		return;
 
 	t_counted_ptr<t_compound_object> keep_alive = this;
 	int                              i;
 
-	m_is_removed = true;
+	m_removed = true;
 	i = m_segments.size();
 	while (i--)
 		battlefield.remove_object(m_segments[i]);
@@ -168,7 +168,7 @@ bool t_compound_object::read(t_combat_reader& reader)
 	}
 	m_segments.clear();
 	::read(stream, &m_position, sizeof(m_position));
-	assert(!m_is_removed);
+	assert(!m_removed);
 	return true;
 }
 

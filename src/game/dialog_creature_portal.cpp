@@ -50,7 +50,7 @@ t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure
 		t_toggle_button* button = new t_toggle_button(position, this, true);
 
 		create_creature_button(button, m_button_bitmaps.get(), get_creature_portrait(types[i], k_small_portrait_size), "",
-		                       false, 0);
+		                       false, NULL);
 		button->set_pressed(types[i] == town->get_portal_creature());
 		button->set_help_balloon_text(get_creature_name(types[i], 2, false, false));
 		button->set_right_click_text(get_traits(types[i]).help_text);

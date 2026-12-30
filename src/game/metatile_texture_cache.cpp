@@ -184,9 +184,9 @@ namespace
 
 	t_texture_info const& get_road_texture_info(t_road_type type)
 	{
-		static t_road_texture_info_array& road_info_array = get_road_texture_info_array();
+		static t_road_texture_info_array& k_road_texture_info_array = get_road_texture_info_array();
 
-		return road_info_array[type - 1];
+		return k_road_texture_info_array[type - 1];
 	}
 
 	inline t_texture_info const& get_terrain_texture_info(t_terrain_type type, int subtype)
@@ -319,7 +319,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int
 
 	t_cached_ptr<t_metatile_texture>& texture = get_road_texture_ptr(road_type, texture_num);
 
-	if (texture.get() == 0)
+	if (texture.get() == NULL)
 		texture = get_road_texture_info(road_type).caches[texture_num]->get();
 	return texture;
 }
@@ -332,7 +332,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, in
 
 	t_cached_ptr<t_metatile_texture>& texture = get_terrain_texture_ptr(terrain, terrain_subtype, texture_num);
 
-	if (texture.get() == 0)
+	if (texture.get() == NULL)
 		texture = get_terrain_texture_info(terrain, terrain_subtype).caches[texture_num]->get();
 	return texture;
 }

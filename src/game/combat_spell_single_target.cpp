@@ -24,13 +24,11 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 
-// How much of the enemy army belongs to the town, from 0 to 1.
-
 bool t_combat_spell_single_target::begin_casting()
 {
 	if (m_battlefield.is_computer_controlled(*m_caster))
 	{
-		assert(m_target != 0);
+		assert(m_target != NULL);
 		m_battlefield.begin_spell(m_target);
 		return true;
 	}
@@ -44,7 +42,7 @@ bool t_combat_spell_single_target::begin_casting()
 			ok_dialog(reason);
 			return false;
 		}
-		m_battlefield.begin_spell(0);
+		m_battlefield.begin_spell(NULL);
 	}
 	return true;
 }
@@ -59,9 +57,9 @@ bool t_combat_spell_single_target::can_cast(t_screen_point const& point) const
 {
 	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 
-	if (creature == 0)
+	if (creature == NULL)
 		return false;
-	if (!can_cast_on(creature, 0))
+	if (!can_cast_on(creature, NULL))
 		return false;
 	return true;
 }
@@ -78,7 +76,7 @@ t_mouse_window* t_combat_spell_single_target::mouse_move(t_screen_point const& p
 
 	m_battlefield.select_target(creature);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (creature == 0)
+	if (creature == NULL)
 		return cursor;
 	if (can_cast_on(creature, &help_text))
 		cursor = get_spell_cursor();
@@ -91,9 +89,9 @@ bool t_combat_spell_single_target::left_click(t_screen_point const& point)
 {
 	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 
-	if (creature == 0)
+	if (creature == NULL)
 		return false;
-	if (!can_cast_on(creature, 0))
+	if (!can_cast_on(creature, NULL))
 		return false;
 	m_target = creature;
 	if (!m_is_from_artifact)
@@ -112,17 +110,17 @@ void t_combat_spell_single_target::initiate_remote_casting()
 
 void t_combat_spell_single_target::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_combat_spell> self = this; // the battlefield forgets the spell now
 
 	pay_cost();
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 	cast_and_mirror(m_target, m_caster->get_spell_power(m_spell));
 }
 
 bool t_combat_spell_single_target::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                            bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	return m_battlefield.cast_spell(*caster, *target, m_spell, message, power);
 }
@@ -166,7 +164,7 @@ t_combat_spell::t_action_list t_combat_spell_single_target::generate_combat_ai_a
 		}
 		if (m_caster->get_spell_chance(*target, m_spell) <= 0)
 			continue;
-		if (!can_cast_on(target, 0))
+		if (!can_cast_on(target, NULL))
 			continue;
 		list.push_back(new t_combat_ai_spell_single_action(m_battlefield, this, target, false));
 	}
@@ -345,7 +343,7 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& target)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {
 	t_spell_list::const_iterator spell;
-	t_spell_list::const_iterator unused_end; // Unused
+	t_spell_list::const_iterator end; // Unused
 	t_spell_list const&          active_spells = target.get_active_spells();
 	t_spell_list                 spells;
 	t_battlefield&               battlefield = m_battlefield;
@@ -860,7 +858,7 @@ double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 	t_combat_creature* victim = target.get_closest_melee_target();
 	int                time;
 
-	if (victim == 0)
+	if (victim == NULL)
 		return 0.0;
 	if (!cache.get_attack_time(target, *victim, time))
 		return 0.0;
@@ -1421,7 +1419,7 @@ double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) 
 		if (!can_affect(m_spell, *creature))
 			continue;
 
-		int    spell_damage = creature->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+		int    spell_damage = creature->modify_spell_damage(NULL, power, k_spell_fire_aura_effect);
 		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
 		double remaining = creature->get_total_hits() - attack_damage;
 
@@ -1617,7 +1615,7 @@ double t_spell_flight::get_value(t_combat_creature const& target) const
 
 	t_combat_creature* victim = target.get_closest_melee_target();
 
-	if (victim == 0)
+	if (victim == NULL)
 		return target.get_ai_value_per_hit() * target.get_total_hits() * 0.5;
 
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
@@ -2161,7 +2159,7 @@ double t_missile_spell::ai_weight(t_combat_creature const& target) const
 
 void t_missile_spell::cast(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	target->set_blocking(false);
 
@@ -2207,7 +2205,7 @@ void t_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i
 	if (target->has_magic_mirror() && can_affect(m_spell, *m_caster))
 		m_battlefield.add_action(new t_mirror_spell_action(target, this, power), false);
 	cast(m_caster, target, power, false);
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 }
 
 void t_missile_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
@@ -2259,7 +2257,7 @@ void set_potion_spell(t_counted_ptr<t_combat_creature> caster, t_map_point_2d po
 
 	t_combat_creature* creature = battlefield.get_creature(get_cell(position));
 
-	if (creature == 0 || !battlefield.check_resistance(*caster, *creature, data.spell))
+	if (creature == NULL || !battlefield.check_resistance(*caster, *creature, data.spell))
 	{
 		battlefield.update_state();
 		return;
@@ -2275,7 +2273,7 @@ void t_potion_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> ta
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
 	t_potion_spell_data                                           data;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	data.spell = m_spell;
 	data.message = message;
@@ -2283,7 +2281,7 @@ void t_potion_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> ta
 	handler = add_3rd_argument(function_3_handler(set_potion_spell), data);
 	m_battlefield.launch_missile(k_missile_potion, *m_caster, start, end, handler, message);
 	m_battlefield.check_ranged_retaliation(target, m_caster);
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 }
 
 namespace
@@ -2321,7 +2319,7 @@ double t_damage_spell::get_cancel_weight(t_combat_creature const& target) const
 
 bool t_damage_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	int damage = target->modify_spell_damage(caster, power, m_spell);
 
@@ -2373,7 +2371,7 @@ double t_banish::get_cancel_weight(t_combat_creature const& target) const
 bool t_banish::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
 	int                     hit_points = target->get_hit_points();
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 	int                     damage = target->modify_spell_damage(caster, power, m_spell);
 
 	damage = damage / hit_points * hit_points;
@@ -2437,7 +2435,7 @@ double t_poison_spell::ai_weight(t_combat_creature const& target) const
 
 bool t_poison_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	power = target->modify_spell_damage(caster, power, m_spell);
 	target->set_spell(m_spell, message, power, k_spell_source_cast);
@@ -2523,8 +2521,8 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 		if (enemy->is_active(k_spell_sanctuary))
 			continue;
 		// Never read: the height.
-		int                height = enemy->get_footprint_center().height >> 4;
-		t_combat_creature* found = battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, 0);
+		int                height = enemy->get_footprint_center().height >> k_subcell_shift;
+		t_combat_creature* found = battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, NULL);
 
 		if (result == k_ranged_result_blocked || found != enemy)
 			continue;
@@ -2606,7 +2604,7 @@ double t_bind_wounds::get_cancel_weight(t_combat_creature const& target) const
 
 void t_bind_wounds::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 
@@ -2661,7 +2659,7 @@ void t_heal::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
 	t_bind_wounds::cast_and_mirror(target, power);
 
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	target->clear_spell(k_spell_poison, message);
 	target->clear_spell(k_spell_stun, message);
@@ -2712,7 +2710,7 @@ double t_exorcism::get_cancel_weight(t_combat_creature const& target) const
 
 void t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -2768,7 +2766,7 @@ double t_spell_retribution::get_value(t_combat_creature const& target, int power
 		if (!can_affect(m_spell, *creature))
 			continue;
 
-		int    spell_damage = creature->modify_spell_damage(0, power, m_spell);
+		int    spell_damage = creature->modify_spell_damage(NULL, power, m_spell);
 		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
 		double remaining = creature->get_total_hits() - attack_damage;
 
@@ -2842,13 +2840,13 @@ bool t_self_target_spell::begin_casting()
 		ok_dialog(reason);
 		return false;
 	}
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 	return true;
 }
 
 void t_self_target_spell::begin_remote_casting(t_combat_target_list const& targets)
 {
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 }
 
 void t_self_target_spell::initiate_remote_casting()
@@ -2858,11 +2856,11 @@ void t_self_target_spell::initiate_remote_casting()
 
 void t_self_target_spell::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
-	t_combat_action_message       message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_counted_ptr<t_combat_spell> self = this; // the battlefield forgets the spell now
+	t_combat_action_message       message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 
 	m_battlefield.cast_spell(*m_caster, *m_caster, m_spell, message, m_caster->get_spell_power(m_spell));
 }
@@ -2872,7 +2870,7 @@ t_combat_spell::t_action_list t_self_target_spell::generate_combat_ai_action_lis
 	t_action_list      list;
 	t_combat_creature& caster = ai.get_actor();
 
-	if (::can_cast(caster, m_spell, caster, 0))
+	if (::can_cast(caster, m_spell, caster, NULL))
 		list.push_back(new t_combat_ai_spell_single_action(m_battlefield, this, &caster, false));
 	return list;
 }
@@ -2926,7 +2924,7 @@ bool t_hand_of_death::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted
 	if (!m_battlefield.check_resistance(*caster, *target, m_spell))
 		return false;
 
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	if (power > target->get_number())
 		power = target->get_number();
@@ -2969,7 +2967,7 @@ void t_holy_water::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int 
 		return;
 	}
 
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, k_spell_bless, message);
 	m_battlefield.start_animation(*target, k_spell_protection_from_death, message);
@@ -3140,7 +3138,7 @@ double t_magic_leech::get_cancel_weight(t_combat_creature const& target) const
 
 bool t_magic_leech::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	if (!m_battlefield.cast_spell(*caster, *target, m_spell, message, power))
 		return false;
@@ -3235,7 +3233,7 @@ bool t_town_gate::begin_casting()
 	switch (data.town_gate_status[defender])
 	{
 		case k_town_gate_possible:
-			m_battlefield.begin_spell(0);
+			m_battlefield.begin_spell(NULL);
 			return true;
 		case k_town_gate_not_available:
 		default:
@@ -3267,7 +3265,7 @@ bool t_town_gate::begin_casting()
 
 void t_town_gate::begin_remote_casting(t_combat_target_list const& targets)
 {
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 }
 
 void t_town_gate::initiate_remote_casting()
@@ -3279,7 +3277,7 @@ void t_town_gate::execute(t_combat_creature& target)
 {
 	t_handler               handler;
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
 	play_sound();
@@ -3335,7 +3333,7 @@ double t_mana::get_cancel_weight(t_combat_creature const& target) const
 
 void t_mana::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	target->set_spell(k_spell_mana, message, get_basic_spell_power(k_spell_mana, 0, 100), k_spell_source_cast);
 	m_battlefield.start_animation(*target, k_spell_mana, message);
@@ -3610,6 +3608,7 @@ t_combat_spell* t_ward_factory::create(t_battlefield& battlefield, t_spell spell
 	return new t_spell_ward(battlefield, spell, m_alignment);
 }
 
+// How much of the enemy army belongs to the town, from 0 to 1.
 static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();

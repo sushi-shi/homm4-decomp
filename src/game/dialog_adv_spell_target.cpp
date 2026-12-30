@@ -16,10 +16,10 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-static t_bitmap_group_cache const k_bitmaps("dialog.healing_target");
-static t_external_string const k_text_title("cast_spell.misc");
-static t_external_string const k_text_health("current_health.misc");
-static t_external_string const k_text_spell_points("current_spell_points.misc");
+static t_bitmap_group_cache const k_healing_target_bitmaps("dialog.healing_target");
+static t_external_string const k_text_cast_spell("cast_spell.misc");
+static t_external_string const k_text_current_health("current_health.misc");
+static t_external_string const k_text_current_spell_points("current_spell_points.misc");
 
 // The heroes stand in two columns, each with a portrait, the name and what get_status_text() says
 // of the hero. The dialog is as large as its windows need.
@@ -32,15 +32,15 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	t_button*      dialog_button;
 
 	m_portrait_bitmaps = k_creature_select_bitmaps.get();
-	m_bitmaps = k_bitmaps.get();
+	m_bitmaps = k_healing_target_bitmaps.get();
 	m_heroes = heroes;
 	m_spell = spell;
 	origin.x = get_left_border();
 	origin.y = get_top_border();
-	m_hero = m_heroes.front();
+	m_target = m_heroes.front();
 
-	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(spell), "%hero_name",
-	                        m_hero->get_name(false));
+	text = replace_keywords(k_text_cast_spell, "%spell_name", get_spell_name(spell), "%hero_name",
+	                        m_target->get_name(false));
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	m_title_window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0));
 	m_title_window->set_justification(k_justify_center);
@@ -69,7 +69,7 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 		hero = m_heroes[i];
 		toggle_button = new t_toggle_button(portrait_rect.top_left() + display_origin, this, true);
 		create_creature_button(toggle_button, m_portrait_bitmaps.get(), hero->get_portrait(portrait_rect.height(), false), "",
-		                       false, 0);
+		                       false, NULL);
 		if (i == 0)
 			toggle_button->set_pressed(true);
 		handler = add_2nd_argument(bound_handler(*this, &t_dialog_adv_spell_target::select_hero), hero);
@@ -111,14 +111,14 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	set_help(dialog_button, help, "cancel");
 	add_close_button(dialog_button, 0);
 
-	t_window_list::iterator ptr = get_children_begin();
+	t_window_list::iterator child = get_children_begin();
 
-	rect = (*ptr)->get_screen_rect();
-	ptr++;
-	while (ptr != get_children_end())
+	rect = (*child)->get_screen_rect();
+	child++;
+	while (child != get_children_end())
 	{
-		rect = get_extent((*ptr)->get_screen_rect(), rect);
-		ptr++;
+		rect = get_extent((*child)->get_screen_rect(), rect);
+		child++;
 	}
 	rect = to_client(rect);
 	rect.left = 0;
@@ -140,9 +140,9 @@ void t_dialog_adv_spell_target::select_hero(t_button* button, t_hero* hero)
 	{
 		std::string text;
 
-		m_hero = hero;
-		text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
-		                        m_hero->get_name(false));
+		m_target = hero;
+		text = replace_keywords(k_text_cast_spell, "%spell_name", get_spell_name(m_spell), "%hero_name",
+		                        m_target->get_name(false));
 		m_title_window->set_text(text);
 	}
 }
@@ -157,13 +157,13 @@ void t_dialog_adv_spell_target::close_dialog()
 
 std::string t_dialog_healing_target::get_status_text(t_hero const* hero) const
 {
-	return replace_keywords(k_text_health, "%current_hits",
+	return replace_keywords(k_text_current_health, "%current_hits",
 	                        format_string("%i", hero->get_hit_points() - hero->get_wounds()), "%total_hits",
 	                        format_string("%i", hero->get_hit_points()));
 }
 
 std::string t_dialog_mana_target::get_status_text(t_hero const* hero) const
 {
-	return replace_keywords(k_text_spell_points, "%spell_points", format_string("%i", hero->get_spell_points()),
+	return replace_keywords(k_text_current_spell_points, "%spell_points", format_string("%i", hero->get_spell_points()),
 	                        "%maximum_spell_points", format_string("%i", hero->get_maximum_spell_points()));
 }

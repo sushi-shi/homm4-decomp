@@ -11,6 +11,7 @@
 #include "adv_object_model.h"
 #include "isometric_map.h"
 #include "static_vector.h"
+#include "tile_height.h"
 #include "tile_size.h"
 #include "transition_coordinates.h"
 #include "transition_mask.h"
@@ -20,13 +21,6 @@ static t_external_string const k_default_map_name("default_map_name.misc");
 
 namespace
 {
-	int const k_max_tile_height = 255;
-
-	// The objects are found by the part of the view that they are drawn in: the view is
-	// divided into square cells, and each cell has a list of the images in it, from the
-	// farthest to the nearest.
-	int const k_view_cell_shift = 5; // the size as a power of 2
-	int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
 	// The first row of cells lies above the view, because high ground lifts an
 	// object over its edge.
 	int const k_view_cell_top = -k_max_tile_height / k_view_cell_size - 1;
@@ -542,12 +536,12 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 			points.insert(point + t_map_point_2d(0, 1));
 
 		// The four tiles that meet at the corner.
-		static t_map_point_2d const k_tile_offset[]
+		static t_map_point_2d const k_vertex_offset[]
 			= { t_map_point_2d(-1, -1), t_map_point_2d(-1, 0), t_map_point_2d(0, -1), t_map_point_2d(0, 0) };
 
-		for (int j = 0; j < ELEMENTS_OF(k_tile_offset); j++)
+		for (int j = 0; j < ELEMENTS_OF(k_vertex_offset); j++)
 		{
-			t_map_point_2d tile_point = point + k_tile_offset[j];
+			t_map_point_2d tile_point = point + k_vertex_offset[j];
 
 			if (!is_valid(tile_point))
 				continue;
@@ -1135,7 +1129,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		std::fill(vertex_is_used.begin(), vertex_is_used.end(), false);
 
 		std::vector<bool>::iterator column_vertex = vertex_is_used.begin();
-		t_map_point_2d                       cell;
+		t_map_point_2d              cell;
 
 		// The corners stand column by column, size.row + 1 in each. A cell has four of them:
 		//
@@ -1161,7 +1155,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		}
 
 		std::vector<bool>::iterator vertex = vertex_is_used.begin();
-		t_map_point_2d                       vertex_point;
+		t_map_point_2d              vertex_point;
 
 		for (vertex_point.column = point.column; vertex_point.column <= point.column + size.column; vertex_point.column++)
 		{

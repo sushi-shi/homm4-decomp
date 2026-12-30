@@ -60,6 +60,10 @@ public:
 class t_string_table_const_iterator
 {
 public:
+	// It has no place yet, like a pointer without a value.
+	t_string_table_const_iterator()
+	{
+	}
 	t_string_table_const_iterator(t_string_table const& table, unsigned int index)
 		: m_table(&table), m_index(index)
 	{

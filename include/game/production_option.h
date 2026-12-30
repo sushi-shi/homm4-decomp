@@ -13,11 +13,11 @@ class t_player;
 
 struct t_production_option
 {
-	t_material_array const* building_cost; // 0 if the building stands
+	t_material_array const* building_cost; // NULL if the building stands
 	t_town_building         building;
 	t_material_array        cost; // of one creature
 	int                     count;
-	t_hero*                 hero;  // that is for hire, or 0
+	t_hero*                 hero;  // that is for hire, or NULL
 	int                     value; // of one creature
 	int                     total_value;
 	t_creature_type         type; // k_creature_none for a hero

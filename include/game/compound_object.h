@@ -50,7 +50,7 @@ protected:
 	t_cached_ptr<t_compound_object_model>    m_model;
 	std::string                              m_model_name;
 	t_map_point_3d                           m_position; // in parts of a cell
-	bool                                     m_is_removed;
+	bool                                     m_removed;
 	std::vector<t_stationary_combat_object*> m_segments;
 };
 

@@ -45,11 +45,16 @@ public:
 	size_type                                 erase(t_key const& key);
 	const_iterator                            find(t_key const& key) const;
 	std::pair<iterator, bool>                 insert(t_key const& key);
+	void                                      insert(iterator first, iterator last);
 	t_less                                    key_comp() const
 	{
 		return *this;
 	}
 	const_iterator lower_bound(t_key const& key) const;
+	void           reserve(size_type count)
+	{
+		m_data.reserve(count);
+	}
 	size_type      size() const
 	{
 		return m_data.size();
@@ -126,17 +131,22 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = true;
 	}
 	else
-	{
 		is_new = false;
-	}
 	return std::pair<iterator, bool>(i, is_new);
+}
+
+template <class t_key, class t_less, class t_allocator>
+inline void t_vector_set<t_key, t_less, t_allocator>::insert(iterator first, iterator last)
+{
+	while (first != last)
+		insert(*first++);
 }
 
 template <class t_key, class t_less, class t_allocator>
 inline typename t_vector_set<t_key, t_less, t_allocator>::const_iterator
 t_vector_set<t_key, t_less, t_allocator>::lower_bound(t_key const& key) const
 {
-	return std::lower_bound(begin(), end(), key, key_comp());
+	return std::lower_bound(m_data.begin(), m_data.end(), key, key_comp());
 }
 
 template <class t_key, class t_less, class t_allocator>

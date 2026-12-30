@@ -13,6 +13,7 @@
 #include "elements_of.h"
 #include "external_string.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
 #include "string_pair.h"
@@ -33,18 +34,18 @@ namespace
 
 	struct t_artifact_properties
 	{
-		t_artifact_file  file;
-		std::string      name;
-		std::string      name_with_article;
-		t_artifact_slot  slot;
-		int              cost;
-		t_artifact_level level;
-		std::string      help_text;
-		std::string      pickup_text;
-		std::string      history_text; // Never read: only get_history_text() asks for it
-		bool             allowed_by_default;
-		bool             is_cut;
-		int              expansion; // 0: the first game, 1: The Gathering Storm
+		t_artifact_file     file;
+		std::string         name;
+		std::string         name_with_article;
+		t_artifact_slot     slot;
+		int                 cost;
+		t_artifact_level    level;
+		std::string         help_text;
+		std::string         pickup_text;
+		std::string         history_text; // Never read: only get_history_text() asks for it
+		bool                allowed_by_default;
+		bool                is_cut;
+		t_expansion_version expansion; // that brought it
 	};
 
 	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
@@ -151,7 +152,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			properties.cost = 0;
 			properties.slot = k_artifact_slot_none;
 			properties.is_cut = false;
-			properties.expansion = 0;
+			properties.expansion = k_original_game;
 		}
 
 		unsigned int i;
@@ -160,8 +161,8 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			s_properties[k_cut_artifacts[i]].is_cut = true;
 		for (i = 0; i < ELEMENTS_OF(k_gathering_storm_artifacts); i++)
 		{
-			s_properties[k_gathering_storm_artifacts[i]].expansion = 1;
-			if (get_installed_expansion() == 0)
+			s_properties[k_gathering_storm_artifacts[i]].expansion = k_gathering_storm;
+			if (get_installed_expansion() == k_original_game)
 				s_properties[k_gathering_storm_artifacts[i]].is_cut = true;
 		}
 
@@ -216,8 +217,8 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 
-	static t_bitmap_pool        s_icons;
-	static t_bitmap_group_cache s_icon_groups[k_file_count] =
+	static t_bitmap_pool        artifact_pool;
+	static t_bitmap_group_cache icon_groups[k_file_count] =
 	{
 		t_bitmap_group_cache("icons.artifacts.armor"),
 		t_bitmap_group_cache("icons.artifacts.item"),
@@ -243,9 +244,9 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 			else
 				pair.value = 0;
 		}
-		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
+		artifact_pool = t_bitmap_pool(icon_groups, names.begin(), names.end());
 	}
-	return s_icons.get(artifact);
+	return artifact_pool.get(artifact);
 }
 
 t_artifact_slot get_slot(t_artifact_type artifact)
@@ -325,7 +326,9 @@ t_spell get_potion_effect(t_artifact_type artifact)
 		t_spell         effect;
 	};
 
+	// Unused.
 	static t_spell s_effects[k_artifact_type_count];
+	static t_spell potion_effects[k_artifact_type_count];
 	static bool    s_effects_ready = false;
 
 	if (!s_effects_ready)
@@ -359,11 +362,11 @@ t_spell get_potion_effect(t_artifact_type artifact)
 
 		s_effects_ready = true;
 		for (i = 0; i < k_artifact_type_count; i++)
-			s_effects[i] = k_spell_acid_potion;
+			potion_effects[i] = k_spell_acid_potion;
 		for (i = 0; i < potion_count; i++)
-			s_effects[potions[i].artifact] = potions[i].effect;
+			potion_effects[potions[i].artifact] = potions[i].effect;
 	}
-	return s_effects[artifact];
+	return potion_effects[artifact];
 }
 
 bool is_cut(t_artifact_type artifact)

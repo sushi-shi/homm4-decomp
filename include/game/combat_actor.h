@@ -10,6 +10,7 @@
 #include "combat_actor_action.h"
 #include "counted_ptr.h"
 #include "direction.h"
+#include "hue_pixel.h"
 #include "owned_ptr.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -18,10 +19,6 @@ class t_actor_sequence;
 class t_bitmap_layer;
 class t_combat_actor_model;
 class t_counted_idle_processor;
-
-// With these the colors are those of the model. Less is grayer or darker.
-int const k_normal_saturation = 256;
-int const k_normal_brightness = 256;
 
 class t_combat_actor : public t_abstract_combat_object
 {
@@ -53,7 +50,7 @@ public:
 
 	void                               enable_shadow(bool enabled)
 	{
-		m_is_shadow_enabled = enabled;
+		m_shadow_enabled = enabled;
 	}
 	t_counted_ptr<t_counted_idle_processor> get_animation() const
 	{
@@ -75,7 +72,7 @@ public:
 	}
 	int get_current_frame_num() const
 	{
-		return m_current_frame;
+		return m_current_frame_num;
 	}
 	int            get_frame_count() const;
 	int            get_frame_count(t_combat_actor_action_id action) const;
@@ -118,14 +115,14 @@ protected:
 	int                                     m_brightness; // k_normal_brightness for the colors of the model
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
-	int                                     m_current_frame;
-	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, 0 for the colors of the model
+	int                                     m_current_frame_num;
+	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, NULL for the colors of the model
 	t_screen_point                          m_adjusted_frame_offset;
 	int                                     m_hue_delta; // 0 for the colors of the model
 	int                                     m_hue;
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // k_normal_saturation for the colors of the model
-	bool                                    m_is_shadow_enabled;
+	bool                                    m_shadow_enabled;
 };
 
 // One that lives only for a short time: it does not go into a saved game.

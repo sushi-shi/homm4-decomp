@@ -64,7 +64,7 @@ t_combat_creature_ai_data::t_combat_creature_ai_data()
 
 void t_combat_creature_ai_data::clear()
 {
-	closest_melee_target = 0;
+	closest_melee_target = NULL;
 	closest_melee_target_is_valid = false;
 	value_per_hit = -1.0;
 	ranged_value_per_hit = -1.0;
@@ -105,7 +105,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	transfer_spells(stack);
 	m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
-	if (army != 0)
+	if (army != NULL)
 		m_morale += army->get_morale(stack->get_alignment());
 	for (t_creature_ability ability = t_creature_ability(0); ability < k_ability_count; enum_incr(ability))
 	{
@@ -175,10 +175,10 @@ void t_combat_creature::initialize()
 	m_ai_data.reset(new t_combat_creature_ai_data);
 	m_added_movement = 0;
 	m_artifact_spell_cost = 0;
-	m_is_blocking = false;
+	m_blocking = false;
 	m_block_chance = 0;
 	m_battlefield_id = 0;
-	m_is_defending = false;
+	m_defending = false;
 	m_got_bad_luck = false;
 	m_got_bad_morale = false;
 	m_got_good_luck = false;
@@ -203,7 +203,7 @@ void t_combat_creature::initialize()
 	m_plague_checked = false;
 	m_poison_checked = false;
 	m_robe_blocked_damage = false;
-	m_is_selected = false;
+	m_selected = false;
 	m_waiting = false;
 	m_influence_set = false;
 	m_speed_bonus = 0;
@@ -265,7 +265,7 @@ t_combat_creature* t_combat_creature::get_closest_melee_target() const
 		int                              best_time;
 		int                              time;
 
-		m_ai_data->closest_melee_target = 0;
+		m_ai_data->closest_melee_target = NULL;
 		for (; it != end; ++it)
 		{
 			t_combat_creature* creature = *it;
@@ -276,7 +276,7 @@ t_combat_creature* t_combat_creature::get_closest_melee_target() const
 				continue;
 			if (!cache.get_attack_time(*this, *creature, time))
 				continue;
-			if (m_ai_data->closest_melee_target != 0 && best_time <= time)
+			if (m_ai_data->closest_melee_target != NULL && best_time <= time)
 				continue;
 			best_time = time;
 			m_ai_data->closest_melee_target = creature;
@@ -331,13 +331,15 @@ double t_combat_creature::get_ai_ranged_reduction() const
 	return 1.0 / best;
 }
 
+static int const k_turns_without_target = 5;
+
 double t_combat_creature::get_ai_melee_reduction() const
 {
 	t_combat_creature* target = get_closest_melee_target();
 	int                time;
 
-	if (target == 0)
-		time = 5;
+	if (target == NULL)
+		time = k_turns_without_target;
 	else
 	{
 		t_battlefield&          battlefield = m_battlefield;
@@ -358,7 +360,7 @@ double t_combat_creature::get_ai_melee_value_per_hit() const
 			= damage * get_offense(false) * (get_attacks(false) + 1) * 0.5 * get_ai_melee_reduction() / get_hit_points();
 		if (is_summoned())
 			m_ai_data->melee_value_per_hit *= 0.5;
-		if (get_hero() != 0 && m_battlefield.get_difficulty() == k_difficulty_novice
+		if (get_hero() != NULL && m_battlefield.get_difficulty() == k_difficulty_novice
 		    && !m_battlefield.is_computer_controlled(get_controller()))
 			m_ai_data->melee_value_per_hit *= 0.5;
 	}
@@ -379,7 +381,7 @@ double t_combat_creature::get_ai_ranged_value_per_hit() const
 			                                  / get_hit_points();
 			if (is_summoned())
 				m_ai_data->ranged_value_per_hit *= 0.5;
-			if (get_hero() != 0 && m_battlefield.get_difficulty() == k_difficulty_novice
+			if (get_hero() != NULL && m_battlefield.get_difficulty() == k_difficulty_novice
 			    && !m_battlefield.is_computer_controlled(get_controller()))
 				m_ai_data->melee_value_per_hit *= 0.5; // Retail bug: this is the value of the other attack
 		}
@@ -586,7 +588,7 @@ double t_combat_creature::get_ai_spellcasting_value_per_hit() const
 	{
 		double value = 0.0;
 
-		if (get_hero() != 0 && m_battlefield.get_difficulty() < k_difficulty_advanced
+		if (get_hero() != NULL && m_battlefield.get_difficulty() < k_difficulty_advanced
 		    && !m_battlefield.is_computer_controlled(get_controller()))
 			value = 0.0;
 		else if (can_cast_spells())
@@ -619,7 +621,7 @@ double t_combat_creature::get_ai_tactics_value_per_hit() const
 {
 	if (m_ai_data->tactics_value_per_hit < 0.0)
 	{
-		if (get_hero() != 0 && m_battlefield.get_difficulty() < k_difficulty_advanced
+		if (get_hero() != NULL && m_battlefield.get_difficulty() < k_difficulty_advanced
 		    && !m_battlefield.is_computer_controlled(get_controller()))
 		{
 			m_ai_data->tactics_value_per_hit = 0.0;
@@ -727,7 +729,7 @@ static void recharge_wands(t_combat_creature& creature)
 		{
 			t_spell_charges* charges = dynamic_cast<t_spell_charges*>(it->get());
 
-			if (charges != 0)
+			if (charges != NULL)
 				charges->recharge();
 		}
 	}
@@ -754,7 +756,7 @@ void t_combat_creature::process_new_turn()
 
 t_counted_ptr<t_playing_sound> t_combat_creature::play_sound(t_combat_actor_action_id action, bool loop) const
 {
-	if (m_sounds[action] != 0)
+	if (m_sounds[action] != NULL)
 		return m_sounds[action]->play(get_sound_volume(), loop);
 	return t_counted_ptr<t_playing_sound>();
 }
@@ -810,7 +812,7 @@ void t_combat_creature::on_placed()
 	if (get_number() > 0)
 	{
 		m_battlefield.add_threat(this);
-		if (m_label != 0 && m_label->get_list_position() == 0)
+		if (m_label != NULL && m_label->get_list_position() == NULL)
 			m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	}
 }
@@ -865,7 +867,7 @@ void t_combat_creature::on_moving()
 
 void t_combat_creature::refresh_label_position(bool avoids_others)
 {
-	if (m_label == 0)
+	if (m_label == NULL)
 		return;
 	if (get_number() == 0)
 		return;
@@ -880,7 +882,7 @@ void t_combat_creature::on_moved(bool cell_changed)
 		battlefield.add_threat(this);
 	battlefield.set_creature_drawing_order(*this);
 	refresh_label_position(true);
-	if (m_active_spell_window != 0)
+	if (m_active_spell_window != NULL)
 	{
 		t_screen_point position = get_animation_position(m_active_spell_animation.get());
 
@@ -1150,7 +1152,7 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	int                      target_id = 0;
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
-	if (creature != 0)
+	if (creature != NULL)
 		target_id = creature->m_battlefield_id;
 	if (m_number < k_max_damage_rolls)
 	{
@@ -1211,7 +1213,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 	{
 		t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
-		if (creature != 0)
+		if (creature != NULL)
 		{
 			int chance = attacker.get_stoning_chance(*creature);
 
@@ -1308,7 +1310,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 				{
 					t_combat_creature* creature = dynamic_cast<t_combat_creature*>(*it);
 
-					if (creature != 0 && creature != &target)
+					if (creature != NULL && creature != &target)
 						creatures.push_back(creature);
 				}
 			}
@@ -1384,7 +1386,7 @@ void t_combat_creature::resolve_damage()
 	std::string             text = format_string("-%i", m_new_damage); // Never read
 	int                     poison = get_new_poison();
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message = m_damage_message;
+	t_combat_action_message message = m_new_damage_message;
 
 	if (poison > 0)
 	{
@@ -1427,7 +1429,7 @@ void t_combat_creature::resolve_damage()
 	if (damage > 0 || losses > 0)
 		battlefield.add_damage_text(*this, damage, losses);
 	m_new_damage = 0;
-	m_damage_message.clear();
+	m_new_damage_message.clear();
 	m_got_good_luck = false;
 	m_got_bad_luck = false;
 	if (is_active(k_spell_blind))
@@ -1476,7 +1478,7 @@ void t_combat_creature::apply_damage(t_battlefield& battlefield, bool show)
 	if (damage == 0 && poison == 0)
 		return;
 
-	t_combat_action_message message = m_damage_message;
+	t_combat_action_message message = m_new_damage_message;
 
 	resolve_damage();
 	if (get_number() == 0)
@@ -1488,7 +1490,7 @@ void t_combat_creature::apply_damage(t_battlefield& battlefield, bool show)
 	{
 		t_combat_action_message poison_message(*m_new_poison_attacker, replace_keywords(k_combat_action_cause_effect, "%spell",
 		                                                                                 get_short_spell_name(k_spell_poison)),
-		                                       k_combat_action_message_priority_2);
+		                                       k_combat_action_message_priority_normal);
 
 		m_battlefield.start_animation(*this, k_spell_poison, poison_message);
 	}
@@ -1973,7 +1975,7 @@ t_creature_influence_bonus::t_creature_influence_bonus()
 t_creature_influence::t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature)
 	: t_creature_influence_bonus(bonus), creature(new_creature)
 {
-	position = 0;
+	position = NULL;
 }
 
 void t_combat_creature::add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus)
@@ -1992,7 +1994,7 @@ bool t_combat_creature::check_influence(t_combat_creature* target)
 	t_creature_influence_bonus bonus;
 	t_hero*                    hero = get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 	if (target == this)
 		return false;
@@ -2037,7 +2039,7 @@ void t_combat_creature::check_influences()
 	t_spell                    spell;
 	int                        i;
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		morale = get_artifact_morale(*hero);
 		luck = get_artifact_luck(*hero);
@@ -2161,7 +2163,7 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	length -= get_footprint_size() << 3;
 	length -= object.get_footprint_size() << 3;
 	length += 8;
-	return length >> 4;
+	return length >> k_subcell_shift;
 }
 
 // Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
@@ -2258,7 +2260,7 @@ float t_combat_creature::get_defense_bonus(bool ranged) const
 	if (ranged && is_active(k_spell_blur))
 		bonus *= 1.5f;
 	bonus = (m_defense_bonus + 100) * bonus * 0.01f;
-	if (m_is_defending)
+	if (m_defending)
 	{
 		bonus *= 1.25f;
 		if (is_active(k_spell_divine_protection))
@@ -2387,10 +2389,10 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 		set_color(0, 0, k_normal_saturation, k_normal_brightness);
 		break;
 	case k_spell_magic_leech:
-		m_magic_leech_client = 0;
+		m_magic_leech_client = NULL;
 		break;
 	case k_spell_martyr:
-		set_martyr_protector(0);
+		set_martyr_protector(NULL);
 		break;
 	case k_spell_berserk:
 		change_active_spell_effect();
@@ -2479,7 +2481,7 @@ t_spell t_combat_creature::get_default_spell() const
 	return m_default_spell;
 }
 
-static t_external_string const k_combat_action_martyr_protected("combat_action.martyr_protected_effect");
+static t_external_string const k_combat_action_martyr_protected_effect("combat_action.martyr_protected_effect");
 
 namespace
 {
@@ -2567,7 +2569,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 		damage -= martyr_damage;
 		if (martyr_damage > 0)
 		{
-			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected, k_combat_action_message_priority_2);
+			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected_effect, k_combat_action_message_priority_normal);
 
 			m_battlefield.start_animation(*this, k_spell_martyr_client, martyr_message);
 			martyr_action = new t_martyr_action(this, m_martyr_protector, martyr_damage, is_permanent);
@@ -2582,12 +2584,12 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	if (damage < 0)
 		damage = 0;
 	m_new_damage += damage;
-	if (!m_damage_message.is_displayable() || m_damage_message.get_priority() <= message.get_priority())
-		m_damage_message = message;
+	if (!m_new_damage_message.is_displayable() || m_new_damage_message.get_priority() <= message.get_priority())
+		m_new_damage_message = message;
 	damage += martyr_damage;
-	if (is_active(k_spell_pain_mirror) && attacker != 0 && can_affect(k_spell_pain_mirror, *attacker))
+	if (is_active(k_spell_pain_mirror) && attacker != NULL && can_affect(k_spell_pain_mirror, *attacker))
 		m_battlefield.add_action(new t_pain_mirror_action(this, attacker, damage, is_permanent), true);
-	if (martyr_action != 0)
+	if (martyr_action != NULL)
 		m_battlefield.add_action(martyr_action, true);
 	return damage;
 }
@@ -2612,6 +2614,8 @@ bool t_combat_creature::got_bad_morale() const
 	return m_got_bad_morale;
 }
 
+static int const k_morale_speed = 1000; // more than any speed
+
 // The order of the creatures in a round: all with bad morale come after the others, those with good
 // morale before, and creatures that wait act in the reverse order at the end.
 int t_combat_creature::get_adjusted_speed() const
@@ -2619,9 +2623,9 @@ int t_combat_creature::get_adjusted_speed() const
 	int speed = get_speed();
 
 	if (!got_bad_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (got_good_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (is_waiting())
 		speed = -speed;
 	return speed;
@@ -2648,7 +2652,7 @@ void t_combat_creature::pre_action_flinch(t_combat_action_message const& message
 	t_counted_ptr<t_play_combat_animation> animation;
 
 	animation = dynamic_cast<t_play_combat_animation*>(get_animation().get());
-	if (animation != 0 && animation->get_action() != k_combat_actor_action_wait
+	if (animation != NULL && animation->get_action() != k_combat_actor_action_wait
 	    && animation->get_action() != k_combat_actor_action_fidget)
 		return;
 
@@ -2674,7 +2678,7 @@ bool t_combat_creature::show_morale_animation()
 	m_morale_shown = true;
 	if (9 - m_morale_roll < -get_morale())
 	{
-		t_combat_action_message message(*this, k_combat_action_bad_morale, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_bad_morale, k_combat_action_message_priority_normal);
 
 		m_got_bad_morale = true;
 		pre_action_flinch(message);
@@ -2683,7 +2687,7 @@ bool t_combat_creature::show_morale_animation()
 	}
 	if (m_morale_roll < get_morale())
 	{
-		t_combat_action_message message(*this, k_combat_action_good_morale, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_good_morale, k_combat_action_message_priority_normal);
 
 		m_got_good_morale = true;
 		m_battlefield.start_pre_action_animation(*this, k_spell_spiritual_fervor, message);
@@ -2714,18 +2718,18 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 	hit_points += count * maximum;
 	if (hit_points > 0 && show)
 		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_heal);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == NULL)
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->get_position());
 	m_battlefield.invalidate(*m_label);
 }
 
-static t_external_string const k_combat_action_guardian_robe("combat_action.guardian_robe_effect");
+static t_external_string const k_combat_action_guardian_robe_effect("combat_action.guardian_robe_effect");
 
 bool t_combat_creature::check_guardian_robe()
 {
 	if (m_robe_blocked_damage)
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_guardian_robe_effect, k_combat_action_message_priority_normal);
 
 		m_battlefield.start_animation(*this, k_spell_robe_of_the_guardian, message);
 		m_robe_blocked_damage = false;
@@ -2769,7 +2773,7 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		if (m_robe_blocked_damage)
 			return;
 
-		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe_effect, k_combat_action_message_priority_normal);
 
 		m_guardian_robe--;
 		battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
@@ -2803,20 +2807,20 @@ bool t_combat_creature::is_underlay() const
 
 void t_combat_creature::check_blocking()
 {
-	m_is_blocking = false;
+	m_blocking = false;
 	if (is_active(k_spell_frozen) || is_active(k_spell_stun))
 		return;
 	if (m_block_chance <= 0)
 		return;
 	if (get_battlefield().get_random()(100, get_battlefield_id(), 0, k_combat_random_block) >= m_block_chance)
 		return;
-	m_is_blocking = true;
+	m_blocking = true;
 }
 
 void t_combat_creature::set_underlay(bool underlay)
 {
 	m_is_underlay = underlay;
-	if (get_list_position() != 0)
+	if (get_list_position() != NULL)
 		m_battlefield.set_drawing_order(*this);
 }
 
@@ -2856,7 +2860,7 @@ void t_combat_creature::set_alpha(t_battlefield& battlefield, int alpha)
 
 	t_combat_label* label = get_label();
 
-	if (label != 0)
+	if (label != NULL)
 		label->set_alpha(m_battlefield, alpha);
 }
 
@@ -2866,14 +2870,14 @@ static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abs
 
 	if (!enabled)
 	{
-		if (shadow != 0)
+		if (shadow != NULL)
 		{
 			battlefield.remove_object(shadow);
-			shadow = 0;
+			shadow = NULL;
 		}
 		return;
 	}
-	if (shadow != 0)
+	if (shadow != NULL)
 		return;
 
 	std::string                 name = model_name;
@@ -2899,7 +2903,7 @@ void t_combat_creature::set_active_shadow(bool enabled)
 
 int t_combat_creature::get_edge_distance(t_map_point_2d const& position) const
 {
-	return get_edge_subcell_distance(get_cell_center(position)) >> 4;
+	return get_edge_subcell_distance(get_cell_center(position)) >> k_subcell_shift;
 }
 
 int t_combat_creature::get_edge_subcell_distance(t_map_point_2d const& position) const
@@ -2918,7 +2922,7 @@ t_combat_actor_action_id t_combat_creature::get_animation_action() const
 {
 	t_play_combat_animation* animation = dynamic_cast<t_play_combat_animation*>(get_animation().get());
 
-	if (animation == 0)
+	if (animation == NULL)
 		return k_combat_actor_action_wait;
 	return animation->get_action();
 }
@@ -2941,11 +2945,11 @@ void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {
 	t_play_combat_animation*        animation = dynamic_cast<t_play_combat_animation*>(get_animation().get());
 
-	assert(animation != 0);
+	assert(animation != NULL);
 
 	t_handler_1<t_combat_creature&> old_handler = animation->get_end_handler();
 
-	if (old_handler.get() != 0)
+	if (old_handler.get() != NULL)
 		handler = new t_sequence_actions(old_handler, handler);
 	animation->set_end_handler(handler);
 	return;
@@ -3010,7 +3014,7 @@ void t_combat_creature::show_resurrection(t_combat_action_message const& message
 	animation->display_action_message(message);
 	t_combat_actor::set_animation(animation);
 	set_underlay(false);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == NULL)
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	set_influence();
 }
@@ -3021,14 +3025,14 @@ void t_combat_creature::show_angels(t_window* window, int count)
 	m_battlefield.update_state();
 }
 
-static t_external_string const k_combat_action_guardian_angel("combat_action.guardian_angel_effect");
+static t_external_string const k_combat_action_guardian_angel_effect("combat_action.guardian_angel_effect");
 
 void t_combat_creature::use_guardian_angel()
 {
 	int                     count = m_last_losses;
 	int                     bodies = get_salvageable_bodies();
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_2);
+	t_combat_action_message message(*this, k_combat_action_guardian_angel_effect, k_combat_action_message_priority_normal);
 
 	if (count > m_spell_effects[k_spell_guardian_angel].power)
 		count = m_spell_effects[k_spell_guardian_angel].power;
@@ -3048,7 +3052,7 @@ void t_combat_creature::begin_rebirth()
 		return;
 	if (is_active(k_spell_guardian_angel))
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_guardian_angel_effect, k_combat_action_message_priority_normal);
 
 		use_guardian_angel();
 		show_resurrection(message);
@@ -3069,7 +3073,7 @@ void t_combat_creature::remove_from_map()
 	clear_martyr_clients();
 	m_battlefield.remove_object(get_label());
 	m_battlefield.remove_object(this);
-	m_animation = 0;
+	m_animation = NULL;
 }
 
 void t_combat_creature::animate_death(bool show, t_combat_action_message const& message)
@@ -3178,10 +3182,10 @@ void t_combat_creature::remove_martyr_client(t_counted_ptr<t_combat_creature> cl
 
 void t_combat_creature::set_martyr_protector(t_counted_ptr<t_combat_creature> protector)
 {
-	if (m_martyr_protector != 0)
+	if (m_martyr_protector != NULL)
 		m_martyr_protector->remove_martyr_client(this);
 	m_martyr_protector = protector;
-	if (m_martyr_protector != 0)
+	if (m_martyr_protector != NULL)
 		m_martyr_protector->add_martyr_client(this);
 }
 
@@ -3196,7 +3200,7 @@ t_direction t_combat_creature::get_wait_direction(t_direction direction, t_map_p
 		t_battlefield&                   battlefield = m_battlefield;
 		t_combat_creature_list::iterator it = battlefield.creatures_begin();
 		t_combat_creature_list::iterator end = battlefield.creatures_end();
-		t_combat_creature const*         nearest = 0;
+		t_combat_creature const*         nearest = NULL;
 		int                              direction_angle = get_angle(direction);
 		int                              nearest_distance;
 		int                              nearest_difference;
@@ -3211,20 +3215,20 @@ t_direction t_combat_creature::get_wait_direction(t_direction direction, t_map_p
 
 			int distance = get_edge_distance(**it, position);
 
-			if (nearest != 0 && distance > nearest_distance)
+			if (nearest != NULL && distance > nearest_distance)
 				continue;
 
 			angle = get_angle((*it)->get_footprint_center() - get_footprint_center(position));
 
 			int difference = get_difference(direction_angle, angle);
 
-			if (nearest != 0 && distance == nearest_distance && difference > nearest_difference)
+			if (nearest != NULL && distance == nearest_distance && difference > nearest_difference)
 				continue;
 			nearest = it->get();
 			nearest_distance = distance;
 			nearest_difference = difference;
 		}
-		if (nearest == 0)
+		if (nearest == NULL)
 		{
 			if (direction > k_direction_south)
 				result = counter_clockwise(direction, 1);
@@ -3363,7 +3367,7 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 	offset = target_center - center;
 
 	int target_distance = sqrt(offset.row * offset.row + offset.column * offset.column) + 0.5;
-	int range = (get_attack_range() + 1) << 4;
+	int range = (get_attack_range() + 1) << k_subcell_shift;
 
 	if (target_distance > range + target.get_half_footprint_size() + get_half_footprint_size())
 		return false;
@@ -3431,7 +3435,7 @@ t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_obje
 	t_map_point_3d position;
 	int            offset;
 
-	assert(tower != 0);
+	assert(tower != NULL);
 	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	position = tower->get_position();
 	offset = tower->get_half_footprint_size() + 1;
@@ -3450,7 +3454,7 @@ void t_combat_creature::place_in_tower(t_stationary_combat_object* tower)
 	t_map_point_3d position;
 	t_map_point_2d cell;
 
-	assert(tower != 0);
+	assert(tower != NULL);
 	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	assert(!m_is_elevated);
 	position = get_position_in_tower(tower);
@@ -3491,7 +3495,7 @@ void t_combat_creature::remove_from_tower()
 
 	t_stationary_combat_object* tower = battlefield.get_cell(position).get_obstacle();
 
-	assert(tower != 0);
+	assert(tower != NULL);
 	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	assert(m_is_elevated);
 	battlefield.unstamp(this, tower->get_footprint(), tower->get_cell_position());
@@ -3513,7 +3517,7 @@ int t_combat_creature::get_depth() const
 	{
 		int excess = size - 4;
 
-		depth -= excess << 4;
+		depth -= excess << k_subcell_shift;
 	}
 	if (m_is_elevated && is_underlay())
 		depth -= k_underlay_depth;
@@ -3608,13 +3612,13 @@ int t_combat_creature::get_remaining_hitpoints() const
 // Berserk and hypnotized creatures have an animation that goes on as long as the spell.
 void t_combat_creature::change_active_spell_effect()
 {
-	if (m_active_spell_window != 0)
+	if (m_active_spell_window != NULL)
 	{
 		m_active_spell_window->close();
-		m_active_spell_window = 0;
+		m_active_spell_window = NULL;
 	}
 	m_active_spell_animation = t_cached_ptr<t_animation>();
-	if (m_spell_animation != 0)
+	if (m_spell_animation != NULL)
 		return;
 	if (!is_alive())
 		return;
@@ -3624,7 +3628,7 @@ void t_combat_creature::change_active_spell_effect()
 
 	t_battlefield_window* window = battlefield.get_window();
 
-	if (window == 0)
+	if (window == NULL)
 		return;
 	if (is_active(k_spell_berserk))
 		m_active_spell_animation = ::get_spell_animation(k_spell_berserk_effect, scale);
@@ -3636,7 +3640,7 @@ void t_combat_creature::change_active_spell_effect()
 	t_screen_point position;
 
 	position = get_animation_position(m_active_spell_animation.get());
-	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, 100, battlefield.get_window());
+	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, k_normal_animation_speed, battlefield.get_window());
 }
 
 t_pixel_24 const& t_combat_creature::get_message_color() const
@@ -3734,8 +3738,8 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 			attacker_first = true;
 			target_first = false;
 		}
-		// One step costs 100, so the attacker stood beside the target already.
-		if (!attacker_first && distance < 4)
+		// The attacker stood beside the target already.
+		if (!attacker_first && distance < k_first_strike_distance)
 			target_first = false;
 	}
 	get_melee_exchange_effect(target, distance, result, angle, position, retaliates, attacker_first, target_first);
@@ -3763,7 +3767,7 @@ int t_combat_creature::project_ranged_damage(t_combat_creature const& target, in
 			target_first = false;
 		}
 		retaliation_target = battlefield.get_ranged_target(target, *this);
-		assert(retaliation_target != 0);
+		assert(retaliation_target != NULL);
 		attacks--;
 		result = get_ranged_damage(target, 0, 0);
 		if (attacker_first && !target_first)
@@ -3785,7 +3789,7 @@ t_combat_path_finder& t_combat_creature::get_path_finder(bool ignores_targets) c
 {
 	t_owned_ptr<t_combat_path_finder>& path_finder = m_ai_data->path_finders[ignores_targets];
 
-	if (path_finder.get() == 0)
+	if (path_finder.get() == NULL)
 		path_finder.reset(new t_combat_path_finder(*this, ignores_targets));
 	return *path_finder;
 }
@@ -4148,7 +4152,7 @@ double t_combat_creature::get_ai_move_value(int movement) const
 {
 	t_combat_creature* target = get_closest_melee_target();
 
-	if (target == 0)
+	if (target == NULL)
 		return 0.0;
 
 	t_battlefield&             battlefield = m_battlefield;
@@ -4164,8 +4168,8 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	int old_turns = (distance + turn_movement - 1) / turn_movement;
 
 	turn_movement += movement;
-	if (turn_movement < 100)
-		turn_movement = 100;
+	if (turn_movement < k_step_cost)
+		turn_movement = k_step_cost;
 
 	int new_turns = (distance + turn_movement - 1) / turn_movement;
 
@@ -4260,12 +4264,12 @@ void t_combat_creature::add_creatures(int hits)
 void t_combat_creature::on_battlefield_destruction()
 {
 	clear_influence();
-	t_combat_actor::set_animation(0);
+	t_combat_actor::set_animation(NULL);
 	set_melee_action(t_counted_ptr<t_combat_ai_melee_action>());
-	set_spell_animation(0);
-	set_magic_leech_client(0);
-	set_martyr_protector(0);
-	m_new_poison_attacker = 0;
+	set_spell_animation(NULL);
+	set_magic_leech_client(NULL);
+	set_martyr_protector(NULL);
+	m_new_poison_attacker = NULL;
 	t_abstract_combat_object::on_battlefield_destruction();
 }
 
@@ -4274,7 +4278,8 @@ t_combat_object_type t_combat_creature::get_object_type() const
 	return k_combat_object_creature;
 }
 
-static int const k_version = 3;
+static int const k_version_with_sanctuary_end = 3;
+static int const k_version = k_version_with_sanctuary_end;
 
 static bool read_abilities(std::streambuf& stream, bool* abilities)
 {
@@ -4327,10 +4332,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_added_movement = get<short>(stream);
 	m_artifact_spell_cost = get<short>(stream);
 	::read(stream, m_unused_values, sizeof(m_unused_values));
-	assert(!m_is_blocking);
+	assert(!m_blocking);
 	m_block_chance = get<short>(stream);
 	m_default_spell = t_spell(get<short>(stream));
-	m_is_defending = get<unsigned char>(stream) != 0;
+	m_defending = get<unsigned char>(stream) != 0;
 	m_defense_bonus = get<short>(stream);
 	::read(stream, m_defense_factors, sizeof(m_defense_factors));
 	m_got_bad_luck = get<unsigned char>(stream) != 0;
@@ -4384,9 +4389,9 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_preferred_action = t_combat_cursor_mode(get<signed char>(stream));
 	m_retaliation_time = get<long>(stream);
 	m_robe_blocked_damage = false;
-	m_is_selected = get<unsigned char>(stream) != 0;
+	m_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
-	assert(m_spell_animation == 0);
+	assert(m_spell_animation == NULL);
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
@@ -4395,7 +4400,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	else
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
-	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
+	if (version < k_version_with_sanctuary_end && m_spell_effects[k_spell_sanctuary].is_active
+	    && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -4453,7 +4459,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	bool defender = belongs_to_defender();
 
 	// A hero without a place in the army is looked for: it can have joined during the combat.
-	if (place < 0 && get_hero() != 0)
+	if (place < 0 && get_hero() != NULL)
 	{
 		for (int i = 0; i < 2; i++)
 		{
@@ -4491,7 +4497,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<signed char>(stream, m_is_defending);
+	put<signed char>(stream, m_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);
@@ -4525,7 +4531,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_poison_checked);
 	put<signed char>(stream, m_preferred_action);
 	put<long>(stream, m_retaliation_time);
-	put<unsigned char>(stream, m_is_selected);
+	put<unsigned char>(stream, m_selected);
 	writer.write(m_selection_shadow.get());
 	put<short>(stream, m_speed_bonus);
 	put<unsigned char>(stream, m_waiting);
@@ -4552,15 +4558,15 @@ t_pain_mirror_action::t_pain_mirror_action(t_counted_ptr<t_combat_creature> crea
 {
 	m_creature = creature;
 	m_attacker = attacker;
-	m_damage = (attacker->modify_spell_damage(0, damage, k_spell_pain_mirror) + 1) / 2;
+	m_damage = (attacker->modify_spell_damage(NULL, damage, k_spell_pain_mirror) + 1) / 2;
 	m_is_permanent = is_permanent;
 }
 
 void t_pain_mirror_action::execute(t_window* window)
 {
-	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_normal);
 
-	m_attacker->add_damage(m_damage, 0, false, m_is_permanent, message);
+	m_attacker->add_damage(m_damage, NULL, false, m_is_permanent, message);
 	m_attacker->check_flinch(message);
 	m_attacker->apply_damage(m_battlefield, true);
 	m_battlefield.update_state();
@@ -4574,7 +4580,7 @@ void t_pain_mirror_action::operator()()
 	if (m_attacker->get_number() == 0 || m_damage <= 0)
 		return;
 
-	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
 }

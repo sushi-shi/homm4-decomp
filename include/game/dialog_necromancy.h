@@ -36,9 +36,9 @@ protected:
 	void create_resurrection(t_screen_point const& origin);
 
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
-	t_hero*                         m_necromancer; // 0 if nobody raised undead
+	t_hero*                         m_necromancer; // NULL if nobody raised undead
 	t_counted_ptr<t_creature_stack> m_undead;
-	t_hero*                         m_healer; // 0 if nobody resurrected creatures
+	t_hero*                         m_healer; // NULL if nobody resurrected creatures
 	t_creature_array const*         m_resurrected;
 	t_cached_ptr<t_bitmap_group>    m_skill_frames;
 };

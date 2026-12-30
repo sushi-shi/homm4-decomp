@@ -29,7 +29,7 @@ unsigned long pick_time_offset(int frames_per_second, int frame_count)
 std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& model, t_player_color color)
 {
 	if (!model.has_flag() || color == k_player_gray)
-		return std::auto_ptr<t_adv_object_flag>(0);
+		return std::auto_ptr<t_adv_object_flag>(NULL);
 
 	t_screen_point            position = model.get_flag_offset();
 	t_screen_rect             rect = t_adv_object_flag::get_flag_extent() + position;
@@ -76,7 +76,7 @@ public:
 	t_adv_object_subimage const& get_subimage(int subimage, unsigned long time, int& frame) const;
 	int                          get_subimage_count() const
 	{
-		return m_flag_subimage + (m_flag.get() != 0);
+		return m_flag_subimage + (m_flag.get() != NULL);
 	}
 	void                         set_model(t_resource_cache<t_adv_object_model> const& model);
 
@@ -85,7 +85,7 @@ public:
 	std::string                      m_model_name; // of the resource
 	unsigned long                    m_time_offset; // so that not all objects of a kind move in step
 	t_player_color                   m_flag_color;
-	t_owned_ptr<t_adv_object_flag>   m_flag; // 0 without a flag
+	t_owned_ptr<t_adv_object_flag>   m_flag; // NULL without a flag
 };
 
 t_impl::t_impl()
@@ -97,7 +97,7 @@ t_impl::t_impl(t_impl const& other)
 	: m_model(other.m_model), m_flag_subimage(other.m_flag_subimage), m_model_name(other.m_model_name),
 	  m_time_offset(other.m_time_offset), m_flag_color(other.m_flag_color)
 {
-	if (other.m_flag.get() != 0)
+	if (other.m_flag.get() != NULL)
 		m_flag.reset(new t_adv_object_flag(*other.m_flag));
 }
 
@@ -111,14 +111,14 @@ int t_impl::compute_frame(unsigned long time) const
 
 t_adv_object_subimage const& t_impl::get_subimage(int subimage) const
 {
-	if (m_flag.get() != 0 && subimage == m_flag_subimage)
+	if (m_flag.get() != NULL && subimage == m_flag_subimage)
 		return *m_flag;
 	return m_model->get_image().get_subimage(subimage);
 }
 
 t_adv_object_subimage const& t_impl::get_subimage(int subimage, unsigned long time, int& frame) const
 {
-	if (m_flag.get() != 0 && subimage == m_flag_subimage)
+	if (m_flag.get() != NULL && subimage == m_flag_subimage)
 	{
 		frame = m_flag->compute_frame(time);
 		return *m_flag;
@@ -131,7 +131,7 @@ void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 {
 	t_cached_ptr<t_adv_object_model> new_model = model.get();
 
-	assert(new_model.get() != 0);
+	assert(new_model.get() != NULL);
 
 	t_owned_ptr<t_adv_object_flag> flag(create_flag_subimage(*new_model, m_flag_color));
 
@@ -147,7 +147,7 @@ t_impl& t_impl::operator=(t_impl const& other)
 {
 	t_owned_ptr<t_adv_object_flag> flag;
 
-	if (other.m_flag.get() != 0)
+	if (other.m_flag.get() != NULL)
 		flag.reset(new t_adv_object_flag(*other.m_flag));
 	m_model = other.m_model;
 	m_flag_subimage = other.m_flag_subimage;
@@ -197,7 +197,7 @@ bool t_abstract_stationary_adv_object::animates() const
 	t_impl const& impl = *m_impl;
 
 	return impl.m_model->get_image().get_frame_count() > 1
-	    || (impl.m_flag.get() != 0 && impl.m_flag->get_frame_count() > 1);
+	    || (impl.m_flag.get() != NULL && impl.m_flag->get_frame_count() > 1);
 }
 
 void t_abstract_stationary_adv_object::draw_shadow_to(unsigned long time, t_screen_rect const& clip,
@@ -246,7 +246,7 @@ void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_screen_rect
 	t_impl const& impl = *m_impl;
 
 	impl.m_model->get_image().draw_to(impl.compute_frame(time), clip, destination, point, k_opaque_alpha);
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 		impl.m_flag->draw_to(0, clip, destination, point, k_opaque_alpha);
 }
 
@@ -256,7 +256,7 @@ void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_abstract_bi
 	t_impl const& impl = *m_impl;
 
 	impl.m_model->get_image().draw_to(impl.compute_frame(time), destination, point);
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 		impl.m_flag->draw_to(0, destination, point);
 }
 
@@ -273,7 +273,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 namespace
 {
 	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
-	std::string const k_extension = ".h4d";
+	std::string const k_extension = ".h4d"; // Never read
 }
 
 std::string t_abstract_stationary_adv_object::get_model_name() const
@@ -291,7 +291,7 @@ t_screen_rect t_abstract_stationary_adv_object::get_rect() const
 	t_impl const& impl = *m_impl;
 	t_screen_rect result = impl.m_model->get_image().get_rect();
 
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 		result = get_extent(result, impl.m_flag->get_rect());
 	return result;
 }
@@ -301,7 +301,7 @@ t_screen_rect t_abstract_stationary_adv_object::get_rect(unsigned long time) con
 	t_impl const& impl = *m_impl;
 	t_screen_rect result = impl.m_model->get_image().get_rect(impl.compute_frame(time));
 
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 	{
 		t_adv_object_flag const& flag = *impl.m_flag;
 
@@ -326,7 +326,7 @@ int t_abstract_stationary_adv_object::get_subimage_count() const
 {
 	t_impl const& impl = *m_impl;
 
-	return impl.m_flag_subimage + (impl.m_flag.get() != 0);
+	return impl.m_flag_subimage + (impl.m_flag.get() != NULL);
 }
 
 int t_abstract_stationary_adv_object::get_subimage_depth_offset(int subimage) const
@@ -353,7 +353,7 @@ bool t_abstract_stationary_adv_object::hit_test(unsigned long time, t_screen_poi
 
 	if (impl.m_model->get_image().hit_test(impl.compute_frame(time), point))
 		return true;
-	if (impl.m_flag.get() != 0)
+	if (impl.m_flag.get() != NULL)
 	{
 		t_adv_object_flag const& flag = *impl.m_flag;
 
@@ -392,7 +392,7 @@ bool t_abstract_stationary_adv_object::subimage_animates(int subimage) const
 	assert(subimage >= 0 && subimage < impl.get_subimage_count());
 	if (subimage == impl.m_flag_subimage)
 	{
-		assert(impl.m_flag.get() != 0);
+		assert(impl.m_flag.get() != NULL);
 		return impl.m_flag->get_frame_count() > 1;
 	}
 	return impl.m_model->get_image().get_frame_count() > 1;
@@ -411,7 +411,7 @@ bool t_abstract_stationary_adv_object::subimage_needs_redrawing(int subimage, un
 	assert(subimage >= 0 && subimage < impl.get_subimage_count());
 	if (subimage == impl.m_flag_subimage)
 	{
-		assert(impl.m_flag.get() != 0);
+		assert(impl.m_flag.get() != NULL);
 
 		t_adv_object_flag const& flag = *impl.m_flag;
 
@@ -434,7 +434,7 @@ void t_abstract_stationary_adv_object::set_flag_color(t_player_color color)
 
 	t_impl& impl = *m_impl;
 
-	if (impl.m_flag.get() == 0)
+	if (impl.m_flag.get() == NULL)
 		impl.m_flag = create_flag_subimage(*impl.m_model, color);
 	else
 	{

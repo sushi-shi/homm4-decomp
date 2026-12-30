@@ -46,7 +46,7 @@ protected:
 	t_combat_creature_list get_targets(t_map_point_2d const& cell) const;
 
 	t_map_point_2d                   m_cell;
-	t_counted_ptr<t_combat_creature> m_creature; // in the middle, 0 if the spell is cast on a cell
+	t_counted_ptr<t_combat_creature> m_creature; // in the middle, NULL if the spell is cast on a cell
 	t_combat_creature_list           m_targets;
 };
 

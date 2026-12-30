@@ -22,10 +22,10 @@ namespace
 
 t_respawn_point::t_respawn_point(t_town_type alignment, int creature_experience, int growth, int hero_experience,
                                  bool on_water, unsigned char patrol_radius, t_patrol_type patrol_type,
-                                 t_adv_map_point location)
+                                 t_adv_map_point position)
 	: m_alignment(alignment), m_creature_experience(creature_experience), m_growth(growth),
 	  m_hero_experience(hero_experience), m_on_water(on_water), m_patrol_radius(patrol_radius),
-	  m_patrol_type(patrol_type), m_location(location)
+	  m_patrol_type(patrol_type), m_position(position)
 {
 	if (m_creature_experience > k_maximum_experience)
 	{
@@ -47,12 +47,12 @@ t_respawn_point::t_respawn_point(std::streambuf& stream, unsigned short version)
 	m_on_water = get<unsigned char>(stream) != 0;
 	m_patrol_radius = get<unsigned char>(stream);
 	m_patrol_type = static_cast<t_patrol_type>(get<unsigned char>(stream));
-	stream >> m_location;
+	stream >> m_position;
 }
 
 namespace
 {
-	double const k_daily_growth = pow(1.1, 1.0 / 7);
+	double const k_daily_growth = pow(1.1, 1.0 / k_days_in_week);
 	double const k_growth_rate = k_daily_growth - 1.0; // Unused
 }
 
@@ -83,7 +83,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 		for (other = armies->begin(); other != armies->end(); ++other)
 		{
-			t_level_map_point_2d distance = m_location - (*other)->get_position();
+			t_level_map_point_2d distance = m_position - (*other)->get_position();
 
 			if (distance.level == 0 && abs(distance.row) <= k_free_distance && abs(distance.column) <= k_free_distance)
 				return false;
@@ -91,7 +91,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 	}
 
 	t_creature_type creature = map.get_next_month_creature();
-	bool            in_water = map.is_ocean(m_location);
+	bool            in_water = map.is_ocean(m_position);
 	int             experience = get_current_xp(map.get_day());
 	int             creature_experience;
 
@@ -107,14 +107,14 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 	experience -= get_traits(creature).experience * count;
 
 	t_counted_ptr<t_army> army = new t_army(creature, count, m_creature_experience, m_growth, m_hero_experience,
-	                                        m_patrol_type, m_patrol_radius, m_location);
+	                                        m_patrol_type, m_patrol_radius, m_position);
 	int                   pass = 0;
 
 	while (army->preplacement(map, pass))
 		pass++;
-	if (map.get_adv_tile(m_location).blocks_army(*army, map, m_location.on_bridge, k_path_search_visible))
+	if (map.get_adv_tile(m_position).blocks_army(*army, map, m_position.on_bridge, k_path_search_visible))
 		return false;
-	army->place(map, m_location);
+	army->place(map, m_position);
 	if (experience > 0)
 		add_random_helpers(army, in_water, experience, map.get_expansion_version());
 	army->trigger_events();
@@ -130,6 +130,6 @@ bool t_respawn_point::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_on_water);
 	put<unsigned char>(stream, m_patrol_radius);
 	put<unsigned char>(stream, m_patrol_type);
-	stream << m_location;
+	stream << m_position;
 	return true;
 }

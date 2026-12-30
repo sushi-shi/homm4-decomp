@@ -22,7 +22,7 @@ t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_m
 	init(rect);
 	set_viewport_rect(t_screen_rect(adventure_map_window->get_view_pos(), adventure_map_window->get_view_size()));
 	resize(rect.size());
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
@@ -32,7 +32,7 @@ t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_m
 	init(rect);
 	set_viewport_rect(t_screen_rect(adventure_map_window->get_view_pos(), adventure_map_window->get_view_size()));
 	resize(rect.size());
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 void t_mini_map_window::paint(t_paint_surface& surface)
@@ -67,7 +67,7 @@ void t_mini_map_window::on_view_resized(t_screen_point const& size)
 
 void t_mini_map_window::center_view(t_screen_point point)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 
 	t_screen_point map_view_size = get_adventure_map().get_view_size();
@@ -86,20 +86,20 @@ void t_mini_map_window::resize_view(t_screen_rect const& rect)
 
 void t_mini_map_window::left_button_down(t_mouse_event const& event)
 {
-	m_is_dragging = true;
+	m_dragging = true;
 	center_view(event.point);
 }
 
 void t_mini_map_window::left_button_up(t_mouse_event const& event)
 {
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 void t_mini_map_window::mouse_move(t_mouse_event const& event)
 {
 	if (!event.left_button)
 	{
-		m_is_dragging = false;
+		m_dragging = false;
 		return;
 	}
 	// An old event: the mouse is somewhere else by now.

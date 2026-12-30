@@ -1,0 +1,9 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# Type information of classes that have the same base twice. In one object the compiler calls at most one such class ambiguous,
+# and which one depends on where its memory lay. These are the classes that it marks otherwise than the original has them.
+# docs/exact-build.md says what the exact link does with it. unit: the source file without its ending.
+# original: the value there, 5 with the mark and 1 without. This is the one table that changes data of an object: one number in
+# the copy that the linker reads.
+unit	name	original
+adv_actor_model_cache	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	1
+adv_actor_model_cache	??_R3t_cache_data@?%C:\Work\campaign_editor\adv_actor_model_cache.cpp146657238@@8	5

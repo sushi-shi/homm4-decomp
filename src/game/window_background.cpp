@@ -106,14 +106,14 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	end = bottom_left_rect.top + bottom_edge;
 	offset = t_screen_point(0, layer->get_rect().top);
 	offset += origin;
-	layer_window = 0;
+	layer_window = NULL;
 	while (point.y < end)
 	{
 		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.y += layer->get_height();
 	}
-	if (layer_window != 0)
+	if (layer_window != NULL)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.bottom = bottom_left_rect.top + bottom_edge - origin.y;
@@ -127,14 +127,14 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	end = bottom_right_rect.top + bottom_edge;
 	offset = t_screen_point(0, layer->get_rect().top);
 	offset += origin;
-	layer_window = 0;
+	layer_window = NULL;
 	while (point.y < end)
 	{
 		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.y += layer->get_height();
 	}
-	if (layer_window != 0)
+	if (layer_window != NULL)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.bottom = bottom_right_rect.top + bottom_edge - origin.y;
@@ -148,14 +148,14 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	end = top_right_rect.left + right_edge;
 	offset = t_screen_point(layer->get_rect().left, 0);
 	offset += origin;
-	layer_window = 0;
+	layer_window = NULL;
 	while (point.x < end)
 	{
 		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.x += layer->get_width();
 	}
-	if (layer_window != 0)
+	if (layer_window != NULL)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.right = top_right_rect.left + right_edge - origin.x;
@@ -169,14 +169,14 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	end = bottom_right_rect.left + right_edge;
 	offset = t_screen_point(layer->get_rect().left, 0);
 	offset += origin;
-	layer_window = 0;
+	layer_window = NULL;
 	while (point.x < end)
 	{
 		layer_window = new t_bitmap_layer_window(layer, point - offset, this);
 		layer_window->move_to_back();
 		point.x += layer->get_width();
 	}
-	if (layer_window != 0)
+	if (layer_window != NULL)
 	{
 		window_rect = to_client(layer_window->get_screen_rect());
 		window_rect.right = bottom_right_rect.left + right_edge - origin.x;
@@ -238,12 +238,12 @@ void t_window_background::open_around(t_screen_rect const& rect)
 	screen_rect.left = rect.left - offset.x;
 	screen_rect.top = rect.top - offset.y;
 
-	t_window_list::iterator ptr = get_children_begin();
+	t_window_list::iterator i = get_children_begin();
 	t_window_list::iterator end = get_children_end();
 
-	for (; ptr != end; ++ptr)
+	for (; i != end; ++i)
 	{
-		t_window* child = *ptr;
+		t_window* child = *i;
 
 		child->move_screen_rect(child->get_screen_rect() + offset, true);
 	}

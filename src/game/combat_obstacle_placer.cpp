@@ -532,7 +532,7 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 
 	start.row -= (size.row - 1) / 2;
 	start.column -= (size.column - 1) / 2;
-	m_battlefield.place_obstacle(cache, start << 4);
+	m_battlefield.place_obstacle(cache, start << k_subcell_shift);
 	rect.top_left = start;
 	rect.bottom_right = start + size;
 	push_points(rect, 2);

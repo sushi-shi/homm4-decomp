@@ -30,7 +30,7 @@ private:
 
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;
 	std::string                       m_password;
-	t_counted_ptr<t_text_edit_window> m_edit_window;
+	t_counted_ptr<t_text_edit_window> m_password_edit;
 };
 
 #endif

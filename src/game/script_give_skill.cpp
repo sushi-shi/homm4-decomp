@@ -81,7 +81,7 @@ void t_script_give_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 {
 	t_skill_execution_context const* context = dynamic_cast<t_skill_execution_context const*>(execution.get());
 
-	if (context != 0)
+	if (context != NULL)
 		for (std::list<t_skill>::const_iterator i = context->get_skills().begin(); i != context->get_skills().end(); i++)
 			dialog->add_skill(*i, false);
 }
@@ -89,7 +89,7 @@ void t_script_give_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 // The hero gets what the skill requires too.
 void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_skill_type primary_skill = get_primary_skill(get_skill().type);
@@ -124,14 +124,14 @@ void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_
 
 bool t_script_can_give_skill::evaluate(t_expression_context_hero const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, context.hero, context.army, context.other_army);
 
 	return do_evaluate(hero);
 }
 
 bool t_script_can_give_skill::evaluate(t_expression_context_town const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), context.army, NULL, NULL, context.other_army);
 
 	return do_evaluate(hero);
 }
@@ -144,7 +144,7 @@ bool t_script_can_give_skill::evaluate(t_expression_context_object const& contex
 
 bool t_script_can_give_skill::evaluate(t_expression_context_army const& context) const
 {
-	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
+	t_hero const* hero = select_hero_by_target(get_target(), NULL, NULL, context.army, context.other_army);
 
 	return do_evaluate(hero);
 }
@@ -157,7 +157,7 @@ bool t_script_can_give_skill::evaluate(t_expression_context_global const& contex
 
 bool t_script_can_give_skill::do_evaluate(t_hero const* hero) const
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 	return hero->can_learn(get_skill());
 }
@@ -221,7 +221,7 @@ void t_script_increase_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_
 {
 	t_skill_execution_context const* context = dynamic_cast<t_skill_execution_context const*>(execution.get());
 
-	if (context != 0)
+	if (context != NULL)
 		for (std::list<t_skill>::const_iterator i = context->get_skills().begin(); i != context->get_skills().end(); i++)
 			dialog->add_skill(*i, false);
 }
@@ -229,7 +229,7 @@ void t_script_increase_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_
 // Raises the skill by one level, or in its place a skill that this level requires.
 static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_execution_context* context)
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_skill_mastery mastery = hero->get_skill(type);
@@ -252,7 +252,7 @@ static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_ex
 void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero,
                                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	t_skill_type primary_skill = get_primary_skill(get_skill_type());

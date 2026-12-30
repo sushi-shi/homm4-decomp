@@ -1,0 +1,6 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# Small functions that correct `this` and jump on. The linker makes one of equal ones only if the compiler gave them the same
+# checksum, and for these the compiler's checksum depends on the function behind them. Here those with the same number become
+# one, as in the original. docs/exact-build.md says what the exact link does with it. unit: the source file without its ending.
+# rva: the number, which is the place of the function in the original.
+rva	unit	name

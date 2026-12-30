@@ -54,7 +54,7 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		hero = creatures[i].get_hero();
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -98,7 +98,7 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 		else
 			text = replace_keywords(get_text("several_heroes"), heroes);
 
-		t_basic_dialog* dialog = new t_basic_dialog(0);
+		t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 		text = add_icons(dialog, text, heroes);
 		dialog->set_text(text);
@@ -124,7 +124,7 @@ bool t_single_use_object::visited() const
 	bool               has_all = true;
 	int                i;
 
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	t_creature_array& creatures = army->get_creatures();
@@ -133,7 +133,7 @@ bool t_single_use_object::visited() const
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (hero->has_visited(*this))
 			has_visitor = true;

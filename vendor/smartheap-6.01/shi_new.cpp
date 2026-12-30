@@ -1,7 +1,19 @@
-/* What operator new calls. The maker's name of this file is not known. */
+/*
+ * What operator new calls. The maker's name of this file is not known.
+ */
+#ifdef SHI_MFC
+#include <afxwin.h>
+#include <afxstat_.h>
+#endif
+
 #include "shi.h"
 
 typedef void (__cdecl* t_new_handler)(void);
+
+#ifdef SHI_MFC
+/* The program's own files name it as they name SmartHeap_malloc. */
+extern "C" int SmartHeap_new = 1;
+#endif
 
 t_new_handler _new_handler = 0;
 
@@ -22,9 +34,32 @@ void* __cdecl shi_New(unsigned long size, unsigned int flags, t_pool* pool)
 			return block;
 		if (!shi_call_new_handler_msc(size, 0))
 		{
-			if (!_new_handler)
+			if (_new_handler)
+				_new_handler();
+			else
+			{
+#ifdef SHI_MFC
+				AfxThrowMemoryException();
+#endif
 				return 0;
-			_new_handler();
+			}
 		}
 	}
 }
+
+#ifdef SHI_MFC
+int AFX_CDECL AfxNewHandler(size_t)
+{
+	AfxThrowMemoryException();
+	return 0;
+}
+
+_PNH AFXAPI AfxSetNewHandler(_PNH handler)
+{
+	AFX_MODULE_THREAD_STATE* state = AfxGetModuleThreadState();
+	_PNH previous = state->m_pfnNewHandler;
+
+	state->m_pfnNewHandler = handler;
+	return previous;
+}
+#endif

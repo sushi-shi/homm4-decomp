@@ -2,10 +2,13 @@
 #ifndef PRECOMPILED_H
 #define PRECOMPILED_H
 
-// Ours, not proven: <stddef.h>. <string> reads it anyway, so it brings no name.
+// Ours, not proven: <stddef.h>.
 #include <stddef.h>
 #ifndef _DEBUG
 #include <string>
+// Ours, not proven: <map> and <vector>.
+#include <map>
+#include <vector>
 #endif
 
 #endif

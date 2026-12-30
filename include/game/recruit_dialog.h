@@ -31,7 +31,7 @@ public:
 
 	int get_amount() const
 	{
-		return m_count;
+		return m_amount;
 	}
 	t_creature_type get_creature_type() const
 	{
@@ -39,7 +39,7 @@ public:
 	}
 	t_material_array get_total_cost() const
 	{
-		return m_cost * m_count;
+		return m_cost * m_amount;
 	}
 
 	virtual void close_dialog();
@@ -74,7 +74,7 @@ protected:
 	void           slider_change(t_scrollbar* scrollbar, int position);
 
 	t_counted_ptr<t_skill_icon>  m_ability_icons[k_ability_icon_count];
-	int                          m_count;
+	int                          m_amount;
 	int                          m_available;
 	t_counted_ptr<t_text_window> m_available_text;
 	t_material_array             m_funds;
@@ -87,7 +87,7 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_material_icons;
 	int                          m_maximum; // that are there and can be paid
 	t_button*                    m_purchase_button;
-	t_counted_ptr<t_text_window> m_count_text;
+	t_counted_ptr<t_text_window> m_recruit_text;
 	t_counted_ptr<t_scrollbar>   m_scrollbar;
 	t_text_window*               m_title;
 	t_window_list                m_total_cost_icons;

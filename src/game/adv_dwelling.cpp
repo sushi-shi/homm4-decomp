@@ -1,11 +1,9 @@
 #include "precompiled.h"
 
-// Ours, not proven: the place of this line, in front of the own header.
-#include "adventure_ai.h"
-#include "adv_dwelling.h"
-
 #include <vector>
 
+#include "adv_dwelling.h"
+#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -16,10 +14,12 @@
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "estimate_outcome.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
 #include "installed_expansion.h"
+#include "map_version.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
@@ -38,9 +38,13 @@
 
 namespace
 {
-	int const          k_map_version = 2;
-	int const          k_random_map_version = 3;
-	int const          k_version = 6;
+	int const          k_map_version = k_dwelling_map_version_with_events;
+	int const          k_random_map_version = k_random_dwelling_map_version_with_events;
+	int const          k_version_with_events = 3;
+	int const          k_version_with_creature_array = 4; // before, one kind of creature
+	int const          k_version_with_finer_population = 5;
+	int const          k_version_with_creature_array_version = 6;
+	int const          k_version = k_version_with_creature_array_version;
 	int const          k_creature_level_count = 5;
 	unsigned int const k_old_population_unit = 256; // of a creature
 
@@ -141,7 +145,7 @@ namespace
 	{
 		int expansion = get_traits(type).expansion;
 
-		return expansion == 1 ? 2 : expansion;
+		return expansion == k_gathering_storm ? k_winds_of_war : expansion;
 	}
 
 	// Any creature of the level that has a dwelling.
@@ -187,7 +191,7 @@ namespace
 	{
 		if (version == 0)
 			return 0;
-		if (version < 3)
+		if (version < k_version_with_events)
 			return 1;
 		return 2;
 	}
@@ -196,7 +200,7 @@ namespace
 	{
 		if (version == 0)
 			return 0;
-		if (version < 3)
+		if (version < k_random_dwelling_map_version_with_events)
 			return 1;
 		return 2;
 	}
@@ -213,10 +217,10 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 	: t_owned_scriptable_adv_object(model_name)
 {
 	set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
-	if (get_installed_expansion() < 2
-	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > 0)
+	if (get_installed_expansion() < k_winds_of_war
+	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > k_original_game)
 	{
-		ok_dialog(k_map_needs_second_addition);
+		ok_dialog(k_text_x2_required_error);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }
@@ -251,7 +255,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 		set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 		return true;
 	}
-	if (version < 4)
+	if (version < k_version_with_creature_array)
 	{
 		int creature_type = get<short>(stream); // only to get past it in the file
 		int creature_count = get<int>(stream); // only to get past it in the file
@@ -259,7 +263,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	}
-	else if (version < 6)
+	else if (version < k_version_with_creature_array_version)
 	{
 		int army_version = get<signed char>(stream);
 
@@ -267,9 +271,9 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	else
 		t_creature_array::read(stream);
-	m_population = get<int>(stream);
-	if (version < 5)
-		m_population = m_population * k_population_unit / k_old_population_unit;
+	m_fractional_population = get<int>(stream);
+	if (version < k_version_with_finer_population)
+		m_fractional_population = m_fractional_population * k_population_unit / k_old_population_unit;
 	return true;
 }
 
@@ -280,7 +284,7 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	if (!t_owned_scriptable_adv_object::write(stream))
 		return false;
 	t_creature_array::write(stream);
-	put<int>(stream, m_population);
+	put<int>(stream, m_fractional_population);
 	return true;
 }
 
@@ -292,12 +296,12 @@ void t_adv_dwelling::set_initial_values(t_creature_type type)
 	clear();
 	if (get_owner_number() < 0 && experience > 0)
 		add(type, (experience + traits.experience / 2) / traits.experience);
-	m_population = traits.growth * k_population_unit;
+	m_fractional_population = traits.growth * k_population_unit;
 }
 
 void t_adv_dwelling::grow(int population)
 {
-	m_population += population;
+	m_fractional_population += population;
 }
 
 void t_adv_dwelling::process_new_day()
@@ -357,8 +361,8 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 		t_hero_keyword_replacer         replacer;
 		t_counted_ptr<t_combat_context> context;
 
-		context = new t_combat_context_adv_object(army, this, point, 0, 0);
-		if (player != 0 && !player->is_computer())
+		context = new t_combat_context_adv_object(army, this, point, NULL, NULL);
+		if (player != NULL && !player->is_computer())
 		{
 			t_skill_mastery level = get_information_level();
 			bool            approximate = level < k_mastery_advanced;
@@ -368,7 +372,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 			if (level >= k_mastery_expert)
 				text += "  " + get_outcome_text(*this);
 
-			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 			dialog->set_text(text);
 			dialog->add_creatures(*this, approximate);
@@ -419,12 +423,12 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	std::string text;
 
-	if (m_population < k_population_unit)
+	if (m_fractional_population < k_population_unit)
 	{
 		if (player->is_computer())
 			return;
@@ -455,7 +459,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 {
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = m_population / k_population_unit;
+	int                      count = m_fractional_population / k_population_unit;
 	int                      cost = traits.cost[k_gold] * count;
 
 	cost /= count;
@@ -472,7 +476,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 	count = dialog->get_amount();
 	if (count == 0)
 		return;
-	m_population -= count * k_population_unit;
+	m_fractional_population -= count * k_population_unit;
 	army.add(type, count);
 	player->spend(dialog->get_total_cost());
 }
@@ -499,7 +503,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 		text = get_text("help");
 	else if (is_ally(get_owner(), &get_map()->get_local_player()))
 		text = get_text("help_ally");
-	else if (m_population < k_population_unit)
+	else if (m_fractional_population < k_population_unit)
 		text = get_text("help_empty");
 	else if (get_owner_number() == player_number || empty())
 		text = get_text("help_visited");
@@ -524,7 +528,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 			text += get_outcome_text(*this);
 		}
 	}
-	text = replace_keywords(text, m_population / k_population_unit, type, false);
+	text = replace_keywords(text, m_fractional_population / k_population_unit, type, false);
 	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
@@ -532,10 +536,10 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 
 void t_adv_dwelling::set_owner(int player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove(this);
 	t_owned_scriptable_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add(this);
 }
 
@@ -544,14 +548,14 @@ void t_adv_dwelling::initialize(t_adventure_map& map)
 	t_owned_scriptable_adv_object::initialize(map);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->cache_adventure_object_state(this);
 }
 
 void t_adv_dwelling::update_state()
 {
 	t_owned_scriptable_adv_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }
 
@@ -563,7 +567,8 @@ void t_adv_dwelling::read_postplacement(t_adventure_map& map)
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -666,7 +671,7 @@ bool t_random_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_han
 		return false;
 	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, random_to_base_class_map_format_version(version)))
 		return false;
-	if (version >= 2)
+	if (version >= k_random_dwelling_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream))
 			return false;

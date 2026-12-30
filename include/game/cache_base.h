@@ -41,7 +41,7 @@ protected:
 
 	int                                m_size; // when the object was added to the free list
 	bool                               m_is_destroyed;
-	std::list<t_cache_base*>::iterator m_position; // in the free list; 0 while the object is in use
+	std::list<t_cache_base*>::iterator m_position; // in the free list; NULL while the object is in use
 	int                                m_reference_count;
 };
 

@@ -86,7 +86,7 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 {
 	t_map_point_2d center;
 	t_map_point_2d size;
-	t_map_point_2d cell = position >> 4;
+	t_map_point_2d cell = position >> k_subcell_shift;
 	int            segment_size;
 	int            i;
 
@@ -129,7 +129,7 @@ void t_attackable_obstacle::fade_in(t_battlefield& battlefield, int alpha, t_com
 
 void t_attackable_obstacle::remove(t_battlefield& battlefield)
 {
-	if (m_is_removed)
+	if (m_removed)
 		return;
 	battlefield.removed(this);
 	t_compound_object::remove(battlefield);
@@ -152,9 +152,9 @@ void t_attackable_obstacle::apply_damage(t_battlefield& battlefield, bool show)
 		int i;
 
 		for (i = 0; i < m_segments.size(); i++)
-			m_segments[i]->fade_out(battlefield, m_damage_message);
+			m_segments[i]->fade_out(battlefield, m_new_damage_message);
 	}
-	m_damage_message.clear();
+	m_new_damage_message.clear();
 }
 
 static t_external_string const k_text_rock("rock.combat");

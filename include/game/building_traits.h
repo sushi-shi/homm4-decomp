@@ -14,7 +14,7 @@
 
 struct t_building_traits
 {
-	char const*      layer_name; // the keyword of the building, 0 if the town does not have it
+	char const*      layer_name; // the keyword of the building, NULL if the town does not have it
 	std::string      name;
 	t_material_array cost;
 	std::string      help_text;

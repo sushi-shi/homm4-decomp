@@ -117,9 +117,8 @@ namespace t_artifact_prop
 		int         m_speed;
 	};
 
-	// Five kinds have a function that makes one of them. Nothing in the game calls these functions.
-	//
-	// Ours, not proven: that this happens in functions, and their names.
+	// Ours, not proven: this function and the four of its kind below, create_movement(),
+	// create_skill(), create_spell_with_attack() and create_spell_charges().
 	inline t_artifact_effect* create_aligned_bonus(
 		t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
 	{
@@ -326,6 +325,7 @@ namespace t_artifact_prop
 		bool m_sea;
 	};
 
+	// For the order of the instances alone, see create_aligned_bonus().
 	inline t_artifact_effect* create_movement(int amount, bool land, bool sea)
 	{
 		return new t_effect<t_movement, k_artifact_effect_movement>(amount, land, sea);
@@ -382,6 +382,7 @@ namespace t_artifact_prop
 		t_skill_type m_skill;
 	};
 
+	// For the order of the instances alone, see create_aligned_bonus().
 	inline t_artifact_effect* create_skill(t_skill_type skill, int amount)
 	{
 		return new t_effect<t_skill_effect, k_artifact_effect_skill>(skill, amount);
@@ -403,6 +404,7 @@ namespace t_artifact_prop
 		}
 	};
 
+	// For the order of the instances alone, see create_aligned_bonus().
 	inline t_artifact_effect* create_spell_with_attack(t_spell spell, bool melee, bool ranged, int amount)
 	{
 		return new t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>(
@@ -454,6 +456,7 @@ namespace t_artifact_prop
 		int m_points_per_round; // 0: nothing comes back during the combat
 	};
 
+	// For the order of the instances alone, see create_aligned_bonus().
 	inline t_artifact_effect* create_spell_charges(t_spell spell, int charges, int points_per_round)
 	{
 		return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);

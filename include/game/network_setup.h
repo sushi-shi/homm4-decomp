@@ -58,7 +58,7 @@ public:
 		t_toggle_button*    get_ready_button() const;
 		void                get_setup(t_player_setup& setup) const;
 		bool                is_ready() const;
-		bool                is_taken() const;
+		bool                is_human() const;
 		void                next_alignment();
 		void                previous_alignment();
 		bool                read(std::streambuf& stream);
@@ -73,7 +73,7 @@ public:
 		void                set_network_id(unsigned long id);
 		void                set_ready(bool ready);
 		void                set_ready_button_locked(bool locked);
-		void                set_taken(bool taken);
+		void                set_human(bool is_human);
 		void                set_team(int team);
 		void                set_visible(bool visible);
 		bool                write(std::streambuf& stream) const;
@@ -93,7 +93,7 @@ public:
 		std::vector<int>       m_alignments; // that can be chosen; -1 is a random one
 		t_window*              m_window;     // the parent of the others
 		t_toggle_button*       m_human_button;
-		bool                   m_is_taken; // by a person
+		bool                   m_is_human; // a person has the line
 		bool                   m_can_be_human;
 		bool                   m_is_local; // the player sits at this computer
 		bool                   m_is_ready;
@@ -110,8 +110,8 @@ public:
 	};
 
 	t_network_setup(t_window* parent);
-	t_network_setup(t_window* parent, t_map_header const& header, std::string const& file_name, bool shows_address);
-	t_network_setup(t_window* parent, t_saved_game_header const& header, std::string const& file_name,
+	t_network_setup(t_window* parent, t_map_header const& header, std::string const& player_name, bool shows_address);
+	t_network_setup(t_window* parent, t_saved_game_header const& header, std::string const& player_name,
 	                bool shows_address);
 	virtual ~t_network_setup();
 
@@ -207,16 +207,16 @@ private:
 	t_text_edit_window*                  m_chat_edit;
 	int                                  m_visible_chat_lines;
 	t_button*                            m_begin_button;
-	t_button*                            m_easier_button;
+	t_button*                            m_decrease_difficulty_button;
 	t_difficulty                         m_difficulty;
 	t_bitmap_group_window*               m_difficulty_icon;
 	t_text_window*                       m_difficulty_text;
 	unsigned long                        m_host_id;
-	t_button*                            m_harder_button;
+	t_button*                            m_increase_difficulty_button;
 	bool                                 m_is_host;
 	bool                                 m_is_saved_game;
 	t_window*                            m_game_type_icon;
-	t_player_panel*                      m_local_panel; // that of the player at this computer, or 0
+	t_player_panel*                      m_local_panel; // that of the player at this computer, or NULL
 	std::string                          m_map_name;
 	t_text_window*                       m_map_name_window;
 	bool                                 m_guards_move;

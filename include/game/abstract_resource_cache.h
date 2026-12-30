@@ -35,7 +35,7 @@ protected:
 
 	bool                find_resource(t_resource_directory* directory);
 
-	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
+	t_counted_ptr<t_abstract_resource_file> m_file; // NULL until the resource is looked for
 	int                                     m_offset;
 	std::string                             m_name; // with prefix and extension once the resource was looked for
 	int                                     m_data_size;
@@ -64,7 +64,7 @@ protected:
 
 template <class t_type>
 t_abstract_resource_cache_data<t_type>::t_abstract_resource_cache_data(std::string const& name)
-	: t_abstract_resource_cache_base(name), m_data(0)
+	: t_abstract_resource_cache_base(name), m_data(NULL)
 {
 }
 
@@ -77,7 +77,7 @@ t_abstract_resource_cache_data<t_type>::~t_abstract_resource_cache_data()
 template <class t_type>
 int t_abstract_resource_cache_data<t_type>::get_load_cost()
 {
-	if (m_data != 0)
+	if (m_data != NULL)
 		return 0;
 	return get_size();
 }
@@ -91,8 +91,8 @@ void t_abstract_resource_cache_data<t_type>::add_reference()
 template <class t_type>
 t_type* t_abstract_resource_cache_data<t_type>::do_get(t_progress_handler* handler)
 {
-	if (m_data == 0 && !create(handler))
-		return 0;
+	if (m_data == NULL && !create(handler))
+		return NULL;
 	return m_data;
 }
 
@@ -100,7 +100,7 @@ template <class t_type>
 void t_abstract_resource_cache_data<t_type>::release_memory()
 {
 	delete m_data;
-	m_data = 0;
+	m_data = NULL;
 }
 
 template <class t_type>
@@ -113,7 +113,7 @@ template <class t_type>
 bool t_abstract_resource_cache_data<t_type>::read(std::streambuf& stream, t_progress_handler* handler)
 {
 	m_data = do_read(stream, handler);
-	return m_data != 0;
+	return m_data != NULL;
 }
 
 template <class t_type>
@@ -133,7 +133,7 @@ protected:
 template <class t_type>
 t_resource_cache<t_type>::t_resource_cache()
 {
-	m_resource_data = 0;
+	m_resource_data = NULL;
 }
 
 template <class t_type>
@@ -175,7 +175,7 @@ char const* t_conversion_cache_data<t_file_type, t_type>::get_prefix() const
 template <class t_file_type, class t_type>
 t_type* t_conversion_cache_data<t_file_type, t_type>::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_type*     result = 0;
+	t_type*     result = NULL;
 	t_file_type data;
 
 	if (::read(stream, data))
@@ -191,7 +191,7 @@ public:
 
 protected:
 	// The cache has nothing to give as long as it has no data.
-	t_conversion_cache(t_conversion_cache_data<t_file_type, t_type>* data = 0);
+	t_conversion_cache(t_conversion_cache_data<t_file_type, t_type>* data = NULL);
 };
 
 template <class t_file_type, class t_type>

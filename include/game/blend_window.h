@@ -5,6 +5,8 @@
 #include "pixel_24.h"
 #include "window.h"
 
+int const k_selection_opacity = 8; // of the bar on a chosen line
+
 class t_blend_window : public t_window
 {
 public:

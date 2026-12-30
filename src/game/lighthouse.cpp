@@ -48,7 +48,7 @@ void t_lighthouse::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		set_owner(army->get_owner_number());
 		text = get_text("initial");
 	}
-	if (player != 0 && !player->is_computer())
+	if (player != NULL && !player->is_computer())
 		ok_dialog(text, get_dialog_bottom(point), get_name());
 }
 
@@ -68,15 +68,15 @@ float t_lighthouse::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 void t_lighthouse::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_owned_scriptable_adv_object::place(map, point);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add_lighthouse(this);
 }
 
 void t_lighthouse::set_owner(int player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove_lighthouse(this);
 	t_owned_scriptable_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add_lighthouse(this);
 }

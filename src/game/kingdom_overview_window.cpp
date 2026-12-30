@@ -163,7 +163,7 @@ t_center_map_window::t_center_map_window(t_abstract_adventure_map const& adventu
 {
 	init(rect);
 	resize(rect.size());
-	m_is_dragging = false;
+	m_dragging = false;
 }
 
 void t_center_map_window::paint(t_paint_surface& surface)
@@ -199,7 +199,7 @@ void t_center_map_window::on_view_resized(t_screen_point const& size)
 // Never called.
 void t_center_map_window::center_view(t_screen_point point)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 		return;
 
 	t_screen_point map_view_size = get_adventure_map().get_view_size();
@@ -220,7 +220,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	t_screen_rect rect;
 
 	m_player = player;
-	m_map_window = frame->get_map_window();
+	m_adventure_map_window = frame->get_map_window();
 
 	t_screen_rect parent_rect;
 
@@ -303,7 +303,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	create_army_list_screen();
 	create_hero_list_screen();
 	create_town_list_screen();
-	town_list_click(0);
+	town_list_click(NULL);
 }
 
 void t_kingdom_overview_window::create_army_list_screen()
@@ -386,7 +386,7 @@ void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 	button = new t_button(rect.top_left(), frame);
 	rect -= rect.top_left();
 
-	t_center_map_window* map_window = new t_center_map_window(*map, rect, m_map_window, button);
+	t_center_map_window* map_window = new t_center_map_window(*map, rect, m_adventure_map_window, button);
 
 	map_window->set_view_level(position.level);
 	button->set_released_image(map_window);
@@ -455,8 +455,8 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 void t_kingdom_overview_window::clear_army_list()
 {
 	m_army_list_window->close();
-	m_army_list_window = 0;
-	m_army_highlight = 0;
+	m_army_list_window = NULL;
+	m_army_highlight = NULL;
 	m_army_frames.clear();
 }
 
@@ -600,7 +600,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
 			hero = creatures[slot].get_hero();
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(army);
@@ -622,7 +622,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
 			hero = creatures[slot].get_hero();
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(&creatures);
@@ -644,7 +644,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
 			hero = creatures[slot].get_hero();
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(&creatures);
@@ -666,7 +666,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
 			hero = creatures[slot].get_hero();
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			m_heroes.push_back(hero);
 			m_hero_armies.push_back(&creatures);
@@ -680,7 +680,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		}
 	}
 	if (index != 0)
-		hero_portrait_clicked(0, 0);
+		hero_portrait_clicked(NULL, 0);
 }
 
 // One row of the hero list, made at the place of "hero_1": the portrait with the biography on
@@ -722,7 +722,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	image = new t_bitmap_layer_window(layer, -rect.top_left(), toggle_button);
 	toggle_button->set_pressed_image(image);
 	toggle_button->enable(false);
-	m_hero_buttons.push_back(toggle_button);
+	m_portrait_buttons.push_back(toggle_button);
 	m_hero_frames.push_back(frame);
 	m_hero_positions.push_back(position);
 	layer = m_hero_layout->find("name_scroll");
@@ -794,26 +794,26 @@ void t_kingdom_overview_window::clear_hero_list()
 	int column;
 
 	m_hero_list_window->close();
-	m_hero_list_window = 0;
-	m_damage_text = 0;
-	m_hit_points_text = 0;
-	m_spell_points_text = 0;
-	m_experience_text = 0;
-	m_speed_text = 0;
-	m_movement_text = 0;
-	m_luck_window = 0;
-	m_luck_text = 0;
-	m_morale_window = 0;
-	m_morale_text = 0;
+	m_hero_list_window = NULL;
+	m_damage_text = NULL;
+	m_hit_points_text = NULL;
+	m_spell_points_text = NULL;
+	m_experience_text = NULL;
+	m_speed_text = NULL;
+	m_movement_text = NULL;
+	m_luck_window = NULL;
+	m_luck_text = NULL;
+	m_morale_window = NULL;
+	m_morale_text = NULL;
 	m_heroes.clear();
 	m_hero_armies.clear();
-	m_hero_buttons.clear();
+	m_portrait_buttons.clear();
 	m_hero_frames.clear();
 	m_hero_positions.clear();
 	for (row = 0; row < k_skill_rows; row++)
 	{
 		for (column = 0; column < k_skill_columns; column++)
-			m_skill_icons[row][column] = 0;
+			m_skill_icons[row][column] = NULL;
 	}
 }
 
@@ -936,7 +936,7 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		help = get_element_help("shared", "show_experience_full");
 	m_experience_icon->set_right_click_text(help);
 	m_speed_text->set_text(format_string("%i", hero->get_speed()));
-	if (army != 0)
+	if (army != NULL)
 	{
 		int max_movement = army->get_max_movement(*hero) / 100;
 		int movement = army->get_movement(*hero) / 100;
@@ -953,7 +953,7 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 
 	int morale;
 
-	if (army != 0)
+	if (army != NULL)
 		morale = hero->get_morale(*army);
 	else
 		morale = 0;
@@ -1102,7 +1102,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 void t_kingdom_overview_window::clear_town_list()
 {
 	m_town_list_window->close();
-	m_town_list_window = 0;
+	m_town_list_window = NULL;
 	m_town_frames.clear();
 }
 
@@ -1193,7 +1193,7 @@ void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
 {
 	t_hero* hero = m_heroes[m_selected_hero];
 
-	if (hero == 0 || !hero->can_cast_spells())
+	if (hero == NULL || !hero->can_cast_spells())
 		return;
 
 	t_counted_ptr<t_spellbook_window> window;
@@ -1211,17 +1211,17 @@ void t_kingdom_overview_window::town_image_clicked(t_button* button, t_town* tow
 	t_screen_point       point = map->get_screen_point(position);
 
 	m_frame->set_view_level(position.level);
-	m_map_window->center_view(point);
+	m_adventure_map_window->center_view(point);
 }
 
 void t_kingdom_overview_window::town_image_double_clicked(t_button* button, t_town* town)
 {
-	if (town == 0)
+	if (town == NULL)
 		return;
 	close();
 
 	t_adventure_map_window*      map_window = m_frame->get_map_window();
-	t_counted_ptr<t_town_window> window(new t_town_window(town, 0, m_frame));
+	t_counted_ptr<t_town_window> window(new t_town_window(town, NULL, m_frame));
 
 	map_window->enable_animation(false);
 	window->run_modal();
@@ -1237,7 +1237,7 @@ void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* ar
 	t_screen_point       point = map->get_screen_point(position);
 
 	m_frame->set_view_level(position.level);
-	m_map_window->center_view(point);
+	m_adventure_map_window->center_view(point);
 	m_selected_army = index;
 
 	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
@@ -1270,11 +1270,11 @@ void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int inde
 		t_screen_point point = map->get_screen_point(m_hero_positions[index]);
 
 		m_frame->set_view_level(m_hero_positions[index].level);
-		m_map_window->center_view(point);
+		m_adventure_map_window->center_view(point);
 	}
-	for (i = 0; i < m_hero_buttons.size(); i++)
-		m_hero_buttons[i]->set_pressed(false);
-	m_hero_buttons[index]->set_pressed(true);
+	for (i = 0; i < m_portrait_buttons.size(); i++)
+		m_portrait_buttons[i]->set_pressed(false);
+	m_portrait_buttons[index]->set_pressed(true);
 	display_hero_stats(hero, army);
 	show_skill_frames(hero);
 }
@@ -1296,7 +1296,7 @@ void t_kingdom_overview_window::close_click(t_button* button)
 void t_kingdom_overview_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 // Retail bug: the selected army and the selected hero are taken by their old numbers, although the
@@ -1328,7 +1328,7 @@ void t_kingdom_overview_window::on_armies_changed()
 			position = m_army_frames.size() - k_visible_armies;
 		m_scrollbar->set_position(position);
 		if (m_army_frames.size() > 0)
-			army_leader_clicked(0, (*m_player->get_armies())[selected_army], selected_army);
+			army_leader_clicked(NULL, (*m_player->get_armies())[selected_army], selected_army);
 	}
 	else if (hero_list_is_visible)
 	{
@@ -1338,7 +1338,7 @@ void t_kingdom_overview_window::on_armies_changed()
 		if (position > m_heroes.size() - k_visible_heroes)
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
-		hero_portrait_clicked(0, selected_hero);
+		hero_portrait_clicked(NULL, selected_hero);
 	}
 
 	t_window* modal_window = get_modal_window();
@@ -1381,7 +1381,7 @@ void t_kingdom_overview_window::on_towns_changed()
 		if (position > m_heroes.size() - k_visible_heroes)
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
-		hero_portrait_clicked(0, selected_hero);
+		hero_portrait_clicked(NULL, selected_hero);
 	}
 
 	t_window* modal_window = get_modal_window();

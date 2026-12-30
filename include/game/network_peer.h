@@ -49,13 +49,13 @@ public:
 	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece, bool returns_at_once);
 	bool get_player_info(unsigned long player_id, t_network_player_info& result) const;
 	void add_host(_DPNMSG_ENUM_HOSTS_RESPONSE const* message);
-	bool set_session_description(t_network_application_description const& description) const;
+	bool set_application_description(t_network_application_description const& description) const;
 	bool enumerate_hosts(t_network_address const& address, unsigned long* operation);
 	t_network_player_info                            add_player(unsigned long player_id);
 	void                                             remove_player(unsigned long player_id);
 	void                                             lock(bool locked); // the lists of hosts and players
 	t_player_map const&                              get_players() const;
-	std::auto_ptr<t_network_application_description> get_session_description() const;
+	std::auto_ptr<t_network_application_description> get_application_description() const;
 	void                                             destroy_peer(unsigned long player_id);
 	void                                             set_host_player_id(unsigned long player_id);
 	unsigned long                                    get_host_player_id() const;

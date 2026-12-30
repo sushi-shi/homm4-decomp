@@ -9,8 +9,6 @@
 
 #include "adv_object_type_properties.h"
 
-// Ours, not proven: nothing here needs this header.
-#include "adv_object_strings.h"
 #include "artifact_keyword.h"
 #include "artifact_type.h"
 #include "elements_of.h"
@@ -1076,7 +1074,7 @@ t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
 	int i;
 
 	assert(m_subtype_count >= 0);
-	assert(m_subtype_count == 0 || m_subtypes != 0);
+	assert(m_subtype_count == 0 || m_subtypes != NULL);
 	for (i = 0; i < m_subtype_count; i++)
 		m_subtype_map[m_subtypes[i].get_keyword()] = i;
 }
@@ -1104,7 +1102,7 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 	int i;
 
 	assert(m_subtype_count >= 0);
-	assert(m_subtype_count == 0 || m_subtypes != 0);
+	assert(m_subtype_count == 0 || m_subtypes != NULL);
 	for (i = 0; i < subtype_count; i++)
 		m_subtype_map[subtypes[i].get_keyword()] = i;
 }
@@ -1230,9 +1228,9 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 // of the letters does not matter.
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {
-	int type_num;
-	int major_subtype;
-	int minor_subtype;
+	t_adv_object_type type_num;
+	int               major_subtype;
+	int               minor_subtype;
 
 	try
 	{
@@ -1245,7 +1243,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 		std::string major_keyword;
 		std::string minor_keyword;
 
-		type_num = get<unsigned short>(stream);
+		type_num = static_cast<t_adv_object_type>(get<unsigned short>(stream));
 		stream >> type_keyword;
 		major_subtype = get<unsigned short>(stream);
 		stream >> major_keyword;
@@ -1259,7 +1257,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 		}
 
 		t_adv_object_type_properties const* properties
-			= &get_adv_object_type_properties(t_adv_object_type(type_num));
+			= &get_adv_object_type_properties(type_num);
 
 		if (type_keyword != properties->get_keyword())
 		{
@@ -1321,7 +1319,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 	{
 		return false;
 	}
-	t_qualified_adv_object_type result(t_adv_object_type(type_num), major_subtype, minor_subtype);
+	t_qualified_adv_object_type result(type_num, major_subtype, minor_subtype);
 
 	type = result;
 	return true;

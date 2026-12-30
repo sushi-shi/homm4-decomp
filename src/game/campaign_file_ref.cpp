@@ -142,7 +142,7 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 // 0 for the name of a file.
 bool t_campaign_file_ref::write(std::streambuf& stream) const
 {
-	assert(m_body_ptr.get() != 0);
+	assert(m_body_ptr.get() != NULL);
 
 	t_write_helper helper(stream);
 

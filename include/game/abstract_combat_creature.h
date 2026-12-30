@@ -172,7 +172,7 @@ protected:
 	int                             m_original_place; // in the army, -1 for summoned creatures
 	int                             m_permanent_deaths;
 	int                             m_shots;
-	t_immunity_map                  m_immunities; // of the artifacts of the creature itself
+	t_immunity_map                  m_spell_immunities; // of the artifacts of the creature itself
 	int                             m_spell_points;
 	t_spell_effect                  m_spell_effects[k_spell_count];
 	t_immunity_map                  m_influence_immunities; // of the artifacts of others

@@ -43,7 +43,7 @@ public:
 	void add(t_simulated_combat_creature* creature);
 	void enable_spellcasting(bool defender, bool enable)
 	{
-		m_casts_spells[defender] = enable;
+		m_spellcasting_enabled[defender] = enable;
 	}
 	void finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army);
 	t_creature_array const* get_losses() const;
@@ -99,7 +99,7 @@ protected:
 	t_combat_escape_data const&               m_escape_data;
 	t_combat_result                           m_result;
 	bool                                      m_at_sea;
-	bool                                      m_casts_spells[2];
+	bool                                      m_spellcasting_enabled[2];
 	double                                    m_defense[2]; // factors for each side
 	double                                    m_offense[2];
 	t_town*                                   m_town;

@@ -168,9 +168,9 @@ public:
 		assert(new_rock_terrain_type >= 0 && new_rock_terrain_type < k_rock_terrain_type_count);
 		m_rock_terrain_type = new_rock_terrain_type;
 	}
-	void set_rock_terrain_transition(bool value)
+	void set_rock_terrain_transition(bool has_transition)
 	{
-		m_has_rock_terrain_transition = value;
+		m_has_rock_terrain_transition = has_transition;
 	}
 	void set_terrain(t_terrain_type new_terrain)
 	{

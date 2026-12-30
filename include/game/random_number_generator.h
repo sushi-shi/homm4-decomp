@@ -3,6 +3,8 @@
 #ifndef RANDOM_NUMBER_GENERATOR_H
 #define RANDOM_NUMBER_GENERATOR_H
 
+#include <assert.h>
+
 class t_random_number_generator
 {
 public:
@@ -31,6 +33,15 @@ public:
 	t_number operator()(t_number count)
 	{
 		return t_number((*this)() % count);
+	}
+	// Both endpoints can be drawn. The editor uses this to weight the places for an obstacle.
+	double operator()(double maximum)
+	{
+		double div = (*this)() / 32767.0;
+
+		assert(div >= 0.0);
+		assert(div <= 1.0);
+		return maximum * div;
 	}
 	// Both limits are possible results.
 	template <class t_number>

@@ -10,6 +10,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "difficulty.h"
 #include "network_address.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
@@ -30,16 +31,16 @@ struct t_server_info
 	t_server_info();
 
 	t_network_address address;
-	int               players;
+	int               player_count;
 	bool              has_password;
 	int               ping; // in thousandths of a second
 	std::string       description;
-	int               map_difficulty;
+	t_difficulty      map_difficulty;
 	int               id; // a number of the dialog
 	std::string       server_name;
 	std::string       map_name;
 	GUID              session_id;
-	int               expansion; // the addition to the game that the map needs
+	int               expansion; // the t_expansion_version that the map needs
 };
 
 class t_network_join : public t_window, public t_network_message_processor
@@ -73,14 +74,14 @@ private:
 	void           internet_clicked(t_button* button);
 	void           join_clicked(t_button* button);
 	void           lan_clicked(t_button* button);
-	void           map_name_clicked(int id);
-	void           ping_clicked(int id);
+	void           map_name_clicked(int index);
+	void           ping_clicked(int index);
 	void           players_clicked(t_button* button);
 	void           refresh_clicked(t_button* button);
 	void           scrollbar_move(t_scrollbar* scrollbar, int position);
 	void           select_server(int row);
 	void           server_double_clicked(int row);
-	void           server_name_clicked(int id);
+	void           server_name_clicked(int index);
 	void           show_server(t_server_info const& server, int row);
 	void           show_password(bool is_visible);
 	void           show_servers(int first);
@@ -102,13 +103,13 @@ private:
 	t_text_edit_window*                  m_password_edit;
 	t_bitmap_layer_window*               m_password_background;
 	t_text_window*                       m_password_label;
-	t_text_edit_window*                  m_name_edit;
+	t_text_edit_window*                  m_player_name_edit;
 	int                                  m_unknown_134; // Unused: only its place is known
 	t_scrollbar*                         m_scrollbar;
 	int                                  m_selected_row; // 0 if the selected game is not visible
 	int                                  m_selected_id;
 	t_counted_ptr<t_bitmap_layer_window> m_selection;
-	std::vector<t_screen_point>          m_row_positions;
+	std::vector<t_screen_point>          m_selection_positions;
 	std::vector<t_server_info>           m_servers;
 	t_pixel_24                           m_text_color;
 	t_pixel_24                           m_shadow_color;
@@ -116,7 +117,7 @@ private:
 	t_pixel_24                           m_selected_shadow_color;
 	std::vector<t_text_window*>          m_map_name_windows;
 	std::vector<t_text_window*>          m_ping_windows;
-	std::vector<t_text_window*>          m_player_windows;
+	std::vector<t_text_window*>          m_player_count_windows;
 	std::vector<t_text_window*>          m_server_name_windows;
 };
 

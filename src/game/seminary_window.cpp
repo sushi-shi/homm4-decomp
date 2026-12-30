@@ -42,7 +42,7 @@ static void copy_heroes(t_creature_array& destination, t_creature_array& source)
 	{
 		t_hero* hero = source[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		destination.add(hero, -1);
 	}
@@ -59,10 +59,10 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 	m_skill_types = skill_types;
 	m_player = &map->get_local_player();
 	m_skill_index = 0;
-	m_hero = 0;
+	m_hero = NULL;
 	if (army->get_owner_number() == player_number)
 		copy_heroes(m_army_heroes, *army);
-	if (other_army != 0 && other_army->get_owner_number() == player_number)
+	if (other_army != NULL && other_army->get_owner_number() == player_number)
 	{
 		if (m_army_heroes.empty())
 			copy_heroes(m_army_heroes, *other_army);
@@ -88,7 +88,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 	m_text = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_text->set_center_horizontal();
 	m_army_window->select_first();
-	choose_skill(0, 0);
+	choose_skill(NULL, 0);
 }
 
 void t_seminary_window::create_skill_buttons()
@@ -162,7 +162,7 @@ void t_seminary_window::select_skills(t_hero& hero)
 	int                         university = m_object->get_global_id();
 	t_university_diploma const* diploma = hero.get_diploma(university);
 
-	if (diploma != 0)
+	if (diploma != NULL)
 	{
 		for (i = 0; i < k_skill_count; i++)
 		{
@@ -218,7 +218,7 @@ void t_seminary_window::create_rings()
 		m_army_window = new t_creature_array_window(layer->get_rect().top_left() + origin, &m_army_heroes,
 		                                            t_creature_array_window::k_layout_single, 0, m_background, m_frame, false,
 		                                            false);
-		m_other_army_window = 0;
+		m_other_army_window = NULL;
 	}
 	else
 	{
@@ -231,7 +231,7 @@ void t_seminary_window::create_rings()
 		                                            m_background, m_frame, false, false);
 		point.y += m_army_window->get_frame_height();
 		m_other_army_window = new t_creature_array_window(point, &m_other_heroes, t_creature_array_window::k_layout_lower, 0,
-		                                                 m_background, 0, false);
+		                                                 m_background, NULL, false);
 		m_other_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
 		m_other_army_window->set_allow_drags(false);
 		m_other_army_window->move_before(m_army_window);
@@ -319,7 +319,7 @@ void t_seminary_window::set_text()
 	t_skill     skill = m_skills[m_skill_index];
 	std::string text;
 
-	if (m_hero == 0)
+	if (m_hero == NULL)
 	{
 		text = m_object->get_text("university_no_heroes");
 		enable_learn(false);
@@ -331,7 +331,7 @@ void t_seminary_window::set_text()
 			int                         university = m_object->get_global_id();
 			t_university_diploma const* diploma = m_hero->get_diploma(university);
 
-			if (diploma == 0 || diploma->skills[m_skill_index] != skill)
+			if (diploma == NULL || diploma->skills[m_skill_index] != skill)
 				text = m_object->get_text("university_skill_known");
 			else
 				text = m_object->get_text("university_learned_here");
@@ -397,7 +397,7 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 	m_hero = (*army)[index].get_hero();
 	select_skills(*m_hero);
 	create_skill_buttons();
-	choose_skill(0, m_skill_index);
+	choose_skill(NULL, m_skill_index);
 }
 
 // A button that is released again changes nothing. The first variable is not used.
@@ -407,7 +407,7 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 {
 	t_skill skill;
 
-	if (button != 0)
+	if (button != NULL)
 	{
 		if (!button->is_pressed())
 			return;
@@ -440,7 +440,7 @@ void t_seminary_window::buy_clicked(t_button* button)
 
 	text = replace_keywords(text, m_hero);
 	get_client_rect().width();
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_text(text);
 	dialog->add_skill(skill, false);
 	dialog->add_creature(*m_hero, false);
@@ -452,7 +452,7 @@ void t_seminary_window::buy_clicked(t_button* button)
 
 	m_hero->learn_skill(skill, m_player);
 	m_hero->add_diploma(university, m_skill_index, skill);
-	choose_skill(0, m_skill_index);
+	choose_skill(NULL, m_skill_index);
 }
 
 void t_seminary_window::close_clicked(t_button* button)
@@ -463,5 +463,5 @@ void t_seminary_window::close_clicked(t_button* button)
 void t_seminary_window::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }

@@ -4,13 +4,13 @@
 
 #include "ai_value.h"
 #include "object_registration.h"
+#include "school_subtype.h"
 
 namespace
 {
 	int const k_price = 2000;
-	int const k_subtype = 4;
 
-	t_object_registration<t_library> const k_registration(k_adv_object_school, k_subtype);
+	t_object_registration<t_library> const k_registration(k_adv_object_school, k_library_subtype);
 }
 
 t_library::t_library(std::string const& model_name)

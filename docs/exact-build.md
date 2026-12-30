@@ -5,7 +5,8 @@
 You do not need this to build or play the game. The exact build is the proof
 that the source is complete: it gives `heroes4.exe` as the original linker
 wrote it, byte for byte, and from that the file that GOG sells. It works on
-Linux only.
+Linux only. The campaign editor has [an exact build](#the-campaign-editor),
+too, which is not finished.
 
 ## With Nix
 
@@ -98,6 +99,12 @@ things in the source are known to be ours, in both builds:
 - **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
   They make no code, but without them the compiler writes other code for the
   function. What the original had there is not known.
+- **Three forms of ours** do the same for a function each: a block in
+  `t_adventure_frame::net_send_full_update`, a conversion of an `int` to an
+  `int` in `t_abstract_adventure_map::get_screen_point`, and in `set_ready` of
+  [dialog_network_setup_player_panel.cpp](../src/game/dialog_network_setup_player_panel.cpp)
+  the body of a helper in place of its call. The game does the same with and
+  without them.
 - **A few includes of ours.** Some files in [src/game](../src/game) read a
   header that they do not need. Its names move what the compiler keeps in
   memory, and the code of one function depends on that. Which names the
@@ -112,6 +119,55 @@ which it chooses among equal functions. So the exact build puts them into
 three of these files without code, by [a table](../cmake/gamespy.tsv) of names
 and lengths. Which other files of the library there were is not known.
 `gamespy_rest_1.c` stands for them and only names what they called.
+
+## The campaign editor
+
+```sh
+nix run .#exact -- /path/to/campaign_editor.exe
+```
+
+The path is the English one of GOG. You can name `heroes4.exe` in the same
+command, and then both are built. The command writes to
+`build/exact/src/campaign_editor`, and it ends with the same comparison: the
+program is your file, byte for byte.
+
+The exact build of the editor does the same as that of the game, with
+[tables of its own](../cmake/campaign_editor): the folder of its makers was
+`C:\Work\campaign_editor`, where the shared files of the game stood as copies,
+and it was built in November and December 2002. Two tables more are told to the
+linker:
+
+- [turn.tsv](../cmake/campaign_editor/exact-link/turn.tsv). Some equal
+  functions lead to other equal ones, and whether the linker makes one of them
+  depends on which it meets first. The functions of this table go in front of
+  all others of their length, in the order of the table.
+- [bss.tsv](../cmake/campaign_editor/exact-link/bss.tsv). The compiler sorts the
+  variables without a value of a file by their names, and for a static variable
+  in a function it makes a second one whose name has a number. Where a name of
+  ours is not the original's, or the number is another one, the variables stand
+  in another order. The copy of the object gives these the offsets that they
+  have in the original. No code and no data changes with it.
+
+Nobody changed the editor's file after the link, so the build writes no second
+one.
+
+Both builds of the editor, the usual one and the exact one, need your
+`campaign_editor.exe` as an input. The original was linked with **Objective
+Toolkit** and its Foundation Library by Stingray, which are not published and
+which this source does not have. The build takes their code and data out of
+your file and makes two libraries of it, `ot701.lib` and `sfl103.lib`,
+in `build/retail/campaign_editor` or `build/exact/retail/campaign_editor`.
+Three tables in [cmake/campaign_editor](../cmake/campaign_editor) say where
+each part stands, what its names are and which fields the linker has to fill
+in again. They hold no byte of the original either.
+
+The editor's sources read the headers of the same library. They are its maker's
+and not in this repository. `tools/editor_headers.py` fetches them with git into
+the folder `headers` beside the libraries. No public place has the headers of the
+version that the original was built with, so the tool puts them together from two
+others: the plain edition of 7.01, and of the Pro edition of 8.02 what the plain
+one leaves out. It takes out three lines that 7.01 added. The result is checked
+against a checksum in [project.py](../tools/heroes4/project.py).
 
 ## Changes after the link
 
@@ -137,7 +193,9 @@ build used three versions of the compiler. These options repeat that:
 | Option | What it is for |
 | --- | --- |
 | `HOMM4_EXACT=ON` | Uses the original folder names, line numbers, build times and compilers and the tables of the link, and compares at the end. |
-| `HOMM4_GAME_EXE` | Your executable. |
+| `HOMM4_GAME_EXE` | Your `heroes4.exe`. |
+| `HOMM4_EDITOR_EXE` | Your `campaign_editor.exe`. Without it the game is built alone, and without `HOMM4_GAME_EXE` the editor alone. |
+| `HOMM4_EDITOR_HEADERS` | A folder that `tools/editor_headers.py` made, for a build without a network. |
 | `HOMM4_FAKETIME_LIB` | [libfaketime](https://github.com/wolfcw/libfaketime), which shows the compiler and the linker the original date and time. The compiler makes up some names from the current time, and they decide where data ends up in the file. Most distributions have a package for it. |
 | `HOMM4_MSVC_SP3_DIR` | Visual C++ 6.0 SP3, which compiled zlib: [`homm3-toolchain-vc6-sp3.tar.xz`](https://github.com/sushi-shi/homm3-decomp/releases/tag/toolchain-vc6-sp3). |
 | `HOMM4_MSVC5_DIR` | Visual C++ 5.0, which compiled SmartHeap: `homm4-toolchain-vc5-rtm.tar.xz` from the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5). |
@@ -159,4 +217,5 @@ To compare another file with the original:
 
 ```sh
 python3 tools/compare.py build/src/game/heroes4.exe /path/to/heroes4.exe
+python3 tools/compare.py build/src/campaign_editor/campaign_editor.exe /path/to/campaign_editor.exe
 ```

@@ -25,11 +25,11 @@ static int const k_score_multiplier = 5;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
 static t_external_string const k_text_title("title.campaign_score");
-static t_external_string const k_text_save_problem("high_score_save_problem.misc");
+static t_external_string const k_text_high_score_save_problem("high_score_save_problem.misc");
 static t_external_string const k_text_average("average.campaign_score");
 
 t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::string const& player_name, t_window* parent)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), parent)
 {
 	t_screen_rect rect;
 
@@ -57,8 +57,8 @@ t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::stri
 		m_scrollbar->set_handler(bound_handler(*this, &t_dialog_campaign_score::scroll));
 	}
 	else
-		m_scrollbar = 0;
-	scroll(0, 0);
+		m_scrollbar = NULL;
+	scroll(NULL, 0);
 }
 
 void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
@@ -66,9 +66,9 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	assert(map->is_multi_scenario());
 
 	t_campaign_file_ref const&                           file = map->get_file_ref();
-	t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, 0);
+	t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, NULL);
 
-	if (header.get() == 0)
+	if (header.get() == NULL)
 	{
 		file_open_failure(file);
 		return;
@@ -77,7 +77,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 
 	t_carryover_data const* data = const_cast<t_adventure_map*>(map)->build_carry_out_data().get();
 
-	assert(data != 0);
+	assert(data != NULL);
 	assert(data->get_scenario_score_count() == header->get_map_count());
 
 	m_days = 0;
@@ -130,8 +130,8 @@ void t_dialog_campaign_score::create_buttons()
 	t_screen_rect          score_rect = m_bitmaps->find("map_score")->get_rect() - origin;
 	t_pixel_24             color(0, 0, 0);
 	t_pixel_24             shadow_color(200, 200, 200); // Unused
-	t_bitmap_layer_window* window = 0;
-	t_text_window*         text_window = 0;
+	t_bitmap_layer_window* window = NULL;
+	t_text_window*         text_window = NULL;
 	t_screen_point         position = m_bitmaps->find("map_average")->get_rect().top_left();
 
 	window = new t_bitmap_layer_window(background, position - origin, this);
@@ -204,7 +204,7 @@ void t_dialog_campaign_score::close_click(t_button* button)
 	if (is_high_score)
 	{
 		if (!write_high_scores_file(scores))
-			ok_dialog(k_text_save_problem);
+			ok_dialog(k_text_high_score_save_problem);
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 

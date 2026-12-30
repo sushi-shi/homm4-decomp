@@ -142,13 +142,13 @@ protected:
 	t_text_window*                       m_header;
 	std::string                          m_header_text;
 	t_button*                            m_index_button;
-	t_window*                            m_page; // with the spells, without their descriptions
+	t_window*                            m_index_window; // with the spells, without their descriptions
 	t_button*                            m_last_button;
 	t_button*                            m_next_button;
 	t_spellbook_window_data              m_selected_spell;
-	t_spell_entry                        m_entries[k_spells_per_page];
-	t_cached_ptr<t_bitmap_group>         m_type_icons;
-	t_bitmap_layer_window*               m_type_icon;
+	t_spell_entry                        m_spell_entries[k_spells_per_page];
+	t_cached_ptr<t_bitmap_group>         m_spell_type_icons;
+	t_bitmap_layer_window*               m_spell_type_icon;
 	std::vector<t_spellbook_window_data> m_spells;
 	t_button_group                       m_tabs;
 	t_cached_ptr<t_bitmap_group>         m_frames;

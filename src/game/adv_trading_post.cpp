@@ -22,7 +22,7 @@ t_adv_trading_post::t_adv_trading_post(std::string const& model_name)
 {
 }
 
-static t_external_string const k_trading_post_help("trading_post.misc");
+static t_external_string const k_text_trading_post("trading_post.misc");
 
 // Retail bug: where the marketplace explains how to trade, this window has its own name once more,
 // because the text trading_post.misc is nothing else.
@@ -31,7 +31,7 @@ void t_adv_trading_post::activate_trigger(t_army* army, t_adv_map_point const& p
 {
 	t_dialog_marketplace* dialog = new t_dialog_marketplace(frame, frame);
 
-	dialog->init_dialog(frame, get_text("name"), k_trading_post_help, 2);
+	dialog->init_dialog(frame, get_text("name"), k_text_trading_post, 2);
 
 	t_sound_cache music = get_music_playing();
 

@@ -26,7 +26,7 @@ struct t_final_scores
 	t_player*       human_player;
 	int             hero_score;
 	int             map_difficulty_percent;
-	float           explored_fraction; // 1 for all of the map
+	float           percent_explored; // 1 for all of the map
 	int             player_difficulty_percent;
 	int             quest_score;
 	int             quests_completed;

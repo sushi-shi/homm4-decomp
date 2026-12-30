@@ -45,31 +45,31 @@ t_rect_list_cache::~t_rect_list_cache()
 t_clip_list::t_clip_list()
 	: m_extent(0, 0, 0, 0)
 {
-	m_free_rects = get_global_free_rect_list();
+	m_free_rect_list = get_global_free_rect_list();
 }
 
 t_clip_list::t_clip_list(t_screen_rect const& rect)
 {
-	m_free_rects = get_global_free_rect_list();
-	m_free_rects->push_back_use_free_list(m_rects, rect);
+	m_free_rect_list = get_global_free_rect_list();
+	m_free_rect_list->push_back_use_free_list(m_rects, rect);
 	m_extent = rect;
 }
 
 t_clip_list::t_clip_list(t_clip_list const& other)
 {
-	m_free_rects = get_global_free_rect_list();
+	m_free_rect_list = get_global_free_rect_list();
 	clear();
 	m_extent = other.m_extent;
 
 	std::list<t_screen_rect>::const_iterator position;
 
 	for (position = other.m_rects.begin(); position != other.m_rects.end(); position++)
-		m_free_rects->push_back_use_free_list(m_rects, *position);
+		m_free_rect_list->push_back_use_free_list(m_rects, *position);
 }
 
 t_clip_list& t_clip_list::operator=(t_clip_list const& other)
 {
-	m_free_rects = get_global_free_rect_list();
+	m_free_rect_list = get_global_free_rect_list();
 	if (&other != this)
 	{
 		clear();
@@ -78,7 +78,7 @@ t_clip_list& t_clip_list::operator=(t_clip_list const& other)
 		std::list<t_screen_rect>::const_iterator position;
 
 		for (position = other.m_rects.begin(); position != other.m_rects.end(); position++)
-			m_free_rects->push_back_use_free_list(m_rects, *position);
+			m_free_rect_list->push_back_use_free_list(m_rects, *position);
 	}
 	return *this;
 }
@@ -86,13 +86,13 @@ t_clip_list& t_clip_list::operator=(t_clip_list const& other)
 t_clip_list::~t_clip_list()
 {
 	clear();
-	m_free_rects = 0;
+	m_free_rect_list = NULL;
 }
 
 void t_clip_list::clear()
 {
 	m_extent = t_screen_rect(0, 0, 0, 0);
-	m_free_rects->clear_rect_list(m_rects);
+	m_free_rect_list->clear_rect_list(m_rects);
 }
 
 bool t_clip_list::contains(t_screen_rect const& rect) const
@@ -153,7 +153,7 @@ bool t_clip_list::remove(t_screen_rect const& rect)
 		return false;
 	if (rect_contains(rect, m_extent))
 	{
-		m_free_rects->clear_rect_list(m_rects);
+		m_free_rect_list->clear_rect_list(m_rects);
 		return true;
 	}
 
@@ -179,26 +179,26 @@ bool t_clip_list::remove(t_screen_rect const& rect)
 				old_position = position;
 				result = true;
 				old_rect = *position++;
-				m_free_rects->add_to_free_list(m_rects, old_position);
+				m_free_rect_list->add_to_free_list(m_rects, old_position);
 
 				// What is left of the old rectangle above, to the left, to the right and below.
 				piece = old_rect;
 				piece.bottom = overlap.top;
 				if (piece.height() > 0)
-					m_free_rects->push_front_use_free_list(m_rects, piece);
+					m_free_rect_list->push_front_use_free_list(m_rects, piece);
 				piece.top = overlap.top;
 				piece.bottom = overlap.bottom;
 				piece.right = overlap.left;
 				if (piece.width() > 0)
-					m_free_rects->push_front_use_free_list(m_rects, piece);
+					m_free_rect_list->push_front_use_free_list(m_rects, piece);
 				piece.left = overlap.right;
 				piece.right = old_rect.right;
 				if (piece.width() > 0)
-					m_free_rects->push_front_use_free_list(m_rects, piece);
+					m_free_rect_list->push_front_use_free_list(m_rects, piece);
 				piece = old_rect;
 				piece.top = overlap.bottom;
 				if (piece.height() > 0)
-					m_free_rects->push_front_use_free_list(m_rects, piece);
+					m_free_rect_list->push_front_use_free_list(m_rects, piece);
 			}
 		}
 	}
@@ -304,7 +304,7 @@ void t_clip_list::merge_rectangles()
 			position++;
 		}
 		if (position != m_rects.end())
-			m_free_rects->add_to_free_list(m_rects, position);
+			m_free_rect_list->add_to_free_list(m_rects, position);
 		else
 			break;
 	}
@@ -315,7 +315,7 @@ t_clip_list& t_clip_list::operator+=(t_screen_rect const& rect)
 	if (m_rects.empty())
 	{
 		m_extent = rect;
-		m_free_rects->clear_rect_list(m_rects);
+		m_free_rect_list->clear_rect_list(m_rects);
 	}
 	else
 	{
@@ -324,7 +324,7 @@ t_clip_list& t_clip_list::operator+=(t_screen_rect const& rect)
 		remove(rect);
 		m_extent = ::get_extent(m_extent, rect);
 	}
-	m_free_rects->push_front_use_free_list(m_rects, rect);
+	m_free_rect_list->push_front_use_free_list(m_rects, rect);
 	merge_rectangles();
 	return *this;
 }
@@ -348,7 +348,7 @@ t_clip_list& t_clip_list::operator+=(t_clip_list const& other)
 	std::list<t_screen_rect>::const_iterator position;
 
 	for (position = other.begin(); position != other.end(); position++)
-		m_free_rects->push_front_use_free_list(m_rects, *position);
+		m_free_rect_list->push_front_use_free_list(m_rects, *position);
 	m_extent = ::get_extent(m_extent, other.get_extent());
 	merge_rectangles();
 	return *this;
@@ -372,7 +372,7 @@ void t_clip_list::intersect(t_screen_rect const& rect)
 		if (!rect_overlap(rect, *position))
 		{
 			old_position = position++;
-			m_free_rects->add_to_free_list(m_rects, old_position);
+			m_free_rect_list->add_to_free_list(m_rects, old_position);
 		}
 		else
 		{
@@ -380,7 +380,7 @@ void t_clip_list::intersect(t_screen_rect const& rect)
 			if ((*position).width() <= 0 || (*position).height() <= 0)
 			{
 				old_position = position++;
-				m_free_rects->add_to_free_list(m_rects, old_position);
+				m_free_rect_list->add_to_free_list(m_rects, old_position);
 			}
 			else
 				position++;
@@ -424,7 +424,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 			{
 				piece = intersection(other_rect, *position);
 				if (piece.width() > 0 && piece.height() > 0)
-					m_free_rects->push_back_use_free_list(result, piece);
+					m_free_rect_list->push_back_use_free_list(result, piece);
 			}
 		}
 	}
@@ -450,7 +450,7 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 	for (; position != end; ++position)
 	{
 		if (rect_overlap(*position, rect) == true)
-			list.m_free_rects->push_back_use_free_list(result.m_rects, intersection(*position, rect));
+			list.m_free_rect_list->push_back_use_free_list(result.m_rects, intersection(*position, rect));
 	}
 	result.update_extent();
 	return result;
@@ -467,7 +467,7 @@ void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect c
 		std::list<t_screen_rect>::iterator position;
 
 		for (position = list.m_rects.begin(); position != list.m_rects.end(); ++position)
-			result.m_free_rects->push_back_use_free_list(result.m_rects, *position);
+			result.m_free_rect_list->push_back_use_free_list(result.m_rects, *position);
 		return;
 	}
 	if (!rect_overlap(rect, list.m_extent))
@@ -482,7 +482,7 @@ void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect c
 		{
 			t_screen_rect overlap = intersection(*position, rect);
 
-			list.m_free_rects->push_back_use_free_list(result.m_rects, overlap);
+			list.m_free_rect_list->push_back_use_free_list(result.m_rects, overlap);
 		}
 	}
 	result.update_extent();

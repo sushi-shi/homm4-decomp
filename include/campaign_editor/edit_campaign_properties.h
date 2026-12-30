@@ -1,0 +1,15 @@
+#ifndef EDIT_CAMPAIGN_PROPERTIES_H
+#define EDIT_CAMPAIGN_PROPERTIES_H
+
+#include <string>
+
+#include "campaign_position_choice.h"
+
+class CWnd;
+class t_string_vector;
+
+// Shows the properties of a campaign in a dialog. False if the dialog was canceled.
+bool edit_campaign_properties(CWnd* parent, std::string& name, std::string& description, bool& has_carryin,
+                              t_string_vector& carryin_campaigns, bool& has_carryout, t_campaign_position_choice& choice);
+
+#endif

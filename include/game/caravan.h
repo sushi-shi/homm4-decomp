@@ -14,6 +14,7 @@ class t_adventure_object;
 class t_town;
 
 int const k_caravan_movement = 3000; // in a day
+int const k_caravan_block_size = 200; // by which a buffer with the state of a caravan grows
 
 class t_caravan : public t_counted_object, public t_creature_array
 {

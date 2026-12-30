@@ -385,7 +385,7 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		play_music(music);
 	}
 	else
-		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), m_artifact);
+		ai_give_artifact_to_army(*army, m_artifact);
 }
 
 bool t_adv_artifact::preplacement(t_adventure_map& map, int pass)

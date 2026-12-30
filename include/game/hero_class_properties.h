@@ -10,6 +10,7 @@
 #include "skill.h"
 #include "town_type.h"
 
+// The model of a hero in combat, by its keywords "fighter", "archer" and "mage".
 enum t_hero_combat_model_type
 {
 	k_hero_model_fighter,

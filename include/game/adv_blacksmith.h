@@ -63,9 +63,9 @@ class t_adv_conservatory : public t_adv_blacksmith_base
 public:
 	t_adv_conservatory(std::string const& model_name);
 
-	void set_allowed_spells(std::bitset<k_spell_count> spells)
+	void set_potential_spells(std::bitset<k_spell_count> spells)
 	{
-		m_allowed_spells = spells;
+		m_potential_spells = spells;
 	}
 	void set_required_spells(std::bitset<k_spell_count> spells)
 	{
@@ -80,7 +80,7 @@ protected:
 private:
 	void add_item(t_artifact*& item, t_spell spell);
 
-	std::bitset<k_spell_count> m_allowed_spells;
+	std::bitset<k_spell_count> m_potential_spells;
 	std::bitset<k_spell_count> m_required_spells;
 };
 
@@ -97,7 +97,7 @@ public:
 private:
 	t_town_type                m_alignment;
 	t_linkage_data             m_linkage_data;
-	std::bitset<k_spell_count> m_allowed_spells;
+	std::bitset<k_spell_count> m_potential_spells;
 	std::bitset<k_spell_count> m_required_spells;
 };
 

@@ -63,6 +63,27 @@ public:
 		}
 	};
 
+	// For any function or object that can be called with the number of an object.
+	//
+	// Never called: the campaign editor uses it.
+	template <class t_function>
+	class t_exclude_func_wrapper : public t_abstract_exclude_func
+	{
+	public:
+		t_exclude_func_wrapper(t_function function)
+			: m_function(function)
+		{
+		}
+
+		virtual bool operator()(int object_id) const
+		{
+			return m_function(object_id);
+		}
+
+	private:
+		t_function m_function;
+	};
+
 	t_map_renderer(t_map_renderer_client& client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_map_renderer();
 
@@ -102,9 +123,11 @@ public:
 	                                         t_obstacle_brush_layer_map const& layer_map);
 
 	// The object that is drawn at the point of the window, or -1.
-	int                             adv_object_hit_test(t_screen_point const& point) const
+	int adv_object_hit_test(t_screen_point const& point) const;
+	template <class t_function>
+	int adv_object_hit_test(t_screen_point const& point, t_function is_excluded) const
 	{
-		return adv_object_hit_test_helper(point, t_exclude_nothing_func());
+		return adv_object_hit_test_helper(point, t_exclude_func_wrapper<t_function>(is_excluded));
 	}
 	t_screen_point                  clamp_to_map(t_screen_point const& point) const;
 	void                            enable_animation(bool enable);
@@ -147,5 +170,11 @@ private:
 
 	t_owned_ptr<t_impl> m_impl;
 };
+
+// Ours, not proven: that this stands behind the class.
+inline int t_map_renderer::adv_object_hit_test(t_screen_point const& point) const
+{
+	return adv_object_hit_test_helper(point, t_exclude_nothing_func());
+}
 
 #endif

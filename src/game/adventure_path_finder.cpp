@@ -36,7 +36,10 @@ struct t_path_step
 
 static int const k_enemy_penalty = std::numeric_limits<int>::max(); // for the first cell in the reach of an enemy
 
-// How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road is 100.
+static int const k_good_road_cost = 75; // of a step on any road but one of dirt, and on a bridge
+
+// How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road
+// is k_basic_terrain_cost.
 static float const          k_barrier_weight = 10.0f;
 static float const          k_danger_weight = 1500.0f;
 static unsigned short const k_path_data_version = 0;
@@ -97,7 +100,7 @@ namespace
 		data.barrier = get<float>(stream);
 		data.danger = get<float>(stream);
 		data.value = get<float>(stream);
-		data.enemy = 0;
+		data.enemy = NULL;
 		data.is_reached = get<unsigned int>(stream);
 		data.blocked_by_enemy = get<unsigned int>(stream);
 		data.was_visited = get<unsigned int>(stream);
@@ -121,7 +124,7 @@ t_army* find_restrictive_enemy(t_adventure_map& map, t_adventure_enemy_marker co
 	t_adventure_path_data const& data = marker.get_existing_data(point);
 
 	if (!data.visible_enemy_can_attack)
-		return 0;
+		return NULL;
 	return find_enemy(map, marker, point, army, direction);
 }
 
@@ -133,10 +136,10 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 	t_adventure_path_data const* data = &marker.get_existing_data(point);
 
 	if (!data->enemy_near)
-		return 0;
+		return NULL;
 	while (data->enemy_distance > 0)
 	{
-		if (direction != 0)
+		if (direction != NULL)
 			*direction = data->enemy_direction;
 		if (map.is_ramp_open(point, data->enemy_direction))
 			point.on_bridge = !point.on_bridge;
@@ -144,43 +147,43 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 		data = &marker.get_existing_data(point);
 	}
 	if (data->enemy_distance != 0)
-		return 0;
+		return NULL;
 
 	t_adventure_tile const& tile = map.get_adv_tile(point);
 
 	if (!tile.is_trigger(point.on_bridge))
-		return 0;
+		return NULL;
 
-	int const* number = tile.triggers_begin(point.on_bridge);
+	int const* trigger = tile.triggers_begin(point.on_bridge);
 	int const* end = tile.triggers_end(point.on_bridge);
 
-	while (number != end)
+	while (trigger != end)
 	{
-		t_army* enemy = map.get_adv_object(*number++).get_army();
+		t_army* enemy = map.get_adv_object(*trigger++).get_army();
 
-		if (enemy != 0 && !enemy->is_graveyard() && enemy->is_triggered_by(army))
+		if (enemy != NULL && !enemy->is_graveyard() && enemy->is_triggered_by(army))
 			return enemy;
 	}
-	return 0;
+	return NULL;
 }
 
 t_adventure_path_finder::t_adventure_path_finder(t_adventure_map& map)
 	: t_adventure_enemy_marker(map), m_can_summon_boat(false), m_area_size(-1), m_area_radius(-1)
 {
-	m_seeds = 0;
+	m_seeds = NULL;
 }
 
 // Whether a hero of the army can call an empty ship of the player.
 //
-// Retail bug: the answer is meant to be kept, but m_boat_checked never becomes true, so it
+// Retail bug: the answer is meant to be kept, but m_summon_boat_checked never becomes true, so it
 // is worked out every time.
 bool t_adventure_path_finder::can_summon_boat()
 {
-	if (m_boat_checked)
+	if (m_summon_boat_checked)
 		return m_can_summon_boat;
 	if (m_path_type != k_path_search_destinations)
 		return false;
-	m_boat_checked = false;
+	m_summon_boat_checked = false;
 	m_can_summon_boat = false;
 
 	int i;
@@ -189,7 +192,7 @@ bool t_adventure_path_finder::can_summon_boat()
 	{
 		t_hero const* hero = (*m_army)[i].get_hero();
 
-		if (hero != 0 && hero->can_cast(k_spell_summon_boat))
+		if (hero != NULL && hero->can_cast(k_spell_summon_boat))
 			break;
 	}
 	if (i == t_creature_array::k_size)
@@ -206,11 +209,11 @@ void t_adventure_path_finder::initialize()
 {
 	if (m_initialized)
 		return;
-	if (m_army == 0)
+	if (m_army == NULL)
 		return;
 	t_adventure_enemy_marker::initialize();
 	m_can_summon_boat = false;
-	m_boat_checked = false;
+	m_summon_boat_checked = false;
 
 	int radius = m_army->get_patrol_radius();
 
@@ -219,7 +222,7 @@ void t_adventure_path_finder::initialize()
 		radius = 3;
 	m_area_radius = radius + 1;
 	m_area_size = m_area_radius * 2 + 1;
-	if (m_army->get_army() != 0)
+	if (m_army->get_army() != NULL)
 		m_start = m_army->get_position();
 	else if (!m_army->get_virtual_position(m_start))
 		return;
@@ -244,7 +247,7 @@ void t_adventure_path_finder::initialize()
 	point.state = at_sea ? k_army_path_at_sea : k_army_path_on_land;
 	point.movement_left = movement[at_sea];
 	point.adjusted_move_cost = 0;
-	point.enemy = 0;
+	point.enemy = NULL;
 	point.danger = 0;
 	point.barrier = 0;
 	point.blocked_by_enemy = false;
@@ -254,8 +257,8 @@ void t_adventure_path_finder::initialize()
 
 	if (m_path_type == k_path_search_destinations)
 	{
-		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, 0);
-		if (point.enemy != 0)
+		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, NULL);
+		if (point.enemy != NULL)
 		{
 			value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
 
@@ -280,19 +283,19 @@ bool t_adventure_path_finder::push(t_path_step& step)
 		if (data.adjusted_move_cost <= step.to.adjusted_move_cost)
 			return false;
 	}
-	else if (m_seeds != 0)
+	else if (m_seeds != NULL)
 	{
 		switch (m_path_type)
 		{
 		case k_path_search_guarding:
-			if (check_trigger(step) != 0)
+			if (check_trigger(step) != NULL)
 				m_seeds->push_back(step.to);
 			break;
 		case k_path_search_shown_danger:
 			if (!data.was_visited)
 				m_seeds->push_back(step.to);
 			break;
-		case k_path_search_14:
+		case k_path_search_unknown_14:
 			if (!data.was_visited)
 			{
 				// outside of the 5 x 5 cells around the start
@@ -337,7 +340,7 @@ bool t_adventure_path_finder::push(t_path_step& step)
 // search for dangers, which marks the cell but does not go on from it.
 bool t_adventure_path_finder::enter_blocked_tile(t_path_step& step)
 {
-	if (check_trigger(step) != 0)
+	if (check_trigger(step) != NULL)
 	{
 		if (!step.tile->blocks_army(*m_army, *m_map, step.to.on_bridge, m_path_type)
 		    && m_map->corners_block(step.from, step.to, step.direction))
@@ -384,7 +387,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 
 			t_adventure_object* trigger = check_trigger(step);
 
-			if (trigger != 0)
+			if (trigger != NULL)
 			{
 				if (!trigger->is_actor())
 					return false;
@@ -431,7 +434,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 
 	t_adventure_object* trigger = check_trigger(step);
 
-	if (trigger != 0)
+	if (trigger != NULL)
 	{
 		if (trigger->is_boat())
 		{
@@ -465,10 +468,10 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 // cell where the army ends its day.
 bool t_adventure_path_finder::check_danger(t_path_step& step) const
 {
-	t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, 0);
+	t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, NULL);
 
 	step.to.danger = 0;
-	if (enemy != 0 && enemy != step.from.enemy)
+	if (enemy != NULL && enemy != step.from.enemy)
 	{
 		t_adventure_ai& ai = m_map->get_ai();
 		float           value = ai.get_cache().value_lost_in_combat(*m_army, *enemy, false);
@@ -484,11 +487,11 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	// Redundant: both branches below set it again.
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)
 		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
-	if (check_trigger(step) != 0)
+	if (check_trigger(step) != NULL)
 		step.to.danger += step.trigger->ai_activation_value_drop(*m_army);
 	if (step.to.move_cost >= step.from.movement_left)
 	{
-		if (step.to.is_dangerous && (step.trigger == 0 || step.from.state != step.to.state))
+		if (step.to.is_dangerous && (step.trigger == NULL || step.from.state != step.to.state))
 			step.to.danger += danger;
 		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 	}
@@ -528,16 +531,16 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 
 	initialize();
 
-	t_adventure_path_data const* destination_data = 0;
+	t_adventure_path_data const* destination_data = NULL;
 
-	if (destination != 0)
+	if (destination != NULL)
 	{
 		destination_data = &m_path_map.get(*destination, true);
-		assert(destination_data != 0);
+		assert(destination_data != NULL);
 		if (destination_data->is_reached)
 			return;
 		if ((*m_map)[*destination].is_blocked(destination->on_bridge)
-		    && m_map->get_trigger_object(*destination, m_army) == 0)
+		    && m_map->get_trigger_object(*destination, m_army) == NULL)
 			return;
 	}
 
@@ -545,7 +548,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	bool                       blocked[k_direction_count];
 	bool                       valid[k_direction_count];
 	t_player const*            owner = m_army->get_owner();
-	bool                       is_owned_by_computer = owner != 0 ? owner->is_computer() : false; // Never read
+	bool                       is_owned_by_computer = owner != NULL ? owner->is_computer() : false; // Never read
 	std::list<t_adv_map_point> too_far;
 	t_adventure_ai const&      ai = m_map->get_ai(); // Never read
 	t_path_step                step;
@@ -557,7 +560,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		terrain_costs[terrain] = m_army->get_move_cost(terrain);
 	while (!m_queue.empty())
 	{
-		if (destination_data != 0 && destination_data->is_reached)
+		if (destination_data != NULL && destination_data->is_reached)
 			return;
 		step.from = m_queue.top();
 		m_queue.pop();
@@ -567,7 +570,6 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		// a shorter way to the cell was found since
 		if (step.from.adjusted_move_cost > data.adjusted_move_cost)
 			continue;
-		// Its tests are 3 and 9 bytes shorter than these, 12 and 8 bytes.
 		assert(data.is_reached);
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);
@@ -603,11 +605,11 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if (!simple_search && m_start == step.to)
 				continue;
 			step.trigger_is_known = false;
-			step.trigger = 0;
+			step.trigger = NULL;
 			step.tile = &(*m_map)[step.to];
 			if (blocked[step.direction] && !enter_blocked_tile(step))
 				continue;
-			step.to.enemy = 0;
+			step.to.enemy = NULL;
 			step.to.is_dangerous = false;
 			step.to.barrier = 0;
 			step.to.adjusted_move_cost = 0;
@@ -615,9 +617,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if (!check_water(step))
 				continue;
 			if (step.to.on_bridge)
-				step.to.move_cost = 75;
+				step.to.move_cost = k_good_road_cost;
 			else if (at_sea)
-				step.to.move_cost = 100;
+				step.to.move_cost = k_basic_terrain_cost;
 			else
 			{
 				step.to.move_cost = terrain_costs[step.tile->get_terrain()];
@@ -625,9 +627,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 				if (tile.get_road_type() != k_road_none && step.tile->get_road_type() != k_road_none)
 				{
 					if (step.tile->get_road_type() == k_road_dirt)
-						step.to.move_cost = 100;
+						step.to.move_cost = k_basic_terrain_cost;
 					else
-						step.to.move_cost = 75;
+						step.to.move_cost = k_good_road_cost;
 				}
 			}
 			if (step.direction & 1) // over a corner of the cell
@@ -660,7 +662,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			{
 				t_adventure_object* trigger = check_trigger(step);
 
-				if (trigger != 0 && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
+				if (trigger != NULL && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 					trigger->pathing_destination_query(step.to, *this);
 			}
 		}
@@ -681,7 +683,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 // or in the one of a danger search.
 bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& point)
 {
-	if (m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
+	if (m_army->get_owner() != NULL && !m_army->get_owner()->is_computer())
 		return true;
 
 	t_patrol_type patrol_type = m_army->get_patrol_type();
@@ -722,14 +724,14 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_shown_danger:
 	case k_path_search_guard_danger:
 	case k_path_search_danger:
-	case k_path_search_14:
+	case k_path_search_unknown_14:
 		return validate_danger(point);
 	case k_path_search_value:
 		if (point.level != m_start.level || point.step_count > 2)
 			return false;
 		return true;
 	case k_path_search_destinations:
-	case k_path_search_10:
+	case k_path_search_unknown_10:
 	case k_path_search_wandering:
 		if (m_army->get_patrol_type() != k_patrol_none)
 		{
@@ -752,7 +754,7 @@ t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point c
 
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {
-	search_to(&point, limit, 0);
+	search_to(&point, limit, NULL);
 	path.clear();
 	if (!m_path_map.point_exists(point))
 		return false;
@@ -779,15 +781,15 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 
 void t_adventure_path_finder::seed_position(std::list<t_adv_map_point>& points, unsigned int limit)
 {
-	assert(m_seeds == 0);
+	assert(m_seeds == NULL);
 	m_seeds = &points;
-	search_to(0, limit);
-	m_seeds = 0;
+	search_to(NULL, limit);
+	m_seeds = NULL;
 }
 
 void t_adventure_path_finder::handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
-	search_to(0, std::numeric_limits<unsigned int>::max(), handler);
+	search_to(NULL, std::numeric_limits<unsigned int>::max(), handler);
 }
 
 // Retail bug: an enemy at the place adds to the danger, but unlike check_danger() this does not
@@ -819,16 +821,16 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	step.to.step_count = point.step_count + 1;
 	step.direction = step.to.direction;
 	step.trigger_is_known = true;
-	step.trigger = 0;
+	step.trigger = NULL;
 	if (move_cost >= point.movement_left)
 		step.to.movement_left = m_army->get_max_movement(state == k_army_path_at_sea);
 	else
 		step.to.movement_left = point.movement_left - move_cost;
 	if (m_path_type == k_path_search_destinations)
 	{
-		t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, 0);
+		t_creature_array* enemy = find_enemy(*m_map, *this, step.to, *m_army, NULL);
 
-		if (enemy != point.enemy && enemy != 0)
+		if (enemy != point.enemy && enemy != NULL)
 		{
 			float value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *enemy, false);
 
@@ -847,7 +849,7 @@ bool t_adventure_path_point::read(std::streambuf& stream)
 	unsigned short   version = get<unsigned short>(stream); // Unused
 	t_adv_map_point* point = this;
 
-	assert(point != 0);
+	assert(point != NULL);
 	*point = get<t_adv_map_point>(stream);
 	return read_path_data(stream, *this);
 }
@@ -915,7 +917,7 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 
 			t_adv_map_point* place = &point;
 
-			assert(place != 0);
+			assert(place != NULL);
 			*place = old_point;
 			point.is_reached = old_point.is_reached;
 			point.direction = old_point.direction;
@@ -995,7 +997,7 @@ namespace
 		t_adventure_path_point              m_point; // where the army stands
 	};
 
-	t_adjacent_point_pusher::t_adjacent_point_pusher() : m_finder(0)
+	t_adjacent_point_pusher::t_adjacent_point_pusher() : m_finder(NULL)
 	{
 	}
 

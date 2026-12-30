@@ -1,8 +1,9 @@
 #include "precompiled.h"
 
+#include "expansion_version.h"
 #include "installed_expansion.h"
 
 int get_installed_expansion()
 {
-	return 2; // Winds of War
+	return k_winds_of_war;
 }

@@ -26,11 +26,11 @@ namespace
 	t_external_string const k_text_full_screen("full_screen");
 	t_external_string const k_text_quick_combat("options_quick_combat.misc");
 	t_external_string const k_text_show_coordinates("options_show_coordinates.misc");
-	t_external_string const k_text_army_reminder("options_army_reminder.misc");
+	t_external_string const k_text_move_army_reminder("options_army_reminder.misc");
 	t_external_string const k_text_movement_path("options_movement_path.misc");
 	t_external_string const k_text_options_title("options_title.misc");
 	t_external_string const k_text_right_options("options_right_options.misc");
-	t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
+	t_external_string const k_text_show_adventure_animations("options_adventure_animations.misc");
 }
 
 static int const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
@@ -45,7 +45,7 @@ t_options_dialog::t_options_dialog(t_window* parent)
 	m_resolution = t_window::get_main_window()->get_width();
 	m_quick_combat = use_quick_combat();
 	m_show_coordinates = show_adventure_coordinates();
-	m_army_movement_reminder = army_movement_reminder();
+	m_move_army_reminder = army_movement_reminder();
 	m_show_move_path = show_move_path();
 	m_show_adventure_animations = show_adventure_animations();
 
@@ -107,7 +107,7 @@ void t_options_dialog::create_checkboxes()
 	set_help(button, help, "coordinates");
 
 	handler = bound_handler(*this, &t_options_dialog::move_army_reminder_clicked);
-	button = add_checkbox("army_reminder", handler, m_army_movement_reminder, k_text_army_reminder);
+	button = add_checkbox("army_reminder", handler, m_move_army_reminder, k_text_move_army_reminder);
 	set_help(button, help, "show_army_reminder");
 
 	handler = bound_handler(*this, &t_options_dialog::show_move_path_clicked);
@@ -115,7 +115,7 @@ void t_options_dialog::create_checkboxes()
 	set_help(button, help, "show_movement_path");
 
 	handler = bound_handler(*this, &t_options_dialog::adventure_animations_clicked);
-	button = add_checkbox("animation", handler, m_show_adventure_animations, k_text_adventure_animations);
+	button = add_checkbox("animation", handler, m_show_adventure_animations, k_text_show_adventure_animations);
 	set_help(button, help, "animation");
 }
 
@@ -175,7 +175,7 @@ void t_options_dialog::coordinates_clicked(t_button* button)
 
 void t_options_dialog::move_army_reminder_clicked(t_button* button)
 {
-	m_army_movement_reminder = button->is_pressed();
+	m_move_army_reminder = button->is_pressed();
 }
 
 void t_options_dialog::show_move_path_clicked(t_button* button)
@@ -214,6 +214,6 @@ void t_options_dialog::ok_clicked(t_button* button)
 	set_show_adventure_animations(m_show_adventure_animations);
 	set_show_adventure_coordinates(m_show_coordinates);
 	set_show_move_path(m_show_move_path);
-	set_army_movement_reminder(m_army_movement_reminder);
+	set_army_movement_reminder(m_move_army_reminder);
 	t_dialog_options_base::ok_clicked(button);
 }

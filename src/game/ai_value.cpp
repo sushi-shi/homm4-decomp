@@ -90,7 +90,8 @@ bool ai_is_hero_ranged(t_hero const* hero)
 bool player_can_afford(t_creature_array const* army, int gold)
 {
 	t_player const* player = army->get_owner();
-	assert(player != 0);
+
+	assert(player != NULL);
 
 	t_material_array const& funds = player->get_funds();
 
@@ -375,7 +376,7 @@ inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 // leadership so far, and the divisions by 20 leave nothing of offense and defense.
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead)
 {
-	assert(army != 0);
+	assert(army != NULL);
 
 	float result = 0;
 
@@ -391,7 +392,7 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || (hero->is_dead() && !including_dead))
+		if (hero == NULL || (hero->is_dead() && !including_dead))
 			continue;
 
 		t_skill_mastery offense = hero->get_skill(k_skill_offense);
@@ -497,7 +498,7 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 {
 	t_abstract_town* town = hero->get_nobility_town();
 
-	if (town == 0)
+	if (town == NULL)
 		return 0;
 
 	float           experience = 0;
@@ -621,7 +622,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_array const* army, bool including_related)
 {
-	assert(hero != 0);
+	assert(hero != NULL);
 	if (!hero->can_learn(skill) || skill.mastery <= hero->get_skill(skill.type))
 		return 0;
 
@@ -763,7 +764,7 @@ float ai_average_skill_value(float cost, t_skill_type first, t_skill_type last, 
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || (object != 0 && hero->has_visited(*object)))
+		if (hero == NULL || (object != NULL && hero->has_visited(*object)))
 			continue;
 
 		float sum = 0;
@@ -800,7 +801,7 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || (object != 0 && hero->has_visited(*object)))
+		if (hero == NULL || (object != NULL && hero->has_visited(*object)))
 			continue;
 
 		float sum = 0;
@@ -832,7 +833,7 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_skill_type first, t_skill_type last,
                                            t_creature_array const* army, t_single_use_object const* object)
 {
-	assert(hero != 0);
+	assert(hero != NULL);
 
 	float sum = 0;
 	int   count = 0;
@@ -866,7 +867,7 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			for (t_skill_type type = first; type <= last; enum_incr(type))
 			{
@@ -908,8 +909,8 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit
-		    || (object != 0 && hero->has_visited(*object)))
+		if (hero == NULL || hero->get_primary_skill_count() >= k_primary_skill_limit
+		    || (object != NULL && hero->has_visited(*object)))
 			continue;
 
 		int   count = 0;
@@ -961,7 +962,7 @@ float ai_value_of_evil_hour(t_hero const* hero, t_creature_array const* army, fl
 		{
 			float stack_value = stack.ai_value();
 
-			if (stack.get_const_creature() != 0)
+			if (stack.get_const_creature() != NULL)
 				stack_value *= modifier + 1.0f;
 			loss += stack_value * 0.2f;
 		}
@@ -982,7 +983,7 @@ float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)
 		t_town_type             alignment = stack.get_alignment(); // Never read
 		float                   value = stack.ai_value();
 
-		if (stack.get_const_creature() != 0)
+		if (stack.get_const_creature() != NULL)
 			value *= modifier + 1.0f;
 		if (stack.get_alignment() == k_town_life)
 			result += value * factor;
@@ -1002,7 +1003,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 		t_town_type             alignment = stack.get_alignment();
 		float                   value = stack.ai_value();
 
-		if (stack.get_const_creature() != 0)
+		if (stack.get_const_creature() != NULL)
 			value *= modifier + 1.0f;
 		if (alignment == k_town_life || alignment == k_town_nature)
 		{
@@ -1092,7 +1093,7 @@ float ai_value_of_augmented_attack_spell(t_hero const* hero, t_creature_array co
 float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
 	int                     most_hit_points = 0;
-	t_creature_stack const* best = 0;
+	t_creature_stack const* best = NULL;
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1282,7 +1283,7 @@ float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_arra
 	float                   total;
 	t_creature_stack const* stack = army->ai_get_most_powerful(best, total);
 
-	if (stack == 0)
+	if (stack == NULL)
 		return 0;
 	switch (spell)
 	{
@@ -1417,7 +1418,7 @@ t_artifact_value_query::t_artifact_value_query(t_creature_array const* army, t_c
 	artifact = get_default_artifact(type);
 }
 
-t_artifact_value_query::t_artifact_value_query() : army(0), stack(0), replaced_value(0), is_rejected(false), value(0)
+t_artifact_value_query::t_artifact_value_query() : army(NULL), stack(NULL), replaced_value(0), is_rejected(false), value(0)
 {
 }
 
@@ -1477,18 +1478,18 @@ protected:
 };
 
 t_artifact_value_visitor::t_artifact_value_visitor(t_creature_stack const* stack, t_creature_array const* army)
-	: m_army(army), m_stack(stack), m_player(0), m_value(0)
+	: m_army(army), m_stack(stack), m_player(NULL), m_value(0)
 {
-	assert(m_army != 0 && m_stack != 0);
+	assert(m_army != NULL && m_stack != NULL);
 	m_player = m_army->get_owner();
-	assert(m_player != 0);
+	assert(m_player != NULL);
 }
 
 bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 	switch (effect.get_ability())
 	{
@@ -1543,7 +1544,7 @@ bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	t_artifact_target target = effect.get_target();
@@ -1587,7 +1588,7 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	int  bonuses = hero->get_level() / effect.get_levels_per_bonus();
@@ -1657,7 +1658,7 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	t_artifact_target target = effect.get_target(); // Never read
@@ -1712,7 +1713,7 @@ bool t_artifact_value_visitor::visit_spell(t_artifact_prop::t_single_spell& effe
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	float value = ai_value_of_spell(hero, effect.get_spell(), m_army, true);
@@ -1728,7 +1729,7 @@ bool t_artifact_value_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 
 	float damage = ai_get_spell_damage(effect.get_spell(), hero);
@@ -1744,7 +1745,7 @@ bool t_artifact_value_visitor::visit_spell_charges(t_artifact_prop::t_spell_char
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 	m_value += ai_value_of_spell(hero, effect.get_spell(), m_army, true);
 	return false;
@@ -1765,7 +1766,7 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 {
 	t_hero const* hero = m_stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return false;
 	switch (effect.get_effect())
 	{
@@ -1843,7 +1844,7 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 {
 	t_hero const* hero = query.stack->get_const_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return 0;
 
 	t_artifact_value_visitor visitor(query.stack, query.army);
@@ -1974,7 +1975,7 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		t_artifact_value_query artifact_query(&army, hero, type);
@@ -2008,7 +2009,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		artifacts.pop_back();
 
 		float                  best_value = 0;
-		t_creature_stack*      best_stack = 0;
+		t_creature_stack*      best_stack = NULL;
 		t_artifact_value_query best_query;
 
 		for (int i = 0; i < t_creature_array::k_size; i++)
@@ -2021,7 +2022,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 			t_artifact_value_query query(&army, &stack, next_artifact.get_icon());
 			float                  value = ai_value_of_artifact(query);
 
-			if (best_value < value || best_stack == 0)
+			if (best_value < value || best_stack == NULL)
 			{
 				best_stack = &stack;
 				best_query = query;
@@ -2042,21 +2043,21 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_hero* hero = best_stack->get_hero();
 
 		// It is always the first artifact that goes into the backpack.
-		if (hero != 0 && next_artifact.get_slot() != k_artifact_slot_none
+		if (hero != NULL && next_artifact.get_slot() != k_artifact_slot_none
 		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{
 			if (!hero->equip(next_artifact))
-				best_stack->add_to_backpack(artifact, 32000);
+				best_stack->add_to_backpack(artifact, k_front_of_backpack);
 		}
 		else
-			best_stack->add_to_backpack(artifact, 32000);
+			best_stack->add_to_backpack(artifact, k_front_of_backpack);
 	}
 
-	t_creature_stack* strongest = 0;
+	t_creature_stack* strongest = NULL;
 
 	while (!artifacts.empty())
 	{
-		if (strongest == 0)
+		if (strongest == NULL)
 		{
 			float best_value = 0;
 
@@ -2070,10 +2071,10 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 					strongest = &army[i];
 				}
 			}
-			if (strongest == 0)
+			if (strongest == NULL)
 				return result;
 		}
-		strongest->add_to_backpack(artifacts.back(), 32000);
+		strongest->add_to_backpack(artifacts.back(), k_front_of_backpack);
 		artifacts.pop_back();
 	}
 	return result;

@@ -8,6 +8,7 @@
 #include "enum_operators.h"
 #include "isometric_map.h"
 #include "map_point_2d_list.h"
+#include "map_version.h"
 #include "metatile_map.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
@@ -15,7 +16,6 @@
 
 static int const k_tile_height = 32;
 static int const k_file_version = 0;
-static int const k_tile_version = 4; // of t_abstract_tile
 static int const k_river_height = 30;
 
 namespace
@@ -422,7 +422,7 @@ bool t_battlefield_terrain_map::write(std::streambuf& stream) const
 	int            count;
 
 	put<short>(stream, k_file_version);
-	put<short>(stream, k_tile_version);
+	put<short>(stream, k_current_tile_version);
 	for (point.row = 0; point.row < size; point.row++)
 	{
 		point.column = get_tile_row_start(point.row);

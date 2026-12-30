@@ -13,7 +13,7 @@ namespace
 // Never called: only the editor calls it.
 std::string get_town_type_name(t_town_type type)
 {
-	static std::string const s_town_type_names[k_town_type_count] = {
+	static std::string const names[k_town_type_count] = {
 		t_external_string("Haven.town").get(),
 		t_external_string("Academy.town").get(),
 		t_external_string("Necropolis.town").get(),
@@ -22,12 +22,12 @@ std::string get_town_type_name(t_town_type type)
 		t_external_string("Stronghold.town").get(),
 	};
 
-	return s_town_type_names[type];
+	return names[type];
 }
 
 std::string get_alignment_name(t_town_type type)
 {
-	static std::string const s_alignment_names[k_town_type_count] = {
+	static std::string const names[k_town_type_count] = {
 		t_external_string("Life.town").get(),
 		t_external_string("Order.town").get(),
 		t_external_string("Death.town").get(),
@@ -36,7 +36,7 @@ std::string get_alignment_name(t_town_type type)
 		t_external_string("Might.town").get(),
 	};
 
-	return s_alignment_names[type];
+	return names[type];
 }
 
 t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size)

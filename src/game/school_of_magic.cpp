@@ -15,6 +15,7 @@
 #include "player.h"
 // Ours, not proven: the place of this line among the others.
 #include "school_of_magic.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -25,8 +26,6 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_school_of_magic_subtype = 2;
-	int const k_school_of_war_subtype = 3;
 	int const k_map_version = 1;
 	int const k_version = 2;
 
@@ -66,7 +65,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 		{
 			t_hero* hero = (*army)[i].get_hero();
 
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			if (!player_can_afford(army, price))
 				break;
@@ -99,7 +98,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	{
 		hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -276,7 +275,7 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		float first_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_first_skill, k_mastery_basic), k_price, &army,

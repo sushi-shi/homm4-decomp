@@ -47,7 +47,7 @@ t_counted_ptr<t_obelisk_reward> t_obelisk_reward::read(std::streambuf& stream)
 	int                             version;
 	t_counted_ptr<t_obelisk_reward> result = common_read(stream, version);
 
-	if (result.get() != 0 && !result->read_data(stream, version))
+	if (result.get() != NULL && !result->read_data(stream, version))
 		return t_counted_ptr<t_obelisk_reward>();
 	return result;
 }
@@ -65,7 +65,7 @@ t_counted_ptr<t_obelisk_reward> t_obelisk_reward::read_from_map(std::streambuf& 
 	int                             version;
 	t_counted_ptr<t_obelisk_reward> result = common_read(stream, version);
 
-	if (result.get() != 0 && !result->read_data_from_map(stream, version))
+	if (result.get() != NULL && !result->read_data_from_map(stream, version))
 		return t_counted_ptr<t_obelisk_reward>();
 	return result;
 }

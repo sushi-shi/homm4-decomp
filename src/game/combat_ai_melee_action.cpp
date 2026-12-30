@@ -26,7 +26,7 @@ static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
-	t_abstract_combat_object* result = 0;
+	t_abstract_combat_object* result = NULL;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -39,11 +39,11 @@ static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const
 
 			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
 
-			if (object == 0)
+			if (object == NULL)
 				continue;
 			if (object->get_attackable_object()->belongs_to(creature.get_controller()))
 				continue;
-			if (dynamic_cast<t_combat_creature*>(object) != 0)
+			if (dynamic_cast<t_combat_creature*>(object) != NULL)
 				continue;
 			result = object;
 		}
@@ -104,7 +104,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 	while (i--)
 	{
 		obstacle = get_attackable_obstacle(creature, path[i]);
-		if (obstacle != 0)
+		if (obstacle != NULL)
 		{
 			t_attackable_object& object = *obstacle->get_attackable_object();
 			int                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
@@ -402,7 +402,7 @@ static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat
 		angle = angles.get_farthest();
 	else
 		angle = angles.get_closest();
-	if (angle == 0)
+	if (angle == NULL)
 		return false;
 	attack(battlefield, &obstacle, *angle);
 	return true;
@@ -538,7 +538,7 @@ static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& 
 
 		t_combat_ai_melee_action* action = other->get_melee_action();
 
-		if (action == 0)
+		if (action == NULL)
 			continue;
 
 		t_map_point_2d position = action->get_attack_angle().position;
@@ -647,12 +647,12 @@ static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d co
 
 			t_abstract_combat_object* object = battlefield.get_cell(point).get_attackable_object();
 
-			if (object == 0)
+			if (object == NULL)
 				continue;
 
 			t_combat_creature* other = dynamic_cast<t_combat_creature*>(object);
 
-			if (other == 0)
+			if (other == NULL)
 				continue;
 			if (other == &creature)
 				continue;
@@ -704,7 +704,7 @@ void t_combat_ai_melee_action::perform_action()
 	{
 		if (m_is_obstructed)
 		{
-			if (m_obstacle != 0)
+			if (m_obstacle != NULL)
 			{
 				if (attack_obstacle(actor, *m_obstacle))
 					return;
@@ -783,7 +783,7 @@ static int get_move_time(int distance, t_combat_creature const& creature)
 	return turns;
 }
 
-// Returns 0 if there is nothing to do against the target.
+// Returns NULL if there is nothing to do against the target.
 static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_creature* target, t_combat_ai const& ai,
                                                                      bool stay_in_castle)
 {
@@ -796,7 +796,7 @@ static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_cr
 	if (angles.empty())
 	{
 		if (stay_in_castle && !battlefield.is_in_castle(target->get_cell_position()))
-			return 0;
+			return NULL;
 		return new t_combat_ai_melee_action(battlefield, target, angle, true);
 	}
 	angle = *angles.get_closest();
@@ -804,7 +804,7 @@ static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_cr
 	int turns = get_move_time(angle.path_cost, actor);
 
 	if (stay_in_castle && !battlefield.is_in_castle(angle.position))
-		return 0;
+		return NULL;
 	if (turns > 1)
 		return new t_combat_ai_melee_action(battlefield, target, angle, false);
 
@@ -818,7 +818,7 @@ static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_cr
 		if (iter->path_cost > movement)
 			continue;
 		action = new t_combat_ai_melee_action(battlefield, target, *iter, false);
-		if (best == 0 || action->get_weight(ai) > best->get_weight(ai))
+		if (best == NULL || action->get_weight(ai) > best->get_weight(ai))
 			best = action;
 	}
 	return best;
@@ -875,9 +875,9 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_a
 		if (target->is_active(k_spell_sanctuary))
 			continue;
 		action = generate_melee_action(target, ai, stay_in_castle);
-		if (action == 0)
+		if (action == NULL)
 			continue;
-		if (best == 0 || less_than(*best, *action, ai))
+		if (best == NULL || less_than(*best, *action, ai))
 			best = action;
 	}
 	return best;

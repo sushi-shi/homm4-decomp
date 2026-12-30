@@ -24,7 +24,7 @@ private:
 	bool                  m_has_custom_garrison;
 	bool                  m_has_custom_school_skills;
 	t_linkage_data        m_linkage_data; // whose alignment the town gets
-	t_skill_set           m_allowed_skills;
+	t_skill_set           m_potential_skills;
 	t_skill_set           m_required_skills;
 	t_counted_ptr<t_town> m_town;
 };

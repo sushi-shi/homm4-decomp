@@ -819,6 +819,18 @@ unsigned long __fastcall _shi_getCurrentThreadID(void)
 	return GetCurrentThreadId();
 }
 
+/*
+ * Dropped: nothing in the programs calls it.
+ *
+ * The game's library has it, too.
+ */
+#ifdef SHI_MFC
+void __fastcall shi_sysYield(void)
+{
+	Sleep(0);
+}
+#endif
+
 int __cdecl shi_isNT(void)
 {
 	static unsigned long version = 0;

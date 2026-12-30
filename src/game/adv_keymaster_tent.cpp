@@ -37,7 +37,7 @@ void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const&
 	t_player*         player = army->get_owner();
 	std::string       text;
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	t_sound_cache music = get_music_playing();
@@ -60,7 +60,7 @@ void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const&
 	if (player->is_computer())
 		return;
 
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->set_text(get_text("Initial"));
 	dialog->add_ok_button();
@@ -75,12 +75,12 @@ std::string t_adv_keymaster_tent::get_balloon_help() const
 	t_adventure_frame* frame = get_adventure_frame();
 	t_army const*      army = frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return text;
 
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return text;
 	if (player->has_key(get_guard_color()))
 	{

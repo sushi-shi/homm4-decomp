@@ -20,7 +20,7 @@
 
 namespace
 {
-	t_bitmap_group_cache const g_town_graph("town.graph");
+	t_bitmap_group_cache const k_town_graph("town.graph");
 
 	int const k_small_size = 89;
 	int const k_large_size = 140;
@@ -49,7 +49,7 @@ namespace
 
 t_adv_object_list_image::t_adv_object_list_image(t_mode mode)
 {
-	m_bars = g_town_graph.get();
+	m_bars = k_town_graph.get();
 	m_mode = mode;
 }
 
@@ -65,7 +65,7 @@ void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int te
 t_micro_map_renderer& t_adv_object_list_image::get_map_renderer(t_adventure_map const& map, int team,
                                                                 t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame)
 {
-	if (m_renderer.get() == 0)
+	if (m_renderer.get() == NULL)
 		create_renderer(map, team, size, frame);
 	return *m_renderer;
 }
@@ -109,7 +109,7 @@ void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_na
 
 t_image_buffer const& t_adv_object_list_image::get_bitmap()
 {
-	if (m_bitmap.get_bitmap() == 0)
+	if (m_bitmap.get_bitmap() == NULL)
 	{
 		t_bitmap_layer const* background = m_thumbnail->find(k_terrain_keyword[m_terrain]);
 
@@ -120,12 +120,12 @@ t_image_buffer const& t_adv_object_list_image::get_bitmap()
 
 		background->draw_to(bitmap);
 		layer = m_thumbnail->find(m_layer_name);
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(bitmap);
 
 		t_town* town = dynamic_cast<t_town*>(m_object.get());
 
-		if (town != 0)
+		if (town != NULL)
 		{
 			m_buildings = town->get_buildings();
 			draw_bar("misc", "misc", town, k_misc_buildings, ELEMENTS_OF(k_misc_buildings), 100);
@@ -142,7 +142,7 @@ void t_adv_object_list_image::set_dwelling(t_adv_dwelling* dwelling)
 	if (m_object.get() != dwelling)
 	{
 		m_bitmap = t_image_buffer();
-		m_renderer = 0;
+		m_renderer = NULL;
 		m_object = dwelling;
 		m_layer_name = get_keyword(dwelling->get_creature_type());
 
@@ -180,7 +180,7 @@ void t_adv_object_list_image::set_town(t_town* town)
 	}
 	if (m_object.get() != town)
 	{
-		m_renderer = 0;
+		m_renderer = NULL;
 		m_object = town;
 		m_thumbnail = get_town_thumbnail(town->get_type(), m_mode == k_mode_small ? k_small_size : k_large_size);
 		m_terrain = get_basic_terrain(town->get_terrain());

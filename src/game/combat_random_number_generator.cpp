@@ -34,7 +34,7 @@ t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_
 // ((2 * 44 + 3) * 20 + 7) * 20 + 5 = 36545. So the order in which the numbers are asked for does
 // not matter. To come to a place the generator runs from the start; the seed after every 128
 // numbers is kept, so that the next time it has at most 127 to go.
-int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose)
+int t_combat_random_number_generator::operator()(int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	unsigned int id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
 
@@ -81,7 +81,7 @@ void t_combat_random_number_generator::set_seed(long seed)
 	m_seeds.clear();
 }
 
-double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, int purpose)
+double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	double div = (*this)(id_1, id_2, purpose) / 32767.0;
 

@@ -140,7 +140,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	for (index = allied_count; index < ELEMENTS_OF(m_flag_colors); index++)
 	{
 		m_flag_colors[index] = k_player_none;
-		m_flag_buttons[index] = 0;
+		m_flag_buttons[index] = NULL;
 	}
 
 	t_handler_1<t_button*> handler;
@@ -201,8 +201,8 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_amount_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 	m_amount_text->set_justification(k_justify_center);
 	m_amount_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	flag_clicked(0, 0);
-	material_clicked(0, 0);
+	flag_clicked(NULL, 0);
+	material_clicked(NULL, 0);
 	m_amount_text->set_text("0");
 	show_material_amount();
 
@@ -242,7 +242,7 @@ void t_dialog_kingdom_trade::flag_clicked(t_button* button, int number)
 
 	t_player* player = m_frame->get_map()->get_player(m_flag_colors[number]);
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 	m_selected_flag = number;
 	m_receiver = player;
@@ -284,7 +284,7 @@ void t_dialog_kingdom_trade::close_click(t_button* button)
 void t_dialog_kingdom_trade::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 void t_dialog_kingdom_trade::on_materials_changed()

@@ -24,7 +24,7 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-static int const k_price = 2000;
+static int const k_cost = 2000;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.school_of_magic");
 
@@ -64,8 +64,8 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 
 	m_player = army->get_owner();
 	m_object = &object;
-	m_price = 0;
-	m_funds = m_player->get_funds()[k_gold];
+	m_cost = 0;
+	m_gold = m_player->get_funds()[k_gold];
 	m_skills[0] = first_skill;
 	m_skills[1] = second_skill;
 	m_skill_index = 0;
@@ -99,10 +99,10 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
-	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
+	m_cost_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_cost),
 	                                   t_pixel_24(0, 0, 0));
-	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_price_window->set_justification(k_justify_center);
+	m_cost_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	m_cost_window->set_justification(k_justify_center);
 
 	t_skill                skill;
 	t_handler_1<t_button*> handler;
@@ -154,13 +154,13 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
-	choose_skill(0, 0);
-	hero_selection_change(0, 0);
+	choose_skill(NULL, 0);
+	hero_selection_change(NULL, NULL);
 }
 
 void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 {
-	if (button != 0)
+	if (button != NULL)
 	{
 		if (!button->is_pressed())
 			return;
@@ -168,7 +168,7 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 	else
 		m_skill_buttons.select(index);
 	m_skill_index = index;
-	m_price = 0;
+	m_cost = 0;
 
 	std::string rejected_text = m_object->get_text("help.rejected");
 
@@ -194,9 +194,9 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 		m_hero_window->enable(i, true);
 		m_hero_window->set_help_text(i, hero->get_name(false));
 		if (m_hero_window->is_selected(i))
-			m_price += k_price;
+			m_cost += k_cost;
 	}
-	m_price_window->set_text(format_string("%i", m_price));
+	m_cost_window->set_text(format_string("%i", m_cost));
 	m_hero_window->select_all();
 }
 
@@ -218,36 +218,36 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 			has_learned = true;
 		}
 	}
-	m_player->spend(k_gold, m_price);
-	m_funds = m_player->get_funds()[k_gold];
+	m_player->spend(k_gold, m_cost);
+	m_gold = m_player->get_funds()[k_gold];
 	if (has_learned)
 	{
 		std::string text = replace_keywords(m_object->get_text("paid"), "%skill_name", get_name(skill));
 
 		display_skill(skill, this, heroes, text);
 	}
-	choose_skill(0, m_skill_index);
+	choose_skill(NULL, m_skill_index);
 }
 
 void t_dialog_school_of_magic::hero_selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	m_price = 0;
+	m_cost = 0;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
 		{
 			t_hero* hero = m_hero_window->get_creature(i)->get_hero(); // Never read
 
-			m_price += k_price;
+			m_cost += k_cost;
 		}
 	}
-	m_price_window->set_text(format_string("%i", m_price));
-	if (m_price > m_funds || m_price == 0)
+	m_cost_window->set_text(format_string("%i", m_cost));
+	if (m_cost > m_gold || m_cost == 0)
 	{
 		m_buy_button->enable(false);
-		if (m_price > m_funds)
+		if (m_cost > m_gold)
 			m_buy_button->set_help_balloon_text(m_object->get_text("help.denied"));
-		else if (m_price == 0)
+		else if (m_cost == 0)
 			m_buy_button->set_help_balloon_text("");
 	}
 	else
@@ -266,5 +266,5 @@ void t_dialog_school_of_magic::close_clicked(t_button* button)
 void t_dialog_school_of_magic::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }

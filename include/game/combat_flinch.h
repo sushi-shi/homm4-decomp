@@ -31,7 +31,7 @@ protected:
 	struct t_flincher
 	{
 		t_counted_ptr<t_abstract_combat_object> m_object;
-		bool                                    m_only_check_robe;
+		bool                                    m_only_check_robe; // it neither flinches nor takes damage now
 	};
 	typedef std::list<t_flincher> t_flincher_list;
 

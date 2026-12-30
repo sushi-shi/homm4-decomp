@@ -76,21 +76,21 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_health_text = create_text("creature_health", "health_text", k_text_hit_points, 0);
 	m_damage_text = create_text("creature_damage", "damage_text", k_text_damage, 0);
 	m_movement_text = create_text("creature_move", "move_text", k_text_movement, 12);
-	m_spell_points_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
+	m_mana_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
 
 	t_screen_point position; // Unused
 
 	layer = bitmaps->find("morale");
-	if (layer == 0)
-		m_morale_icon = 0;
+	if (layer == NULL)
+		m_morale_icon = NULL;
 	else
 	{
 		m_morale_icon = new t_morale_icon_window(layer->get_rect() - origin, parent);
 		m_morale_icon->set_visible(false);
 	}
 	layer = bitmaps->find("luck");
-	if (layer == 0)
-		m_luck_icon = 0;
+	if (layer == NULL)
+		m_luck_icon = NULL;
 	else
 	{
 		m_luck_icon = new t_luck_icon_window(layer->get_rect() - origin, parent);
@@ -99,13 +99,13 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	for (i = 0; i < k_skill_icon_count; i++)
 	{
 		layer = bitmaps->find(format_string("creature_skill_%i", i + 1));
-		if (layer == 0)
-			m_skill_icons[i] = 0;
+		if (layer == NULL)
+			m_skill_icons[i] = NULL;
 		else
 			m_skill_icons[i] = new t_skill_icon(t_skill(), layer->get_rect() - icon_origin, icon_parent);
 	}
 	layer = bitmaps->find("creature icon holders");
-	if (layer != 0)
+	if (layer != NULL)
 		window = new t_bitmap_layer_window(layer, -icon_origin, icon_parent);
 }
 
@@ -119,27 +119,27 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	t_creature_array* army = window->get_army();
 
 	if (slot < 0)
-		army = 0;
-	if (army != 0 && (*army)[slot].get_number() == 0)
-		army = 0;
-	if (m_name_text == 0)
+		army = NULL;
+	if (army != NULL && (*army)[slot].get_number() == 0)
+		army = NULL;
+	if (m_name_text == NULL)
 		return;
 
 	int i;
 
-	m_name_text->set_visible(army != 0);
-	m_class_text->set_visible(army != 0);
-	m_health_text->set_visible(army != 0);
+	m_name_text->set_visible(army != NULL);
+	m_class_text->set_visible(army != NULL);
+	m_health_text->set_visible(army != NULL);
 	m_health_text->set_center_horizontal();
-	m_damage_text->set_visible(army != 0);
+	m_damage_text->set_visible(army != NULL);
 	m_damage_text->set_center_horizontal();
-	m_movement_text->set_visible(army != 0);
+	m_movement_text->set_visible(army != NULL);
 	m_movement_text->set_center_horizontal();
-	m_spell_points_text->set_visible(army != 0);
-	m_spell_points_text->set_center_horizontal();
-	m_luck_icon->set_visible(army != 0);
-	m_morale_icon->set_visible(army != 0);
-	if (army == 0)
+	m_mana_text->set_visible(army != NULL);
+	m_mana_text->set_center_horizontal();
+	m_luck_icon->set_visible(army != NULL);
+	m_morale_icon->set_visible(army != NULL);
+	if (army == NULL)
 	{
 		for (i = 0; i < k_skill_icon_count; i++)
 			m_skill_icons[i]->set_skill(t_skill());
@@ -149,8 +149,8 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	t_creature_stack& stack = (*army)[slot];
 	t_hero const*     hero = stack.get_hero();
 
-	m_class_text->set_visible(hero != 0);
-	if (hero == 0)
+	m_class_text->set_visible(hero != NULL);
+	if (hero == NULL)
 	{
 		m_name_text->set_text(format_string("%i %s", stack.get_number(), stack.get_name(false).c_str()));
 		m_name_text->set_right_click_text(get_traits(stack.get_creature_type()).help_text);
@@ -176,11 +176,11 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_health_text->set_text(format_string("%i", stack.get_hit_points()));
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 
-	int maximum = army->get_max_movement(stack) / 100;
-	int movement = army->get_movement(stack) / 100;
+	int maximum = army->get_max_movement(stack) / k_basic_terrain_cost;
+	int movement = army->get_movement(stack) / k_basic_terrain_cost;
 
 	m_movement_text->set_text(format_string("%i / %i", movement, maximum));
-	m_spell_points_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
+	m_mana_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
 	m_morale_icon->set_creature(&stack, army);
 	m_morale_icon->update();
 	m_luck_icon->set_creature(&stack);
@@ -192,8 +192,8 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 	t_screen_rect         rect;
 	t_bitmap_layer const* layer = m_bitmaps->find(name);
 
-	if (layer == 0)
-		return 0;
+	if (layer == NULL)
+		return NULL;
 	rect = layer->get_rect() - m_origin;
 
 	int font_height;
@@ -213,7 +213,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 {
 	t_text_window* window = create_text(name, "", height);
 
-	if (window != 0)
+	if (window != NULL)
 		window->set_right_justified(true);
 
 	// Never read.

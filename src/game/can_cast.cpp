@@ -39,14 +39,14 @@ static t_external_string const k_text_are_peaceful("peaceful.are.spells");
 
 inline void set_help(std::string* help, std::string const& text)
 {
-	if (help != 0)
+	if (help != NULL)
 		*help = text;
 }
 
 inline void set_help(std::string* help, t_abstract_combat_creature const& creature, std::string const& singular,
                      std::string const& plural)
 {
-	if (help != 0)
+	if (help != NULL)
 	{
 		if (creature.get_number() == 1)
 			*help = singular;
@@ -62,8 +62,8 @@ bool check_song_of_peace(t_combat_creature const& caster, t_spell spell, std::st
 	if (!is_curse(spell) && !is_damage(spell))
 		return true;
 	set_help(help, caster, k_text_is_peaceful, k_text_are_peaceful);
-	if (help != 0)
-		*help = replace_spell_keywords(*help, caster, spell, 0);
+	if (help != NULL)
+		*help = replace_spell_keywords(*help, caster, spell, NULL);
 	return false;
 }
 
@@ -91,7 +91,7 @@ bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_a
 	int hit_points = target.get_hit_points();
 	int count = (power + hit_points - 1) / hit_points;
 
-	if (target.get_hero() != 0)
+	if (target.get_hero() != NULL)
 	{
 		set_help(help, k_text_cant_affect_heroes);
 		return false;
@@ -101,9 +101,9 @@ bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_a
 		set_help(help, k_text_too_strong);
 		return false;
 	}
-	if (help != 0)
+	if (help != NULL)
 	{
-		if (target.get_hero() == 0)
+		if (target.get_hero() == NULL)
 			*help = format_string("%i ", count) + target.get_name(false, count);
 		else
 			*help = target.get_name(false); // Unreachable
@@ -153,7 +153,7 @@ static t_external_string const k_text_have_no_spell_points("no_spell_points.have
 
 inline void protective_spell(std::string* help, t_spell spell, std::string const& text)
 {
-	if (help != 0)
+	if (help != NULL)
 	{
 		*help = text;
 		*help = replace_keywords(*help, "%Protective_spell", get_spell_name(spell));
@@ -218,7 +218,7 @@ static bool check_creature_type(t_spell spell, t_abstract_combat_creature const*
 {
 	if (target.has_ability(k_ability_spell_vulnerability))
 		return true;
-	if (caster != 0 && is_mind(spell) && caster->has_ability(k_ability_negate_mind_immunity))
+	if (caster != NULL && is_mind(spell) && caster->has_ability(k_ability_negate_mind_immunity))
 		return true;
 	if (!affects_mechanical(spell) && target.has_ability(k_ability_mechanical))
 	{
@@ -250,7 +250,7 @@ static bool check_protection(t_spell spell, t_abstract_combat_creature const* ca
 		return true;
 	if (target.has_artifact_immunity(spell, help))
 	{
-		if (help != 0)
+		if (help != NULL)
 			*help = replace_keywords(k_text_artifact_protection, "%an_artifact", *help);
 		return false;
 	}
@@ -347,7 +347,7 @@ inline bool check_bodies(t_abstract_combat_creature const& target, std::string* 
 inline bool check_divine_intervention(t_abstract_combat_creature const& target)
 {
 	if (target.get_number() == 0)
-		return target.get_hero() != 0;
+		return target.get_hero() != NULL;
 	if (target.get_wounds() == 0)
 	{
 		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -394,7 +394,7 @@ static bool check_steal_enchantment(t_combat_creature const& caster, t_combat_cr
 static bool check_holy_water(t_abstract_combat_creature const* caster, t_abstract_combat_creature const& target,
                              std::string* help)
 {
-	if (caster == 0)
+	if (caster == NULL)
 		return true;
 	if (caster->is_hostile(target))
 	{
@@ -444,7 +444,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 			protective_spell(help, k_spell_sacred_ground, k_text_spell_protects);
 			return false;
 		}
-		if (target.get_hero() != 0)
+		if (target.get_hero() != NULL)
 		{
 			set_help(help, k_text_cant_affect_heroes);
 			return false;
@@ -461,7 +461,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 			set_help(help, k_text_only_summoned);
 			return false;
 		}
-		if (caster != 0)
+		if (caster != NULL)
 		{
 			if (target.get_hit_points()
 			    > target.modify_spell_damage(caster, caster->get_spell_power(spell), spell))
@@ -520,7 +520,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		return check_divine_intervention(target);
 	case k_spell_divine_retribution:
 	case k_spell_holy_word:
-		if (target.get_hero() != 0)
+		if (target.get_hero() != NULL)
 		{
 			set_help(help, k_text_cant_affect_heroes);
 			return false;
@@ -582,7 +582,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		return check_holy_water(caster, target, help);
 	case k_spell_clone:
 	case k_spell_illusionary_ally:
-		if (caster == 0)
+		if (caster == NULL)
 			return true;
 		return check_illusion(*caster, spell, target, help);
 	case k_spell_life_drain:
@@ -634,7 +634,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		}
 		break;
 	case k_spell_sacrifice:
-		if (target.get_hero() != 0)
+		if (target.get_hero() != NULL)
 		{
 			set_help(help, k_text_cant_affect_heroes);
 			return false;
@@ -659,15 +659,15 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 static bool check_resistance(t_abstract_combat_creature const* caster, t_spell spell,
                              t_abstract_combat_creature const& target, std::string* help)
 {
-	if (caster != 0 && !caster->is_hostile(target))
+	if (caster != NULL && !caster->is_hostile(target))
 		return true;
 	if (target.has_ability(k_ability_spell_vulnerability))
 		return true;
-	if (caster != 0 && caster->has_ability(k_ability_ignore_magic_resistance)
+	if (caster != NULL && caster->has_ability(k_ability_ignore_magic_resistance)
 	    && !target.has_ability(k_ability_magic_immunity))
 		return true;
 	if (can_resist(spell) || is_damage(spell)
-	    || (can_resist_if_enemy(spell) && caster != 0
+	    || (can_resist_if_enemy(spell) && caster != NULL
 	        && caster->controlled_by(false) != target.controlled_by(false)))
 	{
 		if (target.get_magic_resistance(spell) >= 100)
@@ -696,7 +696,7 @@ static bool check_existing(t_abstract_combat_creature const* caster, t_spell spe
 	{
 		if (effect == k_spell_acid && target.get_number() == 0)
 			return true;
-		if (caster != 0 && caster->get_spell_power(effect) > target.get_effect_power(spell))
+		if (caster != NULL && caster->get_spell_power(effect) > target.get_effect_power(spell))
 			return true;
 		set_help(help, k_text_exists);
 		return false;
@@ -714,7 +714,7 @@ static bool can_affect_target(t_abstract_combat_creature const* caster, t_spell 
 	result = result && check_spell(caster, spell, target, help);
 	result = result && check_resistance(caster, spell, target, help);
 	result = result && check_existing(caster, spell, target, help);
-	if (caster != 0)
+	if (caster != NULL)
 		result = result && check_ownership(*caster, spell, target, help);
 	return result;
 }
@@ -734,7 +734,7 @@ static bool check_specific_spell(t_battlefield& battlefield, t_combat_creature c
 		return check_resurrection(battlefield, target, help);
 	case k_spell_steal_all_enchantments:
 	case k_spell_steal_enchantment:
-		if (caster != 0)
+		if (caster != NULL)
 			return check_steal_enchantment(*caster, target, help);
 		break;
 	}
@@ -763,17 +763,17 @@ static bool can_affect(t_combat_creature const* caster, t_spell spell, t_combat_
 
 bool can_affect_target(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target)
 {
-	return can_affect_target(&caster, spell, target, 0);
+	return can_affect_target(&caster, spell, target, NULL);
 }
 
 bool can_affect(t_spell spell, t_combat_creature const& target)
 {
-	return can_affect(0, spell, target, 0);
+	return can_affect(NULL, spell, target, NULL);
 }
 
 bool can_affect(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target)
 {
-	return can_affect(&caster, spell, target, 0);
+	return can_affect(&caster, spell, target, NULL);
 }
 
 static t_external_string const k_text_is_cowardly("cowardly.is.spells");
@@ -789,7 +789,7 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 	replacer.add_keyword("%the_caster", caster_name);
 	replacer.add_keyword("%the_casters", caster_name);
 	replacer.add_keyword("%spell_name", get_spell_name(spell));
-	if (target != 0)
+	if (target != NULL)
 	{
 		std::string target_name;
 
@@ -823,7 +823,7 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_comba
 {
 	if (can_see(caster, spell, target, help))
 		return true;
-	if (help != 0)
+	if (help != NULL)
 		*help = replace_spell_keywords(*help, caster, spell, &target);
 	return false;
 }
@@ -837,8 +837,8 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_map_p
 	if (battlefield.can_see_cell(caster, target))
 		return true;
 	set_help(help, k_text_cannot_see_cell);
-	if (help != 0)
-		*help = replace_spell_keywords(*help, caster, spell, 0);
+	if (help != NULL)
+		*help = replace_spell_keywords(*help, caster, spell, NULL);
 	return false;
 }
 
@@ -862,8 +862,8 @@ bool contains_enemies(t_combat_creature const& caster, t_spell spell, t_combat_c
 			break;
 		}
 	}
-	if (help != 0)
-		*help = replace_spell_keywords(*help, caster, spell, 0);
+	if (help != NULL)
+		*help = replace_spell_keywords(*help, caster, spell, NULL);
 	return result;
 }
 
@@ -892,14 +892,14 @@ static bool check_target_ownership(t_combat_creature const& caster, t_spell spel
 
 bool can_cast(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target, std::string* help)
 {
-	if (help != 0)
+	if (help != NULL)
 		*help = k_text_cast_on;
 
 	bool result = can_affect(&caster, spell, target, help);
 
 	result = result && check_target_ownership(caster, spell, target, help);
 	result = result && can_see(caster, spell, target, help);
-	if (help != 0)
+	if (help != NULL)
 		*help = replace_spell_keywords(*help, caster, spell, &target);
 	return result;
 }

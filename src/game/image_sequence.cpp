@@ -18,6 +18,8 @@ bool g_disable_frames_drwaing = false;
 
 namespace
 {
+int const k_version_with_sequence_type = 3; // and with the numbers of the base frame and its shadow
+int const k_version = k_version_with_sequence_type;
 
 enum t_layer_type
 {
@@ -388,7 +390,7 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 
 // Builds the sequence from the layers of a bitmap group. A layer whose name gives frame numbers
 // is the picture or the shadow of those frames; a layer whose name begins with "base_frame" or
-// "base_shadow" lies under all frames and makes the sequence one of type 2; any other layer is
+// "base_shadow" lies under all frames and makes the sequence one with a base; any other layer is
 // left out. It fails when two layers want to be the picture, or the shadow, of the same frame,
 // and when no layer names a frame.
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
@@ -398,7 +400,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	t_screen_rect                     base_shadow_rect;
 	t_screen_rect                     base_frame_rect;
 
-	m_sequence_type = 1;
+	m_sequence_type = k_sequence_simple;
 	m_base_frame = -1;
 	m_base_shadow = -1;
 	m_draw_base_frame = true;
@@ -452,7 +454,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 		{
 			if (memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
 			{
-				m_sequence_type = 2;
+				m_sequence_type = k_sequence_with_base;
 				m_base_shadow = layer_count;
 				new_frames.push_back(*layer);
 				layer_count++;
@@ -460,7 +462,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 			}
 			if (memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
 			{
-				m_sequence_type = 2;
+				m_sequence_type = k_sequence_with_base;
 				m_base_frame = layer_count;
 				new_frames.push_back(*layer);
 				layer_count++;
@@ -490,7 +492,7 @@ bool t_image_sequence_24::read(std::streambuf& stream)
 	try
 	{
 		version = get<unsigned short>(stream);
-		if (version >= 3)
+		if (version >= k_version_with_sequence_type)
 		{
 			m_sequence_type = get<unsigned short>(stream);
 			m_base_frame = get<short>(stream);
@@ -501,7 +503,7 @@ bool t_image_sequence_24::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	return read_version(stream, version, 0);
+	return read_version(stream, version, NULL);
 }
 
 bool t_image_sequence_24::read_version(std::streambuf& stream, int version, std::string* name)
@@ -525,7 +527,7 @@ bool t_image_sequence_24::read_version(std::streambuf& stream, int version, std:
 	if (!set_frames(frames))
 		return false;
 	set_offset(offset);
-	if (name != 0)
+	if (name != NULL)
 		new_name.swap(*name);
 	return true;
 }
@@ -535,7 +537,7 @@ bool t_image_sequence_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 3);
+		put<unsigned short>(stream, k_version);
 		put<unsigned short>(stream, m_sequence_type);
 		put<short>(stream, m_base_frame);
 		put<short>(stream, m_base_shadow);

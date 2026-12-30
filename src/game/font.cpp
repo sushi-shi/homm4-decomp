@@ -9,6 +9,13 @@
 #include "streambuf_operators.h"
 #include "string_vector.h"
 
+namespace
+{
+	// From here on the number is no version, but the first character and the height
+	// of a font that has none.
+	int const k_version_limit = 0x100;
+}
+
 char const t_resource_traits<t_font>::prefix[] = "font";
 char const t_resource_traits<t_font>::extension[] = "fnt";
 
@@ -73,20 +80,20 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	if (version == 0)
 	{
 		// The old fonts have only three colors.
-		unsigned char* ptr = m_data.begin();
+		unsigned char* pixel = m_data.begin();
 
-		while (ptr != m_data.end())
+		while (pixel != m_data.end())
 		{
-			switch (*ptr)
+			switch (*pixel)
 			{
 			case 1:
-				*ptr = 0xf;
+				*pixel = 0xf;
 				break;
 			case 2:
-				*ptr = 0xf0;
+				*pixel = 0xf0;
 				break;
 			}
-			ptr++;
+			pixel++;
 		}
 	}
 	return true;
@@ -106,15 +113,15 @@ bool t_font_bitmap::write(std::streambuf& stream) const
 t_font::t_font()
 {
 	m_character_count = 0;
-	m_characters = 0;
+	m_characters = NULL;
 }
 
 // Never called.
-t_font::t_font(int first_character, int height, int unknown_10, int base_line, int character_count)
+t_font::t_font(int first_character, int height, int max_character_width, int base_line, int character_count)
 {
 	m_first_character = first_character;
 	m_height = height;
-	m_unknown_10 = unknown_10;
+	m_max_character_width = max_character_width;
 	m_base_line = base_line;
 	m_characters = new t_font_bitmap[character_count];
 	m_character_count = character_count;
@@ -122,7 +129,7 @@ t_font::t_font(int first_character, int height, int unknown_10, int base_line, i
 
 t_font::~t_font()
 {
-	if (m_characters != 0)
+	if (m_characters != NULL)
 		delete[] m_characters;
 }
 
@@ -198,9 +205,7 @@ bool t_font::read(std::streambuf& stream)
 {
 	int version = get<unsigned short>(stream);
 
-	// The old fonts have no number of the version: they begin with the first
-	// character and the height.
-	if (version >= 0x100)
+	if (version >= k_version_limit)
 	{
 		m_first_character = version & 0xff;
 		m_height = version >> 8;
@@ -211,16 +216,16 @@ bool t_font::read(std::streambuf& stream)
 		m_first_character = stream.sbumpc();
 		m_height = stream.sbumpc();
 	}
-	m_unknown_10 = stream.sbumpc();
+	m_max_character_width = stream.sbumpc();
 	m_base_line = stream.sbumpc();
 	m_character_count = stream.sbumpc();
 
 	// Retail bug: this frees an array as if it were one object. The game reads each font once, so
 	// that it never gets here.
-	if (m_characters != 0)
+	if (m_characters != NULL)
 		delete m_characters;
 	m_characters = new t_font_bitmap[m_character_count];
-	if (m_characters == 0)
+	if (m_characters == NULL)
 		return false;
 
 	for (int i = 0; i < m_character_count; i++)
@@ -237,7 +242,7 @@ bool t_font::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 1);
 	stream.sputc(m_first_character);
 	stream.sputc(m_height);
-	stream.sputc(m_unknown_10);
+	stream.sputc(m_max_character_width);
 	stream.sputc(m_base_line);
 	stream.sputc(m_character_count);
 	for (int i = 0; i < m_character_count; i++)

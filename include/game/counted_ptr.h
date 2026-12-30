@@ -9,7 +9,7 @@ class t_counted_ptr_base
 {
 public:
 	t_counted_ptr_base()
-		: m_object(0)
+		: m_object(NULL)
 	{
 	}
 	t_counted_ptr_base(t_counted_object const* object)
@@ -66,7 +66,7 @@ public:
 	}
 	bool operator!() const
 	{
-		return m_object == 0;
+		return m_object == NULL;
 	}
 
 protected:

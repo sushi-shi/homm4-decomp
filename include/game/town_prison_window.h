@@ -38,12 +38,12 @@ private:
 	t_cached_ptr<t_bitmap_group>        m_banners;
 	int                                 m_first_prisoner; // the one in the first frame
 	std::vector<t_bitmap_layer_window*> m_unknown_e4;     // Unused: the constructor shows it, nothing names it
-	t_bitmap_layer_window*              m_banner; // Never read: it never gets an image
-	t_text_window*                      m_name;
-	t_text_window*                      m_class;
-	t_text_window*                      m_level;
-	t_bitmap_layer_window*              m_flag;
-	t_bitmap_layer_window*              m_portrait;
+	t_bitmap_layer_window*              m_hero_banner; // Never read: it never gets an image
+	t_text_window*                      m_hero_name;
+	t_text_window*                      m_hero_class;
+	t_text_window*                      m_hero_level;
+	t_bitmap_layer_window*              m_hero_flag;
+	t_bitmap_layer_window*              m_hero_portrait;
 	std::vector<t_bitmap_layer_window*> m_rings;
 	std::vector<t_window*>              m_flags; // for every prisoner
 	std::vector<t_bitmap_layer_window*> m_highlights;

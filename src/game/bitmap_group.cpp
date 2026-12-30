@@ -58,41 +58,41 @@ t_iterator binary_find(t_iterator first, int count, t_key key, t_compare is_less
 // Never called. Layers without a width do not count.
 t_screen_rect t_bitmap_group_24::get_rect() const
 {
-	const_iterator ptr = begin();
+	const_iterator layer = begin();
 	t_screen_rect  result(0, 0, 0, 0);
 
-	while (ptr != end())
+	while (layer != end())
 	{
 		if (result.width() == 0)
-			result = ptr->get_rect();
-		else if (ptr->get_rect().width() != 0)
-			result = get_extent(result, ptr->get_rect());
-		ptr++;
+			result = layer->get_rect();
+		else if (layer->get_rect().width() != 0)
+			result = get_extent(result, layer->get_rect());
+		layer++;
 	}
 	return result;
 }
 
 void t_bitmap_group_24::offset(t_screen_point distance)
 {
-	iterator ptr = begin();
+	iterator layer = begin();
 
-	while (ptr != end())
+	while (layer != end())
 	{
-		ptr->offset(distance);
-		ptr++;
+		layer->offset(distance);
+		layer++;
 	}
 }
 
 bool t_bitmap_group_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	iterator ptr;
+	iterator layer;
 
 	resize(get<unsigned short>(stream));
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment(2);
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (layer = begin(); layer != end(); layer++)
 	{
-		if (!ptr->read(stream, handler))
+		if (!layer->read(stream, handler))
 			return false;
 	}
 	std::sort(begin(), end(), t_sort_by_name());
@@ -102,12 +102,12 @@ bool t_bitmap_group_24::read(std::streambuf& stream, t_progress_handler* handler
 // Never called.
 bool t_bitmap_group_24::write(std::streambuf& stream) const
 {
-	const_iterator ptr;
+	const_iterator layer;
 
 	put<unsigned short>(stream, size());
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (layer = begin(); layer != end(); layer++)
 	{
-		if (!ptr->write(stream))
+		if (!layer->write(stream))
 			return false;
 	}
 	return true;
@@ -115,11 +115,11 @@ bool t_bitmap_group_24::write(std::streambuf& stream) const
 
 t_bitmap_group::t_bitmap_group(t_bitmap_group_24 const& group)
 {
-	t_bitmap_group_24::const_iterator ptr;
+	t_bitmap_group_24::const_iterator layer;
 
 	reserve(group.size());
-	for (ptr = group.begin(); ptr != group.end(); ptr++)
-		push_back(new t_paletted_16_layer(*ptr));
+	for (layer = group.begin(); layer != group.end(); layer++)
+		push_back(new t_paletted_16_layer(*layer));
 }
 
 t_bitmap_group::~t_bitmap_group()
@@ -128,90 +128,90 @@ t_bitmap_group::~t_bitmap_group()
 
 t_screen_rect t_bitmap_group::get_rect() const
 {
-	const_iterator ptr = begin();
-	t_screen_rect  result = (*ptr)->get_rect();
+	const_iterator layer = begin();
+	t_screen_rect  result = (*layer)->get_rect();
 
-	while (ptr != end())
+	while (layer != end())
 	{
-		result = get_extent(result, (*ptr)->get_rect());
-		ptr++;
+		result = get_extent(result, (*layer)->get_rect());
+		layer++;
 	}
 	return result;
 }
 
 void t_bitmap_group::offset(t_screen_point distance)
 {
-	iterator ptr = begin();
+	iterator layer = begin();
 
-	while (ptr != end())
+	while (layer != end())
 	{
-		(*ptr)->offset(distance);
-		ptr++;
+		(*layer)->offset(distance);
+		layer++;
 	}
 }
 
 int t_bitmap_group::get_alpha_depth() const
 {
 	int            result = 0;
-	const_iterator ptr = begin();
-	t_screen_rect  rect = (*ptr)->get_rect();
+	const_iterator layer = begin();
+	t_screen_rect  rect = (*layer)->get_rect();
 
-	while (ptr != end())
+	while (layer != end())
 	{
-		if (result == 0 && (*ptr)->get_rect() != rect)
+		if (result == 0 && (*layer)->get_rect() != rect)
 			result = 1;
-		if ((*ptr)->get_alpha_depth() > result)
+		if ((*layer)->get_alpha_depth() > result)
 		{
-			result = (*ptr)->get_alpha_depth();
+			result = (*layer)->get_alpha_depth();
 			if (result == 4)
 				return 4;
 		}
-		ptr++;
+		layer++;
 	}
 	return result;
 }
 
 t_bitmap_layer* t_bitmap_group::find(std::string const& name)
 {
-	iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
+	iterator layer = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
-	if (ptr == end())
-		return 0;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
-		return ptr->get();
-	return 0;
+	if (layer == end())
+		return NULL;
+	if (stricmp((*layer)->get_name().c_str(), name.c_str()) == 0)
+		return layer->get();
+	return NULL;
 }
 
 t_bitmap_layer const* t_bitmap_group::find(std::string const& name) const
 {
-	const_iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
+	const_iterator layer = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
-	if (ptr == end())
-		return 0;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
-		return ptr->get();
-	return 0;
+	if (layer == end())
+		return NULL;
+	if (stricmp((*layer)->get_name().c_str(), name.c_str()) == 0)
+		return layer->get();
+	return NULL;
 }
 
 t_bitmap_group::iterator t_bitmap_group::find_iterator(std::string const& name)
 {
-	iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
+	iterator layer = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
-	if (ptr == end())
-		return ptr;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
-		return ptr;
+	if (layer == end())
+		return layer;
+	if (stricmp((*layer)->get_name().c_str(), name.c_str()) == 0)
+		return layer;
 	return end();
 }
 
 // Never called.
 t_bitmap_group::const_iterator t_bitmap_group::find_iterator(std::string const& name) const
 {
-	const_iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
+	const_iterator layer = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
-	if (ptr == end())
-		return ptr;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
-		return ptr;
+	if (layer == end())
+		return layer;
+	if (stricmp((*layer)->get_name().c_str(), name.c_str()) == 0)
+		return layer;
 	return end();
 }

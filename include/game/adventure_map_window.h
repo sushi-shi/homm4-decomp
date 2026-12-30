@@ -62,7 +62,7 @@ public:
 	void                   clear_spell_targeter();
 	bool                   enemy_is_moving() const
 	{
-		return m_enemy_army != 0;
+		return m_attacking_army != NULL;
 	}
 	t_bitmap_cursor const& get_activate_cursor() const
 	{
@@ -133,9 +133,9 @@ protected:
 	t_bitmap_cursor                              m_boat_activate_cursor;
 	t_bitmap_cursor                              m_anchor_cursor; // for a ship at the coast
 	t_bitmap_cursor                              m_attack_cursor;
-	t_counted_ptr<t_army>                        m_enemy_army; // that moves or attacks now
+	t_counted_ptr<t_army>                        m_attacking_army; // that moves or attacks now
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer; // hides that of the base, which stays empty here
-	bool                                         m_is_dragging; // the mouse pulls the map
+	bool                                         m_dragging; // the mouse pulls the map
 	t_screen_point                               m_drag_point;  // on the screen
 	t_counted_ptr<t_army_mover>                  m_object_mover;
 	t_bitmap_cursor                              m_normal_cursor;

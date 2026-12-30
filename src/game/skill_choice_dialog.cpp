@@ -294,6 +294,7 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	int high = m_hero->get_damage_high(level) + damage;
 
 	text = format_string("%i-%i", low, high);
+	// That it is the high damage is ours, not proven.
 	if (high > 99)
 		font_height = 20; // Redundant
 	m_damage_window->set_font(get_font(font_height));

@@ -14,7 +14,6 @@ class t_idle_list : public std::list<t_idle_processor*>, public t_counted_object
 namespace
 {
 
-unsigned long const k_minimum_delay = 20;
 unsigned long const k_wait_without_processors = 10;
 
 t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
@@ -76,10 +75,10 @@ t_idle_processor::t_idle_processor(unsigned long suspend_count, unsigned long de
 {
 	m_active_processors = get_active_idle_processor_ptrs();
 	m_running_processors = get_running_processors();
-	m_position = 0;
+	m_position = NULL;
 	m_delay = delay;
-	if (m_delay < k_minimum_delay)
-		m_delay = k_minimum_delay;
+	if (m_delay < k_minimum_idle_delay)
+		m_delay = k_minimum_idle_delay;
 	m_next_time = get_time() + m_delay;
 	insert();
 }
@@ -89,7 +88,7 @@ t_idle_processor::t_idle_processor(t_idle_processor const& other)
 	: m_suspend_count(other.m_suspend_count)
 {
 	m_active_processors = get_active_idle_processor_ptrs();
-	m_position = 0;
+	m_position = NULL;
 	m_delay = other.m_delay;
 	m_next_time = get_time() + m_delay;
 	insert();
@@ -105,7 +104,7 @@ void t_idle_processor::insert()
 {
 	t_idle_list& active_processors = *m_active_processors;
 
-	if (m_position != 0)
+	if (m_position != NULL)
 		return;
 	if (m_suspend_count > 0)
 		return;
@@ -124,13 +123,13 @@ void t_idle_processor::insert()
 
 void t_idle_processor::remove()
 {
-	if (m_position == 0)
+	if (m_position == NULL)
 		return;
 
 	t_idle_list& active_processors = *m_active_processors;
 
 	active_processors.erase(m_position);
-	m_position = 0;
+	m_position = NULL;
 }
 
 void t_idle_processor::set_next_time(unsigned long time)

@@ -26,7 +26,7 @@ bool t_drag_artifact_source::accept_drag(t_drag_object* object, t_mouse_event co
 {
 	t_counted_ptr<t_drag_artifact> drag = dynamic_cast<t_drag_artifact*>(object);
 
-	if (drag != 0)
+	if (drag != NULL)
 	{
 		m_holder->accept_artifact_drag(drag, this);
 		return true;

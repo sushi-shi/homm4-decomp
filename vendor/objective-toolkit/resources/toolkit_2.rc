@@ -1,0 +1,477 @@
+// Resources of the Stingray Objective Toolkit as campaign_editor.exe has them, reconstructed from the executable: the toolkit's own
+// script is not at hand. The editor's script includes this file by its name.
+
+21217 BITMAP "res\\toolkit_21217.bmp"
+
+21218 BITMAP "res\\toolkit_21218.bmp"
+
+21211 BITMAP "res\\toolkit_21211.bmp"
+
+21212 BITMAP "res\\toolkit_21212.bmp"
+
+21207 BITMAP "res\\toolkit_21207.bmp"
+
+21217 TOOLBAR 16, 15
+BEGIN
+    BUTTON 43707
+    BUTTON 43708
+END
+
+21218 TOOLBAR 16, 15
+BEGIN
+    BUTTON 43714
+END
+
+21207 TOOLBAR 16, 15
+BEGIN
+    BUTTON 43715
+    BUTTON 43716
+    BUTTON 43717
+    BUTTON 43718
+    SEPARATOR
+    BUTTON 43722
+    BUTTON 43721
+    SEPARATOR
+    BUTTON 43719
+    BUTTON 43720
+    SEPARATOR
+    BUTTON 43725
+    BUTTON 43726
+    BUTTON 43727
+    SEPARATOR
+    BUTTON 43729
+    BUTTON 43730
+    SEPARATOR
+    BUTTON 43728
+END
+
+21217 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", 57600
+        MENUITEM "&Open...\tCtrl+O", 57601
+        MENUITEM "&Save\tCtrl+S", 57603
+        MENUITEM "Save &As...", 57604
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", 57665
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Delete\tDel", 43711
+        MENUITEM "Cu&t\tCtrl+X", 57635
+        MENUITEM "&Copy\tCtrl+C", 57634
+        MENUITEM "&Paste\tCtrl+V", 57637
+        MENUITEM SEPARATOR
+        MENUITEM "&Insert Control", 43705
+        MENUITEM SEPARATOR
+        MENUITEM "&Run\tF5", 43708
+        MENUITEM SEPARATOR
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Tool Bar", 59392
+        MENUITEM "Tool &Box", 43710
+        MENUITEM "&Status Bar", 59393
+        MENUITEM "&Layout Bar", 43712
+        MENUITEM "&Event Bar", 43709
+        MENUITEM SEPARATOR
+        MENUITEM "&Properties", 43706
+        MENUITEM SEPARATOR
+        MENUITEM "Active Scr&ipt", 43707
+    END
+    POPUP "&Layout"
+    BEGIN
+        POPUP "&Align Controls"
+        BEGIN
+            MENUITEM "&Left", 43715
+            MENUITEM "&Right", 43716
+            MENUITEM "&Top", 43717
+            MENUITEM "&Bottom", 43718
+            MENUITEM SEPARATOR
+            MENUITEM "&Vert. Center", 43724
+            MENUITEM "&Horz. Center", 43723
+        END
+        POPUP "Space &Evenly"
+        BEGIN
+            MENUITEM "&Across", 43719
+            MENUITEM "&Down", 43720
+        END
+        POPUP "&Center in View"
+        BEGIN
+            MENUITEM "&Vertical", 43722
+            MENUITEM "&Horizontal", 43721
+        END
+        POPUP "&Make Same Size"
+        BEGIN
+            MENUITEM "&Width", 43725
+            MENUITEM "&Height", 43726
+            MENUITEM "&Both", 43727
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Bring to Front\tCtrl+F", 43729
+        MENUITEM "Send to Back\tCtrl+B", 43730
+        MENUITEM SEPARATOR
+        MENUITEM "&Edit\tCtrl+E", 43714
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About ActiveHost...", 57664
+    END
+END
+
+21215 MENU
+BEGIN
+    POPUP "&Item"
+    BEGIN
+        MENUITEM "Cu&t", 57635
+        MENUITEM "&Copy", 57634
+        MENUITEM "&Paste", 57637
+        MENUITEM "&Delete", 43711
+        MENUITEM SEPARATOR
+        MENUITEM "Bring to &Front", 43729
+        MENUITEM "Send to &Back", 43730
+        MENUITEM SEPARATOR
+        MENUITEM "Active Scr&ipt", 43707
+    END
+END
+
+21216 MENU
+BEGIN
+    POPUP "&Item"
+    BEGIN
+        MENUITEM "&Properties", 43713
+        MENUITEM SEPARATOR
+        MENUITEM "Active Scr&ipt", 43707
+    END
+END
+
+21208 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New Window\tCtrl+N", 57600
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", 57665
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About ActiveHost...", 57664
+    END
+END
+
+21217 ACCELERATORS
+BEGIN
+    65, 43706, VIRTKEY, NOINVERT, CONTROL
+    66, 43730, VIRTKEY, NOINVERT, CONTROL
+    67, 57634, VIRTKEY, NOINVERT, CONTROL
+    69, 43708, VIRTKEY, NOINVERT, CONTROL
+    70, 43729, VIRTKEY, NOINVERT, CONTROL
+    77, 43707, VIRTKEY, NOINVERT, CONTROL
+    78, 57600, VIRTKEY, NOINVERT, CONTROL
+    79, 57601, VIRTKEY, NOINVERT, CONTROL
+    83, 57603, VIRTKEY, NOINVERT, CONTROL
+    86, 57637, VIRTKEY, NOINVERT, CONTROL
+    8, 57643, VIRTKEY, NOINVERT, ALT
+    46, 43711, VIRTKEY, NOINVERT
+    46, 43711, VIRTKEY, NOINVERT, SHIFT
+    116, 43708, VIRTKEY, NOINVERT
+    117, 57680, VIRTKEY, NOINVERT
+    117, 57681, VIRTKEY, NOINVERT, SHIFT
+    45, 57634, VIRTKEY, NOINVERT, CONTROL
+    45, 57637, VIRTKEY, NOINVERT, SHIFT
+    88, 57635, VIRTKEY, NOINVERT, CONTROL
+    90, 57643, VIRTKEY, NOINVERT, CONTROL
+END
+
+21204 DIALOG 0, 0, 214, 136
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+21206 DIALOG 0, 0, 250, 62
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "TODO: Place controls to manipulate properties of Factory Control on this dialog.", 65535, STATIC, 0x50020000, 7, 25, 229, 16
+END
+
+21209 DIALOG 0, 0, 285, 93
+STYLE 0x90c800c0
+CAPTION "Insert Control"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, BUTTON, 0x50010001, 196, 69, 34, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 241, 69, 34, 14
+    CONTROL "Control:", 65535, STATIC, 0x50020000, 9, 4, 27, 8
+    CONTROL "", 43743, LISTBOX, 0x50b10183, 7, 14, 172, 73
+    CONTROL "", 43733, EDIT, 0x50810080, 195, 39, 80, 14
+    CONTROL "Name in the script:", 65535, STATIC, 0x50020000, 197, 27, 73, 10
+END
+
+21210 DIALOG 0, 0, 146, 156
+STYLE 0x80cc0040
+CAPTION "Properties"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Apply", 43734, BUTTON, 0x50010000, 2, 3, 39, 13
+    CONTROL "", 43735, EDIT, 0x50810080, 43, 3, 83, 13
+    CONTROL "...", 43736, BUTTON, 0x50010000 | NOT 0x10000000, 128, 3, 16, 13
+    CONTROL "", 43737, LISTBOX, 0x50b10111, 2, 22, 142, 133
+    CONTROL "", 43738, COMBOBOX, 0x50210103 | NOT 0x10000000, 43, 3, 101, 62
+END
+
+21223 DIALOG 0, 0, 239, 122
+STYLE 0x90c808c4
+CAPTION "ActiveX Script Error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&View Source", 43700, BUTTON, 0x50010001, 116, 100, 50, 14
+    CONTROL "&Cancel", 43701, BUTTON, 0x50010001, 177, 99, 50, 14
+    CONTROL "", 43703, EDIT, 0x508108c4, 10, 23, 218, 68
+    CONTROL "An error has occurred in the script", 43704, STATIC, 0x50020000, 12, 8, 129, 8
+END
+
+21213 DIALOG 0, 0, 302, 19
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 43739, COMBOBOX, 0x50210103, 33, 3, 71, 65
+    CONTROL "", 43740, COMBOBOX, 0x50210103, 150, 3, 95, 58
+    CONTROL "Object:", 65535, STATIC, 0x50020000, 5, 5, 24, 9
+    CONTROL "Events:", 65535, STATIC, 0x50020000, 121, 5, 27, 8
+END
+
+21214 DIALOG 0, 0, 219, 106
+STYLE 0x80c800c0
+CAPTION "Customize ToolBox"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 43743, LISTBOX, 0x50a10153, 7, 7, 144, 92
+    CONTROL "OK", 1, BUTTON, 0x50010001, 162, 7, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 162, 24, 50, 14
+END
+
+21220 DIALOG 0, 0, 254, 179
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&New Scripted Form", 43741, BUTTON, 0x50010000, 7, 156, 82, 16
+    CONTROL "&Load Scripted Form", 43742, BUTTON, 0x50010000, 165, 156, 82, 16
+    CONTROL "This is your application.", 65535, STATIC, 0x5002000b, 7, 4, 240, 10
+    CONTROL "It has a lot of windows, framed windows and dialog boxes. All of them are static - just as this one. Once dialog template was compiled into your app, it can not be easily changed at run time.", 65535, STATIC, 0x50021000, 7, 15, 240, 26
+    CONTROL "With ActiveHost MFC extension library your application can have windows that can be modified at run time. New scripted windows can be added and invoked by other forms. These scripted windows can access the OLE ", 65535, STATIC, 0x50020000, 8, 44, 239, 24
+    CONTROL "automation objects that your application exposes. The glue that ties these dynamic windows together is Microsoft's ActiveX scripting model defined in COM. Currently VBScript and JavaScript engines implement this model.", 65535, STATIC, 0x50020000, 7, 68, 238, 24
+    CONTROL "In your script, you can invoke methods, change properties and handle events of embedded OLE controls and objects exposed by the app - all in scripting language of your choice.", 65535, STATIC, 0x50020000, 7, 96, 236, 26
+    CONTROL "Scripted windows can be SDI, MDI, or out of frame MDI (like this demo). All you need to do is to derive your view and document classes from our script enabled classes.", 65535, STATIC, 0x50020000, 7, 124, 237, 25
+END
+
+21222 CURSOR "res\\toolkit_21222.cur"
+
+21208 ICON "res\\toolkit_21208.ico"
+
+21217 ICON "res\\toolkit_21217.ico"
+
+20515 ICON "res\\toolkit_20515.ico"
+
+20514 ICON "res\\toolkit_20514.ico"
+
+20696 ICON "res\\toolkit_20696.ico"
+
+20693 CURSOR "res\\toolkit_20693.cur"
+
+20691 CURSOR "res\\toolkit_20691.cur"
+
+20692 CURSOR "res\\toolkit_20692.cur"
+
+20500 DIALOG 34, 22, 248, 139
+STYLE 0x80c800c0
+CAPTION "Tip of the Day"
+FONT 8, "Helv"
+BEGIN
+    CONTROL "", 43061, BUTTON, 0x50000007, 5, 5, 175, 115
+    CONTROL "OK", 43056, BUTTON, 0x50010001, 190, 10, 50, 15
+    CONTROL "&Next Tip", 43057, BUTTON, 0x50010000, 190, 30, 50, 15
+    CONTROL "&Previous Tip", 43058, BUTTON, 0x50010000, 190, 50, 50, 15
+    CONTROL "&Help", 43059, BUTTON, 0x50010000, 190, 105, 50, 15
+    CONTROL "&Show Tips at Startup", 43060, BUTTON, 0x50010003, 5, 125, 155, 10
+END
+
+20501 DIALOG 0, 0, 242, 145
+STYLE 0x80c000c0
+CAPTION "Windows"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 43073, LISTBOX, 0x50a10903, 14, 24, 131, 104
+    CONTROL "&Activate", 1, BUTTON, 0x50010000, 165, 10, 65, 17
+    CONTROL "&Close Window", 43074, BUTTON, 0x50010000, 165, 88, 65, 17
+    CONTROL "&Save", 43075, BUTTON, 0x50010000, 165, 62, 65, 17
+    CONTROL "&Cancel", 2, BUTTON, 0x50010000, 165, 36, 65, 17
+    CONTROL "&Help", 43077, BUTTON, 0x50010000, 165, 114, 65, 17
+    CONTROL "Open Windows ", 65535, BUTTON, 0x50000007, 5, 13, 149, 123
+END
+
+20508 DIALOG 0, 0, 185, 94
+STYLE 0x80c800c0
+CAPTION "Assign Shortcut"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Press new shortcut key:", 65535, STATIC, 0x50020000, 7, 17, 84, 10
+    CONTROL "Hotkey1", 43069, "msctls_hotkey32", 0x50810000, 15, 30, 100, 12
+    CONTROL "Current Assignment", 43071, STATIC, 0x50020000 | NOT 0x10000000, 7, 50, 84, 10
+    CONTROL "XXXX", 43070, STATIC, 0x50020000 | NOT 0x10000000, 15, 61, 100, 20
+    CONTROL "OK", 1, BUTTON, 0x58010001, 128, 7, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 128, 24, 50, 14
+END
+
+20507 DIALOG 0, 0, 318, 167
+STYLE 0x80c800c0
+CAPTION "Shortcut Keys"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Select a &macro:", 65535, BUTTON, 0x50000007, 7, 7, 149, 153
+    CONTROL "", 43068, LISTBOX, 0x50a10103, 14, 20, 133, 110
+    CONTROL "&Create Shortcut", 43063, BUTTON, 0x50010000, 50, 138, 58, 14
+    CONTROL "Description", 65535, BUTTON, 0x50000007, 162, 7, 92, 61
+    CONTROL "", 43066, STATIC, 0x50020000, 167, 18, 83, 46
+    CONTROL "Assigned &shortcuts:", 65535, BUTTON, 0x50000007, 161, 72, 92, 88
+    CONTROL "", 43065, LISTBOX, 0x50a10101, 167, 83, 80, 48
+    CONTROL "&Remove", 43064, BUTTON, 0x50010000, 178, 138, 58, 14
+    CONTROL "OK", 1, BUTTON, 0x50010001, 261, 7, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 261, 24, 50, 14
+    CONTROL "Reset A&ll", 43067, BUTTON, 0x50010000, 261, 47, 50, 14
+END
+
+20509 DIALOG 0, 0, 251, 181
+STYLE 0x48c00040
+CAPTION "Commands"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Buttons", 43093, BUTTON, 0x50000007, 74, 7, 170, 100
+    CONTROL "", 43094, LISTBOX, 0x50a10101, 7, 16, 59, 91
+    CONTROL "Categories:", 65535, STATIC, 0x50020000, 8, 7, 36, 8
+    CONTROL "Select a category, then click a button to see its description. Drag the button to any toolbar", 65535, STATIC, 0x50020000, 7, 113, 237, 18
+    CONTROL "Description", 65535, BUTTON, 0x50000007, 7, 133, 237, 34
+    CONTROL "", 43095, STATIC, 0x50020000, 13, 144, 225, 19
+END
+
+20513 DIALOG 0, 0, 251, 181
+STYLE 0x48c00040
+CAPTION "Toolbars"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Toolbars:", 65535, STATIC, 0x50020000, 7, 7, 30, 8
+    CONTROL "", 43094, LISTBOX, 0x50b10151, 7, 17, 100, 124
+    CONTROL "Toolbar name:", 43097, STATIC, 0x58020000, 7, 146, 46, 8
+    CONTROL "", 43102, EDIT, 0x58810080, 7, 156, 100, 13
+    CONTROL "&Show Tooltips", 43101, BUTTON, 0x50010003, 117, 17, 61, 10
+    CONTROL "C&ool Look", 43104, BUTTON, 0x50010003, 117, 29, 61, 10
+    CONTROL "&Large Buttons", 43103, BUTTON, 0x50010003, 117, 41, 61, 10
+    CONTROL "&New...", 43098, BUTTON, 0x50010000, 189, 16, 50, 14
+    CONTROL "&Reset", 43100, BUTTON, 0x50010000, 189, 33, 50, 14
+END
+
+20511 DIALOG 0, 0, 174, 62
+STYLE 0x80c800c0
+CAPTION "New Toolbar"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Toolbar name:", 65535, STATIC, 0x50020000, 7, 7, 46, 8
+    CONTROL "", 43096, EDIT, 0x50810080, 7, 17, 98, 13
+    CONTROL "&OK", 1, BUTTON, 0x50010001, 117, 7, 50, 14
+    CONTROL "&Cancel", 2, BUTTON, 0x50010000, 117, 24, 50, 14
+    CONTROL "&Help", 57670, BUTTON, 0x50010000, 117, 41, 50, 14
+END
+
+2000 DIALOG 36, 24, 187, 138
+STYLE 0x80c800c0
+CAPTION "Select Directory"
+FONT 8, "Helv"
+BEGIN
+    CONTROL "File &name:", 1090, STATIC, 0x50020000, 44, 64, 76, 9
+    CONTROL "", 1152, EDIT, 0x50810480, 44, 48, 90, 12
+    CONTROL "", 1120, LISTBOX, 0x50a11053, 64, 40, 90, 68
+    CONTROL "&Folders:", 65535, STATIC, 0x50020000, 8, 8, 96, 9
+    CONTROL "", 1088, STATIC, 0x50020080, 8, 20, 112, 9
+    CONTROL "", 1121, LISTBOX, 0x50a11053, 8, 34, 116, 68
+    CONTROL "List files of &type:", 1089, STATIC, 0x50020000, 40, 76, 90, 9
+    CONTROL "", 1136, COMBOBOX, 0x50a10043, 40, 84, 90, 36
+    CONTROL "Dri&ves:", 1091, STATIC, 0x50020000, 8, 106, 92, 9
+    CONTROL "", 1137, COMBOBOX, 0x50a10353, 8, 116, 116, 68
+    CONTROL "OK", 1, BUTTON, 0x50030001, 132, 8, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50030000, 132, 28, 50, 14
+    CONTROL "&Help", 1038, BUTTON, 0x50030000, 132, 48, 50, 14
+    CONTROL "&Read only", 1040, BUTTON, 0x50030002, 100, 72, 50, 12
+    CONTROL "Net&work...", 1037, BUTTON, 0x50030000, 132, 116, 50, 14
+END
+
+20512 DIALOG 0, 0, 259, 170
+STYLE 0x90c800c0
+CAPTION "Customize"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Menu &Contents", 65535, STATIC, 0x50020000, 8, 8, 52, 8
+    CONTROL "", 43078, LISTBOX, 0x50a10101, 8, 20, 184, 72
+    CONTROL "&Menu Text:", 43088, STATIC, 0x50020000, 8, 100, 60, 8
+    CONTROL "", 43085, EDIT, 0x50810080, 72, 100, 120, 13
+    CONTROL "C&ommand:", 43084, STATIC, 0x50020000, 8, 116, 60, 8
+    CONTROL "", 43083, EDIT, 0x50810080, 72, 116, 120, 13
+    CONTROL "Argume&nts:", 43089, STATIC, 0x50020000, 8, 132, 60, 8
+    CONTROL "", 43086, EDIT, 0x50810080, 72, 132, 120, 13
+    CONTROL "&Initial Directory:", 43090, STATIC, 0x50020000, 8, 148, 60, 8
+    CONTROL "", 43087, EDIT, 0x50810080, 72, 148, 120, 13
+    CONTROL "OK", 1, BUTTON, 0x50010001, 204, 8, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 204, 28, 50, 14
+    CONTROL "&Help", 57670, BUTTON, 0x50010000, 204, 48, 50, 14
+    CONTROL "&Add", 43079, BUTTON, 0x50010000, 204, 88, 50, 14
+    CONTROL "&Remove", 43080, BUTTON, 0x50010000, 204, 108, 50, 14
+    CONTROL "Move &Up", 43081, BUTTON, 0x50010000, 204, 128, 50, 14
+    CONTROL "Move &Down", 43082, BUTTON, 0x50010000, 204, 148, 50, 14
+END
+
+20697 DIALOGEX 0, 0, 242, 221
+STYLE 0x90c800c0
+CAPTION "Agent Characters"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "OK", 1, BUTTON, 0x50010001, 47, 178, 50, 14
+    CONTROL "Cancel", 2, BUTTON, 0x50010000, 135, 178, 50, 14
+    CONTROL "", 43108, COMBOBOX, 0x50210103, 23, 42, 91, 62
+    CONTROL "Please select an agent character from the list below and click OK.", -1, STATIC, 0x50020000, 33, 13, 170, 20
+    CONTROL "Agent Character Description", 43110, STATIC, 0x50820000, 128, 66, 92, 95
+    CONTROL "", 43109, STATIC, 0x50021000, 24, 66, 92, 95, 0x200
+    CONTROL "Chars Dir", 43111, BUTTON, 0x50010040, 125, 37, 28, 18
+    CONTROL "Default", 43112, BUTTON, 0x50010000, 163, 37, 27, 19
+END
+
+20521 BITMAP "res\\toolkit_20521.bmp"
+
+20523 BITMAP "res\\toolkit_20523.bmp"
+
+20522 BITMAP "res\\toolkit_20522.bmp"
+
+20520 BITMAP "res\\toolkit_20520.bmp"
+
+20516 BITMAP "res\\toolkit_20516.bmp"
+
+20517 BITMAP "res\\toolkit_20517.bmp"
+
+20519 BITMAP "res\\toolkit_20519.bmp"
+
+20518 BITMAP "res\\toolkit_20518.bmp"
+
+20524 BITMAP "res\\toolkit_20524.bmp"
+
+20525 BITMAP "res\\toolkit_20525.bmp"
+
+20694 BITMAP "res\\toolkit_20694.bmp"
+
+20620 MENU
+BEGIN
+    POPUP "ShortcutList Menu"
+    BEGIN
+        MENUITEM "Large Icon", 43054
+        MENUITEM "Small Icon", 43055
+    END
+END

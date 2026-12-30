@@ -27,7 +27,7 @@ public:
 
 	t_hero* get_target() const
 	{
-		return m_hero;
+		return m_target;
 	}
 
 	virtual void close_dialog();
@@ -44,7 +44,7 @@ protected:
 	std::vector<t_hero*>         m_heroes;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_spell                      m_spell;
-	t_hero*                      m_hero; // the chosen one
+	t_hero*                      m_target; // the chosen one
 	t_text_window*               m_title_window;
 };
 

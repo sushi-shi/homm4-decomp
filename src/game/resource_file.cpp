@@ -24,7 +24,7 @@ t_shared_ptr<std::streambuf> t_resource_file::get_stream(int offset)
 
 std::string t_resource_file::get_filename()
 {
-	if (m_file.get() == 0)
+	if (m_file.get() == NULL)
 		return "";
 	return m_file->get_filename();
 }

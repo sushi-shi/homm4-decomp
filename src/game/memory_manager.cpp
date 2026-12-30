@@ -18,7 +18,7 @@ char g_unused_buffer[4104];
 // Makes the default pool before anything else needs memory.
 static int initialize_default_pool()
 {
-	if (MemDefaultPool == 0)
+	if (MemDefaultPool == NULL)
 		MemInitDefaultPool();
 	return 0;
 }
@@ -39,7 +39,7 @@ static t_default_pool_closer g_default_pool_closer;
 
 void discard_free_memory()
 {
-	if (MemDefaultPool == 0)
+	if (MemDefaultPool == NULL)
 		MemInitDefaultPool();
 	MemPoolShrink(MemDefaultPool);
 }
@@ -50,7 +50,7 @@ void set_fast_memory_debug()
 
 unsigned long get_allocated_memory()
 {
-	if (MemDefaultPool == 0)
+	if (MemDefaultPool == NULL)
 		MemInitDefaultPool();
 	return MemPoolSize(MemDefaultPool);
 }

@@ -54,13 +54,13 @@ bool t_combat_path_finder::contains_water(t_map_point_2d const& position) const
 				continue;
 			point = position + offset;
 
-			t_battlefield_cell const& data = battlefield.get_cell(point);
+			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
-			if (data.get_creature() == m_creature)
+			if (battlefield_cell.get_creature() == m_creature)
 				continue;
-			if (data.has_gate())
+			if (battlefield_cell.has_gate())
 				continue;
-			if (data.get_terrain_type() == k_terrain_river)
+			if (battlefield_cell.get_terrain_type() == k_terrain_river)
 				return true;
 		}
 	}
@@ -88,11 +88,11 @@ bool t_combat_path_finder::contains_quicksand(t_map_point_2d const& position) co
 				continue;
 			point = position + offset;
 
-			t_battlefield_cell const& data = battlefield.get_cell(point);
+			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
-			if (data.get_creature() == m_creature || data.has_gate())
+			if (battlefield_cell.get_creature() == m_creature || battlefield_cell.has_gate())
 				continue;
-			if (data.is_quicksand())
+			if (battlefield_cell.is_quicksand())
 				return true;
 		}
 	}
@@ -166,7 +166,7 @@ void t_combat_path_finder::tower_initialization()
 	t_stationary_combat_object* tower = m_creature->get_tower();
 	int                         tower_size;
 
-	assert(tower != 0);
+	assert(tower != NULL);
 	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	position = tower->get_cell_position();
 	tower_size = tower->get_footprint_size();
@@ -227,7 +227,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 
 		t_stationary_combat_object const* stationary_object = dynamic_cast<t_stationary_combat_object const*>(object);
 
-		if (stationary_object != 0)
+		if (stationary_object != NULL)
 		{
 			switch (stationary_object->get_obstacle_type())
 			{
@@ -250,7 +250,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 
 				t_combat_creature* defender = battlefield.get_creature(center);
 
-				if (defender == 0
+				if (defender == NULL
 				    || (ignores_targets
 				        && (!defender->is_hostile(*creature) || creature->check_cowardice(*defender)
 				            || defender->is_active(k_spell_sanctuary))))
@@ -263,7 +263,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 		{
 			t_combat_creature const* target = dynamic_cast<t_combat_creature const*>(object);
 
-			if (target != 0)
+			if (target != NULL)
 			{
 				if (!target->is_hostile(*creature))
 					continue;
@@ -287,7 +287,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 // first row outside, a closed gate counts as open while the ground is looked up.
 void t_combat_path_finder::initialize()
 {
-	if (m_is_initialized || m_creature == 0)
+	if (m_is_initialized || m_creature == NULL)
 		return;
 	m_is_initialized = true;
 

@@ -29,7 +29,7 @@ inline void t_script_hero_adjustment_action<t_number>::execute(
 	t_script_context_hero const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_hero* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
+	t_hero* hero = select_hero_by_target(get_target(), NULL, context.hero, context.army, context.other_army);
 
 	make_adjustment(context.adventure_map, hero, execution);
 }
@@ -41,7 +41,7 @@ inline void t_script_hero_adjustment_action<t_number>::execute(
 	t_script_context_town const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_hero* hero = select_hero_by_target(get_target(), context.army, 0, context.other_army, context.other_army);
+	t_hero* hero = select_hero_by_target(get_target(), context.army, NULL, context.other_army, context.other_army);
 
 	make_adjustment(context.adventure_map, hero, execution);
 }
@@ -59,7 +59,7 @@ inline void t_script_hero_adjustment_action<t_number>::execute(
 	t_script_context_army const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_hero* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
+	t_hero* hero = select_hero_by_target(get_target(), NULL, NULL, context.army, context.other_army);
 
 	make_adjustment(context.adventure_map, hero, execution);
 }

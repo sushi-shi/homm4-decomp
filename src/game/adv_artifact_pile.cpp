@@ -47,7 +47,7 @@ t_adv_artifact_pile::t_adv_artifact_pile(bool at_sea)
 void t_adv_artifact_pile::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                            t_adventure_frame* frame)
 {
-	if (army->t_creature_array::get_owner() != 0 && !army->get_owner()->is_computer())
+	if (army->t_creature_array::get_owner() != NULL && !army->get_owner()->is_computer())
 	{
 		if (m_artifacts.empty())
 			ok_dialog(get_text("empty"), get_dialog_bottom(point), get_name());
@@ -73,7 +73,7 @@ void t_adv_artifact_pile::add_artifacts(t_artifact_list const& artifacts, t_play
 
 void t_adv_artifact_pile::add_player(t_player* player)
 {
-	if (player != 0)
+	if (player != NULL)
 	{
 		int team = player->get_team();
 
@@ -164,7 +164,7 @@ bool t_adv_artifact_pile::is_good_creation_point(t_adv_map_point point, t_counte
 		{
 			t_adv_artifact_pile* other = dynamic_cast<t_adv_artifact_pile*>(&object);
 
-			if (other != 0)
+			if (other != NULL)
 			{
 				pile = other;
 				return true;
@@ -180,7 +180,7 @@ static void object_pile_scanner(t_adv_map_point const& point, bool& stop, t_obje
 		return;
 	if (t_adv_artifact_pile::is_good_creation_point(point, data.pile, data.map))
 	{
-		if (data.pile != 0)
+		if (data.pile != NULL)
 		{
 			data.point = point;
 			stop = true;
@@ -235,7 +235,7 @@ void t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array& army, t_pla
 {
 	t_adventure_map* map = army.get_map();
 
-	if (map == 0)
+	if (map == NULL)
 		return;
 
 	t_adv_map_point point;
@@ -253,11 +253,11 @@ void t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array& army, t_pla
 		t_counted_ptr<t_adv_artifact_pile> pile;
 
 		is_good_creation_point(point, pile, map);
-		if (pile == 0)
+		if (pile == NULL)
 		{
 			pile = new t_adv_artifact_pile(map->is_ocean(point));
 			pile->place(*map, point);
 		}
-		pile->add_artifacts(artifacts, player, 0);
+		pile->add_artifacts(artifacts, player, NULL);
 	}
 }

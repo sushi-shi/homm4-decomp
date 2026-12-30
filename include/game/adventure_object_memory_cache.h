@@ -43,7 +43,7 @@ public:
 	virtual bool write(std::streambuf& stream);
 
 	bool                             attach_adv_objects_to_their_cache(t_adventure_map* map);
-	t_adventure_object_memory_cache* get_memory_cache(t_adventure_object* object); // 0 if it has none
+	t_adventure_object_memory_cache* get_memory_cache(t_adventure_object* object); // NULL if it has none
 	void                             insert(t_adventure_object* object);
 	bool                             is_empty(unsigned int const& global_id); // no cache for this object
 	void                             remove(t_adventure_object* object);

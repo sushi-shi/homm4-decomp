@@ -100,20 +100,20 @@ private:
 	void disconnect();
 
 	bool                           m_accepts_players;
-	unsigned long                  m_operation; // that DirectPlay has not finished
+	unsigned long                  m_async_operation; // that DirectPlay has not finished
 	t_notification_handler*        m_handler;
 	bool                           m_is_connected;
 	bool                           m_host_search_finished;
 	std::list<t_network_host_info> m_hosts;       // Unused
-	unsigned long                  m_host_search; // the operation
+	unsigned long                  m_host_search_operation;
 	t_partial_message_map          m_partial_messages; // by the number of the sender
 	t_owned_ptr<t_network_lobby>   m_lobby;       // never set
 	unsigned long                  m_local_player_id;
 	t_data_lock                    m_lock;        // of the messages
 	int                            m_max_payload; // the bytes in one piece of a message
-	bool                           m_is_suspended;
+	bool                           m_messages_suspended;
 	t_owned_ptr<t_network_peer>    m_peer;
-	t_message_list                 m_messages;
+	t_message_list                 m_pending_messages;
 	t_processor_list               m_processors;
 };
 

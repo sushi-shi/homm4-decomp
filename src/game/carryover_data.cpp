@@ -13,8 +13,12 @@
 namespace
 {
 	short const k_artifact_version = 0;
-	int const   k_hero_version = 3;
-	int const   k_version = 5;
+	int const   k_hero_version_with_player_color = 3;
+	int const   k_hero_version = k_hero_version_with_player_color;
+	int const   k_version_with_scenario_scores = 3;
+	int const   k_version_with_days = 4;           // of each scenario
+	int const   k_version_with_artifact_owner = 5; // the color of the player who had it
+	int const   k_version = k_version_with_artifact_owner;
 
 	int get_power(t_hero_carryover_data const& hero)
 	{
@@ -173,7 +177,7 @@ namespace
 
 	void add_hero_to_pool(std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, t_counted_ptr<t_hero_carryover_data> hero)
 	{
-		assert(hero.get() != 0);
+		assert(hero.get() != NULL);
 		pool.push_back(hero);
 		std::push_heap(pool.begin(), pool.end(), t_sort_by_power());
 	}
@@ -229,8 +233,8 @@ namespace
 }
 
 t_hero_carryover_data::t_hero_carryover_data()
-	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_class(k_hero_class_none), m_is_male(true),
-	  m_is_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
+	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_hero_class(k_hero_class_none), m_is_male(true),
+	  m_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
 {
 	std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
@@ -279,29 +283,29 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		return false;
 	m_biography_id = get<short>(stream);
 	m_experience = get<unsigned long>(stream);
-	m_class = static_cast<t_hero_class>(get<unsigned char>(stream));
-	if (m_class < 0 || m_class >= k_hero_class_count)
+	m_hero_class = static_cast<t_hero_class>(get<unsigned char>(stream));
+	if (m_hero_class < 0 || m_hero_class >= k_hero_class_count)
 		return false;
 	m_is_male = get<signed char>(stream) != 0;
 	if (!read_string16(stream, m_name))
 		return false;
-	m_is_named_by_map = get<signed char>(stream) != 0;
+	m_named_by_map = get<signed char>(stream) != 0;
 	m_portrait_id = get<unsigned short>(stream);
 	if (version >= 1)
 		m_use_spellcaster_model = get<bool>(stream);
 	else
-		m_use_spellcaster_model = is_spellcaster(m_class);
+		m_use_spellcaster_model = is_spellcaster(m_hero_class);
 
 	t_skill_type skill;
 
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		int mastery = get<signed char>(stream);
+		t_skill_mastery mastery = static_cast<t_skill_mastery>(get<signed char>(stream));
 
 		if (mastery < k_mastery_none || mastery >= k_skill_mastery_count)
 			return false;
 		else
-			m_skills[skill] = static_cast<t_skill_mastery>(mastery);
+			m_skills[skill] = mastery;
 	}
 	if (!::read(stream, m_spellbook))
 		return false;
@@ -314,7 +318,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	}
 	else
 		std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
-	if (version >= 3)
+	if (version >= k_hero_version_with_player_color)
 		m_player_color = static_cast<t_player_color>(get<unsigned char>(stream));
 	else
 		m_player_color = k_player_none;
@@ -347,11 +351,11 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 		return false;
 	put<short>(stream, m_biography_id);
 	put<unsigned long>(stream, m_experience);
-	put<unsigned char>(stream, m_class);
+	put<unsigned char>(stream, m_hero_class);
 	put<signed char>(stream, m_is_male);
 	if (!write_string16(stream, m_name))
 		return false;
-	put<signed char>(stream, m_is_named_by_map);
+	put<signed char>(stream, m_named_by_map);
 	put<unsigned short>(stream, m_portrait_id);
 	put(stream, m_use_spellcaster_model);
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
@@ -454,7 +458,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 	{
 		t_carryover_artifact artifact;
 
-		if (version >= 5)
+		if (version >= k_version_with_artifact_owner)
 		{
 			if (!artifact.read(stream))
 				return false;
@@ -480,7 +484,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 	}
 	if (!read_hero_pool(stream, m_human_heroes, hero_version))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_scenario_scores)
 	{
 		int count = get<unsigned short>(stream);
 
@@ -490,7 +494,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 			t_scenario_score score;
 
 			score.score = get<long>(stream);
-			if (version >= 4)
+			if (version >= k_version_with_days)
 				score.days = get<long>(stream);
 			else
 				score.days = 0;
@@ -511,17 +515,17 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 	for (i = m_human_heroes.begin(); i != m_human_heroes.end(); i++)
 	{
 		t_counted_ptr<t_hero_carryover_data> hero = *i;
-		int                                  slot;
+		t_artifact_slot                      slot;
 
-		for (slot = 0; slot < k_artifact_slot_hero_count; enum_incr(slot))
+		for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			t_artifact const& artifact = hero->get_artifact(static_cast<t_artifact_slot>(slot));
+			t_artifact const& artifact = hero->get_artifact(slot);
 			t_artifact_type   type = artifact.get_icon();
 
 			if (type >= 0 && artifacts[type])
 			{
 				m_artifacts[type].push_back(t_carryover_artifact(artifact, hero->get_player_color()));
-				hero->set_artifact(static_cast<t_artifact_slot>(slot), t_artifact());
+				hero->set_artifact(slot, t_artifact());
 			}
 		}
 
@@ -592,12 +596,12 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 	t_counted_ptr<t_hero_carryover_data> hero = retrieve_named_hero_from_pool(name, m_human_heroes);
 	t_player_color                       color;
 
-	if (hero.get() != 0)
+	if (hero.get() != NULL)
 		return hero;
 	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 	{
 		hero = retrieve_named_hero_from_pool(name, m_heroes[color]);
-		if (hero.get() != 0)
+		if (hero.get() != NULL)
 			return hero;
 	}
 	return hero;

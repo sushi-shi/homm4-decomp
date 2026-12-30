@@ -79,10 +79,10 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 		int               movement = army->get_movement();
 		bool              is_boat = army->is_boat();
 		bool              enemy_has_seen_army = false;
-		t_creature_array* enemy = 0;
+		t_creature_array* enemy = NULL;
 		t_adv_map_point   guarded_point;
 		t_player*         owner = army->get_owner();
-		bool              is_computer = owner != 0 && owner->is_computer();
+		bool              is_computer = owner != NULL && owner->is_computer();
 		bool              builds_ship = false;
 		bool              stops_here = false;
 
@@ -93,12 +93,12 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			// An enemy that the player did not see when the way was chosen. If the army can see it,
 			// it stops in front of this cell. If one level of stealth is missing for that, or if
 			// the enemy is neutral, the army stops on this cell.
-			if (path_finder != 0 && point.enemy_near && point.enemy_distance > 0
+			if (path_finder != NULL && point.enemy_near && point.enemy_distance > 0
 			    && (!point.visible_enemy_near || point.enemy_direction != point.visible_enemy_direction
 			        || point.enemy_distance != point.visible_enemy_distance))
 			{
-				enemy = find_enemy(map, *path_finder, point, *m_army, 0);
-				if (enemy != 0)
+				enemy = find_enemy(map, *path_finder, point, *m_army, NULL);
+				if (enemy != NULL)
 				{
 					int difference = enemy->get_stealth_level() - m_army->get_anti_stealth_level();
 
@@ -108,7 +108,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 						stops_here = true;
 				}
 			}
-			if (path_finder != 0 && (point.visible_enemy_can_attack || enemy_has_seen_army))
+			if (path_finder != NULL && (point.visible_enemy_can_attack || enemy_has_seen_army))
 			{
 				if (enemy_has_seen_army)
 				{
@@ -117,8 +117,8 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 				}
 				else
 				{
-					enemy = find_restrictive_enemy(map, *path_finder, point, *m_army, 0);
-					if (enemy != 0)
+					enemy = find_restrictive_enemy(map, *path_finder, point, *m_army, NULL);
+					if (enemy != NULL)
 						enemy_has_seen_army = true;
 				}
 				guarded_point = point + get_direction_offset(point.enemy_direction);
@@ -129,7 +129,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 				m_is_multiple_turn_move = true;
 				break;
 			}
-			if (map.get_trigger_object(point.previous, point.direction, army) != 0)
+			if (map.get_trigger_object(point.previous, point.direction, army) != NULL)
 			{
 				m_has_trigger = true;
 				m_trigger_point = point;
@@ -146,7 +146,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			else if (is_computer && !m_has_trigger && map.is_ocean(point) && !m_is_multiple_turn_move)
 			{
 				t_adventure_tile const& tile = map[point];
-				t_hero*                 caster = 0;
+				t_hero*                 caster = NULL;
 
 				if (map.has_empty_boat(*m_army->get_owner()))
 				{
@@ -156,11 +156,11 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					{
 						t_hero* hero = (*m_army)[j].get_hero();
 
-						if (hero != 0 && hero->can_cast(k_spell_summon_boat))
+						if (hero != NULL && hero->can_cast(k_spell_summon_boat))
 						{
 							int points = hero->get_spell_points();
 
-							if (caster == 0 || points > best_points)
+							if (caster == NULL || points > best_points)
 							{
 								caster = hero;
 								best_points = points;
@@ -168,7 +168,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 						}
 					}
 				}
-				if (caster != 0)
+				if (caster != NULL)
 					army->get_adventure_frame()->ai_cast_summon_boat(*m_army, *caster, point);
 				else if (tile.ai_can_build_ship())
 				{
@@ -176,13 +176,13 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					t_adv_shipyard*     shipyard = dynamic_cast<t_adv_shipyard*>(&object);
 					t_adv_map_point     ship_point;
 
-					if (shipyard != 0)
+					if (shipyard != NULL)
 						builds_ship = shipyard->find_new_ship_position(ship_point);
 					else
 					{
 						t_town* town = object.get_town();
 
-						if (town != 0)
+						if (town != NULL)
 						{
 							if (!town->has(k_building_shipyard))
 							{
@@ -628,7 +628,7 @@ void t_army_mover::enter_new_square()
 	{
 		t_player* owner = m_army->get_owner();
 
-		is_computer = owner != 0 && owner->is_computer();
+		is_computer = owner != NULL && owner->is_computer();
 	}
 	if (m_is_visible && !is_computer)
 		update_active_sounds(m_army->get_creatures().get_position(), map);
@@ -643,13 +643,13 @@ void t_army_mover::mark_eluded_army(t_army const& army)
 #line 758
 	PROFILE_BLOCK("mark eluded armies");
 
-	if (m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
+	if (m_army->get_owner() != NULL && !m_army->get_owner()->is_computer())
 		divisor = get_monster_difficulty(m_army->get_map()->get_player_difficulty()) * 4.0;
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*m_army)[i].get_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 		if (!hero->mark_eluded(army))
 			continue;
@@ -715,7 +715,7 @@ void t_army_mover::mark_eluded_armies()
 				t_adventure_object& object = map.get_adv_object(*i);
 				t_army*             army = dynamic_cast<t_army*>(&object);
 
-				if (army == 0)
+				if (army == NULL)
 					continue;
 				if (army->get_owner_number() >= 0)
 					continue;
@@ -726,8 +726,8 @@ void t_army_mover::mark_eluded_armies()
 		}
 }
 
-static t_external_string const k_stealth_singular("stealth_use_singular.misc");
-static t_external_string const k_stealth_plural("stealth_use_plural.misc");
+static t_external_string const k_text_stealth_use_singular("stealth_use_singular.misc");
+static t_external_string const k_text_stealth_use_plural("stealth_use_plural.misc");
 
 void t_army_mover::report_stealth()
 {
@@ -739,16 +739,16 @@ void t_army_mover::report_stealth()
 		std::string                   text;
 		t_hero_keyword_replacer       replacer;
 
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		for (int i = 0; i < m_stealth_experience.size(); i++)
 		{
 			dialog->add_experience(m_stealth_experience[i].experience, m_stealth_experience[i].hero);
 			replacer.add_hero(m_stealth_experience[i].hero);
 		}
 		if (m_stealth_experience.size() == 1)
-			text = replacer(k_stealth_singular);
+			text = replacer(k_text_stealth_use_singular);
 		else
-			text = replacer(k_stealth_plural);
+			text = replacer(k_text_stealth_use_plural);
 		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->open();
@@ -775,10 +775,10 @@ void t_army_mover::end_move()
 	paint_windows();
 	m_window->clear_enemy_attack();
 	m_window->halt_movement();
-	if (m_sound != 0)
+	if (m_sound != NULL)
 	{
 		m_sound->get_sound_ptr()->stop(true);
-		m_sound = 0;
+		m_sound = NULL;
 	}
 	report_stealth();
 }
@@ -806,7 +806,7 @@ void t_army_mover::on_end()
 	t_player*        owner = m_army->get_owner();
 	t_adventure_map& map = *m_army->get_map();
 
-	if (owner != 0 && &map.get_current_player() == owner && !owner->is_computer() && owner->is_eliminated())
+	if (owner != NULL && &map.get_current_player() == owner && !owner->is_computer() && owner->is_eliminated())
 	{
 		m_army->get_adventure_frame()->force_end_turn();
 		return;
@@ -858,7 +858,7 @@ void t_army_mover::on_starting_new_square()
 void t_army_mover::pause()
 {
 	suspend_idle_processing();
-	if (m_sound != 0 && m_sound->get_sound_ptr() != 0)
+	if (m_sound != NULL && m_sound->get_sound_ptr() != NULL)
 		m_sound->get_sound_ptr()->stop(true);
 }
 
@@ -870,7 +870,7 @@ void t_army_mover::unpause()
 }
 
 t_enemy_army_mover::t_enemy_army_mover(t_adventure_map_window* window, t_army* army)
-	: t_army_mover(window, army, false, 0)
+	: t_army_mover(window, army, false, NULL)
 {
 }
 

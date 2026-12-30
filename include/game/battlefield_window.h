@@ -73,7 +73,7 @@ protected:
 
 private:
 	t_counted_ptr<t_battlefield>                    m_battlefield;
-	t_counted_ptr<t_combat_area_shader>             m_area_shader;
+	t_counted_ptr<t_combat_area_shader>             m_grid_shader;
 	unsigned long                                   m_time; // when it was made; no object asks for it
 	t_owned_ptr<t_abstract_bitmap<unsigned short> > m_background;
 	t_battle_view_cells                             m_shadow_cells;

@@ -28,7 +28,7 @@ bool t_script_specific_hero_boolean_expression::write(std::streambuf& stream) co
 
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_hero const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_hero const* hero = context.adventure_map->get_mapped_hero(m_hero_name);
 
@@ -37,7 +37,7 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_he
 
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_town const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_hero const* hero = context.adventure_map->get_mapped_hero(m_hero_name);
 
@@ -46,7 +46,7 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_to
 
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_object const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_hero const* hero = context.adventure_map->get_mapped_hero(m_hero_name);
 
@@ -55,7 +55,7 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_ob
 
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_army const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_hero const* hero = context.adventure_map->get_mapped_hero(m_hero_name);
 
@@ -64,7 +64,7 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_ar
 
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_global const& context) const
 {
-	assert(context.adventure_map != 0);
+	assert(context.adventure_map != NULL);
 
 	t_hero const* hero = context.adventure_map->get_mapped_hero(m_hero_name);
 
@@ -73,10 +73,10 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_gl
 
 bool t_script_hero_is_dead::do_evaluate(t_hero const* hero) const
 {
-	return hero != 0 ? hero->is_dead() : false;
+	return hero != NULL ? hero->is_dead() : false;
 }
 
 bool t_script_hero_is_imprisoned::do_evaluate(t_hero const* hero) const
 {
-	return hero != 0 ? hero->is_imprisoned() : false;
+	return hero != NULL ? hero->is_imprisoned() : false;
 }

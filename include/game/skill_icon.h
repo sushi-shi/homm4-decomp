@@ -23,11 +23,11 @@ public:
 	void         set_ability(t_creature_ability ability);
 	void         clear_custom_popup_text()
 	{
-		m_popup_text.erase();
+		m_custom_popup_text.erase();
 	}
 	void set_custom_popup_text(std::string const& text)
 	{
-		m_popup_text = text;
+		m_custom_popup_text = text;
 	}
 	void set_skill(t_skill const& skill);
 
@@ -39,7 +39,7 @@ protected:
 	t_skill                      m_skill;
 	t_creature_ability           m_ability;
 	t_bitmap_layer_window*       m_mastery_window;
-	std::string                  m_popup_text; // instead of the help for the skill or the ability
+	std::string                  m_custom_popup_text; // instead of the help for the skill or the ability
 };
 
 #endif

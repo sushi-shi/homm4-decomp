@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""How much of a heroes4.exe that this source was built to is the original, byte for byte.
+"""How much of a program that this source was built to is the original, byte for byte.
 
     compare.py BUILT ORIGINAL [--gog FILE]
 
-ORIGINAL is heroes4.exe of the English Complete 3.0 of GOG. GOG and the copy protection of the disc changed it after the linker had
-written it; cmake/post-link-edits.tsv lists these changes, and they are undone first.
+ORIGINAL is heroes4.exe or campaign_editor.exe of the English Complete 3.0 of GOG. Nobody changed campaign_editor.exe after the linker
+had written it. GOG and the copy protection of the disc changed heroes4.exe; cmake/post-link-edits.tsv lists these changes, and they
+are undone first.
 
 --gog makes the same changes to BUILT and writes the result to FILE: GOG's own heroes4.exe, if the build is identical to what the
 linker wrote. If it is not, the changes have no place in it, and nothing is written.
@@ -14,12 +15,13 @@ The exit code is 0 if BUILT is what the linker wrote, and FILE the original itse
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
 from heroes4 import resources, tsv
 from heroes4.pe import Pe
-from heroes4.project import ROOT
+from heroes4.project import ROOT, SPEC
 
 EDITS = ROOT / "cmake/post-link-edits.tsv"
 
@@ -39,10 +41,13 @@ def edited(data: bytes, changes: list[tuple[int, bytes, bytes]]) -> tuple[bytes,
 
 
 def as_linked(original: Pe, built: Pe) -> bytes:
-    """The original as the linker wrote it. GOG replaced .rsrc; if ours is the linker's, which its checksum shows, it takes its place."""
+    """The original as the linker wrote it. GOG replaced .rsrc of the game; if ours is the linker's, which its checksum shows, it takes
+    its place."""
+    if hashlib.sha256(original.data).hexdigest() == SPEC["inputs"]["editor"]["sha256"]:
+        return original.data
     data, lost = edited(original.data, edits("retail", "link"))
     if lost:
-        raise SystemExit(f"{original.path} is not heroes4.exe of the English Complete 3.0 of GOG")
+        raise SystemExit(f"{original.path} is neither heroes4.exe nor campaign_editor.exe of the English Complete 3.0 of GOG")
     section, linked = original.section(".rsrc"), resources.as_linked(original, built)
     if linked is None:
         return data
@@ -64,6 +69,8 @@ def report(original: Pe, built: Pe) -> bool:
     if theirs == built.data:
         print("The file is identical to what the original linker wrote.")
         return True
+    print(f"{built.path.name} is NOT the original: {len(theirs) - sum(equal):,} of its {len(theirs):,} bytes are different"
+          + ("." if len(theirs) == len(built.data) else f", and it has {len(built.data):,} bytes."))
     print("Each byte is compared with the one at the same place, so one function of another length moves all that follow.")
     return False
 

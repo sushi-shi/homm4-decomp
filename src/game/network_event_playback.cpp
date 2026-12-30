@@ -20,7 +20,7 @@ t_network_event_playback::t_network_event_playback(t_adventure_map* map, t_handl
 
 void t_network_event_playback::adventure_event_finished(t_adventure_event_base* event)
 {
-	if (m_map != 0 && m_map->get_map_window() != 0 && m_map->get_map_window()->get_frame() != 0)
+	if (m_map != NULL && m_map->get_map_window() != NULL && m_map->get_map_window()->get_frame() != NULL)
 		m_map->get_map_window()->get_frame()->update_after_event();
 	m_events.pop_front();
 	if (m_events.empty())

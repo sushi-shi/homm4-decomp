@@ -48,7 +48,7 @@ inline t_dib_section<unsigned short>::t_dib_section(int width, int height)
 	int   pitch;
 
 	construct_dib_section(width, height, sizeof(unsigned short), m_handle, data_ptr, pitch);
-	if (m_handle == 0)
+	if (m_handle == NULL)
 		throw t_constructor_failure<t_dib_section<unsigned short> >("");
 	init(width, height, pitch, static_cast<unsigned short*>(data_ptr));
 }
@@ -59,7 +59,7 @@ inline t_dib_section<unsigned short>::t_dib_section(int width, int height, int r
 	int   pitch;
 
 	construct_dib_section16(width, height, red_mask, green_mask, blue_mask, m_handle, data_ptr, pitch);
-	if (m_handle == 0)
+	if (m_handle == NULL)
 		throw t_constructor_failure<t_dib_section<unsigned short> >("");
 	init(width, height, pitch, static_cast<unsigned short*>(data_ptr));
 }

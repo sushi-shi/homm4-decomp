@@ -13,13 +13,13 @@ static int const k_step = 20;
 
 t_clickable_text::t_clickable_text(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
                                    t_pixel_24 const& color)
-	: t_text_window(font, rect, parent, text, color), m_click_handler(0)
+	: t_text_window(font, rect, parent, text, color), m_click_handler(NULL)
 {
 }
 
 void t_clickable_text::left_button_down(t_mouse_event const& event)
 {
-	if (m_click_handler != 0)
+	if (m_click_handler != NULL)
 		m_click_handler();
 }
 
@@ -30,11 +30,11 @@ void t_clickable_text::set_click_handler(t_handler handler)
 
 t_scroll_window::~t_scroll_window()
 {
-	if (m_background != 0)
+	if (m_background != NULL)
 		m_background->close();
-	if (m_text_window != 0)
+	if (m_text_window != NULL)
 		m_text_window->close();
-	if (m_right_end != 0)
+	if (m_right_end != NULL)
 		m_right_end->close();
 }
 
@@ -47,7 +47,7 @@ t_scroll_window::t_scroll_window()
 
 void t_scroll_window::set_click_handler(t_handler handler)
 {
-	if (m_text_window != 0)
+	if (m_text_window != NULL)
 		m_text_window->set_click_handler(handler);
 }
 
@@ -134,13 +134,13 @@ void t_scroll_window::on_opened()
 
 void t_scroll_window::set_text(std::string const& text)
 {
-	if (m_text_window != 0)
+	if (m_text_window != NULL)
 		m_text_window->set_text(text);
 }
 
 void t_scroll_window::set_color(t_pixel_24 const& color)
 {
-	if (m_text_window != 0)
+	if (m_text_window != NULL)
 		m_text_window->set_color(color);
 }
 

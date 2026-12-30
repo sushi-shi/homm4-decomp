@@ -7,9 +7,11 @@
 
 #include "skill.h"
 
+int const k_school_skill_count = 4; // that the seminary or the university of a town teaches
+
 struct t_university_diploma
 {
-	t_skill skills[4];
+	t_skill skills[k_school_skill_count];
 };
 
 // By the number of the university.

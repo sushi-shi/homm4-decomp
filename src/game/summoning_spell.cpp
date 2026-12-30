@@ -54,6 +54,8 @@ static t_combat_spell_registration<t_summoning_spell> const k_summoning_registra
 
 static t_external_string const k_text_no_room("summoning_no_room.spell");
 
+static int const k_search_margin = 4 << k_subcell_shift; // places so much farther than the nearest one count too
+
 // Retail bug: north and northeast are neighbors, but their numbers differ by 7. So if a caster
 // that looks northeast has no room there, the new creature comes to the east, and the north is
 // the last choice.
@@ -68,18 +70,18 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	t_map_point_2d_list points;
 
 	offset.row = offset.column = creature->get_footprint_size() << 3;
-	points = battlefield.get_placement_points(center, *creature, 64);
+	points = battlefield.get_placement_points(center, *creature, k_search_margin);
 	if (points.empty())
 		return false;
 
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
-	int                           best = 7;
+	int                           best = k_direction_count - 1;
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
 		cell = *iterator;
-		position = cell << 4;
+		position = cell << k_subcell_shift;
 		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
@@ -96,7 +98,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 		current = iterator;
 		iterator++;
 		cell = *current;
-		position = cell << 4;
+		position = cell << k_subcell_shift;
 		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
@@ -116,7 +118,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	}
 
 	t_map_point_2d chosen_cell = *iterator;
-	t_map_point_3d destination(chosen_cell << 4, 0);
+	t_map_point_3d destination(chosen_cell << k_subcell_shift, 0);
 
 	destination.height = battlefield.compute_terrain_height_under_object(*creature, destination);
 	creature->move(battlefield, destination);
@@ -139,7 +141,7 @@ bool t_summoning_spell::begin_casting()
 
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
-	if (summoned != 0)
+	if (summoned != NULL)
 	{
 		summoned->add_creatures(number * summoned->get_hit_points());
 		summoned->set_spell_points(summoned->get_maximum_spell_points());
@@ -154,7 +156,7 @@ bool t_summoning_spell::begin_casting()
 		t_counted_ptr<t_creature_stack> stack;
 
 		stack = new t_creature(type, number);
-		m_creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+		m_creature = new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
 		if (!place_summoned_creature(*caster, m_creature))
 		{
 			m_battlefield.get_combat_window()->net_send_skip_creature_id();
@@ -180,12 +182,12 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 {
 	t_counted_ptr<t_combat_spell> self = this;
 	t_battlefield&                battlefield = m_battlefield;
-	t_combat_action_message       message(caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message       message(caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
 	if (m_creature->get_alpha() == 0)
 	{
-		battlefield.set_spell(0);
+		battlefield.set_spell(NULL);
 		m_creature->set_alpha(m_battlefield, 0);
 		battlefield.place_object(m_creature, t_map_point_2d(m_creature->get_position()));
 		m_creature->set_wait_animation();
@@ -236,13 +238,13 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 	t_counted_ptr<t_combat_creature> creature;
 	t_creature_stack*                stack = new t_creature(type, number);
 
-	creature = new t_combat_creature(battlefield, stack, -1, 0, scale, defender);
+	creature = new t_combat_creature(battlefield, stack, -1, NULL, scale, defender);
 
 	double                           damage = (creature->get_damage_low() + creature->get_damage_high()) * 0.5;
 	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
 	int                              nearest = get_closest_enemy(*creature, target.get_cell_position());
 	int                              movement = creature->get_combat_movement();
-	int                              turns = (nearest * 100 + movement - 1) / movement;
+	int                              turns = (nearest * k_step_cost + movement - 1) / movement;
 
 	if (turns > 1)
 		value /= turns;
@@ -275,7 +277,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	double             weight;
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
-	if (summoned != 0)
+	if (summoned != NULL)
 		weight = summoned->get_ai_value_per_hit() * number * summoned->get_hit_points();
 	else
 		weight = get_summoning_value(*m_caster, *m_caster, type, number);
@@ -329,7 +331,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 	int                power = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
-	if (target.get_hero() != 0)
+	if (target.get_hero() != NULL)
 		return 0.0;
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
@@ -373,12 +375,12 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	t_counted_ptr<t_combat_creature>       creature;
 	t_battlefield&                         battlefield = m_battlefield;
 	t_creature_array&                      army = battlefield.get_army(m_caster->get_controller());
-	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_translation_animation> animation;
 	t_combat_creature*                     summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
 	                                                                                     caster->get_controller());
 
-	if (summoned != 0)
+	if (summoned != NULL)
 	{
 		summoned->add_creatures(power);
 		play_sound();
@@ -389,9 +391,9 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	{
 		t_creature_stack* stack = target->get_creature_stack();
 
-		if (stack->get_hero() == 0)
+		if (stack->get_hero() == NULL)
 			stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
-		creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+		creature = new t_combat_creature(m_battlefield, stack, -1, NULL, scale, defender);
 		creature->set_current_direction(target->get_current_direction());
 		creature->set_spell_points(0);
 		creature->set_number(0);

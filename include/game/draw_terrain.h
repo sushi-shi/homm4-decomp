@@ -21,12 +21,9 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "terrain.h"
+#include "tile_height.h"
 #include "transition_mask.h"
 #include "transitions.h"
-
-// The greatest height of a corner. So much space the highest tiles of a map need
-// above its upper edge.
-int const k_max_tile_height = 255;
 
 namespace draw_terrain_details
 {

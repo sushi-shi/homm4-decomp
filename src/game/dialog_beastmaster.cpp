@@ -140,7 +140,7 @@ void t_dialog_beastmaster::close_clicked(t_button* button)
 void t_dialog_beastmaster::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }
 
 // Retail bug: this learn_skill does not look for a class, as the one of the altar does. It shows

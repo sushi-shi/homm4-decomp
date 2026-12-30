@@ -19,7 +19,7 @@ public:
 	t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair const* begin, t_string_pair const* end);
 
 	int                          find(std::string const& name) const; // -1 if there is no such layer
-	t_cached_ptr<t_bitmap_layer> get(int index) const;                // 0 for a negative index
+	t_cached_ptr<t_bitmap_layer> get(int index) const;                // NULL for a negative index
 	t_bitmap_layer_cache         get_cache(int index) const
 	{
 		return m_layers[index];

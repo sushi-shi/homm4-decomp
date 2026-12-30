@@ -109,7 +109,8 @@ enum t_wall_bonus
 	k_wall_bonus_defender  // a wall lies between them, and the target stands inside: less damage
 };
 
-// What a missile meets on its way to a target.
+// What a missile meets on its way to a target. get_ranged_target finds it, and get_range_factor
+// halves the effect for the second.
 enum t_ranged_result
 {
 	k_ranged_result_clear,
@@ -178,11 +179,10 @@ public:
 
 	virtual void on_idle();
 
-	// The distance is the cost of the path, 100 for a step. Each step beyond the fifth adds nearly
-	// three percent.
+	// The distance is the cost of the path. Each step beyond the fifth adds nearly three percent.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
-		if (distance > 500)
+		if (distance > 5 * k_step_cost)
 			damage = damage * (distance * 10 / 350 + 85) / 100;
 	}
 
@@ -248,7 +248,7 @@ public:
 	}
 	t_battlefield_cell_vertex const&    get_cell_vertex(t_map_point_2d const& position) const
 	{
-		return m_vertices.get(t_level_map_point_2d(position, 0));
+		return m_cell_vertex_map.get(t_level_map_point_2d(position, 0));
 	}
 	t_quad<t_battlefield_cell_vertex&>       get_cell_vertex_quad(t_map_point_2d const& position);
 	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
@@ -351,7 +351,7 @@ public:
 	void                                add_threat(t_combat_creature* creature);
 	void                                add_viewer(t_battlefield_window* window)
 	{
-		m_window = window;
+		m_viewer = window;
 	}
 	void                                add_creature_label(t_abstract_combat_object* label);
 	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position,
@@ -420,8 +420,8 @@ public:
 	t_battlefield_cell const&                 get_cell(t_map_point_2d const& position) const;
 	t_combat_window*                          get_combat_window() const;
 	t_combat_creature*                        get_creature(t_map_point_2d const& position) const;
-	t_combat_creature*                        get_creature(int id) const;              // 0 if there is none
-	t_counted_ptr<t_stationary_combat_object> get_stationary_object(int id) const; // 0 if there is none
+	t_combat_creature*                        get_creature(int id) const;              // NULL if there is none
+	t_counted_ptr<t_stationary_combat_object> get_stationary_object(int id) const; // NULL if there is none
 	t_ai_combat_data_cache&                   get_data_cache() const
 	{
 		return m_data_cache;
@@ -477,15 +477,15 @@ public:
 	}
 	int                                 get_row_end(int row) const
 	{
-		return m_map.get_row_end(row);
+		return m_cell_map.get_row_end(row);
 	}
 	int                                 get_row_start(int row) const
 	{
-		return m_map.get_row_start(row);
+		return m_cell_map.get_row_start(row);
 	}
 	int                                 get_size() const
 	{
-		return m_map.get_size();
+		return m_cell_map.get_size();
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
 	t_point_2d<t_rational<int> > const& get_view_ratio() const;
@@ -496,7 +496,7 @@ public:
 	}
 	t_battlefield_window*               get_window() const
 	{
-		return m_window;
+		return m_viewer;
 	}
 	void                                invalidate(t_abstract_combat_object& object) const;
 	t_map_point_2d                      get_gate_position() const;
@@ -510,7 +510,7 @@ public:
 	bool                                is_remote_controlled(t_combat_creature const& creature) const;
 	bool                                has_creature_dialog() const
 	{
-		return m_creature_dialog != 0;
+		return m_creature_dialog != NULL;
 	}
 	bool                                is_dialog_delay() const // whether the dialog of a creature has only just been closed
 	{
@@ -522,7 +522,7 @@ public:
 	}
 	bool                                is_valid(t_map_point_2d const& position) const
 	{
-		return m_map.is_valid(position);
+		return m_cell_map.is_valid(position);
 	}
 	void                                mark_gate(bool is_open);
 	void                                missile_strike(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position,
@@ -575,8 +575,8 @@ public:
 	void                                remove_threat(t_combat_creature* creature);
 	void                                remove_viewer(t_battlefield_window* window)
 	{
-		if (m_window == window)
-			m_window = 0;
+		if (m_viewer == window)
+			m_viewer = NULL;
 	}
 	void                                resolve_attacks();
 	void                                right_click(t_screen_point const& point);
@@ -677,8 +677,8 @@ protected:
 	int                                                  m_castle_inside_row; // those above it lie in the castle
 	t_town_image_level                                   m_castle_level;
 	int                                                  m_castle_row; // the first one in front of the castle
-	t_isometric_map<t_battlefield_cell>                  m_map;
-	t_vertex_map                                         m_vertices;
+	t_isometric_map<t_battlefield_cell>                  m_cell_map;
+	t_vertex_map                                         m_cell_vertex_map;
 	t_counted_ptr<t_combat_window>                       m_combat_window;
 	std::list<t_counted_ptr<t_abstract_combat_object> >  m_creature_labels;
 	t_combat_creature_list                               m_creatures;
@@ -695,7 +695,7 @@ protected:
 	std::list<t_counted_ptr<t_timed_window> >            m_drift_windows;
 	t_handler_1<t_combat_creature&>                      m_end_animation_handler;
 	bool                                                 m_used_town_gate[2];
-	t_combat_creature_list                               m_removed_creatures;
+	t_combat_creature_list                               m_escaped_creatures;
 	t_bitmap_cursor                                      m_fly_cursor;
 	t_counted_ptr<t_castle_gate>                         m_gate;
 	t_owned_ptr<t_cached_grail_data_source>              m_grail_data[2];
@@ -713,14 +713,14 @@ protected:
 	int                                 m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
 	t_bitmap_cursor                     m_melee_cursors[k_melee_cursor_count];
 	int                                 m_morale_changes[2];
-	t_counted_ptr<t_combat_area_shader> m_area_shader;
-	t_timed_callback                    m_shading_callback;
+	t_counted_ptr<t_combat_area_shader> m_movement_shader;
+	t_timed_callback                    m_movement_shading_callback;
 	unsigned long                       m_next_battlefield_id;
 	unsigned long                       m_next_stationary_object_id;
 	t_bitmap_cursor                     m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // in the order of drawing, the farthest first
-	int                                                 m_initial_hits[2];
-	std::list<t_handler>                                m_delayed_actions; // wait until all animations have ended
+	int                                                 m_original_hits[2];
+	std::list<t_handler>                                m_pending_actions; // wait until all animations have ended
 	t_player*                                           m_players[2];
 	t_combat_escape_data const*                         m_escape_data;
 	bool                                                m_lost_remote_player[2];
@@ -741,10 +741,10 @@ protected:
 	t_combat_state                                      m_state;
 	t_counted_ptr<t_abstract_combat_object>             m_target;
 	t_map_point_3d                                      m_target_position;
-	t_bitmap_cursor                                     m_tower_cursor;
+	t_bitmap_cursor                                     m_tower_move_cursor;
 	int                                                 m_turn;
 	t_battlefield_view_size_id                          m_view_size;
-	t_battlefield_window*                               m_window; // 0 if the player does not watch
+	t_battlefield_window*                               m_viewer; // NULL if the player does not watch
 	bool                                                m_waits_for_remote_action;
 	t_bitmap_cursor                                     m_walk_cursor;
 	t_stationary_combat_object_list                     m_castle_objects;
@@ -752,16 +752,16 @@ protected:
 
 inline t_battlefield_cell& t_battlefield::get_cell(t_map_point_2d const& position)
 {
-	return m_map.get(t_level_map_point_2d(position, 0));
+	return m_cell_map.get(t_level_map_point_2d(position, 0));
 }
 
 inline t_battlefield_cell const& t_battlefield::get_cell(t_map_point_2d const& position) const
 {
-	return m_map.get(t_level_map_point_2d(position, 0));
+	return m_cell_map.get(t_level_map_point_2d(position, 0));
 }
 
 int                get_area_attack_radius(t_combat_creature const& creature); // in parts of a cell, 16 for each
-bool               is_hero_or_catapult(t_combat_creature const& creature);
+bool               is_hero_or_catapult(t_combat_creature const& creature); // whose shots hit an area with fire
 t_direction        get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
                                  t_map_point_2d target_position);
 inline t_direction get_direction(t_combat_object_base const& object, t_map_point_2d const& position,

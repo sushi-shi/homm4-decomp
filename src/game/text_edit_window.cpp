@@ -71,7 +71,7 @@ t_text_edit_window::t_text_edit_window(t_cached_ptr<t_font>& font, t_screen_rect
 	m_unknown_120 = 0;
 	m_caret_row = 0;
 	m_caret_position = 0;
-	m_caret_window = 0;
+	m_caret_window = NULL;
 	m_is_editing = false;
 	m_is_enabled = true;
 	m_max_rows = rect.height() / m_font->get_height();
@@ -101,41 +101,41 @@ bool t_text_edit_window::key_down(t_key_event event)
 		return false;
 	switch (event.code)
 	{
-		case VK_RETURN:
-			m_is_editing = false;
-			m_caret_window->set_visible(false);
-			m_end_edit_handler(this);
-			return true;
-		case VK_BACK:
-			if (m_caret_position > 0)
-			{
-				m_caret_position--;
-				delete_char();
-				m_change_handler(this);
-			}
-			return true;
-		case VK_DELETE:
+	case VK_RETURN:
+		m_is_editing = false;
+		m_caret_window->set_visible(false);
+		m_end_edit_handler(this);
+		return true;
+	case VK_BACK:
+		if (m_caret_position > 0)
+		{
+			m_caret_position--;
 			delete_char();
 			m_change_handler(this);
-			return true;
-		case VK_LEFT:
-		case VK_NUMPAD4:
-			if (m_caret_position > 0)
-			{
-				m_caret_position--;
-				position_caret();
-			}
-			return true;
-		case VK_RIGHT:
-		case VK_NUMPAD6:
-			if (m_caret_position < m_text.size())
-			{
-				m_caret_position++;
-				position_caret();
-			}
-			return true;
-		default:
-			return t_text_window::key_down(event);
+		}
+		return true;
+	case VK_DELETE:
+		delete_char();
+		m_change_handler(this);
+		return true;
+	case VK_LEFT:
+	case VK_NUMPAD4:
+		if (m_caret_position > 0)
+		{
+			m_caret_position--;
+			position_caret();
+		}
+		return true;
+	case VK_RIGHT:
+	case VK_NUMPAD6:
+		if (m_caret_position < m_text.size())
+		{
+			m_caret_position++;
+			position_caret();
+		}
+		return true;
+	default:
+		return t_text_window::key_down(event);
 	}
 }
 
@@ -188,7 +188,7 @@ void t_text_edit_window::begin_edit()
 	if (!m_is_enabled)
 		return;
 	m_caret_position = 0;
-	if (m_caret_window == 0)
+	if (m_caret_window == NULL)
 		build_caret_window();
 	position_caret();
 	m_caret_window->set_visible(true);
@@ -225,7 +225,7 @@ void t_text_edit_window::left_button_up(t_mouse_event const& event)
 	}
 	for (int i = 0; i < row; i++)
 		m_caret_position += m_wrapped_text[i].size();
-	if (m_caret_window == 0)
+	if (m_caret_window == NULL)
 		build_caret_window();
 	position_caret();
 	m_caret_window->set_visible(true);
@@ -241,10 +241,10 @@ void t_text_edit_window::on_size_change(t_screen_rect const& rect)
 
 void t_text_edit_window::build_caret_window()
 {
-	if (m_caret_window != 0)
+	if (m_caret_window != NULL)
 	{
 		m_caret_window->close();
-		m_caret_window = 0;
+		m_caret_window = NULL;
 	}
 
 	t_screen_rect rect(0, 0, 2, m_font->get_height());

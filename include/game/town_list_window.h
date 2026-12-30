@@ -49,13 +49,13 @@ protected:
 	// The windows of a town.
 	struct t_item
 	{
-		t_counted_ptr<t_town>                town; // Never read: always 0
+		t_counted_ptr<t_town>                town; // Never read: always NULL
 		t_button*                            button;
 		t_bitmap_layer_window*               highlight;
 		t_bitmap_layer_window*               frame;
 		t_buffer_window*                     picture;
 		t_micro_map_window*                  map;
-		t_counted_ptr<t_bitmap_layer_window> built; // marks a town that has built today; 0 if the image has no mark
+		t_counted_ptr<t_bitmap_layer_window> built; // marks a town that has built today; NULL if the image has no mark
 	};
 
 	void         double_click(t_button* button, int index);
@@ -75,7 +75,7 @@ protected:
 	int                                  m_selected; // -1 for none
 	t_handler_1<t_town*>                 m_select_handler;
 	t_handler_1<t_town*>                 m_double_click_handler;
-	t_counted_ptr<t_scrollbar>           m_scrollbar; // 0 if there is none
+	t_counted_ptr<t_scrollbar>           m_scrollbar; // NULL if there is none
 	int                                  m_team; // that sees the maps
 	t_screen_point                       m_map_size;
 };

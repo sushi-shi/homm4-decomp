@@ -28,7 +28,7 @@ public:
 	             t_screen_rect const& rect);
 	t_owned_ptr<t_memory_bitmap<unsigned short> > const& get_bink_bitmap() const
 	{
-		return m_bitmap;
+		return m_bink_bitmap;
 	}
 	t_screen_rect get_bink_rect() const; // the size of the film
 	// Adds what the last picture changed.
@@ -36,7 +36,7 @@ public:
 	unsigned int get_total_time(); // in milliseconds
 	bool         is_bink_open()
 	{
-		if (m_bink != 0)
+		if (m_bink != NULL)
 			return true;
 		return false;
 	}
@@ -50,7 +50,7 @@ public:
 	}
 	bool is_finished_playing()
 	{
-		return m_is_finished;
+		return m_is_finished_playing;
 	}
 	// The volume is not used: the one of the options counts.
 	bool open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track);
@@ -69,11 +69,11 @@ protected:
 	BINK*                                         m_bink;
 	int                                           m_unknown_08; // Unused
 	std::string                                   m_unknown_0c; // Unused: the constructor shows it, nothing names it
-	std::string                                   m_resource_name;
-	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bitmap;
+	std::string                                   m_bink_resource_name;
+	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bink_bitmap;
 	std::string                                   m_unknown_30; // Unused: the constructor shows it, nothing names it
 	t_counted_ptr<t_abstract_file>                m_file;
-	bool                                          m_is_finished;
+	bool                                          m_is_finished_playing;
 	bool                                          m_is_new_frame;
 	bool                                          m_loops;
 	t_counted_ptr<t_direct_sound_wrapper_base>    m_direct_sound;

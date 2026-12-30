@@ -17,25 +17,27 @@ t_adventure_event_place::t_adventure_event_place()
 t_adventure_event_place::t_adventure_event_place(t_adventure_object* object)
 	: t_adventure_event_base(k_adventure_event_place)
 {
-	m_object_id = object->get_global_id();
+	m_global_id = object->get_global_id();
 	m_object = t_adventure_event_functions::create_event_buffer(object);
 }
 
 void t_adventure_event_place::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
 	int size = m_object->size(); // Never read
+
 	t_adventure_event_functions::create_and_place_adv_object(map, m_object, header);
 	m_end_time = get_time();
 }
 
 void t_adventure_event_place::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	map->remove_object(m_object_id);
+	map->remove_object(m_global_id);
 }
 
 bool t_adventure_event_place::read(std::streambuf& stream, int version)
 {
 	m_object->clear_buffer();
+
 	int size = get<unsigned long>(stream);
 
 	if (size != 0)
@@ -45,7 +47,7 @@ bool t_adventure_event_place::read(std::streambuf& stream, int version)
 
 bool t_adventure_event_place::write(std::streambuf& stream)
 {
-	if (m_object.get() != 0)
+	if (m_object.get() != NULL)
 	{
 		put<unsigned long>(stream, 1);
 		m_object->write(stream);

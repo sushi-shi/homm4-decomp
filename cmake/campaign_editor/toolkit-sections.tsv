@@ -1,0 +1,52 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# Objective Toolkit and the Foundation Library, which the original was linked with and which nobody can compile: the build cuts them
+# out of your campaign_editor.exe (tools/heroes4/cut.py). Here is where they stand.
+# object: the library and its member. place: the address in the program, without 0x400000; `-` for zeros, `fields` where
+# toolkit-fields.tsv has every byte. size and flags: as in the header of a section.
+object	section	place	size	flags
+ot701.lib/toolkit.obj	.text	0x280045	0xbbec	0x60100020
+ot701.lib/toolkit.obj	.text	0x101f	0x1	0x60101020
+ot701.lib/toolkit.obj	.text	0x28bc32	0xc1bb	0x60100020
+ot701.lib/toolkit.obj	.text	0x101f	0x1	0x60101020
+ot701.lib/toolkit.obj	.text	0x297dee	0x1f07	0x60100020
+ot701.lib/toolkit.obj	.text	0x25f5e6	0x4	0x60101020
+ot701.lib/toolkit.obj	.text	0x299cf9	0x27fa	0x60100020
+ot701.lib/toolkit.obj	.text	0x21d3	0x3	0x60101020
+ot701.lib/toolkit.obj	.text	0x29c4f6	0x13fd	0x60100020
+ot701.lib/toolkit.obj	.text	0x21d3	0x3	0x60101020
+ot701.lib/toolkit.obj	.text	0x29d8f6	0x1221	0x60100020
+ot701.lib/toolkit.obj	.text	0x11ca	0x3	0x60101020
+ot701.lib/toolkit.obj	.text	0x29eb1a	0x8323	0x60100020
+ot701.lib/toolkit.obj	.text	0x2a6e3d	0x8	0x60101020
+ot701.lib/toolkit.obj	.text	0x2a6e45	0x1b19	0x60100020
+ot701.lib/toolkit.obj	.text	0x5da90	0x5	0x60101020
+ot701.lib/toolkit.obj	.text	0x2a8963	0xee98	0x60100020
+ot701.lib/toolkit.obj	.text$AFX_CORE3	0x2ceed9	0x345	0x60100020
+ot701.lib/toolkit.obj	.text$AFX_CORE3	0x11ca	0x3	0x60101020
+ot701.lib/toolkit.obj	.text$AFX_CORE3	0x2cf221	0x20f	0x60100020
+ot701.lib/toolkit.obj	.text$AFX_INIT	0x2db7cc	0x4b0	0x60100020
+ot701.lib/toolkit.obj	.text$x	0x31a848	0x2b42	0x60300020
+ot701.lib/toolkit.obj	.rdata	0x354d38	0x71cc	0x40400040
+ot701.lib/toolkit.obj	.rdata$r	0x384020	0x1198	0x40400040
+ot701.lib/toolkit.obj	.rdata$r	0x35c720	0x18	0x40401040
+ot701.lib/toolkit.obj	.rdata$r	0x3851d0	0xba8	0x40400040
+ot701.lib/toolkit.obj	.rdata$r	0x35c720	0x18	0x40401040
+ot701.lib/toolkit.obj	.rdata$r	0x385d90	0x3f0	0x40400040
+ot701.lib/toolkit.obj	.rdata$r	0x34e574	0x18	0x40401040
+ot701.lib/toolkit.obj	.rdata$r	0x386198	0x5d0	0x40400040
+ot701.lib/toolkit.obj	.xdata$x	0x3d40f8	0x45f8	0x40400040
+ot701.lib/toolkit.obj	.CRT$XCU	fields	0x68	0xc0300040
+ot701.lib/toolkit.obj	.data	0x41c348	0x9c8	0xc0400040
+ot701.lib/toolkit.obj	.data	0x41cd10	0x17	0xc0401040
+ot701.lib/toolkit.obj	.data	0x41cd28	0x858	0xc0400040
+ot701.lib/toolkit.obj	.data	0x41d580	0x19	0xc0401040
+ot701.lib/toolkit.obj	.data	0x41d5a0	0x228	0xc0400040
+ot701.lib/toolkit.obj	.data	0x41d7c8	0x1b	0xc0401040
+ot701.lib/toolkit.obj	.data	0x41d7e8	0x38c	0xc0400040
+ot701.lib/toolkit.obj	.bss	-	0x198	0xc0300080
+sfl103.lib/foundation.obj	.text	0x2bb590	0x750	0x60500020
+sfl103.lib/foundation.obj	.text$x	0x31d4d0	0x7f	0x60500020
+sfl103.lib/foundation.obj	.rdata	0x35c3f0	0x19c	0x40400040
+sfl103.lib/foundation.obj	.rdata$r	0x35e190	0x8c	0x40400040
+sfl103.lib/foundation.obj	.xdata$x	0x3d8958	0xc8	0x40400040
+sfl103.lib/foundation.obj	.data	0x41dd78	0x3c	0xc0400040

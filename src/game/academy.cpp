@@ -34,7 +34,7 @@ bool t_academy::are_all_heroes_ineligible(t_army* army) const
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (!hero->can_add_experience(player))
@@ -68,7 +68,7 @@ float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army
 		t_creature_stack const& stack = army[i];
 		t_hero const*           hero = stack.get_const_hero();
 
-		if (hero != 0 && !hero->has_visited(*this) && hero->can_add_experience(army.get_owner()))
+		if (hero != NULL && !hero->has_visited(*this) && hero->can_add_experience(army.get_owner()))
 			result += ai_value_of_xp(&army, experience);
 	}
 	return result;

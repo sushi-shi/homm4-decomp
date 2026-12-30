@@ -10,9 +10,9 @@ static int const k_hue_range = 0x300;
 
 void t_hue_pixel::adjust_brightness(int amount)
 {
-	if (amount < 256)
+	if (amount < k_normal_brightness)
 		m_brightness = m_brightness * amount >> 8;
-	else if (amount > 256)
+	else if (amount > k_normal_brightness)
 		m_brightness = 255 - ((255 - m_brightness) << 8) / amount;
 }
 
@@ -40,9 +40,9 @@ void t_hue_pixel::adjust_hue(int hue, int amount)
 
 void t_hue_pixel::adjust_saturation(int amount)
 {
-	if (amount < 256)
+	if (amount < k_normal_saturation)
 		m_saturation = m_saturation * amount >> 8;
-	else if (amount > 256)
+	else if (amount > k_normal_saturation)
 		m_saturation = 255 - ((255 - m_saturation) << 8) / amount;
 }
 

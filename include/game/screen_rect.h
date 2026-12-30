@@ -84,6 +84,16 @@ struct t_screen_rect
 		bottom >>= shift;
 		return *this;
 	}
+#ifdef __AFXWIN_H__
+
+	// Only the windows of the campaign editor use it.
+	operator RECT() const
+	{
+		RECT result = {left, top, right, bottom};
+
+		return result;
+	}
+#endif
 
 	int left;
 	int top;

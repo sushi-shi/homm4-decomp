@@ -21,10 +21,10 @@ public:
 	template <class t_iterator>
 	t_clip_list(t_iterator first, t_iterator last)
 	{
-		m_free_rects = get_global_free_rect_list();
+		m_free_rect_list = get_global_free_rect_list();
 		while (first != last)
 		{
-			m_free_rects->push_back_use_free_list(m_rects, *first);
+			m_free_rect_list->push_back_use_free_list(m_rects, *first);
 			first++;
 		}
 		update_extent();
@@ -63,7 +63,7 @@ protected:
 	void update_extent();
 
 	t_screen_rect                    m_extent;
-	t_counted_ptr<t_rect_list_cache> m_free_rects;
+	t_counted_ptr<t_rect_list_cache> m_free_rect_list;
 	std::list<t_screen_rect>         m_rects;
 };
 

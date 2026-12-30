@@ -44,7 +44,7 @@ protected:
 	std::vector<t_button*>            m_buttons; // under the maps
 	t_window*                         m_frame_window;
 	std::vector<t_window*>            m_markers; // of the places on the maps
-	std::vector<t_center_map_window*> m_maps;
+	std::vector<t_center_map_window*> m_mini_maps;
 	std::vector<t_window*>            m_unknown_120; // Unused
 	t_scrollbar*                      m_scrollbar; // unset if all quests fit
 	std::vector<t_window*>            m_unknown_134; // Unused

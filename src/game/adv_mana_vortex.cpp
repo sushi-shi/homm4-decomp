@@ -61,7 +61,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		hero = creatures[i].get_hero();
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_hero = true;
 		if (hero->is_dead())
@@ -105,7 +105,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_counted_ptr<t_dialog_mana_vortex> dialog;
 
 	dialog = new t_dialog_mana_vortex(frame, frame);
-	dialog->init_dialog(&hero_array, 0, get_text("Name"), get_text("Initial"), get_text("Accepted"));
+	dialog->init_dialog(&hero_array, NULL, get_text("Name"), get_text("Initial"), get_text("Accepted"));
 	if (dialog->run_modal())
 	{
 		m_days_left = k_days_until_full;

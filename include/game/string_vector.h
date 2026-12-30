@@ -21,6 +21,6 @@ public:
 };
 
 bool read(std::streambuf& stream, t_string_vector& result);
-bool write(std::streambuf& stream, t_string_vector const& value);
+bool write(std::streambuf& stream, t_string_vector const& strings);
 
 #endif

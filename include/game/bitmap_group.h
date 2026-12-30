@@ -20,7 +20,7 @@ class t_bitmap_group_24 : public std::vector<t_bitmap_layer_24>
 public:
 	t_screen_rect get_rect() const;
 	void          offset(t_screen_point distance);
-	bool          read(std::streambuf& stream, t_progress_handler* handler = 0);
+	bool          read(std::streambuf& stream, t_progress_handler* handler = NULL);
 	bool          write(std::streambuf& stream) const;
 };
 
@@ -42,7 +42,7 @@ public:
 	t_bitmap_group(t_bitmap_group_24 const& group);
 	virtual ~t_bitmap_group();
 
-	// The layer with that name, without regard to case, or 0.
+	// The layer with that name, without regard to case, or NULL.
 	t_bitmap_layer*       find(std::string const& name);
 	t_bitmap_layer const* find(std::string const& name) const;
 	// The same, or end().

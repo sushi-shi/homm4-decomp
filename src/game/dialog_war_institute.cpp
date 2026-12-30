@@ -21,7 +21,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static int const k_price = 2000;
+static int const k_cost = 2000;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.war_institute");
 static t_bitmap_group_cache const k_material_icons("icons.materials.64");
@@ -50,8 +50,8 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	m_player = army->get_owner();
 	m_object = &object;
-	m_price = 0;
-	m_funds = m_player->get_funds()[k_gold];
+	m_cost = 0;
+	m_gold = m_player->get_funds()[k_gold];
 	m_bitmaps = k_bitmaps.get();
 
 	layer = m_bitmaps->find("top");
@@ -98,17 +98,17 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 		else
 		{
 			m_hero_window->set_help_text(i, heroes[i]->get_name(false));
-			m_price += k_price;
+			m_cost += k_cost;
 		}
 	}
 	m_hero_window->select_all();
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_war_institute::selection_change));
 
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
-	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
+	m_cost_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_cost),
 	                                   t_pixel_24(0, 0, 0));
-	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_price_window->set_justification(k_justify_center);
+	m_cost_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	m_cost_window->set_justification(k_justify_center);
 
 	t_handler_1<t_button*> handler;
 
@@ -125,7 +125,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_escape));
-	selection_change(0, 0);
+	selection_change(NULL, NULL);
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -136,14 +136,14 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 void t_dialog_war_institute::selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	m_price = 0;
+	m_cost = 0;
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
-			m_price += k_price;
+			m_cost += k_cost;
 	}
-	m_price_window->set_text(format_string("%i", m_price));
-	if (m_price > m_funds || m_price == 0)
+	m_cost_window->set_text(format_string("%i", m_cost));
+	if (m_cost > m_gold || m_cost == 0)
 		m_buy_button->enable(false);
 	else
 		m_buy_button->enable(true);
@@ -164,7 +164,7 @@ void t_dialog_war_institute::buy_clicked(t_button* button)
 	}
 	if (m_selected_heroes.size() == 0)
 		return;
-	m_player->spend(k_gold, m_price);
+	m_player->spend(k_gold, m_cost);
 	close();
 }
 
@@ -182,5 +182,5 @@ std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
 void t_dialog_war_institute::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }

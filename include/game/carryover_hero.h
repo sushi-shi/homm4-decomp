@@ -24,7 +24,7 @@ public:
 
 private:
 	t_counted_ptr<t_ownable_built_in_event>                  m_built_in_events[k_hero_scriptable_event_count];
-	t_counted_ptr<t_hero_carryover_data>                     m_data; // the hero of that name, once it has been found
+	t_counted_ptr<t_hero_carryover_data>                     m_carryover_data; // the hero of that name, once it has been found
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::string                                              m_name; // empty for the most powerful hero that is left
 	t_player_color                                           m_owner_color;

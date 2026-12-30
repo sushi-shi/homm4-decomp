@@ -37,9 +37,9 @@ void t_script_change_owner::execute(t_script_context_hero const& context,
 void t_script_change_owner::execute(t_script_context_town const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (context.object != 0)
+	if (context.object != NULL)
 	{
-		assert(context.adventure_map != 0);
+		assert(context.adventure_map != NULL);
 		context.object->set_owner(context.adventure_map->get_player_number(get_owner_color()));
 	}
 }
@@ -47,9 +47,9 @@ void t_script_change_owner::execute(t_script_context_town const& context,
 void t_script_change_owner::execute(t_script_context_object const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (context.object != 0)
+	if (context.object != NULL)
 	{
-		assert(context.adventure_map != 0);
+		assert(context.adventure_map != NULL);
 		context.object->set_owner(context.adventure_map->get_player_number(get_owner_color()));
 	}
 }
@@ -57,8 +57,8 @@ void t_script_change_owner::execute(t_script_context_object const& context,
 void t_script_change_owner::execute(t_script_context_army const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	assert(context.army != 0);
-	assert(context.adventure_map != 0);
+	assert(context.army != NULL);
+	assert(context.adventure_map != NULL);
 	context.army->get_army()->set_owner(context.adventure_map->get_player_number(get_owner_color()));
 }
 

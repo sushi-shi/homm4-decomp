@@ -48,8 +48,8 @@ int t_attackable_object::add_damage(int damage, t_combat_creature* attacker, boo
 	if (damage > hits_left)
 		damage = hits_left;
 	m_new_damage += damage;
-	if (!m_damage_message.is_displayable() || m_damage_message.get_priority() <= message.get_priority())
-		m_damage_message = message;
+	if (!m_new_damage_message.is_displayable() || m_new_damage_message.get_priority() <= message.get_priority())
+		m_new_damage_message = message;
 	return damage;
 }
 
@@ -70,7 +70,7 @@ bool t_attackable_object::is_awake() const
 
 void t_attackable_object::on_battlefield_destruction_attackable_object()
 {
-	m_damage_message.clear();
+	m_new_damage_message.clear();
 }
 
 void t_attackable_object::preload_flinch(t_combat_creature const& attacker)

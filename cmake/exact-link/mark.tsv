@@ -5,16 +5,15 @@
 # original: the value there, 5 with the mark and 1 without. This is the one table that changes data of an object: one number in
 # the copy that the linker reads.
 unit	name	original
-adv_actor_model_cache	??_R3t_cache_data@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@8	1
+abstract_adv_actor	??_R3?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@8	5
+abstract_adv_actor	??_R3?$t_abstract_resource_cache_data@Vt_animation@@@@8	1
+actor_sequence_cache	??_R3t_sequence_cache_data@?%C:\Work\game\actor_sequence_cache.cpp640922876@@8	1
+actor_sequence_cache	??_R3t_scaled_sequence_cache_data@?%C:\Work\game\actor_sequence_cache.cpp640922876@@8	5
+adv_actor_model_cache	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	1
 adv_actor_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	5
-adv_object_model_cache	??_R3?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@8	1
-adv_object_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@8	5
-basic_dialog	??_R3?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_dialog_box_bitmaps@@@@8	1
-basic_dialog	??_R3?$t_abstract_resource_cache_data@Vt_dialog_box_bitmaps@@@@8	5
+adventure_frame	??_R3?$t_abstract_resource_cache_data@Vt_button_bitmaps@@@@8	1
 battlefield	??_R3?$t_ptr_cache_data@Vt_combat_castle@@@@8	5
+bitmap_group_cache	??_R3t_scaled_bitmap_group_cache_data@?%C:\Work\game\bitmap_group_cache.cpp2754610759@@8	1
+bitmap_group_cache	??_R3t_bitmap_group_cache_data@@8	5
 bitmap_raw_cache	??_R3t_bitmap_raw_cache_data@@8	5
-campaign_file_header	??_R3?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@8	1
-campaign_file_header	??_R3?$t_ptr_cache_data@Vt_campaign_file@@@@8	5
-combat_obstacle_placer	??_R3?$t_ptr_cache_data@Vt_combat_header_table@@@@8	1
-mage_guild_window	??_R3?$t_ptr_cache_data@Vt_font@@@@8	1
-scrollbar	??_R3?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_scrollbar_bitmaps@@@@8	1
+scrollbar	??_R3?$t_abstract_resource_cache_data@Vt_scrollbar_bitmaps@@@@8	1

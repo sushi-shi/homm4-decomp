@@ -28,14 +28,14 @@ t_button_cache g_max_button("button.max");
 
 t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
                                    t_material_array const& funds, int cost)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, k_bitmaps.get(), cost);
 }
 
 t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
                                    t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, int cost)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, bitmaps, cost);
 }
@@ -278,7 +278,7 @@ void t_recruit_dialog::create_text()
 	add_text(k_text_available, "available_number", 2);
 	m_available_text = add_text(format_string("%i", m_maximum), "available_number", 2, 1);
 	add_text(k_text_recruit, "recruit_number", 2);
-	m_count_text = add_text("0", "recruit_number", 2, 1);
+	m_recruit_text = add_text("0", "recruit_number", 2, 1);
 	add_text(k_text_total_cost, "total_cost_text", 1);
 
 	t_screen_rect rect;
@@ -334,7 +334,7 @@ void t_recruit_dialog::set_stats()
 void t_recruit_dialog::initialize(t_creature_type type, int available, t_material_array const& funds,
                                   t_cached_ptr<t_bitmap_group> bitmaps, int cost)
 {
-	m_count = 0;
+	m_amount = 0;
 	m_funds = funds;
 	m_bitmaps = bitmaps;
 	m_material_icons = g_material_icons.get();
@@ -381,7 +381,7 @@ void t_recruit_dialog::maximum_clicked(t_button* button)
 
 void t_recruit_dialog::purchase_clicked(t_button* button)
 {
-	m_modal_result = m_count > 0;
+	m_modal_result = m_amount > 0;
 	close();
 }
 
@@ -412,7 +412,7 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 	if (cost >= 0)
 		m_cost[k_gold] = cost;
 	m_creature_type = type;
-	m_count = 0;
+	m_amount = 0;
 
 	t_screen_point        position; // Unused
 	std::string           text;
@@ -439,8 +439,8 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 		m_maximum = affordable;
 	if (affordable < minimum)
 		minimum = affordable;
-	m_count = m_maximum;
-	m_count_text->set_text(format_string("%i", m_count));
+	m_amount = m_maximum;
+	m_recruit_text->set_text(format_string("%i", m_amount));
 
 	t_window_list::iterator icon;
 	int                     i;
@@ -462,33 +462,33 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 
 	t_material_array total_cost = m_cost;
 
-	total_cost *= m_count;
+	total_cost *= m_amount;
 	add_cost_icons("resource", m_total_cost_icons, m_total_cost_texts, "total_cost");
 	set_cost_windows(m_total_cost_texts, total_cost);
-	m_scrollbar->set_visible(m_count > 0);
-	if (m_count > 0)
+	m_scrollbar->set_visible(m_amount > 0);
+	if (m_amount > 0)
 	{
 		m_scrollbar->set_limits(minimum, m_maximum);
 		m_scrollbar->set_position(m_maximum);
 		m_scrollbar->set_page_size((m_maximum + 4) / 5);
 	}
-	m_purchase_button->enable(m_available > 0 && m_count > 0);
+	m_purchase_button->enable(m_available > 0 && m_amount > 0);
 }
 
 void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, int position)
 {
-	m_count_text->set_text(format_string("%i", position));
+	m_recruit_text->set_text(format_string("%i", position));
 
 	t_material_array total_cost = m_cost;
 
-	m_count = position;
-	total_cost *= m_count;
+	m_amount = position;
+	total_cost *= m_amount;
 	set_cost_windows(m_total_cost_texts, total_cost);
-	m_purchase_button->enable(m_available > 0 && m_count > 0);
+	m_purchase_button->enable(m_available > 0 && m_amount > 0);
 }
 
 void t_recruit_dialog::close_dialog()
 {
 	if (is_open())
-		cancel_clicked(0);
+		cancel_clicked(NULL);
 }

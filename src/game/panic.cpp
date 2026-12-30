@@ -75,7 +75,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
 				continue;
 			if (data->blocked_cost > 0)
 				continue;
-			if (data->cost > 600)
+			if (data->cost > 6 * k_step_cost)
 				continue;
 
 			int point_angle = get_angle(position, point);
@@ -101,6 +101,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
 
 	if (points.empty())
 		return false;
+
 	int index = battlefield.get_random()(points.size(), creature.get_battlefield_id(), attacker.get_battlefield_id(),
 	                                     k_combat_random_panic);
 
@@ -131,7 +132,7 @@ bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 
 	t_handler_1<t_window*>  handler;
 	t_combat_action_message message(attacker, replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_panic)),
-	                                k_combat_action_message_priority_2);
+	                                k_combat_action_message_priority_normal);
 
 	handler = new t_panic_move(this, path, message);
 	m_battlefield.start_animation(*this, k_spell_panic, handler, message);

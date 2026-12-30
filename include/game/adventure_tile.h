@@ -50,24 +50,24 @@ public:
 		m_ramp_count = 0;
 		m_right_trigger_counts[0] = 0;
 		m_right_trigger_counts[1] = 0;
-		m_can_build_ship = false;
-		m_shipyard_id = -1;
+		m_ai_can_build_ship = false;
+		m_ai_shipyard_id = -1;
 		memset(m_edge_block_counts, 0, sizeof(m_edge_block_counts));
 		memset(m_ramp_open_counts, 0, sizeof(m_ramp_open_counts));
 	}
 
 	bool ai_can_build_ship() const // a player's town or shipyard can put a ship here
 	{
-		return m_can_build_ship;
+		return m_ai_can_build_ship;
 	}
 	int ai_get_shipyard_id() const // the number of the town or shipyard
 	{
-		return m_shipyard_id;
+		return m_ai_shipyard_id;
 	}
 	void ai_set_can_build_ship(bool can_build_ship, int shipyard_id)
 	{
-		m_can_build_ship = can_build_ship;
-		m_shipyard_id = shipyard_id;
+		m_ai_can_build_ship = can_build_ship;
+		m_ai_shipyard_id = shipyard_id;
 	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
 	// Its code and that of its callers fit all of these, but `? :` and `m_block_count != 0` in
@@ -175,9 +175,9 @@ public:
 	}
 
 private:
-	bool             m_can_build_ship;
+	bool             m_ai_can_build_ship;
 	bool             m_is_dangerous[2]; // on the ground and on a bridge
-	int              m_shipyard_id;
+	int              m_ai_shipyard_id;
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
 	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge

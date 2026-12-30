@@ -98,7 +98,7 @@ void t_script_remove_this_adv_object::execute(t_script_context_object const& con
 void t_script_remove_this_adv_object::execute(t_script_context_army const& context,
                                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (context.object != 0)
+	if (context.object != NULL)
 		context.object->destroy();
 }
 

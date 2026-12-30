@@ -50,13 +50,13 @@ void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool a
 		{
 			t_creature const* creature = army[i].get_creature();
 
-			if (creature != 0)
+			if (creature != NULL)
 				add_creature(creature->get_number(), creature->get_creature_type(), approximate);
 			else
 			{
 				t_hero const* hero = army[i].get_hero();
 
-				assert(hero != 0);
+				assert(hero != NULL);
 				add_hero_to_creature_list(hero->get_name(false));
 			}
 		}
@@ -98,9 +98,9 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spell spell, t_artifact const* artifact)
 {
 	t_hero const* hero = dynamic_cast<t_hero const*>(caster);
-	std::string   name = artifact != 0 ? artifact->get_name(false) : get_spell_name(spell);
+	std::string   name = artifact != NULL ? artifact->get_name(false) : get_spell_name(spell);
 
-	if (hero != 0)
+	if (hero != NULL)
 		add_hero(hero);
 	add_keyword("%spell_name", name);
 	m_spell_count++;

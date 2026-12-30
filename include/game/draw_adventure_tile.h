@@ -193,7 +193,7 @@ void fill_adventure_tile(t_pixel color, t_abstract_bitmap<t_pixel>& bitmap, t_sc
 				if (height > 0)
 				{
 					int      y = start_y > draw_rect.top ? start_y : draw_rect.top;
-					t_pixel* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					t_pixel* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					int      row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					int      row_count = row_stop - y;
 

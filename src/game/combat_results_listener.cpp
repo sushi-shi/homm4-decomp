@@ -18,7 +18,7 @@ t_combat_results_listener::t_combat_results_listener(t_combat_context& context, 
 	  m_result(k_combat_result_none)
 {
 	get_network_manager()->add_message_processor(this);
-	m_dialog = new t_basic_dialog(0);
+	m_dialog = new t_basic_dialog(NULL);
 	m_dialog->set_text(k_waiting_for_remote_player);
 	m_dialog->open();
 }
@@ -114,12 +114,12 @@ bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message>
 
 void t_combat_results_listener::message_processed()
 {
-	if (m_message == 0 || m_results_applied)
+	if (m_message == NULL || m_results_applied)
 		return;
 
 	t_counted_ptr<t_network_message> message = m_message;
 
-	m_message = 0;
+	m_message = NULL;
 	try
 	{
 		if (!receive_combat_results(m_context, *message, m_result, m_artifacts))

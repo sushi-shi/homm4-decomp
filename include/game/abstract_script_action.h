@@ -16,6 +16,13 @@
 #include "script_context.h"
 #include "uncopyable.h"
 
+// The versions of the scripts in a saved game, by what came with them.
+int const k_script_version_with_material = 3; // before, a condition asks for gold only
+int const k_script_version_with_patrol = 4;   // of the creatures of a combat, and their place
+int const k_script_version_with_creature_array_version = 5;
+int const k_script_version_with_message_text = 6;
+int const k_current_script_version = k_script_version_with_message_text;
+
 class t_basic_dialog;
 class t_script_action_execution_context;
 
@@ -28,7 +35,7 @@ public:
 	{
 	}
 
-	// These read an action of any type; 0 if the file is wrong.
+	// These read an action of any type; NULL if the file is wrong.
 	static t_counted_ptr<t_abstract_script_action> reconstruct(std::streambuf& stream, int version);
 	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream);
 	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream, int version);
@@ -146,8 +153,8 @@ template <t_script_action_type t_type, class t_base>
 t_script_action_factory<t_type> const t_script_action_base<t_type, t_base>::k_factory;
 
 // The compiler makes a static member of a template only where something names it, and it reads the
-// virtual functions of every class it sees. So this line enters the factory in the table, also in
-// a program that never creates such an action itself.
+// virtual functions of every class it sees. So the line that does nothing but name k_factory is
+// needed: without it no factory exists, and the game could not read such an action from a map.
 template <t_script_action_type t_type, class t_base>
 inline t_script_action_type t_script_action_base<t_type, t_base>::get_type() const
 {

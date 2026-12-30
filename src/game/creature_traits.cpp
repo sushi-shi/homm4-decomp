@@ -10,6 +10,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
 #include "elements_of.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
@@ -143,84 +144,84 @@ namespace
 	t_creature_traits k_creature_traits[k_creature_count];
 
 	t_pointer_cache<t_table> g_creature_table("creatures");
-}
 
-static t_abilities const k_abilities[] = {
-	t_abilities(k_creature_air_elemental, k_ability_flying, k_ability_elemental, k_ability_insubstantial),
-	t_abilities(k_creature_archangel, k_ability_flying, k_ability_resurrection),
-	t_abilities(k_creature_ballista, k_ability_ranged, k_ability_mechanical, k_ability_long_range, k_ability_siege_machine),
-	t_abilities(k_creature_bandit, k_ability_stealth),
-	t_abilities(k_creature_beholder, k_ability_ranged, k_ability_flying, k_ability_random_curse),
-	t_abilities(k_creature_behemoth, k_ability_strength),
-	t_abilities(k_creature_black_dragon, k_ability_flying, k_ability_magic_immunity, k_ability_breath_attack),
-	t_abilities(k_creature_bone_dragon, k_ability_flying, k_ability_undead, k_ability_skeletal, k_ability_panic),
-	t_abilities(k_creature_centaur, k_ability_ranged, k_ability_normal_melee, k_ability_short_range),
-	t_abilities(k_creature_cerberus, k_ability_no_retaliation, k_ability_3_headed_attack),
-	t_abilities(k_creature_champion, k_ability_first_strike, k_ability_charging),
-	t_abilities(k_creature_crossbowman, k_ability_ranged, k_ability_long_range),
-	t_abilities(k_creature_crusader, k_ability_strikes_twice, k_ability_death_protection),
-	t_abilities(k_creature_cyclops, k_ability_ranged, k_ability_area_effect),
-	t_abilities(k_creature_venom_spawn, k_ability_ranged, k_ability_poison),
-	t_abilities(k_creature_archdevil, k_ability_teleport, k_ability_summons_demons, k_ability_life_protection),
-	t_abilities(k_creature_dragon_golem, k_ability_first_strike, k_ability_first_strike_immunity, k_ability_mechanical),
-	t_abilities(k_creature_dwarf, k_ability_magic_resistance),
-	t_abilities(k_creature_earth_elemental, k_ability_elemental, k_ability_magic_resistance),
-	t_abilities(k_creature_efreet, k_ability_flying, k_ability_fire_shield, k_ability_fire_attack, k_ability_fire_resistance),
-	t_abilities(k_creature_elf, k_ability_ranged, k_ability_shoots_twice, k_ability_ranged_first_strike),
-	t_abilities(k_creature_faerie_dragon, k_ability_flying, k_ability_spellcaster, k_ability_magic_mirror),
-	t_abilities(k_creature_fire_elemental, k_ability_ranged, k_ability_elemental, k_ability_fire_attack, k_ability_fire_resistance),
-	t_abilities(k_creature_gargoyle, k_ability_flying, k_ability_elemental, k_ability_stone_skin),
-	t_abilities(k_creature_genie, k_ability_flying, k_ability_spellcaster),
-	t_abilities(k_creature_ghost, k_ability_flying, k_ability_undead, k_ability_aging, k_ability_insubstantial),
-	t_abilities(k_creature_berserker, k_ability_strikes_twice, k_ability_berserk),
-	t_abilities(k_creature_gold_golem, k_ability_mechanical, k_ability_magic_resistance),
-	t_abilities(k_creature_griffin, k_ability_flying, k_ability_unlimited_retaliation),
-	t_abilities(k_creature_halfling, k_ability_ranged, k_ability_giantslayer),
-	t_abilities(k_creature_harpy, k_ability_flying, k_ability_no_retaliation, k_ability_strike_and_return),
-	t_abilities(k_creature_hydra, k_ability_no_retaliation, k_ability_hydra_strike),
-	t_abilities(k_creature_ice_demon, k_ability_freeze, k_ability_cold_attack, k_ability_cold_resistance),
-	t_abilities(k_creature_imp, k_ability_flying, k_ability_mana_leech),
-	t_abilities(k_creature_leprechaun, k_ability_fortune),
-	t_abilities(k_creature_mage, k_ability_spellcaster),
-	t_abilities(k_creature_mantis, k_ability_flying, k_ability_first_strike, k_ability_binding),
-	t_abilities(k_creature_medusa, k_ability_ranged, k_ability_normal_melee, k_ability_unlimited_shots, k_ability_stone_gaze),
-	t_abilities(k_creature_mermaid, k_ability_hypnotize),
-	t_abilities(k_creature_minotaur, k_ability_block),
-	t_abilities(k_creature_monk, k_ability_ranged, k_ability_death_protection),
-	t_abilities(k_creature_mummy, k_ability_undead, k_ability_curse),
-	t_abilities(k_creature_naga, k_ability_no_retaliation),
-	t_abilities(k_creature_nightmare, k_ability_terror),
-	t_abilities(k_creature_nomad, k_ability_first_strike),
-	t_abilities(k_creature_ogre_mage, k_ability_bloodlust),
-	t_abilities(k_creature_orc, k_ability_ranged, k_ability_normal_melee, k_ability_short_range),
-	t_abilities(k_creature_peasant, k_ability_taxpayer),
-	t_abilities(k_creature_phoenix, k_ability_flying, k_ability_rebirth, k_ability_breath_attack, k_ability_fire_resistance),
-	t_abilities(k_creature_pikeman, k_ability_long_weapon, k_ability_first_strike_immunity),
-	t_abilities(k_creature_pirate, k_ability_sea_bonus),
-	t_abilities(k_creature_satyr, k_ability_mirth),
-	t_abilities(k_creature_sea_monster, k_ability_devouring),
-	t_abilities(k_creature_skeleton, k_ability_undead, k_ability_skeletal),
-	t_abilities(k_creature_squire, k_ability_stunning),
-	t_abilities(k_creature_sprite, k_ability_flying, k_ability_no_retaliation),
-	t_abilities(k_creature_thunderbird, k_ability_flying, k_ability_lightning),
-	t_abilities(k_creature_titan, k_ability_ranged, k_ability_normal_melee, k_ability_chaos_protection),
-	t_abilities(k_creature_troglodyte, k_ability_blind),
-	t_abilities(k_creature_troll, k_ability_regeneration),
-	t_abilities(k_creature_unicorn, k_ability_blinding),
-	t_abilities(k_creature_vampire, k_ability_undead, k_ability_flying, k_ability_no_retaliation, k_ability_vampire),
-	t_abilities(k_creature_waspwort, k_ability_ranged, k_ability_weakness),
-	t_abilities(k_creature_water_elemental, k_ability_elemental, k_ability_spellcaster, k_ability_cold_resistance, k_ability_cold_attack),
-	t_abilities(k_creature_white_tiger, k_ability_first_strike),
-	t_abilities(k_creature_wolf, k_ability_strikes_twice),
-	t_abilities(k_creature_zombie, k_ability_undead, k_ability_toughness),
-	t_abilities(k_creature_goblin_knight, k_ability_magic_resistance, k_ability_stone_skin, k_ability_first_strike_immunity),
-	t_abilities(k_creature_evil_sorceress, k_ability_teleport, k_ability_spellcaster, k_ability_magic_mirror),
-	t_abilities(k_creature_gargantuan, k_ability_ranged, k_ability_shoots_twice, k_ability_area_effect, k_ability_normal_melee),
-	t_abilities(k_creature_dark_champion, k_ability_charging, k_ability_undead, k_ability_terror, k_ability_regeneration),
-	t_abilities(k_creature_catapult, k_ability_ranged, k_ability_mechanical, k_ability_no_ranged_penalties, k_ability_large_area_effect),
-	t_abilities(k_creature_frenzied_gnasher, k_ability_magic_immunity, k_ability_berserk),
-	t_abilities(k_creature_mega_dragon, k_ability_arc_breath_attack, k_ability_magic_resistance),
-};
+	t_abilities const k_abilities[] = {
+		t_abilities(k_creature_air_elemental, k_ability_flying, k_ability_elemental, k_ability_insubstantial),
+		t_abilities(k_creature_archangel, k_ability_flying, k_ability_resurrection),
+		t_abilities(k_creature_ballista, k_ability_ranged, k_ability_mechanical, k_ability_long_range, k_ability_siege_machine),
+		t_abilities(k_creature_bandit, k_ability_stealth),
+		t_abilities(k_creature_beholder, k_ability_ranged, k_ability_flying, k_ability_random_curse),
+		t_abilities(k_creature_behemoth, k_ability_strength),
+		t_abilities(k_creature_black_dragon, k_ability_flying, k_ability_magic_immunity, k_ability_breath_attack),
+		t_abilities(k_creature_bone_dragon, k_ability_flying, k_ability_undead, k_ability_skeletal, k_ability_panic),
+		t_abilities(k_creature_centaur, k_ability_ranged, k_ability_normal_melee, k_ability_short_range),
+		t_abilities(k_creature_cerberus, k_ability_no_retaliation, k_ability_3_headed_attack),
+		t_abilities(k_creature_champion, k_ability_first_strike, k_ability_charging),
+		t_abilities(k_creature_crossbowman, k_ability_ranged, k_ability_long_range),
+		t_abilities(k_creature_crusader, k_ability_strikes_twice, k_ability_death_protection),
+		t_abilities(k_creature_cyclops, k_ability_ranged, k_ability_area_effect),
+		t_abilities(k_creature_venom_spawn, k_ability_ranged, k_ability_poison),
+		t_abilities(k_creature_archdevil, k_ability_teleport, k_ability_summons_demons, k_ability_life_protection),
+		t_abilities(k_creature_dragon_golem, k_ability_first_strike, k_ability_first_strike_immunity, k_ability_mechanical),
+		t_abilities(k_creature_dwarf, k_ability_magic_resistance),
+		t_abilities(k_creature_earth_elemental, k_ability_elemental, k_ability_magic_resistance),
+		t_abilities(k_creature_efreet, k_ability_flying, k_ability_fire_shield, k_ability_fire_attack, k_ability_fire_resistance),
+		t_abilities(k_creature_elf, k_ability_ranged, k_ability_shoots_twice, k_ability_ranged_first_strike),
+		t_abilities(k_creature_faerie_dragon, k_ability_flying, k_ability_spellcaster, k_ability_magic_mirror),
+		t_abilities(k_creature_fire_elemental, k_ability_ranged, k_ability_elemental, k_ability_fire_attack, k_ability_fire_resistance),
+		t_abilities(k_creature_gargoyle, k_ability_flying, k_ability_elemental, k_ability_stone_skin),
+		t_abilities(k_creature_genie, k_ability_flying, k_ability_spellcaster),
+		t_abilities(k_creature_ghost, k_ability_flying, k_ability_undead, k_ability_aging, k_ability_insubstantial),
+		t_abilities(k_creature_berserker, k_ability_strikes_twice, k_ability_berserk),
+		t_abilities(k_creature_gold_golem, k_ability_mechanical, k_ability_magic_resistance),
+		t_abilities(k_creature_griffin, k_ability_flying, k_ability_unlimited_retaliation),
+		t_abilities(k_creature_halfling, k_ability_ranged, k_ability_giantslayer),
+		t_abilities(k_creature_harpy, k_ability_flying, k_ability_no_retaliation, k_ability_strike_and_return),
+		t_abilities(k_creature_hydra, k_ability_no_retaliation, k_ability_hydra_strike),
+		t_abilities(k_creature_ice_demon, k_ability_freeze, k_ability_cold_attack, k_ability_cold_resistance),
+		t_abilities(k_creature_imp, k_ability_flying, k_ability_mana_leech),
+		t_abilities(k_creature_leprechaun, k_ability_fortune),
+		t_abilities(k_creature_mage, k_ability_spellcaster),
+		t_abilities(k_creature_mantis, k_ability_flying, k_ability_first_strike, k_ability_binding),
+		t_abilities(k_creature_medusa, k_ability_ranged, k_ability_normal_melee, k_ability_unlimited_shots, k_ability_stone_gaze),
+		t_abilities(k_creature_mermaid, k_ability_hypnotize),
+		t_abilities(k_creature_minotaur, k_ability_block),
+		t_abilities(k_creature_monk, k_ability_ranged, k_ability_death_protection),
+		t_abilities(k_creature_mummy, k_ability_undead, k_ability_curse),
+		t_abilities(k_creature_naga, k_ability_no_retaliation),
+		t_abilities(k_creature_nightmare, k_ability_terror),
+		t_abilities(k_creature_nomad, k_ability_first_strike),
+		t_abilities(k_creature_ogre_mage, k_ability_bloodlust),
+		t_abilities(k_creature_orc, k_ability_ranged, k_ability_normal_melee, k_ability_short_range),
+		t_abilities(k_creature_peasant, k_ability_taxpayer),
+		t_abilities(k_creature_phoenix, k_ability_flying, k_ability_rebirth, k_ability_breath_attack, k_ability_fire_resistance),
+		t_abilities(k_creature_pikeman, k_ability_long_weapon, k_ability_first_strike_immunity),
+		t_abilities(k_creature_pirate, k_ability_sea_bonus),
+		t_abilities(k_creature_satyr, k_ability_mirth),
+		t_abilities(k_creature_sea_monster, k_ability_devouring),
+		t_abilities(k_creature_skeleton, k_ability_undead, k_ability_skeletal),
+		t_abilities(k_creature_squire, k_ability_stunning),
+		t_abilities(k_creature_sprite, k_ability_flying, k_ability_no_retaliation),
+		t_abilities(k_creature_thunderbird, k_ability_flying, k_ability_lightning),
+		t_abilities(k_creature_titan, k_ability_ranged, k_ability_normal_melee, k_ability_chaos_protection),
+		t_abilities(k_creature_troglodyte, k_ability_blind),
+		t_abilities(k_creature_troll, k_ability_regeneration),
+		t_abilities(k_creature_unicorn, k_ability_blinding),
+		t_abilities(k_creature_vampire, k_ability_undead, k_ability_flying, k_ability_no_retaliation, k_ability_vampire),
+		t_abilities(k_creature_waspwort, k_ability_ranged, k_ability_weakness),
+		t_abilities(k_creature_water_elemental, k_ability_elemental, k_ability_spellcaster, k_ability_cold_resistance, k_ability_cold_attack),
+		t_abilities(k_creature_white_tiger, k_ability_first_strike),
+		t_abilities(k_creature_wolf, k_ability_strikes_twice),
+		t_abilities(k_creature_zombie, k_ability_undead, k_ability_toughness),
+		t_abilities(k_creature_goblin_knight, k_ability_magic_resistance, k_ability_stone_skin, k_ability_first_strike_immunity),
+		t_abilities(k_creature_evil_sorceress, k_ability_teleport, k_ability_spellcaster, k_ability_magic_mirror),
+		t_abilities(k_creature_gargantuan, k_ability_ranged, k_ability_shoots_twice, k_ability_area_effect, k_ability_normal_melee),
+		t_abilities(k_creature_dark_champion, k_ability_charging, k_ability_undead, k_ability_terror, k_ability_regeneration),
+		t_abilities(k_creature_catapult, k_ability_ranged, k_ability_mechanical, k_ability_no_ranged_penalties, k_ability_large_area_effect),
+		t_abilities(k_creature_frenzied_gnasher, k_ability_magic_immunity, k_ability_berserk),
+		t_abilities(k_creature_mega_dragon, k_ability_arc_breath_attack, k_ability_magic_resistance),
+	};
+}
 
 static t_bitmap_group_cache const k_portraits_52("icons.creatures.52");
 
@@ -229,22 +230,22 @@ static t_bitmap_group_cache const k_portraits_82("icons.creatures.82");
 // The keywords of the creatures are the names of their portraits.
 static std::vector<t_string_pair> const& get_definitions()
 {
-	static std::vector<t_string_pair> s_definitions;
+	static std::vector<t_string_pair> definition_list;
 	static bool s_definitions_made = false;
 
 	t_string_pair pair;
 
 	if (s_definitions_made)
-		return s_definitions;
+		return definition_list;
 	s_definitions_made = true;
 	pair.value = 0;
-	s_definitions.reserve(k_creature_count);
+	definition_list.reserve(k_creature_count);
 	for (int i = 0; i < k_creature_count; i++)
 	{
 		pair.name = get_keyword(t_creature_type(i));
-		s_definitions.push_back(pair);
+		definition_list.push_back(pair);
 	}
-	return s_definitions;
+	return definition_list;
 }
 
 t_abilities::t_abilities(t_creature_type type, t_creature_ability ability)
@@ -308,9 +309,9 @@ static void set_creature_dwellings()
 
 static t_bitmap_pool& get_portraits_52()
 {
-	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().begin(), get_definitions().end());
+	static t_bitmap_pool images(&k_portraits_52, get_definitions().begin(), get_definitions().end());
 
-	return s_portraits_52;
+	return images;
 }
 
 static void set_portraits()
@@ -376,28 +377,28 @@ static void read_traits()
 		traits.help_text = (*row)[k_column_help_text];
 		traits.dwelling = k_building_none;
 		traits.enabled = true;
-		traits.expansion = 0;
+		traits.expansion = k_original_game;
 		k_creature_traits[type] = traits;
 	}
 
 	bool         enabled;
 	unsigned int i;
 
-	enabled = get_installed_expansion() >= 1;
+	enabled = get_installed_expansion() >= k_gathering_storm;
 	for (i = 0; i < k_gathering_storm_count; i++)
 	{
 		t_creature_traits& creature = k_creature_traits[k_gathering_storm_creatures[i]];
 
 		creature.enabled = enabled;
-		creature.expansion = 1;
+		creature.expansion = k_gathering_storm;
 	}
-	enabled = get_installed_expansion() >= 2;
+	enabled = get_installed_expansion() >= k_winds_of_war;
 	for (i = 0; i < k_winds_of_war_count; i++)
 	{
 		t_creature_traits& creature = k_creature_traits[k_winds_of_war_creatures[i]];
 
 		creature.enabled = enabled;
-		creature.expansion = 2;
+		creature.expansion = k_winds_of_war;
 	}
 	set_creature_dwellings();
 	set_portraits();
@@ -444,9 +445,9 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 
 static t_bitmap_pool& get_portraits_82()
 {
-	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
+	static t_bitmap_pool images(&k_portraits_82, get_definitions().begin(), get_definitions().end());
 
-	return s_portraits_82;
+	return images;
 }
 
 t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size)
@@ -594,7 +595,7 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_waspwort, k_missile_thorn },
 			{ k_creature_gargantuan, k_missile_boulder },
 			{ k_creature_evil_sorceress, k_missile_magic },
-			{ k_creature_catapult, k_missile_fireball_2 },
+			{ k_creature_catapult, k_missile_catapult_fireball },
 		};
 		int                      i;
 

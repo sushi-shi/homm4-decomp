@@ -12,6 +12,16 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 
+namespace
+{
+	// The subtypes of a bridge, by their keywords in adv_object_type.cpp.
+	enum t_bridge_type
+	{
+		k_bridge_span,
+		k_bridge_ramp
+	};
+}
+
 std::string t_stationary_adventure_object::get_name() const
 {
 	return ::get_name(get_type());
@@ -80,7 +90,7 @@ bool t_stationary_adventure_object::is_ramp() const
 {
 	t_qualified_adv_object_type const& type = get_type();
 
-	return type.get() == k_adv_object_bridge && type.major_subtype() == 1;
+	return type.get() == k_adv_object_bridge && type.major_subtype() == k_bridge_ramp;
 }
 
 int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const

@@ -40,34 +40,34 @@ void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifac
 	if (artifacts.empty())
 		return;
 
-	t_creature_stack* taker = 0;
+	t_creature_stack* taker = NULL;
 	int               i;
 
 	i = 0;
-	while (i < t_creature_array::k_size && taker == 0)
+	while (i < t_creature_array::k_size && taker == NULL)
 	{
-		if (creatures[i].get_hero() != 0 && !creatures[i].get_hero()->is_dead())
+		if (creatures[i].get_hero() != NULL && !creatures[i].get_hero()->is_dead())
 			taker = &creatures[i];
 		else
 			i++;
 	}
 	i = 0;
-	while (i < t_creature_array::k_size && taker == 0)
+	while (i < t_creature_array::k_size && taker == NULL)
 	{
-		if (creatures[i].get_hero() != 0)
+		if (creatures[i].get_hero() != NULL)
 			taker = &creatures[i];
 		else
 			i++;
 	}
 	i = 0;
-	while (i < t_creature_array::k_size && taker == 0)
+	while (i < t_creature_array::k_size && taker == NULL)
 	{
-		if (dynamic_cast<t_stack_with_backpack*>(&creatures[i]) != 0)
+		if (dynamic_cast<t_stack_with_backpack*>(&creatures[i]) != NULL)
 			taker = &creatures[i];
 		else
 			i++;
 	}
-	if (taker == 0)
+	if (taker == NULL)
 		return;
 	i = 0;
 	while (i < artifacts.size())
@@ -87,15 +87,15 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 {
 	t_hero* hero = army.get_most_powerful_skill(k_skill_resurrection);
 
-	if (hero == 0)
-		return 0;
+	if (hero == NULL)
+		return NULL;
 
 	int percentage = hero->get_skill_power(k_skill_resurrection);
 	int i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (losses[i].get_creature() == 0)
+		if (losses[i].get_creature() == NULL)
 			continue;
 		if (losses[i].has_ability(k_ability_undead) || losses[i].has_ability(k_ability_mechanical)
 		    || losses[i].has_ability(k_ability_elemental))
@@ -132,7 +132,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 	int number = 0;
 
 	*hero = army.get_most_powerful_skill(k_skill_necromancy);
-	if (*hero == 0)
+	if (*hero == NULL)
 		return;
 
 	t_skill_mastery mastery = (*hero)->get_skill(k_skill_necromancy);
@@ -141,7 +141,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 	int             i;
 
 	limit += limit * ((*hero)->get_level() - 1) / 10;
-	if (player != 0)
+	if (player != NULL)
 		percentage += player->get_necromancy_amplifier_bonus();
 	if (army.get_grail_data().gets_global_grail_effects(k_town_death))
 	{
@@ -154,7 +154,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 	{
 		t_creature const* creature = losses[i].get_creature();
 
-		if (creature == 0)
+		if (creature == NULL)
 			continue;
 		if (creature->has_ability(k_ability_undead) || creature->has_ability(k_ability_mechanical)
 		    || creature->has_ability(k_ability_elemental))
@@ -198,7 +198,7 @@ void show_prisoner_message(std::string const& heroes, std::string const& town)
 	std::string                   message;
 
 	message = replace_keywords(k_text_prisoner, "%heroes", heroes, "%town", town);
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_text(message);
 	dialog->add_ok_button();
 	dialog->open();
@@ -232,7 +232,7 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 	t_hero*         hero = stack->get_hero();
 	t_artifact_slot slot;
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
@@ -275,7 +275,7 @@ void report_combat_results(t_creature_array** armies, t_player** players, t_crea
                            t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
                            t_combat_escape_data const& escape_data)
 {
-	show_combat_results(armies, players[0] == 0 || !players[0]->is_local() || players[0]->is_computer(), losses, result, window, in_town,
+	show_combat_results(armies, players[0] == NULL || !players[0]->is_local() || players[0]->is_computer(), losses, result, window, in_town,
 	                    leaders, escape_data);
 }
 
@@ -300,13 +300,13 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 				return;
 		}
 		put<signed char>(*message, result);
-		put<bool>(*message, town != 0);
+		put<bool>(*message, town != NULL);
 		if (!escape_data.write(*message))
 			return;
 
 		t_adventure_map* map = armies[0]->get_map();
 
-		if (map == 0)
+		if (map == NULL)
 			map = armies[1]->get_map();
 
 		t_player& receiver = map->get_player(player_numbers[1]);
@@ -369,13 +369,13 @@ static void kill_heroes(t_creature_array& army)
 	{
 		t_hero* hero = army[i].get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 			hero->set_dead(true);
 		else
 		{
 			t_creature* creature = army[i].get_creature();
 
-			if (creature != 0)
+			if (creature != NULL)
 				army.clear(i);
 		}
 	}
@@ -406,7 +406,7 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 
 	memset(resurrects, 0, sizeof(resurrects));
 
-	if (town != 0)
+	if (town != NULL)
 	{
 		if (attacker_won(result))
 		{
@@ -453,7 +453,7 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 			resurrect_heroes(*armies[side], texts[side], window);
 			for (int i = 0; i < t_creature_array::k_size; i++)
 			{
-				if (losses[side][i].get_hero() != 0)
+				if (losses[side][i].get_hero() != NULL)
 					losses[side].clear(i);
 			}
 		}
@@ -467,9 +467,9 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 {
 	if (artifacts.empty())
 		return;
-	if (winner != 0 && is_real_army)
+	if (winner != NULL && is_real_army)
 	{
-		if (winner_player != 0 && !winner_player->is_computer())
+		if (winner_player != NULL && !winner_player->is_computer())
 		{
 			if (winner_player->is_local())
 			{
@@ -507,7 +507,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 			point = army_location;
 		else
 			point = location;
-		if (pile == 0)
+		if (pile == NULL)
 		{
 			pile = new t_adv_artifact_pile(map->is_ocean(point));
 			pile->place(*map, point);
@@ -552,26 +552,26 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		{
 			t_stack_with_backpack* stack = dynamic_cast<t_stack_with_backpack*>(&loser[i]);
 
-			if (stack != 0)
+			if (stack != NULL)
 				strip_of_artifacts(stack, artifacts);
 		}
 	}
-	if (loser_player == 0)
+	if (loser_player == NULL)
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			hero = loser[i].get_hero();
 
-			if (hero != 0)
+			if (hero != NULL)
 				loser.clear(i);
 		}
 		return;
 	}
-	if (town != 0 && winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number())
-		town = 0;
-	if (town == 0)
+	if (town != NULL && winner.get_living_hero_count() == 0 && town->get_owner_number() != winner.get_owner_number())
+		town = NULL;
+	if (town == NULL)
 	{
-		if (winner_player == 0)
+		if (winner_player == NULL)
 			return;
 
 		t_town_list* towns = winner_player->get_towns();
@@ -606,7 +606,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	{
 		hero = loser[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_prisoners = true;
 		hero->set_dead(false);
@@ -627,7 +627,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		return;
 	town->update_state();
 
-	bool is_winner_human = winner_player != 0 && !winner_player->is_computer();
+	bool is_winner_human = winner_player != NULL && !winner_player->is_computer();
 	bool is_loser_human = !loser_player->is_computer();
 
 	if ((is_winner_human && winner_player->is_local()) || (is_loser_human && loser_player->is_local()))
@@ -650,8 +650,8 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
                                           t_adv_map_point const& point, unsigned int const& town_id,
                                           t_counted_ptr<t_army>& new_army)
 {
-	assert(army != 0);
-	if (player == 0 || army->empty())
+	assert(army != NULL);
+	if (player == NULL || army->empty())
 		return;
 
 	t_adventure_object* object = map->get_adventure_object_with_gid(town_id);
@@ -664,10 +664,10 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 
 	new_army->set_owner(player_number);
 	new_army->place(*map, point);
-	if (town != 0)
+	if (town != NULL)
 	{
 		new_army->visit_town(town);
-		town->check_bonus_buildings(new_army, 0, true);
+		town->check_bonus_buildings(new_army, NULL, true);
 	}
 }
 
@@ -682,11 +682,11 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 	{
 		t_hero* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 		{
 			t_creature* creature = army[i].get_creature();
 
-			if (creature != 0)
+			if (creature != NULL)
 				army.clear(i);
 		}
 		else if (!hero->is_dead())
@@ -713,9 +713,9 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	t_adventure_map* map = armies[0]->get_map();
 	t_combat_side    winner;
 
-	if (map == 0)
+	if (map == NULL)
 		map = armies[1]->get_map();
-	new_army = 0;
+	new_army = NULL;
 	if (attacker_won(result))
 		winner = k_combat_side_attacker;
 	else if (defender_won(result))
@@ -737,37 +737,37 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 	case k_combat_result_attacker_retreated:
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_attacker);
+		town_id = escape_data.town_ids[k_town_for_retreat + k_combat_side_attacker];
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_retreated:
 		point = escape_data.get_position(k_town_for_retreat + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_retreat + k_combat_side_defender);
+		town_id = escape_data.town_ids[k_town_for_retreat + k_combat_side_defender];
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_attacker);
+		town_id = escape_data.town_ids[k_town_for_surrender + k_combat_side_attacker];
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_surrendered:
 		point = escape_data.get_position(k_town_for_surrender + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_surrender + k_combat_side_defender);
+		town_id = escape_data.town_ids[k_town_for_surrender + k_combat_side_defender];
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
 	case k_combat_result_attacker_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_attacker);
-		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_attacker);
+		town_id = escape_data.town_ids[k_town_for_gate + k_combat_side_attacker];
 		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
 	case k_combat_result_defender_used_town_gate:
 		point = escape_data.get_position(k_town_for_gate + k_combat_side_defender);
-		town_id = escape_data.get_town_id(k_town_for_gate + k_combat_side_defender);
+		town_id = escape_data.town_ids[k_town_for_gate + k_combat_side_defender];
 		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		assert(artifacts.empty());
 		break;
@@ -794,9 +794,9 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 
 	if (winner == k_combat_side_count)
 	{
-		winner_army = 0;
+		winner_army = NULL;
 		winner_player = players[0];
-		loser_army = 0;
+		loser_army = NULL;
 		loser_player = players[1];
 		is_real_army = false;
 	}
@@ -821,13 +821,13 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	int              experience = enemy_losses.get_experience_value();
 	t_creature_array resurrected;
 	t_creature_array undead;
-	t_hero*          necromancer = 0;
-	t_hero*          healer = 0;
-	t_army*          visitor = 0;
+	t_hero*          necromancer = NULL;
+	t_hero*          healer = NULL;
+	t_army*          visitor = NULL;
 
 	healer = do_resurrection(army, losses, resurrected, true);
 	do_necromancy(army, player, enemy_losses, &necromancer, undead);
-	if (frame != 0 && player != 0 && !player->is_computer())
+	if (frame != NULL && player != NULL && !player->is_computer())
 	{
 		if (!resurrected.empty() || !undead.empty())
 		{
@@ -852,21 +852,21 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	}
 	else
 		merge(army, undead);
-	if (player != 0 && !player->is_computer())
+	if (player != NULL && !player->is_computer())
 	{
 		t_adventure_map* map = army.get_map();
 
 		experience = experience / get_monster_difficulty(map->get_player_difficulty()) + 0.5;
 	}
 	army.add_experience(experience, frame, false);
-	if (town != 0)
+	if (town != NULL)
 	{
 		army.visit_town(town);
 		visitor = army.get_army();
 
 		bool is_garrison = &town->get_garrison() == &army;
 
-		town->check_bonus_buildings(visitor, 0, is_garrison);
+		town->check_bonus_buildings(visitor, NULL, is_garrison);
 	}
 }
 
@@ -877,23 +877,23 @@ void post_process_apply_combat_results(t_creature_array** armies, t_player** pla
 	t_adventure_map* map = armies[0]->get_map();
 	int              i;
 
-	if (map == 0)
+	if (map == NULL)
 		map = armies[1]->get_map();
 
-	t_hero* hero = 0;
+	t_hero* hero = NULL;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (players[1] == 0 && defender_lost(result))
+		if (players[1] == NULL && defender_lost(result))
 		{
 			hero = (*armies[1])[i].get_hero();
-			if (hero != 0)
+			if (hero != NULL)
 				map->add_defeated_hero(hero);
 		}
-		if (players[0] == 0 && attacker_lost(result))
+		if (players[0] == NULL && attacker_lost(result))
 		{
 			hero = (*armies[0])[i].get_hero();
-			if (hero != 0)
+			if (hero != NULL)
 				map->add_defeated_hero(hero);
 		}
 	}

@@ -8,6 +8,13 @@
 #include <algorithm>
 #include <assert.h>
 
+namespace
+{
+	int const k_version_with_image_version = 1;
+	int const k_version_without_shadow_depths = 2;
+	int const k_version = k_version_without_shadow_depths;
+}
+
 // Retail bug: the opacity is lost, the object is always drawn as if it were 15.
 void t_overlay_adv_object_subimage::draw_to(int frame_num, t_screen_rect const& rect,
                                             t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
@@ -72,7 +79,7 @@ bool t_overlay_adv_object_image_base_base::read_version(std::streambuf& stream, 
 
 		for (std::deque<int>::iterator offset = column_depth_offsets.begin(); offset != column_depth_offsets.end(); ++offset)
 			*offset = get<short>(stream);
-		if (version < 2)
+		if (version < k_version_without_shadow_depths)
 		{
 			int old_left = get_left_col(old_rect.left);
 			int old_right = get_right_col(old_rect.right);
@@ -198,9 +205,9 @@ bool t_overlay_adv_object_image_24::read_version(std::streambuf& stream, int ver
 {
 	bool ok;
 
-	if (version < 0 || version > 2)
+	if (version < 0 || version > k_version)
 		return false;
-	if (version >= 1)
+	if (version >= k_version_with_image_version)
 		ok = t_simple_adv_object_image_24::read(stream);
 	else
 		ok = t_simple_adv_object_image_24::read_version(stream, 0);
@@ -213,7 +220,7 @@ bool t_overlay_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 2);
+		put<unsigned short>(stream, k_version);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

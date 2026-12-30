@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-CODE, INITIALIZED, COMDAT = 0x20, 0x40, 0x1000
+CODE, INITIALIZED, UNINITIALIZED, COMDAT = 0x20, 0x40, 0x80, 0x1000
 DIR32, DIR32NB, SECTION, SECREL, REL32 = 6, 7, 10, 11, 20
 EXTERNAL, STATIC, LABEL, FUNCTION, FILE, SECTION_CLASS, WEAK = 2, 3, 6, 101, 103, 104, 105
 FUNCTION_TYPE = 0x20
@@ -67,9 +67,9 @@ class Coff:
         return cls.parse(Path(path).read_bytes(), str(path))
 
     @classmethod
-    def parse(cls, data: bytes, where: str) -> Coff:
+    def parse(cls, data: bytes, where: str, *, neutral: bool = False) -> Coff:
         machine, count, stamp, table, total, optional, _ = struct.unpack_from("<HHIIIHH", data)
-        if machine != 0x14C:
+        if machine != 0x14C and not (neutral and machine == 0):
             raise ValueError(f"{where}: not an i386 COFF object (machine {machine:#x})")
         strings = table + 18 * total
 

@@ -119,7 +119,7 @@ t_bitmap_group_cache& get_grayed_splashscreen_cache(int campaign, t_expansion_ve
 }
 
 t_campaign_selection_dialog::t_campaign_selection_dialog(t_window* parent, t_expansion_version version)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0),
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL),
 	  m_difficulty(k_difficulty_intermediate),
 	  m_version(version),
 	  m_guards_can_move(true)
@@ -162,7 +162,7 @@ void t_campaign_selection_dialog::create_buttons()
 
 		rect = layer->get_rect();
 		button = new t_button(rect.top_left(), this);
-		if (i == 0 && completed != 0)
+		if (i == 0 && completed != NULL)
 			completed_position = completed->get_rect().top_left() - layer->get_rect().top_left();
 		if (m_version == k_original_game)
 			set_help(button, help, keyword);
@@ -178,9 +178,9 @@ void t_campaign_selection_dialog::create_buttons()
 
 		bool                                                 is_available = false;
 		t_campaign_file_ref                                  file(k_campaign_ids[m_version][i]);
-		t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, 0);
+		t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, NULL);
 
-		if (header != 0)
+		if (header != NULL)
 		{
 			t_string_vector missing_campaigns;
 
@@ -193,13 +193,13 @@ void t_campaign_selection_dialog::create_buttons()
 			}
 		}
 
-		t_window* disabled_window = 0;
+		t_window* disabled_window = NULL;
 
 		if (!is_available)
 		{
 			t_cached_ptr<t_bitmap_group> grayed_bitmaps = get_grayed_splashscreen_cache(i, m_version).get();
 
-			if (grayed_bitmaps != 0)
+			if (grayed_bitmaps != NULL)
 			{
 				image = grayed_bitmaps->find("frame 001");
 				disabled_window = new t_bitmap_layer_window(image, origin, button);
@@ -213,10 +213,10 @@ void t_campaign_selection_dialog::create_buttons()
 			if (text.is_found())
 				button->set_right_click_text(text);
 		}
-		if (header != 0 && header->has_been_completed() && completed != 0)
+		if (header != NULL && header->has_been_completed() && completed != NULL)
 		{
 			new t_bitmap_layer_window(completed, completed_position, window, false);
-			if (disabled_window != 0)
+			if (disabled_window != NULL)
 				new t_bitmap_layer_window(completed, completed_position, disabled_window, false);
 		}
 	}
@@ -264,13 +264,13 @@ void t_campaign_selection_dialog::initialize()
 void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 {
 	m_campaign_id = id;
-	m_file_header = create_multi_scenario_campaign_file_header(id, 0);
-	if (m_file_header == 0 || !check_carryin_data(*m_file_header))
+	m_file_header = create_multi_scenario_campaign_file_header(id, NULL);
+	if (m_file_header == NULL || !check_carryin_data(*m_file_header))
 		return;
 
 	t_counted_ptr<t_multi_scenario_dialog> dialog;
 
-	dialog = new t_multi_scenario_dialog(get_main_window(), m_file_header, 0, true, 0);
+	dialog = new t_multi_scenario_dialog(get_main_window(), m_file_header, 0, true, NULL);
 	set_visible(false);
 	if (dialog->run_modal())
 	{
@@ -298,7 +298,7 @@ bool are_campaigns_available(t_expansion_version version)
 {
 	for (int i = 0; i < k_campaign_count; i++)
 	{
-		if (create_multi_scenario_campaign_file_header(k_campaign_ids[version][i], 0) == 0)
+		if (create_multi_scenario_campaign_file_header(k_campaign_ids[version][i], NULL) == NULL)
 			return false;
 	}
 	return true;

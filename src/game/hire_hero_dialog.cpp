@@ -47,7 +47,7 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	t_screen_rect rect;
 
 	rect = m_bitmaps->find("selected_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
+	m_selected_portrait = new t_bitmap_layer_window(NULL, rect.top_left(), this);
 	rect = m_bitmaps->find("scrollbar")->get_rect();
 	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_hire_hero_dialog::portrait_change));
@@ -192,7 +192,7 @@ void t_hire_hero_dialog::create_class_buttons()
 		if (data.cost <= lowest_cost)
 			cheapest_classes.push_back(hero_class);
 	}
-	class_selected(0, cheapest_classes[random(cheapest_classes.size())]);
+	class_selected(NULL, cheapest_classes[random(cheapest_classes.size())]);
 }
 
 void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_class)
@@ -202,8 +202,8 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 
 	text = format_string("%s  %s", get_class_name(hero_class).c_str(),
 	                     get_alignment_name(get_alignment(hero_class)).c_str());
-	m_hero.hero_class = hero_class;
-	m_hero.is_male = data.is_male;
+	m_data.hero_class = hero_class;
+	m_data.is_male = data.is_male;
 	m_class_window->set_text(text.c_str());
 	m_male_button->set_pressed(data.is_male);
 	m_female_button->set_pressed(!data.is_male);
@@ -243,20 +243,20 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 
 void t_hire_hero_dialog::change_portrait()
 {
-	t_hero_data& data = m_hero_data[m_hero.hero_class];
+	t_hero_data& data = m_hero_data[m_data.hero_class];
 
-	m_hero = data.heroes[data.selected];
+	m_data = data.heroes[data.selected];
 
 	t_cached_ptr<t_bitmap_layer> small_portrait;
 	t_cached_ptr<t_bitmap_layer> large_portrait;
 
-	small_portrait = get_hero_portrait(m_hero.portrait_id, k_small_portrait_size);
-	large_portrait = get_hero_portrait(m_hero.portrait_id, k_large_portrait_size);
+	small_portrait = get_hero_portrait(m_data.portrait_id, k_small_portrait_size);
+	large_portrait = get_hero_portrait(m_data.portrait_id, k_large_portrait_size);
 	data.window->set_bitmap(small_portrait, false);
-	m_portrait->set_bitmap(large_portrait, false);
+	m_selected_portrait->set_bitmap(large_portrait, false);
 	data.portrait = small_portrait;
-	m_name_window->set_text(m_hero.name);
-	m_biography_window->set_text(m_hero.biography);
+	m_name_window->set_text(m_data.name);
+	m_biography_window->set_text(m_data.biography);
 
 	int position = data.selected; // the limits move the scrollbar, which selects another hero
 
@@ -266,31 +266,31 @@ void t_hire_hero_dialog::change_portrait()
 
 void t_hire_hero_dialog::name_change(t_text_edit_window* window)
 {
-	std::string old_name = m_hero.name;
-	std::string biography = m_hero.biography;
+	std::string old_name = m_data.name;
+	std::string biography = m_data.biography;
 
 	if (window->get_text().empty())
 		return;
-	m_hero.name = window->get_text();
-	m_hero.biography = "";
+	m_data.name = window->get_text();
+	m_data.biography = "";
 	while (!biography.empty())
 	{
 		int position = biography.find(old_name);
 
 		if (position == std::string::npos)
 		{
-			m_hero.biography += biography;
+			m_data.biography += biography;
 			break;
 		}
 		if (position > 0)
 		{
-			m_hero.biography += biography.substr(0, position);
+			m_data.biography += biography.substr(0, position);
 			biography.erase(0, position);
 		}
-		m_hero.biography += m_hero.name;
+		m_data.biography += m_data.name;
 		biography.erase(0, old_name.size());
 	}
-	m_biography_window->set_text(m_hero.biography);
+	m_biography_window->set_text(m_data.biography);
 }
 
 void t_hire_hero_dialog::on_close()
@@ -300,7 +300,7 @@ void t_hire_hero_dialog::on_close()
 
 void t_hire_hero_dialog::portrait_change(t_scrollbar* scrollbar, int position)
 {
-	t_hero_data& data = m_hero_data[m_hero.hero_class];
+	t_hero_data& data = m_hero_data[m_data.hero_class];
 
 	if (data.selected == position)
 		return;
@@ -312,14 +312,14 @@ void t_hire_hero_dialog::sex_selected(t_button* button, bool is_male)
 {
 	if (!button->is_pressed())
 		return;
-	if (m_hero.is_male == is_male)
+	if (m_data.is_male == is_male)
 		return;
 
-	t_hero_data& data = m_hero_data[m_hero.hero_class];
+	t_hero_data& data = m_hero_data[m_data.hero_class];
 
-	m_hero.is_male = is_male;
-	data.is_male = m_hero.is_male;
-	data.heroes = m_map.get_unused_heroes(m_hero.hero_class, data.is_male);
+	m_data.is_male = is_male;
+	data.is_male = m_data.is_male;
+	data.heroes = m_map.get_unused_heroes(m_data.hero_class, data.is_male);
 	data.selected = random(data.heroes.size());
 	change_portrait();
 }

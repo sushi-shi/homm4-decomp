@@ -126,7 +126,7 @@ void t_basic_dialog::create_title()
 
 void t_basic_dialog::set_title(std::string const& title)
 {
-	if (m_title == 0)
+	if (m_title == NULL)
 	{
 		if (title.empty())
 			return;
@@ -381,7 +381,7 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		rect.right = size.right - get_right_border();
 		rect.bottom = size.bottom - get_bottom_border();
 	}
-	if (m_title_window != 0)
+	if (m_title_window != NULL)
 	{
 		window_rect = m_title_window->get_client_rect();
 		if (size.right > 0)
@@ -393,7 +393,7 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		if (bottom > rect.top)
 			rect.top = bottom;
 	}
-	if (m_text != 0)
+	if (m_text != NULL)
 	{
 		window_rect = m_text_background->get_client_rect();
 		if (rect.right > 0)
@@ -473,13 +473,13 @@ static t_window_background* create_text_background(t_screen_rect const& rect, t_
 void t_basic_dialog::set_font(t_cached_ptr<t_font> font)
 {
 	m_font = font;
-	if (m_text != 0)
+	if (m_text != NULL)
 		m_text->set_font(font);
 }
 
 void t_basic_dialog::set_text(std::string const& text, t_justification justification)
 {
-	if (m_text == 0)
+	if (m_text == NULL)
 	{
 		t_string_vector rows;
 		t_screen_rect   rect;
@@ -507,7 +507,7 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 void t_basic_dialog::set_color(t_pixel_24 color)
 {
 	m_color = color;
-	if (m_text != 0)
+	if (m_text != NULL)
 		m_text->set_color(m_color);
 }
 
@@ -516,7 +516,7 @@ void t_basic_dialog::set_drop_shadow(bool enabled, t_pixel_24 color)
 {
 	m_has_drop_shadow = enabled;
 	m_drop_shadow_color = color;
-	if (m_text != 0)
+	if (m_text != NULL)
 		m_text->set_drop_shadow(enabled, color);
 }
 
@@ -822,7 +822,7 @@ void t_basic_dialog::add_creature(t_creature_stack const& stack, bool show_appro
 
 	help_text = stack.get_name(false);
 	text = help_text;
-	if (stack.get_creature() != 0)
+	if (stack.get_creature() != NULL)
 	{
 		if (show_approximate_number)
 		{

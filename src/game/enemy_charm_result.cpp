@@ -23,7 +23,7 @@ static t_external_string const k_enemy_diplomacy_result("enemy_diplomacy_result"
 
 void show_enemy_charm_result(t_player* player, bool is_charm, t_hero* hero, t_creature_array& creatures, t_window* window)
 {
-	if (player == 0 || player->is_computer())
+	if (player == NULL || player->is_computer())
 		return;
 	if (player->is_local())
 	{

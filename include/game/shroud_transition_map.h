@@ -65,11 +65,11 @@ public:
 	{
 		assert(m_impl.is_valid(point));
 
-		t_copy_on_write_ptr<std::vector<t_shroud_transition> > data;
+		t_copy_on_write_ptr<std::vector<t_shroud_transition> > new_transitions;
 
 		if (!transitions.empty())
-			data->swap(transitions);
-		m_impl.get(point) = data;
+			new_transitions->swap(transitions);
+		m_impl.get(point) = new_transitions;
 	}
 
 private:

@@ -1,0 +1,13 @@
+#ifndef SELECT_SKILL_H
+#define SELECT_SKILL_H
+
+#include <bitset>
+
+#include "skill.h"
+
+class CWnd;
+
+// Lets the user choose one of the allowed skills and its mastery. False if the dialog was canceled.
+bool select_skill(CWnd* parent, t_skill& skill, std::bitset<k_skill_type_count> const& allowed_skills);
+
+#endif

@@ -76,7 +76,7 @@ protected:
 	int                          m_discount; // in percent
 	t_cached_ptr<t_bitmap_group> m_material_icons;
 	t_player*                    m_player;
-	int                          m_starting_gold;
+	int                          m_starting_gold; // Never read
 	t_text_window*               m_material_texts[k_material_count];
 	int                          m_creature_count;
 	bool                         m_has_portal;

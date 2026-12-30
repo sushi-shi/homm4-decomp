@@ -45,7 +45,7 @@ private:
 		}
 
 		bool                           is_loaded;
-		t_cached_ptr<t_actor_sequence> sequence; // 0 if there are no pictures
+		t_cached_ptr<t_actor_sequence> sequence; // NULL if there are no pictures
 	};
 
 	mutable t_sequence_info m_sequence_info[k_adv_actor_action_count][k_direction_count];

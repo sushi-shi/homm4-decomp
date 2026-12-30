@@ -61,7 +61,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	t_keyword_replacer replacer;
 
-	if (town != 0)
+	if (town != NULL)
 	{
 		add_caravans_for_town(town, -1000);
 		replacer.add_keyword("%town", town->get_name());
@@ -84,7 +84,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	}
 	if (m_caravans.empty())
 	{
-		if (town != 0)
+		if (town != NULL)
 			ok_dialog(replacer(k_no_caravans_town), true, "", true);
 		else
 			ok_dialog(k_no_caravans_global, true, "", true);
@@ -102,7 +102,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	std::string title;
 
-	if (town != 0)
+	if (town != NULL)
 		title = replacer(k_title_town);
 	else
 		title = k_title_global;
@@ -131,7 +131,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	ok_button->add_hotkey(t_key_event(k_key_enter));
 	// Retail bug: the title gets the help of the button.
 	set_help(title_window, help, "close");
-	m_position = 0;
+	m_first_visible = 0;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
@@ -183,7 +183,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		new t_bitmap_layer_window(rings_background, offset, background);
 		new t_bitmap_layer_window(location_scroll, offset, background);
 
-		m_visible_caravans[i].flag = new t_bitmap_layer_window(0, point + flag_offset, background);
+		m_visible_caravans[i].flag = new t_bitmap_layer_window(NULL, point + flag_offset, background);
 		set_help(m_visible_caravans[i].flag, help, "flag");
 		m_visible_caravans[i].days = new t_text_window(get_font(16), point + days_rect, background, "", t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -199,7 +199,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		m_visible_caravans[i].location->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_justification(k_justify_center);
 		set_help(m_visible_caravans[i].location, help, "location");
-		m_visible_caravans[i].creatures = new t_creature_info_window(point + rings_offset, 0, k_skill_mastery_count,
+		m_visible_caravans[i].creatures = new t_creature_info_window(point + rings_offset, NULL, k_skill_mastery_count,
 		                                               t_creature_info_window::k_layout_single, background);
 
 		t_handler_2<t_creature_info_window*, int> handler =
@@ -243,7 +243,7 @@ void t_dialog_caravan_view::close_dialog()
 void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 {
 	assert(m_caravans.size() <= k_visible_count || position + k_visible_count <= m_caravans.size());
-	m_position = position;
+	m_first_visible = position;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
@@ -257,18 +257,18 @@ void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, in
 		return;
 	for (int i = 0; i < k_visible_count; i++)
 	{
-		if (i != index && m_visible_caravans[i].creatures.get() != 0)
+		if (i != index && m_visible_caravans[i].creatures.get() != NULL)
 			m_visible_caravans[i].creatures->select_creature(-1);
 	}
 }
 
 void t_dialog_caravan_view::update_visible(int index)
 {
-	int number = m_position + index;
+	int number = m_first_visible + index;
 
 	assert(number < m_caravans.size());
 
-	if (m_visible_caravans[index].creatures.get() == 0)
+	if (m_visible_caravans[index].creatures.get() == NULL)
 		return;
 
 	t_caravan const* caravan = m_caravans[number];

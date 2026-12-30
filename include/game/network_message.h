@@ -84,9 +84,9 @@ public:
 	t_network_message(void const* data, int size); // one that has arrived
 	t_network_message(t_network_message_type type);
 
-	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
+	t_network_message_type get_type(); // reads it from the message
+	unsigned long          get_sender_id() const; // the number of the computer
+	void                   set_sender_id(unsigned long sender_id);
 
 private:
 	unsigned long m_sender_id;

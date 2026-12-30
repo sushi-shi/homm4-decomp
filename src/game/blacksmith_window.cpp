@@ -168,7 +168,7 @@ t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitma
 	image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 	button->set_released_image(image);
 	layer = bitmaps->find(name + "_pressed");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_pressed_image(image);
@@ -176,20 +176,20 @@ t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitma
 	else
 	{
 		layer = bitmaps->find(name + "_depressed");
-		if (layer != 0)
+		if (layer != NULL)
 		{
 			image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 			button->set_pressed_image(image);
 		}
 	}
 	layer = bitmaps->find(name + "_disabled");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_disabled_image(image);
 	}
 	layer = bitmaps->find(name + "_highlighted");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		image = new t_bitmap_layer_window(layer, -rect.top_left(), button);
 		button->set_highlighted_image(image);
@@ -214,12 +214,12 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	m_army = army;
 	for (i = 0; i < k_maximum_arms; i++)
 	{
-		m_arms[i].m_count_window = 0;
+		m_arms[i].m_count_window = NULL;
 		m_arms[i].m_is_used = false;
 	}
 	for (i = 0; i < k_maximum_potions; i++)
 	{
-		m_potions[i].m_count_window = 0;
+		m_potions[i].m_count_window = NULL;
 		m_potions[i].m_is_used = false;
 	}
 	m_player = &m_town->get_map()->get_local_player();
@@ -248,7 +248,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, point, this);
 	point = -layer->get_rect().top_left();
-	if (m_army == 0)
+	if (m_army == NULL)
 	{
 		layer = m_bitmaps->find("border");
 		window = new t_bitmap_layer_window(layer, point, window);
@@ -381,7 +381,7 @@ void t_blacksmith_window::create_creature_windows()
 
 	t_creature_array_window::t_layout layout;
 
-	if (m_army != 0)
+	if (m_army != NULL)
 	{
 		m_army_window = new t_creature_array_window(point, &const_cast<t_army*>(m_army)->get_creatures(),
 		                                            t_creature_array_window::k_layout_lower, 0, this, m_frame, true);
@@ -394,38 +394,38 @@ void t_blacksmith_window::create_creature_windows()
 	}
 	else
 	{
-		m_army_window = 0;
+		m_army_window = NULL;
 		layout = t_creature_array_window::k_layout_single;
 		rect = m_bitmaps->find("army_display_single")->get_rect();
 	}
-	m_town_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
+	m_garrison_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
 	                                            this, m_frame, true);
-	m_town_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
+	m_garrison_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 	if (is_foreign)
-		setup_foreign_creature_array_window_controls(*map, m_town_window);
-	if (m_army_window != 0)
-		m_town_window->link_selection(m_army_window);
+		setup_foreign_creature_array_window_controls(*map, m_garrison_window);
+	if (m_army_window != NULL)
+		m_garrison_window->link_selection(m_army_window);
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
 	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
-	m_portrait = 0;
+	m_portrait = NULL;
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
-	if (m_army != 0)
+	m_portrait = new t_bitmap_layer_window(NULL, rect.top_left(), this);
+	if (m_army != NULL)
 	{
 		m_army_window->select_first();
 		m_selected_window = m_army_window;
 		if (m_army_window->get_selected_slot() < 0)
 		{
-			m_town_window->select_first();
-			m_selected_window = m_town_window;
+			m_garrison_window->select_first();
+			m_selected_window = m_garrison_window;
 		}
 	}
 	else
 	{
-		m_town_window->select_first();
-		m_selected_window = m_town_window;
+		m_garrison_window->select_first();
+		m_selected_window = m_garrison_window;
 	}
 }
 
@@ -480,7 +480,7 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 
 void t_blacksmith_window::buy_click(t_button* button)
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 	int               i = 0;
 	int               j = 0;
 
@@ -489,7 +489,7 @@ void t_blacksmith_window::buy_click(t_button* button)
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 
 	for (i = 0; i < k_maximum_arms; i++)
@@ -521,13 +521,13 @@ void t_blacksmith_window::buy_click(t_button* button)
 
 t_creature_stack* t_blacksmith_window::get_selected_creature()
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 	t_creature_array* army = m_selected_window->get_army();
 
 	if (m_selected_window->get_selected_slot() < 0)
-		return 0;
-	if (m_selected_window == m_town_window)
-		stack = &(*army)[m_town_window->get_selected_slot()];
+		return NULL;
+	if (m_selected_window == m_garrison_window)
+		stack = &(*army)[m_garrison_window->get_selected_slot()];
 	else if (m_selected_window == m_army_window)
 		stack = &(*army)[m_army_window->get_selected_slot()];
 	return stack;
@@ -535,10 +535,10 @@ t_creature_stack* t_blacksmith_window::get_selected_creature()
 
 void t_blacksmith_window::show_current_creature()
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 		return;
 	if (stack->get_number() == 0)
 		return;
@@ -558,7 +558,7 @@ void t_blacksmith_window::hero_select(t_creature_array_window* window, int slot)
 
 bool t_blacksmith_window::check_buy_button_disable()
 {
-	t_creature_stack* stack = 0;
+	t_creature_stack* stack = NULL;
 
 	if (m_selected_window->get_selected_slot() < 0)
 	{
@@ -576,7 +576,7 @@ bool t_blacksmith_window::check_buy_button_disable()
 		return true;
 	}
 	stack = get_selected_creature();
-	if (stack == 0)
+	if (stack == NULL)
 	{
 		m_buy_button->enable(false);
 		return true;
@@ -603,7 +603,7 @@ void t_blacksmith_window::close_click(t_button* button)
 void t_blacksmith_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 void t_blacksmith_window::on_materials_changed()
@@ -623,18 +623,18 @@ t_blacksmith_button::t_blacksmith_button(t_button* item_button, t_cached_ptr<t_b
 
 void t_blacksmith_button::left_button_down(t_mouse_event const& event)
 {
-	if (m_is_pressed || m_is_disabled)
+	if (m_pressed || m_disabled)
 		return;
-	m_is_pressed = true;
+	m_pressed = true;
 	set_image();
 	m_item_button->set_pressed(true);
 }
 
 void t_blacksmith_button::left_button_up(t_mouse_event const& event)
 {
-	if (!m_is_pressed)
+	if (!m_pressed)
 		return;
-	m_is_pressed = false;
+	m_pressed = false;
 	set_image();
 	m_click_handler(this);
 	m_item_button->set_pressed(false);
@@ -644,10 +644,10 @@ void t_blacksmith_button::mouse_leaving(t_window* old_window, t_window* new_wind
 {
 	if (is_child(new_window))
 		return;
-	if (m_is_pressed || m_is_highlighted)
+	if (m_pressed || m_highlighted)
 	{
-		m_is_pressed = false;
-		m_is_highlighted = false;
+		m_pressed = false;
+		m_highlighted = false;
 		set_image();
 		m_item_button->set_pressed(false);
 	}

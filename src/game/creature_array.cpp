@@ -543,7 +543,7 @@ int t_creature_array::get_morale(t_town_type alignment) const
 
 // The army in a saved game, with the bytes of each part:
 //
-//     2         for each of the 7 stacks:     4     4        1       1
+//     2         7 stacks: 1, data     4     4        1       1
 //     +---------+------+--------------+-----+--------+-------+-----------+
 //     | version | kind |  its data    | row | column | level | on bridge |  ...
 //     +---------+------+--------------+-----+--------+-------+-----------+

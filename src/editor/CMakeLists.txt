@@ -45,6 +45,7 @@ add_library(CampaignModel OBJECT
   ../game/compressed_filter.cpp
   ../campaign_editor/complex_scriptable_event_category.cpp
   ../campaign_editor/compute_crc.cpp
+  ../game/conservatory_spell_counts.cpp
   ../game/convert_16_bit.cpp
   ../campaign_editor/convert_newlines.cpp
   ../campaign_editor/create_default_army.cpp

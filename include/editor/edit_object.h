@@ -73,7 +73,6 @@ namespace editor
 	bool edit(t_editor_sign& sign, t_edit_adv_object_context const& context);
 	bool edit(t_editor_town_base& town, t_edit_adv_object_context const& context);
 
-	// Still to be ported (unported_objects.cpp).
 	bool edit(t_editor_carryover_hero& hero, t_edit_adv_object_context const& context);
 	bool edit(t_editor_conservatory& conservatory, t_edit_adv_object_context const& context);
 	bool edit(t_editor_deletion_marker& marker, t_edit_adv_object_context const& context);

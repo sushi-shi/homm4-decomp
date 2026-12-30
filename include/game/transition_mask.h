@@ -16,15 +16,15 @@
 class t_transition_mask
 {
 public:
-	// The first and the last row of each column.
+	// The first row of each column, and the row behind its last one. The diamond has 31 rows:
 	//
 	//      column  0               32             63
 	//      row  0                 ##
 	//           7          ################
 	//          15  ################################
-	//          16  ################################
-	//          24          ################
-	//          31                 ##
+	//          16   ##############################
+	//          23          ################
+	//          30                 ##
 	static int const k_column_start[];
 	static int const k_column_stop[];
 
@@ -73,7 +73,7 @@ protected:
 	// Each column begins with a new byte, and its upper pixels have the lower bits:
 	//
 	//    columns         0..7   8..15   16..23     24..39     40..47   48..55   56..63
-	//    pixels          2..8  10..16   18..24   26..32..26   24..18   16..10    8..2
+	//    pixels          1..7   9..15   17..23   25..31..25   23..17   15..9     7..1
 	//    bytes, 1 bit     1       2        3          4          3        2        1     160 in all
 	//    bytes, 4 bits   1..4   5..8     9..12   13..16..13   12..9     8..5     4..1    544 in all
 	static int const k_offsets[][k_adventure_tile_width];

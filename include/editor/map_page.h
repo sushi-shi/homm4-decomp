@@ -11,8 +11,7 @@
 
 namespace editor
 {
-	// All pages edit a copy. The sheet validates the pages that were opened
-	// before calling any of their onOK handlers.
+	// All pages edit a copy, each in its onOK. edit_adventure_map.cpp has the sheet, and asks some of the pages before.
 	class t_map_page : public dialogs::Page
 	{
 	public:
@@ -27,14 +26,6 @@ namespace editor
 		bool checked(i32 id) const { return get<dialogs::Button>(id).check() != 0; }
 		void check(i32 id, bool state) { get<dialogs::Button>(id).setCheck(state); }
 
-		bool reject(i32 field, std::string const& message)
-		{
-			static_cast<dialogs::Sheet*>(parent())->setActivePage(*this);
-			dialogs::messageBox(message, text(), dialogs::Buttons::OK, dialogs::Sign::Error);
-			control(field).focus();
-			return false;
-		}
-
 		t_editor_adventure_map& m_map;
 		bool m_changed = false;
 	};
@@ -42,7 +33,9 @@ namespace editor
 	using t_map_pages = std::vector<std::unique_ptr<t_map_page>>;
 
 	std::unique_ptr<t_map_page> artifact_priorities(t_editor_adventure_map& map);
-	void add_map_choices(t_map_pages& pages, t_editor_adventure_map& map, bool campaign);
+	std::unique_ptr<t_map_page> carryover_artifacts(t_editor_adventure_map& map);
+	// The heroes, spells, skills and artifacts that are allowed.
+	void add_map_choices(t_map_pages& pages, t_editor_adventure_map& map);
 }
 
 #endif

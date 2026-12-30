@@ -1759,7 +1759,7 @@ void t_main_menu::options_clicked(t_button* button)
 VA(0x00773da0, 0x213)
 void t_main_menu::settings_clicked()
 {
-	t_item_locker                   locker(m_items, 2);
+	t_item_locker                   locker(m_items, k_item_multiplayer);
 	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
 
 	if (!dialog->run_modal())

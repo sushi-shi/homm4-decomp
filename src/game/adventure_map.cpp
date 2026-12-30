@@ -49,8 +49,8 @@
 #include "creature_traits.h"
 #include "dialog_password.h"
 #include "direction.h"
-#include "dialog_teleporter_entrance.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "flag_guard.h"
 #include "footprint.h"
@@ -600,7 +600,7 @@ void t_adventure_map::initialize()
 	m_is_processing_new_day = false;
 	m_turn_time = 0;
 	m_password_protected = false;
-	m_expansion = 0;
+	m_expansion = k_original_game;
 	m_carry_out_data_stored = false;
 }
 

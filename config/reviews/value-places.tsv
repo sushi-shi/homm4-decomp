@@ -1040,14 +1040,14 @@ index of t_spellbook_window::m_detail_windows	0	-	4	index	the first and the seco
 index of t_spellbook_window::m_detail_windows	1	-	5	index	the first and the second spell that is shown large
 index of t_string_table::m_table[]	0	k_column_key	0	named	k_column_key
 index of t_string_table::m_table[]	1	k_column_text	0	named	k_column_text
-index of t_town::visit_booster::arrays	0	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town::visit_booster::arrays	1	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town::visit_single_use::arrays	0	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town::visit_single_use::arrays	1	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town_window::check_for_grail::armies	0	-	1	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town_window::check_for_grail::armies	1	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town_window::choose_lord::armies	0	-	1	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
-index of t_town_window::choose_lord::armies	1	-	2	no name	whose creatures: 0 those of the town, 1 those of the army that visits it
+index of t_town::visit_booster::arrays	0	-	2	named	t_town::k_garrison
+index of t_town::visit_booster::arrays	1	-	2	named	t_town::k_visiting_army
+index of t_town::visit_single_use::arrays	0	-	2	named	t_town::k_garrison
+index of t_town::visit_single_use::arrays	1	-	2	named	t_town::k_visiting_army
+index of t_town_window::check_for_grail::armies	0	-	1	named	t_town::k_garrison
+index of t_town_window::check_for_grail::armies	1	-	2	named	t_town::k_visiting_army
+index of t_town_window::choose_lord::armies	0	-	1	named	t_town::k_garrison
+index of t_town_window::choose_lord::armies	1	-	2	named	t_town::k_visiting_army
 index of tighten_square_formation(creatures)	0	-	2	index	a place of the formation
 index of tighten_square_formation(creatures)	1	-	2	index	a place of the formation
 index of tighten_square_formation(creatures)	2	-	3	index	a place of the formation
@@ -1205,10 +1205,10 @@ length of t_spellbook_window::create_spell_icons::columns	2	-	2	length	the colum
 length of t_spellbook_window::m_detail_backgrounds	2	-	1	length	the two details beside each other
 length of t_spellbook_window::m_detail_names	2	-	1	length	the two details beside each other
 length of t_spellbook_window::m_detail_windows	2	-	1	length	the two details beside each other
-length of t_town::visit_booster::arrays	2	-	2	length	the army of the town and the visitor
-length of t_town::visit_single_use::arrays	2	-	2	length	the army of the town and the visitor
-length of t_town_window::check_for_grail::armies	2	-	1	length	the army of the town and the visitor
-length of t_town_window::choose_lord::armies	2	-	1	length	the army of the town and the visitor
+length of t_town::visit_booster::arrays	2	-	2	named	t_town::k_army_count
+length of t_town::visit_single_use::arrays	2	-	2	named	t_town::k_army_count
+length of t_town_window::check_for_grail::armies	2	-	1	named	t_town::k_army_count
+length of t_town_window::choose_lord::armies	2	-	1	named	t_town::k_army_count
 length of t_university_diploma::skills	4	k_school_skill_count k_skill_count	0	length	no bare number here
 local -::ai_additional_hit_point_value::amount	12	-	2	amount	hit points
 local -::bit_blt_shroud_with_mask::source_x	0	-	1	geometry	
@@ -1757,7 +1757,7 @@ local t_adventure_map::read::object_id	-1	-	1	named	k_no_object
 local t_adventure_map::read_allowed_spells_from_map::spell	0	-	1	number	
 local t_adventure_map::read_from_map::columns	0	-	1	number	
 local t_adventure_map::read_from_map::id	-1	-	1	named	k_no_object
-local t_adventure_map::read_from_map::pass	1	-	1	number	
+local t_adventure_map::read_from_map::pass	1	-	1	named	k_second_preplacement_pass
 local t_adventure_map::read_obelisk_data::count	0	-	1	number	
 local t_adventure_map::read_player_data_body_from_map::count	0	-	1	number	
 local t_adventure_map::read_player_data_body_from_map::number	0	-	1	number	
@@ -2070,8 +2070,8 @@ local t_creature_array::get_weakest_hero::strength	0	-	1	amount	strength; -1: no
 local t_creature_array_window::accept_creature_drag::cost	0	-	2	amount	movement
 local t_creature_array_window::accept_creature_drag::other_cost	0	-	2	amount	movement
 local t_creature_array_window::add::new_charge	0	-	1	amount	movement
-local t_creature_array_window::select_first::slot	-1	-	1	no name	-1: no slot chosen
-local t_creature_array_window::select_first_valid::place	-1	-	1	no name	-1: no slot chosen
+local t_creature_array_window::select_first::slot	-1	-	1	named	t_creature_array::k_no_slot
+local t_creature_array_window::select_first_valid::place	-1	-	1	named	t_creature_array::k_no_slot
 local t_creature_array_window::select_next::slot	0	-	1	index	
 local t_creature_array_window::select_prev::slot	0	-	1	index	
 local t_creature_array_window::split_dialog::dest_minimum	1	-	1	number	creatures
@@ -2089,7 +2089,7 @@ local t_creature_bank::create_artifacts::used_value	0	-	1	amount	value
 local t_creature_bank::set_reward::added_shares	0	-	1	number	shares
 local t_creature_bank::set_reward::amount	0	-	1	amount	reward
 local t_creature_bank::set_reward::initial_shares	0	-	1	number	shares
-local t_creature_info_window::select_first::i	-1	-	1	no name	-1: no slot chosen
+local t_creature_info_window::select_first::i	-1	-	1	named	t_creature_array::k_no_slot
 local t_creature_info_window::t_creature_info_window::row	0	-	1	geometry	row of rings
 local t_creature_purchaser::calculate_tavern_options::costs	0	-	1	amount	gold, 0: cannot be hired
 local t_creature_purchaser::calculate_tavern_options::max_hero_count	4	-	2	number	heroes
@@ -2317,7 +2317,7 @@ local t_random_town::read_from_map::version	7	k_map_version k_random_town_map_ve
 local t_recruit_dialog::add_cost_icons::place	0	-	1	number	
 local t_recruit_dialog::set_cost_windows::place	0	-	1	number	
 local t_respawn_point::respawn::count	1	-	2	geometry	
-local t_respawn_point::respawn::pass	0	-	1	geometry	
+local t_respawn_point::respawn::pass	0	-	1	named	k_first_preplacement_pass
 local t_resurrection_spell::left_click::number	0	-	1	number	count of targets
 local t_resurrection_spell::mouse_move::number	0	-	3	number	count of targets
 local t_scenario_info_window::set_text::height	0	-	1	geometry	
@@ -2645,7 +2645,7 @@ member t_abstract_bitmap::m_pitch	0	-	1	geometry
 member t_abstract_bitmap::m_width	0	-	1	geometry	
 member t_abstract_combat_creature::m_magic_resistance	0	-	1	amount	
 member t_abstract_combat_creature::m_number	0	-	10	number	
-member t_abstract_combat_creature::m_original_place	-1	-	1	no name	-1: in no place of the army: summoned
+member t_abstract_combat_creature::m_original_place	-1	-	1	named	t_creature_array::k_no_slot
 member t_abstract_combat_creature::m_permanent_deaths	0	-	3	number	
 member t_abstract_combat_creature::m_shots	0	-	1	number	
 member t_abstract_combat_creature::m_shots	10	-	2	number	
@@ -2794,8 +2794,8 @@ member t_army::m_owner_number	-1	-	2	named	k_no_player_number
 member t_army::m_partial_movement	0	-	2	amount	
 member t_army::m_scouting_range	0	-	1	amount	scouting range, in cells
 member t_army_dialog_base::m_backpack_offset	0	-	3	index	first artifact of the backpack in sight
-member t_army_dialog_base::m_selected_slot	-1	-	1	no name	no slot chosen
-member t_army_info_window::m_selected	-1	-	2	no name	no slot chosen
+member t_army_dialog_base::m_selected_slot	-1	-	1	named	t_creature_array::k_no_slot
+member t_army_info_window::m_selected	-1	-	2	named	t_creature_array::k_no_slot
 member t_army_list_window::m_first_visible	0	-	4	index	
 member t_army_list_window::m_selected	-1	-	3	named	t_army_list_window::k_no_army
 member t_army_mover::m_distance	0	-	2	geometry	
@@ -3362,7 +3362,7 @@ member t_combat_path_data::blocked_cost	0	-	4	amount	cost
 member t_combat_path_data::cost	0	-	5	amount	cost
 member t_combat_path_data::direction	1	-	1	arithmetic	odd directions are diagonal steps
 member t_combat_path_map::m_footprint_size	0	-	1	geometry	size of the footprint
-member t_combat_spell::m_backpack_index	-1	-	1	index	-1: not from the backpack
+member t_combat_spell::m_backpack_index	-1	-	1	named	k_not_in_backpack
 member t_combat_window::m_remote_opponent_player_id	0	-	2	named	k_no_network_player
 member t_composite_transition_mask::m_columns	4294967295	-	1	arithmetic	all bits of a column
 member t_counted_object::m_reference_count	0	-	3	number	references
@@ -3373,7 +3373,7 @@ member t_creature::m_number	1	-	3	number	creatures
 member t_creature_array::m_patrol_radius	-1	-	5	named	k_unlimited_patrol_radius
 member t_creature_array::m_patrol_radius	3	k_guard_radius	2	named	k_max_shown_danger_radius of adventure_path_finder.cpp; k_guard_radius is that of a guard
 member t_creature_array::m_patrol_type	-1	-	1	named	k_unlimited_patrol_radius, a mistake of the game that is noted there: it asks the kind of the patrol
-member t_creature_array_window::m_selected_slot	-1	-	8	no name	-1: no slot chosen
+member t_creature_array_window::m_selected_slot	-1	-	8	named	t_creature_array::k_no_slot
 member t_creature_array_window::m_selected_slot	0	-	2	index	first slot
 member t_creature_array_window::m_transfer_cost	0	-	26	amount	movement for a transfer
 member t_creature_array_window::t_creature_windows::m_transfer_charge	0	-	9	amount	movement
@@ -3394,21 +3394,21 @@ member t_creature_influence_bonus::tactics_defense	0	-	2	amount	bonuses
 member t_creature_influence_bonus::tactics_move	0	-	2	amount	bonuses
 member t_creature_influence_bonus::tactics_offense	0	-	2	amount	bonuses
 member t_creature_influence_bonus::tactics_speed	0	-	2	amount	bonuses
-member t_creature_info_window::m_selected_slot	-1	-	4	no name	-1: no slot chosen
+member t_creature_info_window::m_selected_slot	-1	-	4	named	t_creature_array::k_no_slot
 member t_creature_pair::amount	0	-	2	number	1/256 of a creature
 member t_creature_pair::amount	255	-	1	arithmetic	low byte, 1/256 of a creature
 member t_creature_purchaser::m_discount	0	-	1	amount	percent
 member t_creature_stack::m_bonuses	0	-	4	amount	bonuses
 member t_creature_traits::cost	0	-	1	number	
-member t_creature_traits::level	1	-	3	no name	level of a creature, 1 to 4
-member t_creature_traits::level	2	-	2	no name	level of a creature, 1 to 4
-member t_creature_traits::level	3	-	1	no name	level of a creature, 1 to 4
-member t_creature_traits::level	4	-	3	no name	level of a creature, 1 to 4
+member t_creature_traits::level	1	-	3	partly	k_lowest_creature_level; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
+member t_creature_traits::level	2	-	2	partly	k_early_level_limit; bare in the switch of the skeleton transformer over all four levels
+member t_creature_traits::level	3	-	1	number	the code beside it says that it is a level; the game counts them by number, 1 to 4, and has no words for them
+member t_creature_traits::level	4	-	3	partly	k_highest_creature_level; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
 member t_creature_traits::level	5	k_creature_level_count k_level_limit	0	named	no bare number; two constants for the levels of a creature, one past the last
 member t_default_hero_list::m_portrait_count	0	-	1	number	
 member t_deflate_filter::m_compression	3	k_carryover_compression k_compression k_default_compression	0	named	no bare number; the constants are k_default_compression
 member t_dialog_altar::m_hero_index	0	-	1	index	first of a list
-member t_dialog_blacksmith::m_selected_slot	-1	-	3	index	-1: no slot chosen
+member t_dialog_blacksmith::m_selected_slot	-1	-	3	named	t_creature_array::k_no_slot
 member t_dialog_blacksmith::m_total_cost	0	-	2	number	
 member t_dialog_booty::m_dragged	-1	-	3	named	t_dialog_booty::k_no_artifact
 member t_dialog_booty::m_first	0	-	1	index	first of a list
@@ -3446,7 +3446,7 @@ member t_dialog_war_institute::m_cost	0	-	3	number
 member t_diff_state::new_position	0	-	1	number	
 member t_diff_state::old_position	0	-	1	number	
 member t_directory_changer::m_old_path	0	-	2	number	end of a text
-member t_drag_artifact_source::m_backpack_slot	-1	-	1	no name	-1: from a slot of the hero, not from the backpack
+member t_drag_artifact_source::m_backpack_slot	-1	-	1	named	k_not_in_backpack
 member t_drag_artifact_source::m_backpack_slot	0	-	2	index	first of a list
 member t_drag_creature::m_transfer_charge	0	-	1	amount	movement that is paid, none
 member t_enum_map::m_default	-1	k_ability_none k_ai_spell_none k_artifact_none k_artifact_slot_none k_creature_none k_frequency_none k_hero_class_none k_mastery_none k_missile_none k_obstacle_none k_skill_none k_spell_none	0	named	no bare number; each table its own none
@@ -3971,7 +3971,7 @@ member t_spell_displacement::m_cursor_direction	-1	-	1	index	no cursor yet; inde
 member t_spellbook_detail_window::m_first_line	0	-	2	number	
 member t_spellbook_window::m_detail_index	0	-	1	number	
 member t_spellbook_window::m_first_spell	0	-	2	number	
-member t_spellbook_window_data::backpack_index	-1	-	2	index	not from the backpack
+member t_spellbook_window_data::backpack_index	-1	-	2	named	k_not_in_backpack
 member t_spellbook_window_data::max_spell_points	0	-	1	number	
 member t_spellbook_window_data::potion_count	0	-	4	number	
 member t_spellbook_window_data::potion_count	1	-	2	number	
@@ -4226,7 +4226,7 @@ parameter alpha_blend16(color)	0	-	1	named	k_black
 parameter alpha_blend16(opacity)	0	-	1	amount	opacity in sixteenths
 parameter alpha_blend16(opacity)	5	-	2	amount	opacity in sixteenths
 parameter choose_height(range)	0	-	1	geometry	
-parameter choose_slot(slots)	-1	-	1	number	no slot found
+parameter choose_slot(slots)	-1	-	1	named	t_creature_array::k_no_slot
 parameter clamp(value)	0	-	1	amount	
 parameter clamp(value)	255	-	2	amount	
 parameter clockwise(steps)	1	-	11	number	steps of 45 degrees
@@ -4547,7 +4547,7 @@ parameter t_abstract_adventure_map::get_prev_object_id(object_id)	-1	-	1	named	k
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp	0	-	3	number	
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp#2	-1	-	1	number	one line up
 parameter t_abstract_bitmap::advance_line(count) in bitmap_raw.cpp#2	0	-	1	number	
-parameter t_abstract_combat_creature::get_spell_power(number)	-1	-	1	no name	-1: with all creatures of the stack
+parameter t_abstract_combat_creature::get_spell_power(number)	-1	-	1	named	k_whole_stack
 parameter t_abstract_combat_creature::modify_spell_damage(damage)	0	-	2	number	
 parameter t_abstract_combat_object::draw_shadow_to(time)	0	-	2	amount	
 parameter t_abstract_combat_object::draw_to(time)	0	-	2	amount	
@@ -4555,11 +4555,11 @@ parameter t_abstract_combat_object::get_rect(time)	0	-	2	amount
 parameter t_abstract_combat_object::get_shadow_rect(time)	0	-	2	amount	
 parameter t_abstract_combat_object::read_data(version)	0	-	1	version	
 parameter t_abstract_combat_object::read_data(version)	1	-	1	version	
-parameter t_abstract_creature::get_experience_value(count)	-1	-	9	no name	-1: all creatures of the stack
+parameter t_abstract_creature::get_experience_value(count)	-1	-	9	named	k_whole_stack
 parameter t_abstract_creature::get_experience_value(count)	1	-	2	number	
-parameter t_abstract_creature::get_name(count)	-1	-	5	no name	-1: as many as there are
+parameter t_abstract_creature::get_name(count)	-1	-	5	named	k_whole_stack
 parameter t_abstract_creature::get_name(count)	2	-	3	amount	
-parameter t_abstract_creature::get_spell_power(number)	-1	-	4	no name	-1: with all creatures of the stack
+parameter t_abstract_creature::get_spell_power(number)	-1	-	4	named	k_whole_stack
 parameter t_abstract_creature::remove_backpack(index)	0	-	2	number	
 parameter t_abstract_file::read(size)	1	-	1	number	
 parameter t_abstract_script_action::read_from_map(version)	1	-	1	version	
@@ -4594,7 +4594,7 @@ parameter t_adventure_frame::process_arriving_caravans_generate_external_armies(
 parameter t_adventure_frame::process_arriving_caravans_list_waiting_caravans(ally_count)	0	-	1	amount	
 parameter t_adventure_frame::process_arriving_caravans_list_waiting_caravans(full_count)	0	-	1	amount	
 parameter t_adventure_frame::process_arriving_caravans_list_waiting_caravans(occupied_count)	0	-	1	amount	
-parameter t_adventure_frame::run_army_dialog(selected)	-1	-	3	no name	a slot, -1: none
+parameter t_adventure_frame::run_army_dialog(selected)	-1	-	3	named	t_creature_array::k_no_slot
 parameter t_adventure_frame::set_resolution(resolution)	800	-	3	named	k_low_resolution_width
 parameter t_adventure_frame::set_resolution(resolution)	1024	-	1	named	k_medium_resolution_width
 parameter t_adventure_frame::set_resolution(resolution)	1280	-	2	named	k_high_resolution_width
@@ -4618,7 +4618,7 @@ parameter t_adventure_map::read_events(version)	1	-	1	version
 parameter t_adventure_map::remove_visibility(scouting_range)	0	-	1	amount	a range in cells
 parameter t_adventure_object::ai_value(move_cost)	1	-	1	amount	
 parameter t_adventure_object::on_owner_changed(old_player_number)	-1	-	2	named	k_no_player_number
-parameter t_adventure_object::preplacement(pass)	0	-	5	number	the pass
+parameter t_adventure_object::preplacement(pass)	0	-	5	named	k_first_preplacement_pass
 parameter t_adventure_path::read(version)	-1	-	2	named	k_unversioned_path
 parameter t_adventure_path_finder::push(move_cost)	0	-	6	number	
 parameter t_adventure_path_finder::push(penalty)	0	-	10	number	
@@ -4641,7 +4641,7 @@ parameter t_army_dialog::update_scroll_buttons(limits)	1	-	1	named	t_army_list_w
 parameter t_army_dialog::update_scroll_buttons(limits)	2	-	1	named	t_army_list_window::k_shows_last_army
 parameter t_army_dialog_base::get_transfer_costs(army_cost)	0	-	2	amount	
 parameter t_army_dialog_base::get_transfer_costs(creature_cost)	0	-	2	amount	
-parameter t_army_dialog_garrison::t_army_dialog_garrison(slot)	-1	-	1	no name	no slot chosen
+parameter t_army_dialog_garrison::t_army_dialog_garrison(slot)	-1	-	1	named	t_creature_array::k_no_slot
 parameter t_army_list_window::move_list(distance)	-1	-	1	number	one line up
 parameter t_army_list_window::move_list(distance)	1	-	1	number	one line down
 parameter t_army_list_window::move_selection(distance)	-1	-	1	number	one army up
@@ -4699,7 +4699,7 @@ parameter t_bink_window::open(sound_track)	0	-	1	index	sound track of the film, 
 parameter t_bink_window::t_bink_window(sound_track)	0	-	2	index	sound track of the film, unused beside the false
 parameter t_bitmap_group::operator[](index)	0	-	2	index	first layer
 parameter t_bitmap_layer::draw_to(opacity)	0	-	1	amount	opacity of nothing
-parameter t_blacksmith_window::hero_select(slot)	-1	-	1	no name	no slot chosen
+parameter t_blacksmith_window::hero_select(slot)	-1	-	1	named	t_creature_array::k_no_slot
 parameter t_blended_bitmap_window::t_blended_bitmap_window(alpha)	4	-	2	amount	opacity of a silhouette
 parameter t_button_group::select(index)	0	-	2	index	first button
 parameter t_button_group::select(index)	2	-	1	index	third button; it is the one of k_zoom_4, whose value is 0
@@ -4731,7 +4731,7 @@ parameter t_combat_creature::get_wait_direction(direction)	0	-	1	arithmetic	odd 
 parameter t_combat_creature::get_wait_direction(direction)	1	-	1	arithmetic	odd or even direction: a bit
 parameter t_combat_creature::project_interference_bonus(damage)	0	-	1	amount	damage
 parameter t_combat_creature::project_ranged_damage(retaliation_damage)	0	-	1	amount	damage
-parameter t_combat_creature::t_combat_creature(place)	-1	-	5	no name	-1: no place in the army (summoned or raised)
+parameter t_combat_creature::t_combat_creature(place)	-1	-	5	named	t_creature_array::k_no_slot
 parameter t_combat_label::draw_status_bar(maximum)	1	-	2	amount	no division by 0
 parameter t_combat_model_window::set(count)	1	-	1	number	creatures in the window
 parameter t_combat_model_window::set(count)	3	-	1	number	creatures in the window
@@ -4755,11 +4755,11 @@ parameter t_counted_idle_processor::t_counted_idle_processor(delay)	75	-	1	numbe
 parameter t_counted_idle_processor::t_counted_idle_processor(delay)	100	-	1	number	milliseconds
 parameter t_creature_array::add(count)	1	-	3	number	creatures
 parameter t_creature_array::add(count)	20	-	1	number	creatures
-parameter t_creature_array::add(index) in abstract_combat_creature.cpp	-1	-	15	no name	-1: any free place of the army
+parameter t_creature_array::add(index) in abstract_combat_creature.cpp	-1	-	15	named	t_creature_array::k_any_slot
 parameter t_creature_array::add(index) in abstract_combat_creature.cpp	0	-	1	index	places of the army
 parameter t_creature_array::add(index) in abstract_combat_creature.cpp	3	-	1	index	places of the army
 parameter t_creature_array::add(index) in abstract_combat_creature.cpp	4	-	1	index	places of the army
-parameter t_creature_array::add(index) in creature_array.h	-1	-	1	no name	-1: any free place of the army
+parameter t_creature_array::add(index) in creature_array.h	-1	-	1	named	t_creature_array::k_any_slot
 parameter t_creature_array::add(index) in creature_array.h	1	-	1	index	places of the army
 parameter t_creature_array::add(index) in creature_array.h	5	-	1	index	places of the army
 parameter t_creature_array::change_movement(amount)	1000000	-	1	amount	movement
@@ -4781,8 +4781,8 @@ parameter t_creature_stack::add_bonus(amount)	1	-	1	amount	points of a gem or a 
 parameter t_creature_stack::add_bonus(amount)	2	-	1	amount	points of a gem or a camp
 parameter t_creature_stack::add_bonus(amount)	3	k_arena_defense k_bonus k_training_grounds_attack	0	amount	no bare number here, all four have names
 parameter t_creature_stack::add_bonus(amount)	6	-	2	amount	points of a gem or a camp
-parameter t_creature_stack::preplacement(pass)	0	-	2	no name	0 and 1: first and second pass of preplacement
-parameter t_creature_stack::preplacement(pass)	1	-	2	no name	0 and 1: first and second pass of preplacement
+parameter t_creature_stack::preplacement(pass)	0	-	2	named	k_first_preplacement_pass
+parameter t_creature_stack::preplacement(pass)	1	-	2	named	k_second_preplacement_pass
 parameter t_creature_stack::process_new_day(day)	0	-	4	number	day
 parameter t_creature_stack::remove(count)	1	-	2	number	creatures
 parameter t_deflate_filter::put(value)	255	-	1	arithmetic	
@@ -4790,7 +4790,7 @@ parameter t_dialog_caravan_creation::get_travel_time_from_origin(days)	1	-	2	amo
 parameter t_dialog_caravan_creation::get_travel_time_to_destination(days)	1	-	2	amount	
 parameter t_dialog_caravan_creation::scroll(position)	0	-	2	index	first of a list
 parameter t_dialog_caravan_view::add_caravans_for_town(excluded_player)	-1000	-	1	named	k_no_excluded_player
-parameter t_dialog_caravan_view::selection_changed(slot)	-1	-	1	index	-1: no slot chosen
+parameter t_dialog_caravan_view::selection_changed(slot)	-1	-	1	named	t_creature_array::k_no_slot
 parameter t_dialog_combat_creature::create_text_window(height)	0	-	18	geometry	
 parameter t_dialog_combat_creature::create_text_window(height)	16	-	3	geometry	
 parameter t_dialog_school_of_magic::create_skill_toggle_buttons(index)	0	-	1	index	
@@ -5040,9 +5040,9 @@ parameter t_simulated_combat_creature::resurrect(hits)	1	-	1	number
 parameter t_simulated_combat_creature::set_enchantment(divisor)	100	-	1	number	
 parameter t_simulated_combat_creature::set_enchantment(multiplier)	100	-	1	number	
 parameter t_simulated_combat_creature::set_spell(power)	0	-	1	amount	power of the spell
-parameter t_simulated_combat_creature::t_simulated_combat_creature(place)	-1	-	1	no name	in no place of the army
+parameter t_simulated_combat_creature::t_simulated_combat_creature(place)	-1	-	1	named	t_creature_array::k_no_slot
 parameter t_sound::play(volume)	0	-	1	named	k_loudest
-parameter t_spellbook_window::add_artifact(backpack_index)	-1	-	1	index	not from the backpack
+parameter t_spellbook_window::add_artifact(backpack_index)	-1	-	1	named	k_not_in_backpack
 parameter t_stationary_adventure_object::read(version)	0	k_version	3	version	oldest; the base class of a school has no version of its own yet
 parameter t_stationary_adventure_object::read(version)	1	k_version k_version_with_creature_portal	24	version	each class counts its own; what came with it has no name in these
 parameter t_stationary_adventure_object::read(version)	2	k_version k_version_with_completion_script k_version_with_tavern_delay	11	version	each class counts its own; what came with it has no name in these
@@ -5294,10 +5294,10 @@ result t_combat_random_number_generator::operator()()	0	-	3	transport	rolls and 
 result t_combat_random_number_generator::operator()()	3	-	1	transport	rolls and their ranges
 result t_combat_random_number_generator::operator()()	30	-	2	transport	rolls and their ranges
 result t_combat_random_number_generator::operator()()	50	-	1	transport	rolls and their ranges
-result t_creature_array::find() in creature_array.cpp	-1	-	1	index	-1: not found
-result t_creature_array::find() in creature_array.cpp#2	-1	-	1	index	-1: not found
+result t_creature_array::find() in creature_array.cpp	-1	-	1	named	t_creature_array::k_no_slot
+result t_creature_array::find() in creature_array.cpp#2	-1	-	1	named	t_creature_array::k_no_slot
 result t_creature_array::get_hero_count()	0	-	2	number	heroes
-result t_creature_array::get_leader_index()	-1	-	1	index	-1: empty army, no slot
+result t_creature_array::get_leader_index()	-1	-	1	named	t_creature_array::k_no_slot
 result t_creature_array::get_living_hero_count()	0	-	29	number	heroes
 result t_creature_array::get_living_hero_count()	1	-	1	number	heroes
 result t_creature_array::get_living_hero_count()	2	-	1	number	heroes

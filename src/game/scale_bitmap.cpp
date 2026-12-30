@@ -57,7 +57,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	t_pixel_24           color;
 
 	dest_weight *= amount;
-	if (alpha_depth == 4)
+	if (alpha_depth == k_alpha_bits)
 	{
 		alpha_ptr = layer.get_alpha_mask() + (row->offset >> 1);
 		alpha_shift = (row->offset & 1) << 2;
@@ -67,11 +67,11 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	case 1:
 		alpha = *data != 0 ? k_opaque_alpha : 0;
 		break;
-	case 4:
+	case k_alpha_bits:
 		if (alpha_shift == 0)
 		{
 			alpha = *alpha_ptr & 15;
-			alpha_shift = 4;
+			alpha_shift = k_alpha_bits;
 		}
 		else
 		{
@@ -121,11 +121,11 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 			case 1:
 				alpha = *data != 0 ? k_opaque_alpha : 0;
 				break;
-			case 4:
+			case k_alpha_bits:
 				if (alpha_shift == 0)
 				{
 					alpha = *alpha_ptr & 15;
-					alpha_shift = 4;
+					alpha_shift = k_alpha_bits;
 				}
 				else
 				{
@@ -257,7 +257,7 @@ static void convert_line(t_int_pixel const* source, unsigned short* dest, unsign
 		while (width-- != 0)
 			*dest++ = convert_pixel(source++);
 		break;
-	case 4:
+	case k_alpha_bits:
 		alpha_mask += offset >> 1;
 		if (offset & 1)
 		{
@@ -320,14 +320,14 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 	if (rows.size() == 0)
 		return new t_bitmap_layer_16(layer.get_name(), dest_rect, 0, NULL, data, alpha_mask);
 	if (dest_depth == 1)
-		dest_depth = 4;
+		dest_depth = k_alpha_bits;
 	scan_line.resize(dest_rect.width());
 
 	t_bitmap_row result_row = rows.back();
 	int          size = result_row.offset + result_row.right - result_row.left;
 
 	data = new unsigned short[size];
-	if (dest_depth == 4)
+	if (dest_depth == k_alpha_bits)
 		alpha_mask = new unsigned char[(size + 1) >> 1];
 
 	int row_num = 0;

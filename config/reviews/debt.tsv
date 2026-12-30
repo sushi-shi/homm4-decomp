@@ -512,7 +512,6 @@ bare number:in code	src/game/army.cpp	*experience * (hero.get_level() - 1) / 10;
 bare number:in code	src/game/army.cpp	if (experience < own_experience * 3)	Three times as strong as the other army.
 bare number:in code	src/game/artifact_effect.cpp	m_set = [34];	The number of the set, as in the cases before it.
 bare number:in code	src/game/bink_wrapper.cpp	*_bits == [456])	The bits of a color in a pixel; the constant of Bink has the same numbers in its name.
-bare number:in code	src/game/bitmap_group.cpp	if (result == 4)	The greatest depth that an image can have, k_alpha_bits of bitmap_layer.cpp. In bitmap_layer.h the name would turn t_map_renderer::t_impl::dirty (0x0077ed10).
 bare number:in code	src/game/cache_base.cpp	*get_total_physical_memory() / 8*	An eighth of the memory.
 bare number:in code	src/game/campaign_file.cpp	int *size = 4096;	The bytes that are read at a time.
 bare number:in code	src/game/cross_campaign_carryover.cpp	*new t_memory_buffer_counted(4096)*	The bytes that the buffer grows by.

@@ -108,7 +108,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 					else
 						m_alpha[dest] = k_solid;
 					break;
-				case 4:
+				case k_alpha_bits:
 					if (source & 1)
 						m_alpha[dest] = (alpha_mask[source / 2] >> 4) * 17;
 					else

@@ -12,8 +12,6 @@
 
 namespace
 {
-	int const k_alpha_bits = 4; // of a pixel in the mask, where a byte holds two; a depth of 1 is a mask without shades
-
 	// set_block_alpha() notes for so many pixels at a time what kind they are.
 	int const k_block_shift = 5;
 	int const k_block_size = 1 << k_block_shift;

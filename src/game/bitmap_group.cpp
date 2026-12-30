@@ -174,8 +174,8 @@ int t_bitmap_group::get_alpha_depth() const
 		if ((*layer)->get_alpha_depth() > result)
 		{
 			result = (*layer)->get_alpha_depth();
-			if (result == 4)
-				return 4;
+			if (result == k_alpha_bits)
+				return k_alpha_bits;
 		}
 		layer++;
 	}

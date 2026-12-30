@@ -814,7 +814,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 	unsigned int global_id = object->get_global_id();
 
 	assign_global_id(NULL, global_id);
-	assert(global_id != 0);
+	assert(global_id != k_no_global_id);
 	assert(m_global_ids[global_id].get() != object);
 	on_removing_object(number);
 	t_map_renderer::on_removing_adv_object(*this, number);
@@ -2271,7 +2271,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 // fits neither the four nor the debug build.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return;
 	else if (object != NULL)
 	{
@@ -2286,7 +2286,7 @@ void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int 
 VA(0x004d6190, 0x6c)
 t_adventure_object* t_adventure_map::get_adventure_object_with_gid(unsigned int const& global_id)
 {
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return NULL;
 	if (m_global_ids.find(global_id) == m_global_ids.end())
 		return NULL;
@@ -5984,7 +5984,7 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 	unsigned int         global_id = object->get_global_id();
 	t_level_map_point_2d position = object->get_position();
 
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return false;
 
 	t_counted_ptr<t_adventure_event_base> event;
@@ -6069,7 +6069,7 @@ bool t_adventure_map::record_update_event(t_adventure_object* object, bool has_n
 	unsigned int         global_id = object->get_global_id();
 	t_level_map_point_2d position = object->get_position();
 
-	if (global_id == 0)
+	if (global_id == k_no_global_id)
 		return false;
 	if (m_replay_object_caches->is_empty(global_id))
 		return false;

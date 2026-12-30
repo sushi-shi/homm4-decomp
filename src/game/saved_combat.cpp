@@ -366,12 +366,12 @@ bool t_combat_context::write(std::streambuf& stream) const
 
 	put<unsigned short>(stream, 1);
 	if (m_garrison == NULL)
-		id = 0;
+		id = k_no_global_id;
 	else
 		id = m_garrison->get_global_id();
 	write_adventure_global_id(stream, id);
 	if (m_town == NULL)
-		id = 0;
+		id = k_no_global_id;
 	else
 		id = m_town->get_global_id();
 	write_adventure_global_id(stream, id);

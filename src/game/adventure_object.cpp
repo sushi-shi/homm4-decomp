@@ -65,7 +65,7 @@ private:
 VA(0x004f93b0, 0xdf)
 t_adventure_object::t_adventure_object()
 {
-	m_global_id = 0;
+	m_global_id = k_no_global_id;
 	m_map = NULL;
 	m_map_id = k_no_object;
 	m_floating = false;
@@ -130,7 +130,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 	m_floating = false;
 	m_map = &map;
 	m_position = point;
-	if (m_global_id == 0)
+	if (m_global_id == k_no_global_id)
 		m_global_id = map.get_new_global_adventure_id();
 	m_map_id = map.place_object(this, point);
 	set_adventure_manager_for_memory_cache(m_map);

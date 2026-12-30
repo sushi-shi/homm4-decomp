@@ -343,7 +343,7 @@ void t_hero::initialize()
 	m_is_imprisoned = false;
 	m_max_experience_flag = false;
 	m_nobility_town = NULL;
-	m_nobility_town_id = 0;
+	m_nobility_town_id = k_no_global_id;
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
@@ -1695,7 +1695,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_is_imprisoned);
 	put(stream, m_named_by_map);
 	if (!m_nobility_town)
-		write_adventure_global_id(stream, 0);
+		write_adventure_global_id(stream, k_no_global_id);
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
 	put(stream, m_nobility_priority);
@@ -1808,12 +1808,12 @@ bool t_hero::read(std::streambuf& stream)
 		m_named_by_map = get<bool>(stream);
 	if (version < k_version_with_nobility_town)
 	{
-		m_nobility_town_id = 0;
+		m_nobility_town_id = k_no_global_id;
 		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	else if (version < k_version_with_nobility_town_id)
 	{
-		m_nobility_town_id = 0;
+		m_nobility_town_id = k_no_global_id;
 		m_nobility_town_location.row = get<int>(stream);
 		m_nobility_town_location.column = get<int>(stream);
 		m_nobility_town_location.level = get<int>(stream);
@@ -2934,7 +2934,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	if (m_named_by_map)
 		map.add_mapped_name(get_name(false), this);
 	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
-	if (m_nobility_town_id != 0)
+	if (m_nobility_town_id != k_no_global_id)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
 		t_abstract_town*    town = dynamic_cast<t_abstract_town*>(object);
@@ -2971,7 +2971,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	else
 		clear_nobility_town();
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
-	m_nobility_town_id = 0;
+	m_nobility_town_id = k_no_global_id;
 	t_stack_with_backpack::read_postplacement(map);
 }
 
@@ -2991,7 +2991,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
 	bool should_move;
 
-	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != 0)
+	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != k_no_global_id)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;

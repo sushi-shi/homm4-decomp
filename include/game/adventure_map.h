@@ -502,7 +502,7 @@ public:
 	// this map from a node among what a function that is no template asks for.
 	t_adventure_object const* get_object_by_global_id(unsigned int id) const
 	{
-		if (id == 0)
+		if (id == k_no_global_id)
 			return NULL;
 
 		t_global_id_map::const_iterator result = m_global_ids.find(id);
@@ -513,7 +513,7 @@ public:
 	}
 	t_adventure_object* get_object_by_global_id(unsigned int id)
 	{
-		if (id == 0)
+		if (id == k_no_global_id)
 			return NULL;
 
 		t_global_id_map::iterator result = m_global_ids.find(id);

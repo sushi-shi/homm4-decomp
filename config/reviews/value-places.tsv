@@ -2683,7 +2683,7 @@ member t_adv_sea_chest::m_gold	0	-	2	amount
 member t_adv_sea_chest::m_gold	1000	-	2	amount	
 member t_adv_sea_chest::m_gold	1500	-	1	amount	
 member t_adv_sea_chest::m_gold	2000	-	1	amount	
-member t_adv_subterranean_gate::m_exit_id	0	-	2	no name	a global id, 0: no exit
+member t_adv_subterranean_gate::m_exit_id	0	-	2	named	k_no_global_id
 member t_adv_tavern::m_day_count	0	-	2	number	
 member t_adv_treasure_chest::m_gold	0	-	2	number	
 member t_adv_treasure_chest::m_gold	1000	-	2	number	
@@ -2711,10 +2711,10 @@ member t_adventure_ai::m_unknown_168	0	-	1	number	nothing reads the member, so i
 member t_adventure_animation_spell_effect::m_frame	0	-	2	index	the first frame
 member t_adventure_event_base::m_end_time	0	-	1	amount	
 member t_adventure_event_base::m_event_tick	0	-	1	number	a counter
-member t_adventure_event_base::m_global_id	0	-	1	no name	a global id, 0: no object
+member t_adventure_event_base::m_global_id	0	-	1	named	k_no_global_id
 member t_adventure_event_base::m_player_number	0	-	1	index	the first player
 member t_adventure_event_set_owner::m_new_owner	-1	-	1	named	k_no_player_number
-member t_adventure_event_spells_effect::m_army_id	0	-	3	no name	a global id, 0: no army
+member t_adventure_event_spells_effect::m_army_id	0	-	3	named	k_no_global_id
 member t_adventure_frame::m_border_distance	0	-	1	amount	
 member t_adventure_frame::m_border_distance	5	-	1	amount	
 member t_adventure_frame::m_scroll_step	25	-	1	amount	
@@ -2744,11 +2744,11 @@ member t_adventure_map::m_winning_team	-1	-	10	named	k_no_team
 member t_adventure_map::t_object_node::next	-1	-	4	named	k_no_object
 member t_adventure_map::t_object_node::previous	-1	-	3	named	k_no_object
 member t_adventure_map_view_cell::t_object_subimage_info::object_id	-1	-	5	named	k_no_object
-member t_adventure_object::m_global_id	0	-	7	no name	a global id, 0: no object
+member t_adventure_object::m_global_id	0	-	7	named	k_no_global_id
 member t_adventure_object::m_map_id	-1	-	3	named	k_no_object
 member t_adventure_object::m_move_count	0	-	2	number	
 member t_adventure_object_memory_cache::m_use_count	0	-	1	number	
-member t_adventure_object_memory_cache_refrence::m_global_id_for_cache	0	-	2	no name	a global id, 0: no object
+member t_adventure_object_memory_cache_refrence::m_global_id_for_cache	0	-	2	named	k_no_global_id
 member t_adventure_path_data::adjusted_move_cost	0	-	3	number	
 member t_adventure_path_data::direction	1	-	2	arithmetic	the lowest bit of a direction: along a side of the cells or across
 member t_adventure_path_data::enemy_distance	0	-	2	amount	
@@ -3482,7 +3482,7 @@ member t_hero::m_last_toughness_offer	0	-	3	number	level, 0 for never
 member t_hero::m_level	0	-	1	named	k_hero_level_from_skills
 member t_hero::m_level	1	-	2	number	
 member t_hero::m_nobility_priority	0	-	8	number	
-member t_hero::m_nobility_town_id	0	-	6	no name	0: no town; global ids begin at 1
+member t_hero::m_nobility_town_id	0	-	6	named	k_no_global_id
 member t_hero::m_portrait_id	-1	-	3	named	k_random_portrait
 member t_hero::m_spell_points	0	-	1	number	
 member t_hero::m_spell_points	1000	-	1	number	
@@ -4600,12 +4600,12 @@ parameter t_adventure_frame::set_resolution(resolution)	1024	-	1	named	k_medium_
 parameter t_adventure_frame::set_resolution(resolution)	1280	-	2	named	k_high_resolution_width
 parameter t_adventure_frame::set_view_level(level)	0	-	1	named	k_map_level_surface
 parameter t_adventure_frame::set_view_level(level)	1	-	1	named	k_map_level_underground
-parameter t_adventure_map::assign_global_id(global_id)	0	-	1	no name	a global id, 0: no object
+parameter t_adventure_map::assign_global_id(global_id)	0	-	1	named	k_no_global_id
 parameter t_adventure_map::corners_block(direction)	1	-	1	arithmetic	the lowest bit of a direction: along a side of the cells or across
-parameter t_adventure_map::get_adventure_object_with_gid(global_id)	0	-	1	no name	a global id, 0: no object
+parameter t_adventure_map::get_adventure_object_with_gid(global_id)	0	-	1	named	k_no_global_id
 parameter t_adventure_map::get_obelisk_list(color)	-1	-	1	named	k_all_obelisk_colors
-parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h	0	-	1	no name	a global id, 0: no object
-parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h#2	0	-	1	no name	a global id, 0: no object
+parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h	0	-	1	named	k_no_global_id
+parameter t_adventure_map::get_object_by_global_id(id) in adventure_map.h#2	0	-	1	named	k_no_global_id
 parameter t_adventure_map::get_random_parchment(level)	1	-	2	number	the level of a spell
 parameter t_adventure_map::get_random_parchment(level)	2	-	2	number	the level of a spell
 parameter t_adventure_map::get_random_parchment(level)	3	-	2	number	the level of a spell
@@ -5076,7 +5076,7 @@ parameter t_underlay_adv_object_image_24::read_version(version)	1	-	1	version	fi
 parameter t_underlay_adv_object_image_base::get_subimage(subimage_num)	0	-	1	index	an underlay has one part; text of an assert
 parameter translate_key_code(windows_key)	32	-	1	named	k_first_character_key
 parameter translate_key_code(windows_key)	127	-	1	named	k_last_character_key
-parameter write_adventure_global_id(id)	0	-	2	no name	no object, for the numbers of a map start with 1
+parameter write_adventure_global_id(id)	0	-	2	named	k_no_global_id
 result -::compare_sequence_cache_key()	0	-	1	amount	
 result -::compute_power()	0	-	1	number	no strength
 result -::continuous_event_details::to_base_map_format_version()	0	-	1	version	
@@ -5181,7 +5181,7 @@ result get_spell_cost()	0	-	1	amount	how much or how many
 result get_summoning_value()	0	-	1	amount	how much or how many
 result initialize_default_pool()	0	-	1	number	value of an initializer nobody reads
 result minimum()	0	-	1	transport	any value
-result read_adventure_global_id()	0	-	1	no name	a global id, 0: no object
+result read_adventure_global_id()	0	-	1	named	k_no_global_id
 result return_zero()	0	-	1	number	the function returns nothing else
 result sign_of()	-1	-	1	arithmetic	a sign
 result sign_of()	0	-	1	arithmetic	a sign

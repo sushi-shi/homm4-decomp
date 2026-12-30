@@ -197,14 +197,14 @@ bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_objec
 	if (version >= 2)
 		m_exit_id = read_adventure_global_id(stream);
 	else
-		m_exit_id = 0;
+		m_exit_id = k_no_global_id;
 	return true;
 }
 
 VA(0x0046f1f0, 0xa3)
 void t_adv_subterranean_gate::read_postplacement(t_adventure_map& map)
 {
-	if (m_exit_id == 0)
+	if (m_exit_id == k_no_global_id)
 		m_exit = NULL;
 	else
 	{
@@ -221,7 +221,7 @@ bool t_adv_subterranean_gate::write(std::streambuf& stream) const
 	if (!t_gateway_base::write(stream))
 		return false;
 	if (m_exit.get() == NULL)
-		write_adventure_global_id(stream, 0);
+		write_adventure_global_id(stream, k_no_global_id);
 	else
 		write_adventure_global_id(stream, m_exit->get_global_id());
 	return true;

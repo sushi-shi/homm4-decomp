@@ -298,6 +298,12 @@ public:
     // Lets only digits be typed.
     void setDigitsOnly(bool digits) { m_digits = digits; }
     bool isDigitsOnly() const { return m_digits; }
+    // Of ASCII's printable characters, lets only those be typed that it says yes to.
+    void setFilter(bool (*filter)(char character)) { m_filter = filter; }
+    bool allows(u32 character) const
+    {
+        return !m_filter || character < 0x20 || character > 0x7E || m_filter(static_cast<char>(character));
+    }
     // The height of the open list.
     i32 listHeight() const { return m_listHeight; }
 
@@ -311,6 +317,7 @@ private:
     i32 m_limit = 30000;
     i32 m_listHeight;
     bool m_digits = false;
+    bool (*m_filter)(char character) = nullptr;
 };
 
 class List : public ItemControl {

@@ -91,6 +91,11 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
   needs the Life Shield (Death Ward for all) and one more blessing, Bless for example. (read, `0x00878040`)
 - **Displacement does not push straight away from the mouse.** The arrow and the push lie flatter than the line from the mouse,
   more to the left or right. Cast it and turn the mouse around the creature. (read, `0x0051EED0`)
+- **In hand to hand combat the creature does not strike from the side where the mouse is.** The place of the mouse around the
+  enemy chooses the side, and the game halves its height over the middle of the enemy, where it should double it. So only straight
+  above, below, left and right are right, and in between the side lies too flat: with the mouse at 45 degrees above the right the
+  creature goes to a place at 14 degrees. Hold the mouse steeper than the side that you want. The pointer shows the side that the
+  game has taken. (read and computed, `0x0056F600`)
 - **A line of Quicksand that is drawn quickly has gaps.** One movement of the mouse adds one patch at most, however far it goes.
   Cast it, click, and draw a long line with one fast movement. (read, `0x007F27F0`)
 - **Armageddon costs no spell points.** The game forgets to take them, so a hero who has the 12 points once can cast it in every

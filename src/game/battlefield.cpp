@@ -3724,7 +3724,9 @@ void t_battlefield::select_next_creature()
 // Which of the target's attack angles lies nearest to the mouse.
 //
 // Retail bug: the height is halved here as in get_map_angle, where it has to be doubled, so the
-// angle of the mouse round the target is not its angle on the map.
+// angle of the mouse round the target is not its angle on the map. On the screen the mouse counts
+// as if it had a quarter of its height over the middle of the target: at 45 degrees above the right
+// it chooses a place at 14 degrees. Only straight above, below, left and right are right.
 VA(0x0056f600, 0x1e3)
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
 {

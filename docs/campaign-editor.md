@@ -118,5 +118,21 @@ compares the next save and checks the text round trip. The `editor_window` test 
 trips a campaign, exercises undo and redo, and draws a map and its overview.
 `editor_layouts` makes every dialog of the original with its installed texts,
 and `editor_shared` tries what several dialogs have in common.
+
+To look at the dialogs, name a folder and run the editor's tests one after
+another:
+
+```sh
+HOMM4_EDITOR_PICTURES=/some/folder ctest --preset linux -R editor_
+```
+
+The program's own painter then draws every dialog, page and message that the
+tests open, on the object, event or script that they open it on, and the main
+window with its menus, tools and palettes. No window appears. `index.tsv` in
+the folder says what each picture shows, and `findings.tsv` names captions
+that are cut, texts without a translation and controls in each other's way.
+A new dialog needs nothing but its test. `tests/editor_pictures.h` has the
+details.
+
 The WebAssembly test `browser_editor` uses Chromium, an isolated profile
 and a local server. None of these tests writes to the installation.

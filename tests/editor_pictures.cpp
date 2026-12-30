@@ -649,6 +649,12 @@ namespace
 			studio.take_soon("tip-toolbar");
 			for (i32 command : { ID_EDIT_FIND_OBJECT_TYPE, ID_TOOLS_PLAYER })
 			{
+				auto const& box = *toolbar->box(command);
+				i32 const room = studio.place_of(*toolbar, command).width - 3 * kPadding - kScrollBar;
+
+				for (i32 i = 0; i < box.count(); ++i)
+					if (studio.desktop().painter().textWidth(box.itemText(i)) > room)
+						album().find("main-box-" + std::to_string(command) + ".png", "cut: an item, \"" + box.itemText(i) + "\"");
 				studio.click([&, command] { return studio.place_of(*toolbar, command); });
 				studio.take_soon("box-" + std::to_string(command));
 				studio.escape();

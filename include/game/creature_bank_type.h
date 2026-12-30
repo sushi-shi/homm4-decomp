@@ -9,6 +9,7 @@
 
 enum t_creature_bank_type
 {
+	k_bank_none = -1, // no such keyword; the name is ours
 	k_bank_pirate_islands,
 	k_bank_dragon_city,
 	k_bank_keep,
@@ -33,7 +34,7 @@ enum t_creature_bank_type
 	k_bank_type_count
 };
 
-// -1 if there is no such keyword. Case does not matter.
+// k_bank_none if there is no such keyword. Case does not matter.
 t_creature_bank_type get_creature_bank_type(std::string const& keyword);
 std::string          get_keyword(t_creature_bank_type type);
 

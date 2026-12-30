@@ -1,4 +1,17 @@
 // A window with a frame around it.
+//
+// Nine pictures make it for every size. Those of the edges are repeated from the left or from the
+// top, and the last one is cut off where the corner begins.
+//
+//      +-------------+--------+--------+----+--------------+
+//      |  top_left   |  top   |  top   | to |  top_right   |
+//      +-------------+--------+--------+----+--------------+
+//      |    left     |                      |    right     |
+//      +-------------+  background, across  +--------------+
+//      |    left     |  and down            |    right     |
+//      +-------------+--------+--------+----+--------------+
+//      | bottom_left | bottom | bottom | bo | bottom_right |
+//      +-------------+--------+--------+----+--------------+
 #ifndef WINDOW_BACKGROUND_H
 #define WINDOW_BACKGROUND_H
 

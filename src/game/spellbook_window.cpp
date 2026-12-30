@@ -698,6 +698,15 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 		row_name = format_string("row_%i", i + 1);
 		rows[i] = m_bitmaps->find(row_name)->get_rect().top_left() - origin;
 	}
+	// The numbers of the entries on the page:
+	//
+	//                columns[0]   columns[1]
+	//      rows[0]        0            1
+	//      rows[1]        2            3
+	//      rows[2]        4            5
+	//      rows[3]        6            7
+	//      rows[4]        8            9
+	//      rows[5]       10           11
 	i = 0;
 	for (row = 0; row < k_spells_per_page / 2; row++)
 	{

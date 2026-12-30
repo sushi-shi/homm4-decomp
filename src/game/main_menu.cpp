@@ -644,7 +644,7 @@ void t_menu_button::mouse_move(t_mouse_event const& event)
 VA(0x0076ce50, 0x51)
 void t_menu_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
 {
-	m_menu->select(-1);
+	m_menu->select(t_main_menu::k_item_none);
 	t_button::mouse_leaving(old_window, new_window, event);
 }
 

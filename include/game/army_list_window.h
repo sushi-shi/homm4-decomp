@@ -44,6 +44,11 @@ public:
 	void         update();
 
 protected:
+	enum
+	{
+		k_no_army = -1 // chosen in the list; the name is ours
+	};
+
 	// The windows of a ring.
 	//
 	// Evidence: the debug build copies a counted pointer to a t_bitmap_layer_window with an item,
@@ -83,7 +88,7 @@ protected:
 	t_counted_ptr<t_army_array>  m_armies;
 	int                          m_first_visible;
 	t_handler_1<int>             m_limit_handler; // gets a flag for each end that is in sight
-	int                          m_selected;      // -1 for none
+	int                          m_selected;      // or k_no_army
 	t_handler_1<t_army*>         m_select_handler;
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // NULL if there is none

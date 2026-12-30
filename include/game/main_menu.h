@@ -71,6 +71,7 @@ public:
 
 	enum
 	{
+		k_item_none = -1,
 		k_item_new_game,
 		k_item_load_game,
 		k_item_multiplayer,
@@ -87,7 +88,7 @@ public:
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	void         click(int index);
-	void         select(int index); // none with -1
+	void         select(int index);
 
 protected:
 	void         create_buttons(int width);

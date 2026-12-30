@@ -118,7 +118,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_first_exit = 0;
 	if (exits.size() == 0)
 	{
-		m_selected_map = -1;
+		m_selected_map = k_no_exit;
 		return;
 	}
 	if (exits.size() == 1)
@@ -272,8 +272,8 @@ void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, in
 	show_exits(m_first_exit);
 }
 
-// Retail bug: after a cancel this is -1 only while the first exits are shown. Otherwise it is the
-// exit before the first one shown, and the army is sent there.
+// Retail bug: after a cancel this is k_no_exit only while the first exits are shown. Otherwise it
+// is the exit before the first one shown, and the army is sent there.
 VA(0x006fa300, 0xf)
 int t_dialog_teleporter_entrance::get_selected_exit()
 {
@@ -300,7 +300,7 @@ void t_dialog_teleporter_entrance::ok_click(t_button* button)
 VA(0x006fa340, 0x1b)
 void t_dialog_teleporter_entrance::close_click(t_button* button)
 {
-	m_selected_map = -1;
+	m_selected_map = k_no_exit;
 	m_modal_result = k_result_cancel;
 	close();
 }

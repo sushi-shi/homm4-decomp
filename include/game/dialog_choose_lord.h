@@ -36,12 +36,13 @@ public:
 private:
 	enum
 	{
-		k_display_count = 4 // the lines of the dialog
+		k_display_count = 4, // the lines of the dialog
+		k_no_hero = -1       // in a line; the name is ours
 	};
 
 	struct t_hero_display
 	{
-		int                                                    hero; // its number, -1 if the line is empty
+		int                                                    hero; // its number, or k_no_hero
 		t_counted_ptr<t_button>                                button;
 		std::list<t_counted_ptr<t_bitmap_layer_cache_window> > portraits;
 		t_counted_ptr<t_text_window>                           name;

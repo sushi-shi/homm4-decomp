@@ -81,7 +81,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 
 	int selected = dialog->get_selected_exit();
 
-	if (selected == -1)
+	if (selected == k_no_exit)
 		return;
 	teleport_army(*exits[selected], army, frame, true);
 }

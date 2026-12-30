@@ -140,7 +140,7 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	: t_window(k_invisible, parent), m_artifacts(&artifacts), m_creatures(&creatures)
 {
 	m_first = 0;
-	m_dragged = -1;
+	m_dragged = k_no_artifact;
 	assert(m_artifacts->size() > 0);
 	assert(!m_creatures->empty());
 	m_bitmaps = k_bitmaps.get();
@@ -268,7 +268,7 @@ void t_dialog_booty::update_booty_display()
 			{
 				m_displays[i].m_source->set(t_artifact(), NULL, 0);
 				if (index >= m_artifacts->size())
-					m_displays[i].m_index = -1;
+					m_displays[i].m_index = k_no_artifact;
 				else
 				{
 					is_dragged = true;
@@ -318,7 +318,7 @@ void t_dialog_booty::begin_artifact_drag(t_drag_artifact_source* source)
 VA(0x00676520, 0x15)
 void t_dialog_booty::restore(t_drag_artifact_source* source)
 {
-	m_dragged = -1;
+	m_dragged = k_no_artifact;
 	update_booty_display();
 }
 
@@ -334,7 +334,7 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	if (m_dragged >= 0)
 	{
 		m_artifacts->erase(m_artifacts->begin() + m_dragged);
-		m_dragged = -1;
+		m_dragged = k_no_artifact;
 		update_booty_display();
 	}
 }

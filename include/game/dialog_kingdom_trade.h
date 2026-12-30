@@ -44,7 +44,8 @@ protected:
 
 	enum
 	{
-		k_flag_count = k_max_players - 1
+		k_flag_count = k_max_players - 1,
+		k_no_flag = -1 // chosen; the name is ours
 	};
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

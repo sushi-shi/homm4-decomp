@@ -32,7 +32,7 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 	m_scrollbar = NULL;
 	m_hide_empty_rings = hide_empty_rings;
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_army;
 
 	t_screen_point        portrait_point = m_bitmaps->find("portrait")->get_rect().top_left();
 	t_bitmap_layer const* background = m_bitmaps->find("empty_background");
@@ -164,7 +164,7 @@ void t_army_list_window::removed(int index)
 	if (index <= m_first_visible && m_first_visible > 0)
 		m_first_visible--;
 	if (index == m_selected)
-		m_selected = -1;
+		m_selected = k_no_army;
 	if (index <= m_selected && m_selected >= 0)
 		m_selected--;
 	set_scrollbar();
@@ -180,7 +180,7 @@ void t_army_list_window::set_army_array(t_army_array* armies)
 	armies->attach(this);
 	m_armies = armies;
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_army;
 	update();
 }
 

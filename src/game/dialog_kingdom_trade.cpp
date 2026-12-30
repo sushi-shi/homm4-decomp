@@ -30,7 +30,7 @@ t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 {
 	m_material = -1;
-	m_selected_flag = -1;
+	m_selected_flag = k_no_flag;
 	m_amount = 0;
 }
 

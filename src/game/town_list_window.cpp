@@ -44,7 +44,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	m_towns = NULL;
 	m_scrollbar = NULL;
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_town;
 	m_team = -1;
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");
@@ -123,7 +123,7 @@ void t_town_list_window::removed(int index)
 	if (index <= m_first_visible && m_first_visible > 0)
 		m_first_visible--;
 	if (index == m_selected)
-		m_selected = -1;
+		m_selected = k_no_town;
 	if (index <= m_selected && m_selected >= 0)
 		m_selected--;
 	m_images.erase(m_images.begin() + index);
@@ -143,7 +143,7 @@ void t_town_list_window::set_town_list(t_town_list* towns, int team)
 	m_images.clear();
 	m_images.resize(towns->size(), t_adv_object_list_image(t_adv_object_list_image::k_mode_small));
 	m_first_visible = 0;
-	m_selected = -1;
+	m_selected = k_no_town;
 	set_scrollbar();
 	update();
 }

@@ -21,13 +21,15 @@ class t_mini_map_marker_window;
 class t_scrollbar;
 class t_text_window;
 
+int const k_no_exit = -1; // is chosen by the player; the name is ours
+
 class t_dialog_teleporter_entrance : public t_window, public t_adventure_frame_listener
 {
 public:
 	t_dialog_teleporter_entrance(t_adventure_frame* frame);
 
 	virtual void close_dialog();
-	int          get_selected_exit(); // -1 if the player chose none
+	int          get_selected_exit(); // k_no_exit if the player chose none
 	void         init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
 	                         std::string const& title, std::string const& text);
 

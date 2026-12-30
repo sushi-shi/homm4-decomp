@@ -53,6 +53,8 @@ namespace editor_test
 			if (auto* tabs = dynamic_cast<dialogs::TabStrip*>(control))
 				tabs->choose(std::find(pages.begin(), pages.end(), &page) - pages.begin());
 		check(sheet.activePage() == &page, "The sheet did not turn to \"" + page.text() + "\".");
+		// The player sees the page before the step goes on.
+		dialogs::Desktop::current().refresh();
 	}
 
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id)

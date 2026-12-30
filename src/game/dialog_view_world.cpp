@@ -379,6 +379,13 @@ namespace
 		// The upper left corner of the view stands here in the buffer. What would lie beyond its
 		// right or its lower edge continues at the opposite one, so only the new strips are
 		// drawn when the view moves.
+		//
+		//      +-------+----+
+		//      |   4   | 3  |       1 begins at the upper left corner of the view, 2 is what lies
+		//      +-------+----+       to its right, 3 what lies below it, and 4 the rest
+		//      |   2   | 1  |
+		//      +-------+----+
+		//              ^ m_buffer_origin is the corner of 1
 		t_screen_point                                  m_buffer_origin;
 		t_owned_ptr<t_abstract_bitmap<unsigned short> > m_buffer;
 		t_scaled_adventure_map_drawer                   m_map_drawer;
@@ -391,6 +398,12 @@ namespace
 		t_screen_point                                  m_drag_point; // where the mouse was, on the screen
 	}; // SIZE(t_map_pane, 0x104)
 
+	// The first is the closest look at the map, and each of the others shows four times as much:
+	//
+	//                 pixels and rows drawn    a tile of 64 x 32 takes
+	//     k_zoom_4    every 2nd                32 x 16
+	//     k_zoom_2    every 4th                16 x 8
+	//     k_zoom_1    every 8th                 8 x 4
 	DATA_AT(0x00987b5c)
 	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
 		{ t_scaled_adventure_map_drawer::k_scale_2 },

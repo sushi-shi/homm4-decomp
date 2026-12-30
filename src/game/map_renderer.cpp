@@ -1,12 +1,12 @@
 // Draws the adventure map: the ground, the objects, the darkness over what a team does not see, and
 // the frame around the map.
 //
-// The map is a square that stands on a corner. So the view, a rectangle, has an upper and a lower
-// margin with a zigzag border to the outermost tiles. The margins show the texture of the darkness.
+// The map is a square that stands on a corner, and its view cuts the outermost tiles in half. The
+// margins are what the ground leaves free above and below. They show the texture of the darkness.
 //
-//      +--------------+  top edge of the view
-//      |  /\  /\  /\  |  the border goes over the corners of the outermost tiles
-//      | /  \/  \/  \ |
+//      +----------------+  k_max_tile_height above the level ground
+//      |  __/\__        |  the border runs through the middle of the outermost tiles:
+//      |_/      \_______|  straight on level ground, and higher where they lie on a hill
 //
 #include "precompiled.h"
 
@@ -439,8 +439,20 @@ namespace map_renderer_details
 		return m_map_renderers.size();
 	}
 
-	// The points with even numbers are corners of the outermost tiles; the others lie in
-	// the middle of their edges.
+	// The points with even numbers are the left and right corners of the outermost tiles, which the
+	// border cuts in half. The others lie in the middle of these tiles, at the mean height of the
+	// upper and the lower corner. The upper border of a map with six tiles on a side:
+	//
+	//     point     0     1     2     3     4     5     6
+	//                    /\          /\          /\
+	//                  /    \      /    \      /    \
+	//               +     *     +     *     +     *     +     y 0 of the map's view
+	//                  \    /      \    /      \    /
+	//                    \/          \/          \/
+	//     vertex  (3, 0)      (2, 1)      (1, 2)      (0, 3)
+	//     tile          (2, 0)      (1, 1)      (0, 2)
+	//
+	// The lower border is the same with (3, 3) added to each.
 	VA(0x0077b5d0, 0x25f)
 	void t_internal_map_data::compute_margin_point_heights()
 	{

@@ -2496,7 +2496,7 @@ member t_abstract_combat_object::m_shadow_displacement	0	-	3	number
 member t_abstract_resource_cache_base::m_data_size	0	-	2	number	
 member t_abstract_target::m_wounds	0	-	15	number	
 member t_abstract_tile::m_has_rock_terrain_transition	0	-	1	number	a flag of one bit
-member t_abstract_tile::m_terrain_subtype	0	k_grass_dry	2	check	k_grass_dry is new; it was partly: k_grass_dry for a battlefield; the 0 of t_abstract_tile would be k_water_shallow, but choose_next_month_creature of adventure_map allows no further names in abstract_tile.h; a river has one look
+member t_abstract_tile::m_terrain_subtype	0	k_grass_dry	2	partly	k_grass_dry for a battlefield, and a river has one look, the 0. The constructor of t_abstract_tile gives it to water: that is k_water_shallow, which nothing keeps out since the compiler is told the names in front; still to be put in
 member t_abstract_tile_vertex::m_height	0	-	1	geometry	
 member t_actor::m_frame	0	-	2	index	the first frame
 member t_actor::m_frame_count	1	-	1	number	
@@ -3125,7 +3125,7 @@ member t_combat_ai_melee_action::m_turns	10	-	1	number	turns
 member t_combat_area_shader_map::m_colors	0	-	1	number	the color behind the number k_no_color, which the shader never draws
 member t_combat_creature::m_added_movement	0	-	1	amount	
 member t_combat_creature::m_artifact_spell_cost	0	-	2	amount	
-member t_combat_creature::m_battlefield_id	0	k_no_battlefield_id	1	check	k_no_battlefield_id is new; it was named: k_no_battlefield_id; the 0 of t_combat_ai_ranged_area_action begins a sum of ids
+member t_combat_creature::m_battlefield_id	0	k_no_battlefield_id	1	named	k_no_battlefield_id; the bare 0 is the sum of ids that t_combat_ai_ranged_area_action begins with
 member t_combat_creature::m_block_chance	0	-	1	number	percent
 member t_combat_creature::m_block_chance	30	-	1	number	percent
 member t_combat_creature::m_defense_bonus	0	-	1	amount	bonuses, losses, poison
@@ -3164,7 +3164,7 @@ member t_creature::m_fraction	0	-	4	number	1/256 of a creature
 member t_creature::m_fraction	255	-	1	arithmetic	low byte, 1/256 of a creature
 member t_creature::m_number	0	-	1	number	creatures
 member t_creature::m_number	1	-	3	number	creatures
-member t_creature_array::m_patrol_radius	3	k_guard_radius k_max_shown_danger_radius	0	check	k_max_shown_danger_radius is new; it was named: k_max_shown_danger_radius of adventure_path_finder.cpp; k_guard_radius is that of a guard
+member t_creature_array::m_patrol_radius	3	k_guard_radius k_max_shown_danger_radius	0	named	no bare number; k_guard_radius is that of a guard, k_max_shown_danger_radius of adventure_path_finder.cpp the most that the game shows
 member t_creature_array_window::m_selected_slot	0	-	2	index	first slot
 member t_creature_array_window::m_transfer_cost	0	-	26	amount	movement for a transfer
 member t_creature_array_window::t_creature_windows::m_transfer_charge	0	-	9	amount	movement
@@ -3189,11 +3189,11 @@ member t_creature_pair::amount	255	-	1	arithmetic	low byte, 1/256 of a creature
 member t_creature_purchaser::m_discount	0	-	1	amount	percent
 member t_creature_stack::m_bonuses	0	-	4	amount	bonuses
 member t_creature_traits::cost	0	-	1	number	
-member t_creature_traits::level	1	k_lowest_creature_level	2	check	k_lowest_creature_level is new; it was partly: k_lowest_creature_level; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
-member t_creature_traits::level	2	k_early_level_limit	1	check	k_early_level_limit is new; it was partly: k_early_level_limit; bare in the switch of the skeleton transformer over all four levels
+member t_creature_traits::level	1	k_lowest_creature_level	2	partly	k_lowest_creature_level where the end of the scale is meant; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
+member t_creature_traits::level	2	k_early_level_limit	1	partly	k_early_level_limit for the creatures of the first month; bare in the switch of the skeleton transformer over all four levels
 member t_creature_traits::level	3	-	1	number	the code beside it says that it is a level; the game counts them by number, 1 to 4, and has no words for them
-member t_creature_traits::level	4	k_highest_creature_level	2	check	k_highest_creature_level is new; it was partly: k_highest_creature_level; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
-member t_creature_traits::level	5	k_creature_level_count k_level_limit	0	named	no bare number; two constants for the levels of a creature, one past the last
+member t_creature_traits::level	4	k_highest_creature_level	2	partly	k_highest_creature_level where the end of the scale is meant; bare in the assert of get_stoning_chance and in the switch of the skeleton transformer over all four levels
+member t_creature_traits::level	5	k_creature_level_count k_level_limit	0	named	no bare number; two constants for one more than the highest level, 4, of which that of adv_dwelling.cpp calls itself a count
 member t_default_hero_list::m_portrait_count	0	-	1	number	
 member t_deflate_filter::m_compression	3	k_carryover_compression k_compression k_default_compression	0	named	no bare number; the constants are k_default_compression
 member t_dialog_altar::m_hero_index	0	-	1	index	first of a list
@@ -3206,7 +3206,7 @@ member t_dialog_caravan_creation::m_selection	0	-	2	index	first of a list
 member t_dialog_caravan_view::m_first_visible	0	-	1	index	first of a list
 member t_dialog_charm::m_diplomacy_cost	0	-	1	number	
 member t_dialog_choose_lord::m_selected_hero	0	-	1	index	first of a list
-member t_dialog_choose_lord::t_hero_display::hero	-1	k_no_hero	1	check	k_no_hero is new; it was partly: t_dialog_choose_lord::k_no_hero; the assert keeps its number
+member t_dialog_choose_lord::t_hero_display::hero	-1	k_no_hero	1	partly	t_dialog_choose_lord::k_no_hero; bare is the condition of an assert, whose words are ours
 member t_dialog_file::m_first_file	0	-	2	index	first of a list
 member t_dialog_file::m_selected_file	0	-	1	index	first of a list
 member t_dialog_kingdom_trade::m_amount	0	-	3	amount	
@@ -3229,7 +3229,7 @@ member t_diff_state::old_position	0	-	1	number
 member t_directory_changer::m_old_path	0	-	2	number	end of a text
 member t_drag_artifact_source::m_backpack_slot	0	-	2	index	first of a list
 member t_drag_creature::m_transfer_charge	0	-	1	amount	movement that is paid, none
-member t_enum_map::m_default	-1	k_ability_none k_ai_spell_none k_artifact_level_none k_artifact_none k_artifact_slot_none k_bank_none k_creature_none k_frequency_none k_hero_class_none k_mastery_none k_missile_none k_obstacle_none k_skill_none k_spell_none	0	check	k_artifact_level_none is new, k_bank_none is new; it was named: no bare number; each table its own none
+member t_enum_map::m_default	-1	k_ability_none k_ai_spell_none k_artifact_level_none k_artifact_none k_artifact_slot_none k_bank_none k_creature_none k_frequency_none k_hero_class_none k_mastery_none k_missile_none k_obstacle_none k_skill_none k_spell_none	0	named	no bare number; each table has the none of its own enumeration
 member t_final_scores::army_score	0	-	2	number	
 member t_final_scores::artifact_count	0	-	1	number	
 member t_final_scores::artifact_score	0	-	2	number	
@@ -3295,7 +3295,7 @@ member t_kingdom_overview_window::m_selected_army	0	-	1	index	first of a list
 member t_kingdom_overview_window::m_selected_hero	0	-	2	index	first of a list
 member t_level_map_point_2d::level	-4	-	1	geometry	definition of a place that cannot be
 member t_level_map_point_2d::level	-1	-	7	geometry	-1: no place, or one step back
-member t_level_map_point_2d::level	0	k_map_level_surface	31	check	k_map_level_surface is new; it was partly: k_map_level_surface for the gates; the others are the only level of a battlefield, or stand beside row and column -1 for no place
+member t_level_map_point_2d::level	0	k_map_level_surface	31	partly	k_map_level_surface for the gates; the others are the only level of a battlefield, or stand beside row and column -1 for no place
 member t_luck_object::m_bonus	1	-	3	amount	bonus to a statistic, luck or morale
 member t_mage_guild_window::m_current_page	0	-	5	index	page of a list
 member t_mage_guild_window::m_current_page	1	-	1	index	page of a list
@@ -3534,7 +3534,7 @@ member t_player::m_fractional_funds	256	-	1	arithmetic
 member t_player::m_funds	0	-	18	number	
 member t_player::m_last_event_tick	0	-	1	number	no tick yet
 member t_player::m_lighthouse_count	0	-	1	number	
-member t_player::m_network_id	0	k_no_network_player	1	check	k_no_network_player is new; it was partly: k_no_network_player; set_to_local_computer stands in player.h, which does not read network_manager.h
+member t_player::m_network_id	0	k_no_network_player	1	partly	k_no_network_player; bare in set_to_local_computer of player.h, which does not read network_manager.h
 member t_player::m_obelisk_counts	0	-	3	number	
 member t_player::m_quests_completed	0	-	1	number	
 member t_player::m_team	0	-	2	number	start value; teams of new players count on from it
@@ -3627,14 +3627,14 @@ member t_screen_point::y	175	-	1	transport	roll, amount or place
 member t_screen_point::y	200	-	1	transport	roll, amount or place
 member t_screen_point::y	212	-	1	transport	roll, amount or place
 member t_screen_point::y	256	-	1	transport	roll, amount or place
-member t_screen_point::y	1024	k_battlefield_height k_high_resolution_height	0	check	k_high_resolution_height is new; it was geometry: height of the view of the battlefield in the largest resolution; k_high_resolution_height stands at the other place
+member t_screen_point::y	1024	k_battlefield_height k_high_resolution_height	0	geometry	no bare number: k_battlefield_height is the height of the view of a battlefield, k_high_resolution_height that of the screen
 member t_screen_rect::bottom	-32000	-	1	geometry	where Windows puts a minimized window
 member t_screen_rect::bottom	0	-	47	geometry	
 member t_screen_rect::bottom	1	-	1	geometry	
 member t_screen_rect::bottom	30	-	1	geometry	
 member t_screen_rect::bottom	34	-	1	geometry	
 member t_screen_rect::bottom	44	-	1	geometry	
-member t_screen_rect::bottom	52	k_display_icon_size k_skill_icon_size k_small_portrait_size	0	check	k_display_icon_size is new, k_skill_icon_size is new; it was named: k_skill_icon_size, k_display_icon_size, k_small_portrait_size
+member t_screen_rect::bottom	52	k_display_icon_size k_skill_icon_size k_small_portrait_size	0	named	no bare number: k_skill_icon_size, k_display_icon_size and k_small_portrait_size are pictures of three kinds
 member t_screen_rect::bottom	100	-	1	geometry	
 member t_screen_rect::bottom	200	-	1	geometry	
 member t_screen_rect::bottom	280	-	1	geometry	
@@ -3645,7 +3645,7 @@ member t_screen_rect::right	0	-	48	geometry
 member t_screen_rect::right	2	-	1	geometry	
 member t_screen_rect::right	34	-	1	geometry	
 member t_screen_rect::right	40	-	1	geometry	
-member t_screen_rect::right	52	k_display_icon_size k_skill_icon_size k_small_portrait_size	0	check	k_display_icon_size is new, k_skill_icon_size is new; it was named: k_skill_icon_size, k_display_icon_size, k_small_portrait_size
+member t_screen_rect::right	52	k_display_icon_size k_skill_icon_size k_small_portrait_size	0	named	no bare number: k_skill_icon_size, k_display_icon_size and k_small_portrait_size are pictures of three kinds
 member t_screen_rect::right	100	-	2	geometry	
 member t_screen_rect::right	200	-	1	geometry	
 member t_screen_rect::right	280	-	1	geometry	
@@ -3893,7 +3893,7 @@ parameter ::memicmp(#2)	6	-	1	length	of the text in quotes
 parameter ::memicmp(#2)	7	-	1	length	of the text in quotes
 parameter ::memicmp(#2)	10	-	1	length	of the text in quotes
 parameter ::memicmp(#2)	11	-	1	length	of the text in quotes
-parameter ::memset(#1)	0	k_no_color	84	check	k_no_color is new; it was number: clear
+parameter ::memset(#1)	0	k_no_color	84	number	clear; only the mask of the colored cells has a name for it, k_no_color
 parameter ::memset(#1)	255	-	1	number	all bits
 parameter ::memset(#2)	36	size	0	length	no bare number
 parameter ::socket(protocol)	0	-	1	library	the protocol that belongs to SOCK_DGRAM; winsock.h has no name for the choice, IPPROTO_IP is a dummy for IP
@@ -3906,10 +3906,10 @@ parameter ::timeEndPeriod(uPeriod)	1	-	1	amount	milliseconds
 parameter abbreviate_number(number) in abbreviate_number.cpp	1000	-	1	number	
 parameter abbreviate_number(number) in abbreviate_number.cpp#2	1000	-	1	number	
 parameter add_2nd_argument(arg_2)	-1	-	2	transport	step back
-parameter add_2nd_argument(arg_2)	0	k_result_close	0	transport	"close" of the sanctuary, whose answers have no names
-parameter add_2nd_argument(arg_2)	1	k_result_create k_result_enter	2	check	k_result_enter is new; it was transport: step of 1, and "enter" of the sanctuary, whose answers have no names
+parameter add_2nd_argument(arg_2)	0	k_result_close	0	transport	no bare number; the names are answers of two dialogs
+parameter add_2nd_argument(arg_2)	1	k_result_create k_result_enter	2	transport	bare is a step of 1; the names are answers of two dialogs
 parameter add_2nd_argument(arg_2)	3	k_result_arrived k_sort_name	0	transport	no bare number
-parameter add_argument(arg_1)	0	k_all_network_players k_combat_cursor_mode_ranged k_original_game k_skill_tactics	0	check	k_all_network_players is new; it was transport: id of a player, 0 for all; no name
+parameter add_argument(arg_1)	0	k_all_network_players k_combat_cursor_mode_ranged k_original_game k_skill_tactics	0	transport	no bare number
 parameter add_argument(arg_1)	1	k_combat_cursor_mode_strike_and_return k_gathering_storm k_skill_toughness	0	transport	no bare number
 parameter add_argument(arg_1)	2	k_combat_cursor_mode_melee k_skill_scouting k_winds_of_war	0	transport	no bare number
 parameter add_argument(arg_1)	3	k_combat_cursor_mode_spell k_skill_nobility	0	transport	no bare number
@@ -4391,10 +4391,10 @@ parameter t_combat_obstacle_placer::push_points(distance) in combat_obstacle_pla
 parameter t_combat_random_number_generator::operator()(count)	10	-	5	transport	rolls and their ranges
 parameter t_combat_random_number_generator::operator()(count)	100	-	6	transport	rolls and their ranges
 parameter t_combat_random_number_generator::operator()(count)	1000	-	3	transport	rolls and their ranges
-parameter t_combat_random_number_generator::operator()(id_1) in battlefield.cpp	0	k_no_battlefield_id	3	check	k_no_battlefield_id is new; it was partly: k_no_battlefield_id for a creature that is not there; a 0 for both stands where a roll about the ground has neither row nor column
+parameter t_combat_random_number_generator::operator()(id_1) in battlefield.cpp	0	k_no_battlefield_id	3	partly	k_no_battlefield_id for a creature that is not there; a 0 for both stands where a roll about the ground has neither row nor column
 parameter t_combat_random_number_generator::operator()(id_1) in combat_obstacle_placer.cpp	0	-	6	transport	0 for both: the roll is about the ground and has neither row nor column
 parameter t_combat_random_number_generator::operator()(id_1) in combat_window.cpp	0	-	1	transport	0 for both: the roll is about the ground and has neither row nor column
-parameter t_combat_random_number_generator::operator()(id_2) in combat_creature.cpp	0	k_no_battlefield_id	3	check	k_no_battlefield_id is new; it was partly: k_no_battlefield_id for a creature that is not there; a 0 for both stands where a roll about the ground has neither row nor column
+parameter t_combat_random_number_generator::operator()(id_2) in combat_creature.cpp	0	k_no_battlefield_id	3	partly	k_no_battlefield_id for a creature that is not there; a 0 for both stands where a roll about the ground has neither row nor column
 parameter t_combat_random_number_generator::operator()(id_2) in combat_obstacle_placer.cpp	0	-	6	transport	0 for both: the roll is about the ground and has neither row nor column
 parameter t_combat_random_number_generator::operator()(id_2) in combat_window.cpp	0	-	1	transport	0 for both: the roll is about the ground and has neither row nor column
 parameter t_combat_random_number_generator::operator()(minimum)	0	-	1	transport	lowest roll
@@ -4494,7 +4494,7 @@ parameter t_image_sequence_24::read_version(version)	1	-	1	version	of an image s
 parameter t_int_array::set(value)	0	-	5	amount	
 parameter t_isometric_map::t_isometric_map<t_type>(levels)	1	-	1	length	one level
 parameter t_isometric_map::t_isometric_map<t_type>(tile_height) in obstacle_brush_layer_map.h	1	-	5	geometry	
-parameter t_isometric_map::t_isometric_map<t_type>(value) in combat_area_shader_map.cpp	0	k_no_color	1	check	k_no_color is new; it was amount: at the start; the shader map has k_no_color
+parameter t_isometric_map::t_isometric_map<t_type>(value) in combat_area_shader_map.cpp	0	k_no_color	1	partly	k_no_color for the shader's map; the terrain map of a combat begins with no bits
 parameter t_isometric_map::t_isometric_map<t_type>(value) in obstacle_brush_layer_map.h	0	-	1	amount	
 parameter t_isometric_vertex_map::t_isometric_vertex_map<t_type>(levels)	1	-	1	length	one level
 parameter t_isometric_vertex_map::t_isometric_vertex_map<t_type>(value)	0	-	2	amount	
@@ -4548,11 +4548,11 @@ parameter t_mp3_stream::stream_callback(offset)	0	-	1	amount	offset in a stream
 parameter t_multi_scenario_dialog::t_multi_scenario_dialog(scenario)	0	-	2	index	first map of a campaign
 parameter t_network_join::scrollbar_move(position)	1	-	5	index	first of a list
 parameter t_notification_handler::receive(data)	0	-	1	number	
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype k_travelers_backpack_subtype	0	check	k_travelers_backpack_subtype is new; it was named: k_travelers_backpack_subtype and k_magic_university_subtype: each type of objects numbers its own
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	1	k_mages_chest_subtype k_war_college_subtype	0	check	k_mages_chest_subtype is new; it was named: k_mages_chest_subtype and k_war_college_subtype: each type of objects numbers its own
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	2	k_school_of_magic_subtype k_treasure_chest_subtype	0	check	k_treasure_chest_subtype is new; it was named: k_treasure_chest_subtype and k_school_of_magic_subtype: each type of objects numbers its own
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	3	k_school_of_war_subtype k_sea_chest_subtype	0	check	k_sea_chest_subtype is new; it was named: k_sea_chest_subtype and k_school_of_war_subtype: each type of objects numbers its own
-parameter t_object_registration::t_object_registration<t_object>(major_subtype)	5	k_mana_vortex_subtype k_war_institute_subtype	0	check	k_mana_vortex_subtype is new; it was named: k_mana_vortex_subtype and k_war_institute_subtype: each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype k_travelers_backpack_subtype	0	named	no bare number: k_travelers_backpack_subtype and k_magic_university_subtype, each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	1	k_mages_chest_subtype k_war_college_subtype	0	named	no bare number: k_mages_chest_subtype and k_war_college_subtype, each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	2	k_school_of_magic_subtype k_treasure_chest_subtype	0	named	no bare number: k_treasure_chest_subtype and k_school_of_magic_subtype, each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	3	k_school_of_war_subtype k_sea_chest_subtype	0	named	no bare number: k_sea_chest_subtype and k_school_of_war_subtype, each type of objects numbers its own
+parameter t_object_registration::t_object_registration<t_object>(major_subtype)	5	k_mana_vortex_subtype k_war_institute_subtype	0	named	no bare number: k_mana_vortex_subtype and k_war_institute_subtype, each type of objects numbers its own
 parameter t_overlay_adv_object_image_24::read_version(version)	0	-	1	version	the oldest
 parameter t_overlay_adv_object_image_base_base::get_column_depth_offset(column)	0	-	1	geometry	
 parameter t_ownable_garrisonable_adv_object::read_data_from_map(version)	2	k_garrison_map_version_with_garrison k_map_version	0	named	no bare number

@@ -3623,8 +3623,8 @@ enumerator	-::k_built_in_event_list_id	include/campaign_editor/abstract_scriptab
 enumerator	-::k_events_page_id	include/campaign_editor/abstract_scriptable_hero_traits.h	-	keep	the dialog of the page with the events
 enumerator	-::k_named_event_list_id	include/campaign_editor/abstract_scriptable_hero_traits.h	-	keep	the dialog of that list
 enumerator	-::k_timed_event_list_id	include/campaign_editor/abstract_scriptable_hero_traits.h	-	keep	the dialog of that list
-enumerator	-::k_no_selection	include/campaign_editor/adv_object_listing_window_base.h	-		
-enumerator	-::k_no_group	include/campaign_editor/adv_object_palette_metagroup_page.h	-		
+enumerator	-::k_no_selection	include/campaign_editor/adv_object_listing_window_base.h	-	keep	m_selection of the constructor, and what hit_test() gives beside every object
+enumerator	-::k_no_group	include/campaign_editor/adv_object_palette_metagroup_page.h	-	keep	m_selected_group when the list of groups has no selection; on_palettes_changed() reads it
 enumerator	t_adv_object_source::k_adv_object_source_brush	include/campaign_editor/bad_type_dialog.h	-	keep	the text "bad_type_load_from_brush_message"; the readers of the brushes hand it over
 enumerator	t_adv_object_source::k_adv_object_source_brush_import	include/campaign_editor/bad_type_dialog.h	-	keep	the text "bad_type_load_from_brush_import_message"; the import of a brush hands it over
 enumerator	t_adv_object_source::k_adv_object_source_drag	include/campaign_editor/bad_type_dialog.h	-	keep	the two windows read an object with it that is dragged over them
@@ -3641,7 +3641,7 @@ enumerator	t_event_category::k_event_category_count	include/campaign_editor/comp
 enumerator	t_event_category::k_event_category_timed	include/campaign_editor/complex_scriptable_event_category.h	-	keep	the text k_event_category_..._str of this word stands at its place in the table
 enumerator	t_event_category::k_event_category_triggerable	include/campaign_editor/complex_scriptable_event_category.h	-	keep	the text k_event_category_..._str of this word stands at its place in the table
 enumerator	-::k_built_in_event_count	include/campaign_editor/complex_scriptable_properties_events_page.h	-	keep	the t_count of the proven t_built_in_event_list_dialog for this kind of object
-enumerator	-::k_no_item	include/campaign_editor/dialog_template_data.h	-		
+enumerator	-::k_no_item	include/campaign_editor/dialog_template_data.h	-	keep	find_item() gives it if no control has the number
 enumerator	-::k_stack_count	include/campaign_editor/editor_army_troops.h	-	keep	an army has seven slots, as in the game
 enumerator	t_editor_hero::t_bonus::k_bonus_attack	include/campaign_editor/editor_hero.h	-	keep	the page calls it "Attack Bonus" and the game adds it to k_stat_attack; the key of that text still says damage_label
 enumerator	t_editor_hero::t_bonus::k_bonus_count	include/campaign_editor/editor_hero.h	-	keep	the number of the values in front of it
@@ -3681,12 +3681,12 @@ enumerator	t_map_window_mode::k_map_window_rock_terrain	include/campaign_editor/
 enumerator	t_map_window_mode::k_map_window_select	include/campaign_editor/map_window.h	-	keep	the tool that is chosen; the commands of the menu are called ID_TOOLS_SELECTION_TOOL, ID_TOOLS_ERASER, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL, ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_ELEVATION_TOOL and ID_TOOLS_FOREST_MOUNTAIN_TOOL, and t_main_frame has a function for each that sets the value
 enumerator	t_map_window_mode::k_map_window_terrain	include/campaign_editor/map_window.h	-	keep	the tool that is chosen; the commands of the menu are called ID_TOOLS_SELECTION_TOOL, ID_TOOLS_ERASER, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL, ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_ELEVATION_TOOL and ID_TOOLS_FOREST_MOUNTAIN_TOOL, and t_main_frame has a function for each that sets the value
 enumerator	-::k_buffer_size	include/campaign_editor/mfc_file_buffer.h	-	keep	the memory of the stream buffer
-enumerator	-::k_no_type	include/campaign_editor/patrol_info_pane.h	-		
+enumerator	-::k_no_type	include/campaign_editor/patrol_info_pane.h	-	keep	m_type for an army without a patrol of its own; DDX_Radio presses no button for it
 enumerator	-::k_day_digits	include/campaign_editor/timed_event_properties_general_page.h	-	keep	how many digits the edits of the days take
 enumerator	t_adv_object_listing_window_base::t_impl::t_scroll_direction::k_scroll_down	src/campaign_editor/adv_object_listing_window_base.cpp	-	keep	the list scrolls while an object is held at its upper or lower edge
 enumerator	t_adv_object_listing_window_base::t_impl::t_scroll_direction::k_scroll_none	src/campaign_editor/adv_object_listing_window_base.cpp	-	keep	the list scrolls while an object is held at its upper or lower edge
 enumerator	t_adv_object_listing_window_base::t_impl::t_scroll_direction::k_scroll_up	src/campaign_editor/adv_object_listing_window_base.cpp	-	keep	the list scrolls while an object is held at its upper or lower edge
-enumerator	-::k_no_tab	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
+enumerator	-::k_no_tab	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-	keep	m_selection of the constructor; select() shows no window for it
 enumerator	-::k_history_size	src/campaign_editor/campaign_doc.cpp	-	keep	how many steps can be undone
 enumerator	-::k_no_saved_position	src/campaign_editor/campaign_doc.cpp	-	keep	a place that the history cannot have: no step of it is what the file holds
 enumerator	-::t_combat_dialog::t_page::k_page_count	src/campaign_editor/create_script_action.cpp	-	keep	the number of the pages
@@ -3760,15 +3760,15 @@ constant	k_object_version_with_army_data	include/campaign_editor/editor_adv_obje
 constant	k_object_version_with_data	include/campaign_editor/editor_adv_object_io.h	-	keep	from here on an object is followed by its own data
 constant	k_object_version_with_qualified_type	include/campaign_editor/editor_adv_object_io.h	-	keep	from here on the type follows the name of the model
 constant	k_original_object_version	include/campaign_editor/editor_adv_object_io.h	-	keep	get_object_version gives it for the oldest maps
-constant	k_no_map	include/campaign_editor/editor_campaign.h	-		
-constant	k_only_map	include/campaign_editor/editor_campaign.h	-		
+constant	k_no_map	include/campaign_editor/editor_campaign.h	-	keep	create_map() and import_map() give it when the user gives up; the windows show no map for it
+constant	k_only_map	include/campaign_editor/editor_campaign.h	-	keep	get_map_id() of a single scenario gives it for every place
 constant	k_maximum_hero_bonus	include/campaign_editor/editor_hero.h	-	keep	the reader and the page of the bonuses refuse more
 constant	k_maximum_hero_level	include/campaign_editor/editor_hero.h	-	keep	the reader and the page of the skills refuse more
 constant	k_default_guard_radius	include/campaign_editor/editor_patroller.h	-	keep	the radius that a new patrol of a guard has
 constant	k_max_guard_radius	include/campaign_editor/editor_patroller.h	-	keep	the reader and the window for the patrol refuse more for a guard
 constant	k_max_wander_radius	include/campaign_editor/editor_patroller.h	-	keep	the reader and the window for the patrol refuse more for one who wanders
 constant	k_min_patrol_radius	include/campaign_editor/editor_patroller.h	-	keep	the reader raises a smaller radius to this one
-constant	k_never_recurs	include/campaign_editor/editor_timed_event.h	-		
+constant	k_never_recurs	include/campaign_editor/editor_timed_event.h	-	keep	the page of an event writes it if the event does not recur; the game's is_active_on_day() repeats nothing for it
 constant	k_message_map_activated	include/campaign_editor/main_frame.h	-	keep	SendMessage() of the map window and the palettes; WindowProc() sets m_map_is_active and m_palette_is_active by them
 constant	k_message_map_deactivated	include/campaign_editor/main_frame.h	-	keep	SendMessage() of the map window and the palettes; WindowProc() sets m_map_is_active and m_palette_is_active by them
 constant	k_message_palette_activated	include/campaign_editor/main_frame.h	-	keep	SendMessage() of the map window and the palettes; WindowProc() sets m_map_is_active and m_palette_is_active by them
@@ -4347,7 +4347,7 @@ constant	-::k_wall_subtype	src/campaign_editor/editor_rock_terrain_wall.cpp	-	ke
 constant	-::k_version	src/campaign_editor/editor_scenario_cut_scene_info.cpp	as in battlefield_passablity_map	keep	the newest version of the record: write() puts it in front, read() refuses a later one; the debug map has k_version for the same
 constant	-::k_beastmasters_hut_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	registers t_editor_beastmasters_hut for k_adv_object_school, k_beastmaster_hut_subtype; k_registration of the debug map is the word
 constant	-::k_hut_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-	keep	how many skills a hut teaches
-constant	-::k_institute_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-		
+constant	-::k_institute_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-	keep	get_minimum_allowed_skills() of the library and of the institute of war
 constant	-::k_library_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	registers t_editor_library for k_adv_object_school, k_library_subtype; k_registration of the debug map is the word
 constant	-::k_military_institute_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	by its place in .bss
 constant	-::k_school_of_magic_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	registers t_editor_school_of_magic for k_adv_object_school, k_school_of_magic_subtype; k_registration of the debug map is the word
@@ -4413,13 +4413,13 @@ constant	-::k_max_opposite_rise	src/campaign_editor/map_window.cpp	-	keep	by its
 constant	-::k_max_side_rise	src/campaign_editor/map_window.cpp	-	keep	how steep the ground may be, out of the width of a tile; by their places in .bss
 constant	-::k_max_slope	src/campaign_editor/map_window.cpp	-	keep	how steep the ground may be, out of the width of a tile; by their places in .bss
 constant	-::k_max_vertex_height	src/campaign_editor/map_window.cpp	-	keep	the limit of the heights that a dragged corner can take
-constant	-::k_no_stamp	src/campaign_editor/map_window.cpp	-		
-constant	-::k_not_in_heap	src/campaign_editor/map_window.cpp	-		
+constant	-::k_no_stamp	src/campaign_editor/map_window.cpp	-	keep	no stamp has it, m_stamp and m_change_stamp count from 0: the values of the corner are not those of this change
+constant	-::k_not_in_heap	src/campaign_editor/map_window.cpp	-	keep	heap_index of a corner that no heap has; the loops push such a corner and only update another one
 constant	-::k_scroll_step	src/campaign_editor/map_window.cpp	-	keep	how far a click on the arrow of a scroll bar goes
 constant	-::k_subtile_count	src/campaign_editor/map_window.cpp	-	keep	the parts of a tile; the renderer's proven function is called subtile_hit_test()
 constant	-::k_subtile_shift	src/campaign_editor/map_window.cpp	-	keep	the parts of a tile; the renderer's proven function is called subtile_hit_test()
 constant	-::k_tile_side	src/campaign_editor/map_window.cpp	-	keep	how steep the ground may be, out of the width of a tile; by their places in .bss
-constant	k_tool_tip_id	src/campaign_editor/map_window.cpp	-		
+constant	k_tool_tip_id	src/campaign_editor/map_window.cpp	-	keep	AddTool(), SetToolRect() and DelTool() of the window's tool tip get it
 constant	k_message_prefix	src/campaign_editor/mfc_control_item_insert_failure.cpp	-	keep	the text of the exception
 constant	-::k_mini_map_size	src/campaign_editor/mini_map_window.cpp	-	keep	the pixels on a side of the small map
 constant	-::t_mini_map_inner_window::k_extended_style	src/campaign_editor/mini_map_window.cpp	-	keep	the styles of the inner window, which AdjustWindowRectEx() needs too
@@ -4456,7 +4456,7 @@ constant	-::k_version	src/campaign_editor/obstacle_paint_brush_layer_entry.cpp	a
 constant	-::k_version	src/campaign_editor/obstacle_paint_brush_list.cpp	as in battlefield_passablity_map	keep	reads and writes current.pbg
 constant	-::k_brush_size_names	src/campaign_editor/obstacle_tool_options_dialog.cpp	-	keep	the texts of the four sizes
 constant	-::k_missing_button_message	src/campaign_editor/ownable_owner_pane.cpp	-	keep	the text of the exception when the template lacks a button; empty in the release
-constant	-::k_no_player_button	src/campaign_editor/ownable_owner_pane.cpp	-		
+constant	-::k_no_player_button	src/campaign_editor/ownable_owner_pane.cpp	-	keep	get_button() and get_player() turn it into k_player_gray and back; the first button of the group
 constant	-::k_player_button_ids	src/campaign_editor/ownable_owner_pane.cpp	-	keep	the numbers of "%red_player_checkbox" and the others, in the order of t_player_color
 constant	-::k_transparent_color	src/campaign_editor/portrait_control.cpp	-	keep	update_picture fills the picture with it, and draw_transparent_bitmap leaves it out
 constant	-::k_no_name	src/campaign_editor/random_town_building_traits.cpp	-	keep	the name of a building that the table does not have

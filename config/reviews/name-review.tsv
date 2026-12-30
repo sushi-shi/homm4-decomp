@@ -1062,97 +1062,97 @@ enum	t_fountain_type	include/game/adv_fountain.h	-	keep	the subtypes of the obje
 enum	t_adv_object_flatness	include/game/adv_object_model.h	-	keep	are_any_cells_flat() and is_cell_flat(), which the debug map has, answer by it
 enum	t_adventure_event_type	include/game/adventure_events_base.h	-	keep	the numbers that the constructors of the events hand to t_adventure_event_base and that get_event_type gives back; the parameter is an int in the debug map
 enum	t_adventure_event_set_owner::t_object_kind	include/game/adventure_events_set_owner.h	-	keep	which of the two constructors made the event; set_owner casts by it
-enum	t_artifact_combination	include/game/artifact_combination.h	-		
-enum	t_preset_cell	include/game/battlefield_passablity_map.h	-		
-enum	t_buy_building_detail::t_result	include/game/buy_building_detail.h	as t_dialog_caravan_initial::t_result		
+enum	t_artifact_combination	include/game/artifact_combination.h	-	keep	the sets of artifacts that do more when a hero wears all of one: the case that get_combined_effect() has for each, and the number that t_combined_effect::read() finds by the first artifact
+enum	t_preset_cell	include/game/battlefield_passablity_map.h	-	keep	what a cell of a preset map says; t_battlefield::set_preset_passability_maps has a case for each value
+enum	t_buy_building_detail::t_result	include/game/buy_building_detail.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_cheat_command	include/game/cheat_commands.h	-	keep	the commands of the cheat menu; t_dialog_cheat::do_cheat sends them
 enum	t_escape_status	include/game/combat_escape_data.h	-	keep	the status of both retreat and surrender; can_retreat and can_surrender decide by it
 enum	t_town_gate_status	include/game/combat_escape_data.h	-	keep	the status of the spell Town Gate; t_town_gate::begin_casting decides by it
-enum	t_grid_square_kind	include/game/combat_grid_colors.h	-		
+enum	t_grid_square_kind	include/game/combat_grid_colors.h	-	keep	the index of t_combat_grid_colors::colors, one color for each half of the chessboard that show_combat_grid() draws
 enum	t_combat_random_purpose	include/game/combat_random_number_generator.h	-	keep	each caller of the generator has its own number, so that one kind of roll leaves the others alone
 enum	t_combat_target_type	include/game/combat_target.h	-	keep	t_combat_target::read refuses other numbers
 enum	t_terrain_bit	include/game/combat_terrain_map.h	-	keep	get_terrain_bit and get_brush_terrain_bit give these numbers; t_terrain_bit_cost_array of the debug map has the words
-enum	t_dialog_altar::t_result	include/game/dialog_altar.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_beastmaster::t_result	include/game/dialog_beastmaster.h	as t_dialog_caravan_initial::t_result		
-enum	t_scenario_dialog::t_result	include/game/dialog_campaign.h	as t_dialog_caravan_initial::t_result		
-enum	t_campaign_selection_dialog::t_result	include/game/dialog_campaign_selection.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_caravan_creation::t_result	include/game/dialog_caravan_creation.h	as t_dialog_caravan_initial::t_result		
+enum	t_dialog_altar::t_result	include/game/dialog_altar.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_beastmaster::t_result	include/game/dialog_beastmaster.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_scenario_dialog::t_result	include/game/dialog_campaign.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_campaign_selection_dialog::t_result	include/game/dialog_campaign_selection.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_caravan_creation::t_result	include/game/dialog_caravan_creation.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_dialog_charm::t_result	include/game/dialog_charm.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
-enum	t_dialog_choose_lord::t_result	include/game/dialog_choose_lord.h	as t_dialog_caravan_initial::t_result		
+enum	t_dialog_choose_lord::t_result	include/game/dialog_choose_lord.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_cinematic_frame	include/game/dialog_cinematic.h	-	keep	the constructor of t_cinematic_window takes it, init_bink chooses the bitmaps with it
-enum	t_cinematic_window::t_result	include/game/dialog_cinematic.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_coliseum::t_result	include/game/dialog_coliseum.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_file::t_result	include/game/dialog_file.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_kingdom_trade::t_result	include/game/dialog_kingdom_trade.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_magic_gem::t_result	include/game/dialog_magic_gem.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_mana_vortex::t_result	include/game/dialog_mana_vortex.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_marketplace::t_result	include/game/dialog_marketplace.h	as t_dialog_caravan_initial::t_result		
-enum	t_network_join::t_result	include/game/dialog_network_join.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_options_base::t_result	include/game/dialog_options_base.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_password::t_result	include/game/dialog_password.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_school_of_magic::t_result	include/game/dialog_school_of_magic.h	as t_dialog_caravan_initial::t_result		
-enum	t_dialog_tree_of_knowledge::t_result	include/game/dialog_tree_of_knowledge.h	as t_dialog_caravan_initial::t_result		
+enum	t_cinematic_window::t_result	include/game/dialog_cinematic.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_coliseum::t_result	include/game/dialog_coliseum.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_file::t_result	include/game/dialog_file.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_kingdom_trade::t_result	include/game/dialog_kingdom_trade.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_magic_gem::t_result	include/game/dialog_magic_gem.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_mana_vortex::t_result	include/game/dialog_mana_vortex.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_marketplace::t_result	include/game/dialog_marketplace.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_network_join::t_result	include/game/dialog_network_join.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_options_base::t_result	include/game/dialog_options_base.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_password::t_result	include/game/dialog_password.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_school_of_magic::t_result	include/game/dialog_school_of_magic.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_dialog_tree_of_knowledge::t_result	include/game/dialog_tree_of_knowledge.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_tree_of_knowledge_price	include/game/dialog_tree_of_knowledge.h	-	keep	the type of m_price_type; an int in the debug build
-enum	t_dialog_war_institute::t_result	include/game/dialog_war_institute.h	as t_dialog_caravan_initial::t_result		
-enum	t_event_player_type	include/game/event_player_type.h	-		
+enum	t_dialog_war_institute::t_result	include/game/dialog_war_institute.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_event_player_type	include/game/event_player_type.h	-	keep	the second group of check boxes of the editor, "%human_checkbox" and "%computer_checkbox"; the readers of both programs take the bits in this order
 enum	t_gender	include/game/hero.h	-	keep	k_gender_unknown is proven by the assert in is_male, the word gender with it
 enum	t_host_game::t_result	include/game/host_game.h	as t_dialog_caravan_initial::t_result	keep	the results of the dialog; no witness has the name
 enum	t_image_sequence_type	include/game/image_sequence.h	-	keep	What get_sequence_type, a proven name, returns, by the files; an unsigned short there
 enum	t_key_modifier	include/game/key_event.h	-	keep	the bits of the parameter modifiers, which build_extended_key_flags of the debug map makes from the keys of Windows
 enum	t_game_key	include/game/main_window.h	-	keep	the numbers of g_game_keys, which is proven; no witness has the name of the type
-enum	t_map_level	include/game/map_level.h	-		
+enum	t_map_level	include/game/map_level.h	-	keep	the last number of a t_level_map_point_2d; get_view_level() and set_view_level() of the debug map have the word
 enum	t_menu_command	include/game/menu_commands.h	-	keep	the commands of the menu bar; no witness has the name
 enum	t_network_protocol	include/game/network_address.h	-	keep	which service of DirectPlay the address is for
-enum	t_network_direct_connect::t_result	include/game/network_direct_connect.h	as t_dialog_caravan_initial::t_result		
+enum	t_network_direct_connect::t_result	include/game/network_direct_connect.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_network_message_type	include/game/network_message.h	-	keep	the number in front of each message. The symbols of the Mac version name the type
-enum	t_network_setup::t_result	include/game/network_setup.h	as t_dialog_caravan_initial::t_result		
-enum	t_new_map_options_dialog::t_result	include/game/new_map_options_dialog.h	as t_dialog_caravan_initial::t_result		
-enum	t_recruit_dialog::t_result	include/game/recruit_dialog.h	as t_dialog_caravan_initial::t_result		
+enum	t_network_setup::t_result	include/game/network_setup.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_new_map_options_dialog::t_result	include/game/new_map_options_dialog.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_recruit_dialog::t_result	include/game/recruit_dialog.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_school_subtype	include/game/school_subtype.h	-	keep	the subtypes of the object "school"
-enum	t_resolution	include/game/screen_resolution.h	-		
+enum	t_resolution	include/game/screen_resolution.h	-	keep	the places of g_game_graphics_modes; the proven set_resolution() and changing_resolutions() have the word
 enum	t_scroll_window::t_state	include/game/scroll_window.h	as t_editor_ownable_scriptable_stationary_adv_object::t_state	keep	what the scroll does at the moment; on_idle() moves it on
 enum	t_scrollbar::t_pressed_button	include/game/scrollbar.h	-	keep	which of the two buttons is held down
 enum	t_play_state	include/game/sound.h	-	keep	which half of its buffer a long sound plays; the values 1 and 2 never occur
-enum	t_spellbook_window::t_result	include/game/spellbook_window.h	as t_dialog_caravan_initial::t_result		
+enum	t_spellbook_window::t_result	include/game/spellbook_window.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	t_spellbook_window::t_tab	include/game/spellbook_window.h	-	keep	the proven cycle_spell_tabs goes through these values
-enum	t_string_table::t_column	include/game/string_table.h	-		
-enum	t_terrain_subtype	include/game/terrain_subtype.h	-		
-enum	t_transition_coordinate_column	include/game/transition_coordinates.h	-		
-enum	t_treasure_chest_window::t_result	include/game/treasure_chest_window.h	as t_dialog_caravan_initial::t_result		
-enum	t_treasure_subtype	include/game/treasure_subtype.h	-		
-enum	t_window_background::t_result	include/game/window_background.h	as t_dialog_caravan_initial::t_result		
+enum	t_string_table::t_column	include/game/string_table.h	-	keep	the cells that the game reads of a row: do_find() compares the first, the iterator gives both
+enum	t_terrain_subtype	include/game/terrain_subtype.h	-	keep	the proven set_terrain_subtype() of a tile takes the number; terrain.cpp has two names and two descriptions for it with each of nine terrains
+enum	t_transition_coordinate_column	include/game/transition_coordinates.h	-	keep	the three numbers of a row of k_transition_coordinates, which initialize_transition_ids() reads
+enum	t_treasure_chest_window::t_result	include/game/treasure_chest_window.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
+enum	t_treasure_subtype	include/game/treasure_subtype.h	-	keep	the subtypes of the object "treasure", called like t_school_subtype
+enum	t_window_background::t_result	include/game/window_background.h	as t_dialog_caravan_initial::t_result	keep	the results of run_modal, called like the proven type in t_dialog_caravan_initial
 enum	-::t_coliseum_type	src/game/adv_coliseum.cpp	-	keep	the subtypes of the object "coliseum"
 enum	-::t_movement_booster_type	src/game/adv_move_booster.cpp	-	keep	the subtypes of the object "movement_booster"
 enum	-::t_pathfinder_type	src/game/adv_move_booster.cpp	-	keep	the subtypes of the object "pathfinder"
 enum	-::t_adv_object_image_type	src/game/adv_object_model.cpp	-	keep	the byte in front of a picture: which of the two classes of t_adv_object_image reads it
-enum	-::t_string_column	src/game/adv_object_strings.cpp	-		
-enum	t_creature_cheat_column	src/game/adventure_frame.cpp	-		
-enum	-::t_artifact_column	src/game/artifact_properties.cpp	-		
-enum	-::t_block_opacity	src/game/bitmap_layer.cpp	-		
+enum	-::t_string_column	src/game/adv_object_strings.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	t_creature_cheat_column	src/game/adventure_frame.cpp	-	keep	the columns of k_creature_cheats
+enum	-::t_artifact_column	src/game/artifact_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_block_opacity	src/game/bitmap_layer.cpp	-	keep	two bits for each 32 pixels, which set_block_alpha() writes and the two draw() with a mask read
 enum	-::t_button_state	src/game/buy_building_window.cpp	-	keep	what set_button_state() of the map finds out
-enum	t_gate_state	src/game/castle_gate.cpp	-		
-enum	-::t_grid_color_column	src/game/combat_grid_colors.cpp	-		
-enum	-::t_square_column	src/game/combat_grid_colors.cpp	-		
-enum	-::t_weight_column	src/game/combat_obstacle_placer.cpp	-		
+enum	t_gate_state	src/game/castle_gate.cpp	-	keep	the index of k_damage_keyword, the words for how much of the gate is left
+enum	-::t_grid_color_column	src/game/combat_grid_colors.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_square_column	src/game/combat_grid_colors.cpp	-	keep	the four cells that the table has for each kind of squares
+enum	-::t_weight_column	src/game/combat_obstacle_placer.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	t_weight_section	src/game/combat_obstacle_placer.cpp	-	keep	the three sections of the table, in the order of k_section_keywords
-enum	-::t_ability_column	src/game/creature_ability_properties.cpp	-		
-enum	-::t_bank_creature_column	src/game/creature_bank.cpp	-		
+enum	-::t_ability_column	src/game/creature_ability_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_bank_creature_column	src/game/creature_bank.cpp	-	keep	the three cells that the table creature_banks has for each creature
 enum	-::t_creature_column	src/game/creature_traits.cpp	-	keep	the numbers of the columns of the table that the unit reads
-enum	-::t_hero_column	src/game/default_heroes.cpp	-		
-enum	-::t_skill_weight_column	src/game/hero_class_properties.cpp	-		
+enum	-::t_hero_column	src/game/default_heroes.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_skill_weight_column	src/game/hero_class_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	-::t_layer_type	src/game/image_sequence.cpp	-	keep	What parse_layer_name finds in the name of a layer
-enum	-::t_help_column	src/game/interface_help.cpp	-		
-enum	t_guild_column	src/game/mage_guild_window.cpp	-		
+enum	-::t_help_column	src/game/interface_help.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	t_guild_column	src/game/mage_guild_window.cpp	-	keep	whose magic a column of the guild shows; the second index of k_spell_positions
 enum	-::t_passability_color	src/game/map_renderer.cpp	-	keep	What draw_tile_passability shows in a quarter of the tile
 enum	-::t_combat_place	src/game/network_combat.cpp	-	keep	the number in the message for a town, a garrison or another place
 enum	t_color_channel	src/game/obstacle_brush_layer_colors.cpp	-	keep	red, green and blue as the index of the two colors
-enum	-::t_random_name_column	src/game/random_names.cpp	-		
+enum	-::t_random_name_column	src/game/random_names.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	t_artifact_points_column	src/game/score_computer.cpp	-	keep	the columns of k_artifact_points
-enum	-::t_skill_column	src/game/skill_properties.cpp	-		
-enum	-::t_skill_family_column	src/game/skill_properties.cpp	-		
-enum	-::t_cost_column	src/game/spell_artifact_cost.cpp	-		
+enum	-::t_skill_column	src/game/skill_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
+enum	-::t_skill_family_column	src/game/skill_properties.cpp	-	keep	the columns of k_secular_skills and k_magic_skills, one row for each primary skill
+enum	-::t_cost_column	src/game/spell_artifact_cost.cpp	-	keep	the numbers of the columns of the table that the unit reads
 enum	-::t_spell_column	src/game/spell_properties.cpp	-	keep	the numbers of the columns of the table that the unit reads
-enum	-::t_conversion_column	src/game/spell_set.cpp	-		
+enum	-::t_conversion_column	src/game/spell_set.cpp	-	keep	the columns of k_version_0_conversion and k_version_1_conversion
 enum	-::t_bridge_type	src/game/stationary_adventure_object.cpp	-	keep	the subtypes of the object "bridge"
 enum	-::t_calculator_base::t_edge	src/game/transition_calculator.cpp	-	keep	What add_transition gets: on which edges at the corner the transition lies. The parameter is an int by the debug map, since the values are bits of the code
 enumerator	t_spell_source::k_spell_source_artifact	include/game/abstract_combat_creature.h	text: artifact	keep	check_artifacts passes it
@@ -1426,18 +1426,18 @@ enumerator	-::k_backpack_size	include/game/army_dialog_base.h	-	keep	so many art
 enumerator	-::k_skill_columns	include/game/army_dialog_base.h	-	keep	the length of the arrays with the skill icons: a row for each primary skill
 enumerator	-::k_skill_rows	include/game/army_dialog_base.h	-	keep	the length of the arrays with the skill icons: a row for each primary skill
 enumerator	-::k_skill_count	include/game/army_info_window.h	-	keep	the length of the arrays with the skills of a hero
-enumerator	-::k_no_army	include/game/army_list_window.h	-		
-enumerator	-::k_shows_first_army	include/game/army_list_window.h	-		
-enumerator	-::k_shows_last_army	include/game/army_list_window.h	-		
+enumerator	-::k_no_army	include/game/army_list_window.h	-	keep	m_selected in the constructor, after set_army_array() and when the selected army goes: no line has it
+enumerator	-::k_shows_first_army	include/game/army_list_window.h	-	keep	set_scrollbar() sets the bit when the first army is in sight; update_scroll_buttons() hides the button upwards
+enumerator	-::k_shows_last_army	include/game/army_list_window.h	-	keep	set_scrollbar() sets the bit when the last army is in sight; update_scroll_buttons() hides the button downwards
 enumerator	t_army_scriptable_event::k_army_event_begin_combat	include/game/army_scriptable_event.h	-	keep	the campaign editor has the key "army_event_begin_combat_str" for it
 enumerator	t_army_scriptable_event::k_army_event_lose_combat	include/game/army_scriptable_event.h	-	keep	the campaign editor has the key "army_event_lose_combat_str" for it
 enumerator	t_army_scriptable_event::k_army_event_win_combat	include/game/army_scriptable_event.h	-	keep	the campaign editor has the key "army_event_win_combat_str" for it
 enumerator	t_army_scriptable_event::k_army_scriptable_event_count	include/game/army_scriptable_event.h	-	keep	the number of the values in front of it
-enumerator	t_artifact_combination::k_combination_archmage	include/game/artifact_combination.h	text: archmage		
-enumerator	t_artifact_combination::k_combination_balance	include/game/artifact_combination.h	-		
-enumerator	t_artifact_combination::k_combination_light_and_darkness	include/game/artifact_combination.h	-		
-enumerator	t_artifact_combination::k_combination_music	include/game/artifact_combination.h	-		
-enumerator	t_artifact_combination::k_combination_tiger	include/game/artifact_combination.h	-		
+enumerator	t_artifact_combination::k_combination_archmage	include/game/artifact_combination.h	text: archmage	keep	the set of the archmage's hat with the staff, the boots, the ring and the cloak, in the same two functions
+enumerator	t_artifact_combination::k_combination_balance	include/game/artifact_combination.h	-	keep	the set of the necklace of balance, the flame of chaos and the ice scales, in the same two functions
+enumerator	t_artifact_combination::k_combination_light_and_darkness	include/game/artifact_combination.h	-	keep	the set of the ring of light and the cloak of darkness, in get_combined_effect() and t_combined_effect::read()
+enumerator	t_artifact_combination::k_combination_music	include/game/artifact_combination.h	-	keep	the set of the harmonic chainmail, the necklace of muses and the mandolin, whose spell is the song of peace
+enumerator	t_artifact_combination::k_combination_tiger	include/game/artifact_combination.h	-	keep	the set of the tiger armor, the tiger helm and the frost hammer, in the same two functions
 enumerator	t_artifact_effect_type::k_artifact_effect_ability	include/game/artifact_effect_type.h	-	keep	get_ability makes it, with the proven t_give_ability
 enumerator	t_artifact_effect_type::k_artifact_effect_aligned_bonus	include/game/artifact_effect_type.h	-	keep	the effect of the class t_aligned_bonus_base
 enumerator	t_artifact_effect_type::k_artifact_effect_block_chance	include/game/artifact_effect_type.h	-	keep	no artifact has it; t_artifact_attribute_visitor hands its amount to set_block_chance
@@ -1818,14 +1818,14 @@ enumerator	t_battlefield_view_size_id::k_battlefield_view_1024	include/game/batt
 enumerator	t_battlefield_view_size_id::k_battlefield_view_1280	include/game/battlefield_metrics.h	text: 1280	keep	compute_view_size_id gives it for a screen of 1280 to 1024
 enumerator	t_battlefield_view_size_id::k_battlefield_view_800	include/game/battlefield_metrics.h	text: 800	keep	compute_view_size_id gives it for a screen of 800 to 600
 enumerator	t_battlefield_view_size_id::k_battlefield_view_size_count	include/game/battlefield_metrics.h	-	keep	the length of the table in get_battlefield_view_size
-enumerator	t_preset_cell::k_preset_cell_blocked	include/game/battlefield_passablity_map.h	-		
-enumerator	t_preset_cell::k_preset_cell_no_obstacle	include/game/battlefield_passablity_map.h	-		
-enumerator	t_preset_cell::k_preset_cell_open	include/game/battlefield_passablity_map.h	text: open		
-enumerator	t_preset_cell::k_preset_cell_outside	include/game/battlefield_passablity_map.h	-		
+enumerator	t_preset_cell::k_preset_cell_blocked	include/game/battlefield_passablity_map.h	-	keep	set_preset_passability_maps() forbids the cell and gives it no grid and no obstacle
+enumerator	t_preset_cell::k_preset_cell_no_obstacle	include/game/battlefield_passablity_map.h	-	keep	set_preset_passability_maps() allows the cell and never an obstacle
+enumerator	t_preset_cell::k_preset_cell_open	include/game/battlefield_passablity_map.h	text: open	keep	set_preset_passability_maps() allows the cell, and an obstacle where no bridge is
+enumerator	t_preset_cell::k_preset_cell_outside	include/game/battlefield_passablity_map.h	-	keep	the maps begin with it; set_preset_passability_maps() leaves the cell as it is, and forbids it beside a bridge
 enumerator	-::k_maximum_arms	include/game/blacksmith_window.h	-	keep	the lengths of m_arms and m_potions
 enumerator	-::k_maximum_potions	include/game/blacksmith_window.h	-	keep	the lengths of m_arms and m_potions
-enumerator	t_buy_building_detail::t_result::k_result_buy	include/game/buy_building_detail.h	text: buy		
-enumerator	t_buy_building_detail::t_result::k_result_cancel	include/game/buy_building_detail.h	text: cancel		
+enumerator	t_buy_building_detail::t_result::k_result_buy	include/game/buy_building_detail.h	text: buy	keep	buy(), the handler of the button "buy"; building_click() of the buildings goes on after it
+enumerator	t_buy_building_detail::t_result::k_result_cancel	include/game/buy_building_detail.h	text: cancel	keep	cancel(), the handler of the button "cancel", which Escape presses; building_click() asks for it and builds nothing
 enumerator	t_gate_animation::k_gate_animation_close	include/game/castle_gate.h	text: close	keep	check_gate_close passes it; on_idle counts the frames down
 enumerator	t_gate_animation::k_gate_animation_destroy	include/game/castle_gate.h	-	keep	apply_damage passes it when no hit points are left
 enumerator	t_gate_animation::k_gate_animation_none	include/game/castle_gate.h	text: none	keep	both constructors write it
@@ -2002,7 +2002,7 @@ enumerator	-::k_default_walk_length	include/game/combat_actor_model_definition.h
 enumerator	-::k_max_footprint_size	include/game/combat_actor_model_definition.h	-	keep	t_actor_model_definition reads it from the traits
 enumerator	-::k_max_height	include/game/combat_actor_model_definition.h	-	keep	the assert of set_height has it as the limit
 enumerator	-::k_min_footprint_size	include/game/combat_actor_model_definition.h	-	keep	t_actor_model_definition reads it from the traits
-enumerator	-::k_no_color	include/game/combat_area_shader_map.h	-		
+enumerator	-::k_no_color	include/game/combat_area_shader_map.h	-	keep	the cells of the map have it before set(), and those of a transparent color of the grid; set_area() leaves such a cell out
 enumerator	t_combat_context_type::k_combat_context_adv_object	include/game/combat_context.h	text: adv_object	keep	get_type of the context class of that name returns it
 enumerator	t_combat_context_type::k_combat_context_army	include/game/combat_context.h	text: army	keep	get_type of the context class of that name returns it
 enumerator	t_combat_context_type::k_combat_context_coliseum	include/game/combat_context.h	text: coliseum	keep	get_type of the context class of that name returns it
@@ -2040,9 +2040,9 @@ enumerator	t_town_gate_status::k_town_gate_status_count	include/game/combat_esca
 enumerator	t_town_gate_status::k_town_gate_town_blocked	include/game/combat_escape_data.h	-	keep	find_towns sets it for this reason, and t_town_gate::begin_casting shows the text of the same words
 enumerator	t_town_gate_status::k_town_gate_town_blocked_by_enemy	include/game/combat_escape_data.h	-	keep	find_towns sets it for this reason, and t_town_gate::begin_casting shows the text of the same words
 enumerator	t_town_gate_status::k_town_gate_towns_too_close	include/game/combat_escape_data.h	-	keep	find_towns sets it for this reason, and t_town_gate::begin_casting shows the text of the same words
-enumerator	t_grid_square_kind::k_even_squares	include/game/combat_grid_colors.h	-		
-enumerator	t_grid_square_kind::k_odd_squares	include/game/combat_grid_colors.h	-		
-enumerator	t_grid_square_kind::k_square_kind_count	include/game/combat_grid_colors.h	-		
+enumerator	t_grid_square_kind::k_even_squares	include/game/combat_grid_colors.h	-	keep	the group "Even Squares" of the table combat_grid_colors, for the other half of the cells
+enumerator	t_grid_square_kind::k_odd_squares	include/game/combat_grid_colors.h	-	keep	the group "Odd Squares" of the table combat_grid_colors. show_combat_grid() gives its color to the cells whose row and column make an even sum: odd ones, if one counts from 1
+enumerator	t_grid_square_kind::k_square_kind_count	include/game/combat_grid_colors.h	-	keep	the length of t_combat_grid_colors::colors and of the loops over it
 enumerator	-::k_max_footprint_size	include/game/combat_object_model.h	-	keep	the assert of set_footprint_rows has it as the greatest size
 enumerator	-::k_max_frames_per_second	include/game/combat_object_model.h	-	keep	the assert of set_frames_per_second has it as the limit
 enumerator	-::k_max_height	include/game/combat_object_model.h	-	keep	the assert of set_height has it as the limit
@@ -2233,8 +2233,8 @@ enumerator	t_creature_ability::k_ability_unlimited_retaliation	include/game/crea
 enumerator	t_creature_ability::k_ability_unlimited_shots	include/game/creature_ability.h	text: unlimited_shots	keep	by its keyword "unlimited_shots" in k_ability_keywords of creature_ability_properties.cpp
 enumerator	t_creature_ability::k_ability_vampire	include/game/creature_ability.h	text: vampire	keep	by its keyword "vampire" in k_ability_keywords of creature_ability_properties.cpp
 enumerator	t_creature_ability::k_ability_weakness	include/game/creature_ability.h	text: weakness	keep	by its keyword "weakness" in k_ability_keywords of creature_ability_properties.cpp
-enumerator	-::k_any_slot	include/game/creature_array.h	-		
-enumerator	-::k_no_slot	include/game/creature_array.h	-		
+enumerator	-::k_any_slot	include/game/creature_array.h	-	keep	add() looks for a place itself for an index below 0; it is the default of the other add(), too. "slot" as in the proven choose_slot() and get_empty_slot_count()
+enumerator	-::k_no_slot	include/game/creature_array.h	-	keep	find() and choose_slot() give it when nothing fits, select_creature() takes it for no selection; is_summoned() asks m_original_place for less than 0
 enumerator	-::k_size	include/game/creature_array.h	text: size	keep	an army has seven places; the length of the array
 enumerator	t_formation_type::k_formation_bridge	include/game/creature_array.h	text: bridge	keep	the combat window sets it for a defender there, and the table of combat_start_position.cpp has its places
 enumerator	t_formation_type::k_formation_castle	include/game/creature_array.h	text: castle	keep	the combat window sets it for a defender there, and the table of combat_start_position.cpp has its places
@@ -2269,7 +2269,7 @@ enumerator	t_creature_bank_type::k_bank_keep	include/game/creature_bank_type.h	t
 enumerator	t_creature_bank_type::k_bank_lair	include/game/creature_bank_type.h	text: lair	keep	the keyword "lair" of the table in creature_bank_type.cpp
 enumerator	t_creature_bank_type::k_bank_magic_lamp	include/game/creature_bank_type.h	text: magic_lamp	keep	the keyword "magic_lamp" of the table in creature_bank_type.cpp
 enumerator	t_creature_bank_type::k_bank_minotaurs_maze	include/game/creature_bank_type.h	text: minotaurs_maze	keep	the keyword "minotaurs_maze" of the table in creature_bank_type.cpp
-enumerator	t_creature_bank_type::k_bank_none	include/game/creature_bank_type.h	text: none		
+enumerator	t_creature_bank_type::k_bank_none	include/game/creature_bank_type.h	text: none	keep	what k_bank_map gives for a keyword that it does not have; the reader of the table creature_banks leaves such a row out
 enumerator	t_creature_bank_type::k_bank_pirate_islands	include/game/creature_bank_type.h	text: pirate_islands	keep	the keyword "pirate_islands" of the table in creature_bank_type.cpp
 enumerator	t_creature_bank_type::k_bank_pyramid	include/game/creature_bank_type.h	text: pyramid	keep	the keyword "pyramid" of the table in creature_bank_type.cpp
 enumerator	t_creature_bank_type::k_bank_ruins	include/game/creature_bank_type.h	text: ruins	keep	the keyword "ruins" of the table in creature_bank_type.cpp
@@ -2367,17 +2367,17 @@ enumerator	t_damage_type::k_damage_normal	include/game/damage_type.h	text: norma
 enumerator	t_damage_type::k_damage_type_count	include/game/damage_type.h	-	keep	the length of the list that get_artifact_damage fills
 enumerator	t_damage_type::k_damage_unknown_1	include/game/damage_type.h	-	unresolved	no artifact has it. Settled by: a table or a program that uses 1
 enumerator	t_damage_type::k_damage_unknown_4	include/game/damage_type.h	-	unresolved	no artifact has it. Settled by: a table or a program that uses 4
-enumerator	t_dialog_altar::t_result::k_result_cancel	include/game/dialog_altar.h	text: cancel		
-enumerator	t_dialog_altar::t_result::k_result_ok	include/game/dialog_altar.h	-		
-enumerator	t_dialog_beastmaster::t_result::k_result_close	include/game/dialog_beastmaster.h	text: close		
-enumerator	t_dialog_beastmaster::t_result::k_result_learn	include/game/dialog_beastmaster.h	text: learn		
+enumerator	t_dialog_altar::t_result::k_result_cancel	include/game/dialog_altar.h	text: cancel	keep	cancel_click(); t_adv_altar::activate_trigger asks for 0 and leaves the altar on the map
+enumerator	t_dialog_altar::t_result::k_result_ok	include/game/dialog_altar.h	-	keep	close_click(), after the hero has learned the skill; the altar is destroyed then
+enumerator	t_dialog_beastmaster::t_result::k_result_close	include/game/dialog_beastmaster.h	text: close	keep	close_clicked(); t_beastmaster_hut asks for it and shows no skill
+enumerator	t_dialog_beastmaster::t_result::k_result_learn	include/game/dialog_beastmaster.h	text: learn	keep	learn_clicked(), which teaches the selected heroes the skill
 enumerator	-::k_item_count	include/game/dialog_blacksmith.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::k_potion_count	include/game/dialog_blacksmith.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::k_max_display	include/game/dialog_booty.h	-	keep	used by t_dialog_booty::t_dialog_booty, t_dialog_booty::scroll_right and others
-enumerator	-::k_no_artifact	include/game/dialog_booty.h	-		
-enumerator	t_scenario_dialog::t_result::k_result_begin	include/game/dialog_campaign.h	text: begin		
-enumerator	t_scenario_dialog::t_result::k_result_cancel	include/game/dialog_campaign.h	text: cancel		
-enumerator	t_campaign_selection_dialog::t_result::k_result_begin	include/game/dialog_campaign_selection.h	-		
+enumerator	-::k_no_artifact	include/game/dialog_booty.h	-	keep	m_dragged while nothing hangs on the mouse, and m_index of a place behind the last artifact
+enumerator	t_scenario_dialog::t_result::k_result_begin	include/game/dialog_campaign.h	text: begin	keep	begin_clicked(), when the scenario begins
+enumerator	t_scenario_dialog::t_result::k_result_cancel	include/game/dialog_campaign.h	text: cancel	keep	the 0 with which run_modal starts: cancel_clicked() only closes. do_adventure_map_dialogs() asks for it and gives no map
+enumerator	t_campaign_selection_dialog::t_result::k_result_begin	include/game/dialog_campaign_selection.h	-	keep	do_campaign_dialog() sets it after the player has begun the first scenario; start_new_campaign() reads the map then
 enumerator	-::k_visible_count	include/game/dialog_caravan_arrivals.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::k_visible_count	include/game/dialog_caravan_creation.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	t_dialog_caravan_creation::t_location_type::k_from_town	include/game/dialog_caravan_creation.h	text: from_town	keep	the keyword "from_town" of the data
@@ -2386,8 +2386,8 @@ enumerator	t_dialog_caravan_creation::t_location_type::k_to_town	include/game/di
 enumerator	t_dialog_caravan_creation::t_pathfind_result::k_blocked_by_enemy	include/game/dialog_caravan_creation.h	-	keep	the texts "caravan.reachable_1_day_text", "caravan.permenantly_blocked_text" and "caravan.blocked_by_enemy_text"
 enumerator	t_dialog_caravan_creation::t_pathfind_result::k_reachable	include/game/dialog_caravan_creation.h	-	keep	the texts "caravan.reachable_1_day_text", "caravan.permenantly_blocked_text" and "caravan.blocked_by_enemy_text"
 enumerator	t_dialog_caravan_creation::t_pathfind_result::k_unreachable	include/game/dialog_caravan_creation.h	-	keep	the texts "caravan.reachable_1_day_text", "caravan.permenantly_blocked_text" and "caravan.blocked_by_enemy_text"
-enumerator	t_dialog_caravan_creation::t_result::k_result_cancel	include/game/dialog_caravan_creation.h	text: cancel		
-enumerator	t_dialog_caravan_creation::t_result::k_result_ok	include/game/dialog_caravan_creation.h	-		
+enumerator	t_dialog_caravan_creation::t_result::k_result_cancel	include/game/dialog_caravan_creation.h	text: cancel	keep	cancel() and cancel_clicked(), after the creatures of the open caravan are back in the town; nobody reads it
+enumerator	t_dialog_caravan_creation::t_result::k_result_ok	include/game/dialog_caravan_creation.h	-	keep	ok_clicked(), which sends the open caravan; nobody reads it
 enumerator	t_dialog_caravan_initial::t_result::k_result_arrived	include/game/dialog_caravan_initial.h	text: arrived	keep	the keyword "arrived" of the data
 enumerator	t_dialog_caravan_initial::t_result::k_result_close	include/game/dialog_caravan_initial.h	text: close	keep	the keyword "close" of the data
 enumerator	t_dialog_caravan_initial::t_result::k_result_create	include/game/dialog_caravan_initial.h	text: create	keep	the keyword "create" of the data
@@ -2397,51 +2397,51 @@ enumerator	t_dialog_charm::t_result::k_result_buy	include/game/dialog_charm.h	te
 enumerator	t_dialog_charm::t_result::k_result_close	include/game/dialog_charm.h	text: close	keep	the click handler of that button sets it as the result, t_army::do_charm asks for it
 enumerator	t_dialog_charm::t_result::k_result_ok	include/game/dialog_charm.h	-	keep	the click handler of that button sets it as the result, t_army::do_charm asks for it
 enumerator	-::k_display_count	include/game/dialog_choose_lord.h	-	keep	ends the list: how many there are, for arrays and loops
-enumerator	-::k_no_hero	include/game/dialog_choose_lord.h	text: no_hero		
-enumerator	t_dialog_choose_lord::t_result::k_result_cancel	include/game/dialog_choose_lord.h	text: cancel		
-enumerator	t_dialog_choose_lord::t_result::k_result_ok	include/game/dialog_choose_lord.h	-		
+enumerator	-::k_no_hero	include/game/dialog_choose_lord.h	text: no_hero	keep	the constructor gives it to the lines without a hero, and update_display() leaves these alone
+enumerator	t_dialog_choose_lord::t_result::k_result_cancel	include/game/dialog_choose_lord.h	text: cancel	keep	cancel_clicked() and close_dialog(); t_town_window::choose_lord asks for it and shows no new lord
+enumerator	t_dialog_choose_lord::t_result::k_result_ok	include/game/dialog_choose_lord.h	-	keep	ok_clicked(), after the selected hero has got the town; also when a better noble keeps it
 enumerator	t_cinematic_frame::k_cinematic_frame_gathering_storm	include/game/dialog_cinematic.h	text: gathering_storm	keep	init_bink takes the bitmaps of that name for it
 enumerator	t_cinematic_frame::k_cinematic_frame_logo	include/game/dialog_cinematic.h	-	keep	init_bink takes the bitmaps of that name for it
 enumerator	t_cinematic_frame::k_cinematic_frame_prologue	include/game/dialog_cinematic.h	-	keep	init_bink takes the bitmaps of that name for it
-enumerator	t_cinematic_window::t_result::k_result_cancel	include/game/dialog_cinematic.h	text: cancel		
-enumerator	t_cinematic_window::t_result::k_result_end	include/game/dialog_cinematic.h	-		
-enumerator	t_dialog_coliseum::t_result::k_result_cancel	include/game/dialog_coliseum.h	text: cancel		
-enumerator	t_dialog_coliseum::t_result::k_result_ok	include/game/dialog_coliseum.h	-		
+enumerator	t_cinematic_window::t_result::k_result_cancel	include/game/dialog_cinematic.h	text: cancel	keep	cancel(), the handler of every key and mouse button; t_game shows no second logo after it
+enumerator	t_cinematic_window::t_result::k_result_end	include/game/dialog_cinematic.h	-	keep	end(), the handler for the end of the film or of its text
+enumerator	t_dialog_coliseum::t_result::k_result_cancel	include/game/dialog_coliseum.h	text: cancel	keep	cancel_clicked() and close_dialog(); t_adv_coliseum asks for 0 and chooses no hero
+enumerator	t_dialog_coliseum::t_result::k_result_ok	include/game/dialog_coliseum.h	-	keep	ok_clicked(); the hero that is selected goes into the fight
 enumerator	-::k_skill_count	include/game/dialog_combat_creature.h	-	keep	used by t_army_info_window::create_icons, t_army_info_window::show_skills and others
 enumerator	-::k_spell_icon_count	include/game/dialog_combat_creature.h	-	keep	used by t_combat_window::create_displays, t_combat_window::update_status_icons and others
-enumerator	t_dialog_file::t_result::k_result_cancel	include/game/dialog_file.h	text: cancel		
-enumerator	t_dialog_file::t_result::k_result_ok	include/game/dialog_file.h	-		
+enumerator	t_dialog_file::t_result::k_result_cancel	include/game/dialog_file.h	text: cancel	keep	cancel_click(); the callers for loading and for saving ask for it and do nothing
+enumerator	t_dialog_file::t_result::k_result_ok	include/game/dialog_file.h	-	keep	finish() of the dialogs for loading and for saving, when there is a file to load or to write
 enumerator	-::k_flag_count	include/game/dialog_kingdom_trade.h	-	keep	ends the list: how many there are, for arrays and loops
-enumerator	-::k_no_flag	include/game/dialog_kingdom_trade.h	-		
-enumerator	t_dialog_kingdom_trade::t_result::k_result_close	include/game/dialog_kingdom_trade.h	-		
-enumerator	t_dialog_magic_gem::t_result::k_result_cancel	include/game/dialog_magic_gem.h	text: cancel		
-enumerator	t_dialog_magic_gem::t_result::k_result_ok	include/game/dialog_magic_gem.h	-		
+enumerator	-::k_no_flag	include/game/dialog_kingdom_trade.h	-	keep	m_selected_flag in the constructor, before a flag is clicked
+enumerator	t_dialog_kingdom_trade::t_result::k_result_close	include/game/dialog_kingdom_trade.h	-	keep	close_click(), the only way out; nobody reads it
+enumerator	t_dialog_magic_gem::t_result::k_result_cancel	include/game/dialog_magic_gem.h	text: cancel	keep	cancel_click(); t_adv_magic_gem asks for 0 and leaves the gem on the map
+enumerator	t_dialog_magic_gem::t_result::k_result_ok	include/game/dialog_magic_gem.h	-	keep	close_click(), after the hero has the bonus of the gem; the gem is destroyed then
 enumerator	t_magic_gem_type::k_emerald_of_speed	include/game/dialog_magic_gem.h	text: emerald_of_speed	keep	the kind of the adventure object has the name
 enumerator	t_magic_gem_type::k_opal_of_magic	include/game/dialog_magic_gem.h	text: opal_of_magic	keep	the kind of the adventure object has the name
 enumerator	t_magic_gem_type::k_ruby_of_offense	include/game/dialog_magic_gem.h	text: ruby_of_offense	keep	the kind of the adventure object has the name
 enumerator	t_magic_gem_type::k_sapphire_of_health	include/game/dialog_magic_gem.h	text: sapphire_of_health	keep	the kind of the adventure object has the name
-enumerator	t_dialog_mana_vortex::t_result::k_result_cancel	include/game/dialog_mana_vortex.h	text: cancel		
-enumerator	t_dialog_mana_vortex::t_result::k_result_ok	include/game/dialog_mana_vortex.h	-		
-enumerator	t_dialog_marketplace::t_result::k_result_close	include/game/dialog_marketplace.h	-		
-enumerator	-::k_no_server	include/game/dialog_network_join.h	-		
+enumerator	t_dialog_mana_vortex::t_result::k_result_cancel	include/game/dialog_mana_vortex.h	text: cancel	keep	cancel_click(), and close_click() without a hero; the callers leave the vortex full
+enumerator	t_dialog_mana_vortex::t_result::k_result_ok	include/game/dialog_mana_vortex.h	-	keep	close_click(), after the hero has its spell points; the callers use the vortex up
+enumerator	t_dialog_marketplace::t_result::k_result_close	include/game/dialog_marketplace.h	-	keep	close_click(), the only way out; nobody reads it
+enumerator	-::k_no_server	include/game/dialog_network_join.h	-	keep	clear_servers() writes it into the rows; join_clicked() says for it that nothing is selected. The ids of t_server_info begin with 1
 enumerator	-::k_row_array_size	include/game/dialog_network_join.h	-	keep	the length of the arrays by line, with the empty first one
 enumerator	-::k_visible_row_count	include/game/dialog_network_join.h	-	keep	the lines that the list has room for, the layers "Select_1" to "Select_6"
-enumerator	t_network_join::t_result::k_result_join	include/game/dialog_network_join.h	-		
+enumerator	t_network_join::t_result::k_result_join	include/game/dialog_network_join.h	-	keep	join_clicked(), when a game is selected and the player has a name; t_main_menu::join_game_clicked goes on after it
 enumerator	-::k_max_speed_position	include/game/dialog_options_base.h	-	keep	the ends of the scroll bars for the speeds, for convert_speed_to_linear() of the map
 enumerator	-::k_min_speed_position	include/game/dialog_options_base.h	-	keep	the ends of the scroll bars for the speeds, for convert_speed_to_linear() of the map
-enumerator	t_dialog_options_base::t_result::k_result_cancel	include/game/dialog_options_base.h	text: cancel		
-enumerator	t_dialog_options_base::t_result::k_result_ok	include/game/dialog_options_base.h	-		
-enumerator	t_dialog_password::t_result::k_result_cancel	include/game/dialog_password.h	text: cancel		
-enumerator	t_dialog_password::t_result::k_result_given_up	include/game/dialog_password.h	-		
-enumerator	t_dialog_password::t_result::k_result_ok	include/game/dialog_password.h	-		
-enumerator	t_dialog_school_of_magic::t_result::k_result_close	include/game/dialog_school_of_magic.h	-		
-enumerator	-::k_no_exit	include/game/dialog_teleporter_entrance.h	-		
-enumerator	t_dialog_tree_of_knowledge::t_result::k_result_buy	include/game/dialog_tree_of_knowledge.h	text: buy		
-enumerator	t_dialog_tree_of_knowledge::t_result::k_result_close	include/game/dialog_tree_of_knowledge.h	text: close		
+enumerator	t_dialog_options_base::t_result::k_result_cancel	include/game/dialog_options_base.h	text: cancel	keep	cancel(), which puts the old volumes back; t_adventure_frame::options and t_main_menu::settings_clicked keep the resolution then
+enumerator	t_dialog_options_base::t_result::k_result_ok	include/game/dialog_options_base.h	-	keep	ok_clicked(), which stores the speed of the combat
+enumerator	t_dialog_password::t_result::k_result_cancel	include/game/dialog_password.h	text: cancel	keep	cancel_clicked(); net_enter_password() sends k_message_password_cancelled to all after it
+enumerator	t_dialog_password::t_result::k_result_given_up	include/game/dialog_password.h	-	keep	net_password_cancelled() closes the dialog with it when another player has given up; net_enter_password() sends nothing then
+enumerator	t_dialog_password::t_result::k_result_ok	include/game/dialog_password.h	-	keep	ok_clicked(), which keeps the password
+enumerator	t_dialog_school_of_magic::t_result::k_result_close	include/game/dialog_school_of_magic.h	-	keep	close_clicked(), the only way out; nobody reads it
+enumerator	-::k_no_exit	include/game/dialog_teleporter_entrance.h	-	keep	close_click() chooses it, and init_dialog() without exits; the gateway, the ferry and the teleporter ask get_selected_exit() for it and send nobody
+enumerator	t_dialog_tree_of_knowledge::t_result::k_result_buy	include/game/dialog_tree_of_knowledge.h	text: buy	keep	buy_clicked(), when a hero has got a level; nobody reads it
+enumerator	t_dialog_tree_of_knowledge::t_result::k_result_close	include/game/dialog_tree_of_knowledge.h	text: close	keep	close_clicked(); nobody reads it
 enumerator	t_tree_of_knowledge_price::k_tree_of_knowledge_price_gems	include/game/dialog_tree_of_knowledge.h	text: gems	keep	init_dialog asks for 5 gems or for 2500 gold with it
 enumerator	t_tree_of_knowledge_price::k_tree_of_knowledge_price_gold	include/game/dialog_tree_of_knowledge.h	text: gold	keep	init_dialog asks for 5 gems or for 2500 gold with it
-enumerator	t_dialog_war_institute::t_result::k_result_buy	include/game/dialog_war_institute.h	text: buy		
-enumerator	t_dialog_war_institute::t_result::k_result_close	include/game/dialog_war_institute.h	text: close		
+enumerator	t_dialog_war_institute::t_result::k_result_buy	include/game/dialog_war_institute.h	text: buy	keep	buy_clicked(), when a hero is selected; nobody reads it
+enumerator	t_dialog_war_institute::t_result::k_result_close	include/game/dialog_war_institute.h	text: close	keep	close_clicked(); nobody reads it
 enumerator	t_difficulty::k_difficulty_advanced	include/game/difficulty.h	text: advanced	keep	the word that the game shows for this number
 enumerator	t_difficulty::k_difficulty_champion	include/game/difficulty.h	text: champion	keep	the word that the game shows for this number
 enumerator	t_difficulty::k_difficulty_count	include/game/difficulty.h	-	keep	the number of the values in front of it
@@ -2457,9 +2457,9 @@ enumerator	t_direction::k_direction_south	include/game/direction.h	text: south	k
 enumerator	t_direction::k_direction_southeast	include/game/direction.h	text: southeast	keep	its name "southeast" in the table of get_direction_properties
 enumerator	t_direction::k_direction_southwest	include/game/direction.h	text: southwest	keep	its name "southwest" in the table of get_direction_properties
 enumerator	t_direction::k_direction_west	include/game/direction.h	text: west	keep	its name "west" in the table of get_direction_properties
-enumerator	t_event_player_type::k_event_player_computer	include/game/event_player_type.h	-		
-enumerator	t_event_player_type::k_event_player_human	include/game/event_player_type.h	text: human		
-enumerator	t_event_player_type::k_event_player_type_count	include/game/event_player_type.h	-		
+enumerator	t_event_player_type::k_event_player_computer	include/game/event_player_type.h	-	keep	the check box "%computer_checkbox"; the game reads the bit into m_computer_players
+enumerator	t_event_player_type::k_event_player_human	include/game/event_player_type.h	text: human	keep	the check box "%human_checkbox"; the game reads the bit into m_human_players
+enumerator	t_event_player_type::k_event_player_type_count	include/game/event_player_type.h	-	keep	the number of bits that get_bitset() reads
 enumerator	t_expansion_version::k_expansion_version_count	include/game/expansion_version.h	-	keep	the length of the tables with a place for each version
 enumerator	t_expansion_version::k_gathering_storm	include/game/expansion_version.h	text: gathering_storm	keep	1: the text "gathering_storm_required_error" stands where a map asks for it
 enumerator	t_expansion_version::k_original_game	include/game/expansion_version.h	-	keep	0: a map of the game without an addition
@@ -2526,14 +2526,14 @@ enumerator	t_hero_combat_model_type::k_hero_model_archer	include/game/hero_class
 enumerator	t_hero_combat_model_type::k_hero_model_count	include/game/hero_class_properties.h	-	keep	the number of the values in front of it
 enumerator	t_hero_combat_model_type::k_hero_model_fighter	include/game/hero_class_properties.h	text: fighter	keep	the keyword "fighter" of get_combat_type_keyword
 enumerator	t_hero_combat_model_type::k_hero_model_mage	include/game/hero_class_properties.h	text: mage	keep	the keyword "mage" of get_combat_type_keyword
-enumerator	-::k_no_biography	include/game/hero_ids.h	-		
+enumerator	-::k_no_biography	include/game/hero_ids.h	-	keep	g_portrait_to_biography_id_table has it for a portrait that belongs to no hero of the table, and t_hero begins with it
 enumerator	t_hero_scriptable_event::k_hero_event_begin_combat	include/game/hero_scriptable_event.h	-	keep	the campaign editor has the key "hero_event_begin_combat_str" for it
 enumerator	t_hero_scriptable_event::k_hero_event_lose_combat	include/game/hero_scriptable_event.h	-	keep	the campaign editor has the key "hero_event_lose_combat_str" for it
 enumerator	t_hero_scriptable_event::k_hero_event_win_combat	include/game/hero_scriptable_event.h	-	keep	the campaign editor has the key "hero_event_win_combat_str" for it
 enumerator	t_hero_scriptable_event::k_hero_scriptable_event_count	include/game/hero_scriptable_event.h	-	keep	the number of the values in front of it
 enumerator	-::k_entry_count	include/game/high_scores.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::k_skill_count	include/game/hire_hero_dialog.h	-	keep	ends the list: how many there are, for arrays and loops
-enumerator	t_host_game::t_result::k_result_cancel	include/game/host_game.h	text: cancel		
+enumerator	t_host_game::t_result::k_result_cancel	include/game/host_game.h	text: cancel	keep	cancel_clicked(); t_main_menu::host_game and the command line "host" ask for it and open no game
 enumerator	t_host_game::t_result::k_result_load_game	include/game/host_game.h	text: load_game	keep	what ok_clicked() and load_saved_game_clicked() leave behind
 enumerator	t_host_game::t_result::k_result_new_game	include/game/host_game.h	text: new_game	keep	what ok_clicked() and load_saved_game_clicked() leave behind
 enumerator	t_image_sequence_type::k_sequence_simple	include/game/image_sequence.h	-	keep	No layer lies under all frames: get_rect and hit_test look at the layer of the frame alone
@@ -2607,7 +2607,7 @@ enumerator	-::k_item_count	include/game/main_menu.h	-	keep	ends the list: how ma
 enumerator	-::k_item_load_game	include/game/main_menu.h	text: load_game	keep	the keyword "load_game" of the data
 enumerator	-::k_item_multiplayer	include/game/main_menu.h	text: multiplayer	keep	the keyword "multiplayer" of the data
 enumerator	-::k_item_new_game	include/game/main_menu.h	text: new_game	keep	the keyword "new_game" of the data
-enumerator	-::k_item_none	include/game/main_menu.h	text: none		
+enumerator	-::k_item_none	include/game/main_menu.h	text: none	keep	t_menu_button::mouse_leaving hands it to select(): no line of the menu is lit
 enumerator	-::k_item_options	include/game/main_menu.h	text: options	keep	the keyword "options" of the data
 enumerator	-::k_item_quit	include/game/main_menu.h	text: quit	keep	the keyword "quit" of the data
 enumerator	t_game_key::k_game_key_count	include/game/main_window.h	-	keep	ends the list: how many there are, for arrays and loops
@@ -2621,8 +2621,8 @@ enumerator	t_game_key::k_game_key_right	include/game/main_window.h	text: right	k
 enumerator	t_game_key::k_game_key_up	include/game/main_window.h	-	keep	get_game_keys() of the map asks Windows for this key
 enumerator	t_game_key::k_game_key_up_left	include/game/main_window.h	text: up_left	keep	the keyword "up_left" of the data
 enumerator	t_game_key::k_game_key_up_right	include/game/main_window.h	text: up_right	keep	the keyword "up_right" of the data
-enumerator	t_map_level::k_map_level_surface	include/game/map_level.h	text: surface		
-enumerator	t_map_level::k_map_level_underground	include/game/map_level.h	text: underground		
+enumerator	t_map_level::k_map_level_surface	include/game/map_level.h	text: surface	keep	the button "surface" of the game's frame and of the view of the world leads there; calculate_pairs() takes the upper gate of a pair from it
+enumerator	t_map_level::k_map_level_underground	include/game/map_level.h	text: underground	keep	the button "underground" leads there; calculate_pairs() takes the lower gate from it, and the editor takes it away with the second level
 enumerator	t_map_size::k_map_size_count	include/game/map_size.h	-	keep	the tables of the scores have so many rows
 enumerator	t_map_size::k_map_size_extra_large	include/game/map_size.h	-	keep	get_map_size_type gives it for a side of more than 228 tiles
 enumerator	t_map_size::k_map_size_large	include/game/map_size.h	text: large	keep	get_map_size_type gives it up to 228 tiles
@@ -2670,7 +2670,7 @@ enumerator	t_missile_type::k_missile_thorn	include/game/missile_type.h	text: tho
 enumerator	t_missile_type::k_missile_type_count	include/game/missile_type.h	-	keep	the length of the tables by missile
 enumerator	t_network_protocol::k_network_protocol_ipx	include/game/network_address.h	-	keep	CLSID_DP8SP_IPX and CLSID_DP8SP_TCPIP
 enumerator	t_network_protocol::k_network_protocol_tcp_ip	include/game/network_address.h	text: tcp_ip	keep	CLSID_DP8SP_IPX and CLSID_DP8SP_TCPIP
-enumerator	t_network_direct_connect::t_result::k_result_ok	include/game/network_direct_connect.h	-		
+enumerator	t_network_direct_connect::t_result::k_result_ok	include/game/network_direct_connect.h	-	keep	ok_clicked(), which keeps the address; t_network_join::specific_ip_clicked goes on after it
 enumerator	t_network_message_type::k_message_action_started	include/game/network_message.h	-	keep	the function net_ of this name of t_combat_window reads it
 enumerator	t_network_message_type::k_message_adventure_event	include/game/network_message.h	-	keep	net_adventure_event() of the frame
 enumerator	t_network_message_type::k_message_alignment	include/game/network_message.h	text: alignment	keep	the keyword "alignment" of the data
@@ -2742,8 +2742,8 @@ enumerator	t_network_message_type::k_message_wrong_password	include/game/network
 enumerator	-::k_last_panel	include/game/network_setup.h	-	keep	the last number of a line; the layers "Player_1" to "Player_6" begin with 1
 enumerator	-::k_other_player_count	include/game/network_setup.h	-	keep	the players beside that of this computer, the layers "Player_List1" to "Player_List5"
 enumerator	-::k_panel_count	include/game/network_setup.h	-	keep	the length of m_panels, with the empty first one
-enumerator	t_network_setup::t_result::k_result_back	include/game/network_setup.h	text: back		
-enumerator	t_network_setup::t_result::k_result_begin	include/game/network_setup.h	text: begin		
+enumerator	t_network_setup::t_result::k_result_back	include/game/network_setup.h	text: back	keep	the 0 with which run_modal starts: back_clicked() and the messages of an excluded player and of a lost host only close. on_close() asks for it and stores no setup
+enumerator	t_network_setup::t_result::k_result_begin	include/game/network_setup.h	text: begin	keep	begin(), the handler of the button of the host, and what the others get by its message
 enumerator	t_new_map_dialog::t_sort_order::k_sort_allies	include/game/new_map_dialog.h	text: allies	keep	the keyword "allies" of the data
 enumerator	t_new_map_dialog::t_sort_order::k_sort_difficulty	include/game/new_map_dialog.h	text: difficulty	keep	the keyword "difficulty" of the data
 enumerator	t_new_map_dialog::t_sort_order::k_sort_humans	include/game/new_map_dialog.h	text: humans	keep	the keyword "humans" of the data
@@ -2752,8 +2752,8 @@ enumerator	t_new_map_dialog::t_sort_order::k_sort_name	include/game/new_map_dial
 enumerator	t_new_map_dialog::t_sort_order::k_sort_order_count	include/game/new_map_dialog.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	t_new_map_dialog::t_sort_order::k_sort_players	include/game/new_map_dialog.h	text: players	keep	the keyword "players" of the data
 enumerator	t_new_map_dialog::t_sort_order::k_sort_size	include/game/new_map_dialog.h	text: size	keep	the keyword "size" of the data
-enumerator	t_new_map_options_dialog::t_result::k_result_begin	include/game/new_map_options_dialog.h	text: begin		
-enumerator	t_new_map_options_dialog::t_result::k_result_cancel	include/game/new_map_options_dialog.h	text: cancel		
+enumerator	t_new_map_options_dialog::t_result::k_result_begin	include/game/new_map_options_dialog.h	text: begin	keep	begin(), which keeps the names of the players and whether the guards move
+enumerator	t_new_map_options_dialog::t_result::k_result_cancel	include/game/new_map_options_dialog.h	text: cancel	keep	cancel(); do_adventure_map_dialogs() asks for it and gives no map
 enumerator	t_obelisk_color::k_obelisk_black	include/game/obelisk_color.h	text: black	keep	the keyword "black" of the table in get_obelisk_properties in adv_object_type.cpp
 enumerator	t_obelisk_color::k_obelisk_blue	include/game/obelisk_color.h	text: blue	keep	the keyword "blue" of the table in get_obelisk_properties in adv_object_type.cpp
 enumerator	t_obelisk_color::k_obelisk_bronze	include/game/obelisk_color.h	text: bronze	keep	the keyword "bronze" of the table in get_obelisk_properties in adv_object_type.cpp
@@ -2770,7 +2770,7 @@ enumerator	t_obelisk_color::k_obelisk_yellow	include/game/obelisk_color.h	text: 
 enumerator	t_obelisk_reward_type::k_obelisk_reward_artifact	include/game/obelisk_reward_type.h	text: artifact	keep	the keyword "artifact" of the table in obelisk_reward_type.cpp
 enumerator	t_obelisk_reward_type::k_obelisk_reward_material	include/game/obelisk_reward_type.h	text: material	keep	the keyword "material" of the table in obelisk_reward_type.cpp
 enumerator	t_obelisk_reward_type::k_obelisk_reward_type_count	include/game/obelisk_reward_type.h	-	keep	the number of the values in front of it
-enumerator	-::k_no_layer	include/game/obstacle_brush_layer_map.h	-		
+enumerator	-::k_no_layer	include/game/obstacle_brush_layer_map.h	-	keep	the map begins with it, and create_layer_map() leaves it to the cells that the brush does not reach
 enumerator	t_obstacle_type::k_obstacle_autumn_tree	include/game/obstacle_type.h	text: autumn_tree	keep	the keyword "autumn_tree" of the table
 enumerator	t_obstacle_type::k_obstacle_black_rock	include/game/obstacle_type.h	text: black_rock	keep	the keyword "black_rock" of the table
 enumerator	t_obstacle_type::k_obstacle_bones	include/game/obstacle_type.h	text: bones	keep	the keyword "bones" of the table
@@ -2836,7 +2836,7 @@ enumerator	t_path_search_type::k_path_search_value	include/game/path_search_type
 enumerator	t_path_search_type::k_path_search_visible	include/game/path_search_type.h	-	keep	the path finder of the player; blocks_army asks only what the player sees
 enumerator	t_path_search_type::k_path_search_wandering	include/game/path_search_type.h	-	keep	select_wandering_destination of the debug map searches with it
 enumerator	-::k_ai_artifact_level_count	include/game/player.h	-	keep	the length of m_ai_artifact_values
-enumerator	-::k_creature_level_count	include/game/player.h	-	keep	the length of m_weekly_creature_growth, for the levels 1 to 4
+enumerator	-::k_creature_level_count	include/game/player.h	-	keep	the length of m_weekly_creature_growth. There are four levels, 1 to 4: the assert and the four chances of get_stoning_chance(), the k_level_count of t_creature_growth
 enumerator	-::k_key_count	include/game/player.h	-	keep	the length of m_keys, which has_key and set_key of the debug map ask
 enumerator	-::k_max_army_count	include/game/player.h	-	keep	can_create_army of the debug map compares the number of armies with it
 enumerator	t_player_color::k_max_players	include/game/player_color.h	text: max_players	keep	ends the loops over the colors that a player can have; the gray of no player stands behind them
@@ -2849,8 +2849,8 @@ enumerator	t_player_color::k_player_purple	include/game/player_color.h	-	keep	th
 enumerator	t_player_color::k_player_red	include/game/player_color.h	-	keep	the keyword red at its place of k_player_color_keyword
 enumerator	t_player_color::k_player_teal	include/game/player_color.h	-	keep	the keyword teal at its place of k_player_color_keyword
 enumerator	-::k_ability_icon_count	include/game/recruit_dialog.h	-	keep	ends the list: how many there are, for arrays and loops
-enumerator	t_recruit_dialog::t_result::k_result_buy	include/game/recruit_dialog.h	text: buy		
-enumerator	t_recruit_dialog::t_result::k_result_cancel	include/game/recruit_dialog.h	text: cancel		
+enumerator	t_recruit_dialog::t_result::k_result_buy	include/game/recruit_dialog.h	text: buy	keep	purchase_clicked(), when at least one creature is chosen; the callers in the dwelling, the castle and the town create the creatures
+enumerator	t_recruit_dialog::t_result::k_result_cancel	include/game/recruit_dialog.h	text: cancel	keep	cancel_clicked(), and purchase_clicked() for no creature; the callers ask for it
 enumerator	t_scaled_adventure_map_drawer::t_scale::k_scale_1	include/game/scaled_adventure_map_drawer.h	-	keep	get_factor gives 1
 enumerator	t_scaled_adventure_map_drawer::t_scale::k_scale_16	include/game/scaled_adventure_map_drawer.h	-	keep	get_factor gives 16
 enumerator	t_scaled_adventure_map_drawer::t_scale::k_scale_2	include/game/scaled_adventure_map_drawer.h	-	keep	get_factor gives 2
@@ -3015,10 +3015,10 @@ enumerator	t_school_subtype::k_school_of_war_subtype	include/game/school_subtype
 enumerator	t_school_subtype::k_war_college_subtype	include/game/school_subtype.h	-	keep	the keyword "war_college" of the table in get_school_properties; the class t_war_college registers itself for it
 enumerator	t_school_subtype::k_war_institute_subtype	include/game/school_subtype.h	-	keep	the keyword "war_institute" of the table in get_school_properties; the class t_war_institute registers itself for it
 enumerator	t_school_subtype::k_witch_hut_subtype	include/game/school_subtype.h	-	keep	the keyword "witchs_hut" of the table in get_school_properties; the class t_witch_hut registers itself for it
-enumerator	t_resolution::k_game_graphics_mode_count	include/game/screen_resolution.h	-		
-enumerator	t_resolution::k_high_resolution	include/game/screen_resolution.h	-		
-enumerator	t_resolution::k_low_resolution	include/game/screen_resolution.h	-		
-enumerator	t_resolution::k_medium_resolution	include/game/screen_resolution.h	-		
+enumerator	t_resolution::k_game_graphics_mode_count	include/game/screen_resolution.h	-	keep	the length of the proven table g_game_graphics_modes
+enumerator	t_resolution::k_high_resolution	include/game/screen_resolution.h	-	keep	the place of 1280 x 1024 in g_game_graphics_modes; the third box of the options asks for it
+enumerator	t_resolution::k_low_resolution	include/game/screen_resolution.h	-	keep	the place of 800 x 600 in g_game_graphics_modes; the box "800_600" of the options asks for it
+enumerator	t_resolution::k_medium_resolution	include/game/screen_resolution.h	-	keep	the place of 1024 x 768 in g_game_graphics_modes; the box "1024_768" of the options asks for it
 enumerator	t_script_action_type::k_script_action_type_count	include/game/script_action_type.h	-	keep	the number of the values in front of it
 enumerator	t_script_action_type::k_script_build_building	include/game/script_action_type.h	-	keep	the campaign editor has the key "script_action_build_building_str" for it
 enumerator	t_script_action_type::k_script_change_owner	include/game/script_action_type.h	text: change_owner	keep	the campaign editor has the key "script_action_change_owner_str" for it
@@ -3105,7 +3105,7 @@ enumerator	t_script_boolean_expression_type::k_script_boolean_hero_is_dead	inclu
 enumerator	t_script_boolean_expression_type::k_script_boolean_hero_is_imprisoned	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_boolean_hero_is_imprisoned_str" for it
 enumerator	t_script_boolean_expression_type::k_script_boolean_less_than	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_boolean_less_than_str" for it
 enumerator	t_script_boolean_expression_type::k_script_boolean_less_than_or_equals	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_boolean_less_than_or_equals_str" for it
-enumerator	t_script_boolean_expression_type::k_script_boolean_none	include/game/script_expression_type.h	text: none		
+enumerator	t_script_boolean_expression_type::k_script_boolean_none	include/game/script_expression_type.h	text: none	keep	get_script_boolean_expression_type() gives it for a keyword that the list does not have
 enumerator	t_script_boolean_expression_type::k_script_boolean_not	include/game/script_expression_type.h	text: not	keep	the campaign editor has the key "script_boolean_not_str" for it
 enumerator	t_script_boolean_expression_type::k_script_boolean_or	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_boolean_or_str" for it
 enumerator	t_script_boolean_expression_type::k_script_boolean_player_is_alignment	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_boolean_player_is_alignment_str" for it
@@ -3129,7 +3129,7 @@ enumerator	t_script_numeric_expression_type::k_script_numeric_material_quantity	
 enumerator	t_script_numeric_expression_type::k_script_numeric_minus	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_numeric_minus_str" for it
 enumerator	t_script_numeric_expression_type::k_script_numeric_month	include/game/script_expression_type.h	text: month	keep	the campaign editor has the key "script_numeric_month_str" for it
 enumerator	t_script_numeric_expression_type::k_script_numeric_negate	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_numeric_negate_str" for it
-enumerator	t_script_numeric_expression_type::k_script_numeric_none	include/game/script_expression_type.h	text: none		
+enumerator	t_script_numeric_expression_type::k_script_numeric_none	include/game/script_expression_type.h	text: none	keep	get_script_numeric_expression_type() gives it for a keyword that the list does not have
 enumerator	t_script_numeric_expression_type::k_script_numeric_player_number	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_numeric_player_number_str" for it
 enumerator	t_script_numeric_expression_type::k_script_numeric_plus	include/game/script_expression_type.h	-	keep	the campaign editor has the key "script_numeric_plus_str" for it
 enumerator	t_script_numeric_expression_type::k_script_numeric_random	include/game/script_expression_type.h	text: random	keep	the campaign editor has the key "script_numeric_random_str" for it
@@ -3465,8 +3465,8 @@ enumerator	-::k_spells_per_page	include/game/spellbook_window.h	-	keep	so many e
 enumerator	t_spellbook_window::t_open_mode::k_open_adventure_spells	include/game/spellbook_window.h	-	keep	which spells the window offers when it opens: all, those for a combat, those for the adventure map
 enumerator	t_spellbook_window::t_open_mode::k_open_all_spells	include/game/spellbook_window.h	-	keep	which spells the window offers when it opens: all, those for a combat, those for the adventure map
 enumerator	t_spellbook_window::t_open_mode::k_open_combat_spells	include/game/spellbook_window.h	-	keep	which spells the window offers when it opens: all, those for a combat, those for the adventure map
-enumerator	t_spellbook_window::t_result::k_result_cast	include/game/spellbook_window.h	text: cast		
-enumerator	t_spellbook_window::t_result::k_result_close	include/game/spellbook_window.h	text: close		
+enumerator	t_spellbook_window::t_result::k_result_cast	include/game/spellbook_window.h	text: cast	keep	cast_spell_click(), which keeps the spell
+enumerator	t_spellbook_window::t_result::k_result_close	include/game/spellbook_window.h	text: close	keep	close_click() and close_dialog(); the callers on the map, of an army and of the kingdom overview ask for it and cast nothing
 enumerator	t_spellbook_window::t_tab::k_tab_adventure	include/game/spellbook_window.h	text: adventure	keep	the tab with the button and the hot key of that name
 enumerator	t_spellbook_window::t_tab::k_tab_all	include/game/spellbook_window.h	text: all	keep	the tab with the button and the hot key of that name
 enumerator	t_spellbook_window::t_tab::k_tab_blessings	include/game/spellbook_window.h	text: blessings	keep	the tab with the button and the hot key of that name
@@ -3514,9 +3514,9 @@ enumerator	t_stat_type::k_stat_type_count	include/game/stat_type.h	-	native	the 
 enumerator	t_stat_type::k_stat_unknown_15	include/game/stat_type.h	-	unresolved	nothing gives a bonus of this type and nothing asks for one. Settled by a program or a table that uses the number
 enumerator	t_stat_type::k_stat_unknown_3	include/game/stat_type.h	-	unresolved	nothing gives a bonus of this type and nothing asks for one. Settled by a program or a table that uses the number
 enumerator	t_stat_type::k_stat_volcanic_mastery	include/game/stat_type.h	-	keep	k_terrain_masteries has it for that terrain
-enumerator	t_string_table::t_column::k_column_count	include/game/string_table.h	-		
-enumerator	t_string_table::t_column::k_column_key	include/game/string_table.h	-		
-enumerator	t_string_table::t_column::k_column_text	include/game/string_table.h	text: text		
+enumerator	t_string_table::t_column::k_column_count	include/game/string_table.h	-	keep	insert() makes a row of so many cells, and is_table_entry() asks for as many
+enumerator	t_string_table::t_column::k_column_key	include/game/string_table.h	-	keep	do_find(key) compares it, and the index has its order
+enumerator	t_string_table::t_column::k_column_text	include/game/string_table.h	text: text	keep	insert() puts its value there; the text that belongs to the key
 enumerator	t_old_terrain_type::k_old_terrain_count	include/game/terrain.h	-	native	The assert "old_type >= 0 && old_type < k_old_terrain_count" of the debug map, whole by its length and checksum
 enumerator	t_road_type::k_road_cobblestone	include/game/terrain.h	-	keep	The textures of this road are "road.cobblestone"
 enumerator	t_road_type::k_road_dirt	include/game/terrain.h	text: dirt	keep	The textures of this road are "road.dirt"
@@ -3526,24 +3526,24 @@ enumerator	t_rock_terrain_type::k_rock_cave	include/game/terrain.h	text: cave	ke
 enumerator	t_rock_terrain_type::k_rock_none	include/game/terrain.h	text: none	keep	Its name is the text "rock.none.terrain"
 enumerator	t_rock_terrain_type::k_rock_stone	include/game/terrain.h	text: stone	keep	Its name is the text "rock.Stone.terrain"
 enumerator	t_rock_terrain_type::k_rock_terrain_type_count	include/game/terrain.h	-	native	The assert "new_rock_terrain_type >= 0 && new_rock_terrain_type < k_rock_terrain_type_count" of the debug map, whole by its length and checksum
-enumerator	t_terrain_subtype::k_dirt_mossy	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_dirt_plain	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_grass_dry	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_grass_lush	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_rough_rocky	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_rough_sun_baked	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_sand_beach	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_sand_desert	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_snow_ice	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_snow_plain	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_subterranean_dirt	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_subterranean_rock	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_swamp_deep	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_swamp_shallow	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_volcanic_cool	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_volcanic_hot	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_water_deep	include/game/terrain_subtype.h	-		
-enumerator	t_terrain_subtype::k_water_shallow	include/game/terrain_subtype.h	-		
+enumerator	t_terrain_subtype::k_dirt_mossy	include/game/terrain_subtype.h	-	keep	the name "dirt_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_dirt_plain	include/game/terrain_subtype.h	-	keep	the name "dirt_1" of terrain.cpp, whose text is "Dirt" alone; the word for the look without moss is ours
+enumerator	t_terrain_subtype::k_grass_dry	include/game/terrain_subtype.h	-	keep	the name "grass_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_grass_lush	include/game/terrain_subtype.h	-	keep	the name "grass_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_rough_rocky	include/game/terrain_subtype.h	-	keep	the name "rough_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_rough_sun_baked	include/game/terrain_subtype.h	-	keep	the name "rough_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_sand_beach	include/game/terrain_subtype.h	-	keep	the name "sand_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_sand_desert	include/game/terrain_subtype.h	-	keep	the name "sand_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_snow_ice	include/game/terrain_subtype.h	-	keep	the name "snow_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_snow_plain	include/game/terrain_subtype.h	-	keep	the name "snow_1" of terrain.cpp, whose text is "Snow" alone; the word for the look without ice is ours
+enumerator	t_terrain_subtype::k_subterranean_dirt	include/game/terrain_subtype.h	-	keep	the name "subterranean_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_subterranean_rock	include/game/terrain_subtype.h	-	keep	the name "subterranean_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_swamp_deep	include/game/terrain_subtype.h	-	keep	the name "swamp_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_swamp_shallow	include/game/terrain_subtype.h	-	keep	the name "swamp_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_volcanic_cool	include/game/terrain_subtype.h	-	keep	the name "volcanic_2" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_volcanic_hot	include/game/terrain_subtype.h	-	keep	the name "volcanic_1" of terrain.cpp, whose text in the game has the word
+enumerator	t_terrain_subtype::k_water_deep	include/game/terrain_subtype.h	-	keep	the name "water_2" of terrain.cpp, "Water, Deep" in the game
+enumerator	t_terrain_subtype::k_water_shallow	include/game/terrain_subtype.h	-	keep	the name "water_1" of terrain.cpp, "Water, Shallow" in the game
 enumerator	t_terrain_type::k_terrain_count	include/game/terrain_type.h	-	native	The assert "terrain >= 0 && terrain < k_terrain_count" of the debug map, whole by its length and checksum
 enumerator	t_terrain_type::k_terrain_dirt	include/game/terrain_type.h	text: dirt	keep	The word of the game's tables at this place is "dirt"
 enumerator	t_terrain_type::k_terrain_grass	include/game/terrain_type.h	text: grass	keep	The word of the game's tables at this place is "grass"
@@ -3567,9 +3567,9 @@ enumerator	t_terrain_type::k_terrain_water	include/game/terrain_type.h	text: wat
 enumerator	t_justification::k_justify_center	include/game/text_window.h	-	keep	set_center_horizontal() of the debug map sets it; get_row_start() puts the row into the middle
 enumerator	t_justification::k_justify_left	include/game/text_window.h	text: left	keep	what set_right_justified( false ) and set_center_horizontal( false ) leave: the row begins at the left
 enumerator	t_justification::k_justify_right	include/game/text_window.h	text: right	keep	set_right_justified() of the debug map sets it
-enumerator	-::k_army_count	include/game/town.h	-		
-enumerator	-::k_garrison	include/game/town.h	text: garrison		
-enumerator	-::k_visiting_army	include/game/town.h	-		
+enumerator	-::k_army_count	include/game/town.h	-	keep	the length of these arrays
+enumerator	-::k_garrison	include/game/town.h	text: garrison	keep	the first place of the arrays in visit_single_use(), visit_booster(), check_for_grail() and choose_lord(): the town itself, whose creatures are its garrison
+enumerator	-::k_visiting_army	include/game/town.h	-	keep	the second place of these arrays: the creatures of the army that visits the town, NULL without one
 enumerator	t_town_building::k_building_abbey	include/game/town_building.h	-	keep	the keyword of the table of buildings for the town that has it
 enumerator	t_town_building::k_building_academy	include/game/town_building.h	-	keep	the keyword of the table of buildings for the town that has it
 enumerator	t_town_building::k_building_arena	include/game/town_building.h	-	keep	the keyword of the table of buildings for the town that has it
@@ -3620,7 +3620,7 @@ enumerator	t_town_image_level::k_town_image_citadel	include/game/town_image_leve
 enumerator	t_town_image_level::k_town_image_fort	include/game/town_image_level.h	text: fort	keep	the keyword "fort" of the data
 enumerator	t_town_image_level::k_town_image_level_count	include/game/town_image_level.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	t_town_image_level::k_town_image_village	include/game/town_image_level.h	text: village	keep	the keyword "village" of the data
-enumerator	-::k_no_town	include/game/town_list_window.h	-		
+enumerator	-::k_no_town	include/game/town_list_window.h	-	keep	m_selected in the constructor, after set_town_list() and when the selected town goes: no line has it
 enumerator	t_town_scriptable_event::k_town_event_begin_combat	include/game/town_scriptable_event.h	-	keep	the campaign editor has the key "town_event_begin_combat_str" for it
 enumerator	t_town_scriptable_event::k_town_event_entered	include/game/town_scriptable_event.h	-	keep	the campaign editor has the key "town_event_entered_str" for it
 enumerator	t_town_scriptable_event::k_town_event_lose_combat	include/game/town_scriptable_event.h	-	keep	the campaign editor has the key "town_event_lose_combat_str" for it
@@ -3636,23 +3636,23 @@ enumerator	t_town_type::k_town_none	include/game/town_type.h	text: none	keep	the
 enumerator	t_town_type::k_town_order	include/game/town_type.h	text: order	keep	the keyword "order" of the data
 enumerator	t_town_type::k_town_type_count	include/game/town_type.h	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::k_dwelling_icon_count	include/game/town_window.h	-	keep	the length of m_dwelling_icons; the layers "dwelling_1" to "dwelling_6"
-enumerator	t_transition_coordinate_column::k_transition_column_code	include/game/transition_coordinates.h	-		
-enumerator	t_transition_coordinate_column::k_transition_column_left	include/game/transition_coordinates.h	text: left		
-enumerator	t_transition_coordinate_column::k_transition_column_top	include/game/transition_coordinates.h	text: top		
-enumerator	t_treasure_chest_window::t_result::k_result_experience	include/game/treasure_chest_window.h	text: experience		
-enumerator	t_treasure_chest_window::t_result::k_result_gold	include/game/treasure_chest_window.h	text: gold		
-enumerator	t_treasure_subtype::k_mages_chest_subtype	include/game/treasure_subtype.h	-		
-enumerator	t_treasure_subtype::k_sea_chest_subtype	include/game/treasure_subtype.h	-		
-enumerator	t_treasure_subtype::k_travelers_backpack_subtype	include/game/treasure_subtype.h	-		
-enumerator	t_treasure_subtype::k_treasure_chest_subtype	include/game/treasure_subtype.h	-		
+enumerator	t_transition_coordinate_column::k_transition_column_code	include/game/transition_coordinates.h	-	keep	initialize_transition_ids() translates it with the proven translate_transition_code()
+enumerator	t_transition_coordinate_column::k_transition_column_left	include/game/transition_coordinates.h	text: left	keep	the column of the mask's corner in the picture; initialize_transition_ids() stops at one below 0
+enumerator	t_transition_coordinate_column::k_transition_column_top	include/game/transition_coordinates.h	text: top	keep	the row of the mask's corner in the picture. The game never reads it
+enumerator	t_treasure_chest_window::t_result::k_result_experience	include/game/treasure_chest_window.h	text: experience	keep	exp_change(), when the button "experience" is pressed; t_adv_treasure_chest gives the heroes the experience
+enumerator	t_treasure_chest_window::t_result::k_result_gold	include/game/treasure_chest_window.h	text: gold	keep	gold_change(), when the other button is pressed; t_adv_treasure_chest gives the player the gold
+enumerator	t_treasure_subtype::k_mages_chest_subtype	include/game/treasure_subtype.h	-	keep	the keyword "mages_chest" of get_treasure_properties(); t_adv_mages_chest is registered for it
+enumerator	t_treasure_subtype::k_sea_chest_subtype	include/game/treasure_subtype.h	-	keep	the keyword "sea_chest" of get_treasure_properties(); t_adv_sea_chest is registered for it
+enumerator	t_treasure_subtype::k_travelers_backpack_subtype	include/game/treasure_subtype.h	-	keep	the keyword "travelers_backpack" of get_treasure_properties(); t_adv_travelers_backpack is registered for it
+enumerator	t_treasure_subtype::k_treasure_chest_subtype	include/game/treasure_subtype.h	-	keep	the keyword "treasure_chest" of get_treasure_properties(); t_adv_treasure_chest is registered for it
 enumerator	t_two_way_facing::k_facing_left	include/game/two_way_facing.h	-	keep	the word "left" of the table of types
 enumerator	t_two_way_facing::k_facing_right	include/game/two_way_facing.h	-	keep	the word "right" of the table of types
 enumerator	t_two_way_facing::k_two_way_facing_count	include/game/two_way_facing.h	-	keep	the length of the tables by direction
 enumerator	t_window::t_transparency::k_invisible	include/game/window.h	-	keep	paints nothing itself: get_child() finds its children only, and it covers nothing
 enumerator	t_window::t_transparency::k_opaque	include/game/window.h	-	keep	covers what lies behind it: set_visible_regions() takes its place out of the list for the others
 enumerator	t_window::t_transparency::k_transparent	include/game/window.h	text: transparent	keep	what lies behind it is painted with it: set_visible_regions() adds its place to the list of these windows
-enumerator	t_window_background::t_result::k_result_cancel	include/game/window_background.h	text: cancel		
-enumerator	t_window_background::t_result::k_result_ok	include/game/window_background.h	-		
+enumerator	t_window_background::t_result::k_result_cancel	include/game/window_background.h	text: cancel	keep	add_close_button() here and in t_basic_dialog gives the button with it the key Escape; add_cancel_button() makes one
+enumerator	t_window_background::t_result::k_result_ok	include/game/window_background.h	-	keep	add_close_button() here and in t_basic_dialog gives the button with it the key Enter; add_ok_button() makes one
 enumerator	-::k_block_size	src/game/abstract_adventure_map.cpp	-	keep	the rows and columns of a t_block of view cells
 enumerator	-::k_level_1_mask	src/game/abstract_adventure_map.cpp	-	keep	takes the index inside of a block of the first level
 enumerator	-::k_level_1_shift	src/game/abstract_adventure_map.cpp	-	keep	the size of a block of the first level as a power of 2
@@ -3673,40 +3673,40 @@ enumerator	-::t_pathfinder_type::k_winter_lodge	src/game/adv_move_booster.cpp	te
 enumerator	-::t_adv_object_image_type::k_image_type_count	src/game/adv_object_model.cpp	-	keep	the number of the values in front of it
 enumerator	-::t_adv_object_image_type::k_overlay_image	src/game/adv_object_model.cpp	-	keep	a t_overlay_adv_object_image_24 reads the picture
 enumerator	-::t_adv_object_image_type::k_underlay_image	src/game/adv_object_model.cpp	-	keep	a t_underlay_adv_object_image_24 reads the picture
-enumerator	-::t_string_column::k_column_keyword	src/game/adv_object_strings.cpp	-		
-enumerator	-::t_string_column::k_column_major_subtype	src/game/adv_object_strings.cpp	-		
-enumerator	-::t_string_column::k_column_minor_subtype	src/game/adv_object_strings.cpp	-		
-enumerator	-::t_string_column::k_column_text	src/game/adv_object_strings.cpp	text: text		
-enumerator	-::t_string_column::k_column_type	src/game/adv_object_strings.cpp	-		
+enumerator	-::t_string_column::k_column_keyword	src/game/adv_object_strings.cpp	-	keep	the fourth cell; the texts are kept by it, "Name" or "Initial"
+enumerator	-::t_string_column::k_column_major_subtype	src/game/adv_object_strings.cpp	-	keep	the second cell; add() gets it as the major subtype
+enumerator	-::t_string_column::k_column_minor_subtype	src/game/adv_object_strings.cpp	-	keep	the third cell; add() gets it as the minor subtype
+enumerator	-::t_string_column::k_column_text	src/game/adv_object_strings.cpp	text: text	keep	the last cell, the text that get_text() gives
+enumerator	-::t_string_column::k_column_type	src/game/adv_object_strings.cpp	-	keep	the first cell of a row of "Adventure Object", which get_adv_object_type() takes
 enumerator	t_temple_result::k_temple_empty	src/game/adv_temple.cpp	text: empty	keep	the text "help.pray.empty"
 enumerator	t_temple_result::k_temple_negative	src/game/adv_temple.cpp	-	keep	the text "help.pray.negative"
 enumerator	t_temple_result::k_temple_positive	src/game/adv_temple.cpp	-	keep	the text "help.pray.positive"
 enumerator	t_temple_result::k_temple_some	src/game/adv_temple.cpp	-	keep	the text "help.pray.some"
 enumerator	-::k_distance	src/game/adventure_enemy_marker.cpp	-	keep	mark_enemy goes no more than two cells from the enemy
 enumerator	-::k_size	src/game/adventure_enemy_marker.cpp	text: size	keep	the side of local_map, two cells to each side
-enumerator	t_creature_cheat_column::k_creature_cheat_command	src/game/adventure_frame.cpp	-		
-enumerator	t_creature_cheat_column::k_creature_cheat_type	src/game/adventure_frame.cpp	-		
-enumerator	-::t_artifact_column::k_column_allowed_by_default	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_cost	src/game/artifact_properties.cpp	text: cost		
-enumerator	-::t_artifact_column::k_column_file	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_help_text	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_history_text	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_keyword	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_level	src/game/artifact_properties.cpp	text: level		
-enumerator	-::t_artifact_column::k_column_name	src/game/artifact_properties.cpp	text: name		
-enumerator	-::t_artifact_column::k_column_name_with_article	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_pickup_text	src/game/artifact_properties.cpp	-		
-enumerator	-::t_artifact_column::k_column_slot	src/game/artifact_properties.cpp	-		
+enumerator	t_creature_cheat_column::k_creature_cheat_command	src/game/adventure_frame.cpp	-	keep	a t_cheat_command; create_creature_cheat() compares it with the command of the menu
+enumerator	t_creature_cheat_column::k_creature_cheat_type	src/game/adventure_frame.cpp	-	keep	a t_creature_type, the creature that the command creates
+enumerator	-::t_artifact_column::k_column_allowed_by_default	src/game/artifact_properties.cpp	-	keep	a mark there says that a map allows the artifact without being asked
+enumerator	-::t_artifact_column::k_column_cost	src/game/artifact_properties.cpp	text: cost	keep	the cell becomes the cost
+enumerator	-::t_artifact_column::k_column_file	src/game/artifact_properties.cpp	-	keep	read_file_id() takes the cell: which file has the pictures
+enumerator	-::t_artifact_column::k_column_help_text	src/game/artifact_properties.cpp	-	keep	the cell becomes help_text
+enumerator	-::t_artifact_column::k_column_history_text	src/game/artifact_properties.cpp	-	keep	the cell becomes history_text, which the game never shows
+enumerator	-::t_artifact_column::k_column_keyword	src/game/artifact_properties.cpp	-	keep	get_artifact_type() takes the cell
+enumerator	-::t_artifact_column::k_column_level	src/game/artifact_properties.cpp	text: level	keep	get_artifact_level() takes the cell
+enumerator	-::t_artifact_column::k_column_name	src/game/artifact_properties.cpp	text: name	keep	the cell becomes name
+enumerator	-::t_artifact_column::k_column_name_with_article	src/game/artifact_properties.cpp	-	keep	the cell becomes name_with_article
+enumerator	-::t_artifact_column::k_column_pickup_text	src/game/artifact_properties.cpp	-	keep	the cell becomes pickup_text, which the finder of the artifact reads
+enumerator	-::t_artifact_column::k_column_slot	src/game/artifact_properties.cpp	-	keep	get_artifact_slot() takes the cell
 enumerator	-::t_artifact_file::k_file_armor	src/game/artifact_properties.cpp	text: armor	keep	the word in the column "File" of the table of the artifacts, and part of the resource name
 enumerator	-::t_artifact_file::k_file_count	src/game/artifact_properties.cpp	-	keep	the number of the values in front of it
 enumerator	-::t_artifact_file::k_file_item	src/game/artifact_properties.cpp	text: item	keep	the word in the column "File" of the table of the artifacts, and part of the resource name
 enumerator	-::t_artifact_file::k_file_none	src/game/artifact_properties.cpp	text: none	keep	an artifact without a file, in front of the first one
 enumerator	-::t_artifact_file::k_file_special	src/game/artifact_properties.cpp	text: special	keep	the word in the column "File" of the table of the artifacts, and part of the resource name
 enumerator	-::t_artifact_file::k_file_weapon	src/game/artifact_properties.cpp	text: weapon	keep	the word in the column "File" of the table of the artifacts, and part of the resource name
-enumerator	-::t_block_opacity::k_block_clear	src/game/bitmap_layer.cpp	-		
-enumerator	-::t_block_opacity::k_block_keyed	src/game/bitmap_layer.cpp	-		
-enumerator	-::t_block_opacity::k_block_mixed	src/game/bitmap_layer.cpp	-		
-enumerator	-::t_block_opacity::k_block_solid	src/game/bitmap_layer.cpp	-		
+enumerator	-::t_block_opacity::k_block_clear	src/game/bitmap_layer.cpp	-	keep	all opacities of the block are 0; draw() skips it
+enumerator	-::t_block_opacity::k_block_keyed	src/game/bitmap_layer.cpp	-	keep	the block has both and nothing between; one draw() copies all but k_transparent_pixel
+enumerator	-::t_block_opacity::k_block_mixed	src/game/bitmap_layer.cpp	-	keep	the block has an opacity between; draw() mixes each pixel
+enumerator	-::t_block_opacity::k_block_solid	src/game/bitmap_layer.cpp	-	keep	all opacities of the block are k_opaque_alpha; draw() copies it
 enumerator	-::t_button_state::k_button_state_count	src/game/buy_building_window.cpp	-	keep	ends the list: how many there are, for arrays and loops
 enumerator	-::t_button_state::k_state_available	src/game/buy_building_window.cpp	-	keep	the helps "green_bar", "gold_bar", "gray_bar", "red_bar_owner", "red_bar_x" and "red_bar_$"
 enumerator	-::t_button_state::k_state_built	src/game/buy_building_window.cpp	-	keep	the helps "green_bar", "gold_bar", "gray_bar", "red_bar_owner", "red_bar_x" and "red_bar_$"
@@ -3718,19 +3718,19 @@ enumerator	-::t_button_state::k_state_too_expensive	src/game/buy_building_window
 enumerator	-::t_compare::k_equal	src/game/caravan_set.cpp	text: equal	keep	the four comparisons of the debug map give it for equal ones
 enumerator	-::t_compare::k_greater	src/game/caravan_set.cpp	-	keep	the four comparisons of the debug map give it if the left one comes later
 enumerator	-::t_compare::k_less	src/game/caravan_set.cpp	-	keep	the four comparisons of the debug map give it if the left one comes first
-enumerator	t_gate_state::k_gate_destroyed	src/game/castle_gate.cpp	text: destroyed		
-enumerator	t_gate_state::k_gate_heavy_damage	src/game/castle_gate.cpp	text: heavy_damage		
-enumerator	t_gate_state::k_gate_intact	src/game/castle_gate.cpp	text: intact		
-enumerator	t_gate_state::k_gate_light_damage	src/game/castle_gate.cpp	text: light_damage		
-enumerator	-::t_grid_color_column::k_alpha_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_grid_color_column::k_even_squares_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_grid_color_column::k_odd_squares_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_grid_color_column::k_terrain_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_square_column::k_blue_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_square_column::k_green_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_square_column::k_red_column	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_square_column::k_square_column_count	src/game/combat_grid_colors.cpp	-		
-enumerator	-::t_square_column::k_transparent_column	src/game/combat_grid_colors.cpp	-		
+enumerator	t_gate_state::k_gate_destroyed	src/game/castle_gate.cpp	text: destroyed	keep	the keyword "destroyed"; apply_damage() starts the animation k_gate_animation_destroy for it
+enumerator	t_gate_state::k_gate_heavy_damage	src/game/castle_gate.cpp	text: heavy_damage	keep	the keyword "heavy_damage"; apply_damage() computes it from the hit points
+enumerator	t_gate_state::k_gate_intact	src/game/castle_gate.cpp	text: intact	keep	the keyword "intact", the whole gate
+enumerator	t_gate_state::k_gate_light_damage	src/game/castle_gate.cpp	text: light_damage	keep	the keyword "light_damage"; apply_damage() computes it from the hit points
+enumerator	-::t_grid_color_column::k_alpha_column	src/game/combat_grid_colors.cpp	-	keep	the cell becomes alpha
+enumerator	-::t_grid_color_column::k_even_squares_column	src/game/combat_grid_colors.cpp	-	keep	where the four cells of the group "Even Squares" begin
+enumerator	-::t_grid_color_column::k_odd_squares_column	src/game/combat_grid_colors.cpp	-	keep	where the four cells of the group "Odd Squares" begin
+enumerator	-::t_grid_color_column::k_terrain_column	src/game/combat_grid_colors.cpp	-	keep	get_terrain_type() takes the cell, or it is the word for a bridge
+enumerator	-::t_square_column::k_blue_column	src/game/combat_grid_colors.cpp	-	keep	the third number for convert_to_16_bit()
+enumerator	-::t_square_column::k_green_column	src/game/combat_grid_colors.cpp	-	keep	the second number for convert_to_16_bit()
+enumerator	-::t_square_column::k_red_column	src/game/combat_grid_colors.cpp	-	keep	the first number for convert_to_16_bit()
+enumerator	-::t_square_column::k_square_column_count	src/game/combat_grid_colors.cpp	-	keep	so far lies the second group behind the first
+enumerator	-::t_square_column::k_transparent_column	src/game/combat_grid_colors.cpp	-	keep	a yes there makes the color transparent
 enumerator	-::t_frequency_type::k_frequency_common	src/game/combat_obstacle_placer.cpp	text: common	keep	the keyword "common" of the table
 enumerator	-::t_frequency_type::k_frequency_count	src/game/combat_obstacle_placer.cpp	-	keep	the length of the three tables of weights
 enumerator	-::t_frequency_type::k_frequency_never	src/game/combat_obstacle_placer.cpp	text: never	keep	the keyword "never" of the table
@@ -3738,8 +3738,8 @@ enumerator	-::t_frequency_type::k_frequency_none	src/game/combat_obstacle_placer
 enumerator	-::t_frequency_type::k_frequency_rare	src/game/combat_obstacle_placer.cpp	text: rare	keep	the keyword "rare" of the table
 enumerator	-::t_frequency_type::k_frequency_seldom	src/game/combat_obstacle_placer.cpp	text: seldom	keep	the keyword "seldom" of the table
 enumerator	-::t_frequency_type::k_frequency_usually	src/game/combat_obstacle_placer.cpp	text: usually	keep	the keyword "usually" of the table
-enumerator	-::t_weight_column::k_column_section	src/game/combat_obstacle_placer.cpp	-		
-enumerator	-::t_weight_column::k_column_type	src/game/combat_obstacle_placer.cpp	-		
+enumerator	-::t_weight_column::k_column_section	src/game/combat_obstacle_placer.cpp	-	keep	read_weights() compares the cell with k_section_keywords
+enumerator	-::t_weight_column::k_column_type	src/game/combat_obstacle_placer.cpp	-	keep	get_terrain_type() or get_obstacle_type() takes the cell, by the section
 enumerator	t_weight_section::k_section_adjacent	src/game/combat_obstacle_placer.cpp	text: adjacent	keep	the keyword "adjacent" of the table
 enumerator	t_weight_section::k_section_count	src/game/combat_obstacle_placer.cpp	-	keep	the number of sections that read_weights compares
 enumerator	t_weight_section::k_section_overlap	src/game/combat_obstacle_placer.cpp	text: overlap	keep	the keyword "overlap" of the table
@@ -3754,15 +3754,15 @@ enumerator	-::k_extra_field	src/game/compressed_filter.cpp	-	keep	EXTRA_FIELD of
 enumerator	-::k_head_crc	src/game/compressed_filter.cpp	-	keep	HEAD_CRC of gzio.c of zlib, 0x02
 enumerator	-::k_original_name	src/game/compressed_filter.cpp	-	keep	ORIG_NAME of gzio.c of zlib, 0x08
 enumerator	-::k_reserved	src/game/compressed_filter.cpp	-	keep	RESERVED of gzio.c of zlib, 0xe0
-enumerator	-::t_ability_column::k_column_help_text	src/game/creature_ability_properties.cpp	-		
-enumerator	-::t_ability_column::k_column_keyword	src/game/creature_ability_properties.cpp	-		
-enumerator	-::t_ability_column::k_column_name	src/game/creature_ability_properties.cpp	text: name		
-enumerator	-::k_saved_stack_type_creatures	src/game/creature_array.cpp	text: creatures		
-enumerator	-::k_saved_stack_type_hero	src/game/creature_array.cpp	-		
-enumerator	-::k_saved_stack_type_none	src/game/creature_array.cpp	text: none		
-enumerator	-::k_stack_type_creatures	src/game/creature_array.cpp	text: creatures		
-enumerator	-::k_stack_type_hero	src/game/creature_array.cpp	-		
-enumerator	-::k_stack_type_none	src/game/creature_array.cpp	text: none		
+enumerator	-::t_ability_column::k_column_help_text	src/game/creature_ability_properties.cpp	-	keep	the cell becomes help
+enumerator	-::t_ability_column::k_column_keyword	src/game/creature_ability_properties.cpp	-	keep	k_ability_map finds the ability by the cell
+enumerator	-::t_ability_column::k_column_name	src/game/creature_ability_properties.cpp	text: name	keep	the cell becomes name
+enumerator	-::k_saved_stack_type_creatures	src/game/creature_array.cpp	text: creatures	keep	t_creature_array::write puts it in front of a creature; read_version() makes a t_creature
+enumerator	-::k_saved_stack_type_hero	src/game/creature_array.cpp	-	keep	t_creature_array::write puts it in front of a hero; read_version() makes a t_hero
+enumerator	-::k_saved_stack_type_none	src/game/creature_array.cpp	text: none	keep	t_creature_array::write puts it for a place without creature and hero; read_version() makes an empty t_creature_stack
+enumerator	-::k_stack_type_creatures	src/game/creature_array.cpp	text: creatures	keep	reconstruct_stack_from_map() makes a t_creature for it
+enumerator	-::k_stack_type_hero	src/game/creature_array.cpp	-	keep	reconstruct_stack_from_map() makes a t_hero for it
+enumerator	-::k_stack_type_none	src/game/creature_array.cpp	text: none	keep	reconstruct_stack_from_map() makes an empty t_creature_stack for it; the editor writes it for an empty place
 enumerator	-::k_column_added_artifacts	src/game/creature_bank.cpp	-	keep	the column "Artifacts" under the title "Added" of the table
 enumerator	-::k_column_added_materials	src/game/creature_bank.cpp	-	keep	the columns "Gold" to "Gems" under the title "Added" of the table
 enumerator	-::k_column_creatures	src/game/creature_bank.cpp	-	keep	the columns under the title "Monsters" of the table
@@ -3779,9 +3779,9 @@ enumerator	-::k_column_total	src/game/creature_bank.cpp	-	keep	the column "Total
 enumerator	-::k_column_treasures	src/game/creature_bank.cpp	-	keep	the column "Treasures" under the title "Artifact Maximums" of the table
 enumerator	-::k_columns_of_creature	src/game/creature_bank.cpp	-	keep	"Initial", "Per Day" and "keyword" of each creature under "Monsters"
 enumerator	-::k_creature_kinds	src/game/creature_bank.cpp	-	keep	the table has three groups of columns under "Monsters"
-enumerator	-::t_bank_creature_column::k_creature_column_initial	src/game/creature_bank.cpp	text: initial		
-enumerator	-::t_bank_creature_column::k_creature_column_keyword	src/game/creature_bank.cpp	-		
-enumerator	-::t_bank_creature_column::k_creature_column_per_day	src/game/creature_bank.cpp	text: per_day		
+enumerator	-::t_bank_creature_column::k_creature_column_initial	src/game/creature_bank.cpp	text: initial	keep	the cell becomes the number of creatures at the start
+enumerator	-::t_bank_creature_column::k_creature_column_keyword	src/game/creature_bank.cpp	-	keep	get_creature() takes the cell
+enumerator	-::t_bank_creature_column::k_creature_column_per_day	src/game/creature_bank.cpp	text: per_day	keep	the cell becomes the growth in a day
 enumerator	-::t_reward_artifact_type::k_reward_artifact_type_count	src/game/creature_bank.cpp	-	keep	the number of the values in front of it
 enumerator	-::t_reward_artifact_type::k_reward_item	src/game/creature_bank.cpp	text: item	keep	an artifact of k_artifact_item; its maximum stands in the column "Items"
 enumerator	-::t_reward_artifact_type::k_reward_major	src/game/creature_bank.cpp	text: major	keep	an artifact of k_artifact_major; its maximum stands in the column "Major"
@@ -3798,16 +3798,16 @@ enumerator	-::t_reward_artifact_type::k_reward_scroll_3	src/game/creature_bank.c
 enumerator	-::t_reward_artifact_type::k_reward_scroll_4	src/game/creature_bank.cpp	-	keep	a scroll with a spell of level 4; get_artifact_type() gives it
 enumerator	-::t_reward_artifact_type::k_reward_scroll_5	src/game/creature_bank.cpp	-	keep	a scroll with a spell of level 5; get_artifact_type() gives it
 enumerator	-::t_reward_artifact_type::k_reward_treasure	src/game/creature_bank.cpp	text: treasure	keep	an artifact of k_artifact_treasure; its maximum stands in the column "Treasures"
-enumerator	-::k_army_size_band	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_company	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_dozens	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_few	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_host	src/game/creature_traits.cpp	text: host		
-enumerator	-::k_army_size_hundreds	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_legion	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_scores	src/game/creature_traits.cpp	-		
-enumerator	-::k_army_size_several	src/game/creature_traits.cpp	text: several		
-enumerator	-::k_army_size_thousands	src/game/creature_traits.cpp	-		
+enumerator	-::k_army_size_band	src/game/creature_traits.cpp	-	keep	the row "band.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_company	src/game/creature_traits.cpp	-	keep	the row "company.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_dozens	src/game/creature_traits.cpp	-	keep	the row "dozens.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_few	src/game/creature_traits.cpp	-	keep	the row "few.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_host	src/game/creature_traits.cpp	text: host	keep	the row "host.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_hundreds	src/game/creature_traits.cpp	-	keep	the row "hundreds.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_legion	src/game/creature_traits.cpp	-	keep	the row "legion.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_scores	src/game/creature_traits.cpp	-	keep	the row "scores.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_several	src/game/creature_traits.cpp	text: several	keep	the row "several.creatures" of k_army_size_names, which get_army_size_name() takes
+enumerator	-::k_army_size_thousands	src/game/creature_traits.cpp	-	keep	the row "thousands.creatures" of k_army_size_names, which get_army_size_name() takes
 enumerator	-::t_creature_column::k_column_alignment	src/game/creature_traits.cpp	text: alignment	keep	the column "Alignment" of the table
 enumerator	-::t_creature_column::k_column_combat_movement	src/game/creature_traits.cpp	-	keep	the column "Move" of the table
 enumerator	-::t_creature_column::k_column_cost	src/game/creature_traits.cpp	text: cost	keep	the column "Gold to Gems" of the table
@@ -3830,14 +3830,14 @@ enumerator	-::t_creature_column::k_column_shots	src/game/creature_traits.cpp	tex
 enumerator	-::t_creature_column::k_column_speed	src/game/creature_traits.cpp	text: speed	keep	the column "Speed" of the table
 enumerator	-::t_creature_column::k_column_spell_points	src/game/creature_traits.cpp	text: spell_points	keep	the column "Spell Points" of the table
 enumerator	-::t_creature_column::k_column_spell_power	src/game/creature_traits.cpp	-	keep	the column "Spell Power" of the table
-enumerator	-::t_hero_column::k_column_allowed_by_default	src/game/default_heroes.cpp	-		
-enumerator	-::t_hero_column::k_column_archer_model	src/game/default_heroes.cpp	-		
-enumerator	-::t_hero_column::k_column_biography	src/game/default_heroes.cpp	text: biography		
-enumerator	-::t_hero_column::k_column_class	src/game/default_heroes.cpp	text: class		
-enumerator	-::t_hero_column::k_column_fighter_model	src/game/default_heroes.cpp	-		
-enumerator	-::t_hero_column::k_column_keyword	src/game/default_heroes.cpp	-		
-enumerator	-::t_hero_column::k_column_name	src/game/default_heroes.cpp	text: name		
-enumerator	-::t_hero_column::k_column_sex	src/game/default_heroes.cpp	-		
+enumerator	-::t_hero_column::k_column_allowed_by_default	src/game/default_heroes.cpp	-	keep	a mark there says that a map allows the hero without being asked
+enumerator	-::t_hero_column::k_column_archer_model	src/game/default_heroes.cpp	-	keep	the cell becomes ranged_model_name
+enumerator	-::t_hero_column::k_column_biography	src/game/default_heroes.cpp	text: biography	keep	the cell becomes the text
+enumerator	-::t_hero_column::k_column_class	src/game/default_heroes.cpp	text: class	keep	get_hero_class() takes the cell, or it is "generic"
+enumerator	-::t_hero_column::k_column_fighter_model	src/game/default_heroes.cpp	-	keep	the cell becomes model_name
+enumerator	-::t_hero_column::k_column_keyword	src/game/default_heroes.cpp	-	keep	the cell becomes the keyword of the biography
+enumerator	-::t_hero_column::k_column_name	src/game/default_heroes.cpp	text: name	keep	the cell becomes name
+enumerator	-::t_hero_column::k_column_sex	src/game/default_heroes.cpp	-	keep	"male" there makes a man of the hero
 enumerator	-::t_combat_cinematic_result::k_cinematic_both_lost	src/game/dialog_combat_results.cpp	-	keep	its row of bink_info_array has the film of that name
 enumerator	-::t_combat_cinematic_result::k_cinematic_capture_town	src/game/dialog_combat_results.cpp	-	keep	its row of bink_info_array has the film of that name
 enumerator	-::t_combat_cinematic_result::k_cinematic_count	src/game/dialog_combat_results.cpp	-	keep	the length of the table that the others index
@@ -3848,8 +3848,8 @@ enumerator	-::t_combat_cinematic_result::k_cinematic_surrender	src/game/dialog_c
 enumerator	-::t_combat_cinematic_result::k_cinematic_town_portal	src/game/dialog_combat_results.cpp	-	keep	its row of bink_info_array has the film of that name
 enumerator	-::t_combat_cinematic_result::k_cinematic_unused	src/game/dialog_combat_results.cpp	-	unresolved	no caller, and its row holds the films of the captured town. Settled by an older program that uses the first row
 enumerator	-::t_combat_cinematic_result::k_cinematic_win_battle	src/game/dialog_combat_results.cpp	-	keep	its row of bink_info_array has the film of that name
-enumerator	-::k_result_cancel	src/game/dialog_teleporter_entrance.cpp	text: cancel		
-enumerator	-::k_result_ok	src/game/dialog_teleporter_entrance.cpp	-		
+enumerator	-::k_result_cancel	src/game/dialog_teleporter_entrance.cpp	text: cancel	keep	close_click(), which chooses k_no_exit; nobody reads it, the callers take get_selected_exit()
+enumerator	-::k_result_ok	src/game/dialog_teleporter_entrance.cpp	-	keep	ok_click(), and init_dialog() when there is only one exit; nobody reads it, the callers take get_selected_exit()
 enumerator	-::t_icon_layer_id::k_icon_layer_army	src/game/dialog_view_world.cpp	text: army	keep	the layer "army" of icons.view_world
 enumerator	-::t_icon_layer_id::k_icon_layer_artifacts	src/game/dialog_view_world.cpp	text: artifacts	keep	the layer "artifacts" of icons.view_world
 enumerator	-::t_icon_layer_id::k_icon_layer_blue	src/game/dialog_view_world.cpp	text: blue	keep	the layer "blue" of icons.view_world
@@ -3882,19 +3882,19 @@ enumerator	t_estimated_outcome::k_outcome_even	src/game/estimate_outcome.cpp	-	k
 enumerator	t_estimated_outcome::k_outcome_loss	src/game/estimate_outcome.cpp	text: loss	keep	its row of k_text_outcome has the text of that name
 enumerator	t_estimated_outcome::k_outcome_severe_loss	src/game/estimate_outcome.cpp	-	keep	its row of k_text_outcome has the text of that name
 enumerator	t_estimated_outcome::k_outcome_win	src/game/estimate_outcome.cpp	text: win	keep	its row of k_text_outcome has the text of that name
-enumerator	-::t_skill_weight_column::k_column_class	src/game/hero_class_properties.cpp	text: class		
-enumerator	-::t_skill_weight_column::k_column_skills	src/game/hero_class_properties.cpp	text: skills		
+enumerator	-::t_skill_weight_column::k_column_class	src/game/hero_class_properties.cpp	text: class	keep	get_hero_class() takes the cell
+enumerator	-::t_skill_weight_column::k_column_skills	src/game/hero_class_properties.cpp	text: skills	keep	from here on the first row has the keywords of the skills and the others their weights
 enumerator	-::t_layer_type::k_layer_frame	src/game/image_sequence.cpp	text: frame	keep	The name begins with "frame "
 enumerator	-::t_layer_type::k_layer_none	src/game/image_sequence.cpp	text: none	keep	No name with frames was found
 enumerator	-::t_layer_type::k_layer_shadow	src/game/image_sequence.cpp	text: shadow	keep	The name begins with "shadow "
-enumerator	-::t_help_column::k_column_balloon_text	src/game/interface_help.cpp	-		
-enumerator	-::t_help_column::k_column_item	src/game/interface_help.cpp	text: item		
-enumerator	-::t_help_column::k_column_right_click_text	src/game/interface_help.cpp	-		
-enumerator	-::t_help_column::k_column_window	src/game/interface_help.cpp	-		
-enumerator	t_guild_column::k_guild_column_count	src/game/mage_guild_window.cpp	-		
-enumerator	t_guild_column::k_guild_column_first_library	src/game/mage_guild_window.cpp	-		
-enumerator	t_guild_column::k_guild_column_second_library	src/game/mage_guild_window.cpp	-		
-enumerator	t_guild_column::k_guild_column_town	src/game/mage_guild_window.cpp	text: town		
+enumerator	-::t_help_column::k_column_balloon_text	src/game/interface_help.cpp	-	keep	the text that set_help() gives to set_help_balloon_text()
+enumerator	-::t_help_column::k_column_item	src/game/interface_help.cpp	text: item	keep	add() gets the cell as the name of the item
+enumerator	-::t_help_column::k_column_right_click_text	src/game/interface_help.cpp	-	keep	the text that set_help() gives to set_right_click_text()
+enumerator	-::t_help_column::k_column_window	src/game/interface_help.cpp	-	keep	the cell is the name of the block, one for each window
+enumerator	t_guild_column::k_guild_column_count	src/game/mage_guild_window.cpp	-	keep	the second length of k_spell_positions
+enumerator	t_guild_column::k_guild_column_first_library	src/game/mage_guild_window.cpp	-	keep	create_spell_icons() takes it for the alignment of k_building_library_1
+enumerator	t_guild_column::k_guild_column_second_library	src/game/mage_guild_window.cpp	-	keep	create_spell_icons() takes it for all other spells: those of the second library
+enumerator	t_guild_column::k_guild_column_town	src/game/mage_guild_window.cpp	text: town	keep	create_spell_icons() takes it for a spell of the town's own alignment
 enumerator	-::k_ipx_payload	src/game/main_menu.cpp	-	keep	the size of a piece of a message, for set_max_payload()
 enumerator	-::k_result_connected	src/game/main_menu.cpp	-	keep	the results of the dialog that waits for the connection
 enumerator	-::k_result_failed	src/game/main_menu.cpp	-	keep	the results of the dialog that waits for the connection
@@ -3911,20 +3911,20 @@ enumerator	-::t_passability_color::k_passability_color_water	src/game/map_render
 enumerator	-::t_combat_place::k_place_garrison	src/game/network_combat.cpp	text: garrison	keep	send_combat_start writes it for that place, receive_combat_start asks for it
 enumerator	-::t_combat_place::k_place_other	src/game/network_combat.cpp	-	keep	send_combat_start writes it for that place, receive_combat_start asks for it
 enumerator	-::t_combat_place::k_place_town	src/game/network_combat.cpp	text: town	keep	send_combat_start writes it for that place, receive_combat_start asks for it
-enumerator	-::k_result_begin	src/game/new_map_dialog.cpp	text: begin		
-enumerator	-::k_result_cancel	src/game/new_map_dialog.cpp	text: cancel		
+enumerator	-::k_result_begin	src/game/new_map_dialog.cpp	text: begin	keep	begin() and file_double_clicked() of t_new_map_dialog, when the map is read; read_new_game() and net_host() go on after it
+enumerator	-::k_result_cancel	src/game/new_map_dialog.cpp	text: cancel	keep	t_new_map_dialog::cancel(); read_new_game() and net_host() ask for 0
 enumerator	t_color_channel::k_blue	src/game/obstacle_brush_layer_colors.cpp	text: blue	keep	convert_to_16_bit gets it as the third argument
 enumerator	t_color_channel::k_color_channel_count	src/game/obstacle_brush_layer_colors.cpp	-	keep	the length of the two colors
 enumerator	t_color_channel::k_green	src/game/obstacle_brush_layer_colors.cpp	text: green	keep	convert_to_16_bit gets it as the second argument
 enumerator	t_color_channel::k_red	src/game/obstacle_brush_layer_colors.cpp	text: red	keep	convert_to_16_bit gets it as the first argument
-enumerator	-::k_character_input	src/game/override_input_handler.cpp	-		
-enumerator	-::k_key_input	src/game/override_input_handler.cpp	-		
-enumerator	-::k_mouse_input	src/game/override_input_handler.cpp	-		
-enumerator	-::k_budget_count	src/game/player.cpp	-		
-enumerator	-::k_computer_budget	src/game/player.cpp	-		
-enumerator	-::k_human_budget	src/game/player.cpp	-		
-enumerator	-::t_random_name_column::k_column_list	src/game/random_names.cpp	-		
-enumerator	-::t_random_name_column::k_column_name	src/game/random_names.cpp	text: name		
+enumerator	-::k_character_input	src/game/override_input_handler.cpp	-	keep	the place of the flag that sets m_characters_call_handler
+enumerator	-::k_key_input	src/game/override_input_handler.cpp	-	keep	the place of the flag that sets m_keys_call_handler
+enumerator	-::k_mouse_input	src/game/override_input_handler.cpp	-	keep	the place of the flag that sets m_mouse_calls_handler
+enumerator	-::k_budget_count	src/game/player.cpp	-	keep	the first length of k_initial_budget
+enumerator	-::k_computer_budget	src/game/player.cpp	-	keep	is_computer == true takes this table of k_initial_budget
+enumerator	-::k_human_budget	src/game/player.cpp	-	keep	get_initial_budget(), and is_computer == false in the constructor, take this table of k_initial_budget
+enumerator	-::t_random_name_column::k_column_list	src/game/random_names.cpp	-	keep	compared with the names of k_type_strings, one for each list
+enumerator	-::t_random_name_column::k_column_name	src/game/random_names.cpp	text: name	keep	the cell goes into the list of names
 enumerator	-::k_count	src/game/scenario_cut_scene_info.cpp	-	keep	the number of the values of the type, for read_id
 enumerator	t_artifact_points_column::k_points_column_count	src/game/score_computer.cpp	-	keep	the second length of k_artifact_points
 enumerator	t_artifact_points_column::k_points_divine	src/game/score_computer.cpp	text: divine	keep	the column for k_artifact_divine
@@ -3936,14 +3936,14 @@ enumerator	-::t_creature_select_array_window::t_layout::k_layout_columns	src/gam
 enumerator	-::t_creature_select_array_window::t_layout::k_layout_lower	src/game/skeleton_transformer_window.cpp	text: lower	keep	the third row: the constructor of the dialog gives it to the army below the garrison
 enumerator	-::t_creature_select_array_window::t_layout::k_layout_single	src/game/skeleton_transformer_window.cpp	text: single	keep	the first row: a garrison without an army
 enumerator	-::t_creature_select_array_window::t_layout::k_layout_upper	src/game/skeleton_transformer_window.cpp	text: upper	keep	the second row: the garrison above the army
-enumerator	-::t_skill_column::k_column_help_text	src/game/skill_properties.cpp	-		
-enumerator	-::t_skill_column::k_column_keyword	src/game/skill_properties.cpp	-		
-enumerator	-::t_skill_column::k_column_name	src/game/skill_properties.cpp	text: name		
-enumerator	-::t_skill_family_column::k_family_primary	src/game/skill_properties.cpp	-		
-enumerator	-::t_skill_family_column::k_family_secondary	src/game/skill_properties.cpp	-		
-enumerator	-::t_cost_column::k_column_artifact_type	src/game/spell_artifact_cost.cpp	-		
-enumerator	-::t_cost_column::k_column_cost	src/game/spell_artifact_cost.cpp	text: cost		
-enumerator	-::t_cost_column::k_column_spell_level	src/game/spell_artifact_cost.cpp	-		
+enumerator	-::t_skill_column::k_column_help_text	src/game/skill_properties.cpp	-	keep	the cell becomes help_text
+enumerator	-::t_skill_column::k_column_keyword	src/game/skill_properties.cpp	-	keep	the cell becomes the keyword of the skill
+enumerator	-::t_skill_column::k_column_name	src/game/skill_properties.cpp	text: name	keep	the cell becomes name
+enumerator	-::t_skill_family_column::k_family_primary	src/game/skill_properties.cpp	-	keep	set_secular_requirements() and set_magic_requirements() get it as the primary skill
+enumerator	-::t_skill_family_column::k_family_secondary	src/game/skill_properties.cpp	-	keep	where the secondary skills of the primary one begin, for the same two functions
+enumerator	-::t_cost_column::k_column_artifact_type	src/game/spell_artifact_cost.cpp	-	keep	the cell is compared with the kinds of artifacts
+enumerator	-::t_cost_column::k_column_cost	src/game/spell_artifact_cost.cpp	text: cost	keep	the cell becomes the cost for that level
+enumerator	-::t_cost_column::k_column_spell_level	src/game/spell_artifact_cost.cpp	-	keep	the cell becomes the level of the spell, 1 to 5
 enumerator	-::k_cursor_count	src/game/spell_displacement.cpp	-	keep	used by t_spell_displacement::t_spell_displacement, t_spell_displacement::mouse_move
 enumerator	-::t_spell_column::k_column_adventure	src/game/spell_properties.cpp	text: adventure	keep	the column "Adventure" of the table
 enumerator	-::t_spell_column::k_column_ai_defense	src/game/spell_properties.cpp	-	keep	the column "Defense" of the table
@@ -3989,46 +3989,46 @@ enumerator	-::t_spell_column::k_column_summoned_creature	src/game/spell_properti
 enumerator	-::t_spell_column::k_column_summoning	src/game/spell_properties.cpp	text: summoning	keep	the column "Summoning" of the table
 enumerator	-::t_spell_column::k_column_teachable	src/game/spell_properties.cpp	-	keep	the column "Teachable" of the table
 enumerator	-::t_spell_column::k_column_undead	src/game/spell_properties.cpp	text: undead	keep	the column "Undead" of the table
-enumerator	-::t_conversion_column::k_conversion_old_number	src/game/spell_set.cpp	-		
-enumerator	-::t_conversion_column::k_conversion_spell	src/game/spell_set.cpp	-		
+enumerator	-::t_conversion_column::k_conversion_old_number	src/game/spell_set.cpp	-	keep	read_version() asks the old set for this bit
+enumerator	-::t_conversion_column::k_conversion_spell	src/game/spell_set.cpp	-	keep	read_version() puts this spell into the new set
 enumerator	-::t_bridge_type::k_bridge_ramp	src/game/stationary_adventure_object.cpp	text: ramp	keep	the keyword "ramp" of the table in get_bridge_properties
 enumerator	-::t_bridge_type::k_bridge_span	src/game/stationary_adventure_object.cpp	text: span	keep	the keyword "span" of the table in get_bridge_properties
-enumerator	-::k_ring_bottom	src/game/town_prison_window.cpp	text: bottom		
-enumerator	-::k_ring_middle	src/game/town_prison_window.cpp	text: middle		
-enumerator	-::k_ring_top	src/game/town_prison_window.cpp	text: top		
+enumerator	-::k_ring_bottom	src/game/town_prison_window.cpp	text: bottom	keep	the place of "vertical_bottom" in k_ring_names; create_frames() takes it for the last ring
+enumerator	-::k_ring_middle	src/game/town_prison_window.cpp	text: middle	keep	the place of "vertical_middle" in k_ring_names; create_frames() takes it for all rings between
+enumerator	-::k_ring_top	src/game/town_prison_window.cpp	text: top	keep	the place of "vertical_top" in k_ring_names; create_frames() takes it for the first ring
 enumerator	-::t_calculator_base::t_edge::k_edge_both	src/game/transition_calculator.cpp	-	keep	The bits of the left and of the right edge
 enumerator	-::t_calculator_base::t_edge::k_edge_corner	src/game/transition_calculator.cpp	text: corner	keep	Not an edge: only the corner is touched, and the transition has a mask of its own
 enumerator	-::t_calculator_base::t_edge::k_edge_left	src/game/transition_calculator.cpp	text: left	keep	The bit of the left edge in the code of a corner
 enumerator	-::t_calculator_base::t_edge::k_edge_right	src/game/transition_calculator.cpp	text: right	keep	The bit of the right edge in the code of a corner
-constant	k_no_object	include/game/abstract_adventure_map.h	-		
-constant	k_team_view_everything	include/game/abstract_adventure_map.h	-		
+constant	k_no_object	include/game/abstract_adventure_map.h	-	keep	the end of a map's list of objects, and what adv_object_hit_test() gives beside every object
+constant	k_team_view_everything	include/game/abstract_adventure_map.h	-	keep	a team below 0 in the map renderers: no darkness is drawn. The editor's mini map has it, and the game when the cheat lifts the darkness
 constant	k_team_view_nothing	include/game/abstract_adventure_map.h	-	keep	A view of this team draws only the darkness, a small map nothing; t_adventure_frame passes it as k_max_players
 constant	k_view_cell_shift	include/game/abstract_adventure_map.h	-	keep	compute_view_rect divides pixels by a square with it
 constant	k_view_cell_size	include/game/abstract_adventure_map.h	-	keep	compute_view_rect rounds up to a square with it
 constant	k_underlay_depth	include/game/abstract_combat_object.h	-	keep	get_depth adds it for is_underlay
-constant	k_not_in_backpack	include/game/abstract_creature.h	-		
-constant	k_whole_stack	include/game/abstract_creature.h	-		
+constant	k_not_in_backpack	include/game/abstract_creature.h	-	keep	the index beside an artifact that is worn; t_combat_spell::is_potion asks for one from 0 on
+constant	k_whole_stack	include/game/abstract_creature.h	-	keep	get_name(), get_experience_value() and get_spell_power() take m_number for a count below 0
 constant	k_current_script_version	include/game/abstract_script_action.h	-	keep	the proven t_abstract_script_action::get_version() returns it
 constant	k_script_version_with_creature_array_version	include/game/abstract_script_action.h	-	keep	the first version in which the thing of its name stands in the data; reading compares with it
 constant	k_script_version_with_material	include/game/abstract_script_action.h	-	keep	the first version in which the thing of its name stands in the data; reading compares with it
 constant	k_script_version_with_message_text	include/game/abstract_script_action.h	-	keep	the first version in which the thing of its name stands in the data; reading compares with it
 constant	k_script_version_with_patrol	include/game/abstract_script_action.h	-	keep	the first version in which the thing of its name stands in the data; reading compares with it
 constant	k_max_tile_vertex_height	include/game/abstract_tile.h	-	native	The assert "new_height >= 0 && new_height <= k_max_tile_vertex_height" of the debug map, whole by its length and checksum
-constant	k_no_player_number	include/game/adv_object_map_info.h	-		
-constant	k_no_subtype	include/game/adv_object_type_properties.h	-		
+constant	k_no_player_number	include/game/adv_object_map_info.h	-	keep	the proven t_adv_object_map_info::get_owner_number() gives it: no player owns the thing
+constant	k_no_subtype	include/game/adv_object_type_properties.h	-	keep	both get_subtype_value() give it for a keyword that the type does not have
 constant	k_ship_gold_cost	include/game/adv_shipyard.h	-	keep	the gold in the price that build_ship takes and the computer saves for
 constant	k_ship_wood_cost	include/game/adv_shipyard.h	-	keep	the wood in the price that build_ship takes and the computer saves for
 constant	k_gold_minus_experience	include/game/adv_treasure_chest.h	-	keep	the gold of the chest less this is the experience, in the chest and in the label of its window
-constant	k_no_team	include/game/adventure_map.h	-		
-constant	k_first_preplacement_pass	include/game/adventure_object.h	-		
-constant	k_second_preplacement_pass	include/game/adventure_object.h	-		
-constant	k_first_global_id	include/game/adventure_object_global_id.h	-		
-constant	k_no_global_id	include/game/adventure_object_global_id.h	-		
-constant	k_unversioned_path	include/game/adventure_path.h	-		
-constant	k_no_wander_direction	include/game/ai_army_data_cache.h	-		
+constant	k_no_team	include/game/adventure_map.h	-	keep	the proven which_team_owns_all_towns() gives it while no team does; get_winning_team() is compared with it
+constant	k_first_preplacement_pass	include/game/adventure_object.h	-	keep	read_from_map() calls the proven preplacement() of every object with it first
+constant	k_second_preplacement_pass	include/game/adventure_object.h	-	keep	read_from_map() goes on with it for the objects that wait; t_hero::preplacement chooses the portrait then
+constant	k_first_global_id	include/game/adventure_object_global_id.h	-	keep	the counter of t_adventure_global_id_factory begins with it, and read_from_map() sets it back to it
+constant	k_no_global_id	include/game/adventure_object_global_id.h	-	keep	an object has it until place() asks for a number, and get_adventure_object_with_gid() gives NULL for it
+constant	k_unversioned_path	include/game/adventure_path.h	-	keep	t_adventure_event_mover::read gives it for a saved game whose paths have no version; t_adventure_path::read takes the old order of the members
+constant	k_no_wander_direction	include/game/ai_army_data_cache.h	-	keep	an army begins with it; process_wandering_army() asks ai_get_wander_direction() for it and takes the first direction that comes
 constant	k_normal_animation_speed	include/game/animated_window.h	-	keep	The speed in percent with which the pictures last as long as the animation says
-constant	k_full_bar_movement	include/game/army_list_window.h	-		
-constant	k_artifact_icon_size	include/game/artifact_icon.h	-		
+constant	k_full_bar_movement	include/game/army_list_window.h	-	keep	set_bar_height() gets it as the maximum of the movement, here and in the kingdom overview
+constant	k_artifact_icon_size	include/game/artifact_icon.h	-	keep	t_artifact_icon makes its window so wide and so high
 constant	k_melee_cursor_count	include/game/battlefield.h	-	keep	the length of k_melee_cursors, one for each direction of a blow
 constant	k_battlefield_cell_size	include/game/battlefield_size.h	-	keep	nothing reads it; raw_cell_hit_test takes 32 to 16 for a cell
 constant	k_battlefield_height	include/game/battlefield_size.h	-	keep	the height of the largest view; get_battlefield_view_size divides by it
@@ -4040,31 +4040,31 @@ constant	k_combat_tile_height	include/game/battlefield_size.h	-	keep	convert_map
 constant	k_half_battlefield_cell	include/game/battlefield_size.h	-	keep	get_cell_center adds it to the corner of a cell
 constant	k_subcell_shift	include/game/battlefield_size.h	-	keep	the bits between a cell and the parts of a cell: positions of objects shift by it, cells back
 constant	k_full_volume	include/game/bink_window.h	-	keep	The volume in percent, and nobody asks for another
-constant	k_alpha_bits	include/game/bitmap_layer.h	-		
+constant	k_alpha_bits	include/game/bitmap_layer.h	-	keep	the bits of a pixel in the mask, and m_alpha_depth of a layer with shades
 constant	k_opaque_alpha	include/game/bitmap_layer.h	-	keep	With an opacity of so much draw_to draws without mixing; the greatest value of four bits
-constant	k_transparent_pixel	include/game/bitmap_layer.h	-		
+constant	k_transparent_pixel	include/game/bitmap_layer.h	-	keep	draw_transparent() leaves the pixels of this number out
 constant	k_selection_opacity	include/game/blend_window.h	-	keep	The lists and menus give it to the bar on the chosen line
-constant	k_library_count	include/game/building_traits.h	-		
+constant	k_library_count	include/game/building_traits.h	-	keep	the second length of k_library_types, and the ends of the loops over the libraries of a town
 constant	k_days_in_month	include/game/calendar.h	-	keep	the product of the two above it
 constant	k_days_in_week	include/game/calendar.h	-	keep	7: weekly events and growth count by it
 constant	k_weeks_in_month	include/game/calendar.h	-	keep	4: the names of the months and the monthly creature count by it
-constant	k_no_portrait	include/game/campaign_position_choice.h	-		
+constant	k_no_portrait	include/game/campaign_position_choice.h	-	keep	clear() sets it for each color, and the page of the campaign editor while no portrait is chosen
 constant	k_caravan_block_size	include/game/caravan.h	-	keep	the parameter block_size of t_memory_buffer_counted for the state of a caravan
 constant	k_caravan_movement	include/game/caravan.h	-	keep	the way of a caravan is divided by it for the days
 constant	t_combat_area_shader_map::k_no_bounds	include/game/combat_area_shader_map.h	-	keep	the rectangle of a map in which no cell has been set
-constant	k_attack_type_count	include/game/combat_creature.h	-		
+constant	k_attack_type_count	include/game/combat_creature.h	-	keep	the length of the arrays that take the bool `ranged` as their index
 constant	k_breath_range	include/game/combat_creature.h	-	keep	multi_attack adds it to the range of the attack for a breath
 constant	k_haste_movement	include/game/combat_creature.h	-	keep	get_combat_movement adds it for Haste
 constant	k_haste_speed	include/game/combat_creature.h	-	keep	get_speed adds it for Haste
-constant	k_melee_attack	include/game/combat_creature.h	-		
-constant	k_ranged_attack	include/game/combat_creature.h	-		
+constant	k_melee_attack	include/game/combat_creature.h	-	keep	the constructor stores get_defense_bonus(false) there, whose parameter asks for a shot
+constant	k_ranged_attack	include/game/combat_creature.h	-	keep	the constructor stores get_defense_bonus(true) there, whose parameter asks for a shot
 constant	k_sanctuary_turns	include/game/combat_creature.h	-	keep	set_spell makes it the duration of Sanctuary
 constant	k_first_strike_distance	include/game/combat_path.h	-	keep	who has come fewer steps than one cell is not struck first: resolve in battlefield.cpp and the exchange in combat_creature.cpp
 constant	k_step_cost	include/game/combat_path.h	-	keep	push_first_point and initialize write it as the cost of a step
-constant	k_no_battlefield_id	include/game/combat_random_number_generator.h	-		
+constant	k_no_battlefield_id	include/game/combat_random_number_generator.h	-	keep	a creature has it until the battlefield gives it a number, from 1 on; the rolls that only one creature has a part in get it for the other
 constant	k_conservatory_level_count	include/game/conservatory_spell_counts.h	-	keep	how many spells of each level a conservatory offers, and for how many levels
 constant	k_conservatory_spell_counts	include/game/conservatory_spell_counts.h	-	keep	how many spells of each level a conservatory offers, and for how many levels
-constant	k_black	include/game/convert_16_bit.h	-		
+constant	k_black	include/game/convert_16_bit.h	-	keep	fill() gets it for what lies outside of the map; no bit of blue, green or red is set, in each layout of the masks
 constant	k_guard_radius	include/game/creature_array.h	-	keep	how far guards attack, in cells; the smaller one where they cannot move
 constant	k_guard_radius_in_place	include/game/creature_array.h	-	keep	how far guards attack, in cells; the smaller one where they cannot move
 constant	k_creature_array_wrapper_movement	include/game/creature_array_wrapper.h	-	keep	the movement of an army that is no army of the map, for the wrapper's constructor
@@ -4073,14 +4073,14 @@ constant	k_ring_rows	include/game/creature_rings.h	-	keep	the size of k_ring_nam
 constant	k_basic_terrain_cost	include/game/creature_stack.h	-	keep	named by the constants lane after what its users do with it
 constant	k_front_of_backpack	include/game/creature_stack.h	-	keep	named by the constants lane after what its users do with it
 constant	k_creature_unit	include/game/creature_traits.h	-	keep	named by the constants lane after what its users do with it
-constant	k_highest_creature_level	include/game/creature_traits.h	-		
-constant	k_lowest_creature_level	include/game/creature_traits.h	-		
-constant	k_hero_level_from_skills	include/game/hero_class_properties.h	-		
-constant	k_random_portrait	include/game/hero_ids.h	-		
+constant	k_highest_creature_level	include/game/creature_traits.h	-	keep	is_giant() asks for it; the assert of get_stoning_chance() has 1 to 4, and its table four chances
+constant	k_lowest_creature_level	include/game/creature_traits.h	-	keep	choose_next_month_creature() asks for it; the assert of get_stoning_chance() has 1 to 4
+constant	k_hero_level_from_skills	include/game/hero_class_properties.h	-	keep	the editor writes it for a hero without a level of its own; t_hero::initialize computes the experience from the skills then
+constant	k_random_portrait	include/game/hero_ids.h	-	keep	the editor writes it for a hero without a portrait of its own; t_hero has it until derandomize(), a name of the debug map
 constant	k_normal_brightness	include/game/hue_pixel.h	-	keep	set_color changes nothing for it
 constant	k_normal_saturation	include/game/hue_pixel.h	-	keep	set_saturation changes nothing for it
 constant	k_minimum_idle_delay	include/game/idle_processor.h	-	keep	the constructor raises every smaller delay to it
-constant	k_no_base_layer	include/game/image_sequence.h	-		
+constant	k_no_base_layer	include/game/image_sequence.h	-	keep	set_frames() leaves it where the pictures have no base frame or base shadow; the functions that draw it ask for it
 constant	k_large_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_large
 constant	k_medium_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_medium
 constant	k_small_map_size	include/game/map_size.h	-	keep	the limit of k_map_size_small
@@ -4160,7 +4160,7 @@ constant	k_tile_version_with_new_terrain_types	include/game/map_version.h	-	keep
 constant	k_tile_version_with_rock_terrain	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
 constant	k_tile_version_with_visibility	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (abstract_tile.cpp, adventure_map.cpp, editor_adventure_map.cpp)
 constant	k_town_map_version_with_spells	include/game/map_version.h	-	keep	what the reader finds in a file from this version on (editor_town.cpp, town.cpp)
-constant	k_no_material	include/game/material_keywords.h	-		
+constant	k_no_material	include/game/material_keywords.h	-	keep	both dialogs of trade begin with it, and the market goes back to it after a trade
 constant	k_game_cursor	include/game/menu_commands.h	-	keep	the numbers of the icon and the cursor in the resources
 constant	k_game_icon	include/game/menu_commands.h	-	keep	the numbers of the icon and the cursor in the resources
 constant	k_menu_with_cheats	include/game/menu_commands.h	-	keep	the numbers of the two menus in the resources; load_cheat_menu() takes the first
@@ -4168,18 +4168,18 @@ constant	k_menu_without_cheats	include/game/menu_commands.h	-	keep	the numbers o
 constant	k_tiles_per_metatile	include/game/metatile_map.h	-	keep	The edge of the square of tiles that has one metatile
 constant	k_metatile_size	include/game/metatile_texture.h	-	keep	The picture in pixels: the size of a tile times k_metatile_texture_full_size. Nothing reads it
 constant	k_metatile_texture_full_size	include/game/metatile_texture.h	-	native	The assert "pos.row >= 0 && pos.row < k_metatile_texture_full_size" of the debug map, whole by its length and checksum
-constant	k_gold_income	include/game/mine.h	-		
-constant	k_material_income	include/game/mine.h	-		
-constant	k_no_port	include/game/network_game_info.h	-		
-constant	k_all_network_players	include/game/network_manager.h	-		
-constant	k_no_network_player	include/game/network_manager.h	-		
-constant	k_no_async_operation	include/game/network_peer.h	-		
-constant	k_unlimited_patrol_radius	include/game/patrol_radius.h	-		
+constant	k_gold_income	include/game/mine.h	-	keep	what a gold mine or vein adds with add_to_total_income()
+constant	k_material_income	include/game/mine.h	-	keep	what any other mine or vein adds with add_to_total_income()
+constant	k_no_port	include/game/network_game_info.h	-	keep	t_host_game writes it when it hides the line for the port
+constant	k_all_network_players	include/game/network_manager.h	-	keep	send() gives its number to DirectPlay, whose header calls the 0 DPNID_ALL_PLAYERS_GROUP; the chat shows "everyone" for it
+constant	k_no_network_player	include/game/network_manager.h	-	keep	t_network_manager and t_player have it before a player is there, and t_network_player_map leaves out a setup with it
+constant	k_no_async_operation	include/game/network_peer.h	-	keep	cancel_async_operation() does nothing for it; t_network_manager has it while no search or connection runs
+constant	k_unlimited_patrol_radius	include/game/patrol_radius.h	-	keep	is_in_patrol_radius() lets every point through for it; the slider of the editor gives it at its last place
 constant	k_player_name_value	include/game/player_name_value.h	-	keep	the value Multiplayer_Player_Name of the registry
 constant	k_large_portrait_size	include/game/portrait_size.h	-	keep	get_creature_portrait takes the picture "icons.creatures.82" for it
 constant	k_small_portrait_size	include/game/portrait_size.h	-	keep	get_creature_portrait takes the picture "icons.creatures.52" for it
-constant	k_no_obelisk_color	include/game/puzzle_window.h	-		
-constant	k_random_monster_level	include/game/random_monster_experience.h	-		
+constant	k_no_obelisk_color	include/game/puzzle_window.h	-	keep	t_adventure_frame opens t_puzzle_window with it; display_artifact_location() shows nothing for less than 0
+constant	k_random_monster_level	include/game/random_monster_experience.h	-	keep	get_random_monster_experience_range() gets it as the level for monsters of a random level, in the game and in the editor
 constant	k_free_rect_count	include/game/rect_list_cache.h	-	keep	So many free rectangles the list begins with, and has again after it was cut
 constant	k_max_free_rect_count	include/game/rect_list_cache.h	-	keep	With more free rectangles than this the list is cut
 constant	k_first_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-	keep	this version and the next have a number that read takes and drops
@@ -4249,16 +4249,16 @@ constant	k_saved_game_version_with_valid_difficulty	include/game/saved_game_vers
 constant	k_max_campaign_score	include/game/score_computer.h	-	keep	get_rank_creature gives the best creature for it after a campaign
 constant	k_max_scenario_score	include/game/score_computer.h	-	keep	calculate_scores hands it to get_rank_creature
 constant	k_pi	include/game/screen_point.h	-	keep	The value of pi; the original has it in every unit with this header
-constant	k_high_resolution_height	include/game/screen_resolution.h	-		
-constant	k_high_resolution_width	include/game/screen_resolution.h	-		
-constant	k_low_resolution_height	include/game/screen_resolution.h	-		
-constant	k_low_resolution_width	include/game/screen_resolution.h	-		
-constant	k_medium_resolution_height	include/game/screen_resolution.h	-		
-constant	k_medium_resolution_width	include/game/screen_resolution.h	-		
-constant	k_no_single_use_id	include/game/single_use_object.h	-		
+constant	k_high_resolution_height	include/game/screen_resolution.h	-	keep	the third height of g_game_graphics_modes; it goes with the width above wherever a size is set
+constant	k_high_resolution_width	include/game/screen_resolution.h	-	keep	the third width of g_game_graphics_modes; t_game::initialize goes back from it if the screen cannot do it
+constant	k_low_resolution_height	include/game/screen_resolution.h	-	keep	the first height of g_game_graphics_modes; set_resolution() of the options gets it with the width above
+constant	k_low_resolution_width	include/game/screen_resolution.h	-	keep	the first width of g_game_graphics_modes; set_resolution() of the options gets it with the height below
+constant	k_medium_resolution_height	include/game/screen_resolution.h	-	keep	the second height of g_game_graphics_modes; it goes with the width above wherever a size is set
+constant	k_medium_resolution_width	include/game/screen_resolution.h	-	keep	the second width of g_game_graphics_modes; t_game::initialize takes it when the config has none that fits
+constant	k_no_single_use_id	include/game/single_use_object.h	-	keep	a place begins with it, and t_town::place asks for it before it takes one of get_new_single_use_id(), from 0 on
 constant	k_primary_skill_limit	include/game/skill.h	-	keep	the limit that its users compare with
-constant	k_skill_icon_size	include/game/skill_icon.h	-		
-constant	k_loudest	include/game/sound_configurations.h	-		
+constant	k_skill_icon_size	include/game/skill_icon.h	-	keep	six windows make the rectangle of a t_skill_icon with it; the pictures are those of "icons.skills...52"
+constant	k_loudest	include/game/sound_configurations.h	-	keep	set_bink_volume() keeps the volume between k_silent and this; hundredths of a decibel below the full volume
 constant	k_silent	include/game/sound_configurations.h	-	keep	DSBVOLUME_MIN of DirectSound; no volume is lower
 constant	k_spell_level_count	include/game/spell_properties.h	-	keep	the limit that its users compare with
 constant	k_spell_property_adventure	include/game/spell_properties.h	-	keep	the proven is_adventure asks for it
@@ -4292,14 +4292,14 @@ constant	k_spell_property_targets_bodies	include/game/spell_properties.h	-	keep	
 constant	k_spell_property_teachable	include/game/spell_properties.h	-	keep	the proven is_teachable asks for it
 constant	k_max_luck	include/game/stat_type.h	-	keep	the limit that its users compare with
 constant	k_max_morale	include/game/stat_type.h	-	keep	the limit that its users compare with
-constant	k_no_stationary_object_id	include/game/stationary_combat_object.h	-		
+constant	k_no_stationary_object_id	include/game/stationary_combat_object.h	-	keep	an object has it that asks the battlefield for no number; those begin with 1
 constant	k_terrain_subtype_max	include/game/terrain.h	-	native	The assert "new_subtype >= 0 && new_subtype < k_terrain_subtype_max" of the debug map, whole by its length and checksum
 constant	k_basic_terrain_count	include/game/terrain_type.h	-	keep	the length of t_obstacle_weighting::terrain, one for each basic terrain
 constant	k_max_tile_height	include/game/tile_height.h	-	keep	The view begins so many points above the map, for the raised corners of its first row; no corner is drawn higher
 constant	k_adventure_tile_height	include/game/tile_size.h	-	keep	The height beside the proven k_adventure_tile_width
 constant	k_adventure_tile_width	include/game/tile_size.h	-	native	The assert "column >= 0 && column < k_adventure_tile_width" of the debug map, whole by its length and checksum
 constant	k_tile_size	include/game/tile_size.h	-	keep	Width and height in one; 365 units make it at their start
-constant	k_never_recurs	include/game/timed_event.h	-		
+constant	k_never_recurs	include/game/timed_event.h	-	keep	is_active_on_day() repeats nothing for it; the editor writes it if "never recur" is chosen
 constant	k_text_drift_delay	include/game/timed_window.h	-	keep	the parameter drift_delay of t_timed_window for every text that rises
 constant	k_text_duration	include/game/timed_window.h	-	keep	the parameter duration of t_timed_window for a text without a speed of its own
 constant	k_city_hall_gold	include/game/town.h	-	keep	what get_gold_production() adds for this building each day
@@ -4383,7 +4383,7 @@ constant	-::k_value_with_key	src/game/adv_border_guard.cpp	-	keep	what the guard
 constant	-::k_registration	src/game/adv_chain_link.cpp	as in adv_altar	keep	registers t_adv_chain_link for k_adv_object_chain; the debug map has this name in adv_altar and seventeen other units
 constant	-::k_registration	src/game/adv_coliseum.cpp	as in adv_altar	keep	registers t_adv_coliseum for k_adv_object_coliseum; the debug map has this name in adv_altar and seventeen other units
 constant	k_text_gathering_storm_required_error	src/game/adv_coliseum.cpp	key: gathering_storm_required_error	keep	by its whole text key; the new name keeps the place in .bss
-constant	-::k_creature_level_count	src/game/adv_dwelling.cpp	-	keep	the levels up to which pick_creature_type sorts the creatures
+constant	-::k_creature_level_count	src/game/adv_dwelling.cpp	-	rename k_creature_level_limit	the 5 is one more than the levels that there are: pick_creature_type() has a list for each of 1 to 5 and the last stays empty, and g_guard_experience has one number less. The number of the levels is the 4 of player.h; k_level_limit of random_monster.cpp is the same 5
 constant	-::k_map_version	src/game/adv_dwelling.cpp	-	keep	the newest version of the object in a map: read_from_map refuses a later one
 constant	-::k_model_names	src/game/adv_dwelling.cpp	-	keep	the model of the dwelling for each creature; the debug map has k_model_name in adv_temple for the same
 constant	-::k_old_population_unit	src/game/adv_dwelling.cpp	-	keep	one creature in the population of the saved games before version 5
@@ -4405,7 +4405,7 @@ constant	-::k_skeleton_registration	src/game/adv_mages_chest.cpp	-	keep	register
 constant	-::k_survivor_registration	src/game/adv_mages_chest.cpp	-	keep	registers t_adv_shipwreck_survivor for k_adv_object_shipwreck_survivor; the debug map has such names beside k_registration, as k_random_registration in adv_altar
 constant	-::k_registration	src/game/adv_magic_gem.cpp	as in adv_altar	keep	registers t_adv_magic_gem for k_adv_object_magic_gem; the debug map has this name in adv_altar and seventeen other units
 constant	-::k_days_until_full	src/game/adv_mana_vortex.cpp	-	keep	m_days_left after a visit
-constant	-::k_mana_vortex_subtype	src/game/adv_mana_vortex.cpp	-		
+constant	-::k_mana_vortex_subtype	src/game/adv_mana_vortex.cpp	-	keep	t_adv_mana_vortex is registered for it: the last keyword of get_mana_recharger_properties()
 constant	-::k_version	src/game/adv_mana_vortex.cpp	as in battlefield_passablity_map	keep	the newest version of the data: writing gives it, reading refuses a later one; the debug map has the name in battlefield_passablity_map
 constant	-::k_minimum_ai_value	src/game/adv_medicine_wagon.cpp	-	keep	ai_value() is never less
 constant	-::k_registration	src/game/adv_medicine_wagon.cpp	as in adv_altar	keep	registers t_adv_medicine_wagon for k_adv_object_medicine_wagon; the debug map has this name in adv_altar and seventeen other units
@@ -4479,7 +4479,7 @@ constant	k_direction_angles	src/game/adventure_ai.cpp	-	unresolved	the angle of 
 constant	k_direction_tolerance	src/game/adventure_ai.cpp	-	keep	select_wandering_destination takes a direction with so few cells less than the best one as well
 constant	k_forbidden_limit	src/game/adventure_ai.cpp	-	unresolved	half of k_forbidden_value, and nothing reads it. Settled by: a build that does
 constant	k_half_pi	src/game/adventure_ai.cpp	-	keep	pi / 2
-constant	k_no_safe_step	src/game/adventure_ai.cpp	-		
+constant	k_no_safe_step	src/game/adventure_ai.cpp	-	keep	trim_path() begins with it, and apply_trim() writes "Sleep - (No safe step)" into the log for it
 constant	k_quarter_pi	src/game/adventure_ai.cpp	-	keep	pi / 4
 constant	k_relationship_modifiers	src/game/adventure_ai.cpp	-	keep	get_alignment_modifiers adds it by get_alignment_relationship
 constant	k_shows_computer_turns	src/game/adventure_ai.cpp	-	unresolved	that a constant that is false stands in front of two blocks of do_turn is proven, its name is not. Settled by: what the four calls behind it are
@@ -4651,14 +4651,14 @@ constant	k_view_world_button	src/game/adventure_frame.cpp	key: button.view_world
 constant	-::k_edge_offset	src/game/adventure_map.cpp	-	keep	mark_cell_as_impassable goes to the cell on the other side of each edge with it
 constant	-::k_gateway_type_count	src/game/adventure_map.cpp	-	keep	the length of m_gateways and m_teleporter_exits
 constant	-::k_map_progress	src/game/adventure_map.cpp	-	keep	the share of a part of the map in the bar of the progress
-constant	-::k_no_saved_game_version	src/game/adventure_map.cpp	-		
-constant	-::k_no_victory_timer	src/game/adventure_map.cpp	-		
+constant	-::k_no_saved_game_version	src/game/adventure_map.cpp	-	keep	initialize() sets it, and the readers of get_saved_game_version() ask for 0 or more before they compare
+constant	-::k_no_victory_timer	src/game/adventure_map.cpp	-	keep	initialize() sets it, and the message to the player asks for more than 0
 constant	-::k_object_progress	src/game/adventure_map.cpp	-	keep	the share of the objects in the bar of the progress
 constant	-::k_progress_per_object	src/game/adventure_map.cpp	-	keep	write() moves the bar by it for each object
-constant	k_all_obelisk_colors	src/game/adventure_map.cpp	-		
-constant	k_early_level_limit	src/game/adventure_map.cpp	-		
+constant	k_all_obelisk_colors	src/game/adventure_map.cpp	-	keep	get_obelisk_list() gives all obelisks for it. Nobody calls the function
+constant	k_early_level_limit	src/game/adventure_map.cpp	-	keep	choose_next_month_creature() leaves out the creatures above it in the first month
 constant	k_group_count	src/game/adventure_map.cpp	-	keep	the alignments and the creatures of the sea
-constant	k_no_ferry_group	src/game/adventure_map.cpp	-		
+constant	k_no_ferry_group	src/game/adventure_map.cpp	-	keep	calculate_ferry_groups() gives it to every ferry, and passes over those that have another number
 constant	k_text_password_incorrect	src/game/adventure_map.cpp	key: password_incorrect_message	keep	the text or picture "password_incorrect_message"
 constant	k_water_group	src/game/adventure_map.cpp	-	keep	the group behind the alignments; points on water count there
 constant	k_activate_cursor	src/game/adventure_map_window.cpp	key: cursor.activate	keep	the text or picture "cursor.activate"
@@ -4679,7 +4679,7 @@ constant	k_barrier_weight	src/game/adventure_path_finder.cpp	-	keep	the barrier 
 constant	k_danger_weight	src/game/adventure_path_finder.cpp	-	keep	the danger of a step times this comes to adjusted_move_cost
 constant	k_enemy_penalty	src/game/adventure_path_finder.cpp	-	keep	push() adds it for a caravan where an enemy comes
 constant	k_good_road_cost	src/game/adventure_path_finder.cpp	-	keep	the cost of a step on a road that is not of dirt, and on a bridge
-constant	k_max_shown_danger_radius	src/game/adventure_path_finder.cpp	-		
+constant	k_max_shown_danger_radius	src/game/adventure_path_finder.cpp	-	keep	initialize() cuts the radius to it for k_path_search_shown_danger
 constant	k_path_data_version	src/game/adventure_path_finder.cpp	-	keep	write_path_data writes it in front
 constant	k_path_point_version	src/game/adventure_path_finder.cpp	-	keep	t_adventure_path_point::write writes it in front
 constant	k_path_version	src/game/adventure_path_finder.cpp	-	keep	t_adventure_path::write writes it in front, and read compares it
@@ -4766,7 +4766,7 @@ constant	-::k_slot_keywords	src/game/artifact_keyword.cpp	-	keep	the table of th
 constant	-::k_type_keyword_count	src/game/artifact_keyword.cpp	-	keep	the length of the table of that name
 constant	-::k_type_keywords	src/game/artifact_keyword.cpp	-	keep	the table of the keywords for this type
 constant	-::k_type_map	src/game/artifact_keyword.cpp	-	keep	the t_enum_map between the keywords and the values
-constant	k_artifact_level_none	src/game/artifact_keyword.cpp	-		
+constant	k_artifact_level_none	src/game/artifact_keyword.cpp	-	keep	what the map of the proven get_artifact_level() gives for a keyword that it does not have
 constant	k_cut_artifacts	src/game/artifact_properties.cpp	-	keep	the list of those that came with this expansion, or that the game has no more
 constant	k_gathering_storm_artifacts	src/game/artifact_properties.cpp	-	keep	the list of those that came with this expansion, or that the game has no more
 constant	k_parchment_text	src/game/artifact_properties.cpp	key: parchment.artifact	keep	the text of that key; with this spelling the variables of the unit stand in the editor's order of .bss, with k_text_scroll and k_text_parchment they do not
@@ -4787,7 +4787,7 @@ constant	k_nature_spells	src/game/automatic_spells.cpp	-	keep	the spells of that
 constant	k_order_spells	src/game/automatic_spells.cpp	-	keep	the spells of that school, or of the demons, that get_automatic_spells offers with the skill
 constant	k_button_spacing	src/game/basic_dialog.cpp	-	keep	the room that arrange() leaves between buttons and windows; both names stand in the measured order of .bss
 constant	k_caption_spacing	src/game/basic_dialog.cpp	-	unresolved	the room that arrange() leaves between the captions, but the name does not stand in the measured order of .bss. k_label_spacing and k_name_spacing do, by chance as well as by right; settled by a map or a symbol of the unit
-constant	k_display_icon_size	src/game/basic_dialog.cpp	-		
+constant	k_display_icon_size	src/game/basic_dialog.cpp	-	keep	add_artifact(), add_skill(), add_spell(), add_luck() and add_morale() make their windows with it
 constant	k_large_text_background	src/game/basic_dialog.cpp	-	keep	the dialog box "text_background.large"; the name stands in the measured order of .bss
 constant	k_small_text_background	src/game/basic_dialog.cpp	-	keep	the dialog box "text_background.small"; the name stands in the measured order of .bss
 constant	k_text_attack	src/game/basic_dialog.cpp	key: attack.misc	keep	the text "attack.misc"; the name stands in the measured order of .bss
@@ -4992,7 +4992,7 @@ constant	k_text_spell_protects	src/game/can_cast.cpp	key: spell_protects.spell_n
 constant	k_text_too_strong	src/game/can_cast.cpp	key: too_strong.spells	keep	the text "too_strong.spells", for check_illusion
 constant	k_caravan_version	src/game/caravan.cpp	-	keep	get_caravan_version of the debug map gives it back
 constant	k_caravan_version_with_id	src/game/caravan.cpp	-	keep	from this version a caravan has its number, m_id
-constant	k_no_caravan_id	src/game/caravan.cpp	-		
+constant	k_no_caravan_id	src/game/caravan.cpp	-	keep	the constructor sets it, and assign_id() gives a number to a caravan that has it; the map counts from 1
 constant	k_version	src/game/caravan_memory_cache.cpp	as in battlefield_passablity_map	keep	the cache manager writes it in front; the debug map has k_version in many units
 constant	-::k_artifact_version	src/game/carryover_data.cpp	-	keep	the version of these data: writing gives it, or reading refuses another
 constant	-::k_hero_version	src/game/carryover_data.cpp	-	keep	the version of these data: writing gives it, or reading refuses another
@@ -5078,7 +5078,7 @@ constant	k_text_suggest_retreat	src/game/combat_ai.cpp	key: suggest_retreat.misc
 constant	k_text_suggest_retreat_after_refusal	src/game/combat_ai.cpp	key: suggest_retreat_after_refusal.misc	keep	the text "suggest_retreat_after_refusal.misc", for suggest_retreat
 constant	k_text_suggest_retreat_instead	src/game/combat_ai.cpp	key: suggest_retreat_instead.misc	keep	the text "suggest_retreat_instead.misc", for suggest_retreat
 constant	k_text_suggest_surrender	src/game/combat_ai.cpp	key: suggest_surrender.misc	keep	the text "suggest_surrender.misc", for suggest_retreat
-constant	k_shader_depth	src/game/combat_area_shader.cpp	-		
+constant	k_shader_depth	src/game/combat_area_shader.cpp	-	keep	get_depth(), an override of the proven get_depth() of the objects of a combat
 constant	k_combat_action_bad_morale	src/game/combat_creature.cpp	key: combat_action.bad_morale	keep	the text or picture "combat_action.bad_morale"
 constant	k_combat_action_good_morale	src/game/combat_creature.cpp	key: combat_action.good_morale	keep	the text or picture "combat_action.good_morale"
 constant	k_combat_action_guardian_angel_effect	src/game/combat_creature.cpp	key: combat_action.guardian_angel_effect	keep	the text or picture "combat_action.guardian_angel_effect"
@@ -5214,7 +5214,7 @@ constant	k_cells_per_adventure_tile	src/game/combat_window.cpp	-	keep	choose_ter
 constant	k_combat_music	src/game/combat_window.cpp	-	unresolved	the six pieces "combat.music.1" to 6, one of which initialize plays. The place in .bss does not fit the name: config/reviews/bss-names.tsv; settled by a map of the unit
 constant	k_defend_button	src/game/combat_window.cpp	key: button.combat.defend	keep	the text "button.combat.defend", for t_combat_window::create_buttons
 constant	k_elevation_factor	src/game/combat_window.cpp	-	keep	randomize_elevation gives each part of a rectangle this much of its range
-constant	k_first_action_id	src/game/combat_window.cpp	-		
+constant	k_first_action_id	src/game/combat_window.cpp	-	keep	net_action_started() answers this one with k_message_first_action_received; the battlefield counts its actions from 1
 constant	k_greatest_height	src/game/combat_window.cpp	-	keep	the greatest height that a corner of the terrain can have, beside k_normal_height; the height is stored in a byte
 constant	k_height_shift	src/game/combat_window.cpp	-	keep	set_height and add_point allow 1 << 4 of height for each cell of distance
 constant	k_melee_button	src/game/combat_window.cpp	key: button.combat.melee	keep	the text "button.combat.melee", for t_combat_window::create_buttons
@@ -5386,7 +5386,7 @@ constant	-::k_location_other	src/game/dialog_caravan_view.cpp	key: caravan_view.
 constant	-::k_location_self	src/game/dialog_caravan_view.cpp	key: caravan_view.location_self	keep	the text "caravan_view.location_self"; the name stands in the measured order of .bss
 constant	-::k_no_caravans_global	src/game/dialog_caravan_view.cpp	key: caravan_view.no_caravans_global	keep	the text "caravan_view.no_caravans_global"; the name stands in the measured order of .bss
 constant	-::k_no_caravans_town	src/game/dialog_caravan_view.cpp	key: caravan_view.no_caravans_town	keep	the text "caravan_view.no_caravans_town"; the name stands in the measured order of .bss
-constant	-::k_no_excluded_player	src/game/dialog_caravan_view.cpp	-		
+constant	-::k_no_excluded_player	src/game/dialog_caravan_view.cpp	-	keep	add_caravans_for_town() compares the owners with it, and no owner has the number: nobody is left out
 constant	-::k_title_global	src/game/dialog_caravan_view.cpp	key: caravan_view.title_global	keep	the text "caravan_view.title_global"; the name stands in the measured order of .bss
 constant	-::k_title_town	src/game/dialog_caravan_view.cpp	key: caravan_view.title_town	keep	the text "caravan_view.title_town"; the name stands in the measured order of .bss
 constant	-::k_today_right_click	src/game/dialog_caravan_view.cpp	key: caravan_view.today_right_click	keep	the text "caravan_view.today_right_click"; the name stands in the measured order of .bss
@@ -5955,7 +5955,7 @@ constant	k_text_morale_help	src/game/morale_icon_window.cpp	key: morale.help	kee
 constant	k_text_neutral_morale	src/game/morale_icon_window.cpp	key: neutral_morale.dialog	keep	the text of that key; with this form all of the unit stand in the order of .bss
 constant	-::k_text_cannot_act	src/game/network_event_playback.cpp	key: cannot_act_during_remote_player_turn.error	keep	the text "cannot_act_during_remote_player_turn.error"
 constant	k_max_payload	src/game/network_manager.cpp	-	keep	the first value of m_max_payload
-constant	k_no_network_id	src/game/network_player_map.cpp	-		
+constant	k_no_network_id	src/game/network_player_map.cpp	-	keep	get_network_id() gives it for a color that is not in the map
 constant	-::k_text_new_class	src/game/new_class_dialog.cpp	key: hero_new_class_text.misc	keep	the text "hero_new_class_text.misc"
 constant	k_bitmaps	src/game/new_game_details.cpp	-	keep	the pictures "new_game_details"; the name stands in the measured order of .bss
 constant	k_text_allies	src/game/new_game_details.cpp	key: allies	keep	the text "allies"
@@ -5981,7 +5981,7 @@ constant	k_title_margin	src/game/new_map_dialog.cpp	-	keep	nobody reads them; 44
 constant	k_arrow_bitmaps	src/game/new_map_options_dialog.cpp	-	unresolved	the pictures "button.arrows" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_banners_16	src/game/new_map_options_dialog.cpp	-	keep	the pictures "icons.flags.16"; the name stands in the measured order of .bss
 constant	k_dialog_bitmaps	src/game/new_map_options_dialog.cpp	-	keep	the pictures "dialog.new_game_options"; the name stands in the measured order of .bss, k_options_bitmaps did not
-constant	k_no_team_number	src/game/new_map_options_dialog.cpp	-		
+constant	k_no_team_number	src/game/new_map_options_dialog.cpp	-	keep	set_controls() gives a number only to the teams that still have this one
 constant	k_text_alignment	src/game/new_map_options_dialog.cpp	key: Alignment.new_game	keep	the text "Alignment.new_game"; the name stands in the measured order of .bss
 constant	k_text_color	src/game/new_map_options_dialog.cpp	key: Color.new_game	keep	the text "Color.new_game"; the name stands in the measured order of .bss
 constant	k_text_difficulty	src/game/new_map_options_dialog.cpp	key: new_map_difficulty.misc	keep	the text "new_map_difficulty.misc"; the name stands in the measured order of .bss
@@ -6047,7 +6047,7 @@ constant	-::k_map_version	src/game/placed_event_trigger.cpp	-	keep	read_from_map
 constant	k_diagonal_step_distance	src/game/play_combat_walk.cpp	-	keep	begin_move adds it for a direction with an odd number
 constant	k_step_distance	src/game/play_combat_walk.cpp	-	keep	begin_move adds it for a direction with an even number
 constant	k_initial_budget	src/game/player.cpp	-	keep	get_initial_budget of the debug map reads it
-constant	k_no_day	src/game/player.cpp	-		
+constant	k_no_day	src/game/player.cpp	-	keep	ai_calculate_reserved_funds() adds the income of the day unless it is this one
 constant	k_replay_shroud_block_size	src/game/player.cpp	-	keep	the parameter block_size of m_replay_shroud
 constant	k_replay_terrain_block_size	src/game/player.cpp	-	keep	the parameter block_size of m_replay_terrain
 constant	k_version	src/game/player.cpp	as in battlefield_passablity_map	keep	write() puts it in front, and read() refuses more; the debug map has k_version in many units
@@ -6098,7 +6098,7 @@ constant	k_experience	src/game/random_monster_experience.cpp	-	keep	what one mon
 constant	k_monster_count	src/game/random_monster_experience.cpp	-	keep	how many monsters of each level the range is made for
 constant	k_monster_difficulty	src/game/random_monster_experience.cpp	-	keep	the proven get_monster_difficulty() returns the entry of the difficulty
 constant	k_monster_level_count	src/game/random_monster_experience.cpp	-	keep	the levels of monsters, the length of the two tables
-constant	-::k_any_subtype	src/game/random_names.cpp	-		
+constant	-::k_any_subtype	src/game/random_names.cpp	-	keep	get_random_name_list_index() does not look at the subtype of the object for it
 constant	k_type_string_count	src/game/random_names.cpp	-	keep	the lists of the table "random_names", for the proven t_type_string, and how many
 constant	k_type_strings	src/game/random_names.cpp	-	keep	the lists of the table "random_names", for the proven t_type_string, and how many
 constant	-::k_map_version	src/game/random_town.cpp	-	keep	the newest version of the object in a map: read_from_map refuses a later one
@@ -6150,8 +6150,8 @@ constant	k_text_sacrifice_client	src/game/resurrection_spell.cpp	key: sacrifice_
 constant	k_text_sacrifice_is	src/game/resurrection_spell.cpp	key: sacrifice.is.spells	keep	the text "sacrifice.is.spells", for t_sacrifice::can_cast_on
 constant	k_bitmaps	src/game/sanctuary.cpp	-	keep	the pictures "dialog.sanctuary", which the dialog keeps as m_bitmaps
 constant	k_cost	src/game/sanctuary.cpp	-	keep	the gold for a day, taken in activate_trigger and process_new_day
-constant	k_result_close	src/game/sanctuary.cpp	-		
-constant	k_result_enter	src/game/sanctuary.cpp	-		
+constant	k_result_close	src/game/sanctuary.cpp	-	keep	the handler of the button "close_button" and close_dialog(); t_sanctuary::activate_trigger leaves the army where it is
+constant	k_result_enter	src/game/sanctuary.cpp	-	keep	the handler of the button "enter"; t_sanctuary::activate_trigger takes the gold and the army in
 constant	k_text_entry	src/game/sanctuary.cpp	key: sanctuary_entry.misc	keep	the text "sanctuary_entry.misc"
 constant	k_text_resurrect	src/game/sanctuary.cpp	key: sanctuary_resurrect.misc	keep	the text "sanctuary_resurrect.misc"
 constant	k_text_resurrects_heroes	src/game/sanctuary.cpp	key: sanctuary_resurrects_heroes.misc	keep	the text "sanctuary_resurrects_heroes.misc"
@@ -6197,7 +6197,7 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-	keep	quest_score is qu
 constant	k_points_per_town	src/game/score_computer.cpp	-	keep	town_score is town_count by it
 constant	k_time_bonus	src/game/score_computer.cpp	-	keep	added to time_score in the first periods
 constant	k_weeks_per_period	src/game/score_computer.cpp	-	keep	the weeks of the game are divided by it
-constant	k_script_action_none	src/game/script_action_type.cpp	-		
+constant	k_script_action_none	src/game/script_action_type.cpp	-	keep	get_script_action_type() gives it for a keyword that the list does not have
 constant	k_animation_step	src/game/scroll_menu.cpp	-	keep	the height that animate() adds each time
 constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	key: scroll_menu	keep	the picture "scroll_menu"
 constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-	keep	the picture "adventure.day_scroll"
@@ -6544,9 +6544,9 @@ constant	-::k_map_version	src/game/weekly_generator.cpp	-	keep	the newest versio
 constant	-::k_model_names	src/game/weekly_generator.cpp	-	keep	the model of the building for each material; the debug map has k_model_name in adv_temple for the same
 constant	-::k_production	src/game/weekly_generator.cpp	-	keep	the proven get_production() returns the entry of the material
 constant	-::k_version	src/game/weekly_generator.cpp	as in battlefield_passablity_map	keep	the newest version of the data: writing gives it, reading refuses a later one; the debug map has the name in battlefield_passablity_map
-constant	k_first_character_key	src/game/windows_game.cpp	-		
+constant	k_first_character_key	src/game/windows_game.cpp	-	keep	translate_key_code() takes the keys from here on for characters, the blank being the first
 constant	k_key_codes	src/game/windows_game.cpp	-	keep	the table of translate_key_code() of the map
-constant	k_last_character_key	src/game/windows_game.cpp	-		
+constant	k_last_character_key	src/game/windows_game.cpp	-	keep	translate_key_code() takes the keys up to here for characters
 constant	k_paint_buffer_height	src/game/windows_game.cpp	-	keep	the size of the buffer that paint_window() goes over the window with
 constant	k_paint_buffer_width	src/game/windows_game.cpp	-	keep	the size of the buffer that paint_window() goes over the window with
 constant	k_windows_key_count	src/game/windows_game.cpp	-	keep	the codes of keys that Windows has, the length of the table in translate_key_code()

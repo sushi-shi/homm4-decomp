@@ -338,7 +338,7 @@ member t_elevation_tool_options_dialog::m_brush_size	1	-	1	index	number of a siz
 member t_elevation_tool_options_dialog::m_max_distance	1	-	1	index	number of a size in the list of the tool
 member t_eraser_tool_options_dialog::m_brush_size	1	-	1	index	number of a size in the list of the tool
 member t_idle_processor::m_suspend_count	1	-	3	number	counter or start value
-member t_level_map_point_2d::level	0	k_map_level_surface	11	check	k_map_level_surface is new; it was partly: k_map_level_surface; the others are the only level of the cells that a brush of heights changes
+member t_level_map_point_2d::level	0	k_map_level_surface	11	partly	k_map_level_surface where the level of a map is meant; the others are the only level of the cells that a brush of heights changes
 member t_main_frame::m_find_index	0	-	1	amount	
 member t_main_frame::m_num_tool_bar_ids	0	-	1	number	counter or start value
 member t_map_point_2d::column	-1	-	10	geometry	
@@ -669,7 +669,7 @@ result std::list::size()	0	-	10	amount
 result std::list::size()	1	-	3	amount	
 result std::map::size()	1	-	2	amount	
 result std::vector::size()	0	-	13	amount	
-result std::vector::size()	1	k_column_skills	14	check	k_column_skills is new; it was amount
+result std::vector::size()	1	k_column_skills	14	amount	bare is an amount: more than one map, frame or row; k_column_skills is where the columns of the skills begin
 result t_counted_set::erase()	0	-	1	amount	
 result t_counted_set::erase()	1	-	1	amount	
 result t_editor_global_continuous_event_traits::get_base_version()	0	-	1	version	

@@ -77,9 +77,9 @@ void t_combat_creature_ai_data::clear()
 	melee_value_per_hit = -1.0;
 	spellcasting_value_per_hit = -1.0;
 	tactics_value_per_hit = -1.0;
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < ELEMENTS_OF(path_finders); i++)
 		path_finders[i].reset();
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < k_attack_type_count; i++)
 	{
 		damage_done_limits[i] = -1;
 		damage_taken_limits[i] = -1;
@@ -108,8 +108,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 {
 	initialize();
 	m_wounds = stack->get_wounds();
-	m_defense_factors[0] = stack->get_defense_bonus(false);
-	m_defense_factors[1] = stack->get_defense_bonus(true);
+	m_defense_factors[k_melee_attack] = stack->get_defense_bonus(false);
+	m_defense_factors[k_ranged_attack] = stack->get_defense_bonus(true);
 	transfer_spells(stack);
 	m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
@@ -4124,7 +4124,7 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 		t_combat_creature_list::iterator end = battlefield.creatures_end();
 		int                              i;
 
-		for (i = 0; i < 2; i++)
+		for (i = 0; i < k_attack_type_count; i++)
 			m_ai_data->threat_type_weights[i] = 0.0;
 		for (; it != end; ++it)
 		{
@@ -4142,30 +4142,30 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 			int low = creature->get_damage_low();
 			int high = creature->get_damage_high();
 			int damage = (low + high) * creature->get_number() / 2;
-			int damages[2];
+			int damages[k_attack_type_count];
 
-			for (i = 0; i < 2; i++)
+			for (i = 0; i < k_attack_type_count; i++)
 			{
-				if (i == 1 && !battlefield.can_shoot(*creature))
+				if (i == k_ranged_attack && !battlefield.can_shoot(*creature))
 					damages[i] = 0;
 				else
 				{
-					damages[i] = damage * (creature->get_attacks(i != 0) + 1) / 2;
-					damages[i] = creature->adjust_attack_damage(damages[i], *this, i != 0, creature->get_combat_movement(),
-					                                            k_wall_bonus_none);
+					damages[i] = damage * (creature->get_attacks(i != k_melee_attack) + 1) / 2;
+					damages[i] = creature->adjust_attack_damage(damages[i], *this, i != k_melee_attack,
+					                                            creature->get_combat_movement(), k_wall_bonus_none);
 				}
 			}
-			if (damages[0] > damages[1])
-				m_ai_data->threat_type_weights[0] += damages[0];
+			if (damages[k_melee_attack] > damages[k_ranged_attack])
+				m_ai_data->threat_type_weights[k_melee_attack] += damages[k_melee_attack];
 			else
-				m_ai_data->threat_type_weights[1] += damages[1];
+				m_ai_data->threat_type_weights[k_ranged_attack] += damages[k_ranged_attack];
 		}
 
-		double total = m_ai_data->threat_type_weights[0] + m_ai_data->threat_type_weights[1];
+		double total = m_ai_data->threat_type_weights[k_melee_attack] + m_ai_data->threat_type_weights[k_ranged_attack];
 
 		if (total != 0.0)
 		{
-			for (i = 0; i < 2; i++)
+			for (i = 0; i < k_attack_type_count; i++)
 				m_ai_data->threat_type_weights[i] /= total;
 		}
 	}

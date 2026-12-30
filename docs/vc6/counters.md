@@ -105,6 +105,34 @@ none and keep it: `obstacle_paint_brush_list` by the table, `obstacle_paint_brus
 `map_sizes` because the initializer of `<string>` that the startup table has for it comes from nothing else. With that `t_editor_adventure_map::read` (0x54fdd0) is exact, and no function of these units changed otherwise. The order of the classes neither speaks
 for it nor against it: 104 of the 143 pairs that these units show stand right either way.
 
+## Which headers could be missing
+
+Every header of both programs, of the C++ library and of MFC was measured by itself: what it adds to the three counters behind everything that it
+reads (30 December 2026, 1,122 headers). The sums over a list of includes agree with a real compile to 2 names of some thousand for most units, and the numbers
+exactly. Where the containers come first in another order, some instances count elsewhere and the names are off by up to 1,100, so only a compile decides.
+With the table one can ask, without compiling, which include more or less gives each unit what it needs and breaks no other. Two answers:
+
+**`town_properties`** needs 20 to 45 names (modulo 64) and 0 or 6 numbers more. Of 1,095 headers 187 in its own source do that, so a line there proves nothing.
+Of the edits to a shared header only a few leave all others right.
+
+**The common header.** The editor has no precompiled header and reads `precompiled.h` as text, so a header more in it moves only the units that do not read it
+themselves. It is the one place where a single plain change is enough: of 4,096 sets of the library's containers and their like 72 fit in the calculation, and the plain ones are
+`<map> <vector>` with or without `<list>`. Compiled, with `<string>`:
+
+| in `precompiled.h` | `get_town_type_name`, `get_alignment_name` | `set_properties` | `read` 0x44caf0 | `get_flag_animation` | `basic_ios` in the game, 13,100 to 16,072 |
+| --- | --- | --- | --- | --- | ---: |
+| `<stddef.h> <string>`, as it is | no, no | yes | yes | yes | 13,660 |
+| the same with `<map>`, or with `<vector>` | one of the two | yes | yes | yes | 13,660 |
+| **the same with `<map>` and `<vector>`, with or without `<list>`** | **yes, yes** | yes | yes | yes | 13,660 |
+| the same with `<list>`, `<map>`, `<set>`, `<vector>` | yes, yes | yes | no | yes | 13,660 |
+| `<list> <map> <string> <vector>` | yes, yes | yes | yes | yes | 9,176 |
+| `<vector> <string> <map>`, also with `<list>` | yes, yes | no | yes | yes | 13,648 |
+| the same with `<algorithm>`, `<map>` and `<vector>` | no, no | no | yes | no | 13,660 |
+| the same with `<algorithm>` or `<bitset>` alone | yes, yes | yes | yes | no | 13,660 |
+
+It is not in the source. Of the seven plain containers no single one and of the 21 pairs only `<map> <vector>` fits, but by the calculation one set in 57 does so by chance, and a
+line in `town_properties` itself is as good an explanation. A second witness would settle it. The order of the classes is none: over 62 pairs of the shared units the lists give 36 to 47, and `<algorithm>` is among the best.
+
 ## Numbers inside of a source
 
 A number that is spent behind the headers shows where the text of a source differs. Two witnesses give the original's numbers there: the initializers

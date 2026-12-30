@@ -121,14 +121,14 @@ void t_dialog_coliseum::close_dialog()
 VA(0x006a1d90, 0xf)
 void t_dialog_coliseum::cancel_clicked()
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	close();
 }
 
 VA(0x006a1da0, 0xf)
 void t_dialog_coliseum::ok_clicked()
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	close();
 }
 

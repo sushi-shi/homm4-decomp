@@ -29,6 +29,12 @@ struct t_coliseum_hero
 class t_dialog_coliseum : public t_window, public t_adventure_frame_listener
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* coliseum, std::vector<t_coliseum_hero> const& heroes);
 	// Evidence: 0x006a1cd0 sets the virtual tables, a generated one does not
 	~t_dialog_coliseum() // written out

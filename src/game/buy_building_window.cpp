@@ -429,7 +429,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 VA(0x005a7940, 0x11)
 void t_buy_building_window::close_click(t_button* button)
 {
-	m_modal_result = -1;
+	m_modal_result = k_building_none;
 	close();
 }
 

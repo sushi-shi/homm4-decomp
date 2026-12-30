@@ -146,6 +146,7 @@ namespace
 					title = sheet.pages()[i]->text();
 					check(!title.empty() && title[0] != '%', "A page has no title.");
 					sheet.setActivePage(*sheet.pages()[i]);
+					Desktop::current().refresh();
 					press(dialog, IDOK);
 				});
 				run(session, ID_CAMPAIGN_MAP_PROPERTIES);
@@ -572,6 +573,7 @@ namespace
 				if (page->text() == title)
 				{
 					sheet.setActivePage(*page);
+					Desktop::current().refresh();
 					return *page;
 				}
 			throw std::runtime_error("There is no page " + title);

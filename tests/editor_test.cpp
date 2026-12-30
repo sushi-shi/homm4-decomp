@@ -28,6 +28,8 @@ namespace
 
 		return all;
 	}
+
+	std::string g_running;
 }
 
 namespace editor_test
@@ -43,6 +45,11 @@ namespace editor_test
 			throw std::runtime_error(description);
 	}
 
+	std::string const& running()
+	{
+		return g_running;
+	}
+
 	dialogs::Page& tab(dialogs::Dialog& dialog, i32 id)
 	{
 		auto& sheet = dynamic_cast<dialogs::Sheet&>(dialog);
@@ -52,6 +59,7 @@ namespace editor_test
 			{
 				sheet.setActivePage(*page);
 				check(!page->text().starts_with('%'), "Untranslated tab title " + std::to_string(id));
+				dialogs::Desktop::current().refresh();
 				return *page;
 			}
 		throw std::runtime_error("Missing property page " + std::to_string(id));
@@ -136,6 +144,7 @@ namespace editor_test
 i32 game_main(char const* name)
 {
 	std::cout << std::unitbuf;
+	g_running = name;
 	auto test = tests().find(name);
 
 	if (test == tests().end())

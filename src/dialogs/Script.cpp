@@ -55,7 +55,10 @@ i32 Script::textWidth(const std::string& text)
 
 void press(Dialog& dialog, i32 id)
 {
-    usable<Button>(dialog, id).click();
+    Button& button = usable<Button>(dialog, id);
+    // The player sees what the button is pressed on.
+    Desktop::current().refresh();
+    button.click();
 }
 
 void type(Dialog& dialog, i32 id, const std::string& text)
@@ -82,8 +85,10 @@ void choose(Dialog& dialog, i32 id, i32 index)
     Control& control = usable<Control>(dialog, id);
     if (auto* items = dynamic_cast<ItemControl*>(&control))
         items->choose(index);
-    else if (auto* tabs = dynamic_cast<TabStrip*>(&control))
+    else if (auto* tabs = dynamic_cast<TabStrip*>(&control)) {
         tabs->choose(index);
+        Desktop::current().refresh();
+    }
     else
         usable<Table>(dialog, id).select(index);
 }
@@ -117,6 +122,8 @@ Page& turnToPage(Dialog& sheet, i32 id)
     for (Control* control : sheet.children())
         if (control->kind() == Kind::TabStrip)
             static_cast<TabStrip*>(control)->choose(static_cast<i32>(page - pages.begin()));
+    // The player sees the page before the step goes on.
+    Desktop::current().refresh();
     return **page;
 }
 

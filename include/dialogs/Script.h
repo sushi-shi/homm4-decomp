@@ -39,7 +39,9 @@ private:
 
 // What the player can do in a dialog. All of them throw std::logic_error for
 // what a player could not do either: the control is hidden or disabled, or
-// the text has more bytes or other characters than an edit takes.
+// the text has more bytes or other characters than an edit takes. Where a
+// player would look, Desktop::refresh() asks the painter for a picture: before
+// a button and behind a tab.
 void press(Dialog& dialog, i32 id);                          // a button, a box
 void type(Dialog& dialog, i32 id, const std::string& text);  // the whole new text
 void choose(Dialog& dialog, i32 id, i32 index);              // an item, a row or a tab

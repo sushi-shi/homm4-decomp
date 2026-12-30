@@ -20,6 +20,12 @@ class t_toggle_button;
 class t_dialog_options_base : public t_window
 {
 public:
+	enum t_result // what run_modal() returns; the names are ours
+	{
+		k_result_cancel,
+		k_result_ok
+	};
+
 	t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps);
 
 	// Whether the scrollbar was moved, even if it stands where it was: the two

@@ -187,7 +187,7 @@ void t_dialog_options_base::combat_speed_change(t_scrollbar* scrollbar, int posi
 VA(0x006ecb10, 0x32)
 void t_dialog_options_base::cancel(t_button* button)
 {
-	m_modal_result = 0;
+	m_modal_result = k_result_cancel;
 	set_sound_volume(m_old_sound_volume);
 	set_music_volume(m_old_music_volume);
 	close();
@@ -196,7 +196,7 @@ void t_dialog_options_base::cancel(t_button* button)
 VA(0x006ecb50, 0x26)
 void t_dialog_options_base::ok_clicked(t_button* button)
 {
-	m_modal_result = 1;
+	m_modal_result = k_result_ok;
 	set_combat_animation_speed(m_combat_speed);
 	close();
 }

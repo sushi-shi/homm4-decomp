@@ -2605,7 +2605,7 @@ void t_adventure_frame::options()
 
 	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
 
-	if (dialog->run_modal() == 0)
+	if (dialog->run_modal() == t_options_dialog::k_result_cancel)
 		return;
 	switch (dialog->get_resolution())
 	{

@@ -4059,6 +4059,16 @@ bool t_battlefield::can_shoot(t_combat_creature const& creature) const
 	return true;
 }
 
+// What the damage of a shot is divided by, or 0 if it cannot hit the target. It depends on the free
+// cells between the two:
+//
+//     cells           0         20         40
+//                     +----------+----------+--------->
+//     long range           1          1          1
+//     ordinary             1          1          2
+//     short range          1          2          4
+//
+// All are doubled if the view is obscured, but not for a siege machine.
 VA(0x00570960, 0x157)
 int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const
 {

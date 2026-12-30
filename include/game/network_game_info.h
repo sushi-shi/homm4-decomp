@@ -6,6 +6,8 @@
 
 #include <string>
 
+int const k_no_port = 0; // of a game over IPX. The name is ours.
+
 struct t_network_game_info : public t_counted_object
 {
 	int         m_unknown_8;  // Dead in retail (never used): the places of the members after it show it
@@ -14,7 +16,7 @@ struct t_network_game_info : public t_counted_object
 	std::string m_unknown_20; // Dead in retail (never used): the constructor shows it
 	int         m_max_players;
 	std::string m_password;
-	int         m_port; // 0 if the connection needs none
+	int         m_port; // k_no_port if the connection needs none
 	std::string m_player_name;
 	std::string m_session_name;
 	int         m_unknown_68; // Dead in retail (never used): the size of the class shows it

@@ -46,6 +46,9 @@ protected:
 	void             combat_speed_change(t_scrollbar* scrollbar, int position);
 	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of
 	// two. "Linear" is the percentage here, not the position of the scrollbar.
+	//
+	//     position    -2   -1    0    1    2    3    4    5    6
+	//     percent     50   71  100  141  200  283  400  566  800
 	int            convert_speed_from_linear(int speed);
 	int            convert_speed_to_linear(int position);
 	void           create_scrollbars();

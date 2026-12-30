@@ -797,7 +797,7 @@ void t_adventure_frame::start_new_game(t_counted_ptr<t_adventure_map> map)
 	initialize();
 	update();
 	if (get_network_manager()->is_active())
-		net_send_full_update(0, true);
+		net_send_full_update(k_all_network_players, true);
 	m_map->get_ai().start_game();
 	m_map->process_timed_events(this);
 	if (map->is_game_over())
@@ -5187,7 +5187,7 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 
 		*message << player_number;
 		*message << m_map->get_day();
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 
@@ -5251,7 +5251,7 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool retu
 	create_diff(*m_map_image, *image, *message);
 	m_map_image.swap(image);
 
-	bool is_sent = get_network_manager()->send(0, message, false, returns_at_once);
+	bool is_sent = get_network_manager()->send(k_all_network_players, message, false, returns_at_once);
 
 	if (!is_sent)
 		return;
@@ -5270,7 +5270,7 @@ void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool returns_a
 	if (m_send_full_update)
 	{
 		m_send_full_update = false;
-		net_send_full_update(0, returns_at_once);
+		net_send_full_update(k_all_network_players, returns_at_once);
 	}
 	else
 		net_send_delta_update(player_id, returns_at_once);
@@ -5295,7 +5295,7 @@ void t_adventure_frame::net_send_player_retired(int player_number)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_retired);
 
 		put<unsigned char>(*message, player_number);
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 
@@ -5539,7 +5539,7 @@ void t_adventure_frame::evaluate_victory_condition()
 					int                              player_number = m_map->get_player_number(player.get_color());
 
 					put<unsigned char>(*network_message, player_number);
-					get_network_manager()->send(0, network_message);
+					get_network_manager()->send(k_all_network_players, network_message);
 					m_is_out_of_game[player_number] = true;
 					if (!player.is_computer())
 					{
@@ -5754,7 +5754,7 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 
 				put<unsigned char>(*message, true);
 				*message << team;
-				get_network_manager()->send(0, message);
+				get_network_manager()->send(k_all_network_players, message);
 			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
@@ -5780,13 +5780,13 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 				m_map->write(*image, handler, NULL);
 				create_diff(*m_map_image, *image, *message);
 
-				bool is_sent = get_network_manager()->send(0, message);
+				bool is_sent = get_network_manager()->send(k_all_network_players, message);
 
 				if (!is_sent)
 					return;
 			}
 			// Retail bug: a changed map goes twice.
-			get_network_manager()->send(0, message);
+			get_network_manager()->send(k_all_network_players, message);
 		}
 	}
 	m_map->set_game_over(true);
@@ -6029,7 +6029,7 @@ void t_adventure_frame::net_send_hold_updates(bool held)
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_hold_updates);
 
 		put<bool>(*message, held);
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 

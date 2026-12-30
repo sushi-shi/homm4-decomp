@@ -170,7 +170,7 @@ public:
 	bool                                 net_async_drop_player(unsigned long player_id);
 	void                                 net_send_begin_turn(int player_number);
 	void                                 net_send_delta_update(unsigned long player_id, bool returns_at_once);
-	void         net_send_full_update(unsigned long player_id, bool returns_at_once); // to all with player_id 0
+	void         net_send_full_update(unsigned long player_id, bool returns_at_once); // or k_all_network_players
 	void         net_send_hold_updates(bool held);
 	void         net_send_player_retired(int player_number);
 	virtual void message_processed();

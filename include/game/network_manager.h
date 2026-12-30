@@ -24,6 +24,10 @@ class t_network_application_description;
 class t_network_message_processor;
 class t_network_peer;
 
+// The number of all players of a game, for send(). It is that of DirectPlay, whose header calls it
+// DPNID_ALL_PLAYERS_GROUP. The name is ours.
+unsigned long const k_all_network_players = 0;
+
 // Hears what happens to a connection.
 //
 // Evidence: the type information has the class. In the debug build t_network_session has functions

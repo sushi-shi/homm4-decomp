@@ -3101,7 +3101,7 @@ member t_char_ptr_pair::value	214	k_artifact_victory_banner k_spell_restoration_
 member t_char_ptr_pair::value	215	k_artifact_wand_of_animate_dead k_spell_smoke_potion	0	transport	only names, each table its own
 member t_char_ptr_pair::value	216	k_artifact_wand_of_bless k_spell_speed_potion	0	transport	only names, each table its own
 member t_char_ptr_pair::value	217	k_artifact_wand_of_curse k_spell_strength_potion	0	transport	only names, each table its own
-member t_chat_window::m_target	0	-	5	no name	everybody in a network game; DPNID_ALL_PLAYERS_GROUP of DirectPlay, which this unit does not see
+member t_chat_window::m_target	0	-	5	named	k_all_network_players
 member t_circle_calculator::m_point_count	0	-	2	amount	
 member t_circle_calculator::m_point_count	1	-	1	amount	
 member t_circle_calculator::m_point_count	4	-	2	amount	
@@ -4590,7 +4590,7 @@ parameter t_adventure_ai::apply_trim(step)	0	-	1	index	the first step
 parameter t_adventure_ai::log_path(trimmed_step)	-1	-	1	no name	a step of the path, -1: none
 parameter t_adventure_ai::select_wandering_destination(direction)	-1	-	3	named	k_no_wander_direction
 parameter t_adventure_ai::select_wandering_destination(new_direction)	-1	-	1	named	k_no_wander_direction
-parameter t_adventure_frame::net_send_full_update(player_id)	0	-	3	no name	a network id, 0: nobody
+parameter t_adventure_frame::net_send_full_update(player_id)	0	-	3	named	k_all_network_players
 parameter t_adventure_frame::process_arriving_caravans_generate_external_armies(full_count)	0	-	1	amount	
 parameter t_adventure_frame::process_arriving_caravans_generate_external_armies(occupied_count)	0	-	1	amount	
 parameter t_adventure_frame::process_arriving_caravans_list_waiting_caravans(ally_count)	0	-	1	amount	
@@ -4917,7 +4917,7 @@ parameter t_mp3_stream::stream_callback(offset)	-1	-	1	amount	offset in a stream
 parameter t_mp3_stream::stream_callback(offset)	0	-	1	amount	offset in a stream
 parameter t_multi_scenario_dialog::t_multi_scenario_dialog(scenario)	0	-	2	index	first map of a campaign
 parameter t_network_join::scrollbar_move(position)	1	-	5	index	first of a list
-parameter t_network_manager::send(player_id)	0	-	25	no name	0: all players; DPNID_ALL_PLAYERS_GROUP of dplay8.h, which these files do not see
+parameter t_network_manager::send(player_id)	0	-	25	named	k_all_network_players
 parameter t_network_peer::cancel_async_operation(operation)	0	-	1	no name	0: no operation of DirectPlay runs
 parameter t_notification_handler::receive(data)	0	-	1	number	
 parameter t_object_registration::t_object_registration<t_object>(major_subtype)	0	k_magic_university_subtype	1	named	k_travelers_backpack_subtype and k_magic_university_subtype: each type of objects numbers its own

@@ -86,7 +86,7 @@ private:
 	t_text_window*                       m_target_text;
 	bool                                 m_dragging;
 	t_screen_point                       m_drag_point; // where the mouse was, on the screen
-	unsigned long                        m_target;     // the player who gets the messages, or 0 for all
+	unsigned long                        m_target;     // the player who gets the messages, or k_all_network_players
 }; // SIZE(t_chat_window, 0xf0)
 
 #endif

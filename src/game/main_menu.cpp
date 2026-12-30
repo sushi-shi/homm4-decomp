@@ -1361,7 +1361,7 @@ void launch_saved_game(t_counted_ptr<t_adventure_map> map)
 	t_adventure_frame* frame = new t_adventure_frame(map, t_window::get_main_window());
 
 	if (get_network_manager()->is_active())
-		frame->net_send_full_update(0, true);
+		frame->net_send_full_update(k_all_network_players, true);
 	frame->start_saved_game();
 }
 
@@ -2000,7 +2000,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
-		get_network_manager()->send(0, answer);
+		get_network_manager()->send(k_all_network_players, answer);
 		if (m_message_dialog)
 			m_message_dialog->close_click_result(NULL, 0);
 	}

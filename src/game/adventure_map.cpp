@@ -1935,7 +1935,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
-					get_network_manager()->send(0, message);
+					get_network_manager()->send(k_all_network_players, message);
 					throw t_read_failure_no_message();
 				}
 				password = dialog->get_password();
@@ -5885,7 +5885,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 		put<unsigned long>(*message, event->get_event_type());
 		if (!event->write(*message))
 			return;
-		get_network_manager()->send(0, message);
+		get_network_manager()->send(k_all_network_players, message);
 	}
 }
 

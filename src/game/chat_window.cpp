@@ -145,7 +145,7 @@ namespace
 
 VA(0x005c9a10, 0x107)
 t_chat_window::t_chat_window(t_window* parent, t_counted_ptr<t_chat_processor> processor)
-	: t_window(k_invisible, parent), m_processor(processor), m_dragging(false), m_target(0)
+	: t_window(k_invisible, parent), m_processor(processor), m_dragging(false), m_target(k_all_network_players)
 {
 	m_processor->add_window(this);
 	initialize();
@@ -208,7 +208,7 @@ void t_chat_window::initialize()
 
 	m_target_text = new t_text_window(get_font(target_rect.height() - 2), target_rect, this, "", color);
 	set_help(m_target_text, help, "chat_target");
-	set_target(0);
+	set_target(k_all_network_players);
 
 	t_screen_rect    button_rect = get_layer_rect("change_target");
 	t_hidden_button* button = new t_hidden_button(button_rect, this);
@@ -229,7 +229,7 @@ void t_chat_window::chat_input_finished(t_text_edit_window* window)
 		return;
 	}
 
-	bool is_whisper = m_target != 0;
+	bool is_whisper = m_target != k_all_network_players;
 
 	m_processor->add_message(get_network_manager()->get_local_player_id(), is_whisper, text);
 
@@ -254,7 +254,7 @@ void t_chat_window::change_target_click(t_window* window)
 		t_network_peer::t_player_map const& players = peer->get_players();
 		t_scroll_menu*                      menu = new t_scroll_menu(get_parent());
 
-		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul));
+		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), k_all_network_players));
 
 		t_network_peer::t_player_map::const_iterator player;
 		t_network_peer::t_player_map::const_iterator end;
@@ -289,12 +289,12 @@ void t_chat_window::set_target(unsigned long player_id)
 
 	std::string name;
 
-	if (m_target == 0)
+	if (m_target == k_all_network_players)
 		name = k_text_everyone;
 	else if (!get_network_manager()->get_player_name(m_target, name))
 	{
 		name = k_text_everyone;
-		m_target = 0;
+		m_target = k_all_network_players;
 	}
 	m_target_text->set_text(replace_keywords(k_text_send_to, "%target%", name));
 }

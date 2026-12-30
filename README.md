@@ -1,6 +1,6 @@
 # Heroes of Might and Magic IV: New World
 
-Heroes IV Complete 3.0 for Linux, macOS and the browser, built from the
+Heroes IV Complete 3.0 for Linux, the Mac and the browser, built from the
 reconstructed C++ source. It should feel like the original and uses the same
 maps, campaigns and saved games, and it fixes
 [many of its mistakes](docs/optional-fixes.md).
@@ -21,17 +21,51 @@ The [campaign editor](docs/campaign-editor.md) uses the same game files. It
 has the dialogs and tools of the original one, with
 [a few differences](docs/campaign-editor.md#differences-from-the-original-editor).
 
-## Run it on Linux
+## Branches
+
+```text
+decomp-complete-3.0
+    |
+    | export
+    v
+source-complete-3.0
+    |
+    | merge
+    v
+engine-complete-3.0
+    |
+    | merge
+    v
+new-world (you are here)
+```
+
+An **export** generates the whole branch from the one above it, so nobody edits
+it by hand. A **merge** brings the new commits over.
+
+| Branch | Contents |
+| --- | --- |
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | The reconstruction of Complete 3.0, the English version that GOG sells, with its evidence and tools. Every function of the game and of the campaign editor is identical to the original. |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools. Its exact build still gives the original programs. It is the repository's default branch. |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+| `new-world` | The game and the campaign editor for Linux, the Mac and the browser. Not finished yet. |
+
+A change starts on the branch that owns it and follows the arrows from there.
+The page `docs/tooling/ripple.md` on the reconstruction's branch says how
+changes move between branches.
+
+## Play on Linux
 
 With [Nix](https://nixos.org/download):
 
 ```sh
-nix run .#play -- /path/to/heroes4
-nix run .#campaign-editor -- /path/to/heroes4
+nix run github:sushi-shi/homm4-decomp/new-world#play -- /path/to/heroes4
+nix run github:sushi-shi/homm4-decomp/new-world#campaign-editor -- /path/to/heroes4
 ```
 
 The path is the installed game's folder, the one with `Data` and `Maps`. It is
-remembered, so the next time `nix run .#play` is enough.
+remembered, so the next time you can leave it out. In a checkout of this
+branch, `nix run .#play` and `nix run .#campaign-editor` do the same. The first
+start builds the program.
 
 Saved games and settings are in `~/.local/share/homm4`. When something goes
 wrong, the newest folder in `~/.local/share/homm4/sessions` has a log and a
@@ -41,11 +75,16 @@ recording of what you did. Please attach it to your report.
 If Nix says that `nix-command` or `flakes` is disabled, add
 `--extra-experimental-features 'nix-command flakes'` after `nix`.
 
-## Run it on a Mac
+## Play on a Mac
 
-With the Apple command line tools, CMake and Ninja installed, run
+This version is new. Nobody has played it on a Mac yet.
+
+You need Apple's command line tools (`xcode-select --install`),
+[CMake](https://cmake.org) and [Ninja](https://ninja-build.org):
 
 ```sh
+git clone --branch new-world https://github.com/sushi-shi/homm4-decomp
+cd homm4-decomp
 tools/mac/build.sh
 open "build/mac/Heroes IV.app"
 open "build/mac/Heroes IV Campaign Editor.app"
@@ -55,12 +94,15 @@ The build script downloads pinned releases of SDL3, FFmpeg and Dear ImGui. Use
 `tools/mac/build.sh --universal` for an application with both Apple silicon
 and Intel code. On first start choose the installed Heroes IV folder. Saved
 games, settings and recordings go under `~/Library/Application Support/homm4`.
+[More about the Mac version](docs/porting.md#the-mac)
 
-This target has not been played on macOS yet.
+## Play in the browser
 
-## Run it in the browser
+On Linux, with Nix:
 
 ```sh
+git clone --branch new-world https://github.com/sushi-shi/homm4-decomp
+cd homm4-decomp
 nix run .#web
 node web/serve.mjs build/web
 ```
@@ -76,6 +118,7 @@ still there when the page is loaded again, and they are gone when you clear
 the site's data. For the full screen use the browser's own command (F11).
 
 Firefox and Safari have not been tried.
+[More about the browser version](docs/porting.md#the-browser)
 
 ## Build
 
@@ -83,8 +126,11 @@ Firefox and Safari have not been tried.
 | --- | --- |
 | `nix run .` | Linux game, campaign editor and tests in `build/linux` |
 | `nix run .#web` | Browser game, campaign editor and tests in `build/web` |
+| `tools/mac/build.sh` | Mac: `build/mac/Heroes IV.app` and `build/mac/Heroes IV Campaign Editor.app` |
 
-Without Nix you need Clang, CMake 3.25 or newer, Ninja, SDL3 and FFmpeg.
+### Build without Nix
+
+You need Clang, CMake 3.25 or newer, Ninja, SDL3 and FFmpeg.
 For the editor, also set `HOMM4_IMGUI` to the source directory of Dear ImGui
 1.93.1 before configuring.
 
@@ -132,7 +178,8 @@ are not known, so they are ours.
 
 ## Contributing
 
-Send here what only another system needs, and larger changes to the source.
+Send here what only another system needs, and larger changes to the source
+(`gh pr create --base new-world`). Say which systems you tested.
 [AGENTS.md](AGENTS.md) has the rules.
 
 | Branch | What to send there |

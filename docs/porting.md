@@ -198,9 +198,30 @@ join them:
 | `scripts.h` | the panels for an action and for a condition |
 | `edit_context.h` | the names on the map that events and scripts can choose from |
 | `prompt.h` | a question for a line of text or a number |
+| `control_items.h` | items with their data, and the number in a control |
+
+Most files, classes and handlers have the names that they have in
+`src/campaign_editor` of the engine branch, and the same order, so that a fix
+there finds its place here. These files are named otherwise:
+
+| Here, in `src/editor` | There |
+| --- | --- |
+| `editor_window`, `work_area`, `settings` | `main_frame`, `campaign_view` |
+| `document`, `campaign_io` | `campaign_doc` |
+| `map_view`, `paint`, `elevation`, `objects`, `drag_drop` | `map_window`, `mini_map_window`, the options of the tools |
+| `edit_object`, `object_properties` | `edit_adv_object` and the dialogs of signs, prisons, garrisons and owners |
+| `events`, `edit_event` | the lists and the sheets of the events |
+| `script_actions` and its two parts, `script_expressions` | `create_script_action`, `create_script_expression` |
+| `inventory` | the lists of troops and artifacts, the choice of a spell, the owner, the patrol, the portrait |
+
+The original's docking windows and the toolkit's pages for the toolbar have
+no counterpart
+([Differences](campaign-editor.md#differences-from-the-original-editor)).
 
 Each file of `tests/editor` is a test of its own
-([editor_test.h](../tests/editor_test.h)).
+([editor_test.h](../tests/editor_test.h)). Nearly all of them use the dialogs
+through a painter that draws nothing and takes the player's steps from the
+test ([Script.h](../include/dialogs/Script.h)).
 
 ### Merging the engine branch
 

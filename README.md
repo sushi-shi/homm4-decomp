@@ -17,9 +17,9 @@ For Windows, take the
 You need your own copy of Heroes IV Complete, for example from GOG. The maps,
 graphics and sound come from there.
 
-The [campaign editor](docs/campaign-editor.md) uses the same game files.
-It opens, edits and saves scenarios and multi-map campaigns. More of the
-original editor's tools and dialogs are being ported.
+The [campaign editor](docs/campaign-editor.md) uses the same game files. It
+has the dialogs and tools of the original one, with
+[a few differences](docs/campaign-editor.md#differences-from-the-original-editor).
 
 ## Run it on Linux
 

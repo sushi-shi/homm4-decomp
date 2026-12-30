@@ -7,6 +7,7 @@
 #include <memory.h>
 
 #include "color_count.h"
+#include "color_cube.h"
 #include "elements_of.h"
 #include "pixel_24.h"
 
@@ -38,9 +39,9 @@ t_pixel_24 t_color_sum::get_average() const
 {
 	t_pixel_24 result;
 
-	result.red = m_sum[0] / m_count;
-	result.green = m_sum[1] / m_count;
-	result.blue = m_sum[2] / m_count;
+	result.red = m_sum[k_axis_red] / m_count;
+	result.green = m_sum[k_axis_green] / m_count;
+	result.blue = m_sum[k_axis_blue] / m_count;
 	return result;
 }
 

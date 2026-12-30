@@ -4,6 +4,7 @@
 
 #include "color_count.h"
 
+#include "color_cube.h"
 #include "pixel_24.h"
 
 // Dead in retail (never called).
@@ -12,8 +13,8 @@
 // is a guess.
 t_color_count::t_color_count(t_pixel_24 const& color)
 {
-	m_color[0] = color.red;
-	m_color[1] = color.green;
-	m_color[2] = color.blue;
+	m_color[k_axis_red] = color.red;
+	m_color[k_axis_green] = color.green;
+	m_color[k_axis_blue] = color.blue;
 	m_count = 1;
 }

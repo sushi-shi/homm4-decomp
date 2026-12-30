@@ -129,6 +129,6 @@ void t_color_cube::set_indexes(unsigned short index)
 {
 	std::list<t_counted_ptr<t_color_count> >::iterator color;
 
-	for (color = m_colors[0].begin(); color != m_colors[0].end(); color++)
+	for (color = m_colors[k_axis_red].begin(); color != m_colors[k_axis_red].end(); color++)
 		(*color)->m_index = index;
 }

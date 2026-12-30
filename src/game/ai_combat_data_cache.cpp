@@ -628,8 +628,8 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 VA(0x0050e0f0, 0x68)
 void t_ai_combat_data_cache::generate_total_combat_values()
 {
-	m_total_combat_values[0] = 0.0;
-	m_total_combat_values[1] = 0.0;
+	m_total_combat_values[k_combat_side_attacker] = 0.0;
+	m_total_combat_values[k_combat_side_defender] = 0.0;
 
 	t_combat_creature_list::iterator iter;
 	t_combat_creature_list::iterator end;

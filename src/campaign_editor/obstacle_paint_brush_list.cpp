@@ -1,3 +1,5 @@
+// Evidence: nothing here needs MFC, but the original read it. k_tile_size (0x848f10) stands eight bytes
+// behind the start of the unit, and the guards in front of it have three digits (docs/vc6/counters.md).
 #include "stdafx.h"
 
 #include "obstacle_paint_brush_list.h"

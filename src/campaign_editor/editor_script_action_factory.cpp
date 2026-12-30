@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_script_action_factory.h"
 

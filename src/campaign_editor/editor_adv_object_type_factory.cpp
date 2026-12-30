@@ -5,7 +5,7 @@
 // below that one for each minor subtype. The most exact one that is there makes the object.
 //
 // Evidence: the functions of the table and the shapes of its maps. All names are ours.
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_adv_object_type_factory.h"
 

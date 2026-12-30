@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_abstract_scriptable_army.h"
 

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "editor_school_of_magic.h"
 

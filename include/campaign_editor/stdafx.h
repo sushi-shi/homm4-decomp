@@ -1,4 +1,12 @@
-// The common headers of the editor's own sources.
+// The first include of every source of the editor that needs MFC. The sources of its model, the
+// objects, events, armies and scripts of a map, need none and do not read it.
+//
+// Evidence: the compiler numbers what stands in front of a unit's variables, and with MFC the count
+// is past 200. A guard with two digits stands behind k_tile_size in .bss, one with three in front of
+// it. In editor_campaign, editor_garrisoned_adv_object, editor_ownable_garrisoned_adv_object and
+// editor_town they stand behind, and t_editor_adventure_map::read (0x54fdd0) has the original's
+// frame only without MFC. In campaign_editor, campaign_doc and all windows with such guards they
+// stand in front, and in obstacle_paint_brush_list too (docs/vc6/counters.md).
 //
 // Chosen, not proven: the file name and common headers follow MFC's AppWizard.
 //

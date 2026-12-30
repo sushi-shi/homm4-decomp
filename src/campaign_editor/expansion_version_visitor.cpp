@@ -1,6 +1,6 @@
 // Evidence: the type information has both classes, and with the inner one the name of this file.
 // The names of the members are ours.
-#include "stdafx.h"
+#include "va.h"
 
 #include "expansion_version_visitor.h"
 

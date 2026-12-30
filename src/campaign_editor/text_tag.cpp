@@ -1,5 +1,5 @@
 // Evidence: 0x006415f0 to 0x00641690. The names of the functions are ours.
-#include "stdafx.h"
+#include "va.h"
 
 #include "text_tag.h"
 

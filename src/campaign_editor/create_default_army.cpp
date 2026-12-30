@@ -1,6 +1,6 @@
 // Evidence: the type information has the classes of the factories. The names of the functions and
 // of the members are ours.
-#include "stdafx.h"
+#include "va.h"
 
 #include "create_default_army.h"
 

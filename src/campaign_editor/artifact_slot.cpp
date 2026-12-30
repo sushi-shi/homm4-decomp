@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "va.h"
 
 #include "artifact_slot.h"
 

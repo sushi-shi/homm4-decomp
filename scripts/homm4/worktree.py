@@ -69,8 +69,11 @@ def inputs() -> dict[str, str]:
 
 def new(tree: Path, branch: str, start: str) -> None:
     options = inputs()
-    editors = {row["image"]: options[row["option"]] for row in SPEC["inputs"].values()
+    editors = {row["image"]: ["--exe", options[row["option"]]] for row in SPEC["inputs"].values()
                if "image" in row and row["option"] in options}
+    for row in SPEC["inputs"].values():
+        if (headers := row.get("headers")) and row["image"] in editors and (ROOT / headers["path"]).is_dir():
+            editors[row["image"]] += [headers["option"], str(ROOT / headers["path"])]
     game = SPEC["inputs"]["retail"]["option"] in options
     if not game and not editors:
         raise SystemExit("[worktree] stage a game or editor executable with `homm4 init` first")
@@ -78,9 +81,8 @@ def new(tree: Path, branch: str, start: str) -> None:
     if game:
         shell(tree, "homm4", "init", *(part for pair in options.items() for part in pair))
         shell(tree, "homm4", "configure")
-    for key, path in editors.items():
-        if not game:
-            shell(tree, "homm4", "--image", key, "init", "--exe", path)
+    for key, given in editors.items():
+        shell(tree, "homm4", "--image", key, "init", *given)
         shell(tree, "homm4", "--image", key, "configure")
     share(tree)
     print(f"[worktree] ready: cd {tree} && nix develop .#build")

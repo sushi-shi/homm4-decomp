@@ -74,6 +74,9 @@ homm4 --image editor sema diff 0x005cb000 --summary
 homm4 --image editor status functions --unit listbox_with_delete_handler
 ```
 
+`init` also fetches the headers of Objective Toolkit, a library that the
+editor was built with. They belong to its maker and are not in this repository.
+
 <!-- editor-match-score:start -->
 
 [Last checkpoint](config/match_baseline.editor.tsv) for 2,348,616 bytes of code.

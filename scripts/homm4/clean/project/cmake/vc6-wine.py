@@ -11,6 +11,7 @@ cmake/vc6-wine.cmake writes one script for each tool into the build directory, w
     VC6WINE_HOME, VC6WINE_SIGNATURE                   only there, for a library: where its compiler stands on drive C:, and the number of
                                                       the compiler (product/build) that signed the original's objects
     VC6WINE_PROGRAM                                   only there: campaign_editor.exe for what belongs to that program (PROGRAMS)
+    VC6WINE_HEADERS                                   only there, with that program: the folder of tools/editor_headers.py
 
 The usual build. The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`),
 also inside a response file, gets the name that Wine has for it: Z:\\home\\...
@@ -200,6 +201,15 @@ def home() -> str:
     return os.environ.get("VC6WINE_HOME", "Program Files/Microsoft Visual Studio")
 
 
+def bought() -> dict[str, str]:
+    """Folder on drive C: -> that of VC6WINE_HEADERS which stands there, in the order in which the compiler looks into them."""
+    if "VC6WINE_HEADERS" not in os.environ:
+        return {}
+    sys.path.insert(0, str(ROOT / "tools"))
+    from heroes4.project import SPEC
+    return SPEC["inputs"]["editor"]["headers"]["drive"]
+
+
 def prepare(program: Program, prefix: Path, msvc: Path, directx: Path, environment: dict[str, str]) -> None:
     """Have a prefix with the names on drive C: and a running server. One tool at a time looks at it."""
     prefix.mkdir(parents=True, exist_ok=True)
@@ -222,6 +232,8 @@ def prepare(program: Program, prefix: Path, msvc: Path, directx: Path, environme
         link_to(drive / home() / "VC98/Include", msvc / "include")
         if program.mfc and (msvc / "mfc/INCLUDE").is_dir():
             link_to(drive / home() / "VC98/MFC/Include", msvc / "mfc/INCLUDE")
+        for place, folder in bought().items():
+            link_to(drive / place, Path(os.environ["VC6WINE_HEADERS"]).resolve() / folder)
         # A new server starts its services with the first program, which must not have a clock that stands still.
         if subprocess.run(["wineserver", "-p120"], check=False, **quiet).returncode != 2:
             subprocess.run(["wine", "cmd", "/c", "exit"], check=True, **quiet)
@@ -270,7 +282,8 @@ def exact_compile(program: Program, arguments: list[str], environment: dict[str,
     # of a library has no MFC.
     names, tree = [on_drive_c(program, folder) for folder in folders], "\\".join(["C:", *home().split("/"), "VC98"])
     environment["INCLUDE"] = ";".join([*(name for name in names if name != "\\".join(["C:", *program.home.split("/")])), r"C:\mssdk\include",
-                                       tree + r"\Include", *([tree + r"\MFC\Include"] if program.mfc and "VC6WINE_HOME" not in os.environ else [])])
+                                       tree + r"\Include", *([tree + r"\MFC\Include", *("C:\\" + place.replace("/", "\\") for place in bought())]
+                                                             if program.mfc and "VC6WINE_HOME" not in os.environ else [])])
     stop_clock(program, environment, source.name)
     return ["/nologo", "/c", *flags, f"/Fo{object_.name}", on_drive_c(program, source)], object_.parent
 

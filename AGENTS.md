@@ -213,6 +213,6 @@ name a file there in words.
 - A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.
-- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files
-  or SDK binaries.
+- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files,
+  SDK binaries or the headers of Objective Toolkit, which `homm4 --image editor init` fetches.
 - The [lane-integration](.agents/skills/lane-integration/SKILL.md) skill says what to look at when branches are merged.

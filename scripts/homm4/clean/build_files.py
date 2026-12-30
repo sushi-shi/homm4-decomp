@@ -25,7 +25,7 @@ from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "cut", "exact_link", "pe", "placeholders", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "cut", "exact_link", "fetched", "pe", "placeholders", "resources", "tsv"), "heroes4"
 #: The tables of `homm4 link --exact`, and where the source branch has those of the game.
 EXACT, EXACT_THERE = ROOT / image.path("config/exact"), "cmake/exact-link"
 ZLIB, SMARTHEAP, MILES = "zlib", "haw32m", "mss32"
@@ -283,10 +283,11 @@ def tools() -> dict[str, bytes]:
         found[f"tools/{PACKAGE}/{name}.py"] = text.replace("homm4.core", PACKAGE).encode()
     pins = image.pins()
     known = {"retail": {key: pins[image.GAME][key] for key in ("size", "sha256", "resources_sha256")},
-             "editor": {key: pins["editor"][key] for key in ("size", "sha256")}}
+             "editor": {key: pins["editor"][key] for key in ("size", "sha256", "headers")}}
     text = (f'"""{PACKAGE}.project - the two originals that this source belongs to. {WRITTEN}"""\n'
             "from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n"
             "#: heroes4.exe and campaign_editor.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\n"
+            "#: `headers` are those of others that the editor's sources read, and where they are public ({PACKAGE}.fetched).\n"
             "SPEC = {'inputs': {\n" + "".join(f"    {key!r}: {row!r},\n" for key, row in known.items()) + "}}\n")
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 

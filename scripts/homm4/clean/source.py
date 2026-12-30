@@ -132,14 +132,19 @@ def anchor(title: str) -> str:
     return re.sub(r"[^\w\- ]", "", re.sub(r"\]\([^)]*\)", "", title).lower()).replace(" ", "-")
 
 
+def forms_of_ours() -> list[str]:
+    """The functions of the game that are exact only with a form of ours."""
+    return [row.name for row in levers.rows() if row.address and row.exact]
+
+
 EDITOR_STATE = ROOT / "config/exact/editor/link_state.tsv"
 #: What the pages say as long as it is so -> whether it still is.
 CLAIMS = {
     "Every function of the game compiles": lambda: all(page.exact(row.cur) for row in ledger.read().values()),
-    "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
+    "**Two blocks of ours**": lambda: "do_turn" in forms_of_ours(),
+    "**Three forms of ours**": lambda: set(forms_of_ours()) - {"do_turn"} == {"net_send_full_update", "get_screen_point", "set_ready"},
     "wrote it, byte for byte": lambda: identical(link_state.EXACT),
-    "exact build does not give the original file yet": lambda: not identical(EDITOR_STATE),
-    "**The comparison fails at present**": lambda: not identical(EDITOR_STATE),
+    "its exact build gives the original `campaign_editor.exe`": lambda: identical(EDITOR_STATE),
 }
 
 

@@ -99,6 +99,11 @@ it makes the libraries again from the tables with [cut.py](../../scripts/homm4/c
 `tools/heroes4/cut.py`, and compares them with those that our link reads. This is why `homm4 clean` needs the objects of the
 editor, `homm4 --image editor build`: they say which names of the toolkit the program needs.
 
+The [headers of the Toolkit](../reference/editor-libraries.md#the-toolkits-headers) go over no more than they stand here: as their addresses, commits and
+checksum (`headers` in `tools/heroes4/project.py`) and as the code that fetches them, [fetched.py](../../scripts/homm4/core/fetched.py), which is
+`tools/heroes4/fetched.py` there. CMake runs `tools/editor_headers.py` when it configures the editor, so a reader brings nothing but git and a network, or a folder with
+the headers (`HOMM4_EDITOR_HEADERS`). `homm4 --image editor clean` gives its builds the staged ones of this checkout.
+
 In the exact build the shared sources stand in `C:\Work\campaign_editor`, without the game's precompiled header, and MFC's folder
 follows that of the compiler. `cmake/vc6-wine.py` knows both programs (`PROGRAMS`).
 

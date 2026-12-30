@@ -99,6 +99,12 @@ things in the source are known to be ours, in both builds:
 - **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
   They make no code, but without them the compiler writes other code for the
   function. What the original had there is not known.
+- **Three forms of ours** do the same for a function each: a block in
+  `t_adventure_frame::net_send_full_update`, a conversion of an `int` to an
+  `int` in `t_abstract_adventure_map::get_screen_point`, and in `set_ready` of
+  [dialog_network_setup_player_panel.cpp](../src/game/dialog_network_setup_player_panel.cpp)
+  the body of a helper in place of its call. The game does the same with and
+  without them.
 - **A few includes of ours.** Some files in [src/game](../src/game) read a
   header that they do not need. Its names move what the compiler keeps in
   memory, and the code of one function depends on that. Which names the
@@ -122,10 +128,8 @@ nix run .#exact -- /path/to/campaign_editor.exe
 
 The path is the English one of GOG. You can name `heroes4.exe` in the same
 command, and then both are built. The command writes to
-`build/exact/src/campaign_editor`, and it ends with the same comparison.
-**The comparison fails at present**: nearly all functions have the machine
-code of the original, but not all of them stand where the original has them.
-The command prints how many bytes are different and exits with an error.
+`build/exact/src/campaign_editor`, and it ends with the same comparison: the
+program is your file, byte for byte.
 
 The exact build of the editor does the same as that of the game, with
 [tables of its own](../cmake/campaign_editor): the folder of its makers was
@@ -151,11 +155,19 @@ Both builds of the editor, the usual one and the exact one, need your
 `campaign_editor.exe` as an input. The original was linked with **Objective
 Toolkit** and its Foundation Library by Stingray, which are not published and
 which this source does not have. The build takes their code and data out of
-your file and makes two libraries of it, `toolkit.lib` and `foundation.lib`,
+your file and makes two libraries of it, `ot701.lib` and `sfl103.lib`,
 in `build/retail/campaign_editor` or `build/exact/retail/campaign_editor`.
 Three tables in [cmake/campaign_editor](../cmake/campaign_editor) say where
 each part stands, what its names are and which fields the linker has to fill
 in again. They hold no byte of the original either.
+
+The editor's sources read the headers of the same library. They are its maker's
+and not in this repository. `tools/editor_headers.py` fetches them with git into
+the folder `headers` beside the libraries. No public place has the headers of the
+version that the original was built with, so the tool puts them together from two
+others: the plain edition of 7.01, and of the Pro edition of 8.02 what the plain
+one leaves out. It takes out three lines that 7.01 added. The result is checked
+against a checksum in [project.py](../tools/heroes4/project.py).
 
 ## Changes after the link
 
@@ -183,6 +195,7 @@ build used three versions of the compiler. These options repeat that:
 | `HOMM4_EXACT=ON` | Uses the original folder names, line numbers, build times and compilers and the tables of the link, and compares at the end. |
 | `HOMM4_GAME_EXE` | Your `heroes4.exe`. |
 | `HOMM4_EDITOR_EXE` | Your `campaign_editor.exe`. Without it the game is built alone, and without `HOMM4_GAME_EXE` the editor alone. |
+| `HOMM4_EDITOR_HEADERS` | A folder that `tools/editor_headers.py` made, for a build without a network. |
 | `HOMM4_FAKETIME_LIB` | [libfaketime](https://github.com/wolfcw/libfaketime), which shows the compiler and the linker the original date and time. The compiler makes up some names from the current time, and they decide where data ends up in the file. Most distributions have a package for it. |
 | `HOMM4_MSVC_SP3_DIR` | Visual C++ 6.0 SP3, which compiled zlib: [`homm3-toolchain-vc6-sp3.tar.xz`](https://github.com/sushi-shi/homm3-decomp/releases/tag/toolchain-vc6-sp3). |
 | `HOMM4_MSVC5_DIR` | Visual C++ 5.0, which compiled SmartHeap: `homm4-toolchain-vc5-rtm.tar.xz` from the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5). |

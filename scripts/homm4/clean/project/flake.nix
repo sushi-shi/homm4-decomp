@@ -36,6 +36,7 @@
 
       tools = [
         pkgs.cmake
+        pkgs.git              # the headers of Objective Toolkit (tools/editor_headers.py)
         pkgs.ninja
         pkgs.python3
         pkgs.wineWow64Packages.staging

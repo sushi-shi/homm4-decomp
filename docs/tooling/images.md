@@ -90,6 +90,9 @@ homm4 --image editor link
 homm4 --image editor link-diff
 ```
 
+`init` also fetches the [headers of Objective Toolkit](../reference/editor-libraries.md#the-toolkits-headers), which `stdafx.h` reads, from public
+repositories, or takes them from `--headers FOLDER`. They are the vendor's and stay in `build/`.
+
 `link` uses the objects of the last build. If it lists stale objects, rebuild those units
 before comparing. It archives the compiled zlib, HTML Help and SmartHeap objects and uses
 the SDK's static MFC, C and C++ libraries. It also reads the selected executable to supply

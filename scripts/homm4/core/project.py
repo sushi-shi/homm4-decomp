@@ -79,7 +79,10 @@ def toolchain_includes(compiler: str) -> list[str]:
 
 def fetched_includes() -> dict[str, Path]:
     """The image's headers that are not ours to publish (homm4.core.fetched): folder on drive C: -> where `homm4 init` put it."""
-    row = image.pin().get("headers", {"path": "", "drive": {}})
+    if (row := image.pin().get("headers")) is None:
+        return {}
+    if not (ROOT / row["path"]).is_dir():
+        raise SystemExit(f"the {row['name']} are not here: `{image.command()} init` fetches them")
     return {drive: ROOT / row["path"] / folder for drive, folder in row["drive"].items()}
 
 

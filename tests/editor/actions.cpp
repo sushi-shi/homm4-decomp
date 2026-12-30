@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <filesystem>
+#include <functional>
 #include <iostream>
 #include <sstream>
 #include <utility>
@@ -76,16 +77,16 @@ namespace
 	}
 
 	// The fields of the kind that is chosen.
-	Dialog& fields(Dialog& dialog)
+	Dialog& panel_of(Dialog& pane)
 	{
-		auto& children = pane(dialog).children();
-		auto found = std::find_if(children.begin(), children.end(), [](Control* child) { return child->kind() == Kind::Panel; });
+		auto is_panel = [](Control* child) { return child->kind() == Kind::Panel; };
+		auto& children = pane.children();
 
-		check(found != children.end(), "The kind has no fields.");
-		check(std::count_if(children.begin(), children.end(), [](Control* child) { return child->kind() == Kind::Panel; }) == 1,
-		      "The fields of another kind stayed.");
-		return static_cast<Dialog&>(**found);
+		check(std::count_if(children.begin(), children.end(), is_panel) == 1, "The kind has no fields, or those of another one stayed.");
+		return static_cast<Dialog&>(**std::find_if(children.begin(), children.end(), is_panel));
 	}
+
+	Dialog& fields(Dialog& dialog) { return panel_of(pane(dialog)); }
 
 	Dialog& fields(Dialog& dialog, i32 id)
 	{
@@ -664,18 +665,22 @@ namespace
 
 	// ----------------------------------------------------------------------------------------------------------------
 
-	// The dialog for a condition or a number, or the message that stands for it as long as it is not ported.
-	void then_expression(t_desk& desk, i32 id)
+	// The dialog for a condition or a number that opens over the one for the action. The test expressions tries all of them.
+	void then_expression(t_desk& desk, i32 id, i32 kind, std::function<void(Dialog& fields)> enter)
 	{
-		desk.then([id](Dialog& dialog) {
-			if (dialog.id() == id)
-				press(dialog, IDCANCEL);
-			else
-			{
-				check(!dynamic_cast<Sheet*>(&dialog) && dialog.id() != IDD_CREATE_SCRIPT_ACTION, "No dialog for the condition.");
-				std::cout << "Not driven: dialog " << id << " is not ported yet.\n";
-				press(dialog, IDOK);
-			}
+		desk.then([=](Dialog& dialog) {
+			check(dialog.id() == id, "No dialog for the condition or the number.");
+			auto& kinds = dialog.get<Dialog>(id == IDD_CREATE_NUMERIC_EXPRESSION ? IDD_NUMERIC_EXPRESSION_PANE : IDD_BOOLEAN_EXPRESSION_PANE);
+
+			choose_item(kinds, IDC_EXPRESSION_TYPE, kind);
+			for (auto* control : kinds.children())
+				if (control->kind() == Kind::Panel)
+				{
+					enter(static_cast<Dialog&>(*control));
+					press(dialog, IDOK);
+					return;
+				}
+			check(false, "The kind of condition has no fields.");
 		});
 	}
 
@@ -701,11 +706,11 @@ namespace
 			check(names.count() == 1 && names.text() == "battles_won", "The name is not in the list.");
 		});
 		refuses(desk, k_invalid_script_variable_name_str);
-		then_expression(desk, IDD_CREATE_NUMERIC_EXPRESSION);
+		then_expression(desk, IDD_CREATE_NUMERIC_EXPRESSION, k_script_numeric_literal, [](Dialog& number) { type(number, IDC_LITERAL, "12"); });
 		check(desk.edit(action, k_script_context_global), "The variable was not set.");
 		auto const& set = as<t_editor_script_set_numeric_variable>(reread(*action));
 
-		check(set.get_variable_name() == "battles_won" && set.get_expression().equals(t_editor_script_numeric_literal(0)),
+		check(set.get_variable_name() == "battles_won" && set.get_expression().equals(t_editor_script_numeric_literal(12)),
 		      "Another variable was set.");
 		check(desk.map.get_numeric_variable_names().find("battles_won") != desk.map.get_numeric_variable_names().end()
 		      && desk.map.get_boolean_variable_names().empty(), "The other dialogs do not know the variable.");
@@ -719,7 +724,8 @@ namespace
 			press(panel, IDC_EDIT_VARIABLE_EXPRESSION);
 			press(dialog, IDCANCEL);
 		});
-		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION);
+		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION, k_script_boolean_variable,
+		                [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
 		check(!desk.edit(action, k_script_context_global), "Cancel changed the variable.");
 		check(!desk.map.get_boolean_variable_names().empty(), "The variable is forgotten.");
 		// An expression of a map stays when the name changes.
@@ -786,17 +792,19 @@ namespace
 
 			check(!condition.empty(), "The condition is not shown.");
 			press(panel, IDC_EDIT_SCRIPT_CONDITION);
-			check(panel.control(IDC_SCRIPT_CONDITION).text() == condition, "The condition changed by itself.");
+			check(panel.control(IDC_SCRIPT_CONDITION).text() == t_editor_script_boolean_variable("met_gem").get_description()
+			      && panel.control(IDC_SCRIPT_CONDITION).text() != condition, "The new condition is not shown.");
 			press(panel, IDC_EDIT_FALSE_SUBACTION);
 			press(dialog, IDOK);
 		});
-		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION);
+		then_expression(desk, IDD_CREATE_BOOLEAN_EXPRESSION, k_script_boolean_variable,
+		                [](Dialog& name) { type(name, IDC_VARIABLE_NAME, "met_gem"); });
 		then_win(desk, k_player_blue);
 		check(desk.edit(action, k_script_context_global), "Nothing depends on the condition.");
 		again = reread(*action);
 		auto const& conditional = as<t_editor_script_conditional>(again);
 
-		check(conditional.get_condition().equals(t_editor_script_simple_boolean_expression<k_script_boolean_false>())
+		check(conditional.get_condition().equals(t_editor_script_boolean_variable("met_gem"))
 		      && is_win(conditional.get_false_subaction(), k_player_blue)
 		      && conditional.get_true_subaction().equals(t_editor_script_sequence()), "Another condition.");
 	}
@@ -967,38 +975,17 @@ namespace
 	class t_reader : public t_editor_script_action_enumeration_client
 	{
 	public:
-		explicit t_reader(editor::t_document const& document) : m_map(document) {}
+		using t_counts = std::array<i32, k_script_action_type_count>;
+
+		t_reader(editor::t_document const& document, t_counts& counts) : m_map(document), m_counts(counts) {}
 
 		void receive(t_editor_script_action const& action, t_script_context where) override
 		{
-			auto shown = editor::action_pane(action, where, m_map);
-			Dialog page(IDD_EVENT_SCRIPT);
-
-			editor::place_panel(page, IDC_PANE, *shown);
-			check(shown->value()->equals(action), "The panel begins with another action: " + action.get_description(m_map));
-			check(shown->apply(), "The panel refuses an action of a map: " + action.get_description(m_map));
-			auto taken = shown->value();
-
-			// Retail bug or not, a text that has both characters of a line's end loses one in the dialog.
-			if (!taken->equals(action))
-			{
-				++changed;
-				std::cout << "Changed: " << action.get_description(m_map) << '\n';
-			}
-			if (shown->get<Combo>(IDC_ACTION_TYPE).selected() == -1)
-				++misplaced;
-			++counts[action.get_type()];
-			enter(action, where);
-		}
-
-		std::array<i32, k_script_action_type_count> counts{};
-		i32 changed = 0;
-		i32 misplaced = 0;
-		i32 questions = 0;
-
-	private:
-		void enter(t_editor_script_action const& action, t_script_context where)
-		{
+			++m_counts[action.get_type()];
+			// The map calls the events of a hero those of an army. The Events page of the hero has the right place.
+			if (!read(action, where))
+				check(where == k_script_context_army && read(action, k_script_context_hero),
+				      "The panel does not offer what a map has: " + action.get_description(m_map));
 			if (auto* list = dynamic_cast<t_editor_script_sequence_base const*>(&action))
 				for (i32 i = 0; i < list->get_subaction_count(); ++i)
 					receive(list->get_subaction(i), where);
@@ -1007,20 +994,39 @@ namespace
 				receive(branches->get_true_subaction(), where);
 				receive(branches->get_false_subaction(), where);
 			}
-			if (auto* question = dynamic_cast<t_editor_script_question const*>(&action))
-				questions += question->get_text().find('\r') != std::string::npos;
+		}
+
+	private:
+		// Whether the place offers the kind of the action and whom it is for.
+		bool read(t_editor_script_action const& action, t_script_context where)
+		{
+			auto shown = editor::action_pane(action, where, m_map);
+			Dialog page(IDD_EVENT_SCRIPT);
+
+			editor::place_panel(page, IDC_PANE, *shown);
+			check(shown->value()->equals(action), "The panel begins with another action: " + action.get_description(m_map));
+			check(shown->apply(), "The panel refuses an action of a map: " + action.get_description(m_map));
+			check(shown->value()->equals(action), "The panel changed an action by itself: " + action.get_description(m_map));
+			if (shown->get<Combo>(IDC_ACTION_TYPE).selected() == -1)
+				return false;
+			auto* panel = &panel_of(*shown);
+
+			if (panel->id() == IDD_SCRIPT_COMBAT)
+				panel = &panel->get<Dialog>(IDD_SCRIPT_COMBAT_TARGET);
+			auto* targets = dynamic_cast<Combo*>(panel->find(IDC_SCRIPT_TARGET));
+
+			return !targets || targets->selected() != -1;
 		}
 
 		editor::t_edit_context m_map;
+		t_counts& m_counts;
 	};
 
 	void read_installed_scripts()
 	{
 		editor_test::t_session session;
-		std::array<i32, k_script_action_type_count> counts{};
-		i32 changed = 0;
-		i32 misplaced = 0;
-		i32 questions = 0;
+		t_reader::t_counts counts{};
+		i32 total = 0;
 
 		for (auto const& entry : std::filesystem::recursive_directory_iterator(platform::installed_maps()))
 		{
@@ -1032,7 +1038,7 @@ namespace
 			{
 				document.select(position);
 				auto const& map = std::as_const(document.map());
-				t_reader reader(document);
+				t_reader reader(document, counts);
 
 				enumerate_scripts(reader, map.get_timed_events(), k_script_context_global);
 				enumerate_scripts(reader, map.get_triggerable_events(), k_script_context_global);
@@ -1041,24 +1047,16 @@ namespace
 				for (i32 id = map.get_first_object_id(); id != -1; id = map.get_next_object_id(id))
 					if (auto* object = dynamic_cast<t_editor_scriptable_object const*>(&map.get_editor_object(id)))
 						object->enumerate_script_actions(reader);
-				for (i32 kind = 0; kind < k_script_action_type_count; ++kind)
-					counts[kind] += reader.counts[kind];
-				changed += reader.changed;
-				misplaced += reader.misplaced;
-				questions += reader.questions;
 			}
 		}
-		i32 kinds = k_script_action_type_count - i32(std::count(counts.begin(), counts.end(), 0));
-		i32 total = 0;
-
 		for (i32 kind = 0; kind < k_script_action_type_count; ++kind)
 		{
 			std::cout << get_keyword(t_script_action_type(kind)) << ' ' << counts[kind] << (kind % 8 == 7 ? "\n" : "  ");
 			total += counts[kind];
 		}
-		std::cout << '\n' << total << " actions of " << kinds << " kinds on the installed maps; " << changed << " changed, " << misplaced
-		          << " of a kind that is not offered there, " << questions << " questions with carriage returns.\n";
-		check(total > 0 && changed == 0, "The panels change actions by themselves.");
+		std::cout << '\n' << total << " actions on the installed maps, of " << counts.size() - std::count(counts.begin(), counts.end(), 0)
+		          << " kinds.\n";
+		check(total > 0, "The installed maps have no scripts.");
 	}
 
 	// A script of an installed map: changed, saved, read back and undone.

@@ -41,6 +41,14 @@ int const k_chance_beside_others = 200;
 namespace
 {
 
+// The columns of the table of the weights in front of those for the kinds of obstacles: the section,
+// which only its first row names, and the terrain or the obstacle that the row is for.
+enum t_weight_column
+{
+	k_column_section,
+	k_column_type
+};
+
 enum t_frequency_type
 {
 	k_frequency_none = -1,
@@ -130,7 +138,7 @@ inline t_frequency_type get_frequency(std::string const& keyword)
 
 static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_terrain_type terrain = get_terrain_type(row[1]);
+	t_terrain_type terrain = get_terrain_type(row[k_column_type]);
 
 	if (terrain == k_terrain_count)
 		return;
@@ -150,7 +158,7 @@ static void read_terrain_weights(t_string_vector const& row, t_obstacle_weightin
 VA(0x006091f0, 0x63)
 static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_obstacle_type type = get_obstacle_type(row[1]);
+	t_obstacle_type type = get_obstacle_type(row[k_column_type]);
 
 	if (type == k_obstacle_none)
 		return;
@@ -170,7 +178,7 @@ static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighti
 VA(0x00609260, 0x66)
 static void read_overlap_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
-	t_obstacle_type type = get_obstacle_type(row[1]);
+	t_obstacle_type type = get_obstacle_type(row[k_column_type]);
 
 	if (type == k_obstacle_none)
 		return;
@@ -223,11 +231,11 @@ static void read_weights(t_obstacle_weighting* weights)
 	row++;
 	while (row != table->end())
 	{
-		if (!(*row)[0].empty())
+		if (!(*row)[k_column_section].empty())
 		{
 			for (i = 0; i < k_section_count; i++)
 			{
-				if (stricmp((*row)[0].c_str(), k_section_keywords[i]) == 0)
+				if (stricmp((*row)[k_column_section].c_str(), k_section_keywords[i]) == 0)
 				{
 					section = i;
 					break;

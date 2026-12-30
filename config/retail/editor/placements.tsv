@@ -8154,7 +8154,7 @@ rva	size	kind	name	unit	evidence
 0x1408d0	0xf4	function	??1?$pair@$$CBW4t_adv_object_type@@Ut_type_entry@@@std@@QAE@XZ	-	body
 0x1408d0	0xf4	function	??1?$pair@W4t_adv_object_type@@Ut_type_entry@@@std@@QAE@XZ	-	body
 0x140af0	0x9	function	??0?$t_editor_adv_object_type_factory@Vt_editor_stationary_adv_object@@@@QAE@XZ	-	referent
-0x140eb0	0xf3	function	??1?$map@W4t_adv_object_type@@Ut_type_entry@@U?$less@W4t_adv_object_type@@@std@@V?$allocator@Ut_type_entry@@@4@@std@@QAE@XZ	-	referent
+0x140eb0	0xf3	function	??1t_type_table@@QAE@XZ	-	referent
 0x1410a0	0xde	function	??1?$_Tree@HU?$pair@$$CBHUt_factory_entry@@@std@@U_Kfn@?$map@HUt_factory_entry@@U?$less@H@std@@V?$allocator@Ut_factory_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_factory_entry@@@2@@std@@QAE@XZ	-	referent
 0x141180	0xa8	function	??0?$map@HUt_major_subtype_entry@@U?$less@H@std@@V?$allocator@Ut_major_subtype_entry@@@3@@std@@QAE@ABU?$less@H@1@ABV?$allocator@Ut_major_subtype_entry@@@1@@Z	-	referent
 0x141230	0xe7	function	??1?$_Tree@HU?$pair@$$CBHUt_major_subtype_entry@@@std@@U_Kfn@?$map@HUt_major_subtype_entry@@U?$less@H@std@@V?$allocator@Ut_major_subtype_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_major_subtype_entry@@@2@@std@@QAE@XZ	-	referent
@@ -14384,9 +14384,7 @@ rva	size	kind	name	unit	evidence
 0x23fdc0	0x1	function	_$E366	terrain	referent
 0x23fdd0	0x1	function	_$E365	terrain	referent
 0x23fde0	0x43	function	?get_terrain_type_name@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_terrain_type@@H@Z	-	body
-0x23fe30	0x8f	function	?get_road_type_description@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_road_type@@@Z	-	referent
 0x23fe30	0x8f	function	?get_road_type_name@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_road_type@@@Z	-	body
-0x23fec0	0x7b	function	?get_rock_terrain_type_description@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_rock_terrain_type@@@Z	-	referent
 0x23fec0	0x7b	function	?get_rock_terrain_type_name@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_rock_terrain_type@@@Z	-	body
 0x23ff40	0x20	function	_$E394	terrain	body
 0x240090	0x6	function	?GetMessageMap@t_terrain_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ	-	referent
@@ -31464,7 +31462,8 @@ rva	size	kind	name	unit	evidence
 0x43a218	0x0	data	_s_initializer	editor_adv_object_io	referent
 0x43a21c	0x0	data	?_Nilrefs@?$_Tree@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U12@U_Kfn@?$set@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@2@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@std@@1IA	-	referent
 0x43a220	0x0	data	?_Nil@?$_Tree@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U12@U_Kfn@?$set@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@2@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@std@@1PAU_Node@12@A	-	referent
-0x43a224	0x0	data	_s_table	editor_adv_object_type_factory	referent
+0x43a224	0x0	data	?g_entry_count@?%c:\work\campaign_editor\editor_adv_object_type_factory.cpp@@3HA	-	referent
+0x43a228	0x0	data	?g_type_table@?%c:\work\campaign_editor\editor_adv_object_type_factory.cpp@@3PAVt_type_table@@A	-	referent
 0x43a22c	0x0	data	?_Nilrefs@?$_Tree@HU?$pair@$$CBHUt_factory_entry@@@std@@U_Kfn@?$map@HUt_factory_entry@@U?$less@H@std@@V?$allocator@Ut_factory_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_factory_entry@@@2@@std@@1IA	-	referent
 0x43a230	0x0	data	?_Nil@?$_Tree@HU?$pair@$$CBHUt_factory_entry@@@std@@U_Kfn@?$map@HUt_factory_entry@@U?$less@H@std@@V?$allocator@Ut_factory_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_factory_entry@@@2@@std@@1PAU_Node@12@A	-	referent
 0x43a234	0x0	data	?_Nilrefs@?$_Tree@HU?$pair@$$CBHUt_major_subtype_entry@@@std@@U_Kfn@?$map@HUt_major_subtype_entry@@U?$less@H@std@@V?$allocator@Ut_major_subtype_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_major_subtype_entry@@@2@@std@@1IA	-	referent

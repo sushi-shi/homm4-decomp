@@ -82,32 +82,24 @@ struct t_type_entry : public t_factory_entry
 	std::map<int, t_major_subtype_entry> m_major_subtypes;
 };
 
-typedef std::map<t_adv_object_type, t_type_entry> t_type_table;
+// Evidence: with a typedef add_type costs so little that the first constructor of the entry gets a
+// copy of it, and the program calls it.
+class t_type_table : public std::map<t_adv_object_type, t_type_entry>
+{
+};
 
 // How many entries there are, and the table that they share.
 //
-// Evidence: the destructor of an entry reads the pointer as a member of something that it works on,
-// while the constructors, which cannot call a function with a new in it without leaving a trace,
-// use the two values directly.
-struct t_type_table_reference
-{
-	void remove()
-	{
-		if (--m_count == 0)
-		{
-			delete m_types;
-			m_types = NULL;
-		}
-	}
-
-	int           m_count;
-	t_type_table* m_types;
-};
-
-static t_type_table_reference s_table;
-
+// Evidence: the two stand first in the unit's .bss at a place that is no multiple of 8. A struct of
+// both would have one that is, and without the zeros they would stand behind the maps' nodes. The
+// destructor reads the pointer as VC6 does it for a variable with a public name.
 namespace
 {
+	DATA_AT(0x0083a224)
+	int           g_entry_count = 0;
+	DATA_AT(0x0083a228)
+	t_type_table* g_type_table = NULL;
+
 	// The factory of all types that have no class of their own.
 	//
 	// Evidence: its variables stand behind those of all units (0x85aa30), so it is inline.
@@ -134,10 +126,10 @@ t_major_subtype_entry& t_type_entry::add(int major_subtype, t_abstract_editor_ad
 VA(0x005409d0, 0x120)
 t_type_entry& add_type(t_adv_object_type type, t_abstract_editor_adv_object_type_factory const& factory)
 {
-	t_type_table::iterator entry = s_table.m_types->find(type);
+	t_type_table::iterator entry = g_type_table->find(type);
 
-	if (entry == s_table.m_types->end())
-		entry = s_table.m_types->insert(std::make_pair(type, t_type_entry(factory))).first;
+	if (entry == g_type_table->end())
+		entry = g_type_table->insert(std::make_pair(type, t_type_entry(factory))).first;
 	else
 		entry->second.set(factory);
 	return entry->second;
@@ -148,10 +140,10 @@ namespace
 	// The entry of a type that has classes for its major subtypes.
 	t_type_entry& get_type_entry(t_adv_object_type type)
 	{
-		t_type_table::iterator entry = s_table.m_types->find(type);
+		t_type_table::iterator entry = g_type_table->find(type);
 
-		if (entry == s_table.m_types->end())
-			entry = s_table.m_types->insert(std::make_pair(type, t_type_entry(get_default_factory()))).first;
+		if (entry == g_type_table->end())
+			entry = g_type_table->insert(std::make_pair(type, t_type_entry(get_default_factory()))).first;
 		return entry->second;
 	}
 }
@@ -160,8 +152,8 @@ VA(0x00540b00, 0x11e)
 t_editor_adv_object_type_entry::t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory,
                                                                t_adv_object_type type)
 {
-	if (s_table.m_count++ == 0)
-		s_table.m_types = new t_type_table;
+	if (g_entry_count++ == 0)
+		g_type_table = new t_type_table;
 	add_type(type, factory);
 }
 
@@ -169,26 +161,30 @@ VA(0x00540c20, 0x241)
 t_editor_adv_object_type_entry::t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory,
                                                                t_adv_object_type type, int major_subtype)
 {
-	if (s_table.m_count++ == 0)
-		s_table.m_types = new t_type_table;
+	if (g_entry_count++ == 0)
+		g_type_table = new t_type_table;
 	get_type_entry(type).add(major_subtype, factory);
 }
 
 VA(0x00540e70, 0x34)
 t_editor_adv_object_type_entry::~t_editor_adv_object_type_entry()
 {
-	s_table.remove();
+	if (--g_entry_count == 0)
+	{
+		delete g_type_table;
+		g_type_table = NULL;
+	}
 }
 
 // The table is not there before the first class has entered itself.
 static t_type_entry const* find_type_entry(t_qualified_adv_object_type const& type)
 {
-	if (s_table.m_types == NULL)
+	if (g_type_table == NULL)
 		return NULL;
 
-	t_type_table::const_iterator entry = s_table.m_types->find(type.get());
+	t_type_table::const_iterator entry = g_type_table->find(type.get());
 
-	if (entry == s_table.m_types->end())
+	if (entry == g_type_table->end())
 		return NULL;
 	return &entry->second;
 }
